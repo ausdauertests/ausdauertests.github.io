@@ -338,7 +338,7 @@ const $=id=>document.getElementById(id), val=(t,n)=>{const e=$(t+'-'+n);return e
 const f=(x,d=1)=>Number.isFinite(x)?x.toFixed(d).replace('.',','):'–';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const row=(k,v)=>`<div class="row"><span>${k}</span><b class="val">${v}</b></div>`;
-const shown={},anim={};
+const shown={},anim={},DEMO={},SOL=k=>!!(shown[k]||DEMO[k]);
 
 
 const G={
@@ -675,7 +675,7 @@ function medCheck(k){whoText(k);setTimeout(()=>progress(k));if(!CHK[k])return;co
  if(dc===2){const ev=res.querySelector('.eval');if(ev)ev.insertAdjacentHTML('afterbegin',`<p class="warn">Achtung: Dieses Ergebnis ist durch das Medikament verfälscht und darf nicht zur Bewertung verwendet werden.</p>`)}
  DECK[k]={q:'Vor dem Test: Darf ich testen?',hint:'Situation der Person prüfen',opts:DEC,v:dc,tip:'Verändert die Situation die HF? Braucht es Vorsicht? Oder ist es eine Red Flag?',w:`${S.l}: ${why}`,why}}
 /* ---------- Diagramm ---------- */
-function chart(svg,{xs,ys,xl,yl,pts,lines=[],marks=[],a}){
+function chart(svg,{xs,ys,xl,yl,pts,lines=[],marks=[],chips=[],a}){
  const W=svg.clientWidth,H=svg.clientHeight,m={l:56,r:22,t:28,b:54};
  const X=v=>m.l+(v-xs[0])/(xs[1]-xs[0])*(W-m.l-m.r),Y=v=>H-m.b-(v-ys[0])/(ys[1]-ys[0])*(H-m.t-m.b);
  const tick=(lo,hi,n)=>{const s=(hi-lo)/n,p=10**Math.floor(Math.log10(s)),k=[1,2,2.5,5,10].find(k=>k*p>=s)*p,o=[];for(let v=Math.ceil(lo/k)*k;v<=hi+1e-9;v+=k)o.push(+v.toFixed(6));return o};
@@ -686,9 +686,12 @@ function chart(svg,{xs,ys,xl,yl,pts,lines=[],marks=[],a}){
  o+=`<text x="${W-m.r}" y="${H-12}" text-anchor="end" font-size="13" font-weight="700" fill="var(--sub)">${esc(xl)}</text><text x="${m.l+6}" y="${m.t-10}" font-size="13" font-weight="700" fill="var(--sub)">${esc(yl)}</text>`;
  const D=(d)=>`style="animation-delay:${d.toFixed(2)}s"`;
  for(const L of lines.filter(L=>L.under)){o+=`<path class="fd" ${D(t)} d="M${L.p.map(([p,q])=>X(p)+' '+Y(q)).join(' L')}" fill="none" stroke="${L.c}" stroke-width="${L.w||2}" stroke-dasharray="8 7"/>`;}
- pts.forEach(([p,q],i)=>{o+=`<circle class="pt" ${D(t+0.35+i*0.25)} cx="${X(p)}" cy="${Y(q)}" r="7" fill="var(--t)"/>`});t+=0.4+pts.length*0.25;
- for(const L of lines.filter(L=>!L.under)){const dur=L.dur||1;o+=`<path class="dr" pathLength="1" style="animation-delay:${t.toFixed(2)}s;animation-duration:${dur}s" d="M${L.p.map(([p,q])=>X(p)+' '+Y(q)).join(' L')}" fill="none" stroke="${L.c}" stroke-width="${L.w||4}" stroke-linecap="round" stroke-linejoin="round"/>`;t+=dur*(L.seq===false?0:1)}
- for(const M of marks){o+=`<g class="pt" ${D(t)}><circle cx="${X(M.x)}" cy="${Y(M.y)}" r="9" fill="var(--bg)" stroke="${M.c}" stroke-width="3.5"/></g><text class="fd" ${D(t+.1)} x="${X(M.x)+(M.left?-14:14)}" y="${Y(M.y)-14}" text-anchor="${M.left?'end':'start'}" font-size="14" font-weight="700" fill="${M.c}">${esc(M.t)}</text>`;t+=0.3}
+ for(const L of lines.filter(L=>L.under&&L.lab)){const q=L.p[0][1];o+=`<text class="fd" ${D(t)} x="${m.l+8}" y="${Y(q)-8}" text-anchor="start" font-size="13" font-weight="700" fill="var(--sub)">${esc(L.lab)}</text>`}
+ pts.forEach(([p,q],i)=>{o+=`<circle class="pt" ${D(t+0.3+i*0.16)} cx="${X(p)}" cy="${Y(q)}" r="6.5" fill="var(--t)" stroke="var(--bg)" stroke-width="2.5"/>`});t+=0.4+pts.length*0.16;
+ for(const L of lines.filter(L=>!L.under)){const dur=L.dur||1,dd=L.dash?`<path class="fd" style="animation-delay:${(t+dur*.9).toFixed(2)}s" d="M${L.p.map(([p,q])=>X(p)+' '+Y(q)).join(' L')}" fill="none" stroke="${L.c}" stroke-width="${L.w||2}" stroke-dasharray="6 6" stroke-linecap="round"/>`:'';o+=L.dash?`<path class="dr" pathLength="1" style="animation-delay:${t.toFixed(2)}s;animation-duration:${dur}s" d="M${L.p.map(([p,q])=>X(p)+' '+Y(q)).join(' L')}" fill="none" stroke="${L.c}" stroke-width="${L.w||2}" stroke-linecap="round" opacity=".35"/>`+dd:`<path class="dr" pathLength="1" style="animation-delay:${t.toFixed(2)}s;animation-duration:${dur}s" d="M${L.p.map(([p,q])=>X(p)+' '+Y(q)).join(' L')}" fill="none" stroke="${L.c}" stroke-width="${L.w||4}" stroke-linecap="round" stroke-linejoin="round"/>`;t+=dur*(L.seq===false?0:1)}
+ const pill=(x,y,tx,anc,dl)=>{const w=tx.length*7.4+20,x0=anc==='end'?x-w:anc==='middle'?x-w/2:x;return `<g class="fd" ${D(dl)}><rect x="${x0}" y="${y-13}" width="${w}" height="26" rx="13" fill="var(--ink)"/><text x="${x0+w/2}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg)">${esc(tx)}</text></g>`};
+ for(const M of marks){o+=`<g class="pt" ${D(t)}><circle cx="${X(M.x)}" cy="${Y(M.y)}" r="9" fill="var(--bg)" stroke="var(--ink)" stroke-width="3.5"/></g>`;if(M.t){const lx=X(M.x)+(M.left?-16:16),ly=M.below?Y(M.y)+30:Math.max(m.t+14,Y(M.y)-22);o+=pill(lx,ly,M.t,M.left?'end':'start',t+.1)}t+=0.3}
+ for(const C of chips){if(C.axis==='x'){const x=Math.min(W-m.r-40,Math.max(m.l+40,X(C.v)));o+=pill(x,H-m.b-18,C.t,'middle',t)}else{o+=pill(m.l+8,Y(C.v),C.t,'start',t)}t+=0.25}
  svg.innerHTML=o;svg.classList.toggle('an',!!a);
 }
 const rng=(a,pad)=>{const lo=Math.min(...a),hi=Math.max(...a),d=(hi-lo)||1;return[lo-d*pad,hi+d*pad]};
@@ -715,7 +718,7 @@ function astrand(){
  if(ok){const yl=Y(G.yL(hf)),yr=Y(G.yR(kpm)),ym=Y(G.yM(vo));
   o+=`<circle class="pt" style="animation-delay:.2s" cx="${xL}" cy="${yl}" r="7" fill="var(--o)"/><circle class="pt" style="animation-delay:.6s" cx="${xR}" cy="${yr}" r="7" fill="var(--o)"/>`;
   o+=`<path class="dr" pathLength="1" style="animation-delay:1s;animation-duration:1.6s" d="M${xL} ${yl} L${xR} ${yr}" stroke="var(--o)" stroke-width="3" fill="none"/>`;
-  if(shown.a)o+=`<circle class="pt" style="animation-delay:2.7s" cx="${xM}" cy="${ym}" r="10" fill="none" stroke="var(--ink)" stroke-width="3"/>`}
+  if(SOL('a')){const tx='≈ '+f(vo,2)+' L/min',w=tx.length*7.4+20,lx=xM-18-w;o+=`<circle class="pt" style="animation-delay:2.7s" cx="${xM}" cy="${ym}" r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="3.5"/><g class="fd" style="animation-delay:2.9s"><rect x="${lx}" y="${ym-36}" width="${w}" height="26" rx="13" fill="var(--ink)"/><text x="${lx+w/2}" y="${ym-18}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg)">${tx}</text></g>`}}
  s.innerHTML=o;s.classList.toggle('an',!!anim.a);
  const warn=[];if(Math.abs(h6-h5)>5)warn.push('Minute 5 und 6 liegen mehr als 5 Schläge auseinander: eine Minute weiterfahren.');if(hf<125||hf>170)warn.push('Steady-State-HF ausserhalb 125–170 /min: Last anpassen und neu messen.');if(!ok&&Number.isFinite(hf))warn.push('Die Werte liegen ausserhalb des Nomogramms.');
  $('a-res').innerHTML=`<div class="big val">${f(rel,0)} ml/kg/min</div>`+row('Steady-State-HF (Ø Min 5 + 6)',f(hf,1)+' /min')+row('Last',f(kpm,0)+' kp·m/min')+row('VO₂max aus Nomogramm',f(vo,2)+' L/min')+row('Altersfaktor ('+f(age,0)+' J.)',f(fac,2))+row('VO₂max korrigiert',f(vc,2)+' L/min')+(warn.length?`<p class="warn">${warn.join('<br>')}</p>`:'')+
@@ -737,7 +740,7 @@ function pwc(){
  let P=NaN,p1,h1,p2,h2;
  if(d.length>=2){let i=d.findIndex(r=>r[1]>=z);if(i<=0)i=i===0?1:d.length-1;[p1,h1]=d[i-1];[p2,h2]=d[i];P=p1+(p2-p1)*(z-h1)/(h2-h1)}
  if(d.length>=2&&Number.isFinite(z)){const xs=rng([...d.map(r=>r[0]),P],.12),ys=rng([...d.map(r=>r[1]),z],.15);
-  chart($('p-svg'),{a:anim.p,xs,ys,xl:'Leistung (W)',yl:'HF /min',pts:d,lines:[{under:1,p:[[xs[0],z],[xs[1],z]],c:'var(--o)'},{p:[[p1,h1],[P,z]],c:'var(--t)',dur:1.4}].concat(shown.p?[{p:[[P,z],[P,ys[0]]],c:'var(--ink)',w:2.5,dur:.8}]:[]),marks:shown.p?[{x:P,y:z,c:'var(--ink)',t:f(P,0)+' W',left:true}]:[]})}
+  chart($('p-svg'),{a:anim.p,xs,ys,xl:'Leistung (W)',yl:'HF /min',pts:d,lines:[{under:1,p:[[xs[0],z],[xs[1],z]],c:'var(--o)',lab:'Ziel-HF '+f(z,0)},{p:[[p1,h1],[P,z]],c:'var(--t)',dur:1.4}].concat(SOL('p')?[{p:[[P,z],[P,ys[0]]],c:'var(--ink)',w:2.5,dur:.8,dash:1}]:[]),marks:SOL('p')?[{x:P,y:z,c:'var(--ink)'}]:[],chips:SOL('p')?[{axis:'x',v:P,t:'PWC '+f(P,0)+' W'}]:[]})}
  else $('p-svg').innerHTML='';
  const warn=z>=hm-5?'<p class="warn">Die Ziel-HF liegt sehr nahe an oder über der geschätzten HFmax – eine tiefere Variante wählen.</p>':'';
  $('p-res').innerHTML=d.length<2?'<p class="warn">Mindestens zwei Stufen eintragen.</p>':`<div class="big val">${f(P,0)} W · ${f(P/kg,2)} W/kg</div>`+row('Ziel-HF',f(z,0)+' /min')+row('HFmax geschätzt',f(hm,0)+' /min')+row('verwendete Stufen',`${p1} W / ${h1} und ${p2} W / ${h2}`)+warn+
@@ -760,7 +763,7 @@ function conconi(){
  if(d.length>=6){let best=null;for(let k=3;k<=d.length-3;k++){const a=fit(d.slice(0,k)),b=fit(d.slice(k-1)),e=a.e+b.e;if(!best||e<best.e)best={a,b,e}}
   A=best.a;B=best.b;vx=(B.b-A.b)/(A.m-B.m);hx=A.m*vx+A.b;knick=A.m>B.m*1.15&&vx>d[0][0]&&vx<d.at(-1)[0]}
  if(d.length){const xs=rng(d.map(r=>r[0]),.08),ys=rng(d.map(r=>r[1]),.15);
-  chart($('c-svg'),{a:anim.c,xs,ys,xl:'Tempo (km/h)',yl:'HF /min',pts:d,lines:shown.c&&knick?[{p:[[d[0][0],A.m*d[0][0]+A.b],[vx,hx]],c:'var(--t)',dur:1.2},{p:[[vx,hx],[d.at(-1)[0],B.m*d.at(-1)[0]+B.b]],c:'var(--o)',dur:1}]:[],marks:shown.c&&knick?[{x:vx,y:hx,c:'var(--ink)',t:'HRDP',left:true}]:[]})} else $('c-svg').innerHTML='';
+  chart($('c-svg'),{a:anim.c,xs,ys,xl:'Tempo (km/h)',yl:'HF /min',pts:d,lines:SOL('c')&&knick?[{p:[[d[0][0],A.m*d[0][0]+A.b],[vx,hx]],c:'var(--t)',dur:1.2},{p:[[vx,hx],[d.at(-1)[0],B.m*d.at(-1)[0]+B.b]],c:'var(--o)',dur:1},{p:[[vx,hx],[vx,ys[0]]],c:'var(--ink)',w:2.5,dur:.6,dash:1},{p:[[vx,hx],[xs[0],hx]],c:'var(--ink)',w:2.5,dur:.6,dash:1}]:[],marks:SOL('c')&&knick?[{x:vx,y:hx,c:'var(--ink)',t:'Knick (HRDP)',below:true}]:[],chips:SOL('c')&&knick?[{axis:'x',v:vx,t:f(vx,1)+' km/h'},{axis:'y',v:hx,t:'HF '+f(hx,0)}]:[]})} else $('c-svg').innerHTML='';
  $('c-res').innerHTML=d.length<6?'<p class="warn">Mindestens 6 Abschnitte eintragen.</p>':knick?`<div class="big val">${f(vx,1)} km/h · HF ${f(hx,0)}</div>`+row('Anstieg unten',f(A.m/2,1)+' Schläge pro 0,5 km/h')+row('Anstieg oben',f(B.m/2,1)+' Schläge pro 0,5 km/h')+
   '<p class="note">'+tip('Grenzen des Tests: Der Rechner legt die Geraden per Ausgleichsrechnung; von Hand gelegte Geraden weichen leicht ab. Der Knick entspricht nicht zuverlässig der Laktatschwelle und fehlt bei manchen Personen – höchstens als Verlaufswert nutzen.',new Set(UV.c))+'</p>':'<p class="warn val">Kein deutlicher Knick erkennbar – das kommt bei vielen Personen vor.</p>';
  checks('c',[{q:'Tempo am Knick',hint:'Wo wird die Kurve flacher?',unit:'km/h',v:knick?vx:NaN,tol:0.5,d:1,tip:'Lege je ein Lineal an den unteren und den oberen Teil der Punkte und lies den Schnittpunkt ab.'},
@@ -776,11 +779,11 @@ function geh(){
  const sx=val('g','sex'),a=val('g','age'),cm=val('g','cm'),kg=val('g','kg'),D=val('g','laps')*60+val('g','rest');
  const S=sx==='m'?7.57*cm-5.02*a-1.76*kg-309:2.11*cm-2.29*kg-5.78*a+667,L=S-(sx==='m'?153:139),pc=D/S*100;
  const s=$('g-svg'),W=s.clientWidth,H=s.clientHeight,mx=Math.max(D||0,S||0)*1.15||600,X=v=>40+v/mx*(W-80);
- const bar=(y,v,c,t,dl)=>`<rect class="gr" style="animation-delay:${dl}s" x="40" y="${y}" width="${Math.max(0,X(v)-40)}" height="38" rx="8" fill="${c}"/><text class="fd" style="animation-delay:${dl}s" x="40" y="${y-9}" font-size="14" font-weight="700" fill="var(--ink)">${esc(t)}</text>`;
+ const y1=Math.round(H*.28),y2=y1+Math.max(90,Math.round(H*.2));const bar=(y,v,c,t,dl)=>`<rect class="gr" style="animation-delay:${dl}s" x="40" y="${y}" width="${Math.max(0,X(v)-40)}" height="44" rx="10" fill="${c}"/><text class="fd" style="animation-delay:${dl}s" x="40" y="${y-10}" font-size="15" font-weight="700" fill="var(--ink)">${esc(t)}</text>`;
  let o='';for(let m=0;m<=mx;m+=100)o+=`<line x1="${X(m)}" x2="${X(m)}" y1="40" y2="${H-40}" stroke="var(--line)"/><text x="${X(m)}" y="${H-20}" text-anchor="middle" font-size="12" fill="var(--sub)">${m}</text>`;
  o+=`<text x="${W-40}" y="${H-4}" text-anchor="end" font-size="12" font-weight="700" fill="var(--sub)">Meter</text>`;
- if(Number.isFinite(D))o+=bar(80,D,'var(--t)','Gemessen: '+f(D,0)+' m',.2);
- if(shown.g&&Number.isFinite(S))o+=bar(170,S,'var(--line)','Sollwert: '+f(S,0)+' m',1.4)+`<line class="fd" style="animation-delay:2.6s" x1="${X(L)}" x2="${X(L)}" y1="50" y2="${H-46}" stroke="var(--o)" stroke-width="3" stroke-dasharray="7 6"/><text class="fd" style="animation-delay:2.6s" x="${X(L)+6}" y="${H-50}" font-size="13" font-weight="700" fill="var(--o)">Untergrenze ${f(L,0)} m</text>`;
+ if(Number.isFinite(D))o+=bar(y1,D,'var(--t)','Gemessen: '+f(D,0)+' m',.2);
+ if(SOL('g')&&Number.isFinite(S)){const pw=(tx,x,y,dl)=>{const w=tx.length*7.4+20;return `<g class="fd" style="animation-delay:${dl}s"><rect x="${x}" y="${y-13}" width="${w}" height="26" rx="13" fill="var(--ink)"/><text x="${x+w/2}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg)">${esc(tx)}</text></g>`};o+=bar(y2,S,'var(--o)','Sollwert: '+f(S,0)+' m',1.4)+`<line class="fd" style="animation-delay:2.6s" x1="${X(L)}" x2="${X(L)}" y1="${y1-34}" y2="${y2+70}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 6"/><text class="fd" style="animation-delay:2.6s" x="${X(L)+8}" y="${y2+66}" font-size="13" font-weight="700" fill="var(--ink)">Untergrenze ${f(L,0)} m</text>`+(Number.isFinite(D)?pw(f(pc,0)+' % vom Sollwert'+(D>=L?' · im Normbereich':' · unter der Untergrenze'),40,y2+120,3.2):'')}
  s.innerHTML=o;s.classList.toggle('an',!!anim.g);
  $('g-res').innerHTML=`<div class="big val">${f(D,0)} m · ${f(pc,0)} %</div>`+row('Sollwert',f(S,0)+' m')+row('Untergrenze Normbereich',f(L,0)+' m')+row('Bewertung',D>=L?'im Normbereich':'unter der Untergrenze')+
  `<p class="note">${tip('Grenzen des Tests: Die Formel gilt für gesunde Erwachsene von 40 bis 80 Jahren. Wichtiger als der Vergleich mit dem Sollwert ist oft die Veränderung bei derselben Person.',new Set(UV.g))}</p>`;
@@ -804,10 +807,10 @@ function laktat(){
  const at=z=>{for(let i=1;i<d.length;i++)if(d[i-1][2]<z&&d[i][2]>=z){const[x1,h1,l1]=d[i-1],[x2,h2,l2]=d[i],t=(z-l1)/(l2-l1);return{x:x1+(x2-x1)*t,h:h1+(h2-h1)*t,i}}return null};
  const r2=at(2),r4=at(4),dp=u==='W'?0:1,fx=x=>f(x,dp)+' '+u;
  if(d.length){const xs=rng(d.map(r=>r[0]),.08),ys=[0,Math.max(7,Math.ceil(Math.max(...d.map(r=>r[2]))+0.5))],lines=[{p:d.map(r=>[r[0],r[2]]),c:'var(--t)',dur:1.6}],marks=[];
-  lines.push({under:1,p:[[xs[0],2],[xs[1],2]],c:'var(--sub)'},{under:1,p:[[xs[0],4],[xs[1],4]],c:'var(--sub)'});
-  if(shown.l)for(const[r,z,c]of[[r2,2,'var(--t)'],[r4,4,'var(--o)']])if(r){lines.push({p:[[xs[0],z],[r.x,z]],c,w:2.5,dur:.9},{p:[[r.x,z],[r.x,0]],c,w:2.5,dur:.7})}
-  if(shown.l){if(r2)marks.push({x:r2.x,y:2,c:'var(--t)',t:'2 mmol/L: '+fx(r2.x),left:true});if(r4)marks.push({x:r4.x,y:4,c:'var(--o)',t:'4 mmol/L: '+fx(r4.x),left:true})}
-  chart($('l-svg'),{a:anim.l,xs,ys,xl:u==='W'?'Leistung (W)':'Tempo (km/h)',yl:'Laktat mmol/L',pts:d.map(r=>[r[0],r[2]]),lines,marks})} else $('l-svg').innerHTML='';
+  lines.push({under:1,p:[[xs[0],2],[xs[1],2]],c:'var(--sub)',lab:'2 mmol/L'},{under:1,p:[[xs[0],4],[xs[1],4]],c:'var(--sub)',lab:'4 mmol/L'});
+  const chips=[];if(SOL('l'))for(const[r,z,c]of[[r2,2,'var(--ink)'],[r4,4,'var(--ink)']])if(r){lines.push({p:[[xs[0],z],[r.x,z]],c,w:2.5,dur:.7,dash:1},{p:[[r.x,z],[r.x,0]],c,w:2.5,dur:.6,dash:1});chips.push({axis:'x',v:r.x,t:fx(r.x)})}
+  if(SOL('l')){if(r2)marks.push({x:r2.x,y:2,c:'var(--ink)'});if(r4)marks.push({x:r4.x,y:4,c:'var(--ink)'})}
+  chart($('l-svg'),{a:anim.l,xs,ys,xl:u==='W'?'Leistung (W)':'Tempo (km/h)',yl:'Laktat mmol/L',pts:d.map(r=>[r[0],r[2]]),lines,marks,chips})} else $('l-svg').innerHTML='';
  $('l-res').innerHTML=d.length<3?'<p class="warn">Mindestens drei Stufen eintragen.</p>':`<div class="big val">${r4?fx(r4.x):'–'} bei 4 mmol/L</div>`+row('2 mmol/L',r2?fx(r2.x)+' · HF '+f(r2.h,0):'–')+row('4 mmol/L',r4?fx(r4.x)+' · HF '+f(r4.h,0):'–')+(r4&&u==='W'?row('4 mmol/L relativ',f(r4.x/kg,2)+' W/kg'):'')+(r2&&r4?row('Zone 1 (unter 2 mmol/L)','bis '+fx(r2.x))+row('Zone 2 (2–4 mmol/L)',fx(r2.x)+' – '+fx(r4.x))+row('Zone 3 (über 4 mmol/L)','über '+fx(r4.x)):'')+
  `<p class="note">${tip('Grenzen des Tests: 2 und 4 mmol/L sind feste Konventionen. Für den Vergleich mit einem Retest müssen Protokoll, Messort, Vorbereitung und Modell gleich bleiben. Eine Rechtsverschiebung der Kurve heisst: gleiche Leistung bei weniger Laktat.',new Set(UV.l))}</p>`;
  const st=(z,r)=>r?`zwischen ${f(d[r.i-1][0],dp)} und ${f(d[r.i][0],dp)} ${u}`:'wird nicht erreicht';
@@ -928,9 +931,9 @@ const RND={
  l(){const bike=Math.random()<0.6,unit=bike?'W':'km/h',kg=RI(52,90),x0=bike?pick([50,75,100]):pick([6,7,8]),st=bike?pick([25,50]):pick([1.5,2]),n=bike&&st===25?7:6,xa=x0+st*R(1.6,2.8),xb=xa+st*R(1.2,2.2),k=Math.log(3)/(xb-xa),A=1/Math.exp(k*xa),hr0=RI(105,128),hs=R(55,75)/(st*(n-1)),rows=[];
   for(let i=0;i<n;i++){const x=+(x0+i*st).toFixed(1),la=0.9+A*Math.exp(k*x)*R(0.95,1.05),h=Math.round(hr0+hs*st*i*(1-0.012*i)+R(-1,1));rows.push([x,h,+la.toFixed(1)]);if(la>7)break}
   if(rows.length<4||rows.at(-1)[2]<4.3)return RND.l();set('l',{unit,kg});fill('l',['x','HF','La'],rows)}};
-function newCase(k,lv){RND[k]();setTimeout(()=>gateReset(k));$(k+'-med').value=pick(lv?LVPOOL[lv]:SITPOOL);const zs=$(k+'-ziel');if(zs)zs.value=pick([...zs.options].map(o=>o.value));if(k==='p')$('p-sex').value=pick(['m','w']);shown[k]=false;const r=$(k+'-res');r.classList.add('hide');const sb=document.querySelector(`[data-show="${k}"]`);if(sb)sb.textContent='Ergebnis zeigen';$(k+'-chk').querySelectorAll('input').forEach(i=>i.value='');play(k);$(k+'-chk').querySelectorAll('.fb').forEach(f=>{f.textContent='';f.className='fb'})}
-function play(k){if(PASS[k])PLAYED[k]=true;anim[k]=true;run[k]();anim[k]=false}
-document.addEventListener('input',e=>{const v=e.target.closest('.view');if(!v||e.target.closest('.chk')||e.target.closest('.sim')||e.target.closest('.gate')||e.target.closest('.quiz')||!T[v.id.slice(2)])return;run[T[v.id.slice(2)].k]()});
+function newCase(k,lv){DEMO[k]=false;RND[k]();setTimeout(()=>gateReset(k));$(k+'-med').value=pick(lv?LVPOOL[lv]:SITPOOL);const zs=$(k+'-ziel');if(zs)zs.value=pick([...zs.options].map(o=>o.value));if(k==='p')$('p-sex').value=pick(['m','w']);shown[k]=false;const r=$(k+'-res');r.classList.add('hide');const sb=document.querySelector(`[data-show="${k}"]`);if(sb)sb.textContent='Ergebnis zeigen';$(k+'-chk').querySelectorAll('input').forEach(i=>i.value='');play(k);$(k+'-chk').querySelectorAll('.fb').forEach(f=>{f.textContent='';f.className='fb'})}
+function play(k){if(PASS[k])PLAYED[k]=true;DEMO[k]=true;anim[k]=true;run[k]();anim[k]=false}
+document.addEventListener('input',e=>{const v=e.target.closest('.view');if(!v||e.target.closest('.chk')||e.target.closest('.sim')||e.target.closest('.gate')||e.target.closest('.quiz')||!T[v.id.slice(2)])return;DEMO[T[v.id.slice(2)].k]=false;run[T[v.id.slice(2)].k]()});
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.quiz){quizAns(e.target.dataset.quiz,+e.target.dataset.qi,+e.target.value);return}const v=e.target.closest('.view');if(v&&T[v.id.slice(2)]&&e.target.tagName==='SELECT'){const k=T[v.id.slice(2)].k;if(e.target.id===k+'-med')gateReset(k);run[k]()}});
 const bub=$('bub');let bubFor=null;
 function hideBub(){bub.style.display='none';bubFor=null}
@@ -1062,7 +1065,7 @@ function simTrackPos(u){const S0=90,R0=42.5,L=2*S0+2*Math.PI*R0,p=((u%1)+1)%1*L;
 function simDrawScene(S,t){const k=S.k,ill=S.rf&&t>S.rf.t;const hd=$(k+'-head');if(hd)hd.classList.toggle('ill',!!ill);
  if(S.kind==='velo'){const cad=S.cadNow||S.cad,ang=-t*cad/60*2*Math.PI,cx=118,cy=112,r=13,p1=[cx+r*Math.cos(ang),cy+r*Math.sin(ang)],p2=[cx-r*Math.cos(ang),cy-r*Math.sin(ang)];
   $(k+'-legf').setAttribute('d',leg(150,62,p1[0],p1[1],35,37,-1));$(k+'-legb').setAttribute('d',leg(150,62,p2[0],p2[1],35,37,-1));$(k+'-crk').setAttribute('d',`M${p1[0].toFixed(1)} ${p1[1].toFixed(1)} L${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`);const cw=$(k+'-conw');if(cw)cw.textContent=S.load(t)}
- if(S.kind==='band'){const ph=t*9,s1=Math.sin(ph),hip=[106,80];$(k+'-legf').setAttribute('d',leg(hip[0],hip[1],106+20*s1,124-Math.max(0,Math.cos(ph))*9,22,23,1));$(k+'-legb').setAttribute('d',leg(hip[0],hip[1],106-20*s1,124-Math.max(0,-Math.cos(ph))*9,22,23,1));$(k+'-arms').setAttribute('d',`M108 46 L${(108-9*s1).toFixed(1)} 60 L${(116-9*s1).toFixed(1)} 54 M108 46 L${(108+9*s1).toFixed(1)} 60 L${(116+9*s1).toFixed(1)} 54`);const o=(t*60)%24;$(k+'-belt').innerHTML=Array.from({length:8},(_,i)=>`<line x1="${200-i*24+o}" y1="${121+i*1.4}" x2="${196-i*24+o}" y2="${131+i*1.4}" class="mark"/>`).join('')}
+ if(S.kind==='band'){const ph=t*9,s1=Math.sin(ph),hip=[106,80];$(k+'-legf').setAttribute('d',leg(hip[0],hip[1],106+20*s1,124-Math.max(0,Math.cos(ph))*9,22,23,1));$(k+'-legb').setAttribute('d',leg(hip[0],hip[1],106-20*s1,124-Math.max(0,-Math.cos(ph))*9,22,23,1));$(k+'-arms').setAttribute('d',`M108 47 L${(108-11*s1).toFixed(1)} 61 L${(111-15*s1).toFixed(1)} 72 M108 47 L${(108+11*s1).toFixed(1)} 61 L${(111+15*s1).toFixed(1)} 72`);const o=(t*60)%24;$(k+'-belt').innerHTML=Array.from({length:8},(_,i)=>`<line x1="${200-i*24+o}" y1="${121+i*1.4}" x2="${196-i*24+o}" y2="${131+i*1.4}" class="mark"/>`).join('')}
  if(S.kind==='bahn'){let dist=0;for(const s of S.seg){if(t>=s[1])dist+=200;else{dist+=200*(t-s[0])/(s[1]-s[0]);break}}const p=simTrackPos(dist/400);$(k+'-run').setAttribute('transform',`translate(${p[0].toFixed(1)},${p[1].toFixed(1)})`)}
  if(S.kind==='gang'){const paused=S.pauseUntil&&t<S.pauseUntil;let d=S.distAt(t);const m=d%60,pos=m<=30?m:60-m,dir=m<=30?1:-1,x=20+pos*6.66,ph=paused?0:t*6,s1=Math.sin(ph);
   $(k+'-head').setAttribute('cx',x);$(k+'-head').setAttribute('cy',38);$(k+'-body').setAttribute('d',`M${x} 46 L${x} 72 M${x-10*s1} 62 L${x} 52 L${x+10*s1} 62`);$(k+'-legf').setAttribute('d',`M${x} 72 L${x+9*s1*dir} 96`);$(k+'-legb').setAttribute('d',`M${x} 72 L${x-9*s1*dir} 96`)}}
