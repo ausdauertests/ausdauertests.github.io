@@ -7,6 +7,7 @@ async function fromMedia(req){const c=await caches.open(M);const hit=await c.mat
  return new Response(b.slice(s,e+1),{status:206,headers:{'Content-Type':hit.headers.get('Content-Type')||'video/mp4','Content-Range':`bytes ${s}-${e}/${b.size}`,'Content-Length':String(e-s+1),'Accept-Ranges':'bytes'}})}
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
  if(isMedia(r.url)){e.respondWith(fromMedia(r).then(x=>x||fetch(r)).catch(()=>fetch(r)));return}
- e.respondWith(fetch(r).then(x=>{if(x.status===200){const cp=x.clone();caches.open(C).then(c=>c.put(r,cp)).catch(()=>{})}return x}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))))});
+ const nav=r.mode==='navigate'||/\/(index\.html)?$/.test(new URL(r.url).pathname);
+ e.respondWith((nav?fetch(r.url,{cache:'no-cache',credentials:'same-origin'}):fetch(r)).then(x=>{if(x.status===200){const cp=x.clone();caches.open(C).then(c=>c.put(r,cp)).catch(()=>{})}return x}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))))});
 self.addEventListener('message',e=>{const d=e.data||{};if(d.type!=='precache')return;const src=e.source;
  e.waitUntil((async()=>{const c=await caches.open(M);let n=0,fail=0;for(const u of d.urls){try{const abs=new URL(u,self.registration.scope).href;if(!(await c.match(abs))){const x=await fetch(abs,{cache:'reload'});if(x.status===200)await c.put(abs,x);else fail++}}catch(err){fail++}n++;src&&src.postMessage({type:'precache',n,total:d.urls.length,fail})}})())});
