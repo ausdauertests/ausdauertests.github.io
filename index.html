@@ -377,7 +377,7 @@ footer .legal-f{margin:0 0 14px;color:var(--ink);font-size:15px}footer .legal-f 
 <div id="lockbar" role="status">Auftrag läuft: «Ergebnis zeigen» und «Prüfen» sind gesperrt, bis du im Tab «<i class="ic ic-task"></i>Auftrag» abgegeben hast.</div><main id="main"></main><script>
 (function(){
  var H=location.hostname;var NEED=/(^|\.)oxivo\.(app|ch)$|github\.io$/.test(H);
- var C=[[1044216201,'Andrin Giacomelli (Admin)','2099-12-31','admin'],[3277834445,'Stefano Limone (Testzugang)','2027-03-31','test-stl'],[3172298152,'Klasse HWS (Unterricht)','2027-07-31','klasse-hws']];var K='oxivo-zugang';
+ var C=[[1044216201,'Andrin Giacomelli (Admin)','2099-12-31','admin'],[3277834445,'Stefano Limone (Testzugang)','2027-03-31','test-stl'],[3172298152,'Klasse HWS (Unterricht)','2027-07-31','klasse-hws'],[294328361,'Eugen (Testzugang)','2027-03-31','test-eug']];var K='oxivo-zugang';
  function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)>>>0}return x}
  function ok(c){var n=h(String(c).trim().toUpperCase()),d=new Date().toISOString().slice(0,10);for(var i=0;i<C.length;i++)if(C[i][0]===n&&d<=C[i][2])return C[i];return null}
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-legal]');if(!b)return;var d=document.getElementById('lgbox');if(d){d.open=true;var t=document.getElementById(b.dataset.legal);(t||d).scrollIntoView({block:'start'})}});
