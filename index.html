@@ -959,7 +959,7 @@ function fnv(t){let h=2166136261;for(const ch of t){h^=ch.codePointAt(0);h=Math.
 const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function code(name,n,sc,tot,mask){let h=fnv(name.trim().toLowerCase()+'|'+n+'|'+sc+'|'+tot+'|hws'+(mask?'|'+mask:'')),c='';for(let i=0;i<4;i++){c+=AL[h%32];h=Math.floor(h/32)}return `F${String(n).padStart(2,'0')}-${sc}/${tot}-${c}`+(mask?'-'+mask:'')}
 const maskOf=ok=>{let m=0;ok.forEach((x,i)=>{if(!x)m|=1<<i});return m?m.toString(36).toUpperCase():''};
-const APPURL='https://ausdauertests.github.io/';
+const APPURL='https://oxivo.app/';
 function qrSVG(txt){try{const q=qrcode(0,'M');q.addData(txt);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return ''}}
 function qrBox(cd,name,label){const u=APPURL+'#k='+encodeURIComponent(name.trim())+'~'+cd;return `<div class="qrbox"><div class="qrimg">${qrSVG(u)}</div><div><b>${label}</b><p class="read">Die Lehrperson scannt den Code mit der Handykamera. Das Ergebnis landet direkt in ihrer Klassenliste.</p><p class="code" style="margin:6px 0 0">${cd}</p></div></div>`}
 function protoOf(c){const h=fnv('proto|'+c.n),r=(sh,m)=>(h>>sh)%m,S=c.set;
