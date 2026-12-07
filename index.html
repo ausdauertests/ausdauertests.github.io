@@ -1162,7 +1162,7 @@ function simBuild(k){const borg=h=>Math.max(6,Math.min(20,Math.round(h/10)));con
   d.forEach(([v,H],i)=>{const du=band?60:720/v,t0=t;t+=du;seg.push([t0,t,v]);kf.push([t0+du*.7,H-1],[t,H]);S.rows.push([String(i+1),nfc(v),band?'1:00':fmtT(du),{c:C({due:t,v:H,tol:2,l:`${band?'Stufe':'Abschnitt'} ${i+1} HF`,u:'/min'})}])});
   const si=t=>{const i=seg.findIndex(s=>t<s[1]);return i<0?seg.length-1:i};
   if(band)Object.assign(S,{kind:'band',dur:t,kf,seg,head:['Nr.','Soll km/h','Dauer','HF Ende Stufe'],info:'Laufband mit 1 % Steigung. Jede Minute wird das Tempo um 0,5 km/h erhöht. In den letzten 10 s jeder Stufe die HF notieren. Borg und Abbruchgrund erst nach dem Lauf erfragen.',
-   load:t=>`${nfc(seg[si(t)][2])} km/h · 1 %`,stage:t=>`Stufe ${si(t)+1} von ${seg.length} · ${Math.min(59,Math.floor(t-seg[si(t)][0]))} von 60 s`});
+   load:t=>`${nfc(seg[si(t)][2])} km/h`,stage:t=>`Stufe ${si(t)+1} von ${seg.length} · ${Math.min(59,Math.floor(t-seg[si(t)][0]))} von 60 s · 1 % Steigung`});
   else Object.assign(S,{kind:'bahn',dur:t,kf,seg,head:['Nr.','Soll km/h','Sollzeit 200 m','HF Ø letzte 50 m'],info:'Alle 200 m wird das Tempo um 0,5 km/h erhöht. Am Ende jedes Abschnitts die HF der letzten 50 m notieren. Borg und Abbruchgrund erst nach dem Lauf erfragen.',
    load:t=>`${nfc(seg[si(t)][2])} km/h`,stage:t=>`Abschnitt ${si(t)+1} von ${seg.length} · ${Math.round(200*(t-seg[si(t)][0])/(seg[si(t)][1]-seg[si(t)][0]))} von 200 m`});
   S.after=[{c:C({due:t+3,v:borg(d[d.length-1][1])+1,tol:1,borg:1,post:1,l:'Borg am Ende',u:'6–20'})}]}
