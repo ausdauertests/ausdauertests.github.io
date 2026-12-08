@@ -414,6 +414,8 @@ footer .legal-f{margin:0 0 14px;color:var(--ink);font-size:15px}footer .legal-f 
 .tbn{display:block;font-size:12px;color:var(--sub);text-align:center;margin-top:-4px}
 .tpdays label,.tpchk label{flex-direction:row!important;display:inline-flex!important;font-size:14px;font-weight:700;color:var(--ink)}.tpdays input,.tpchk input{width:18px!important;height:18px!important;min-height:0!important;padding:0!important;flex:none}.tpdays label:has(input:checked),.tpchk label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
 input[type=date]{display:block;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none;text-align:left;box-sizing:border-box}input[type=date]::-webkit-date-and-time-value{text-align:left}
+.lvdr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.lvdr .btns{margin:0}
+.wbt{display:grid;grid-template-columns:1fr;gap:8px}.wbt button{width:100%;justify-content:center}
 </style>
 </head>
 <body>
@@ -1711,7 +1713,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,[da
   if(d.ms==='cmp'){const sel=L.filter(x=>MSEL.has(x.id)).sort((a,b)=>(a.d||'').localeCompare(b.d||''));if(sel.length!==2){out.innerHTML='<p class="fb no">Wähle genau zwei Messungen desselben Tests aus.</p>';return}if(sel[0].t!==sel[1].t){out.innerHTML='<p class="fb no">Die zwei Messungen stammen aus verschiedenen Tests.</p>';return}out.innerHTML=msCmpHTML(sel[0],sel[1]);out.scrollIntoView({block:'nearest'});return}
   if(!m)return;
   if(d.ms==='open'){msLoad(m);setTimeout(()=>{const r=$(m.k+'-s2');if(r)r.scrollIntoView({block:'start'})},80);return}
-  if(d.ms==='pdf'){const o=b.innerHTML;b.textContent='…';try{await msPDF(m)}catch(x){out.innerHTML='<p class="fb no">PDF konnte nicht erstellt werden.</p>'}b.innerHTML=o;return}
+  if(d.ms==='tpp'&&m){tpPrint(m);return}
+ if(d.ms==='pdf'){const o=b.innerHTML;b.textContent='…';try{await msPDF(m)}catch(x){out.innerHTML='<p class="fb no">PDF konnte nicht erstellt werden.</p>'}b.innerHTML=o;return}
   if(d.ms==='up'){b.textContent='…';m.on=await msUp(m)?1:0;msPut(L);msList();return}
   if(d.ms==='share'){const code=await msEnc(m),u=APPURL+'#m='+code;out.innerHTML=`<div class="qrbox"><div class="qrimg">${qrSVG(u)}</div><div><b>Messung teilen · ${esc(m.p)} · ${esc(m.snap.title)}</b><p class="read">QR-Code mit der Handykamera scannen: Die Messung öffnet sich in der App und wird dort gespeichert. Oder den Code kopieren und unter «Meine Messungen» einfügen.</p><textarea readonly rows="3" class="mscode">${esc(code)}</textarea><div class="btns"><button data-mcopy="1">Code kopieren</button>${navigator.share?'<button data-mshare="1">Teilen …</button>':''}</div></div></div>`;out.dataset.code=code;out.dataset.url=u;out.scrollIntoView({block:'nearest'});return}
   if(d.ms==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich?';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Löschen'}},3000);return}await msDel(id);return}}
@@ -1727,7 +1730,7 @@ function msList(msg,keepFocus){const o=$('msout');if(!o)return;const L=msAll(),q
  <details class="mscd"><summary>Geteilten Code einfügen</summary><div class="mstool"><input id="ms-code" placeholder="Code einfügen" aria-label="Geteilten Code einfügen"><button data-ms="code">Übernehmen</button></div></details>`;
  if(!L.length){o.innerHTML=head+`<p class="read">Noch keine Messungen. Im Test die Messwerte eintragen, dann in Schritt 5 «Messung speichern» antippen. Ein Protokoll als PDF entsteht gleich mit.</p>`+tools;return}
  const F=L.filter(m=>!q||(m.p||'').toLowerCase().includes(q)),G={};F.forEach(m=>{const key=(m.p||'–').trim();(G[key]=G[key]||[]).push(m)});
- const grp=Object.entries(G).sort((a,b)=>a[0].localeCompare(b[0],'de')).map(([p,ms])=>`<div class="msg"><h4>${esc(p)} <small>${ms.length} ${ms.length===1?'Messung':'Messungen'}</small></h4>${ms.sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.c-a.c).map(m=>`<div class="msi"><label class="mssel"><input type="checkbox" data-msel="${esc(m.id)}" ${MSEL.has(m.id)?'checked':''} aria-label="Für Vergleich auswählen"></label><div class="msm"><b>${esc(m.snap.title)}</b><span>${msDate(m.d)}${m.snap.vr?' · '+esc(m.snap.vr):''}${m.tl?' · '+esc(m.tl):''}</span><span class="msv">${esc(m.snap.big)}</span></div><span class="msb ${m.on?'on':''}">${m.on?'online':'Gerät'}</span><div class="msa"><button data-ms="pdf" data-id="${esc(m.id)}"><i class="ic ic-doc"></i>PDF</button><button data-ms="open" data-id="${esc(m.id)}">Öffnen</button><button data-ms="share" data-id="${esc(m.id)}">Teilen</button>${MON&&!m.on?`<button data-ms="up" data-id="${esc(m.id)}">Hochladen</button>`:''}<button data-ms="del" data-id="${esc(m.id)}">Löschen</button></div></div>`).join('')}</div>`).join('');
+ const grp=Object.entries(G).sort((a,b)=>a[0].localeCompare(b[0],'de')).map(([p,ms])=>`<div class="msg"><h4>${esc(p)} <small>${ms.length} ${ms.length===1?'Messung':'Messungen'}</small></h4>${ms.sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.c-a.c).map(m=>`<div class="msi"><label class="mssel"><input type="checkbox" data-msel="${esc(m.id)}" ${MSEL.has(m.id)?'checked':''} aria-label="Für Vergleich auswählen"></label><div class="msm"><b>${esc(m.snap.title)}</b><span>${msDate(m.d)}${m.snap.vr?' · '+esc(m.snap.vr):''}${m.tl?' · '+esc(m.tl):''}</span><span class="msv">${esc(m.snap.big)}</span></div><span class="msb ${m.on?'on':''}">${m.on?'online':'Gerät'}</span><div class="msa"><button data-ms="pdf" data-id="${esc(m.id)}"><i class="ic ic-doc"></i>PDF</button>${m.tp&&m.tp.html?`<button data-ms="tpp" data-id="${esc(m.id)}"><i class="ic ic-print"></i>Trainingsplan</button>`:''}<button data-ms="open" data-id="${esc(m.id)}">Öffnen</button><button data-ms="share" data-id="${esc(m.id)}">Teilen</button>${MON&&!m.on?`<button data-ms="up" data-id="${esc(m.id)}">Hochladen</button>`:''}<button data-ms="del" data-id="${esc(m.id)}">Löschen</button></div></div>`).join('')}</div>`).join('');
  o.innerHTML=head+tools+`<div class="mslist">${grp||'<p class="read">Keine Person gefunden.</p>'}</div><div class="btns"><button id="ms-cmpb" data-ms="cmp" ${MSEL.size===2?'':'disabled'}>Ausgewählte vergleichen (Retest)</button></div><div id="ms-act"></div>`;
  if(keepFocus){const i=$('ms-q');i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
 msList();
@@ -1746,10 +1749,10 @@ const lvE=s=>esc(String(s??''));
 const lvMS=t=>{t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const lvNum=v=>{const x=parseFloat(String(v??'').replace(',','.'));return Number.isFinite(x)?x:NaN};
 function lvBeep(f){if(!LV.snd)return;try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();const o=ACX.createOscillator(),g=ACX.createGain();o.frequency.value=f||880;g.gain.setValueAtTime(.0001,ACX.currentTime);g.gain.exponentialRampToValueAtTime(.25,ACX.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ACX.currentTime+.3);o.connect(g).connect(ACX.destination);o.start();o.stop(ACX.currentTime+.35)}catch(e){}}
-function lvOpen(id){LV.id=id;LV.k=T[id].k;LV.step=0;LV.t=0;LV.run=false;LV.beeped={};LV.stage=-1;LV.laps=0;LV.abort='';LV.m=null;LV.rows=null;LV.tp=null;LV.tpEd=false;
+function lvOpen(id){LV.id=id;LV.k=T[id].k;LV.step=0;LV.t=0;LV.run=false;LV.beeped={};LV.stage=-1;LV.laps=0;LV.abort='';LV.m=null;LV.rows=null;LV.tp=null;LV.tpEd=false;if(!LV.keep){LV.P=null;LV.R=null}LV.keep=0;
  let ov=$('lv');if(!ov){ov=document.createElement('div');ov.id='lv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov)}
  ov.hidden=false;document.documentElement.classList.add('lvon');lvRender();try{gc&&gc('funktion/live-'+id)}catch(e){}}
-function lvClose(){cancelAnimationFrame(LV.raf);LV.run=false;const ov=$('lv');if(ov){ov.hidden=true;ov.innerHTML=''}document.documentElement.classList.remove('lvon');try{releaseWake()}catch(e){}}
+function lvClose(){try{if(LV.step>0&&LV.step<3&&!LV.m){if(LV.step===2)lvGrab3();localStorage.setItem('lv-draft',JSON.stringify({id:LV.id,ts:Date.now(),step:LV.step,P:LV.P,R:LV.R,rows:LV.rows,laps:LV.laps,t:LV.t,ort:LV.ort,unit:LV.unit,aw:LV.aw,pw0:LV.pw0,pwd:LV.pwd,cv0:LV.cv0,lx0:LV.lx0,lxd:LV.lxd,rest:LV.rest,ghf:LV.ghf,cr1:LV.cr1,fa1:LV.fa1,note:LV.note}))}else if(LV.m)localStorage.removeItem('lv-draft')}catch(e){}cancelAnimationFrame(LV.raf);LV.run=false;const ov=$('lv');if(ov){ov.hidden=true;ov.innerHTML=''}document.documentElement.classList.remove('lvon');try{releaseWake()}catch(e){}}
 let LVWL=null;async function lvWake(){try{if('wakeLock' in navigator)LVWL=await navigator.wakeLock.request('screen')}catch(e){}}
 function releaseWake(){try{LVWL&&LVWL.release();LVWL=null}catch(e){}}
 const LVST=['Person','Vor dem Test','Durchführung','Ergebnis'];
@@ -1761,11 +1764,12 @@ function lvRender(){const ov=$('lv');ov.innerHTML=`<div class="lvbox">${lvHead()
 function lvSel(n,l,opts,v){return `<label>${l}<select id="lv-${n}">${opts.map(([a,b])=>`<option value="${a}"${String(v)===String(a)?' selected':''}>${b}</option>`).join('')}</select></label>`}
 function lvIn(n,l,v,u,type){return `<label>${l}${u?` (${u})`:''}<input id="lv-${n}" ${type==='text'?'maxlength="60" autocomplete="off"':'type="number" inputmode="decimal" step="any"'} value="${lvE(v??'')}"></label>`}
 function lvTab(n){const e=$(LV.k+'-'+n);return e?e.value:''}
-function lvP1(){const k=LV.k,t=T[LV.id],P=LV.P||{};const g=n=>P[n]!=null?P[n]:lvTab(n);let tl='';try{tl=localStorage.getItem('ms-tl')||''}catch(e){}
+function lvDraft(){try{const d=JSON.parse(localStorage.getItem('lv-draft')||'null');if(d&&d.id===LV.id&&Date.now()-d.ts<12*3600e3)return d}catch(e){}return null}
+function lvP1(){const k=LV.k,t=T[LV.id],P=LV.P||{};const dr=!LV.P&&lvDraft();const g=n=>P[n]!=null?P[n]:lvTab(n);let tl='';try{tl=localStorage.getItem('ms-tl')||''}catch(e){}
  const per=[...new Set(msAll().map(m=>m.p).filter(Boolean))];
  const extra=t.inputs.filter(([n,,u])=>u==='sel'&&!['sex'].includes(n)).map(([n,l,,o])=>lvSel(n,l,o,g(n))).join('');
  const has=n=>t.inputs.some(x=>x[0]===n)||n==='age'||n==='kg';
- return `<p class="read">Daten der Person eingeben oder übernehmen. Alles bleibt nur auf diesem Gerät gespeichert.</p>
+ return `${dr?`<div class="flag vor lvdr"><b>Angefangener Test: ${lvE((dr.P||{}).p||'ohne Name')}, ${new Date(dr.ts).toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})} Uhr</b><span class="btns"><button class="main" data-lvres>Fortsetzen</button><button data-lvdisc>Verwerfen</button></span></div>`:''}<p class="read">Daten der Person eingeben oder übernehmen. Alles bleibt nur auf diesem Gerät gespeichert.</p>
  <div class="btns lvsrc"><button data-lvsrc="tab"><i class="ic ic-save"></i>Aus dem Test übernehmen</button>${$('w-age')&&$('w-age').value?'<button data-lvsrc="wahl">Aus der Testauswahl übernehmen</button>':''}${per.length?`<label class="lvprev">Frühere Messung<select id="lv-prev"><option value="">– wählen –</option>${per.map(p=>`<option>${lvE(p)}</option>`).join('')}</select></label>`:''}</div>
  <div class="grid lvgrid">${lvIn('p','Vor- und Nachname',P.p||'',null,'text')}<label>Datum<input id="lv-d" type="date" value="${P.d||msNow()}"></label>${lvIn('tl','Testleitung',P.tl||tl,null,'text')}
  ${lvSel('sex','Geschlecht',[['w','Frau'],['m','Mann']],g('sex')||'w')}${lvIn('age','Alter',g('age'),'Jahre')}${has('cm')?lvIn('cm','Grösse',g('cm'),'cm'):''}${lvIn('kg','Gewicht',g('kg'),'kg')}${extra}</div>
@@ -1847,7 +1851,7 @@ function lvP4(){lvApply();const k=LV.k,P=LV.P||{};const c=msCap(k);
  const S=LV.m.snap;
  return `<div class="lvres"><small>Ergebnis · ${lvE(P.p||'')} · ${msDate(LV.m.d)}</small><div class="big">${lvE(S.big)}</div>${S.rows.length?`<div class="lvkv">${S.rows.map(([a,b])=>`<div><span>${lvE(a)}</span><b>${lvE(b)}</b></div>`).join('')}</div>`:''}
  ${S.cat||S.catNote?`<h4>Einordnung</h4>${S.cat?`<p><b>${lvE(S.cat)}</b></p>`:''}<p class="note">${lvE(S.catNote)}</p>`:''}
- ${S.plan.length?`<h4>Trainingsempfehlung</h4>${S.lvl?`<p class="note">${lvE(S.lvl)}</p>`:''}<ul>${S.plan.map(x=>`<li>${lvE(x)}</li>`).join('')}</ul>`:''}</div>
+ ${S.plan.length?`<details class="fold lvkurz"><summary>Kurzempfehlung aus dem Test</summary>${S.lvl?`<p class="note">${lvE(S.lvl)}</p>`:''}<ul>${S.plan.map(x=>`<li>${lvE(x)}</li>`).join('')}</ul></details>`:''}</div>
  <p class="fb ok" id="lv-saved">✓ Gespeichert unter «Meine Messungen»</p>
  ${tpHTML()}
  <div class="btns lvout"><button class="main" data-lvprint><i class="ic ic-print"></i>Ergebnis + Trainingsplan drucken</button><button data-tpprint><i class="ic ic-print"></i>Nur Trainingsplan drucken</button><button data-lvpdf><i class="ic ic-doc"></i>Messprotokoll als PDF</button><button data-lvnew>Neuer Test</button><button data-lvx>Schliessen</button></div>
@@ -1871,7 +1875,7 @@ function lvReport(m){const S=m.snap,E=lvE;const pv=msPrev(m);
  ${S.tr&&S.tr.length?`<section><h2>Messwerte</h2><table><thead><tr>${S.th.map(h=>`<th>${E(h)}</th>`).join('')}</tr></thead><tbody>${S.tr.map(r=>`<tr>${r.map(c=>`<td>${E(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`:''}
  <section><h2>Ergebnis</h2><div class="big">${E(S.big)}</div>${S.rows.length?`<div class="kv">${S.rows.map(([a,b])=>`<div><span>${E(a)}</span><b>${E(b)}</b></div>`).join('')}</div>`:''}</section>
  ${S.cat||S.catNote?`<section><h2>Einordnung</h2>${S.cat?`<p><b>${E(S.cat)}</b></p>`:''}<p class="note">${E(S.catNote)}</p></section>`:''}
- ${S.plan.length?`<section><h2>Trainingsempfehlung</h2>${S.lvl?`<p class="note">${E(S.lvl)}</p>`:''}<ul>${S.plan.map(x=>`<li>${E(x)}</li>`).join('')}</ul></section>`:''}
+ ${S.plan.length&&!(($('tp-plan')&&$('tp-plan').innerHTML)||(m.tp&&m.tp.html))?`<section><h2>Trainingsempfehlung</h2>${S.lvl?`<p class="note">${E(S.lvl)}</p>`:''}<ul>${S.plan.map(x=>`<li>${E(x)}</li>`).join('')}</ul></section>`:''}
  ${pv?`<section><h2>Vergleich mit Vortest vom ${E(msDate(pv.d))}</h2><table><thead><tr><th>Kennwert</th><th>${E(msDate(pv.d))}</th><th>${E(msDate(m.d))}</th><th>Veränderung</th></tr></thead><tbody>${msCmpRows(pv,m).map(r=>`<tr>${r.map(c=>`<td>${E(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`:''}
  ${m.n?`<section><h2>Bemerkungen</h2><p>${E(m.n)}</p></section>`:''}
  ${S.grenz?`<section><h2>Grenzen des Tests</h2><p class="note">${E(S.grenz)}</p></section>`:''}
@@ -1993,7 +1997,7 @@ function tpPrintHTML(m,only){const el=$('tp-plan');const plan=el?el.innerHTML:(m
 function tpPrint(m){const html=tpPrintHTML(m);let fr=$('lv-pf');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='lv-pf';fr.setAttribute('aria-hidden','true');fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';document.body.appendChild(fr);const d=fr.contentWindow.document;d.open();d.write(html);d.close();setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();setTimeout(()=>w.print(),300)}}},250)}
 
 /* ---- Ereignisse ---- */
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-live],[data-lvx],[data-lvgo],[data-lvsrc],[data-lvrun],[data-lvnext],[data-lvsnd],[data-lvlap],[data-lvab],[data-lvprint],[data-tpprint],[data-lvpdf],[data-lvnew]');if(!b)return;const d=b.dataset;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-live],[data-lvx],[data-lvgo],[data-lvsrc],[data-lvrun],[data-lvnext],[data-lvsnd],[data-lvlap],[data-lvab],[data-lvprint],[data-tpprint],[data-lvpdf],[data-lvnew],[data-lvres],[data-lvdisc]');if(!b)return;const d=b.dataset;
  if(d.live){if(d.from==='wahl'){takeWahl(d.live);setTimeout(()=>lvOpen(d.live),180)}else lvOpen(d.live);return}
  if(d.lvx!=null){if(LV.step===2&&LV.t>0&&!LV.m&&!b.dataset.sure){b.dataset.sure=1;b.classList.add('warnb');b.setAttribute('aria-label','Wirklich schliessen? Nochmals tippen');if(b.tagName==='BUTTON'&&!b.classList.contains('lvx'))b.textContent='Wirklich schliessen?';return}lvClose();return}
  if(d.lvsrc){if(d.lvsrc==='wahl'){const g=x=>{const e=$('w-'+x);return e?e.value:''};const P=lvGrab1();['sex','age','kg','cm'].forEach(n=>{if(g(n))P[n]=g(n)});LV.R=Object.assign(LV.R||{},{med:g('med')||(LV.R||{}).med})}else{const P=lvGrab1();T[LV.id].inputs.forEach(([n])=>{const v=lvTab(n);if(v!=='')P[n]=v});const mv=lvTab('med');if(mv)LV.R=Object.assign(LV.R||{},{med:mv})}lvRender();return}
@@ -2009,10 +2013,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-live
  if(d.lvsnd!=null){LV.snd=!LV.snd;b.setAttribute('aria-pressed',LV.snd);b.querySelector('.ic').className='ic '+(LV.snd?'ic-bell':'ic-belloff');return}
  if(d.lvlap){if(LV.id==='gehtest'){LV.laps=Math.max(0,LV.laps+ +d.lvlap);$('lv-laps').textContent=LV.laps;$('lv-dist').textContent=LV.laps*60;if(+d.lvlap>0&&navigator.vibrate)navigator.vibrate(30)}return}
  if(d.lvab!=null){const r=prompt('Grund für den Abbruch (z. B. Brustschmerz, Schwindel, Ausbelastung):',LV.abort||'');if(r==null)return;LV.abort=r.trim()||'ohne Angabe';LV.run=false;lvRunBtn();lvGrab3();LV.step=3;lvRender();return}
+ if(e.target.closest('[data-lvres]')){const dr=lvDraft();if(dr){Object.assign(LV,dr);LV.run=false;localStorage.removeItem('lv-draft');lvRender()}return}
+ if(e.target.closest('[data-lvdisc]')){localStorage.removeItem('lv-draft');lvRender();return}
  if(d.lvprint!=null){if(LV.m)lvPrint(LV.m);return}
  if(e.target.closest('[data-tpprint]')){if(LV.m)tpPrint(LV.m);return}
  if(d.lvpdf!=null){if(!LV.m)return;const o=b.innerHTML;b.disabled=true;b.textContent='PDF wird erstellt …';let ok=false;try{ok=await msPDF(LV.m)}catch(x){}b.disabled=false;b.innerHTML=o;if(!ok)$('lv-saved').textContent='PDF konnte nicht erstellt werden.';return}
- if(d.lvnew!=null){const id=LV.id;LV.P=null;LV.R=null;LV.rows=null;['aw','pw0','pwd','cv0','lx0','lxd','rest','ghf','cr1','fa1','note'].forEach(n=>delete LV[n]);lvOpen(id);return}});
+ if(d.lvnew!=null){const id=LV.id;LV.P=null;LV.R=null;LV.rows=null;LV.keep=0;['aw','pw0','pwd','cv0','lx0','lxd','rest','ghf','cr1','fa1','note'].forEach(n=>delete LV[n]);lvOpen(id);return}});
 document.addEventListener('change',e=>{const t=e.target;if(!$('lv')||$('lv').hidden)return;
  if(t.id==='lv-prev'&&t.value){const L=msAll().filter(m=>m.p===t.value).sort((a,b)=>(b.d||'').localeCompare(a.d||''));const P=lvGrab1();P.p=t.value;const m=L.find(x=>x.t===LV.id)||L[0];if(m){Object.entries(m.v||{}).forEach(([id,v])=>{const n=id.replace(/^[a-z]-/,'');if(v!==''&&!['w','h5','h6','laps','rest'].includes(n))P[n]=v});if(m.tl)P.tl=m.tl}lvRender();return}
  if(['lv-pw0','lv-pwd','lv-cv0','lv-lx0','lv-lxd'].includes(t.id)){lvGrab3();LV.rows=null;lvRender();return}
