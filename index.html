@@ -601,6 +601,12 @@ html:not([data-role=coach]) .g-coach{display:inline-flex}.g-coach{display:none}h
 .tq .chips span{background:none!important;padding:0!important;color:var(--sub)!important;font-weight:600;font-size:14px;border-radius:0}
 .tq .chips span+span::before{content:'\b7';margin:0 7px;color:var(--sub)}
 .tq .tbtn button:not(.main){border:0!important;background:none!important;box-shadow:none!important;min-height:0;padding:4px 0!important;font-weight:700;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;width:auto!important;align-self:center}
+
+@media (max-width:700px){.stepper{gap:4px;padding:8px 0}.stepper li.done,.stepper li.half{border-color:transparent}.stepper li{flex:0 0 auto;font-size:0;padding:4px;gap:0;min-height:0;border-color:transparent}.stepper li span{font-size:12px;width:28px;height:28px}.stepper li.done+li:not(.done),.stepper li:first-child:not(.done){font-size:13px;padding:4px 12px 4px 4px;gap:7px;border-color:var(--ink);color:var(--ink)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.grid>label:has(select){grid-column:1/-1}}
+.help>summary{list-style:none;width:30px;height:30px;min-height:0!important;padding:0!important;border-radius:50%;border:1.5px solid var(--line)!important;font-size:0!important;display:grid!important;place-items:center;cursor:pointer;background:none!important}
+.help>summary::-webkit-details-marker{display:none}.help>summary::before{content:'?';font-size:15px;font-weight:700;color:var(--sub)}
+.help[open]>summary{border-color:var(--ink)!important}.help[open]>summary::before{content:'\00d7';color:var(--ink)}
 </style>
 </head>
 <body>
@@ -627,7 +633,7 @@ html:not([data-role=coach]) .g-coach{display:inline-flex}.g-coach{display:none}h
 <p class="stk">Willkommen bei</p><h2 class="stt">Oxivo</h2>
 <p class="sts st-def">Lernen, rechnen, anwenden.</p><p class="sts st-coach">Testen, auswerten, Plan mitgeben.</p><p class="sts st-doz">Unterrichten, üben, auswerten.</p>
 <div class="stg st-def"><a class="stc" href="#wahl"><b>Test auswählen</b><span>Person erfassen, passenden Test finden</span></a><a class="stc" href="#astrand"><b>Übungsfall rechnen</b><span>Mit Åstrand starten, Werte selbst rechnen</span></a><a class="stc" href="#auftrag"><b>Auftrag lösen</b><span>Fall lösen und online abgeben</span></a></div>
-<div class="stg st-coach"><a class="stc" href="#wahl"><b>Person testen</b><span>Erfassen, Test wählen, live durchführen</span></a><a class="stc" href="#" data-stms><b>Meine Messungen</b><span>Kunden, Verlauf und fällige Retests</span></a><a class="stc" href="#gehtest"><b>6-Min-Gehtest</b><span>Schneller Test ohne Geräte</span></a></div>
+<div class="stg st-coach"><a class="stc" href="#wahl"><b>Person testen</b><span>Erfassen, Test wählen, live durchführen</span></a><a class="stc" href="#" data-stms><b>Kunden</b><span>Verlauf und fällige Retests</span></a><a class="stc" href="#gehtest"><b>6-Min-Gehtest</b><span>Schneller Test ohne Geräte</span></a></div>
 <div class="stg st-doz"><a class="stc" href="#wahl"><b>Testauswahl</b><span>Fälle zeigen und Tests vorführen</span></a><a class="stc" href="#auftrag"><b>Aufträge</b><span>Übungsfälle an die Klasse verteilen</span></a><a class="stc" href="#kontrolle"><b>Kontrolle</b><span>Abgaben der Klasse auswerten</span></a></div>
 <p class="sth">Oder oben einen Test wählen · <button class="stin" onclick="window.oxIntro&&window.oxIntro()">Einführung ansehen</button></p>
 </section>
