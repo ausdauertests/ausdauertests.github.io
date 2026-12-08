@@ -399,7 +399,7 @@ html:not([data-role=coach]):not([data-role=doz]) .st-def{display:block}html:not(
 @media(max-width:760px){.stg{grid-template-columns:1fr;gap:8px}.sthero{height:96px}.stlg{width:68px;height:68px;margin:-34px 0 0 -34px}.sts{margin-bottom:18px;font-size:16px}}
 @media (prefers-reduced-motion:reduce){.stekg polyline{animation:none;stroke-dashoffset:0}}
 html[data-tab=start] main{min-height:0}html[data-tab=start] footer{margin-top:max(80px,calc(100vh - 560px))}
-footer .lg,footer .ver,footer>p:not(.fbrow){font-size:11px!important;color:#9a9a96!important}footer .lg button{font-size:11px!important;color:#9a9a96!important}footer{opacity:.95}
+footer .lg,footer .ver,footer>p:not(.fbrow){font-size:11px!important;color:#6b6b67!important}footer .lg button{font-size:11px!important;color:#6b6b67!important}html[data-theme=dark] footer .lg button{color:#a8a8a3!important}footer{opacity:.95}
 footer .fbrow{margin:0 0 14px}footer>p:not(.fbrow),footer .lg,footer .ver{font-size:12px!important;line-height:1.5}footer .lg button{font-size:12px!important}#helpbtn{background:var(--bg)!important;color:var(--ink)!important;border:1.5px solid var(--ink)!important;box-shadow:0 4px 14px rgb(0 0 0/.12)!important}#helpbtn:hover{background:var(--ink)!important;color:var(--bg)!important}.hp-coach,.hp-doz{display:none}html[data-role=coach] .hp-learn,html[data-role=doz] .hp-learn{display:none}html[data-role=coach] .hp-coach,html[data-role=doz] .hp-doz{display:block}.fbbtn.fbmain{background:var(--ink);color:var(--bg);min-height:50px;padding:0 20px;font-size:16px}.fbbtn.fbmain:hover{opacity:.88}.abl{margin:4px 0 14px}.abl h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin:0 0 8px}.abls{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:1100px){.abls{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}}.abls li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;margin:0}.abls li>span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;display:grid;place-items:center}.abls p{margin:0;font-size:14px;line-height:1.45}
 @media(max-width:760px){.abls{grid-template-columns:1fr;gap:0;position:relative}.abls li{background:none;border:0;border-radius:0;padding:6px 0;position:relative}.abls li:not(:last-child)::after{content:"";position:absolute;left:12px;top:34px;bottom:-6px;width:2px;background:var(--line)}}
 .gate.gate2{border:1px solid var(--line);border-left:5px solid #e8962b;background:var(--card)}.gate2>summary{flex-wrap:nowrap!important;gap:10px!important}.gate2>summary::before{display:none!important}.g2i{flex:none;width:28px;height:28px;border-radius:50%;background:#e8962b;color:#fff;font-weight:800;display:grid;place-items:center}.g2t{display:flex;flex-direction:column;min-width:0;flex:1}.g2t .sum{font-weight:400;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g2tag{flex:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;background:#e8962b22;color:#8a5200;padding:4px 10px;border-radius:999px}html[data-theme=dark] .g2tag{color:#f3c07a}.gate2[open] .g2tag{display:none}.gate2 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.gate2 .opts legend{grid-column:1/-1}
@@ -652,6 +652,51 @@ html:not([data-role=coach]) .g-coach{display:inline-flex}.g-coach{display:none}h
 .mdp .mdset #mdoff>*{flex:none}
 .mdp .mdset #mdoff button,.mdp .mdset #mdoff .btnl{min-height:36px;padding:0 12px;font-size:13px}
 html[data-role=doz] .md-lern{display:none!important}
+.lvact{display:grid;gap:10px;margin:14px 0 6px}
+.lvact button{display:flex;align-items:center;gap:14px;text-align:left;justify-content:flex-start;min-height:64px;padding:10px 18px;border-radius:14px;width:100%}
+.lvact button .ic{width:22px;height:22px;flex:none}
+.lvact button span{display:flex;flex-direction:column;gap:2px}
+.lvact button b{font-size:17px}
+.lvact button small{font-weight:400;font-size:13px;opacity:.75}
+.lvact .lvsec{background:var(--bg);border:1.5px solid var(--ink);color:var(--ink)}
+@media (min-width:760px){.lvact{grid-template-columns:1fr 1fr}}
+h4.lvoh{margin:18px 2px 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+.lvlist{display:block}
+.lvlist>button{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 16px;margin:0;border:0;border-radius:0;background:none;color:var(--ink);font:700 15px DM Sans,Arial,sans-serif;text-align:left;justify-content:flex-start;cursor:pointer}
+.lvlist>button+button{border-top:1px solid var(--line)}
+.lvlist>button:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.lvlist>button::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(-45deg)}
+.lvout{margin-top:18px}
+.tgrp>.brset{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;margin:0!important;padding:11px 14px!important}
+.tgrp>.brset>summary{list-style:none;gap:12px}.tgrp>.brset>summary::-webkit-details-marker{display:none}.tgrp>.brset>summary::before{display:none!important}
+.lvout{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}.lvout button{width:100%;min-height:50px}
+.prhero{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:14px;padding:16px 18px;margin:12px 0;background:var(--card)}
+@media (min-width:760px){.prhero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.prhero small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);font-weight:700}
+.prbig{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0}
+.prbig b{font-size:30px;letter-spacing:-.5px}
+.prhero p{margin:6px 0 0;font-size:15px;line-height:1.45}
+.prrt{display:flex;align-items:center;gap:8px;font-size:14px!important;color:var(--sub)}
+.prrt.due{color:#b35c00}.prfacts{margin:6px 0 0;color:var(--sub);font-size:14px}
+.prhr svg{width:100%;height:auto;max-height:150px}
+.stdue{display:flex;align-items:center;gap:12px;margin:16px auto 0;max-width:900px;width:100%;padding:12px 16px;border:1px solid var(--line);border-left:4px solid #e8962b;border-radius:12px;background:var(--card);color:var(--ink);font:15px DM Sans,Arial,sans-serif;text-align:left;cursor:pointer}
+.stdue[hidden]{display:none}.stdue em{margin-left:auto;font-style:normal;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+html[data-role=stud] .stdue,html[data-role=doz] .stdue{display:none}
+.tcsh{margin:28px 0 10px;font-size:20px}
+.tcf{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.tcf button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px DM Sans,Arial,sans-serif;cursor:pointer}
+.tcf button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.tcc{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;position:relative}
+.tcc[hidden]{display:none}
+.tcc:hover{border-color:var(--ink)}
+.tcc b{font-size:17px}
+.tcc small{font-size:13px;color:var(--sub);line-height:1.4}
+.tcm{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:600}
+.tcm>span{display:inline-flex;align-items:center;gap:5px}
+.tcm .ic{width:14px;height:14px}
+.tcb{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#2f9e5a22;color:#155e32}
+.tcb.mx{background:#d6454522;color:#8f2424}html[data-theme=dark] footer .lg,html[data-theme=dark] footer .ver,html[data-theme=dark] footer>p:not(.fbrow){color:#a8a8a3!important}html[data-theme=dark] .tcb{color:#8fd4a8}html[data-theme=dark] .tcb.mx{color:#f2a0a0}
 </style>
 </head>
 <body>
@@ -680,6 +725,7 @@ html[data-role=doz] .md-lern{display:none!important}
 <div class="stg st-def"><a class="stc" href="#wahl"><b>Test auswählen</b><span>Person erfassen, passenden Test finden</span></a><a class="stc" href="#astrand"><b>Übungsfall rechnen</b><span>Mit Åstrand starten, Werte selbst rechnen</span></a><a class="stc" href="#auftrag"><b>Auftrag lösen</b><span>Fall lösen und online abgeben</span></a></div>
 <div class="stg st-coach"><a class="stc" href="#wahl"><b>Person testen</b><span>Erfassen, Test wählen, live durchführen</span></a><a class="stc" href="#" data-stms><b>Kunden</b><span>Verlauf und fällige Retests</span></a><a class="stc" href="#gehtest"><b>6-Min-Gehtest</b><span>Schneller Test ohne Geräte</span></a></div>
 <div class="stg st-doz"><a class="stc" href="#wahl"><b>Testauswahl</b><span>Fälle zeigen und Tests vorführen</span></a><a class="stc" href="#auftrag"><b>Aufträge</b><span>Übungsfälle an die Klasse verteilen</span></a><a class="stc" href="#kontrolle"><b>Kontrolle</b><span>Abgaben der Klasse auswerten</span></a></div>
+<button class="stdue" id="stdue" data-stms hidden></button>
 <p class="sth">Oder oben einen Test wählen · <button class="stin" onclick="window.oxIntro&&window.oxIntro()">Einführung ansehen</button></p>
 </section>
 <main id="main"></main><script>
@@ -1149,7 +1195,18 @@ function buildWahl(){const sel=(id,l,o,v)=>`<label>${l}<select id="w-${id}">${o.
  <div class="wsec wsec4"><fieldset class="opts wmat"><legend>Vorhanden <small style="font-weight:400;text-transform:none;letter-spacing:0">(ankreuzen, was du hast – leer = alles)</small></legend>
  ${[['velo','Velo-Ergometer'],['band','Laufband'],['bahn','400-m-Bahn'],['gang','30-m-Gang'],['lak','Laktatmessgerät'],['hfm','HF-Messung (Brustgurt)']].map(([v,x])=>`<label class="opt"><input type="checkbox" id="w-${v}"><span>${x}</span></label>`).join('')}</fieldset></div>
  <div class="btns"><button class="main" id="w-go">Auswerten</button><button id="w-rnd"><i class="ic ic-shuffle"></i>Zufällige Person</button></div></div>
- <div id="w-out"></div></div></section>`)}
+ <div id="w-out"></div>
+ <h3 class="tcsh">Oder direkt einen Test wählen</h3><div class="tcf" role="group" aria-label="Filter">${[['all','Alle'],['nodev','Ohne Velo/Labor'],['sub','Submaximal'],['max','Maximal'],['beg','Für Einsteiger']].map(([k,l],i)=>`<button data-tcf="${k}" class="${i?'':'on'}" aria-pressed="${i?'false':'true'}">${l}</button>`).join('')}</div>
+ <div class="tcg">${TCARD.map(c=>`<a class="tcc" href="#${c.id}" data-tags="${c.tags}"><span class="tcb ${c.tags.includes('max')?'mx':''}">${c.tags.includes('max')?'maximal':'submaximal'}</span><b>${c.t}</b><span class="tcm"><span><i class="ic ic-timer"></i>${c.dur}</span><span>${c.dev}</span></span><small>${c.for}</small></a>`).join('')}</div>
+ </div></section>`)}
+const TCARD=[{id:'astrand',t:'Åstrand-Ryhming',dur:'ca. 10 min',dev:'Velo-Ergometer',for:'Einsteiger bis Fortgeschrittene · schätzt VO₂max',tags:'sub beg'},
+{id:'pwc',t:'PWC-Test',dur:'ca. 12–15 min',dev:'Velo-Ergometer',for:'Alle Niveaus · Leistung in Watt und W/kg',tags:'sub beg'},
+{id:'gehtest',t:'6-Minuten-Gehtest',dur:'6 min',dev:'30-m-Gang',for:'Ältere, Reha, sehr Untrainierte',tags:'sub beg nodev'},
+{id:'ukk',t:'UKK-Walkingtest',dur:'ca. 15–25 min',dev:'2-km-Strecke, Pulsgurt',for:'Gesunde Einsteiger 20–65 Jahre',tags:'sub beg nodev'},
+{id:'cooper',t:'Cooper-Test',dur:'12 min',dev:'400-m-Bahn',for:'Gesunde, regelmässig Aktive',tags:'max nodev'},
+{id:'conconi',t:'Conconi-Test',dur:'ca. 20–25 min',dev:'Bahn oder Laufband, Pulsgurt',for:'Trainierte Läufer/innen · Schwelle',tags:'max'},
+{id:'laktat',t:'Laktatstufentest',dur:'ca. 30–45 min',dev:'Velo/Laufband, Laktatmessgerät',for:'Ambitionierte und Leistungssport',tags:'max'}];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tcf]');if(!b)return;const k=b.dataset.tcf;document.querySelectorAll('[data-tcf]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});document.querySelectorAll('.tcc').forEach(c=>c.hidden=k!=='all'&&!c.dataset.tags.split(' ').includes(k))});
 const WT=[['astrand','Åstrand-Ryhming'],['pwc','PWC'],['conconi','Conconi'],['gehtest','6-Minuten-Gehtest'],['laktat','Laktatstufentest'],['ukk','UKK-Walkingtest'],['cooper','Cooper-Test']];
 function wahl(){const MT=['velo','band','bahn','gang','lak','hfm'],anyM=MT.some(x=>$('w-'+x)&&$('w-'+x).checked);const g=id=>$('w-'+id).value,h=id=>!anyM||$('w-'+id).checked,n=id=>{const v=parseFloat(g(id));return isFinite(v)?v:null};
  const SP=$('w-sport').value,runS=['lauf','tri','ball','lang'].includes(SP),bikeS=['rad','tri'].includes(SP),noSpec=['schwimm','rud','lang'].includes(SP);const age=n('age'),cm=n('cm'),kg=n('kg'),sys=n('sys'),dia=n('dia'),hr=n('hr'),act=g('act'),sport=g('sport'),dis=g('dis'),sym=g('sym'),ortho=g('ortho'),m=g('med'),ziel=g('ziel'),zw=g('zweck'),S=SIT[m]||SIT.none;
@@ -1264,7 +1321,7 @@ function exSt(k,typ,x){const bar=$(k+'-exbar'),st=$(k+'-exst');if(!bar||!st)retu
 function build(){
  $('main').innerHTML=Object.entries(T).map(([id,t])=>{const U=new Set();CUR=U;UV[t.k]=U;return `
  <section class="view" id="v-${id}">
-  <ol class="stepper" id="${t.k}-stp">${STEPS.map((x,i)=>`<li data-go="${t.k}-s${i}" id="${t.k}-st${i}"><span>${i}</span>${x}</li>`).join('')}</ol>
+  <ol class="stepper" id="${t.k}-stp" tabindex="0" aria-label="Schritte">${STEPS.map((x,i)=>`<li data-go="${t.k}-s${i}" id="${t.k}-st${i}"><span>${i}</span>${x}</li>`).join('')}</ol>
   <div class="hero"><video src="media/${id}${MV}.mp4" poster="media/${id}.jpg" style="object-position:${({gehtest:"62% 72%",ukk:"62% 72%",laktat:"70% 55%",conconi:"20% 12%",cooper:"20% 12%"})[id]||"72% 14%"}" muted loop playsinline preload="metadata" aria-hidden="true"></video><div class="herot"><small>${['astrand','pwc','conconi','laktat','gehtest','cooper','ukk'].indexOf(id)>=0?'TEST '+(['astrand','pwc','conconi','laktat','gehtest','cooper','ukk'].indexOf(id)+1):''}</small><b>${t.title}</b></div></div>
   <div class="tq" id="${t.k}-s0"><div class="tqt"><h2>${t.title}</h2><div class="chips">${t.chips.map(c=>`<span>${tip(c,U)}</span>`).join('')}</div></div>
    <div class="tbtn"><button class="main lvstart" data-live="${id}"><i class="ic ic-play"></i>Test mit Person durchführen</button><button data-dl="${id}"><i class="ic ic-doc"></i>Protokoll (PDF, ${PDFS[id].p} S.)</button></div></div>
@@ -1727,6 +1784,9 @@ function mdOpen(o){const dr=$('mdrawer'),mb=$('menubtn');if(!dr)return;if(o&&!dr
  if(o){mdFill();setTimeout(()=>{const x=dr.querySelector('.mdx');if(x)x.focus()},50)}else{const br=$('mdbr');if(br)br.innerHTML='';mb.focus({preventScroll:true})}}
 
 let CUQ='';
+function stDue(){const b=$('stdue');if(!b)return;try{const td=msNow(),soon=addDays(td,7),P={};msAll().forEach(m=>{const k=(m.p||'').trim().toLowerCase();if(!k)return;if(!P[k]||(m.d||'')>(P[k].d||''))P[k]=m});const R=Object.values(P).map(retestOf).filter(Boolean),n=R.filter(r=>r<=soon).length,o=R.filter(r=>r<td).length;
+ b.hidden=!n;if(n)b.innerHTML=`<i class="ic ic-bell"></i><span><b>${n} ${n===1?'Retest':'Retests'}</b> ${o===n?'überfällig':o?`fällig (${o} überfällig)`:'in den nächsten 7 Tagen'}</span><em>Kunden ansehen</em>`}catch(e){b.hidden=true}}
+window.addEventListener('hashchange',()=>{if(!location.hash||location.hash==='#')stDue()});setTimeout(stDue,600);
 function cuList(){const o=$('cuout');if(!o)return;const M=msAll(),K=kdAll(),td=msNow(),P={};
  K.forEach(x=>{const k=x.n.trim().toLowerCase();P[k]=P[k]||{n:x.n.trim(),ms:[],kd:x}});M.forEach(m=>{const n=(m.p||'').trim();if(!n)return;const k=n.toLowerCase();P[k]=P[k]||{n,ms:[],kd:null};P[k].ms.push(m)});
  let L=Object.values(P);const c=$('cucount');if(c)c.textContent=L.length?` (${L.length})`:'';
@@ -2334,7 +2394,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,[da
   const m={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),c:Date.now(),p:pp,d:$(k+'-md').value||msNow(),tl,n:$(k+'-mn').value.trim(),...c};
   b.disabled=true;const old=b.innerHTML;b.textContent='Wird gespeichert …';const okL=await msSave(m,MON&&$(k+'-mo')&&$(k+'-mo').checked);
   let pdfOk=null;if(d.pdf){b.textContent='PDF wird erstellt …';try{pdfOk=await msPDF(m)}catch(x){pdfOk=false}}b.disabled=false;b.innerHTML=old;
-  const pv=msPrev(m);r.className='fb '+(okL?'ok':'no');r.innerHTML=(okL?`✓ Gespeichert unter «Meine Messungen»${m.on?' – auch online':''}.`:'Speichern auf diesem Gerät nicht möglich (Speicher voll oder privat surfen).')+(pdfOk===false?' Das PDF konnte nicht erstellt werden.':pdfOk?' Protokoll als PDF heruntergeladen.':'')+(pv?msCmpHTML(pv,m):'');return}
+  const pv=msPrev(m);r.className='fb '+(okL?'ok':'no');r.innerHTML=(okL?`✓ Gespeichert unter «Kunden»${m.on?' – auch online':''}.`:'Speichern auf diesem Gerät nicht möglich (Speicher voll oder privat surfen).')+(pdfOk===false?' Das PDF konnte nicht erstellt werden.':pdfOk?' Protokoll als PDF heruntergeladen.':'')+(pv?msCmpHTML(pv,m):'');return}
  if(d.ms){const id=d.id,L=msAll(),m=L.find(x=>x.id===id),out=$('ms-act');
   if(d.ms==='all'){const bx=$('msbox');mdOpen(true);bx.open=true;bx.scrollIntoView({block:'start'});return}
   if(d.ms==='exp'){const blob=new Blob([JSON.stringify({app:'ausdauertests',v:1,messungen:L},null,1)],{type:'application/json'});const fn='Messungen_'+msNow()+'.json';try{const dd=window.claude&&claude.use?await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),1500))]):null;if(dd){await dd.save({filename:fn,data:blob});return}}catch(x){}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();return}
@@ -2543,13 +2603,12 @@ function lvP4(){lvApply();const k=LV.k,P=LV.P||{};const c=msCap(k);
  ${pv?`<h4>Verlauf</h4>${tr}<p class="note">Vortest ${msDate(pv.d)}: ${lvE(cr[1])} → heute ${lvE(cr[2])}${cr[3]?' · <b>'+lvE(cr[3])+'</b>':''}${msVarWarn(pv,LV.m)?' · '+lvE(msVarWarn(pv,LV.m)):''}</p>`:''}
  ${rt?`<p class="lrrt"><i class="ic ic-bell"></i>Nächster Test empfohlen: <b>${msDate(rt)}</b> · gleiches Protokoll</p>`:''}
  ${S.plan.length?`<details class="fold lvkurz"><summary>Kurzempfehlung aus dem Test</summary>${S.lvl?`<p class="note">${lvE(S.lvl)}</p>`:''}<ul>${S.plan.map(x=>`<li>${lvE(x)}</li>`).join('')}</ul></details>`:''}</div>
- <p class="fb ok" id="lv-saved">✓ Gespeichert unter «Meine Messungen»</p>
- <div class="lvopt"><p class="lvoh">Ausdruck wählen</p><div class="lvog"><button class="lvob" data-lvprint><small>Option 1</small><b><i class="ic ic-print"></i>Bericht + Trainingsplan</b><span>Kompakter Bericht im Oxivo-Layout, 2 Seiten</span></button><button class="lvob" data-lvproto><small>Option 2</small><b><i class="ic ic-doc"></i>Testprotokoll ausgefüllt</b><span>Original-PDF des Tests mit Resultat, Messwerten und Logo</span></button></div></div>
-
- ${brHTML()}
- ${tpHTML()}
+ <p class="fb ok" id="lv-saved">✓ Gespeichert unter «Kunden»</p>
+ <div class="lvact"><button class="main lvpri" data-lvprint><i class="ic ic-print"></i><span><b>Bericht + Trainingsplan drucken</b><small>Kompakt im Oxivo-Layout, 2 Seiten</small></span></button><button class="lvsec" data-lvproto><i class="ic ic-doc"></i><span><b>Testprotokoll ausgefüllt</b><small>Original-PDF mit Resultat, Messwerten und Logo</small></span></button></div>
  <div class="tpphone" id="tp-phone" hidden></div>
- <div class="btns lvout"><button data-tpphone><i class="ic ic-ext"></i>Plan aufs Handy (QR)</button><button data-lvnew>Neuer Test</button><button data-lvx>Fertig</button></div><details class="lvmore"><summary>Weitere Ausgaben</summary><div class="btns"><button data-tpprint><i class="ic ic-print"></i>Nur Trainingsplan drucken</button><button data-lvics><i class="ic ic-bell"></i>Retest in Kalender</button><button data-lvpdf><i class="ic ic-doc"></i>Messprotokoll als PDF</button></div></details>
+ <h4 class="lvoh">Weitere Ausgaben</h4><div class="tgrp lvlist"><button data-tpphone><i class="ic ic-ext"></i><span>Plan aufs Handy (QR)</span></button><button data-tpprint><i class="ic ic-print"></i><span>Nur Trainingsplan drucken</span></button><button data-lvics><i class="ic ic-bell"></i><span>Retest in Kalender eintragen</span></button><button data-lvpdf><i class="ic ic-doc"></i><span>Messprotokoll als PDF</span></button></div>
+ <div class="tgrp lvfold"><details class="fold lvtp"><summary><span class="g2i gi-n" aria-hidden="true"><i class="ic ic-pen"></i></span><span class="g2t"><b>Trainingsplan anpassen</b><span class="sum">Ziel, Bewegungsform, Einheiten, Dauer</span></span></summary>${tpHTML()}</details>${brHTML()}</div>
+ <div class="btns lvout"><button data-lvnew>Neuer Test</button><button class="main" data-lvx>Fertig</button></div>
  <p class="note">Tipp: Im Druckdialog kannst du statt eines Druckers auch «Als PDF sichern» wählen.</p>`}
 /* ---- Druckbericht ---- */
 const OXZ=['#2f9e5a','#e8962b','#d64545'],OXZT={Z1:0,Z1L:0,Z2:1,WI:1,Z3:2},OXP=['#d64545','#e8962b','#c9b52a','#6aae3c','#2f9e5a'];
@@ -2739,8 +2798,9 @@ function profOpen(name){const L=msAll().filter(m=>(m.p||'–').trim()===name).so
  let ov=$('prof');if(!ov){ov=document.createElement('div');ov.id='prof';ov.className='lvov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov)}
  ov.hidden=false;document.documentElement.classList.add('lvon');ov.dataset.name=name;
  ov.innerHTML=`<div class="lvbox"><div class="lvtop"><div><small>Kundenprofil</small><b>${esc(name)}</b></div><button class="lvx" data-profx aria-label="Schliessen"><i class="ic ic-close"></i></button></div>
- <div class="tphd" style="margin:12px 0"><div><span>Geschlecht</span><b>${sex==='m'?'Mann':sex==='w'?'Frau':'–'}</b></div><div><span>Alter</span><b>${age?esc(age)+' Jahre':'–'}</b></div><div><span>Grösse / Gewicht</span><b>${cm?esc(cm)+' cm':'–'} · ${kg?esc(kg)+' kg':'–'}</b></div><div><span>Tests</span><b>${L.length} · letzter ${msDate(last.d)}</b></div><div><span>Nächster Retest</span><b>${rt?msDate(rt):'–'}</b></div></div>
- <div class="btns prnew"><label class="sitl" style="margin:0">Test<select id="prof-t">${opts}</select></label><button class="main" data-profnew><i class="ic ic-play"></i>Neuer Test mit ${esc(name)}</button>${rt?`<button data-profics><i class="ic ic-bell"></i>Retest in Kalender</button>`:''}<button data-profprint><i class="ic ic-print"></i>Verlauf drucken</button></div>
+ <p class="prfacts">${[sex==='m'?'Mann':sex==='w'?'Frau':'',age?esc(age)+' Jahre':'',cm?esc(cm)+' cm':'',kg?esc(kg)+' kg':'',L.length+' '+(L.length===1?'Test':'Tests')+' seit '+msDate(L[0].d)].filter(Boolean).join(' · ')}</p>
+ ${(()=>{const S=last.snap,tr=aTrend(last),pl=aPlain(last),td=new Date().toISOString().slice(0,10);return `<div class="prhero"><div class="prhl"><small>Letztes Ergebnis · ${esc(S.title)} · ${msDate(last.d)}</small><div class="prbig"><b${catCol(S)?` style="color:${catCol(S)}"`:''}>${esc(S.big)}</b>${S.cat?`<span class="lrf" style="border-color:${aTxt(S)};color:${aTxt(S)}">${esc(S.cat)}</span>`:''}</div>${pl?`<p>${esc(pl)}</p>`:''}${rt?`<p class="prrt${rt<=td?' due':''}"><i class="ic ic-bell"></i>${rt<=td?'Retest fällig seit':'Nächster Retest'} <b>${msDate(rt)}</b></p>`:''}</div>${tr?`<div class="prhr">${tr}</div>`:''}</div>`})()}
+ <div class="btns prnew"><label class="sitl" style="margin:0">Test<select id="prof-t">${opts}</select></label><button class="main" data-profnew><i class="ic ic-play"></i>Test starten</button>${rt?`<button data-profics><i class="ic ic-bell"></i>Retest in Kalender</button>`:''}<button data-profprint><i class="ic ic-print"></i>Verlauf drucken</button></div>
  ${prog?`<h4 class="prgh">Fortschritt</h4><div class="prg">${prog}</div>`:''}${blocks}<p class="note">Werte nur mit Tests derselben Variante vergleichen (z. B. Bahn mit Bahn). Alle Daten bleiben auf diesem Gerät.</p></div>`;ov.scrollTop=0}
 function profReport(name){const L=msAll().filter(m=>(m.p||'–').trim()===name).sort((a,b)=>(a.d||'').localeCompare(b.d||'')||a.c-b.c);if(!L.length)return '';const last=L[L.length-1],E=lvE,byT={};L.forEach(m=>(byT[m.t]=byT[m.t]||[]).push(m));
  const sec=Object.values(byT).map(ms=>{const z=ms[ms.length-1],tr=aTrend(z,1);return `<section><h2>${E(z.snap.title)} · ${ms.length} ${ms.length===1?'Test':'Tests'}</h2>${tr?`<div class="vg">${tr}<table class="cmp">`:'<table>'}<thead><tr><th>Datum</th><th>Ergebnis</th><th>Einstufung</th></tr></thead><tbody>${ms.slice().reverse().slice(0,6).map(m=>`<tr><td>${E(msDate(m.d))}</td><td><b>${E(m.snap.big)}</b></td><td>${E(m.snap.cat||'–')}</td></tr>`).join('')}</tbody></table>${tr?'</div>':''}</section>`}).join('');
@@ -3033,7 +3093,7 @@ window.addEventListener('hashchange',()=>{if(TR)stop()});
  b.onclick=async()=>{if(!app){info.hidden=!info.hidden;return}b.disabled=true;set('Speichere …');try{const r=await Promise.race([navigator.serviceWorker.ready,new Promise((_,j)=>setTimeout(()=>j(0),8000))]);(r.active||navigator.serviceWorker.controller).postMessage({type:'precache',urls:U})}catch(e){set('Nicht möglich – Seite neu laden');b.disabled=false}}})();
 </script>
 <script>document.addEventListener('click',e=>{const a=e.target.closest('[data-lang]');if(!a)return;e.preventDefault();const L=a.dataset.lang;try{localStorage.setItem('oxivo-lang',L)}catch(x){}location.href=a.getAttribute('href')+location.hash});</script>
-<script>(function(){var H=document.documentElement;function tab(){H.dataset.tab=(location.hash||'#').slice(1).split('?')[0]||'start';clamp()}function clamp(){document.querySelectorAll('.view .what,.view p.read').forEach(function(p){if(p.closest('.tinfo')||p.dataset.cl||p.textContent.length<(p.classList.contains('read')?150:170)||p.closest('details:not([open])')&&!p.offsetParent)return;p.dataset.cl=1;p.classList.add('clamp');var b=document.createElement('button');b.type='button';b.className='whatmore';b.textContent='Mehr lesen';b.onclick=function(){var o=p.classList.toggle('clamp');b.textContent=o?'Mehr lesen':'Weniger'};p.after(b)})}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-stms]');if(!b)return;e.preventDefault();var m=document.getElementById('menubtn');if(m)m.click();setTimeout(function(){var x=document.getElementById('msbox');if(x){x.open=true;x.scrollIntoView({block:'start'})}},250)});document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.brhome,.brand>svg');if(!t)return;history.pushState(null,'',location.pathname+location.search);dispatchEvent(new HashChangeEvent('hashchange'));scrollTo(0,0)});document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('brhome'))e.target.click()});addEventListener('hashchange',tab);addEventListener('load',function(){tab();setTimeout(clamp,500)});tab();try{var v=document.getElementById('oxver');if(v&&window.oxVER)v.textContent='Testversion '+window.oxVER}catch(e){}})();</script>
+<script>(function(){var H=document.documentElement;function tab(){H.dataset.tab=(location.hash||'#').slice(1).split('?')[0]||'start';clamp()}function clamp(){document.querySelectorAll('.view .what,.view p.read').forEach(function(p){if(p.closest('.tinfo')||p.dataset.cl||p.textContent.length<(p.classList.contains('read')?150:170)||p.closest('details:not([open])')&&!p.offsetParent)return;p.dataset.cl=1;p.classList.add('clamp');var b=document.createElement('button');b.type='button';b.className='whatmore';b.textContent='Mehr lesen';b.onclick=function(){var o=p.classList.toggle('clamp');b.textContent=o?'Mehr lesen':'Weniger'};p.after(b)})}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-stms]');if(!b)return;e.preventDefault();var m=document.getElementById('menubtn');if(m)m.click();setTimeout(function(){var x=document.getElementById('cubox')||document.getElementById('msbox');if(x){x.open=true;x.scrollIntoView({block:'start'})}},250)});document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.brhome,.brand>svg');if(!t)return;history.pushState(null,'',location.pathname+location.search);dispatchEvent(new HashChangeEvent('hashchange'));scrollTo(0,0)});document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('brhome'))e.target.click()});addEventListener('hashchange',tab);addEventListener('load',function(){tab();setTimeout(clamp,500)});tab();try{var v=document.getElementById('oxver');if(v&&window.oxVER)v.textContent='Testversion '+window.oxVER}catch(e){}})();</script>
 <div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:9px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Installieren</button>
