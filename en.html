@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>oxivo – Understanding and calculating endurance tests</title>
 <meta name="theme-color" content="#141414">
-<meta name="description" content="oxivo – Endurance tests, practical and clear: Åstrand, PWC, Conconi, 6-minute walk test and lactate, with simulation and protocols.">
+<meta name="description" content="oxivo – Learn, calculate and run endurance tests with clients: Åstrand, PWC, Conconi, 6-minute walk test and lactate. With simulation, chest strap, training plan and PDF protocols.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="oxivo">
 <meta property="og:url" content="https://oxivo.app/en.html">
 <meta property="og:title" content="oxivo – Measure endurance. Understand. Train.">
-<meta property="og:description" content="Endurance tests, practical and clear: Åstrand, PWC, Conconi, lactate and 6-minute walk test.">
+<meta property="og:description" content="Learn, practise and run endurance tests for real: 5 tests with simulation, chest strap, result and printable training plan.">
 <meta property="og:image" content="https://oxivo.app/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -349,24 +349,77 @@ body.touron .hov{display:none}
 .beta{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:2px 9px;margin-left:4px}
 footer .lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0}footer .lg button{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;font:inherit;cursor:pointer;min-height:0}
 .legal h4{margin:16px 0 4px;font-size:15px}.legal p,.legal li{font-size:14px;max-width:760px}.legal ul{padding-left:20px;margin:4px 0}
-footer .fbrow{margin:0 0 14px}#lgbox:not([open]){display:none}footer .fbbtn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:12px;padding:0 16px;min-height:44px;text-decoration:none;font-weight:700;color:var(--ink)}footer .fbbtn:hover{background:var(--ink);color:var(--bg)}footer .ver{font-size:12px;color:#777;margin:6px 0 0}.hpfb{background:none;border:1.5px solid var(--ink);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer;min-height:44px}
-#oxintro{position:fixed;inset:0;z-index:9998;background:rgba(10,10,10,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;padding:14px;overflow-y:auto;animation:oxf .3s ease-out}
-#oxintro .ib{margin:auto;background:#fff;color:#141414;max-width:500px;width:100%;border-radius:22px;padding:26px 24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:oxu .45s cubic-bezier(.2,.9,.25,1.15)}
-#oxintro .ih{display:flex;align-items:center;gap:14px;margin:0 0 4px}#oxintro .ih svg{flex:none;border-radius:12px}#oxintro .ih .pl{animation:oxp 1.4s ease-out .2s both;stroke-dasharray:520;stroke-dashoffset:520}
-#oxintro h3{margin:0;font-size:24px;letter-spacing:-.5px}#oxintro .isub{margin:2px 0 0;color:#666;font-size:14px}
-#oxintro .ic3{display:grid;grid-template-rows:repeat(3,1fr);gap:10px;margin:18px 0 14px}
-#oxintro .icard{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;border:1.5px solid #e2e2de;border-radius:16px;padding:14px 16px;min-height:84px;box-sizing:border-box;opacity:.18;filter:grayscale(1);transform:scale(.97);transition:opacity .4s,transform .45s cubic-bezier(.2,.9,.25,1.2),border-color .3s,background .3s}
-#oxintro .icard.on{opacity:1;transform:none}#oxintro .icard.cur{border-color:#141414;background:#f6f6f3}
-#oxintro .icard .ico{width:44px;height:44px;border-radius:12px;background:#141414;display:flex;align-items:center;justify-content:center;position:relative}
-#oxintro .icard .ico i{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:#fff;border:1.5px solid #141414;font:700 11px/17px Arial;text-align:center;font-style:normal}
-#oxintro .icard.cur .ico{animation:oxb .6s cubic-bezier(.2,.9,.25,1.4)}
-#oxintro .icard b{display:block;font-size:16px;margin:0 0 2px}#oxintro .icard span{font-size:14px;line-height:1.4;color:#444}
-#oxintro .idots{display:flex;gap:6px;justify-content:center;margin:0 0 14px}#oxintro .idots i{width:8px;height:8px;border-radius:4px;background:#d6d6d2;transition:width .3s,background .3s}#oxintro .idots i.on{background:#141414;width:22px}
-#oxintro .ibt{display:flex;gap:10px}#oxintro .ibt{align-items:stretch}#oxintro button{flex:1;font:700 16px Arial;padding:0 12px;height:50px;border-radius:12px;border:1.5px solid #141414;background:#141414;color:#fff;cursor:pointer;min-height:48px;transition:transform .15s}#oxintro button:active{transform:scale(.97)}#oxintro button.sec{background:#fff;color:#141414;flex:0 0 auto;padding:0 18px}
-#oxintro .ifoot{font-size:13px;color:#777;margin:12px 0 0;text-align:center}
-@keyframes oxf{from{opacity:0}}@keyframes oxu{from{opacity:0;transform:translateY(24px) scale(.96)}}@keyframes oxb{0%{transform:scale(.6)}100%{transform:none}}@keyframes oxp{0%{stroke-dashoffset:520}50%,100%{stroke-dashoffset:0}}
-@media (max-height:740px){#oxintro .ib{padding:18px 18px 14px}#oxintro .icard{min-height:68px;padding:10px 14px}#oxintro .ic3{margin:14px 0 12px;gap:8px}#oxintro h3{font-size:21px}#oxintro .ifoot{margin-top:8px}}
-@media (prefers-reduced-motion:reduce){#oxintro *,#oxintro{animation:none!important;transition:none!important}#oxintro .ih .pl{stroke-dashoffset:0}}
+footer .fbrow{margin:0 0 14px}#lgbox:not([open]){display:none}footer .fbbtn{background:none;cursor:pointer;font:inherit;font-weight:700;margin:0 8px 8px 0;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:12px;padding:0 16px;min-height:44px;text-decoration:none;font-weight:700;color:var(--ink)}footer .fbbtn:hover{background:var(--ink);color:var(--bg)}footer .ver{font-size:12px;color:#777;margin:6px 0 0}.hpfb{background:none;border:1.5px solid var(--ink);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer;min-height:44px}
+#oxintro{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.82);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;padding:12px;overflow-y:auto;animation:oxf .3s ease-out;--ib:#fff;--ii:#141414;--is:#5c5c58;--il:#e2e2de;--im:#f4f4f1;--ia:#141414;--ion:#fff}
+html[data-theme=dark] #oxintro{--ib:#0c0c0c;--ii:#f4f4f1;--is:#a8a8a3;--il:#2c2c2a;--im:#171717;--ia:#f4f4f1;--ion:#0c0c0c}
+#oxintro .ib{margin:auto;background:var(--ib);color:var(--ii);max-width:580px;width:100%;border-radius:22px;padding:22px 22px 16px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid var(--il);animation:oxu .45s cubic-bezier(.2,.9,.25,1.15);box-sizing:border-box}
+#oxintro .ih{display:flex;align-items:center;gap:12px;margin:0 0 12px}#oxintro .ih svg{flex:none;border-radius:11px}
+#oxintro .ih small{display:block;font:700 11px/1 Arial;letter-spacing:.12em;text-transform:uppercase;color:var(--is);margin:0 0 4px}
+#oxintro h3{margin:0;font-size:23px;letter-spacing:-.4px;line-height:1.15}
+#oxintro .ix{margin-left:auto;flex:none;width:40px;height:40px!important;min-height:40px!important;border-radius:50%!important;padding:0!important;display:flex;align-items:center;justify-content:center;background:transparent!important;color:var(--ii)!important;border:1.5px solid var(--il)!important;font:400 22px/1 Arial!important}
+#oxintro .mk{position:relative;height:244px;border:1.5px solid var(--il);border-radius:14px;background:var(--im);overflow:hidden;font:12px/1.25 Arial,sans-serif;color:var(--ii);user-select:none}
+#oxintro .mh{display:flex;align-items:center;gap:5px;padding:7px 9px;border-bottom:1px solid var(--il)}
+#oxintro .mh b.ml{display:flex;align-items:center;gap:5px;font-size:13px;margin-right:auto}#oxintro .mh b.ml i{width:15px;height:15px;border-radius:4px;background:var(--ia);display:inline-block}
+#oxintro .mp{font-style:normal;font-size:10px;font-weight:700;border:1px solid var(--il);border-radius:99px;padding:3px 7px;white-space:nowrap;transition:background .25s,color .25s,border-color .25s}
+#oxintro .mn{display:flex;gap:4px;padding:6px 9px;border-bottom:1px solid var(--il);overflow:hidden;white-space:nowrap}
+#oxintro .mn span{font-size:10.5px;font-weight:700;padding:4px 7px;border-radius:7px;color:var(--is);transition:background .25s,color .25s}
+#oxintro .mn span.cur,#oxintro .mn span.on{background:var(--ia);color:var(--ion)}
+#oxintro .mp.on{background:var(--ia);color:var(--ion);border-color:var(--ia)}
+#oxintro .mbd{padding:9px 10px;position:relative}
+#oxintro .bt{display:inline-block;font-size:10.5px;font-weight:700;padding:5px 8px;border-radius:7px;background:var(--ia);color:var(--ion);white-space:nowrap;transition:transform .15s}
+#oxintro .bt.o{background:transparent;color:var(--ii);border:1px solid var(--il)}
+#oxintro .bt.on{transform:scale(.94)}
+#oxintro .mf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#oxintro .mf label{font-size:9.5px;color:var(--is);display:block}
+#oxintro .mf em{display:block;font-style:normal;font-size:11.5px;color:var(--ii);border:1px solid var(--il);border-radius:6px;padding:5px 6px;margin-top:2px;min-height:14px;background:var(--ib)}
+#oxintro em[data-v]::after{content:'';}
+#oxintro em[data-v].on::after{content:attr(data-v)}
+#oxintro .mc{margin-top:9px;border:1.5px solid var(--ia);border-radius:10px;padding:8px 10px;opacity:0;transform:translateY(10px);transition:all .45s cubic-bezier(.2,.9,.25,1.2);display:flex;align-items:center;gap:8px}
+#oxintro .mc.on{opacity:1;transform:none}#oxintro .mc small{color:var(--is);font-size:10px;display:block}#oxintro .mc b{font-size:13px;display:block}#oxintro .mc .bt{margin-left:auto}
+#oxintro .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:9px;align-items:start}
+#oxintro .vid{height:70px;border-radius:9px;background:#2a2a28 url(media/astrand.jpg) center/cover;position:relative;overflow:hidden}
+#oxintro .vid::after{content:'';position:absolute;left:50%;top:50%;margin:-10px 0 0 -7px;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;opacity:.9}
+#oxintro .vid.on::after{opacity:0}#oxintro .vid i{position:absolute;left:6px;right:6px;bottom:5px;font:700 9.5px/1.25 Arial;color:#fff;background:rgba(0,0,0,.7);border-radius:5px;padding:3px 5px;opacity:0;transition:opacity .3s;font-style:normal}#oxintro .vid.on i{opacity:1}
+#oxintro .vbar{position:absolute;left:0;bottom:0;height:3px;width:0;background:#fff}#oxintro .vid.on .vbar{transition:width 4s linear;width:100%}
+#oxintro .col{display:flex;flex-direction:column;gap:5px}
+#oxintro .acc{font-size:10.5px;font-weight:700;border:1px solid var(--il);border-radius:7px;padding:5px 7px;display:flex;justify-content:space-between;transition:background .25s;background:var(--ib)}
+#oxintro .acc::after{content:'+'}#oxintro .acc.on{border-color:var(--ia)}#oxintro .acc.on::after{content:'✓'}
+#oxintro .mr{display:flex;align-items:center;gap:6px;margin:0 0 5px;font-size:10.5px}#oxintro .mr span{flex:1;color:var(--is)}#oxintro .mr em{flex:0 0 52px}
+#oxintro .mr em{font-style:normal;font-size:11.5px;border:1px solid var(--il);border-radius:6px;padding:4px 6px;min-height:13px;background:var(--ib)}
+#oxintro .okk{font-size:10.5px;font-weight:700;opacity:0;transform:scale(.6);transition:all .35s cubic-bezier(.2,.9,.25,1.6);display:inline-block;margin-left:6px}#oxintro .okk.on{opacity:1;transform:none}
+#oxintro svg.gr{width:100%;height:112px;border:1px solid var(--il);border-radius:8px;background:var(--ib)}
+#oxintro svg.gr .ln{stroke:var(--ii);stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.6s ease-out}#oxintro svg.gr.on .ln{stroke-dashoffset:0}
+#oxintro svg.gr .ax{stroke:var(--il)}#oxintro svg.gr .pt{fill:var(--ii);opacity:0;transition:opacity .3s 1.4s}#oxintro svg.gr.on .pt{opacity:1}
+#oxintro .clk{display:flex;align-items:flex-end;gap:10px;margin-bottom:6px}#oxintro .clk b{font-size:30px;font-variant-numeric:tabular-nums;line-height:1}#oxintro .clk small{display:block;font:700 9px/1 Arial;letter-spacing:.1em;color:var(--is);text-transform:uppercase;margin-bottom:3px}
+#oxintro .hr{margin-left:auto;text-align:right}#oxintro .hr b{font-size:22px}
+#oxintro .bars{display:flex;align-items:flex-end;gap:5px;height:60px;border-bottom:1px solid var(--il)}
+#oxintro .bars i{flex:1;background:var(--ia);border-radius:3px 3px 0 0;height:0;transition:height .6s cubic-bezier(.2,.9,.25,1.1)}
+#oxintro .bub{margin-top:7px;font-size:11px;font-weight:700;border-left:3px solid var(--ia);padding:3px 8px;opacity:0;transform:translateX(-8px);transition:all .4s}#oxintro .bub.on{opacity:1;transform:none}
+#oxintro .ifold{max-height:30px;overflow:hidden;transition:max-height .4s,opacity .3s}#oxintro .ifold.on{max-height:0;opacity:0}#oxintro .stp{display:flex;gap:4px;margin:7px 0 6px}#oxintro .ifold.on+.stp{margin-top:0}#oxintro .stp i{flex:1;font-style:normal;font-size:9.5px;font-weight:700;text-align:center;border:1px solid var(--il);border-radius:99px;padding:4px 2px;color:var(--is);transition:all .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#oxintro .stp i.on{background:var(--ia);color:var(--ion);border-color:var(--ia)}
+#oxintro .rs{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;border:1.5px solid var(--ia);border-radius:10px;padding:7px 9px;opacity:0;transform:translateY(8px);transition:all .45s}#oxintro .rs.on{opacity:1;transform:none}
+#oxintro .rs b{font-size:15px;margin-right:4px}#oxintro .rs small{color:var(--is);font-size:10px}#oxintro .rs b{white-space:nowrap}
+#oxintro .qr{flex:none;width:30px;height:30px;border-radius:4px;opacity:0;transform:scale(.4);transition:all .35s cubic-bezier(.2,.9,.25,1.6);background:conic-gradient(var(--ii) 25%,transparent 0 50%,var(--ii) 0 75%,transparent 0) 0 0/8px 8px;border:3px solid var(--ii)}#oxintro .qr.on{opacity:1;transform:none}
+#oxintro .tpl{margin-top:7px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;opacity:0;transition:opacity .4s}#oxintro .tpl.on{opacity:1}#oxintro .tpl i{font-style:normal;font-size:9px;border:1px solid var(--il);border-radius:6px;padding:4px;text-align:center;background:var(--ib)}#oxintro .tpl i b{display:block;font-size:10.5px}
+#oxintro .skl{display:grid;grid-template-columns:1fr 1fr;gap:6px;opacity:.5}#oxintro .skl i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--il)}#oxintro .skl span{height:44px;border-radius:8px;border:1px solid var(--il)}#oxintro .cap{position:absolute;z-index:4;left:10px;right:10px;bottom:10px;font-weight:700;font-size:12px;line-height:1.35;border-radius:9px;background:var(--ia);color:var(--ion);padding:7px 10px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}#oxintro .cap.on{opacity:1;transform:none}
+#oxintro .ibig{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px;text-align:center}
+#oxintro .ibig svg{border-radius:14px}#oxintro .ibig .lgp{stroke-dasharray:520;stroke-dashoffset:520;animation:oxp 1.6s ease-out .2s forwards}
+#oxintro .fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:calc(100% - 20px)}
+#oxintro .fg i{font-style:normal;font-size:10.5px;font-weight:700;border:1px solid var(--il);border-radius:8px;padding:6px 4px;background:var(--ib);opacity:0;transform:translateY(8px) scale(.95);transition:all .4s cubic-bezier(.2,.9,.25,1.3)}#oxintro .fg i.on{opacity:1;transform:none}
+#oxintro .ptr{position:absolute;left:60%;top:120%;width:22px;height:22px;z-index:5;pointer-events:none;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),opacity .3s;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+#oxintro .ptr::after{content:'';position:absolute;left:-9px;top:-9px;width:40px;height:40px;border-radius:50%;border:2px solid var(--ii);opacity:0;transform:scale(.3)}
+#oxintro .ptr.tap::after{animation:oxr .55s ease-out}@keyframes oxr{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.3)}}
+#oxintro .itx{min-height:112px;margin:14px 0 10px}
+#oxintro .itx p{margin:0 0 8px;font-size:15.5px;line-height:1.45}
+#oxintro .itx ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}#oxintro .itx li{font-size:14px;line-height:1.4;padding-left:16px;position:relative;color:var(--is)}#oxintro .itx li::before{content:'';position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--ii)}#oxintro .itx li b{color:var(--ii)}
+#oxintro .sl{animation:oxs .4s ease-out}@keyframes oxs{from{opacity:0;transform:translateX(14px)}}
+#oxintro .idots{display:flex;gap:6px;justify-content:center;margin:0 0 12px}#oxintro .idots i{width:8px;height:8px;border-radius:4px;background:var(--il);transition:width .3s,background .3s;cursor:pointer}#oxintro .idots i.on{background:var(--ii);width:22px}
+#oxintro .ibt{display:flex;gap:10px;align-items:stretch}#oxintro .ibt button{flex:1;font:700 16px Arial;padding:0 12px;height:50px;border-radius:12px;border:1.5px solid var(--ii);background:var(--ii);color:var(--ib);cursor:pointer;min-height:48px;transition:transform .15s}#oxintro .ibt button:active{transform:scale(.97)}#oxintro .ibt button.sec{background:transparent;color:var(--ii);flex:0 0 auto;padding:0 16px}#oxintro .ibt button[hidden]{display:none}
+#oxintro .ifoot{font-size:12.5px;color:var(--is);margin:10px 0 0;text-align:center}
+@keyframes oxf{from{opacity:0}}@keyframes oxu{from{opacity:0;transform:translateY(24px) scale(.96)}}@keyframes oxp{to{stroke-dashoffset:0}}
+@media (max-width:420px){#oxintro{padding:8px}#oxintro .ib{padding:16px 14px 12px}#oxintro h3{font-size:20px}#oxintro .mk{height:240px}#oxintro .mn span{font-size:9.5px;padding:4px 5px}#oxintro .mn{gap:2px;padding:6px 6px}#oxintro .mh .mp{padding:3px 6px}#oxintro .rs .x{display:none}#oxintro .mf em{font-size:10.5px}#oxintro .itx p{font-size:15px}#oxintro .itx li{font-size:13.5px}#oxintro .mp.x{display:none}}
+@media (max-height:700px){#oxintro .mk{height:236px}#oxintro .ih{margin-bottom:8px}#oxintro .itx{margin:10px 0 8px}#oxintro .itx p{font-size:14.5px;margin-bottom:6px}#oxintro .ifoot{display:none}#oxintro .itx{min-height:0}}
+@media (prefers-reduced-motion:reduce){#oxintro *,#oxintro{animation:none!important;transition:none!important}#oxintro .ptr{display:none}}
 @media (min-width:1100px){header,main,footer{max-width:1320px;margin-left:auto;margin-right:auto;padding-left:32px;padding-right:32px}nav{padding-left:max(32px,calc((100% - 1320px)/2 + 32px));padding-right:max(32px,calc((100% - 1320px)/2 + 32px))}
 .hrow{margin-bottom:8px}.hdet{display:flex;flex-wrap:wrap;column-gap:34px;align-items:flex-start}.hdet>.dlcat{flex:0 0 auto;max-width:100%}.hdet>.dlcat[open]{flex-basis:100%}}
 footer .legal-f{margin:0 0 14px;color:var(--ink);font-size:15px}footer .legal-f summary{font-size:14px}
@@ -456,8 +509,8 @@ input.btf{background:var(--ink)!important;color:var(--bg)!important;transition:b
  function view(){var h=(location.hash||'#wahl').slice(1).split(/[?&]/)[0]||'wahl';if(/^(m|k)=/.test(h))h='import';tr('/'+h,'Section: '+h)}
  function daily(){var w=who();if(!w)return;var d=new Date().toISOString().slice(0,10),k='oxivo-tag';try{if(localStorage.getItem(k)===d+w)return;localStorage.setItem(k,d+w)}catch(e){}tr('zugang/'+w,'Active: '+w,true)}
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,[data-ms]');if(!b||!NEED)return;var ks=Object.keys(b.dataset||{});if(!ks.length)return;var k=ks[0];var v=k==='ms'?b.dataset.ms:'';var name=k+(v?'-'+v:'');var tk=name+'|'+(location.hash||'');if(SENT[tk]&&Date.now()-SENT[tk]<4000)return;SENT[tk]=Date.now();tr('funktion/'+name,'Function: '+name,true)},true);
- var VER='0.9.4';
- var NEWS=[['0.9.4','08.12.2026',['Training planning after the real test: individually adjustable, editable by hand and printable','Real test and simulation clearly separated']],['0.9.3','08.12.2026',['English version: switch with DE / EN at the top','Real test with a person – with result, training plan and printing','Better graphics for Conconi and the walk test','Improved phone view']],['0.9.2','07.12.2026',['New logo and new start screen','Protocols and measurement PDF in oxivo design','Link preview when sharing']],['0.9.1','07.12.2026',['Wider view on PC','Legal information now at the bottom of the app']],['0.9','07.12.2026',['«Feedback / report an error» button at the bottom of the app','Short introduction when first opened','Version number at the bottom of the app']]];
+ var VER='0.9.5';
+ var NEWS=[['0.9.5','08.12.2026',['New animated introduction: shows where to find what (bottom: “Introduction”)','Client profile, chest strap, own letterhead and training plan to the phone','Real test: larger buttons on the phone','Dark display as default']],['0.9.4','08.12.2026',['Training planning after the real test: individually adjustable, editable by hand and printable','Real test and simulation clearly separated']],['0.9.3','08.12.2026',['English version: switch with DE / EN at the top','Real test with a person – with result, training plan and printing','Better graphics for Conconi and the walk test','Improved phone view']],['0.9.2','07.12.2026',['New logo and new start screen','Protocols and measurement PDF in oxivo design','Link preview when sharing']],['0.9.1','07.12.2026',['Wider view on PC','Legal information now at the bottom of the app']],['0.9','07.12.2026',['«Feedback / report an error» button at the bottom of the app','Short introduction when first opened','Version number at the bottom of the app']]];
  function news(){var k='oxivo-ver',last=null;try{last=localStorage.getItem(k);localStorage.setItem(k,VER)}catch(e){return}
   last=last||'0.8';if(last===VER)return;function gt(x,y){x=x.split('.').map(Number);y=y.split('.').map(Number);for(var i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}var items=[];NEWS.forEach(function(n){if(gt(n[0],last))items=items.concat(n[2])});if(!items.length)return;
   var o=document.createElement('div');o.id='oxnews';o.setAttribute('role','status');
@@ -470,13 +523,80 @@ input.btf{background:var(--ink)!important;color:var(--bg)!important;transition:b
   var body='Section: '+(location.hash.slice(1)||'Start')+'\nEquipment: '+dev+', '+br+', '+app+', '+innerWidth+'×'+innerHeight+'\nVersion: '+VER+'\n\nWhat happened or what do you suggest?\n\n';
   tr('funktion/feedback','Funktion: feedback',true);
   location.href='mailto:info@oxivo.app?subject='+encodeURIComponent('oxivo Feedback (Version '+VER+')')+'&body='+encodeURIComponent(body)},true);
- function intro(){try{if(localStorage.getItem('oxivo-intro')){news();return}}catch(e){}
-  var o=document.createElement('div');o.id='oxintro';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Getting started');
-  o.innerHTML='<div class="ib"><div class="ih"><svg width="48" height="48" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="102" fill="#141414"/><g class="lgb"><circle cx="256" cy="256" r="159" fill="#fff"/><polyline class="lgp" points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#141414" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/></g></svg><div><h3>Welcome to oxivo</h3><p class="isub">This is how it works in three steps.</p></div></div><div class="ic3"><div class="icard"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 14l5 4-2.3.6L19 21l-1.4.6-1.3-2.4L14.5 21z"/></svg><i>1</i></div><div><b>Choose test</b><span>Tap an endurance test above, e.g. Åstrand or Conconi.</span></div></div><div class="icard"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h2M14 12h2M8 16.5l1.6 1.6L12.5 15"/></svg><i>2</i></div><div><b>Calculate yourself</b><span>Enter measured values and check each step with «Check».</span></div></div><div class="icard"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg><i>3</i></div><div><b>Save</b><span>Back up the measurement and output the protocol as a PDF.</span></div></div></div><div class="idots"><i></i><i></i><i></i></div><div class="ibt"><button class="sec" id="oxiskip">Skip</button><button id="oxinext">Continue</button></div><p class="ifoot">Error or idea? Below: «Feedback / report an error».</p></div>';
-  document.body.appendChild(o);var li=o.querySelectorAll('.icard'),dt=o.querySelectorAll('.idots i'),i=0,nx=o.querySelector('#oxinext');
-  function done(){try{localStorage.setItem('oxivo-intro','1');localStorage.setItem('oxivo-ver',VER)}catch(e){}o.style.transition='opacity .25s';o.style.opacity='0';setTimeout(function(){o.remove()},250)}
-  function step(){if(i<li.length){li.forEach(function(x){x.classList.remove('cur')});li[i].classList.add('on','cur');dt[i].classList.add('on');i++;if(i===li.length)nx.textContent='Let’s go'}else done()}
-  setTimeout(step,350);nx.addEventListener('click',step);o.querySelector('#oxiskip').addEventListener('click',done);nx.focus()}
+ var LOGO='<svg width="SZ" height="SZ" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="102" fill="#141414" stroke="#3a3a38" stroke-width="10"/><g class="lgb"><circle cx="256" cy="256" r="159" fill="#fff"/><polyline class="lgp" points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#141414" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/></g></svg>';
+ var MH='<div class="mh"><b class="ml"><i></i>oxivo</b><i class="mp" data-t="pdf">Protocols</i><i class="mp" data-t="ms">Measurements</i><i class="mp x" data-t="ls">Progress</i><i class="mp" data-t="en">EN</i></div>';
+ function MN(c){return '<div class="mn">'+[['wahl','Test selection'],['a','Åstrand'],['p','PWC'],['c','Conconi'],['g','Walk test'],['l','Lactate'],['auf','Assignment']].map(function(x){return '<span data-t="'+x[0]+'"'+(x[0]===c?' class="cur"':'')+'>'+x[1]+'</span>'}).join('')+'</div>'}
+ var SL=[
+  {k:'Welcome',h:'Welcome to oxivo',
+   m:'<div class="ibig">'+LOGO.replace(/SZ/g,'58')+'<div class="fg"><i data-t="f1">Endurance tests</i><i data-t="f2">Calculate yourself</i><i data-t="f3">Simulation</i><i data-t="f4">Real test</i><i data-t="f5">Training plan</i><i data-t="f6">Assignment &amp; progress</i></div></div>',
+   s:[['f1','on',300],['f2','on',250],['f3','on',250],['f4','on',250],['f5','on',250],['f6','on',250]],
+   p:'Measure, understand and train endurance. oxivo takes you from learning to real tests with clients.',
+   l:['<b>Five tests:</b> Åstrand, PWC, Conconi, 6-minute walk test, lactate','<b>Learn:</b> procedure, calculation, reading the graph, quiz','<b>Practice:</b> real test, print result and training plan']},
+  {k:'Step 1',h:'Choose the right test',
+   m:MH+MN('')+'<div class="mbd"><div class="mf"><label>Age<em data-t="v1" data-v="42"></em></label><label>Goal<em data-t="v2" data-v="Health"></em></label><label>Medication<em data-t="v3" data-v="none"></em></label></div><div class="mc" data-t="r"><div><small>Best match</small><b>Åstrand-Ryhming-Test</b><small>submaximal · Velo-Ergometer</small></div><span class="bt" data-t="go">Open</span></div></div>',
+   s:[['wahl','tap'],['v1','tap'],['v2','on',350],['v3','on',350],['r','on',500],['go','tap'],['a','on',300]],
+   p:'In the tab <b>«Testauswahl»</b> enter age, goal and health. oxivo suggests suitable tests and shows what to watch out for.',
+   l:['Or tap a test at the top directly, e.g. “Åstrand”','Tap <b>?</b> for a short explanation of technical terms']},
+  {k:'Step 2',h:'Understand the test',
+   m:MH+MN('a')+'<div class="mbd two"><div><div class="vid" data-t="vid"><i>“We start at 50 watts, cadence 60.”</i><span class="vbar"></span></div><div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap"><span class="bt" data-t="ex">▶ Example with explanation</span></div></div><div class="col"><span class="acc" data-t="s1">May I test?</span><span class="acc" data-t="s2">Procedure and equipment</span><span class="acc" data-t="s3">Glossary</span></div></div>',
+   s:[['a','tap'],['ex','tap'],['vid','on',2200],['s1','tap'],['s2','on',500],['s3','on',500]],
+   p:'Each test tab explains purpose, procedure and equipment. <b>“Example with explanation”</b> plays the test step by step with narration.',
+   l:['<b>“May I test?”</b> checks red flags and medication before the start','Video, tables and formulas to look up any time']},
+  {k:'Step 3',h:'Calculate and check yourself',
+   m:MH+MN('a')+'<div class="mbd two"><div><div class="mr"><span>HR min 5</span><em data-t="v1" data-v="146"></em></div><div class="mr"><span>HR min 6</span><em data-t="v2" data-v="148"></em></div><div class="mr"><span>VO₂max</span><em data-t="v3" data-v="41,2"></em></div><span class="bt" data-t="pr">Check</span><span class="okk" data-t="ok">✓ correct</span></div><svg class="gr" data-t="g" viewBox="0 0 140 100" preserveAspectRatio="none"><path class="ax" d="M14 8V88H134" fill="none"/><polyline class="ln" points="14,80 34,66 54,55 74,44 94,36 114,30 134,26" fill="none" stroke-width="2.5"/><circle class="pt" cx="94" cy="36" r="4"/></svg></div>',
+   s:[['v1','tap'],['v2','on',400],['v3','tap'],['pr','tap'],['ok','on',300],['g','on',500]],
+   p:'Enter measurements or load a <b>practice case</b> and then calculate yourself and check every step with the <b>“Check”</b> button.',
+   l:['Read the graph, interpret the result, derive training','Short quiz at the end: did you get it?']},
+  {k:'Step 4',h:'Practise the procedure',
+   m:MH+MN('c')+'<div class="mbd"><div class="clk"><div><small>Stage 3</small><b data-t="tm" data-c="1">2:45</b></div><div class="hr"><small>HF</small><b data-t="hr" data-h="1">152</b></div></div><div class="bars" data-t="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bub" data-t="say">“Hold the pace, next beep in 10 seconds.”</div></div>',
+   s:[['tm','on',300],['bars','on',1800],['say','on',600]],
+   p:'In every test under <b>“Simulation: practise the procedure”</b>: the clock runs, heart rate rises, you record values and say the right phrases.',
+   l:['New case with hidden values or with your own measurements','Change speed, mistakes are evaluated at the end']},
+  {k:'Step 5',h:'Real test with a person',
+   m:MH+MN('a')+'<div class="mbd"><div class="ifold" data-t="lvw"><span class="bt" data-t="lv">▶ Real test with a person</span></div><div class="stp"><i data-t="p1">1 Person</i><i data-t="p2">2 Before the test</i><i data-t="p3">3 Testing</i><i data-t="p4">4 Result</i></div><div class="rs" data-t="res"><b>VO₂max 41</b><small class="x">good for age 42</small><span style="margin-left:auto"></span><span class="bt" data-t="dr">Print</span><span class="bt o x">PDF</span><span class="bt o" data-t="ph">To phone</span><span class="qr" data-t="qr"></span></div><div class="tpl" data-t="tp"><i><b>Mo</b>40 min GA1</i><i><b>Mi</b>4×4 min</i><i><b>Sa</b>60 min</i><i><b>HF</b>128–145</i></div></div>',
+   s:[['lv','tap'],['lvw','on',250],['p1','on',350],['p2','on',450],['p3','on',450],['p4','on',450],['res','on',500],['tp','on',500],['dr','tap'],['ph','tap'],['qr','on',600]],
+   p:'With a real client: record data, run the test with timer and chest strap, evaluate the result.',
+   l:['<b>Training plan</b> adapt to days, time and goal, also by hand','Print, save as PDF or send via QR code <b>to the phone</b>']},
+  {k:'Good to know',h:'Where to find what',
+   m:MH+MN('')+'<div class="mbd"><div class="skl"><i style="width:62%"></i><i style="width:88%"></i><i style="width:74%"></i><span></span><span></span></div></div><div class="cap" data-t="cap"></div>',
+   s:[['auf','tap','Assignment: solve a case and submit it with a code'],['ms','tap','My measurements: saved tests, client profile, history'],['pdf','tap','Test protocols as PDF to print'],['ls','tap','My progress: what you have already practised'],['en','tap','Language: German or English']],
+   p:'At the top you find <b>Test protocols</b>, <b>My measurements</b> and <b>My progress</b>. Top right you switch language and display.',
+   l:['Your data stays on this device only','<b>Save offline</b>: videos and protocols without internet','Open this introduction any time at the bottom under “Introduction”']}
+ ];
+ function intro(force){if(!force){try{if(localStorage.getItem('oxivo-intro')){news();return}}catch(e){}}
+  var old=document.getElementById('oxintro');if(old)old.remove();
+  var o=document.createElement('div');o.id='oxintro';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Introduction');
+  o.innerHTML='<div class="ib"><div class="ih">'+LOGO.replace(/SZ/g,'40')+'<div><small id="oxik"></small><h3 id="oxih"></h3></div><button class="ix" id="oxix" aria-label="Close introduction">×</button></div><div class="mk" id="oxim" aria-hidden="true"></div><div class="itx" id="oxit" aria-live="polite"></div><div class="idots">'+SL.map(function(_,j){return '<i data-j="'+j+'" title="'+(j+1)+'"></i>'}).join('')+'</div><div class="ibt"><button class="sec" id="oxiback">Back</button><button id="oxinext">Continue</button></div><p class="ifoot">Error or idea? Below: «Feedback / report an error».</p></div>';
+  document.body.appendChild(o);document.documentElement.style.overflow='hidden';
+  var mk=o.querySelector('#oxim'),tx=o.querySelector('#oxit'),dt=o.querySelectorAll('.idots i'),nx=o.querySelector('#oxinext'),bk=o.querySelector('#oxiback'),i=0,tm=[],iv=[],rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function clr(){tm.forEach(clearTimeout);iv.forEach(clearInterval);tm=[];iv=[]}
+  function T(f,ms){tm.push(setTimeout(f,ms))}
+  function el(t){return mk.querySelector('[data-t="'+t+'"]')}
+  function fx(e){if(e.dataset.c){var s=165;e.textContent='2:45';iv.push(setInterval(function(){s++;e.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)},1000))}
+   if(e.dataset.h){var h=148;iv.push(setInterval(function(){h=Math.min(h+1,171);e.textContent=h},600))}
+   if(e.classList.contains('bars'))e.querySelectorAll('i').forEach(function(b,j){T(function(){b.style.height=(18+j*9+(j%2)*3)+'%'},j*220)})}
+  function render(){clr();var S=SL[i];o.querySelector('#oxik').textContent=S.k;o.querySelector('#oxih').textContent=S.h;
+   mk.innerHTML=S.m+'<svg class="ptr" viewBox="0 0 24 24"><path d="M5 3l13 8-6 1.4 3.6 6.6-2.4 1.2-3.5-6.7L5 18z" fill="#fff" stroke="#141414" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+   tx.innerHTML='<div class="sl"><p>'+S.p+'</p><ul>'+S.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';
+   dt.forEach(function(d,j){d.classList.toggle('on',j===i)});bk.hidden=i===0;nx.textContent=i===SL.length-1?'Let’s go':'Continue';
+   var p=mk.querySelector('.ptr'),cap=el('cap'),t=500;
+   if(rm){S.s.forEach(function(s){var e=el(s[0]);if(e)e.classList.add('on')});if(cap)cap.textContent=S.s[S.s.length-1][2]||'';if(cap)cap.classList.add('on');p.style.display='none';return}
+   S.s.forEach(function(s){var e=el(s[0]);if(!e)return;
+    if(s[1]==='tap'){T(function(){var r=e.getBoundingClientRect(),m=mk.getBoundingClientRect();p.style.left=(r.left-m.left+r.width*.55)+'px';p.style.top=(r.top-m.top+r.height*.5)+'px'},t);t+=760;
+     T(function(){p.classList.remove('tap');void p.offsetWidth;p.classList.add('tap');mk.querySelectorAll('.mn span.on,.mp.on').forEach(function(x){if(x!==e)x.classList.remove('on')});
+      if(e.parentNode.classList.contains('mn')){mk.querySelectorAll('.mn span').forEach(function(x){x.classList.remove('cur')})}e.classList.add('on');if(s[2]&&cap){cap.classList.remove('on');T(function(){cap.textContent=s[2];cap.classList.add('on')},120)}fx(e);
+      if(e.classList.contains('bt'))T(function(){e.classList.remove('on')},180)},t);t+=s[2]?1500:420}
+    else{t+=s[2]||300;T(function(){e.classList.add('on');fx(e)},t)}});
+   T(function(){p.style.opacity=0},t+500);
+   T(function(){if(document.body.contains(o)&&SL[i]===S)render()},t+4800)}
+  function done(){clr();try{localStorage.setItem('oxivo-intro','1');localStorage.setItem('oxivo-ver',VER)}catch(e){}document.documentElement.style.overflow='';o.style.transition='opacity .25s';o.style.opacity='0';setTimeout(function(){o.remove()},250)}
+  function go(j){i=Math.max(0,Math.min(SL.length-1,j));render()}
+  nx.addEventListener('click',function(){if(i<SL.length-1)go(i+1);else done()});bk.addEventListener('click',function(){go(i-1)});o.querySelector('#oxix').addEventListener('click',done);
+  dt.forEach(function(d){d.addEventListener('click',function(){go(+d.dataset.j)})});
+  o.addEventListener('keydown',function(e){if(e.key==='ArrowRight')nx.click();else if(e.key==='ArrowLeft'&&i)go(i-1);else if(e.key==='Escape')done()});
+  var sx=null;o.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});o.addEventListener('touchend',function(e){if(sx==null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>60){if(d<0&&i<SL.length-1)go(i+1);else if(d>0&&i)go(i-1)}},{passive:true});
+  setTimeout(render,250);nx.focus()}
+ window.oxIntro=function(){intro(true)};
  if(NEED){window.addEventListener('hashchange',view);setTimeout(function(){view();daily()},500)}
  if(!NEED)return;
  var s=null;try{s=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
@@ -526,7 +646,7 @@ input.btf{background:var(--ink)!important;color:var(--bg)!important;transition:b
   <div class="btns"><button class="main" id="asksend">Questions</button></div><div id="aska" aria-live="polite"></div></div>
  <p class="src"><button class="hpfb" data-fb="1">Feedback / report an error</button></p><p class="src" id="asknone">For further questions: ask your teacher or a qualified professional.</p>
 </aside>
-<footer><p class="fbrow"><button class="fbbtn" data-fb="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5h.01"/></svg>Feedback / report an error</button></p><details class="dlcat legal" id="lgbox"><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Legal: legal notice, privacy, terms of use</summary>
+<footer><p class="fbrow"><button class="fbbtn" data-fb="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5h.01"/></svg>Feedback / report an error</button> <button class="fbbtn" data-intro="1" onclick="window.oxIntro&&window.oxIntro()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>Introduction</button></p><details class="dlcat legal" id="lgbox"><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Legal: legal notice, privacy, terms of use</summary>
 <h4 id="lg-imp">Legal notice</h4>
 <p>oxivo – Understanding and calculating endurance tests<br>Andrin Giacomelli, Lausen BL, Switzerland<br>E-Mail: <a href="mailto:info@oxivo.app">info@oxivo.app</a><br>Web: oxivo.app</p>
 
@@ -643,7 +763,7 @@ const shown={},anim={},DEMO={},SOL=k=>!!(shown[k]||DEMO[k]);
 
 
 const G={
-'Help':'Tap a question mark to get a technical term explained. Tap again or tap beside it to close the explanation.',
+'Save offline':'Downloads all videos, voice recordings and PDF protocols to this device once (approx. 10–25 MB, ideally on Wi-Fi). Afterwards oxivo also works without internet, e.g. in the gym or sports hall. Your measurements and entries are stored locally anyway. Best install oxivo as an app first (Share → Add to Home Screen). To remove: clear website data in your browser.','Help':'Tap a question mark to get a technical term explained. Tap again or tap beside it to close the explanation.',
 'VO₂max':'Maximal oxygen uptake: the most oxygen the body can take up and use per minute. The most important measure of aerobic endurance.',
 '1 % incline':'On the treadmill there is no air resistance, and the belt moves under your feet. Running on the treadmill is therefore slightly easier than outdoors at the same speed. A 1 % incline roughly compensates for this (Jones & Doust 1996), so the values are more comparable with the track. Important: use the same incline for every retest.',
 'HRmax':'Maximal heart rate. Estimated here as 208 − 0.7 × age (Tanaka). The true HRmax can differ by 10 beats or more.',
@@ -1833,7 +1953,7 @@ function lvP3(){lvSetup();const id=LV.id,c=LVC[id],k=LV.k;let pre='';
  <div class="lvclock"><div><small id="lv-stg">${id==='gehtest'?'Time left':'Ready'}</small><b id="lv-time">${id==='gehtest'?'6:00':'0:00'}</b><span id="lv-next"></span></div><div class="lvctl"><button class="main" data-lvrun><i class="ic ic-play"></i><span>Start</span></button>${id!=='gehtest'?'<button data-lvnext>Next stage</button>':''}<button data-lvsnd aria-pressed="${LV.snd}"><i class="ic ${LV.snd?'ic-bell':'ic-belloff'}"></i>Sound</button><button data-btc class="btc"><i class="ic ic-bt"></i><span>Connect pulse</span></button></div><button class="lvhr" id="lv-hr" data-bthr hidden title="Apply current HR to the current row"><small>HR live · tap = apply</small><b>–</b></button></div><p class="note" id="lv-btmsg" aria-live="polite"></p>
  ${walk}${grid}
  <label>Tester’s notes<textarea id="lv-note" rows="2" maxlength="600" placeholder="e.g. form on the day, reason for stopping, observations">${lvE(LV.note||'')}</textarea></label>
- <div class="btns lvnav"><button data-lvgo="1">Back</button><button class="lvab" data-lvab><i class="ic ic-stop"></i>Stop test</button><button class="main" data-lvgo="3">Beenden → Ergebnis</button></div>`}
+ <div class="btns lvnav"><button data-lvgo="1">Back</button><button class="lvab" data-lvab><i class="ic ic-stop"></i>Stop test</button><button class="main" data-lvgo="3">Finish → Result</button></div>`}
 function lvTick0(){LV.last=performance.now();lvUpd();cancelAnimationFrame(LV.raf);const loop=()=>{const n=performance.now();if(LV.run){LV.t+=(n-LV.last)/1000}LV.last=n;lvUpd();LV.raf=requestAnimationFrame(loop)};LV.raf=requestAnimationFrame(loop)}
 function lvUpd(){const id=LV.id,c=LVC[id],tm=$('lv-time');if(!tm)return;
  if(id==='gehtest'){const left=c.sec-LV.t;tm.textContent=lvMS(Math.ceil(left));const mi=Math.floor(LV.t/60);
@@ -2181,13 +2301,13 @@ window.addEventListener('hashchange',()=>{if(TR)stop()});
 </script>
 <script>
 (()=>{const pb=document.getElementById('palbtn');if(!pb)return;const b=document.createElement('button');b.id='offbtn';b.title='Save videos and voice recordings for use without internet';b.style.marginLeft='8px';
- const app=/(^|\.)ausdauertests\.github\.io$|^localhost$/.test(location.hostname)&&'serviceWorker' in navigator;
+ const app=/(^|\.)ausdauertests\.github\.io$|(^|\.)oxivo\.(app|ch)$|^localhost$/.test(location.hostname)&&'serviceWorker' in navigator;
  const mv=(()=>{try{return matchMedia('(max-width:760px)').matches||(navigator.connection&&navigator.connection.saveData)?'_m':''}catch(e){return ''}})();
  const U=[...['astrand','pwc','conconi','gehtest','laktat','sim_bahn','sim_band','sim_gang','sim_veloM','sim_veloW'].flatMap(x=>['media/'+x+mv+'.mp4','media/'+x+'.jpg']),...['astrand','pwc','conconi','gehtest','laktat'].map(x=>'media/say_en_'+x+'.mp4'),...['Astrand','PWC','Conconi','6MWT','Lactate'].map(x=>'media/Protocol_'+x+'_EN.pdf'),'media/jspdf.umd.min.js'];
  const set=t=>{b.innerHTML='<i class="ic ic-save"></i>'+t};let done=false;try{done=app&&localStorage.getItem('offv')===mv+U.length}catch(e){}set(done?'Ready offline':'Save offline');
- const wr=document.createElement('span');wr.style.cssText='display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center';pb.parentNode.insertBefore(wr,pb);wr.append(pb,b);b.style.marginLeft='0';
+ const wr=document.createElement('span');wr.style.cssText='display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center';pb.parentNode.insertBefore(wr,pb);const q=document.createElement('button');q.className='ti';q.dataset.g='Save offline';q.setAttribute('aria-label','What does Save offline do?');q.textContent='?';const ow=document.createElement('span');ow.style.cssText='display:inline-flex;align-items:center;gap:4px';ow.append(b,q);wr.append(pb,ow);b.style.marginLeft='0';
  const info=document.createElement('div');info.id='offinfo';info.hidden=true;info.style.cssText='margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px;line-height:1.45;max-width:560px';
- info.innerHTML='<b>Saving offline only works in the app.</b><br>Open <a href="https://ausdauertests.github.io" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">ausdauertests.github.io</a> (phone, tablet or laptop) and tap «Save offline» there. Videos and voice recordings will then also work without Wi-Fi.';
+ info.innerHTML='<b>Saving offline only works in the app.</b><br>Open <a href="https://oxivo.app" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">oxivo.app</a> (phone, tablet or laptop) and tap «Save offline» there. Videos and voice recordings will then also work without Wi-Fi.';
  b.closest('div,header').insertAdjacentElement('afterend',info);
  if(app)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.type!=='precache')return;if(d.n<d.total)set(`Saving ${d.n} / ${d.total} …`);else{set(d.fail?`${d.fail} missing – try again`:'Ready offline');b.disabled=false;if(!d.fail)try{localStorage.setItem('offv',mv+U.length)}catch(x){}}});
  b.onclick=async()=>{if(!app){info.hidden=!info.hidden;return}b.disabled=true;set('Saving …');try{const r=await Promise.race([navigator.serviceWorker.ready,new Promise((_,j)=>setTimeout(()=>j(0),8000))]);(r.active||navigator.serviceWorker.controller).postMessage({type:'precache',urls:U})}catch(e){set('Not possible – reload the page');b.disabled=false}}})();
