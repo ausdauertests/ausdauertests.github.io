@@ -707,7 +707,7 @@ html:not([data-role=coach]) .g-coach{display:inline-flex}.g-coach{display:none}h
   var sm=matchMedia('(max-width:900px)').matches||(navigator.connection&&navigator.connection.saveData),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var bg=document.createElement('div');bg.className='gbg';bg.setAttribute('aria-hidden','true');var cap=document.createElement('div');cap.className='gcap';cap.setAttribute('aria-hidden','true');
   g.insertBefore(bg,g.firstChild);g.appendChild(cap);
-  function src(k){return 'media/'+k+((sm||k==='conconi')&&k!=='laufband'?'_m':'')+'.mp4'}
+  function src(k){return 'media/'+k+(sm?'_m':'')+'.mp4'}
   if(rm){bg.style.background='#000 url(media/astrand.jpg) center/cover';cap.innerHTML='Cycle ergometer<b>'+V[0][1]+'</b>';return}
   var a=[document.createElement('video'),document.createElement('video')];a.forEach(function(v){v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';bg.appendChild(v)});a[0].poster='media/astrand.jpg';
   var i=0,cur=0;function show(){if(!document.body.contains(g))return;var v=a[cur],n=V[i%V.length];v.src=src(n[0]);var p=v.play();if(p&&p.catch)p.catch(function(){});
