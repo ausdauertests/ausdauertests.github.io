@@ -420,6 +420,9 @@ input[type=date]{display:block;width:100%;max-width:100%;min-width:0;-webkit-app
 .seg{display:flex;flex:1 1 240px;border:1px solid var(--t);border-radius:10px;overflow:hidden}.seg button{flex:1;border:0;border-radius:0;margin:0;min-height:44px;width:auto}.seg button+button{border-left:1px solid var(--t)}.exbar button.on{background:var(--t);color:var(--on-t)}.exst{margin:10px 0 0;font-size:13px;color:var(--sub);line-height:1.45}.exst b{color:var(--ink)}
 @media(max-width:760px){.exlv>span{width:100%}.seg{flex-basis:100%}}
 .brset{margin-top:14px}.brup{display:inline-block;margin:0}.btnl{display:inline-flex;align-items:center;font:700 15px Arial,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--t);cursor:pointer}.brprev{max-height:44px;max-width:140px;object-fit:contain;border:1px solid var(--line);border-radius:6px;padding:2px;background:#fff}
+.ic-bt{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z'/%3E%3C/svg%3E")}
+.btc.on{background:var(--t);color:var(--on-t)}.lvhr{text-align:center;min-width:120px;border:0;background:none;padding:4px;cursor:pointer;color:var(--ink)}.lvhr small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);font-weight:700}.lvhr b{font-size:clamp(34px,6vw,52px);font-variant-numeric:tabular-nums;line-height:1}
+input.btf{background:var(--ink)!important;color:var(--bg)!important;transition:background .6s}
 </style>
 </head>
 <body>
@@ -1767,7 +1770,7 @@ const LVST=['Person','Vor dem Test','Durchführung','Ergebnis'];
 function lvHead(){const t=T[LV.id];return `<div class="lvtop"><div><small>Echter Test · Kundin / Kunde</small><b>${t.title}</b></div><button class="lvx" data-lvx aria-label="Schliessen"><i class="ic ic-close"></i></button></div>
  <ol class="lvsteps">${LVST.map((s,i)=>`<li class="${i<LV.step?'done':i===LV.step?'on':''}"><span>${i+1}</span>${s}</li>`).join('')}</ol>`}
 function lvRender(){const ov=$('lv');ov.innerHTML=`<div class="lvbox">${lvHead()}<div class="lvbody">${[lvP1,lvP2,lvP3,lvP4][LV.step]()}</div></div>`;
- if(LV.step===2)lvTick0();if(LV.step===3)tpRender();ov.scrollTop=0;const f=ov.querySelector('input:not([type=checkbox]),select');if(f&&LV.step<2)try{f.focus({preventScroll:true})}catch(e){}}
+ if(LV.step===2){lvTick0();btUI()}if(LV.step===3)tpRender();ov.scrollTop=0;const f=ov.querySelector('input:not([type=checkbox]),select');if(f&&LV.step<2)try{f.focus({preventScroll:true})}catch(e){}}
 /* ---- Schritt 1: Person ---- */
 function lvSel(n,l,opts,v){return `<label>${l}<select id="lv-${n}">${opts.map(([a,b])=>`<option value="${a}"${String(v)===String(a)?' selected':''}>${b}</option>`).join('')}</select></label>`}
 function lvIn(n,l,v,u,type){return `<label>${l}${u?` (${u})`:''}<input id="lv-${n}" ${type==='text'?'maxlength="60" autocomplete="off"':'type="number" inputmode="decimal" step="any"'} value="${lvE(v??'')}"></label>`}
@@ -1815,7 +1818,7 @@ function lvP3(){lvSetup();const id=LV.id,c=LVC[id],k=LV.k;let pre='';
  const grid=c.rows?`<div class="scr"><table class="lvtab"><thead><tr><th></th>${c.cols.map(([,h,u])=>`<th>${id==='laktat'&&h==='Last'?LV.unit:h}${u&&!(id==='laktat'&&h==='Last')?` <small>${u}</small>`:''}</th>`).join('')}</tr></thead><tbody>${LV.rows.map((r,i)=>`<tr id="lv-r${i}"><th>${c.lab(i)}<small id="lv-rt${i}"></small></th>${c.cols.map(([n])=>`<td><input data-lr="${i}" data-lc="${n}" type="number" inputmode="decimal" step="any" value="${lvE(r[n]||'')}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
  const walk=id==='gehtest'?`<div class="lvwalk"><button class="main lvlap" data-lvlap="1">Runde +1</button><div><b id="lv-laps">${LV.laps}</b><small>Runden · <span id="lv-dist">${LV.laps*60}</span> m</small></div><button data-lvlap="-1">−1</button></div><p class="lvsay" id="lv-say">«Gehen Sie 6 Minuten so weit wie möglich hin und her – nicht rennen.» Los!</p>`:'';
  return `${c.hint?`<p class="read">${c.hint}</p>`:''}${pre}
- <div class="lvclock"><div><small id="lv-stg">${id==='gehtest'?'Restzeit':'Bereit'}</small><b id="lv-time">${id==='gehtest'?'6:00':'0:00'}</b><span id="lv-next"></span></div><div class="lvctl"><button class="main" data-lvrun><i class="ic ic-play"></i><span>Start</span></button>${id!=='gehtest'?'<button data-lvnext>Nächste Stufe</button>':''}<button data-lvsnd aria-pressed="${LV.snd}"><i class="ic ${LV.snd?'ic-bell':'ic-belloff'}"></i>Ton</button></div></div>
+ <div class="lvclock"><div><small id="lv-stg">${id==='gehtest'?'Restzeit':'Bereit'}</small><b id="lv-time">${id==='gehtest'?'6:00':'0:00'}</b><span id="lv-next"></span></div><div class="lvctl"><button class="main" data-lvrun><i class="ic ic-play"></i><span>Start</span></button>${id!=='gehtest'?'<button data-lvnext>Nächste Stufe</button>':''}<button data-lvsnd aria-pressed="${LV.snd}"><i class="ic ${LV.snd?'ic-bell':'ic-belloff'}"></i>Ton</button><button data-btc class="btc"><i class="ic ic-bt"></i><span>Puls verbinden</span></button></div><button class="lvhr" id="lv-hr" data-bthr hidden title="Aktuelle HF in die laufende Zeile übernehmen"><small>HF live · antippen = übernehmen</small><b>–</b></button></div><p class="note" id="lv-btmsg" aria-live="polite"></p>
  ${walk}${grid}
  <label>Notizen der Testleitung<textarea id="lv-note" rows="2" maxlength="600" placeholder="z. B. Tagesform, Abbruchgrund, Beobachtungen">${lvE(LV.note||'')}</textarea></label>
  <div class="btns lvnav"><button data-lvgo="1">Zurück</button><button class="lvab" data-lvab><i class="ic ic-stop"></i>Test abbrechen</button><button class="main" data-lvgo="3">Test beenden → Ergebnis</button></div>`}
@@ -1824,7 +1827,7 @@ function lvUpd(){const id=LV.id,c=LVC[id],tm=$('lv-time');if(!tm)return;
  if(id==='gehtest'){const left=c.sec-LV.t;tm.textContent=lvMS(Math.ceil(left));const mi=Math.floor(LV.t/60);
   if(LV.run&&mi>=1&&mi<=5&&!LV.beeped['m'+mi]){LV.beeped['m'+mi]=1;lvBeep(660);$('lv-say').textContent=LVS[mi-1]}
   if(LV.run&&left<=15&&!LV.beeped.w){LV.beeped.w=1;$('lv-say').textContent='«Gleich sage ich Stopp. Dann bleiben Sie stehen, ich komme zu Ihnen.»'}
-  if(left<=0&&LV.run){LV.run=false;LV.t=c.sec;lvBeep(440);setTimeout(()=>lvBeep(440),350);$('lv-say').textContent='«Stopp!» Stelle markieren. Sofort HF, Borg CR10 und Restmeter erfassen.';lvRunBtn();$('lv-stg').textContent='Test beendet';lvEndForm()}
+  if(left<=0&&LV.run){LV.run=false;LV.t=c.sec;lvBeep(440);setTimeout(()=>lvBeep(440),350);$('lv-say').textContent='«Stopp!» Stelle markieren. Sofort HF, Borg CR10 und Restmeter erfassen.';lvRunBtn();$('lv-stg').textContent='Test beendet';lvEndForm();if(BT.ch){const v=btAvg(5);const g=$('lv-ghf');if(g&&v&&!g.value)g.value=v}}
   return}
  tm.textContent=lvMS(LV.t);const ends=lvStageEnds();let si=ends.findIndex(e=>LV.t<e);if(si<0)si=ends.length-1;
  if(si!==LV.stage){LV.stage=si;$('lv').querySelectorAll('.lvtab tbody tr').forEach((r,i)=>{r.classList.toggle('cur',i===si);r.classList.toggle('past',i<si)});const row=$('lv-r'+si);if(row&&LV.run)row.scrollIntoView({block:'nearest',behavior:'smooth'})}
@@ -1833,7 +1836,7 @@ function lvUpd(){const id=LV.id,c=LVC[id],tm=$('lv-time');if(!tm)return;
  $('lv-next').textContent=LV.run?(left<=rec?'Jetzt HF ablesen'+(LVC[id].cols.some(x=>x[0]==='bo')?' · dann Borg':'')+(id==='laktat'?' · Blutprobe':''):'Nächste Messung in '+lvMS(left-rec)):'';
  $('lv-next').className=LV.run&&left<=rec?'now':'';
  if(LV.run&&left<=rec&&!LV.beeped['r'+si]){LV.beeped['r'+si]=1;lvBeep(880)}
- if(LV.run&&LV.t>=ends[si]-.05&&!LV.beeped['e'+si]){LV.beeped['e'+si]=1;lvBeep(1200);if(si===ends.length-1){/* letzte Zeile */}}}
+ if(LV.run&&LV.t>=ends[si]-.05&&!LV.beeped['e'+si]){LV.beeped['e'+si]=1;lvBeep(1200);btFill(si,LV.id==='conconi'?10:15);if(si===ends.length-1){/* letzte Zeile */}}}
 function lvRunBtn(){const b=document.querySelector('[data-lvrun]');if(!b)return;b.querySelector('span').textContent=LV.run?'Pause':(LV.t>0?'Weiter':'Start');b.querySelector('.ic').className='ic '+(LV.run?'ic-pause':'ic-play')}
 function lvEndForm(){if($('lv-end'))return;const w=document.querySelector('.lvwalk');if(!w)return;w.insertAdjacentHTML('afterend',`<div class="grid lvgrid" id="lv-end"><label>Restmeter nach der letzten Wende (m)<input id="lv-rest" type="number" inputmode="numeric" value="${lvE(LV.rest||'')}"></label><label>HF am Ende (/min)<input id="lv-ghf" type="number" inputmode="numeric" value="${lvE(LV.ghf||'')}"></label><label>Borg CR10 Atemnot nach<input id="lv-cr1" type="number" step="any" value="${lvE(LV.cr1||'')}"></label><label>Borg CR10 Müdigkeit nach<input id="lv-fa1" type="number" step="any" value="${lvE(LV.fa1||'')}"></label></div>`)}
 function lvGrab3(){const o=$('lv');o.querySelectorAll('[data-lr]').forEach(e=>{LV.rows[+e.dataset.lr][e.dataset.lc]=e.value.trim()});['aw','pw0','pwd','cv0','lx0','lxd','rest','ghf','cr1','fa1','note'].forEach(n=>{const e=$('lv-'+n);if(e)LV[n]=e.value.trim()})}
@@ -1895,6 +1898,17 @@ function lvReport(m){const S=m.snap,E=lvE;const pv=msPrev(m);
 function lvPrint(m){const html=lvReport(m);let fr=$('lv-pf');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='lv-pf';fr.setAttribute('aria-hidden','true');fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';document.body.appendChild(fr);
  const d=fr.contentWindow.document;d.open();d.write(html);d.close();
  setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();setTimeout(()=>w.print(),300)}}},250)}
+/* ---- Puls per Bluetooth ---- */
+const BT={dev:null,ch:null,hr:null,hist:[],st:''};
+function btUI(){const b=document.querySelector('[data-btc]'),v=$('lv-hr');if(b){b.classList.toggle('on',!!BT.ch);b.querySelector('span').textContent=BT.ch?(BT.dev&&BT.dev.name?BT.dev.name:'Verbunden'):'Puls verbinden'}if(v){v.hidden=!BT.ch;v.querySelector('b').textContent=BT.hr!=null?BT.hr:'–'}const m=$('lv-btmsg');if(m)m.textContent=BT.st||''}
+function btParse(e){const d=e.target.value,f=d.getUint8(0),hr=f&1?d.getUint16(1,true):d.getUint8(1);if(hr>20&&hr<240){BT.hr=hr;BT.hist.push([performance.now(),hr]);if(BT.hist.length>600)BT.hist.splice(0,200)}btUI()}
+function btAvg(sec){const t=performance.now()-sec*1000,a=BT.hist.filter(x=>x[0]>=t).map(x=>x[1]);return a.length?Math.round(a.reduce((p,c)=>p+c,0)/a.length):null}
+async function btConnect(){if(BT.ch){try{BT.dev.gatt.disconnect()}catch(e){}BT.ch=null;BT.hr=null;BT.st='Getrennt.';btUI();return}
+ if(!navigator.bluetooth){BT.st=/iPhone|iPad/.test(navigator.userAgent)?'Safari unterstützt kein Bluetooth für Webseiten. Auf dem iPhone die kostenlose App «Bluefy» verwenden.':'Dieser Browser unterstützt kein Bluetooth. Chrome oder Edge verwenden (PC, Mac, Android).';btUI();return}
+ try{BT.st='Gerät wählen …';btUI();const dev=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}]});BT.dev=dev;dev.addEventListener('gattserverdisconnected',()=>{BT.ch=null;BT.hr=null;BT.st='Verbindung verloren – erneut verbinden.';btUI()});
+  const srv=await dev.gatt.connect();const sv=await srv.getPrimaryService('heart_rate');const ch=await sv.getCharacteristic('heart_rate_measurement');await ch.startNotifications();ch.addEventListener('characteristicvaluechanged',btParse);BT.ch=ch;BT.st='Verbunden. Die HF wird am Ende jeder Stufe automatisch eingetragen (Mittelwert der letzten 15 s).';btUI()}
+ catch(e){BT.st=/cancel|chosen/i.test(String(e))?'Kein Gerät gewählt.':'Verbindung nicht möglich. Brustgurt anlegen bzw. «Herzfrequenz übertragen» auf der Uhr einschalten und erneut versuchen.';btUI()}}
+function btFill(i,sec){if(!BT.ch)return;const v=btAvg(sec||15);if(v==null)return;const e=$('lv').querySelector(`[data-lr="${i}"][data-lc="hf"]`);if(e&&!e.value){e.value=v;e.classList.add('btf');setTimeout(()=>e.classList.remove('btf'),1500);if(LV.rows&&LV.rows[i])LV.rows[i].hf=String(v)}}
 /* ---- Briefkopf ---- */
 const BR=()=>{try{return JSON.parse(localStorage.getItem('oxivo-brand')||'{}')}catch(e){return {}}};
 function brHead(){const b=BR();if(!b.name&&!b.logo)return '';return `<div class="brh">${b.logo?`<img src="${b.logo}" alt="">`:''}<div><b>${lvE(b.name||'')}</b>${b.line?`<span>${lvE(b.line)}</span>`:''}</div></div>`}
@@ -2014,7 +2028,7 @@ function tpPrintHTML(m,only){const el=$('tp-plan');const plan=el?el.innerHTML:(m
 function tpPrint(m){const html=tpPrintHTML(m);let fr=$('lv-pf');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='lv-pf';fr.setAttribute('aria-hidden','true');fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';document.body.appendChild(fr);const d=fr.contentWindow.document;d.open();d.write(html);d.close();setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();setTimeout(()=>w.print(),300)}}},250)}
 
 /* ---- Ereignisse ---- */
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-live],[data-lvx],[data-lvgo],[data-lvsrc],[data-lvrun],[data-lvnext],[data-lvsnd],[data-lvlap],[data-lvab],[data-lvprint],[data-tpprint],[data-lvpdf],[data-lvnew],[data-lvres],[data-lvdisc]');if(!b)return;const d=b.dataset;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-live],[data-lvx],[data-lvgo],[data-lvsrc],[data-lvrun],[data-lvnext],[data-lvsnd],[data-lvlap],[data-lvab],[data-lvprint],[data-tpprint],[data-lvpdf],[data-lvnew],[data-lvres],[data-lvdisc],[data-btc],[data-bthr]');if(!b)return;const d=b.dataset;
  if(d.live){if(d.from==='wahl'){takeWahl(d.live);setTimeout(()=>lvOpen(d.live),180)}else lvOpen(d.live);return}
  if(d.lvx!=null){if(LV.step===2&&LV.t>0&&!LV.m&&!b.dataset.sure){b.dataset.sure=1;b.classList.add('warnb');b.setAttribute('aria-label','Wirklich schliessen? Nochmals tippen');if(b.tagName==='BUTTON'&&!b.classList.contains('lvx'))b.textContent='Wirklich schliessen?';return}lvClose();return}
  if(d.lvsrc){if(d.lvsrc==='wahl'){const g=x=>{const e=$('w-'+x);return e?e.value:''};const P=lvGrab1();['sex','age','kg','cm'].forEach(n=>{if(g(n))P[n]=g(n)});LV.R=Object.assign(LV.R||{},{med:g('med')||(LV.R||{}).med})}else{const P=lvGrab1();T[LV.id].inputs.forEach(([n])=>{const v=lvTab(n);if(v!=='')P[n]=v});const mv=lvTab('med');if(mv)LV.R=Object.assign(LV.R||{},{med:mv})}lvRender();return}
@@ -2032,6 +2046,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-live
  if(d.lvab!=null){const r=prompt('Grund für den Abbruch (z. B. Brustschmerz, Schwindel, Ausbelastung):',LV.abort||'');if(r==null)return;LV.abort=r.trim()||'ohne Angabe';LV.run=false;lvRunBtn();lvGrab3();LV.step=3;lvRender();return}
  if(e.target.closest('[data-lvres]')){const dr=lvDraft();if(dr){Object.assign(LV,dr);LV.run=false;localStorage.removeItem('lv-draft');lvRender()}return}
  if(e.target.closest('[data-lvdisc]')){localStorage.removeItem('lv-draft');lvRender();return}
+ if(e.target.closest('[data-btc]')){btConnect();return}
+ if(e.target.closest('[data-bthr]')){if(BT.hr!=null&&LV.stage>=0){const el=$('lv').querySelector(`[data-lr="${LV.stage}"][data-lc="hf"]`);if(el){el.value=BT.hr;el.classList.add('btf');setTimeout(()=>el.classList.remove('btf'),1500);if(LV.rows[LV.stage])LV.rows[LV.stage].hf=String(BT.hr)}else{const g=$('lv-ghf');if(g)g.value=BT.hr}}return}
  if(d.lvprint!=null){if(LV.m)lvPrint(LV.m);return}
  if(e.target.closest('[data-tpprint]')){if(LV.m)tpPrint(LV.m);return}
  if(d.lvpdf!=null){if(!LV.m)return;const o=b.innerHTML;b.disabled=true;b.textContent='PDF wird erstellt …';let ok=false;try{ok=await msPDF(LV.m)}catch(x){}b.disabled=false;b.innerHTML=o;if(!ok)$('lv-saved').textContent='PDF konnte nicht erstellt werden.';return}
