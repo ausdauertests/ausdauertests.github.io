@@ -423,6 +423,11 @@ input[type=date]{display:block;width:100%;max-width:100%;min-width:0;-webkit-app
 .ic-bt{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z'/%3E%3C/svg%3E")}
 .btc.on{background:var(--t);color:var(--on-t)}.lvhr{text-align:center;min-width:120px;border:0;background:none;padding:4px;cursor:pointer;color:var(--ink)}.lvhr small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);font-weight:700}.lvhr b{font-size:clamp(34px,6vw,52px);font-variant-numeric:tabular-nums;line-height:1}
 input.btf{background:var(--ink)!important;color:var(--bg)!important;transition:background .6s}
+.lvov{position:fixed;inset:0;z-index:9000;background:rgb(0 0 0/.55);overflow:auto;padding:max(12px,env(safe-area-inset-top)) 12px 24px}
+.msg h4{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.profb{min-height:36px;padding:4px 12px;font-size:14px}
+.prb{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.prh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}.prh b{font-size:17px}.spk{color:var(--ink)}.prd{font-weight:700;font-size:13px}.pra{white-space:nowrap;text-align:right}.pra button{min-height:34px;padding:2px 10px;font-size:13px;margin-left:4px}
+.prnew{align-items:flex-end}.prnew select{min-width:200px}
+@media(max-width:760px){.lvov{padding:0}.lvov .lvbox{border-radius:0;min-height:100%}.prb{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -1741,7 +1746,7 @@ function msList(msg,keepFocus){const o=$('msout');if(!o)return;const L=msAll(),q
  <details class="mscd"><summary>Paste shared code</summary><div class="mstool"><input id="ms-code" placeholder="Paste code" aria-label="Paste shared code"><button data-ms="code">Apply</button></div></details>`;
  if(!L.length){o.innerHTML=head+`<p class="read">No measurements yet. Enter the measured values in the test, then tap «Save measurement» in step 5. A PDF protocol is created at the same time.</p>`+tools;return}
  const F=L.filter(m=>!q||(m.p||'').toLowerCase().includes(q)),G={};F.forEach(m=>{const key=(m.p||'–').trim();(G[key]=G[key]||[]).push(m)});
- const grp=Object.entries(G).sort((a,b)=>a[0].localeCompare(b[0],'de')).map(([p,ms])=>`<div class="msg"><h4>${esc(p)} <small>${ms.length} ${ms.length===1?'Measurement':'Measurements'}</small></h4>${ms.sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.c-a.c).map(m=>`<div class="msi"><label class="mssel"><input type="checkbox" data-msel="${esc(m.id)}" ${MSEL.has(m.id)?'checked':''} aria-label="Select for comparison"></label><div class="msm"><b>${esc(m.snap.title)}</b><span>${msDate(m.d)}${m.snap.vr?' · '+esc(m.snap.vr):''}${m.tl?' · '+esc(m.tl):''}</span><span class="msv">${esc(m.snap.big)}</span></div><span class="msb ${m.on?'on':''}">${m.on?'online':'Equipment'}</span><div class="msa"><button data-ms="pdf" data-id="${esc(m.id)}"><i class="ic ic-doc"></i>PDF</button>${m.tp&&m.tp.html?`<button data-ms="tpp" data-id="${esc(m.id)}"><i class="ic ic-print"></i>Training plan</button>`:''}<button data-ms="open" data-id="${esc(m.id)}">Open</button><button data-ms="share" data-id="${esc(m.id)}">Share</button>${MON&&!m.on?`<button data-ms="up" data-id="${esc(m.id)}">Upload</button>`:''}<button data-ms="del" data-id="${esc(m.id)}">Delete</button></div></div>`).join('')}</div>`).join('');
+ const grp=Object.entries(G).sort((a,b)=>a[0].localeCompare(b[0],'de')).map(([p,ms])=>`<div class="msg"><h4><span>${esc(p)} <small>${ms.length} ${ms.length===1?'Measurement':'Measurements'}</small></span><button class="profb" data-prof="${esc(p)}">Client profile</button></h4>${ms.sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.c-a.c).map(m=>`<div class="msi"><label class="mssel"><input type="checkbox" data-msel="${esc(m.id)}" ${MSEL.has(m.id)?'checked':''} aria-label="Select for comparison"></label><div class="msm"><b>${esc(m.snap.title)}</b><span>${msDate(m.d)}${m.snap.vr?' · '+esc(m.snap.vr):''}${m.tl?' · '+esc(m.tl):''}</span><span class="msv">${esc(m.snap.big)}</span></div><span class="msb ${m.on?'on':''}">${m.on?'online':'Equipment'}</span><div class="msa"><button data-ms="pdf" data-id="${esc(m.id)}"><i class="ic ic-doc"></i>PDF</button>${m.tp&&m.tp.html?`<button data-ms="tpp" data-id="${esc(m.id)}"><i class="ic ic-print"></i>Training plan</button>`:''}<button data-ms="open" data-id="${esc(m.id)}">Open</button><button data-ms="share" data-id="${esc(m.id)}">Share</button>${MON&&!m.on?`<button data-ms="up" data-id="${esc(m.id)}">Upload</button>`:''}<button data-ms="del" data-id="${esc(m.id)}">Delete</button></div></div>`).join('')}</div>`).join('');
  o.innerHTML=head+tools+`<div class="mslist">${grp||'<p class="read">No person found.</p>'}</div><div class="btns"><button id="ms-cmpb" data-ms="cmp" ${MSEL.size===2?'':'disabled'}>Compare selected (retest)</button></div><div id="ms-act"></div>`;
  if(keepFocus){const i=$('ms-q');i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
 msList();
@@ -1760,7 +1765,7 @@ const lvE=s=>esc(String(s??''));
 const lvMS=t=>{t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const lvNum=v=>{const x=parseFloat(String(v??'').replace(',','.'));return Number.isFinite(x)?x:NaN};
 function lvBeep(f){if(!LV.snd)return;try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();const o=ACX.createOscillator(),g=ACX.createGain();o.frequency.value=f||880;g.gain.setValueAtTime(.0001,ACX.currentTime);g.gain.exponentialRampToValueAtTime(.25,ACX.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ACX.currentTime+.3);o.connect(g).connect(ACX.destination);o.start();o.stop(ACX.currentTime+.35)}catch(e){}}
-function lvOpen(id){LV.id=id;LV.k=T[id].k;LV.step=0;LV.t=0;LV.run=false;LV.beeped={};LV.stage=-1;LV.laps=0;LV.abort='';LV.m=null;LV.rows=null;LV.tp=null;LV.tpEd=false;if(!LV.keep){LV.P=null;LV.R=null}LV.keep=0;
+function lvOpen(id){LV.id=id;LV.k=T[id].k;LV.step=0;LV.t=0;LV.run=false;LV.beeped={};LV.stage=-1;LV.laps=0;LV.abort='';LV.m=null;LV.rows=null;LV.tp=null;LV.tpEd=false;if(!LV.keep){LV.P=null;LV.R=null}LV.keep=0;['aw','pw0','pwd','cv0','lx0','lxd','rest','ghf','cr1','fa1','note'].forEach(n=>delete LV[n]);
  let ov=$('lv');if(!ov){ov=document.createElement('div');ov.id='lv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov)}
  ov.hidden=false;document.documentElement.classList.add('lvon');lvRender();try{gc&&gc('funktion/live-'+id)}catch(e){}}
 function lvClose(){try{if(LV.step>0&&LV.step<3&&!LV.m){if(LV.step===2)lvGrab3();localStorage.setItem('lv-draft',JSON.stringify({id:LV.id,ts:Date.now(),step:LV.step,P:LV.P,R:LV.R,rows:LV.rows,laps:LV.laps,t:LV.t,ort:LV.ort,unit:LV.unit,aw:LV.aw,pw0:LV.pw0,pwd:LV.pwd,cv0:LV.cv0,lx0:LV.lx0,lxd:LV.lxd,rest:LV.rest,ghf:LV.ghf,cr1:LV.cr1,fa1:LV.fa1,note:LV.note}))}else if(LV.m)localStorage.removeItem('lv-draft')}catch(e){}cancelAnimationFrame(LV.raf);LV.run=false;const ov=$('lv');if(ov){ov.hidden=true;ov.innerHTML=''}document.documentElement.classList.remove('lvon');try{releaseWake()}catch(e){}}
@@ -1805,9 +1810,9 @@ function lvCheck(R){const out=[];const hf=lvNum(R.rhf),sy=lvNum(R.sys),di=lvNum(
 /* ---- Step 3: procedure ---- */
 function lvSetup(){const id=LV.id,c=LVC[id],P=LV.P||{};LV.ort=P.ort||lvTab('ort')||'bahn';LV.unit=P.unit||lvTab('unit')||'W';
  if(!LV.rows){LV.rows=Array.from({length:c.rows},()=>({}));
-  if(id==='conconi'){const s=LV.cv0||(LV.ort==='bahn'?12:8);LV.rows.forEach((r,i)=>r.v=String(+(s+i*.5).toFixed(1)))}
-  if(id==='laktat'){const s=LV.lx0||(LV.unit==='W'?100:8),d=LV.lxd||(LV.unit==='W'?50:2);LV.rows.forEach((r,i)=>r.x=String(+(s+i*d).toFixed(1)))}
-  if(id==='pwc'){const s=LV.pw0||50,d=LV.pwd||25;LV.rows.forEach((r,i)=>r.w=String(s+i*d))}}}
+  if(id==='conconi'){const s=+LV.cv0||(LV.ort==='bahn'?12:8);LV.rows.forEach((r,i)=>r.v=String(+(s+i*.5).toFixed(1)))}
+  if(id==='laktat'){const s=+LV.lx0||(LV.unit==='W'?100:8),d=+LV.lxd||(LV.unit==='W'?50:2);LV.rows.forEach((r,i)=>r.x=String(+(s+i*d).toFixed(1)))}
+  if(id==='pwc'){const s=+LV.pw0||50,d=+LV.pwd||25;LV.rows.forEach((r,i)=>r.w=String(s+i*d))}}}
 function lvStageEnds(){const id=LV.id,c=LVC[id];if(id==='conconi'&&LV.ort==='bahn'){let t=0;return LV.rows.map(r=>{const v=lvNum(r.v)||12;t+=720/v;return t})}return LV.rows.map((_,i)=>(i+1)*c.sec)}
 function lvTarget(){if(LV.id!=='pwc')return null;const v=(LV.P||{}).var||lvTab('var')||'170',age=lvNum((LV.P||{}).age);if(v==='75')return Number.isFinite(age)?Math.round(.75*(208-.7*age)):null;return +v}
 function lvP3(){lvSetup();const id=LV.id,c=LVC[id],k=LV.k;let pre='';
@@ -1866,7 +1871,7 @@ function lvP4(){lvApply();const k=LV.k,P=LV.P||{};const c=msCap(k);
  <p class="fb ok" id="lv-saved">✓ Saved under «My measurements»</p>
  ${tpHTML()}
  ${brHTML()}
- <div class="btns lvout"><button class="main" data-lvprint><i class="ic ic-print"></i>Print result + training plan</button><button data-tpprint><i class="ic ic-print"></i>Print training plan only</button><button data-lvpdf><i class="ic ic-doc"></i>Measurement protocol as PDF</button><button data-lvnew>New test</button><button data-lvx>Close</button></div>
+ <div class="btns lvout"><button class="main" data-lvprint><i class="ic ic-print"></i>Print result + training plan</button><button data-tpprint><i class="ic ic-print"></i>Print training plan only</button><button data-lvics><i class="ic ic-bell"></i>Retest to calendar</button><button data-lvpdf><i class="ic ic-doc"></i>Measurement protocol as PDF</button><button data-lvnew>New test</button><button data-lvx>Close</button></div>
  <p class="note">Tip: in the print dialogue you can also choose «Save as PDF» instead of a printer.</p>`}
 /* ---- Druckbericht ---- */
 function lvReport(m){const S=m.snap,E=lvE;const pv=msPrev(m);
@@ -1898,6 +1903,32 @@ function lvReport(m){const S=m.snap,E=lvE;const pv=msPrev(m);
 function lvPrint(m){const html=lvReport(m);let fr=$('lv-pf');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='lv-pf';fr.setAttribute('aria-hidden','true');fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';document.body.appendChild(fr);
  const d=fr.contentWindow.document;d.open();d.write(html);d.close();
  setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();setTimeout(()=>w.print(),300)}}},250)}
+/* ---- Kundenprofil ---- */
+function icsDL(title,date,desc){const d=date.replace(/-/g,''),st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//oxivo//EN','BEGIN:VEVENT','UID:'+Date.now()+'@oxivo.app','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+d,'SUMMARY:'+title.replace(/[,;]/g,' '),'DESCRIPTION:'+(desc||'').replace(/[,;]/g,' ').replace(/\n/g,' '),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+title.replace(/[,;]/g,' '),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='Retest_'+title.replace(/[^A-Za-z0-9]+/g,'_')+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+const addDays=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+function retestOf(m){if(!m||!m.d)return null;const w=m.tp&&m.tp.inp&&m.tp.inp.weeks||8;return addDays(m.d,w*7)}
+function profSpark(vals){const v=vals.filter(Number.isFinite);if(v.length<2)return '';const W=120,H=34,mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;const pts=v.map((x,i)=>[4+i*(W-8)/(v.length-1),H-4-(x-mn)/r*(H-8)]);return `<svg class="spk" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="currentColor"/>`).join('')}</svg>`}
+function profOpen(name){const L=msAll().filter(m=>(m.p||'–').trim()===name).sort((a,b)=>(a.d||'').localeCompare(b.d||'')||a.c-b.c);if(!L.length)return;const last=L[L.length-1];
+ const val=(m,suf)=>{const k=Object.keys(m.v||{}).find(x=>x.endsWith('-'+suf)&&m.v[x]!=='');return k?m.v[k]:''};const lv=suf=>{for(let i=L.length-1;i>=0;i--){const v=val(L[i],suf);if(v)return v}return ''};
+ const sex=lv('sex'),age=lv('age'),cm=lv('cm'),kg=lv('kg');const byT={};L.forEach(m=>(byT[m.t]=byT[m.t]||[]).push(m));
+ const blocks=Object.entries(byT).map(([t,ms])=>{const nums=ms.map(m=>msNum(m.snap.big));const d=nums.length>1&&Number.isFinite(nums[nums.length-1])&&Number.isFinite(nums[nums.length-2])?nums[nums.length-1]-nums[nums.length-2]:null;
+  return `<div class="prb"><div class="prh"><b>${esc(ms[0].snap.title)}</b>${profSpark(nums)}${d!=null?`<span class="prd ${d>0?'up':d<0?'dn':''}">${d>0?'▲ +':d<0?'▼ ':'= '}${f(d,Math.abs(d)<10?1:0)} since last test</span>`:''}</div>
+  <table class="tpt"><thead><tr><th>Date</th><th>Result</th><th>Procedure</th><th></th></tr></thead><tbody>${ms.slice().reverse().map(m=>`<tr><td>${msDate(m.d)}</td><td><b>${esc(m.snap.big)}</b></td><td>${esc(m.snap.vr||'–')}</td><td class="pra"><button data-ms="pdf" data-id="${esc(m.id)}">PDF</button>${m.tp&&m.tp.html?`<button data-ms="tpp" data-id="${esc(m.id)}">Plan</button>`:''}</td></tr>`).join('')}</tbody></table></div>`}).join('');
+ const rt=retestOf(last);const opts=Object.entries(T).map(([id,t])=>`<option value="${id}"${id===last.t?' selected':''}>${t.title}</option>`).join('');
+ let ov=$('prof');if(!ov){ov=document.createElement('div');ov.id='prof';ov.className='lvov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov)}
+ ov.hidden=false;document.documentElement.classList.add('lvon');ov.dataset.name=name;
+ ov.innerHTML=`<div class="lvbox"><div class="lvtop"><div><small>Client profile</small><b>${esc(name)}</b></div><button class="lvx" data-profx aria-label="Close"><i class="ic ic-close"></i></button></div>
+ <div class="tphd" style="margin:12px 0"><div><span>Sex</span><b>${sex==='m'?'Man':sex==='w'?'Woman':'–'}</b></div><div><span>Age</span><b>${age?esc(age)+' years':'–'}</b></div><div><span>Height / weight</span><b>${cm?esc(cm)+' cm':'–'} · ${kg?esc(kg)+' kg':'–'}</b></div><div><span>Tests</span><b>${L.length} · last ${msDate(last.d)}</b></div><div><span>Next retest</span><b>${rt?msDate(rt):'–'}</b></div></div>
+ <div class="btns prnew"><label class="sitl" style="margin:0">Test<select id="prof-t">${opts}</select></label><button class="main" data-profnew><i class="ic ic-play"></i>New test with ${esc(name)}</button>${rt?`<button data-profics><i class="ic ic-bell"></i>Retest to calendar</button>`:''}</div>
+ ${blocks}<p class="note">Only compare values with tests of the same variant (e.g. track with track). All data stays on this device.</p></div>`;ov.scrollTop=0}
+function profClose(){const o=$('prof');if(o){o.hidden=true;o.innerHTML=''}if(!$('lv')||$('lv').hidden)document.documentElement.classList.remove('lvon')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-prof],[data-profx],[data-profnew],[data-profics],[data-lvics]');if(!b)return;
+ if(b.dataset.prof!=null){profOpen(b.dataset.prof);return}
+ if(b.dataset.profx!=null){profClose();return}
+ const ov=$('prof'),name=ov&&ov.dataset.name;
+ if(b.dataset.profnew!=null){const id=$('prof-t').value,L=msAll().filter(m=>(m.p||'–').trim()===name).sort((a,c)=>(c.d||'').localeCompare(a.d||''));const P={p:name};['sex','age','cm','kg'].forEach(s2=>{for(const m of L){const k=Object.keys(m.v||{}).find(x=>x.endsWith('-'+s2)&&m.v[x]!=='');if(k){P[s2]=m.v[k];break}}});if(L[0]&&L[0].tl)P.tl=L[0].tl;profClose();location.hash=id;setTimeout(()=>{LV.keep=1;LV.P=P;lvOpen(id)},150);return}
+ if(b.dataset.profics!=null){const L=msAll().filter(m=>(m.p||'–').trim()===name).sort((a,c)=>(c.d||'').localeCompare(a.d||''));const m=L[0];icsDL('Retest '+m.snap.title+' – '+name,retestOf(m),'oxivo: retest with the same protocol');return}
+ if(b.dataset.lvics!=null&&LV.m){const rt=retestOf(LV.m);if(rt)icsDL('Retest '+LV.m.snap.title+' – '+(LV.m.p||''),rt,'oxivo: retest with the same protocol')}});
 /* ---- Pulse via Bluetooth ---- */
 const BT={dev:null,ch:null,hr:null,hist:[],st:''};
 function btUI(){const b=document.querySelector('[data-btc]'),v=$('lv-hr');if(b){b.classList.toggle('on',!!BT.ch);b.querySelector('span').textContent=BT.ch?(BT.dev&&BT.dev.name?BT.dev.name:'Connected'):'Connect pulse'}if(v){v.hidden=!BT.ch;v.querySelector('b').textContent=BT.hr!=null?BT.hr:'–'}const m=$('lv-btmsg');if(m)m.textContent=BT.st||''}
@@ -2056,7 +2087,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!$('lv')||$('lv').hid
  if(t.id==='lv-prev'&&t.value){const L=msAll().filter(m=>m.p===t.value).sort((a,b)=>(b.d||'').localeCompare(a.d||''));const P=lvGrab1();P.p=t.value;const m=L.find(x=>x.t===LV.id)||L[0];if(m){Object.entries(m.v||{}).forEach(([id,v])=>{const n=id.replace(/^[a-z]-/,'');if(v!==''&&!['w','h5','h6','laps','rest'].includes(n))P[n]=v});if(m.tl)P.tl=m.tl}lvRender();return}
  if(['lv-pw0','lv-pwd','lv-cv0','lv-lx0','lv-lxd'].includes(t.id)){lvGrab3();LV.rows=null;lvRender();return}
  if(t.id==='lv-ort'||t.id==='lv-unit'||t.id==='lv-var'){LV.rows=null}});
-document.addEventListener('keydown',e=>{const o=$('lv');if(!o||o.hidden)return;if(e.key==='Escape'){const x=o.querySelector('.lvx');x&&x.click()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('prof')&&!$('prof').hidden){profClose();return}const o=$('lv');if(!o||o.hidden)return;if(e.key==='Escape'){const x=o.querySelector('.lvx');x&&x.click()}
  if(LV.step===2&&e.key===' '&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();const r=o.querySelector('[data-lvrun]');r&&r.click()}
  if(LV.step===2&&LV.id==='gehtest'&&(e.key==='+'||e.key==='r')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){const r=o.querySelector('[data-lvlap="1"]');r&&r.click()}});
 
