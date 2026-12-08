@@ -428,6 +428,7 @@ input.btf{background:var(--ink)!important;color:var(--bg)!important;transition:b
 .prb{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.prh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}.prh b{font-size:17px}.spk{color:var(--ink)}.prd{font-weight:700;font-size:13px}.pra{white-space:nowrap;text-align:right}.pra button{min-height:34px;padding:2px 10px;font-size:13px;margin-left:4px}
 .prnew{align-items:flex-end}.prnew select{min-width:200px}
 @media(max-width:760px){.lvov{padding:0}.lvov .lvbox{border-radius:0;min-height:100%}.prb{overflow-x:auto}}
+.tpphone{border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin-top:12px}.tpphone h4{margin:0 0 8px}.tpqr{width:min(380px,86vw);background:#fff;padding:8px;border-radius:8px;cursor:zoom-in}.tpqr.big{position:fixed;inset:0;width:auto;z-index:9999;display:grid;place-items:center;border-radius:0;cursor:zoom-out}.tpqr.big svg{width:min(96vw,96vh);height:auto}a.btnl{color:var(--t);text-decoration:none}.tpqr svg{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
@@ -1871,7 +1872,8 @@ function lvP4(){lvApply();const k=LV.k,P=LV.P||{};const c=msCap(k);
  <p class="fb ok" id="lv-saved">✓ Saved under «My measurements»</p>
  ${tpHTML()}
  ${brHTML()}
- <div class="btns lvout"><button class="main" data-lvprint><i class="ic ic-print"></i>Print result + training plan</button><button data-tpprint><i class="ic ic-print"></i>Print training plan only</button><button data-lvics><i class="ic ic-bell"></i>Retest to calendar</button><button data-lvpdf><i class="ic ic-doc"></i>Measurement protocol as PDF</button><button data-lvnew>New test</button><button data-lvx>Close</button></div>
+ <div class="tpphone" id="tp-phone" hidden></div>
+ <div class="btns lvout"><button class="main" data-lvprint><i class="ic ic-print"></i>Print result + training plan</button><button data-tpprint><i class="ic ic-print"></i>Print training plan only</button><button data-tpphone><i class="ic ic-ext"></i>Plan to phone (QR)</button><button data-lvics><i class="ic ic-bell"></i>Retest to calendar</button><button data-lvpdf><i class="ic ic-doc"></i>Measurement protocol as PDF</button><button data-lvnew>New test</button><button data-lvx>Close</button></div>
  <p class="note">Tip: in the print dialogue you can also choose «Save as PDF» instead of a printer.</p>`}
 /* ---- Druckbericht ---- */
 function lvReport(m){const S=m.snap,E=lvE;const pv=msPrev(m);
@@ -1903,6 +1905,21 @@ function lvReport(m){const S=m.snap,E=lvE;const pv=msPrev(m);
 function lvPrint(m){const html=lvReport(m);let fr=$('lv-pf');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='lv-pf';fr.setAttribute('aria-hidden','true');fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';document.body.appendChild(fr);
  const d=fr.contentWindow.document;d.open();d.write(html);d.close();
  setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();setTimeout(()=>w.print(),300)}}},250)}
+/* ---- Plan to phone ---- */
+function tpSer(html){const el=document.createElement('div');el.innerHTML=html;const B=[],tx=x=>(x.textContent||'').replace(/\s+/g,' ').trim();
+ [...el.children].forEach(c=>{const t=c.tagName;if(t==='H3')B.push(['h3',tx(c)]);else if(t==='H4')B.push(['h4',tx(c)]);else if(c.classList.contains('tphd'))B.push(['hd',[...c.children].map(d=>[tx(d.querySelector('span')||d),tx(d.querySelector('b')||d)])]);
+  else if(t==='TABLE'){const hd=[...c.querySelectorAll('thead th')].map(tx);B.push(['t',hd,[...c.querySelectorAll('tbody tr')].map(r=>[...r.cells].map(tx)),c===el.querySelectorAll('table')[1]?1:0])}
+  else if(t==='UL')B.push(['ul',[...c.querySelectorAll('li')].map(tx)]);else if(t==='P')B.push([c.classList.contains('tpsrc')?'s':'p',tx(c)])});return B}
+async function tpLink(m){const el=$('tp-plan'),html=el?el.innerHTML:(m.tp&&m.tp.html)||'';const b=BR();const o={n:m.p||'',tt:m.snap.title,d:msDate(m.d),r:m.snap.big,bn:b.name||'',b:tpSer(html)};
+ const raw=new TextEncoder().encode(JSON.stringify(o));let code='J'+b64u(raw);try{if(window.CompressionStream){const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());code='Z'+b64u(z)}}catch(e){}
+ return 'https://oxivo.app/plan.html?l='+(document.documentElement.lang.startsWith('en')?'en':'de')+'#p='+code}
+async function tpPhone(m){const url=await tpLink(m);let q='';try{const Q=qrcode(0,'L');Q.addData(url);Q.make();q=Q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){q=''}
+ const box=$('tp-phone');if(!box)return;box.hidden=false;box.innerHTML=`<h4>Training plan to phone</h4>${q?`<div class="tpqr" data-qrbig title="Tap = show large">${q}</div><p class="note">Tap the code = full screen (best scanned from a PC or tablet). On the tester’s phone, use «Share» instead (e.g. WhatsApp, SMS, e-mail). The plan opens without an access code and can be saved to the home screen. The data is contained only in the link, nothing is uploaded.</p>`:'<p class="fb no">The plan is too long for a QR code – please share the link.</p>'}<div class="btns"><button data-tpcopy>Copy link</button>${navigator.share?'<button data-tpshare>Share …</button>':''}<a class="btnl" href="${url}" target="_blank" rel="noopener">Open</a></div><p class="fb" id="tp-phst" aria-live="polite"></p>`;box.dataset.url=url;box.scrollIntoView({block:'nearest',behavior:'smooth'})}
+document.addEventListener('click',async e=>{const qb=e.target.closest('[data-qrbig]');if(qb){qb.classList.toggle('big');return}const b=e.target.closest('[data-tpphone],[data-tpcopy],[data-tpshare]');if(!b)return;const box=$('tp-phone');
+ if(b.dataset.tpphone!=null){if(LV.m)tpPhone(LV.m);return}
+ const url=box&&box.dataset.url;if(!url)return;
+ if(b.dataset.tpcopy!=null){try{await navigator.clipboard.writeText(url);$('tp-phst').className='fb ok';$('tp-phst').textContent='✓ Link copied'}catch(x){$('tp-phst').textContent=url}return}
+ if(b.dataset.tpshare!=null){try{await navigator.share({title:'Training plan '+(LV.m&&LV.m.p||''),url})}catch(x){}}});
 /* ---- Kundenprofil ---- */
 function icsDL(title,date,desc){const d=date.replace(/-/g,''),st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//oxivo//EN','BEGIN:VEVENT','UID:'+Date.now()+'@oxivo.app','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+d,'SUMMARY:'+title.replace(/[,;]/g,' '),'DESCRIPTION:'+(desc||'').replace(/[,;]/g,' ').replace(/\n/g,' '),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+title.replace(/[,;]/g,' '),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='Retest_'+title.replace(/[^A-Za-z0-9]+/g,'_')+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 const addDays=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
