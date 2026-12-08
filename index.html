@@ -416,6 +416,9 @@ footer .legal-f{margin:0 0 14px;color:var(--ink);font-size:15px}footer .legal-f 
 input[type=date]{display:block;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none;text-align:left;box-sizing:border-box}input[type=date]::-webkit-date-and-time-value{text-align:left}
 .lvdr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.lvdr .btns{margin:0}
 .wbt{display:grid;grid-template-columns:1fr;gap:8px}.wbt button{width:100%;justify-content:center}
+.exbar{border:1px solid var(--line);border-radius:14px;padding:12px;margin:14px 0 0;background:var(--card)}.exrow{display:flex;gap:8px;flex-wrap:wrap}.exrow button{flex:1 1 auto;margin:0}.exlv{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}.exlv>span{font-weight:700;font-size:14px;white-space:nowrap}
+.seg{display:flex;flex:1 1 240px;border:1px solid var(--t);border-radius:10px;overflow:hidden}.seg button{flex:1;border:0;border-radius:0;margin:0;min-height:44px;width:auto}.seg button+button{border-left:1px solid var(--t)}.exbar button.on{background:var(--t);color:var(--on-t)}.exst{margin:10px 0 0;font-size:13px;color:var(--sub);line-height:1.45}.exst b{color:var(--ink)}
+@media(max-width:760px){.exlv>span{width:100%}.seg{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -846,6 +849,10 @@ function progress(k){const v=$('v-'+Object.keys(T).find(t=>T[t].k===k));if(!v)re
  const st=[true,!!PASS[k],!!filled,fbs.length&&okc===fbs.length?2:okc>0?1:0,!!PLAYED[k],!!shown[k],qn===3?2:Object.keys(qz).length?1:0];
  st.forEach((x,i)=>{const li=$(`${k}-st${i}`);if(!li)return;li.classList.toggle('done',x===true||x===2);li.classList.toggle('half',x===1);if(i===3)li.title=`${okc} von ${fbs.length} Schritten richtig`})}
 const PLAYED={};
+function exSt(k,typ,x){const bar=$(k+'-exbar'),st=$(k+'-exst');if(!bar||!st)return;bar.querySelectorAll('button').forEach(b=>b.classList.remove('on'));const LVN2=['','leicht','mittel','schwer'];
+ if(typ==='ex'){const b=bar.querySelector(`[data-ex="${x}"]`);if(b)b.classList.add('on');st.innerHTML='<b>Beispiel geladen.</b> Alle Werte sind eingetragen. Rechne Schritt für Schritt nach und vergleiche mit «Ergebnis zeigen».'}
+ else if(typ==='rnd'){const b=bar.querySelector(`[data-lv="${x}"]`);if(b)b.classList.add('on');st.innerHTML=`<b>Übungsfall ${LVN2[x]||''}.</b> Neue Person und neue Werte, Ergebnis verdeckt. Zuerst «Darf ich testen?» entscheiden, dann selbst rechnen.`}
+ else st.innerHTML='<b>Alle Felder geleert.</b> Eigene Werte eintragen oder einen Fall laden.'}
 function build(){
  $('main').innerHTML=Object.entries(T).map(([id,t])=>{const U=new Set();CUR=U;UV[t.k]=U;return `
  <section class="view" id="v-${id}">
@@ -866,7 +873,7 @@ function build(){
     <div class="sec" id="${t.k}-s2"><div class="step"><span class="num">2</span><h3>Messwerte eintragen</h3>${HELP(2)}</div>
      ${t.inputs.length?`<div class="grid">${t.inputs.map(([n,l,u,o])=>u==='sel'?`<label>${l}<select id="${t.k}-${n}">${o.map(([v,x])=>`<option value="${v}">${x}</option>`).join('')}</select></label>`:`<label>${l}${u?` (${u})`:''}<input id="${t.k}-${n}" type="number" inputmode="decimal" step="any"></label>`).join('')}</div>`:''}
      ${t.table?`<table><thead><tr><th>Nr.</th>${t.table.map(([c,h])=>`<th id="${t.k}-h-${c}">${h}</th>`).join('')}</tr></thead><tbody id="${t.k}-rows">${Array.from({length:t.rows},(_,i)=>`<tr><td>${i+1}</td>${t.table.map(([c])=>`<td><input type="number" inputmode="decimal" step="any" data-c="${c}" aria-label="${c} Zeile ${i+1}"></td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
-     <div class="btns"><button data-ex="${t.k}">Beispiel laden</button>${id==='laktat'?'<button data-ex="l2">Beispiel Laufband</button>':''}<span class="lv"><span><i class="ic ic-shuffle"></i>Übungsfall:</span><button data-rnd="${t.k}" data-lv="1">leicht</button><button data-rnd="${t.k}" data-lv="2">mittel</button><button data-rnd="${t.k}" data-lv="3">schwer</button></span><button data-clear="${t.k}">Leeren</button></div>
+     <div class="exbar" id="${t.k}-exbar"><div class="exrow"><button data-ex="${t.k}"><i class="ic ic-doc"></i>${id==='laktat'?'Beispiel Velo':'Beispiel laden'}</button>${id==='laktat'?'<button data-ex="l2"><i class="ic ic-doc"></i>Beispiel Laufband</button>':''}<button data-clear="${t.k}">Leeren</button></div><div class="exlv"><span><i class="ic ic-shuffle"></i>Neuer Übungsfall</span><div class="seg" role="group" aria-label="Schwierigkeit"><button data-rnd="${t.k}" data-lv="1">leicht</button><button data-rnd="${t.k}" data-lv="2">mittel</button><button data-rnd="${t.k}" data-lv="3">schwer</button></div></div><p class="exst" id="${t.k}-exst" aria-live="polite">Beispiel: vollständig ausgefüllt, zum Nachvollziehen. Übungsfall: neue Werte, Ergebnis verdeckt.</p></div>
     </div>
     <div class="sec lockable" id="${t.k}-s3"><div class="step"><span class="num">3</span><h3>Selbst rechnen und prüfen</h3>${HELP(3)}</div><details class="refd"><summary>Nachschlagen: Tabellen und Formeln</summary><div class="ref" id="${t.k}-ref">${REF[id]()}${REF2[id]()}${medTab(t.k)}</div></details><p class="read">Rechne Schritt für Schritt und klicke bei jedem Schritt auf «Prüfen».</p><div id="${t.k}-chk"></div></div>
    </div>
@@ -1275,14 +1282,14 @@ document.addEventListener('click',e=>{const sg=e.target.closest('[data-go]');if(
  if((d.show||d.check)&&AU&&!AU.done){if(d.check){const r=$(`${d.check}-f${d.i}`);r.className='fb no';r.textContent='Gesperrt, bis du deinen Auftrag abgegeben hast.'}const lb=$('lockbar');lb.animate([{opacity:.3},{opacity:1}],{duration:500,iterations:2});lb.scrollIntoView({block:'nearest'});return}
  if(d.show){const k=d.show;shown[k]=!shown[k];$(k+'-res').classList.toggle('hide',!shown[k]);b.textContent=shown[k]?'Ergebnis verbergen':'Ergebnis zeigen';play(k)}
  if(d.play)play(d.play);
- if(d.ex){simHalt(d.ex[0]);EX[d.ex]();gateReset(d.ex[0]);play(d.ex[0])}
- if(d.rnd)newCase(d.rnd,+d.lv||0);
+ if(d.ex){simHalt(d.ex[0]);EX[d.ex]();gateReset(d.ex[0]);play(d.ex[0]);exSt(d.ex[0],'ex',d.ex)}
+ if(d.rnd){newCase(d.rnd,+d.lv||0);exSt(d.rnd,'rnd',+d.lv||0)}
  if(d.gate){gateCheck(d.gate);progress(d.gate)}
  if(d.dl)dl(d.dl,b);
  if(d.save)saveRes(d.save);
  if(d.goto)location.hash=d.goto;
  if(d.rsit)randSit(d.rsit);
- if(d.clear){const k=d.clear;document.querySelectorAll(`#v-${Object.keys(T).find(t=>T[t].k===k)} input`).forEach(i=>i.value='');run[k]()}
+ if(d.clear){const k=d.clear;document.querySelectorAll(`#v-${Object.keys(T).find(t=>T[t].k===k)} input`).forEach(i=>i.value='');run[k]();exSt(k,'clear')}
  if(d.check)doCheck(d.check,+d.i)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.chk')){if(AU&&!AU.done)return;const b=e.target.parentElement.querySelector('button');doCheck(b.dataset.check,+b.dataset.i)}});
 const views=[...Object.keys(T),'wahl','auftrag','kontrolle'];let cur='';
