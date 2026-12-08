@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="oxivo is a Swiss web app for endurance tests: Åstrand, PWC, Conconi, Cooper, UKK walk test, 6-minute walk test and lactate. Calculate, learn and run tests with clients – with PDF protocol and training plan.">
 <link rel="manifest" href="manifest.webmanifest?v=2">
-<link rel="icon" type="image/png" href="favicon-v2.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192-v2.png"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-v2.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1751,7 +1751,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-ausend]'))auSen
 
 /* ---- Rangsystem ---- */
 let RKP=null,RKS=false;
-function rkLib(){if(window.OXR)return Promise.resolve();if(RKP)return RKP;RKP=new Promise((res,rej)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='media/rank/rank.css?v=1';document.head.appendChild(l);const s=document.createElement('script');s.src='media/rank/rank.js?v=1';s.onload=()=>res();s.onerror=()=>{RKP=null;rej()};document.head.appendChild(s)});return RKP}
+function rkLib(){if(window.OXR)return Promise.resolve();if(RKP)return RKP;RKP=new Promise((res,rej)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='media/rank/rank.css?v=2';document.head.appendChild(l);const s=document.createElement('script');s.src='media/rank/rank.js?v=2';s.onload=()=>res();s.onerror=()=>{RKP=null;rej()};document.head.appendChild(s)});return RKP}
 function rkName(){let n='';try{n=(AU&&AU.name)||localStorage.getItem('oxivo-rkname')||''}catch(e){}if(!n){const i=$('au-name');n=i?i.value:''}return String(n||'').trim()}
 function rkOn(){const A=window.oxAcc&&window.oxAcc();return !!(A&&window.oxDB&&(document.documentElement.dataset.role||'')==='stud')}
 function rkAdd(n){try{const q=+(localStorage.getItem('oxivo-rkq')||0)+n;localStorage.setItem('oxivo-rkq',String(Math.min(q,600)))}catch(e){}}

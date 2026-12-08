@@ -31,7 +31,7 @@
 .rkbar.t6 .tip::before,.rkbar.t7 .tip::before{content:'';position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff,#a98cf0 50%,transparent 70%);animation:pulse 1.2s ease-in-out infinite}
 .rkbar.t7 .tip::before{background:radial-gradient(circle,#fff,#ffb347 45%,#f0634f 65%,transparent 72%);width:24px;height:24px;left:-12px;top:-12px}
 .rkbar.t5{overflow:visible}.rkbar.t5 .tip{display:none}
-@keyframes shine{0%{left:-40%}60%,100%{left:120%}}@keyframes flow{to{background-position:-200% 0}}@keyframes pulse{50%{transform:scale(1.35);opacity:.7}}
+@keyframes shine{0%{transform:translateX(0)}60%,100%{transform:translateX(450%)}}@keyframes flow{to{background-position:-200% 0}}@keyframes pulse{50%{transform:scale(1.35);opacity:.7}}
 .rkmiss b{color:#fff}
 
 .lr{position:relative;overflow:hidden;border-width:1.5px;isolation:isolate}
@@ -112,3 +112,15 @@
 .bdi{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 10px #0008)}
 @media (prefers-reduced-motion:reduce){.bl,.bl *{animation:none!important}}
 .oxr .rkme .rkmiss b{display:inline;font-size:13px}.oxr details summary{list-style:none;margin-top:10px}.oxr details summary::-webkit-details-marker{display:none}
+
+.bl .fsp{position:absolute;overflow:hidden;pointer-events:none}
+.bl .fsp img{position:absolute;left:0;top:0;height:100%;width:1600%;max-width:none;animation:fsp 2.6s steps(16) infinite;will-change:transform}
+.bl .fsp.f7{left:-31.25%;top:-43.75%;width:162.5%;height:162.5%}
+.bl .fsp.fl7{left:25%;top:6.25%;width:46.875%;height:65.625%}.bl .fsp.fl7 img{animation-duration:1.6s}
+@keyframes fsp{to{transform:translateX(-100%)}}
+.rk-lite .bl .bsv{filter:none}
+.rk-lite .blw.w5 .bl,.rk-lite .blw.w6 .bl,.rk-lite .blw.w7 .bl{animation:fl3 3s ease-in-out infinite}
+.rk-lite .aura{filter:none;opacity:.28}
+.rk-lite .bl .sh{display:none}
+.rk-lite .rkbar i{animation:none!important}
+.rk-lite .bl .emr{box-shadow:none}
