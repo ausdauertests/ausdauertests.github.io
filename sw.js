@@ -1,4 +1,4 @@
-const C='ausdauer-22ef8cff',M='ausdauer-m-b5d1f05b',F=['./','index.html','en.html','manifest.webmanifest','icon-192-v2.png','icon-512-v2.png','apple-touch-icon-v2.png','favicon-v2.png'];
+const C='ausdauer-9dabb4e2',M='ausdauer-m-b5d1f05b',F=['./','index.html','en.html','manifest.webmanifest','icon-192-v2.png','icon-512-v2.png','apple-touch-icon-v2.png','favicon-v2.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==M).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const isMedia=u=>/\/media\//.test(new URL(u).pathname);
