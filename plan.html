@@ -34,6 +34,8 @@ button.m{background:var(--ink);color:var(--bg)}
 .ft{margin-top:26px;font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:8px}
 .err{padding:30px 18px;text-align:center}
 @media print{.act{display:none}body{font-size:12px}.card{break-inside:avoid}}
+.trk{border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:4px;padding:12px 14px;margin:16px 0}.trkh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.trkh span{font-size:14px;color:var(--sub);font-weight:700}.trkbar{height:8px;background:var(--card);border-radius:4px;margin:8px 0 12px;overflow:hidden}.trkbar i{display:block;height:100%;width:0;background:#23803a;transition:width .3s}.trkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.trkw{border:1px solid var(--line);border-radius:6px;padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.trkw small{flex-basis:100%;font-size:11px;color:var(--sub);font-weight:700;text-transform:uppercase;letter-spacing:.06em}.trkw label{display:inline-flex}.trkw input{position:absolute;opacity:0;width:0;height:0}.trkw span{width:24px;height:24px;border:1.5px solid var(--ink);border-radius:5px;display:inline-grid;place-items:center;cursor:pointer}.trkw input:checked+span{background:#23803a;border-color:#23803a}.trkw input:checked+span::after{content:"✓";color:#fff;font-size:15px;font-weight:700}
+@media print{.trk{display:none}}
 </style>
 </head>
 <body>
@@ -41,8 +43,8 @@ button.m{background:var(--ink);color:var(--bg)}
 <script>
 (async()=>{
 const L=/^en/.test(new URLSearchParams(location.search).get('l')||'')?'en':'de';
-const TX={de:{t:'Trainingsplan',save:'Zum Home-Bildschirm: unten auf «Teilen» → «Zum Home-Bildschirm»',print:'Drucken',share:'Teilen',err:'Der Plan konnte nicht geöffnet werden. Bitte den QR-Code erneut scannen.',ft:'Erstellt mit Oxivo · oxivo.app · Der Plan ersetzt keine ärztliche Beratung.',test:'Test vom',res:'Ergebnis'},
- en:{t:'Training plan',save:'Home screen: tap «Share» at the bottom → «Add to Home Screen»',print:'Print',share:'Share',err:'The plan could not be opened. Please scan the QR code again.',ft:'Created with Oxivo · oxivo.app · The plan does not replace medical advice.',test:'Test of',res:'Result'}}[L];
+const TX={de:{t:'Trainingsplan',save:'Zum Home-Bildschirm: unten auf «Teilen» → «Zum Home-Bildschirm»',print:'Drucken',share:'Teilen',err:'Der Plan konnte nicht geöffnet werden. Bitte den QR-Code erneut scannen.',ft:'Erstellt mit Oxivo · oxivo.app · Der Plan ersetzt keine ärztliche Beratung.',test:'Test vom',res:'Ergebnis',trk:'Meine Einheiten',wk:'Woche',units:'Einheiten',rt:'Nächster Test:'},
+ en:{t:'Training plan',save:'Home screen: tap «Share» at the bottom → «Add to Home Screen»',print:'Print',share:'Share',err:'The plan could not be opened. Please scan the QR code again.',ft:'Created with Oxivo · oxivo.app · The plan does not replace medical advice.',test:'Test of',res:'Result',trk:'My sessions',wk:'Week',units:'sessions',rt:'Next test:'}}[L];
 document.documentElement.lang=L==='en'?'en-GB':'de-CH';
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const app=document.getElementById('app');
@@ -53,6 +55,11 @@ try{
  const o=JSON.parse(new TextDecoder().decode(raw));
  document.title=(o.n?o.n+' · ':'')+TX.t;
  let html=`<main><div class="top"><div class="ox">${o.bn?'':'<svg viewBox="0 0 512 512" aria-hidden="true"><rect x="7" y="7" width="498" height="498" rx="100" fill="#fff" stroke="#141414" stroke-width="14"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/></svg>'}<span>${o.bn?E(o.bn):'Oxivo'}</span></div><div class="org">${o.bn?'':'<b>Ausdauerdiagnostik</b><br>'}${TX.t}</div></div><div class="ttl"><small>${TX.t}${o.tt?' · '+E(o.tt):''}</small><h1>${E(o.n||'')}</h1>${o.d?`<span>${TX.test} ${E(o.d)}</span>`:''}${o.r?`<br><span class="res">${TX.res}: ${E(o.r)}</span>`:''}</div>`;
+ {const hd=(o.b.find(b=>b[0]==='hd')||[])[1]||[],gv=re=>((hd.find(x=>re.test(x[0]))||[])[1]||'');const wk=parseInt(gv(/Zeitraum|Period/i))||8,fq=parseInt(gv(/Häufigkeit|Frequency/i))||3;
+  const KEY='oxp:'+location.hash.slice(3,60);let D={};try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  let rt='';const dm=String(o.d||'').match(/(\d+)\.(\d+)\.(\d{4})/);if(dm){const x=new Date(+dm[3],+dm[2]-1,+dm[1]+wk*7);rt=String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0')+'.'+x.getFullYear()}
+  html+=`<div class="trk"><div class="trkh"><b>${TX.trk}</b><span id="trkn"></span></div><div class="trkbar"><i id="trkbar"></i></div><div class="trkg">${Array.from({length:wk},(_,w)=>`<div class="trkw"><small>${TX.wk} ${w+1}</small>${Array.from({length:fq},(_,j)=>`<label><input type="checkbox" data-k="${w}-${j}"${D[w+'-'+j]?' checked':''}><span></span></label>`).join('')}</div>`).join('')}</div>${rt?`<p class="s">${TX.rt} <b>${rt}</b></p>`:''}</div>`;
+  setTimeout(()=>{const upd=()=>{const b=[...document.querySelectorAll('.trk input')],n=b.filter(x=>x.checked).length;document.getElementById('trkn').textContent=`${n} / ${b.length} ${TX.units}`;document.getElementById('trkbar').style.width=(b.length?n/b.length*100:0)+'%'};document.querySelectorAll('.trk input').forEach(x=>x.onchange=()=>{D[x.dataset.k]=x.checked?1:0;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}upd()});upd()},0)}
  for(const blk of o.b){const [k,v,w,cb]=blk;
   if(k==='h3')continue;
   if(k==='h4')html+=`<h4>${E(v)}</h4>`;
