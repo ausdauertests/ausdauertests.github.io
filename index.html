@@ -413,6 +413,7 @@ footer .legal-f{margin:0 0 14px;color:var(--ink);font-size:15px}footer .legal-f 
 .tx{display:inline-grid;place-items:center}.tx .ic{margin:0}#helpclose{display:inline-grid;place-items:center}
 .tbn{display:block;font-size:12px;color:var(--sub);text-align:center;margin-top:-4px}
 .tpdays label,.tpchk label{flex-direction:row!important;display:inline-flex!important;font-size:14px;font-weight:700;color:var(--ink)}.tpdays input,.tpchk input{width:18px!important;height:18px!important;min-height:0!important;padding:0!important;flex:none}.tpdays label:has(input:checked),.tpchk label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=date]{display:block;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none;text-align:left;box-sizing:border-box}input[type=date]::-webkit-date-and-time-value{text-align:left}
 </style>
 </head>
 <body>
@@ -1687,9 +1688,9 @@ async function msPDF(m){const J=await needPDF();const doc=new J({unit:'mm',forma
 /* ---- Speichern im Test (Schritt 5) ---- */
 function msPanel(k){const p=$(k+'-msp');if(!p)return;let tl='';try{tl=localStorage.getItem('ms-tl')||''}catch(e){}
  const keep=id=>{const e=$(id);return e?e.value:null};const pv=keep(k+'-mp'),dv=keep(k+'-md'),lv=keep(k+'-ml'),nv=keep(k+'-mn');
- p.innerHTML=`<h4>Messung speichern</h4><div class="msf"><label>Person (Kürzel oder Fall-Nr.)<input id="${k}-mp" maxlength="30" autocomplete="off" placeholder="z. B. AB-01"></label><label>Datum<input id="${k}-md" type="date"></label><label>Testleitung<input id="${k}-ml" maxlength="40" autocomplete="name"></label><label class="w">Bemerkungen<textarea id="${k}-mn" rows="2" maxlength="600" placeholder="z. B. Tagesform, Wetter, Abbruchgrund"></textarea></label></div>
+ p.innerHTML=`<h4>Messung speichern</h4><div class="msf"><label>Person (Name, Kürzel oder Fall-Nr.)<input id="${k}-mp" maxlength="30" autocomplete="off" placeholder="z. B. AB-01"></label><label>Datum<input id="${k}-md" type="date"></label><label>Testleitung<input id="${k}-ml" maxlength="40" autocomplete="name"></label><label class="w">Bemerkungen<textarea id="${k}-mn" rows="2" maxlength="600" placeholder="z. B. Tagesform, Wetter, Abbruchgrund"></textarea></label></div>
  ${MON?`<label class="msck"><input type="checkbox" id="${k}-mo" checked> Online speichern – privat, nur in deinem Konto sichtbar, auf allen Geräten abrufbar</label>`:`<p class="src">Wird nur auf diesem Gerät gespeichert, nicht online. Für ein anderes Gerät unter «Meine Messungen» «Sichern» und dort importieren.</p>`}
- <p class="src">Keine vollen Namen: Kürzel oder Fall-Nummer verwenden.</p>
+ <p class="src">Daten echter Personen nur mit deren Einverständnis speichern.</p>
  <div class="btns"><button class="main" data-mss="${k}" data-pdf="1"><i class="ic ic-doc"></i>Speichern + Protokoll (PDF)</button><button data-mss="${k}"><i class="ic ic-save"></i>Nur speichern</button><button data-msx="${k}">Abbrechen</button></div><div id="${k}-msr" role="status"></div>`;
  $(k+'-mp').value=pv??'';$(k+'-md').value=dv||msNow();$(k+'-ml').value=lv??tl;$(k+'-mn').value=nv??''}
 document.addEventListener('click',async e=>{const b=e.target.closest('button,[data-ms]');if(!b)return;const d=b.dataset;
