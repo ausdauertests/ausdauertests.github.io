@@ -95,7 +95,7 @@ button.main{background:var(--t);color:var(--on-t)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .read{font-size:14px;color:var(--sub);margin:8px 2px 0}
 .res{margin-top:14px}
-.res.hide .val{filter:blur(9px);user-select:none}
+.res.hide{display:none!important}
 .big{font-size:clamp(28px,4.5vw,42px);font-weight:800;color:var(--t);line-height:1.08;font-variant-numeric:tabular-nums}
 .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
 .row b{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -129,7 +129,7 @@ input:disabled{opacity:.8}
 .lvl{margin:4px 0 6px;font-size:14px}.plan li.fine{border-left:3px solid var(--t);padding-left:8px;list-style:none;margin-left:-14px}.eval{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.eval h4{margin:10px 0 6px;font-size:15px;color:var(--t)}
 .scale{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}.scale span{flex:1;font-size:11px;line-height:1.2;text-align:center;padding:8px 2px;border-radius:6px;background:var(--line);color:var(--sub);transition:background .6s,color .6s,transform .6s}
 .scale span.on{background:var(--t);color:var(--on-t);font-weight:700;transform:scale(1.06)}
-.res.hide .eval,.res.hide .flag{filter:blur(9px);user-select:none}
+
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.dot.ok{background:var(--ok)}.dot.vor{background:#d8a000}.dot.alt{background:var(--o)}.dot.stop{background:var(--bad)}
 .ref td{white-space:normal}
 .fb .hint{display:block;margin-top:6px;color:var(--ink);font-weight:700}.fb .good{display:block;margin-top:6px;color:var(--ok)}
