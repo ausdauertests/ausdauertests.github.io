@@ -429,6 +429,7 @@ input.btf{background:var(--ink)!important;color:var(--bg)!important;transition:b
 .prnew{align-items:flex-end}.prnew select{min-width:200px}
 @media(max-width:760px){.lvov{padding:0}.lvov .lvbox{border-radius:0;min-height:100%}.prb{overflow-x:auto}}
 .tpphone{border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin-top:12px}.tpphone h4{margin:0 0 8px}.tpqr{width:min(380px,86vw);background:#fff;padding:8px;border-radius:8px;cursor:zoom-in}.tpqr.big{position:fixed;inset:0;width:auto;z-index:9999;display:grid;place-items:center;border-radius:0;cursor:zoom-out}.tpqr.big svg{width:min(96vw,96vh);height:auto}a.btnl{color:var(--t);text-decoration:none}.tpqr svg{width:100%;height:auto;display:block}
+.kdash{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:12px 0 6px}.kdash>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}.kdash h3{margin:0 0 10px;font-size:16px}.kbars{display:grid;gap:8px}.kbar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}.kbar>div{height:12px;background:var(--line);border-radius:999px;overflow:hidden}.kbar i{display:block;height:100%;background:var(--ink);border-radius:999px;animation:kb .8s cubic-bezier(.22,1,.36,1) both;transform-origin:left}@keyframes kb{from{transform:scaleX(0)}}.kbar b{font-variant-numeric:tabular-nums;min-width:42px;text-align:right}
 </style>
 </head>
 <body>
@@ -1223,7 +1224,11 @@ function kontrolleAll(){const out=[],sims=[];for(const line of $('ko-list').valu
  const weak=Object.keys(byT).sort((a,b)=>avg(byT[a])-avg(byT[b]))[0];if(weak&&avg(byT[weak])<100)h+=`<p class="note">Am meisten Mühe: <b>${TNAME[weak]}</b> – diesen Test in der Nachbesprechung zuerst anschauen.</p>`;
  const err={};all.filter(r=>r.mk).forEach(r=>{const A=answers(CASES.find(x=>x.n===r.n)),bits=parseInt(r.mk,36);A.forEach((s2,i)=>{if(bits&(1<<i)){const key=TNAME[r.test]+' · '+s2.q.replace(/<[^>]+>/g,'');err[key]=(err[key]||0)+1}});if(bits&(1<<A.length)){const key=TNAME[r.test]+' · Messprotokoll';err[key]=(err[key]||0)+1}});
  const top=Object.entries(err).sort((a,b)=>b[1]-a[1]).slice(0,8);if(top.length)h+=`<h3 style="margin-top:18px">Häufigste Fehler</h3><div class="scr"><table><thead><tr><th>Test · Schritt</th><th>falsch</th></tr></thead><tbody>${top.map(([a,b])=>`<tr><td>${esc(a)}</td><td><b>${b}×</b></td></tr>`).join('')}</tbody></table></div><p class="src">Nur Codes mit Fehlerkennung (Endung nach dem letzten Bindestrich) werden gezählt.</p>`;
- $('ko-table').innerHTML=X+h+simH}
+ const dE={};sims.filter(r=>r.valid).forEach(r=>{const v=parseInt(r.m||'0',36);Object.entries(DERR).forEach(([bb,tx])=>{if(v&+bb)dE[tx]=(dE[tx]||0)+1})});const dTop=Object.entries(dE).sort((x,y)=>y[1]-x[1]).slice(0,6);
+ const bars=(items,mx,unit)=>`<div class="kbars">${items.map(([l,v,t])=>`<div class="kbar"><span>${esc(l)}</span><div><i style="width:${Math.max(2,Math.round(v/(mx||1)*100))}%"></i></div><b>${t!=null?t:v+(unit||'')}</b></div>`).join('')}</div>`;
+ const tAvg=Object.keys(TNAME).filter(t=>byT[t]).map(t=>[TNAME[t],avg(byT[t]),f(avg(byT[t]),0)+' %']);
+ const dash=`<div class="kdash"><div><h3>Ø richtig pro Test</h3>${tAvg.length?bars(tAvg,100):'<p class="note">Noch keine Aufträge.</p>'}<p class="note">${all.length} Abgaben · Klasse Ø ${all.length?f(avg(all.map(r=>r.sc/r.tot)),0)+' %':'–'}</p></div>${top.length?`<div><h3>Häufigste Fehler im Auftrag</h3>${bars(top.map(([x,y])=>[x,y,y+'×']),top[0][1])}</div>`:''}${dTop.length?`<div><h3>Häufigste Fehler in der Durchführung</h3>${bars(dTop.map(([x,y])=>[x,y,y+'×']),dTop[0][1])}</div>`:''}</div>`;
+ $('ko-table').innerHTML=dash+X+h+simH}
 function koExtra(out,sims){const LN={A:'Åstrand',P:'PWC',C:'Conconi',G:'6-Min-Gehtest',L:'Laktat'},P={};const key=n=>n.trim().toLowerCase();
  out.forEach(r=>{const o=P[key(r.name)]=P[key(r.name)]||{name:r.name,au:[],si:[]};o.au.push(r)});sims.forEach(r=>{const o=P[key(r.name)]=P[key(r.name)]||{name:r.name,au:[],si:[]};o.si.push(r)});
  const rows=Object.values(P).sort((a,b)=>a.name.localeCompare(b.name,'de'));if(!rows.length)return'';
