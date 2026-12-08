@@ -1610,7 +1610,7 @@ function adFill(){const box=$('mdadmin'),L=window.oxCodes?window.oxCodes():null;
  const out=$('adout');if(!out.dataset.db){out.dataset.db='1';adLoad()}}
 const AD={RN:{stud:'Students',doz:'Lecturers',coach:'Coach',all:'Test access',admin:'Admin'},d:null,busy:0};
 function adToday(){return new Date().toISOString().slice(0,10)}
-function adStat(d){const t=adToday();if(d<t)return['expired','ad-x'];const n=Math.round((new Date(d)-new Date(t))/864e5);return n<=30?[`expires in ${n} days`,'ad-w']:['active','ad-ok']}
+function adStat(d){const t=adToday();if(d<t)return['expired','ad-x'];const n=Math.round((new Date(d)-new Date(t))/864e5);return n<=30?[n===1?'expires tomorrow':`expires in ${n} days`,'ad-w']:['active','ad-ok']}
 function adGen(lbl){const A='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',p=String(lbl||'').toUpperCase().normalize('NFD').replace(/[^A-Z0-9]/g,'').slice(0,6)||'OXIVO';let r='';const a=new Uint32Array(5);crypto.getRandomValues(a);a.forEach(x=>r+=A[x%A.length]);return p+r}
 function adDef(role){const d=new Date();if(role==='stud'){let y=d.getFullYear()+(d.getMonth()>=7?1:0);return y+'-07-31'}if(role==='all'){d.setMonth(d.getMonth()+3);return d.toISOString().slice(0,10)}d.setFullYear(d.getFullYear()+1);return d.toISOString().slice(0,10)}
 function adLoad(){const out=$('adout'),A=window.oxAcc&&window.oxAcc();if(!A)return;out.innerHTML='<p class="adnote">Loading codes from the database …</p>';
