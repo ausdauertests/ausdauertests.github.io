@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <script>try{localStorage.setItem('oxivo-lang','en')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>oxivo – Understanding and calculating endurance tests</title>
@@ -1256,7 +1257,7 @@ function kontrolle(){const name=$('ko-name').value,cd=$('ko-code').value.trim().
  $('dlcat').innerHTML=C.map(([c,t,d])=>`<div class="dlg"><h4>${t}</h4><p class="src">${d}</p>${Object.entries(PDFS).filter(([,x])=>x.c===c).map(([id,x])=>`<button data-dl="${id}"><i class="ic ic-doc"></i>${x.n} <small>(${x.p} pages)</small></button>`).join('')}</div>`).join('')+'<p class="src">Each protocol: before the test (red flags, medication, decision) · procedure and equipment · measurement protocol · interpretation and training. Print double-sided.</p>'})();
 
 (()=>{const b=$('palbtn'),r=document.documentElement;const ap=d=>{r.dataset.theme=d?'dark':'light';b.innerHTML=d?'<i class="ic ic-contrast"></i>Black on white':'<i class="ic ic-contrast"></i>White on black';b.setAttribute('aria-pressed',d);b.title=d?'Switch to black text on a white background':'Switch to white text on a black background'};
- let d=false;try{d=localStorage.getItem('theme')==='dark'}catch(e){}ap(d);b.onclick=()=>{d=!d;ap(d);try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}}})();
+ let d=true;try{d=localStorage.getItem('theme')!=='light'}catch(e){}ap(d);b.onclick=()=>{d=!d;ap(d);try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}}})();
 /* ================= Steuerung ================= */
 build();buildSim();buildAU();buildWahl();$('w-go').onclick=wahl;$('w-rnd').onclick=()=>{const r=(a,b)=>Math.round(a+Math.random()*(b-a));const sx=pick(['w','m']);$('w-sex').value=sx;$('w-age').value=r(18,82);$('w-cm').value=sx==='m'?r(166,190):r(155,178);$('w-kg').value=sx==='m'?r(62,110):r(50,95);['act','sport','ziel','zweck','ortho'].forEach(i=>{const e=$('w-'+i);e.value=pick([...e.options].map(o=>o.value))});$('w-dis').value=pick(['none','none','none','cv','met','lung']);$('w-sym').value=Math.random()<.1?'yes':'no';$('w-sys').value=r(110,175);$('w-dia').value=r(65,100);$('w-hr').value=r(52,92);$('w-med').value=pick(SITPOOL);wahl()};document.addEventListener('click',e=>{const b=e.target.closest('[data-take]');if(b)takeWahl(b.dataset.take)});$('au-start').onclick=auftrag;$('ko-go').onclick=kontrolle;$('ko-all').onclick=kontrolleAll;$('ko-vgo').onclick=verteilen;
 const run={a:()=>{astrand();medCheck('a')},p:()=>{pwc();medCheck('p')},c:()=>{conconi();medCheck('c')},g:()=>{geh();medCheck('g')},l:()=>{laktat();medCheck('l')}};
