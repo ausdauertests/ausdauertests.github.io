@@ -997,7 +997,7 @@ html[data-role=stud] .stdue,html[data-role=doz] .stdue{display:none}
 .simctl .spd button.on{background:var(--ink)!important;color:var(--bg)!important}}
 .auhd small,.kohd small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:700}.auhd h2,.kohd h2{margin:2px 0 6px}.auhow{margin:12px 0 0}.aulinks{margin-top:10px}.aulinks button{min-height:40px;font-size:14px}
 .kohd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 12px}.kohd button{flex:none;min-height:40px;font-size:14px}.kooff{margin-top:12px}.kooff h4{margin:16px 0 4px}
-html[data-role=all] #v-auftrag .austu{display:none}
+html[data-role=all]:not(.adm) #v-auftrag .austu{display:none}
 .aut .auhd{margin-bottom:14px}
 .aut .auhd a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .kodb.inau #ko-ol,.kodb.inau #ko-rank,.kodb.inau #ko-err,.kodb.inau .kodbrow,.kodb.inau #ko-dbst,.kodb.inau .kodbt,.kodb:not(.inau) .kodba{display:none}
@@ -2439,6 +2439,9 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
+
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Flashcards',d:'Questions from all topics',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -2805,6 +2808,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 /* ---------- Was ist neu ---------- */
 const NEWS=[
+ {id:'n261210a2',d:'2026-12-10',r:['admin'],go:'rk',ic:'chart',t:['Gesamtansicht mit allem','Overview shows everything'],x:['In der Gesamtansicht siehst du jetzt auch alles der Lernenden: Rang und Rangliste, Profil, Auftrag mit Mitmachen-Teil, dazu alle Dozierenden-Funktionen und alle «Was ist neu»-Einträge.','The overview now also shows everything learners see: rank and ranking, profile, the join part of tasks, plus all teacher features and all What’s-new entries.']},
  {id:'n261210x1',d:'2026-12-10',r:['stud','doz','admin','coach'],go:'bt',ic:'vs',t:['Battle und Nachrichten am PC','Battle and messages on desktop'],x:['Battle-Menü im neuen Arena-Look mit Farben pro Spiel. Am PC öffnen Battle und Nachrichten jetzt als grosses Fenster in der Mitte. Der Ton-Knopf im Rang-Fenster ist sauber ausgerichtet.','Battle menu in the new arena look with a colour per game. On desktop, battles and messages now open as a large centred window. The sound button in the rank window is aligned properly.']},
  {id:'n261210s1',d:'2026-12-10',r:['stud'],go:'bt',ic:'vs',t:['Battles','Battles'],x:['Tritt gegen andere an: 10 Spiele (Lernkarten, Nomogramm, Rechen-Sprint, Grafik, Darf ich testen? und mehr). Zu zweit an einem Handy, als Duell oder live. Sieg +15 Punkte, Teilnahme +5.','Compete against others: 10 games (flashcards, nomogram, calc sprint, graphs, may I test? and more). Two players on one phone, as a duel or live. Win +15 points, taking part +5.']},
  {id:'n261210s2',d:'2026-12-10',r:['stud'],go:'bt',ic:'beamer',t:['Klassen-Turnier und Battle-Aufträge','Class tournaments and battle tasks'],x:['Startet deine Lehrperson ein Turnier am Beamer, erscheint unten «Mitmachen». Battle-Aufträge siehst du oben im Battle-Menü mit Fortschritt.','When your teacher starts a tournament on the projector, "Join" appears at the bottom. Battle tasks show at the top of the battle menu with your progress.']},
@@ -2834,6 +2838,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nwx],[data
  if(d.news!=null){const x=document.querySelector('[data-mclose]');if(x)x.click();nwShow(true);return}
  if(d.nwx!=null){nwClose();return}
  if(d.nwgo){nwClose();if(d.nwgo==='bt')btHome();else if(d.nwgo==='chat')chOpen();else if(d.nwgo==='rk'&&typeof rkPop==='function')rkPop();return}});
+/* Admin: alles sehen */
+function admFlag(){const A=window.oxAcc&&window.oxAcc();document.documentElement.classList.toggle('adm',!!(A&&A.s==='admin'))}
+admFlag();setInterval(admFlag,3000);addEventListener('hashchange',admFlag);
 /*<BT*/
 /* ---- Lernvideos ---- */
 function sciSeen(){try{return JSON.parse(localStorage.getItem('oxivo-sci')||'{}')}catch(e){return{}}}
@@ -2889,7 +2896,7 @@ function rkLib(){if(window.OXR)return Promise.resolve();if(RKP)return RKP;RKP=ne
 function spGet(){try{return JSON.parse(localStorage.getItem('oxivo-sprof')||'null')}catch(e){return null}}
 function spName(){const P=spGet();return P?(P.vn+' '+P.nn).trim():''}
 function rkName(){let n=spName();try{n=n||localStorage.getItem('oxivo-rkname')||(AU&&AU.name)||''}catch(e){}if(!n){const i=$('au-name');n=i?i.value:''}return String(n||'').trim()}
-function rkOn(){const A=window.oxAcc&&window.oxAcc();return !!(A&&window.oxDB&&(document.documentElement.dataset.role||'')==='stud')}
+function rkOn(){const A=window.oxAcc&&window.oxAcc(),r=document.documentElement.dataset.role||'';return !!(A&&window.oxDB&&(r==='stud'||(A.s==='admin'&&r==='all')))}
 function rkAdd(n){try{const q=+(localStorage.getItem('oxivo-rkq')||0)+n;localStorage.setItem('oxivo-rkq',String(Math.min(q,1500)))}catch(e){}RKC=null}
 function spTok(){const P=spGet();return P&&P.tok||''}
 let SPLOST=0;function spPinLost(){if(SPLOST++)return;const P=spGet();if(P){delete P.pinok;delete P.tok;try{localStorage.setItem('oxivo-sprof',JSON.stringify(P))}catch(e){}}setTimeout(()=>{spOpen();const fb=$('sp-fb');if(fb){fb.className='fb no';fb.textContent='Please confirm your PIN so your points are saved.'}},300)}
@@ -3305,7 +3312,7 @@ document.addEventListener('input',e=>{if(e.target.id==='cu-q'){CUQ=e.target.valu
 function mdFill(){try{pushUI()}catch(e){}try{kdList()}catch(e){}try{cuList()}catch(e){}try{adFill()}catch(e){}{const w=$('mdwho'),A0=window.oxAcc?window.oxAcc():null;if(w)w.textContent={all:'Full view',stud:'Students',doz:'Lecturers',coach:'Coach'}[document.documentElement.dataset.role||'all']+(A0?' · '+A0.l:'')}{const ib=$('mdintro');if(ib)ib.textContent='Introduction'}{const gb=$('mdguide');if(gb)gb.querySelector('span').textContent='Guide'}const L=/^en/.test(document.documentElement.lang)?'en':'de';document.querySelectorAll('#mdth a').forEach(a=>a.classList.toggle('on',a.dataset.th===(document.documentElement.dataset.theme||'light')));document.querySelectorAll('.mdseg a[data-lang]').forEach(a=>a.classList.toggle('on',a.dataset.lang===L));
  {const pb=$('palbtn');if(pb&&pb.parentNode&&!pb.parentNode.classList.contains('mdrow'))pb.parentNode.style.display='none'}const ob=$('offbtn'),mo=$('mdoff');if(ob&&mo&&!mo.contains(ob)){mo.append(ob.parentNode);const oi=$('offinfo');if(oi)mo.append(oi)}if(mo)mo.hidden=!ob;
  const br=$('mdbr');if(br&&typeof brHTML==='function')br.innerHTML=brHTML();
- const ac=$('mdacc'),A=window.oxAcc?window.oxAcc():null;if(ac)ac.innerHTML=`<div class="mdacc"><div class="mdav" aria-hidden="true">${A?esc(String((document.documentElement.dataset.role==='stud'&&spName())||A.l).replace(/\(.*?\)/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()):'?'}</div><div class="mdai">${A?`<b>${esc((document.documentElement.dataset.role==='stud'&&spName())||A.l)}</b><small>${{all:'Full view',stud:'Students',doz:'Lecturers',coach:'Coach'}[document.documentElement.dataset.role||'all']}${document.documentElement.dataset.role==='stud'&&spName()?' · '+esc((spGet()||{}).kl||A.l):''} · Code ${esc(String(A.c).toUpperCase())}</small><small>valid until ${A.d.split('-').reverse().join('.')}</small>`:'<b>Without access code</b><small>Preview or local version</small>'}</div>${(window.oxBase||'all')==='all'?`<div class="mdrole" role="group" aria-label="Switch view">${[['all','Full view'],['stud','Students'],['doz','Lecturers'],['coach','Coach']].map(([v,l])=>`<button data-mrole="${v}" class="${(document.documentElement.dataset.role||'all')===v?'on':''}">${l}</button>`).join('')}</div>`:''}${A?'<div class="mdab">'+(document.documentElement.dataset.role==='stud'?'<button data-sprof>Profile</button>':'')+'<button data-mwel="1">My code</button><button data-mlogout="1">Sign out</button></div>':''}</div>`;mdRank()}
+ const ac=$('mdacc'),A=window.oxAcc?window.oxAcc():null;if(ac)ac.innerHTML=`<div class="mdacc"><div class="mdav" aria-hidden="true">${A?esc(String((document.documentElement.dataset.role==='stud'&&spName())||A.l).replace(/\(.*?\)/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()):'?'}</div><div class="mdai">${A?`<b>${esc((document.documentElement.dataset.role==='stud'&&spName())||A.l)}</b><small>${{all:'Full view',stud:'Students',doz:'Lecturers',coach:'Coach'}[document.documentElement.dataset.role||'all']}${document.documentElement.dataset.role==='stud'&&spName()?' · '+esc((spGet()||{}).kl||A.l):''} · Code ${esc(String(A.c).toUpperCase())}</small><small>valid until ${A.d.split('-').reverse().join('.')}</small>`:'<b>Without access code</b><small>Preview or local version</small>'}</div>${(window.oxBase||'all')==='all'?`<div class="mdrole" role="group" aria-label="Switch view">${[['all','Full view'],['stud','Students'],['doz','Lecturers'],['coach','Coach']].map(([v,l])=>`<button data-mrole="${v}" class="${(document.documentElement.dataset.role||'all')===v?'on':''}">${l}</button>`).join('')}</div>`:''}${A?'<div class="mdab">'+(document.documentElement.dataset.role==='stud'||(A.s==='admin'&&document.documentElement.dataset.role==='all')?'<button data-sprof>Profile</button>':'')+'<button data-mwel="1">My code</button><button data-mlogout="1">Sign out</button></div>':''}</div>`;mdRank()}
 function mdRank(){const ac=$('mdacc'),box=ac&&ac.querySelector('.mdacc');if(!box||!rkOn())return;const nm=rkName(),A=window.oxAcc(),ai=box.querySelector('.mdai');
  if(nm.length<2){ai.insertAdjacentHTML('afterend','<button class="mdrk0" data-rkopen>Enter your name and see your rank</button>');return}
  rkGet().then(R=>{R=Array.isArray(R)?R:[];if(!box.isConnected)return;const k=nm.toLowerCase(),j=(R.findIndex(x=>x.me)>=0?R.findIndex(x=>x.me):R.findIndex(x=>String(x.name||'').trim().toLowerCase()===k)),p=(j>=0?R[j].pts:0)+rkPend(),O=window.OXR,i=O.tierOf(p),c=O.T[i].c;
