@@ -6,7 +6,123 @@
 <script>try{localStorage.setItem('oxivo-lang','en')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{if(localStorage.getItem('oxivo-zugang')||!/(^|\.)oxivo\.(app|ch)$|github\.io$/.test(location.hostname))document.documentElement.classList.add('oxs')}catch(e){}</script>
-<style>html.oxs::after{content:"";position:fixed;inset:0;z-index:99990;background:#000;transition:opacity .7s ease}html[data-theme=light].oxs::after{background:#fff}html.oxs.oxs-out::after{opacity:0}html.oxs{overflow:hidden}</style>
+<style>html.oxs::after{content:"";position:fixed;inset:0;z-index:99990;background:#000;transition:opacity .7s ease}html[data-theme=light].oxs::after{background:#fff}html.oxs.oxs-out::after{opacity:0}html.oxs{overflow:hidden}/*BT>*/.ic-vs{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.9%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2%22/%3E%3C/svg%3E")}.btbox{max-width:900px}
+.bttr{display:flex;gap:8px;align-items:center}.btmu{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:99px;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.bthero{display:flex;gap:14px;align-items:center;margin:14px 0 12px;padding:14px;border-radius:16px;background:linear-gradient(120deg,#1d2b64,#7b1fa2 60%,#e8590c);color:#fff}
+.bthero b{display:block;font-size:17px}.bthero small{opacity:.85;font-size:13px}
+.btvsl{width:54px;height:54px;flex:none;border-radius:14px;background:rgb(255 255 255/.14);display:grid;place-items:center}.btvsl span{font-weight:900;font-size:20px;font-style:italic;letter-spacing:-.5px;text-shadow:0 2px 0 rgb(0 0 0/.3)}
+.btseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 6px}
+.btseg button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 6px;font:inherit;cursor:pointer;text-align:center}
+.btseg button b{display:block;font-size:14px}.btseg button small{color:var(--sub);font-size:11.5px}
+.btseg button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}.btseg button.on small{color:inherit;opacity:.75}.btseg button:disabled{opacity:.45;cursor:default}
+.btnote{color:var(--sub);font-size:13px;margin:6px 0}
+.btgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.btg,.btin,.btpr{display:flex;gap:11px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 12px;font:inherit;cursor:pointer;width:100%;transition:transform .15s,border-color .15s}
+.btg{animation:btin .35s var(--d,0s) both}
+.btg:hover,.btin:hover,.btpr:hover{border-color:var(--ink);transform:translateY(-1px)}
+.btg b,.btin b,.btpr b{display:block;font-size:14.5px}.btg small,.btin small,.btpr small{color:var(--sub);font-size:12.5px;line-height:1.3;display:block}
+.btgi{width:38px;height:38px;flex:none;border-radius:11px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}.btgi svg{width:21px;height:21px}
+.btgi.big{width:52px;height:52px;border-radius:14px}.btgi.big svg{width:28px;height:28px}
+.btin{margin-bottom:6px}.btin>span:not(.btgi){flex:1;min-width:0}.btin em{font-style:normal;font-weight:700;font-size:12.5px;color:var(--sub)}.btin em.w{color:var(--ok)}.btin em.l{color:var(--bad)}
+.btin.hot{border-color:#e8590c;background:light-dark(#fff4e6,#2b1a0c)}.btin.hot em{color:#e8590c}
+.btsel{display:flex;gap:12px;align-items:center;margin:14px 0 4px}.btsel b{display:block;font-size:16px}.btsel small{color:var(--sub);font-size:13px}
+.bthot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}.bthot label{font-size:13px;color:var(--sub);display:grid;gap:4px}
+.bthot input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.btpl{display:grid;gap:6px}.btpr>span:not(.btbd){flex:1;min-width:0}
+.btcrs{width:40px;height:40px;object-fit:contain;flex:none}
+.btbd{display:inline-flex;gap:3px;align-items:center}.btbd .axb{width:24px;height:24px}.btbd .axb svg{width:14px;height:14px}.btbd.none{font-size:11.5px;color:var(--sub)}
+.btvsc{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:14px 0}
+.btpc{border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center;background:var(--card);display:grid;justify-items:center;gap:3px;min-width:0}
+.btpc .btnm{font-size:16px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btpc small{color:var(--sub);font-size:12px}
+.btcrw{height:74px;display:grid;place-items:center}.btcr{width:72px;height:72px;object-fit:contain}
+.btvsm{font-weight:900;font-style:italic;font-size:28px;color:#e8590c}
+.btstage{min-height:100%;display:grid;align-content:center;gap:18px;padding:20px 12px;max-width:760px;margin:0 auto;color:#fff}
+#bt:has(.btstage){background:radial-gradient(circle at 50% 40%,#3b1d6e,#0b0b18 70%)}
+.btstage .btpc{background:rgb(255 255 255/.08);border-color:rgb(255 255 255/.18);color:#fff}.btstage .btpc small,.btstage .btbd.none{color:rgb(255 255 255/.7)}
+.btvsc.big .btcrw{height:110px}.btvsc.big .btcr{width:108px;height:108px}
+.btpc.l.in{animation:btfl .55s cubic-bezier(.2,.9,.25,1.2) both}.btpc.r.in{animation:btfr .55s cubic-bezier(.2,.9,.25,1.2) both}
+.btvsm.slam{font-size:56px;color:#ffd43b;text-shadow:0 0 30px #ff922b,0 4px 0 #c92a2a;animation:btslam .5s .45s cubic-bezier(.3,1.6,.5,1) both}
+.btgame{display:flex;gap:10px;align-items:center;justify-content:center;animation:btin .4s .9s both}.btgame .btgi{background:rgb(255 255 255/.1);border-color:rgb(255 255 255/.2)}.btgame b{font-size:17px}.btgame small{opacity:.7;margin-left:6px}
+.btcd{height:120px;display:grid;place-items:center}.btcd span{font-size:96px;font-weight:900;line-height:1;animation:btpop .9s both}.btcd span.go{color:#69db7c;font-size:80px}
+.btlob{display:grid;justify-items:center;text-align:center;gap:8px;padding:50px 10px}.btlob b{font-size:18px}.btlob small{color:var(--sub)}
+.btpulse{animation:btpls 1.4s infinite}
+.bthud{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:12px 0 8px}
+.bthp{border:1px solid var(--line);border-radius:12px;padding:7px 11px;background:var(--card);min-width:0;transition:transform .2s}.bthp b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bthp span{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.bthp.r{text-align:right}.bthp.on{border-color:#e8590c;box-shadow:0 0 0 2px rgb(232 89 12/.25)}.bthp small{display:block;font-size:11px;color:var(--sub)}.bthp small.on{color:var(--ok)}
+.bthp.bump{animation:btbump .5s}
+.btri{text-align:center}.btri small{display:block;color:var(--sub);font-size:11px}.btri b{font-size:16px}
+.bttime{display:flex;align-items:center;gap:10px;margin-bottom:6px}.bttime>div{position:relative;flex:1;height:8px;border-radius:9px;background:var(--tl);overflow:hidden}.bttime i{position:absolute;inset:0;background:linear-gradient(90deg,#e03131,#f59f00 30%,#2f9e44 60%);transform-origin:left;animation:bttm linear both}
+.bttime span{font-size:13px;font-weight:700;min-width:22px;text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
+.btq{border-radius:16px;padding:16px;background:var(--card);border:1px solid var(--line);margin:18px 0 10px}.btq.in{animation:btin .35s both}.btq small{display:block;color:var(--sub);font-size:12px;margin-bottom:3px}.btq b{font-size:17px;line-height:1.35;display:block}
+.bthint{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--sub);background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:3px 8px}
+.btfig{background:#fff;border-radius:12px;padding:6px;margin:0 0 10px;border:1px solid var(--line)}.btfig svg{display:block;width:100%;height:auto;max-height:52vh}
+.btopts{display:grid;gap:8px}.btopts.two{grid-template-columns:1fr 1fr}
+.btopts button,.btpair button,.btord button{display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;cursor:pointer;animation:btin .3s var(--d,0s) both;transition:border-color .15s,background .15s}
+.btopts button i{font-style:normal;font-weight:700;width:26px;height:26px;border-radius:8px;background:var(--card);display:grid;place-items:center;flex:none;font-size:13px}
+.btopts button:hover:not(:disabled){border-color:var(--ink)}.btopts.st button small{display:block;color:var(--sub);font-size:12.5px}
+.btopts button.ok,.btpair button.ok,.btord button.ok{border-color:var(--ok);background:light-dark(#ebfbee,#0f2a17)}.btopts button.ok i{background:var(--ok);color:#fff}
+.btopts button.no,.btpair button.no{border-color:var(--bad);background:light-dark(#fff5f5,#2c1212)}.btopts button.no i{background:var(--bad);color:#fff}.btopts button.no{animation:btshake .4s}
+.btopts button:disabled{cursor:default}
+.btnum{display:flex;gap:8px;align-items:center}.btnum input{flex:1;font:inherit;font-size:22px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-width:0}.btnum em{font-style:normal;color:var(--sub)}
+.btpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btpair>div{display:grid;gap:8px;align-content:start}.btpair button{font-size:14px;justify-content:space-between}
+.btpair button i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);flex:none}.btpair button.set i{background:var(--pc);border-color:var(--pc)}.btpair button.set{border-color:var(--pc)}.btpair button.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--line)}
+.btord{display:grid;gap:8px}.btord button i{font-style:normal;font-weight:800;width:26px;height:26px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;flex:none;font-size:13px}.btord button.set i{border-style:solid;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btfb{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px;border-radius:12px;animation:btin .3s both}.btfb p{margin:0;font-size:14px;line-height:1.45}
+.btfb.good{background:light-dark(#ebfbee,#0f2a17)}.btfb.mid{background:light-dark(#fff9db,#2b250c)}.btfb.bad{background:light-dark(#fff5f5,#2c1212)}
+.btgain{font-weight:900;font-size:22px;color:var(--ok);animation:btpop .6s both;flex:none}.btgain.z{color:var(--sub)}
+.bthand{text-align:center;padding:40px 10px;display:grid;justify-items:center;gap:8px}.bthand b{font-size:24px}.bthand p{color:var(--sub);margin:0 0 10px}
+.btres{text-align:center;margin:18px 0 6px}.btres b{display:block;font-size:30px;font-weight:900}.btres small{color:var(--sub)}
+.btfin.won .btres b{background:linear-gradient(90deg,#f59f00,#e8590c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btpods{display:flex;justify-content:center;gap:16px;align-items:flex-end;height:230px;margin:10px 0 14px}
+.btpod{width:min(40%,170px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.btpod b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btpt{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.btpod>i{display:block;width:100%;height:calc(var(--h)*150px);border-radius:12px 12px 4px 4px;background:var(--tl);transform-origin:bottom;animation:btgrow .9s .2s cubic-bezier(.2,.9,.3,1) both}
+.btpod.win>i{background:linear-gradient(180deg,#ffd43b,#f59f00)}.btpod.draw>i{background:linear-gradient(180deg,#a5d8ff,#4dabf7)}
+.btcrown{position:absolute;top:-6px;color:#f59f00;width:34px;animation:btpop .6s 1s both}.btcrown svg{width:34px;height:34px}
+.btearn{display:flex;gap:10px;align-items:center;justify-content:center;margin:0 0 12px;animation:btin .4s 1.1s both}.btearn b{font-size:22px;color:var(--ok)}.btearn span{color:var(--sub);font-size:13px}
+.btfin .btns{justify-content:center}
+.btconf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999}.btconf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:btfall linear forwards}
+@keyframes btin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes btfl{from{opacity:0;transform:translateX(-60%) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes btfr{from{opacity:0;transform:translateX(60%) rotate(6deg)}to{opacity:1;transform:none}}
+@keyframes btslam{from{opacity:0;transform:scale(3) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes btpop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes btpls{50%{transform:scale(1.08);opacity:.75}}
+@keyframes bttm{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes btbump{40%{transform:scale(1.08)}}
+@keyframes btshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes btgrow{from{transform:scaleY(0)}}
+@keyframes btfall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+@media(max-width:560px){.btopts.two{grid-template-columns:1fr}.btgrid{grid-template-columns:1fr}.btvsm.slam{font-size:40px}.btvsc.big .btcr{width:84px;height:84px}.btvsc.big .btcrw{height:88px}.btpair button{font-size:13px;padding:9px}.btq b{font-size:16px}.bthot{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#bt *{animation-duration:.01s!important}}
+.btav{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:24px;background:linear-gradient(135deg,#4dabf7,#7048e8);color:#fff}.btpc.r .btav{background:linear-gradient(135deg,#ff922b,#e64980)}.btvsc.big .btav{width:92px;height:92px;font-size:34px}.btstage .btgi{color:#fff}
+.btpair>div+div button{justify-content:flex-start}
+#bt .btcrs{width:44px;height:44px;flex:none;display:block}
+#bt .btcr{width:72px;height:72px;display:block}
+#bt .btvsc.big .btcr{width:108px;height:108px}
+@media(max-width:560px){#bt .btvsc.big .btcr{width:84px;height:84px}}
+#bt .btcr .bdi,#bt .btcrs .bdi{width:100%;height:100%;margin:0}
+.chbox{max-width:760px}
+.chth{display:flex;gap:11px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer;margin-bottom:6px}
+.chth:hover{border-color:var(--ink)}.chth>span:not(.chav){flex:1;min-width:0}.chth b{display:block;font-size:14.5px}.chth small{display:block;color:var(--sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chth em{font-style:normal;font-size:11.5px;color:var(--sub);display:grid;justify-items:end;gap:3px;flex:none}.chth em i{font-style:normal;background:#e8590c;color:#fff;border-radius:99px;min-width:20px;height:20px;padding:0 6px;display:grid;place-items:center;font-weight:700;font-size:11.5px}
+.chth.un b{font-weight:800}.chth.un{border-color:#e8590c}
+.chav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;background:#495057}.chav svg{width:20px;height:20px}.chav.all{background:linear-gradient(135deg,#e8590c,#c2255c)}.chav.class{background:linear-gradient(135deg,#1c7ed6,#7048e8)}.chav.t{background:linear-gradient(135deg,#2f9e44,#0c8599)}.chav.s{background:linear-gradient(135deg,#868e96,#495057)}
+.chnew{margin:12px 0 4px}.chsel{display:grid;gap:4px;font-size:13px;color:var(--sub);margin:12px 0}.chsel select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chthv{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0!important}
+.chmsgs{flex:1;overflow:auto;padding:12px 2px;display:flex;flex-direction:column;gap:6px}
+.chmsg{max-width:82%;align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:7px 11px 5px}
+.chmsg.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-color:var(--ink);border-radius:16px 16px 4px 16px}
+.chmsg small{display:block;font-size:11.5px;color:var(--sub);font-weight:700}.chmsg p{margin:0;font-size:15px;line-height:1.4;overflow-wrap:anywhere}.chmsg time{display:block;text-align:right;font-size:10.5px;opacity:.6}
+.chday{align-self:center;font-size:11.5px;color:var(--sub);background:var(--card);border-radius:99px;padding:2px 10px;margin:6px 0}
+.chin{display:flex;gap:8px;align-items:flex-end;padding:8px 0 max(4px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.chin textarea{flex:1;font:inherit;font-size:16px;resize:none;border:1px solid var(--line);border-radius:18px;padding:9px 14px;background:var(--bg);color:var(--ink);max-height:140px}
+.chin button{border-radius:18px}
+.chbadge{margin-left:auto;font-style:normal;background:#e8590c;color:#fff;border-radius:99px;min-width:20px;height:20px;padding:0 6px;display:inline-grid;place-items:center;font-weight:700;font-size:11.5px}
+#menubtn.chun{position:relative}#menubtn.chun::after{content:'';position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#e8590c;box-shadow:0 0 0 2px var(--bg)}
+.adseen{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:7px 0;border-bottom:1px solid var(--line)}.adseen small{grid-column:1;color:var(--sub);font-size:12px}.adseen span{grid-column:2;grid-row:1/3;align-self:center;font-variant-numeric:tabular-nums;font-size:13.5px;text-align:right}.adseen em{font-style:normal;color:var(--sub);margin-left:8px;font-size:12px}
+.adseg{display:flex;gap:6px;margin:6px 0}.adseg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}.adseg button.on{background:var(--ink);color:var(--bg)}
+/*<BT*/</style>
 <title>Oxivo – Endurance test app: Åstrand, Conconi, Cooper, PWC, lactate</title>
 <link rel="preload" href="dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#ffffff">
@@ -1021,8 +1137,8 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
 <div id="mdrawer" class="mdr" hidden><div class="mdbg" data-mclose="1"></div><aside class="mdp" role="dialog" aria-modal="true" aria-labelledby="mdt"><div class="mdh"><div><b id="mdt">Menu</b><small id="mdwho"></small></div><button class="mdx" data-mclose="1" aria-label="Close menu">×</button></div>
 <section class="md-top"><div id="mdacc"></div></section>
 <section class="only-doz md-unt"><h4>Teaching</h4><div class="mdl"><a class="mdb" href="#auftrag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Class assignment</a><a class="mdb" href="#kontrolle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Check: submissions and class statistics</a></div></section>
-<section class="no-coach md-lern"><h4>Learning</h4><div class="mdl"><details class="dlcat no-doz" id="lsbox"><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/></svg>My progress</summary><div id="lsout"></div></details><details class="dlcat no-doz" id="rkbox" hidden><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>My rank and leaderboard</summary><div id="rkout"></div></details><a class="mdb no-doz" href="#auftrag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Assignment: your case</a><button class="mdb" data-cards><span class="mdi"><i class="ic ic-list"></i></span>Flashcards</button><button class="mdb" data-sci><span class="mdi"><i class="ic ic-play"></i></span>Learning videos</button><button class="mdb" data-gatex><span class="mdi"><i class="ic ic-help"></i></span>Practice: May I test?</button></div></section>
-<section class="md-mein"><h4>My area</h4><div class="mdl"><details class="dlcat" id="cubox"><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></svg>Clients<span id="cucount"></span></summary><div id="cuout"></div></details><details class="dlcat" id="msbox"><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 13h8M8 17h5M8 9h3"/></svg>All measurements<span id="mscount"></span></summary><div id="msout"></div></details><details class="dlcat" id="kdbox" hidden><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></svg>Client file<span id="kdcount"></span></summary><div id="kdout"></div></details><details class="dlcat"><summary><span class="mdi"><i class="ic ic-doc"></i></span>Test protocols (PDF)</summary><div id="dlcat"></div></details><div id="mdbr"></div><details class="dlcat" id="bkbox"><summary><span class="mdi"><i class="ic ic-save"></i></span>Back up and restore data</summary><div><p class="read">Save clients, measurements, logo and learning progress as a file – e.g. for a new device.</p><div class="btns"><button data-bkout><i class="ic ic-save"></i>Download backup</button><label class="btnl"><input type="file" id="bk-in" accept="application/json,.json" hidden><span><i class="ic ic-doc"></i>Load backup</span></label></div><p class="fb" id="bk-fb" aria-live="polite"></p></div></details></div></section>
+<section class="no-coach md-lern"><h4>Learning</h4><div class="mdl"><details class="dlcat no-doz" id="lsbox"><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/></svg>My progress</summary><div id="lsout"></div></details><details class="dlcat no-doz" id="rkbox" hidden><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>My rank and leaderboard</summary><div id="rkout"></div></details><a class="mdb no-doz" href="#auftrag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Assignment: your case</a><button class="mdb" data-cards><span class="mdi"><i class="ic ic-list"></i></span>Flashcards</button><button class="mdb" data-bt><span class="mdi"><i class="ic ic-vs"></i></span>Battle</button><button class="mdb" data-sci><span class="mdi"><i class="ic ic-play"></i></span>Learning videos</button><button class="mdb" data-gatex><span class="mdi"><i class="ic ic-help"></i></span>Practice: May I test?</button></div></section>
+<section class="md-mein"><h4>My area</h4><div class="mdl"><button class="mdb" data-chat><span class="mdi"><i class="ic ic-chat"></i></span>Messages<em class="chbadge" hidden></em></button><details class="dlcat" id="cubox"><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></svg>Clients<span id="cucount"></span></summary><div id="cuout"></div></details><details class="dlcat" id="msbox"><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 13h8M8 17h5M8 9h3"/></svg>All measurements<span id="mscount"></span></summary><div id="msout"></div></details><details class="dlcat" id="kdbox" hidden><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></svg>Client file<span id="kdcount"></span></summary><div id="kdout"></div></details><details class="dlcat"><summary><span class="mdi"><i class="ic ic-doc"></i></span>Test protocols (PDF)</summary><div id="dlcat"></div></details><div id="mdbr"></div><details class="dlcat" id="bkbox"><summary><span class="mdi"><i class="ic ic-save"></i></span>Back up and restore data</summary><div><p class="read">Save clients, measurements, logo and learning progress as a file – e.g. for a new device.</p><div class="btns"><button data-bkout><i class="ic ic-save"></i>Download backup</button><label class="btnl"><input type="file" id="bk-in" accept="application/json,.json" hidden><span><i class="ic ic-doc"></i>Load backup</span></label></div><p class="fb" id="bk-fb" aria-live="polite"></p></div></details></div></section>
 <section class="md-hilfe"><h4>Help</h4><div class="mdl"><button class="mdb" data-guide="" id="mdguide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg><span>Guide</span></button><button class="mdb" data-mintro="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg><span id="mdintro">Watch the introduction</span></button><button class="mdb" data-mhelp="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg><span id="mdask">FAQ</span></button><button class="mdb" data-fb="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Report a bug</span></button></div></section>
 <section><h4>Settings</h4><div class="mdl mdset"><div class="mdrow"><span>Display</span><span class="mdseg" id="mdth"><a href="#" role="button" data-th="dark">Dark</a><a href="#" role="button" data-th="light">Light</a></span><button id="palbtn" aria-pressed="false" title="Toggle view"><i class="ic ic-contrast"></i>White on black</button></div><div class="mdrow"><span>Language</span><span class="mdseg"><a data-lang="de" href="index.html" hreflang="de">Deutsch</a><a data-lang="en" href="en.html" hreflang="en">English</a></span></div><div class="mdrow" id="mdoff"><span>Offline</span></div></div><h4>Reminders</h4><div class="mdl"><div class="mdpush" id="mdpush"></div></div></section>
 <section class="md-admin" id="mdadmin" hidden><h4>Administration</h4><div class="mdl"><details class="dlcat" id="adbox"><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Access codes<span id="adcount"></span></summary><div id="adout"></div></details></div></section>
@@ -2225,6 +2341,287 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  <div class="lkhero">${lkRing(pa,'done')}<div><b>${M} of ${N} cards confident</b><small>${A?pm+' % of your answers correct':'No card answered yet'}</small><div class="btns"><button class="main" data-ckt="">Mixed round</button></div></div></div>
  <h4 class="lkh">Topics</h4>${SCIF.map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} cards · ${m} mastered${a?'':' · new'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
  <button class="lklink" data-sci>To the learning videos ›</button> <button class="lklink" data-gatex>Practice: May I test? ›</button></div>`}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*BT>*//* ---------- Battle ---------- */
+const BTG=[
+ {id:'karten',n:'Flashcards',d:'Questions from all topics',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
+ {id:'nomo',n:'Nomogram',d:'Read VO₂max in the Åstrand nomogram',ic:'<path d="M5 3v18M12 3v18M19 3v18"/><path d="M5 16 19 7"/><circle cx="12" cy="11.5" r="1.6"/>'},
+ {id:'rechnen',n:'Calc sprint',d:'Apply formulas, calculate fast',ic:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>'},
+ {id:'grafik',n:'Read the graph',d:'Read PWC, Conconi and lactate',ic:'<path d="M4 4v16h16"/><path d="m7 15 4-4 3 2 5-6"/>'},
+ {id:'gate',n:'May I test?',d:'Check the situation and decide',ic:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>'},
+ {id:'bp',n:'Load parameters',d:'Intensity, volume, density and more',ic:'<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4.5-5"/><circle cx="12" cy="16" r="1.4"/>'},
+ {id:'fehler',n:'Error hunt',d:'Find the false statement',ic:'<circle cx="11" cy="11" r="7"/><path d="m21 21-5-5M8.5 8.5l5 5M13.5 8.5l-5 5"/>'},
+ {id:'schaetz',n:'Estimation duel',d:'Who gets closer to the right value?',ic:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>'},
+ {id:'paare',n:'Pairs',d:'Match test, setting and result',ic:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 7.5 15.5 16.5M8.5 16.5l7-9"/>'},
+ {id:'ablauf',n:'Procedure',d:'Put test steps in order',ic:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5h1v3M4 11h2l-2 2h2M4 17h2v2H4"/>'}];
+const BTN={nomo:4,grafik:4,paare:3,ablauf:3},BTS={karten:20,bp:20,gate:20,fehler:30,rechnen:35,schaetz:30,nomo:35,grafik:35,paare:35,ablauf:35};
+const btGN=g=>(BTG.find(x=>x.id===g)||{}).n||g;
+function btIco(g,big){const x=BTG.find(y=>y.id===g)||BTG[0];return `<span class="btgi${big?' big':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x.ic}</svg></span>`}
+let BTX=null,BTH={mode:'hot'};const BTA={};
+function btSnd(k){if(rkMuted())return;try{let a=BTA[k];if(!a){a=BTA[k]=new Audio('media/bt/'+k+'.mp3');a.preload='auto'}a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function btPre(){['vs','cd','ok','no','win','lose','tick','wh'].forEach(k=>{if(!BTA[k])try{BTA[k]=new Audio('media/bt/'+k+'.mp3');BTA[k].preload='auto'}catch(e){}})}
+function btHalt(){Object.values(BTA).forEach(a=>{try{a.pause()}catch(e){}})}
+function btClose(){if(BTX){clearInterval(BTX.tm);clearInterval(BTX.pl);clearTimeout(BTX.to)}BTX=null;btHalt();const o=$('bt');if(o){o.hidden=true;o.innerHTML=''}if(![...document.querySelectorAll('.lvov')].some(x=>!x.hidden))document.documentElement.classList.remove('lvon');rkFlush()}
+const btRN=(r,a,b,s=1)=>a+Math.floor(r()*(Math.floor((b-a)/s)+1))*s;
+function btSteps(v,d,r,st){const o=[v];for(const k of axShuf([-3,-2,-1,1,2,3],r)){if(o.length>=4)break;const x=+(v+k*st).toFixed(d);if(x>0&&!o.includes(x))o.push(x)}return o}
+function btRel(v,d,r,tol){const o=[v],m=Math.max(tol||0,Math.pow(10,-d));for(const k of axShuf([-.3,-.2,-.12,-.07,.07,.12,.2,.3],r)){if(o.length>=4)break;const x=+(v*(1+k)).toFixed(d);if(x>0&&o.every(y=>Math.abs(y-x)>=m*1.5))o.push(x)}let s=1;while(o.length<4&&s<20){const x=+(v+s*m*3).toFixed(d);if(x>0&&!o.includes(x))o.push(x);s=s>0?-s:-s+1}return o}
+const BTCALC=[
+ r=>{const h6=btRN(r,118,168),h5=h6-btRN(r,1,4);return{h:'Åstrand',q:`HR minute 5: ${h5}/min, Minute 6: ${h6}/min. What is the steady-state HR?`,hint:'(HR min 5 + HR min 6) ÷ 2',v:(h5+h6)/2,d:1,u:'/min',tol:.5}},
+ r=>{const a=btRN(r,18,72);return{h:'HRmax',q:`Person, ${a} years. What is the estimated HRmax?`,hint:'208 − 0.7 × age',v:Math.round(208-.7*a),d:0,u:'/min',tol:1}},
+ r=>{const a=btRN(r,20,65),p=btRN(r,60,85,5);return{h:'Training HR',q:`Person, ${a} years. Training HR at ${p} % of HRmax?`,hint:`HRmax = 208 − 0.7 × age, of which ${p} %`,v:Math.round((208-.7*a)*p/100),d:0,u:'/min',tol:2}},
+ r=>{const m=btRN(r,1800,3400,10);return{h:'Cooper',q:`Cooper-Test: ${m} m in 12 minutes. What is the VO₂max?`,hint:'(distance − 504.9) ÷ 44.73',v:(m-504.9)/44.73,d:1,u:'ml/kg/min',tol:.5}},
+ r=>{const L=btRN(r,200,450,5)/100,kg=btRN(r,52,98);return{h:'VO₂max relative',q:`VO₂max ${f(L,2)} L/min, weight ${kg} kg. What is the relative VO₂max?`,hint:'L/min × 1000 ÷ kg',v:L*1000/kg,d:1,u:'ml/kg/min',tol:.5}},
+ r=>{const A=[[35,.87],[40,.83],[45,.78],[50,.75]][btRN(r,0,3)],L=btRN(r,220,420,5)/100,kg=btRN(r,55,95);return{h:'Åstrand',q:`Nomogramm ${f(L,2)} L/min, ${A[0]} years (factor ${f(A[1],2)}), ${kg} kg. Relative VO₂max?`,hint:'L/min × factor × 1000 ÷ kg',v:L*A[1]*1000/kg,d:1,u:'ml/kg/min',tol:.5}},
+ r=>{const rm=btRN(r,40,160,5),p=btRN(r,60,90,5);return{h:'Intensity',q:`1RM ${rm} kg. How much weight is ${p} % 1RM?`,hint:`1RM × ${p} ÷ 100`,v:rm*p/100,d:1,u:'kg',tol:.5}},
+ r=>{const s=btRN(r,3,5),w=btRN(r,8,15),kg=btRN(r,20,100,5);return{h:'Volume',q:`${s} sets × ${w} reps with ${kg} kg. What is the total load?`,hint:'sets × reps × load',v:s*w*kg,d:0,u:'kg',tol:1}},
+ r=>{const w=btRN(r,110,280,5),kg=btRN(r,50,100);return{h:'PWC',q:`PWC170 ${w} W, weight ${kg} kg. What is the relative PWC?`,hint:'Watt ÷ kg',v:w/kg,d:2,u:'W/kg',tol:.03}},
+ r=>{const so=btRN(r,480,720,5),m=btRN(r,Math.round(so*.6/5)*5,Math.round(so*1.1/5)*5,5);return{h:'6MWT',q:`Measured ${m} m, Sollwert ${so} m. What percentage of the predicted value?`,hint:'measured ÷ predicted × 100',v:m/so*100,d:0,u:'%',tol:1}},
+ r=>{const b=btRN(r,20,60,5),p=btRN(r,10,60,5),n=btRN(r,6,12);return{h:'Density',q:`${n} intervals: each ${b} s work and ${p} s rest. How long does the series take including rests?`,hint:'intervals × (work + rest) − last rest',v:(n*(b+p)-p)/60,d:1,u:'min',tol:.1}}];
+function btStrip(svg,id){const w=document.createElement('div');w.innerHTML=svg;const s=w.querySelector('svg');if(!s)return '';const cn=id==='conconi';s.removeAttribute('id');s.querySelectorAll('*').forEach(x=>x.style.animation='none');
+ s.querySelectorAll('text').forEach(t=>{if(/L\/min|PWC|km\/h|HF\s*\d|\d\s*W\b|Knick/.test(t.textContent)&&(t.closest('.fd')||t.classList.contains('fd'))){const g=t.closest('g.fd');(g||t).remove()}});
+ s.querySelectorAll('path').forEach(pa=>{if(!pa.classList.contains('fd')&&!/^M\s*[\d.]+\s+[\d.]+\s*L\s*[\d.]+\s+[\d.]+\s*$/.test(pa.getAttribute('d')||''))return;const d=pa.getAttribute('d')||'',m=d.match(/M\s*([\d.]+)\s+([\d.]+)\s*L\s*([\d.]+)\s+([\d.]+)/);if(cn||(m&&Math.abs(+m[1]-+m[3])<1))pa.remove()});
+ s.querySelectorAll('g.fd rect').forEach(r=>{if(!r.parentNode.querySelector('text'))r.remove()});return s.outerHTML}
+function btFig(c){try{const F=axFig(c);return{svg:btStrip(F.svg,c.id),Q:F.Q||[]}}catch(e){return{svg:'',Q:[]}}}
+function btGen(g,seed){const r=axRng((seed>>>0)||7),I=[],N=BTN[g]||5;
+ const mc=(h,q,o,c,x,ex,fix)=>{const ord=fix?o.map((_,i)=>i):axShuf(o.map((_,i)=>i),r);return Object.assign({t:'mc',h,q,o:ord.map(i=>o[i]),c:ord.indexOf(c),x:x||''},ex||{})};
+ const fx=(v,x)=>f(v,x.d)+(x.u?' '+x.u:'');
+ if(g==='karten'||g==='bp'){sciNames();const ids=g==='bp'?SCIF[1].ids.map(x=>'sci_'+x):Object.keys(QUIZ).concat(SCI.map(x=>'sci_'+x.id));axShuf(ids.flatMap(id=>(QUIZ[id]||[]).concat(QUIZ2[id]||[]).map(q=>({id,q}))),r).slice(0,N).forEach(({id,q})=>I.push(mc(TNAME[id]||'',q[0],q[1],q[2],q[3])))}
+ if(g==='gate'){const ts=Object.keys(T),S=axShuf(Object.keys(SIT),r);for(const s of S){if(I.length>=N)break;if(s==='none'&&I.length)continue;const id=ts[Math.floor(r()*ts.length)],X=SIT[s],k=T[id].k,w=typeof X.w==='string'?X.w:(X.w&&X.w[k])||'';I.push(mc(T[id].title,X.l,DEC,X.d[k]||0,w,{dec:1},1))}}
+ if(g==='fehler'){const P=axShuf(Object.keys(QUIZ).flatMap(id=>QUIZ[id].map(q=>({id,q}))).concat(SCIF[1].ids.flatMap(x=>(QUIZ2['sci_'+x]||[]).map(q=>({id:'sci_'+x,q})))),r);for(let n=0,j=0;n<N&&j+3<=P.length;n++,j+=3){const G=P.slice(j,j+3),bad=Math.floor(r()*3),o=G.map((x,i)=>{const q=x.q;let a=q[1][q[2]];if(i===bad){const w=q[1].map((_,k)=>k).filter(k=>k!==q[2]);a=q[1][w[Math.floor(r()*w.length)]]}return q[0]+' → '+a});const B=G[bad].q;I.push(mc('Error hunt','Which statement is false?',o,bad,'Correct would be: '+B[1][B[2]]+'. '+(B[3]||''),{st:1}))}}
+ if(g==='rechnen'||g==='schaetz'){const O=axShuf(BTCALC.map((_,i)=>i),r);for(let n=0;n<N;n++){const x=BTCALC[O[n%O.length]](r),v=+x.v.toFixed(x.d),sol=`Solution: ${fx(v,x)} (${x.hint})`;if(g==='rechnen')I.push(mc(x.h,x.q,btRel(v,x.d,r,x.tol).map(y=>fx(y,x)),0,sol,{hint:x.hint}));else I.push({t:'num',h:x.h,q:x.q,hint:x.hint,v,d:x.d,u:x.u,x:sol})}}
+ if(g==='nomo'){for(let n=0,k=0;I.length<N&&k<12;k++){const sx=r()<.5?'w':'m',w=sx==='w'?btRN(r,50,125,25):btRN(r,75,200,25),h6=btRN(r,128,166),c={id:'astrand',set:{sex:sx,age:btRN(r,20,30),kg:btRN(r,55,90),w,h5:h6-2,h6,ziel:'fit',med:'none'}},F=btFig(c),q=F.Q[0];if(!q||!F.svg)continue;I.push(mc('Nomogram',`${sx==='w'?'Woman':'Man'} · ${w} W · steady-state HR ${h6-1}/min. Which VO₂max does the nomogram show (before age correction)?`,btSteps(q.v,2,r,.3).map(y=>f(y,2)+' L/min'),0,`Read: ${f(q.v,2)} L/min`,{svg:F.svg,fid:'astrand'}))}}
+ if(g==='grafik'){for(const c of axShuf(CASES.filter(c=>['pwc','conconi','laktat'].includes(c.id)),r)){if(I.length>=N)break;const F=btFig(c);if(!F.Q.length||!F.svg)continue;const q=F.Q[Math.floor(r()*F.Q.length)],st=q.u==='W'?15:q.u==='/min'?6:q.u==='km/h'?1.2:.5;I.push(mc(T[c.id].title+' · '+c.who,q.q,btSteps(q.v,q.d,r,st).map(y=>f(y,q.d)+' '+q.u),0,`Read: ${f(q.v,q.d)} ${q.u}`,{svg:F.svg,fid:c.id}))}}
+ if(g==='paare'){const ids=Object.keys(T);for(let n=0;n<N;n++){const col=n%2?1:2,P=[];for(const id of axShuf(ids,r)){const lab=T[id].chips[col].replace(/^Ergebnis: /,'');if(P.some(p=>p.r===lab))continue;P.push({l:TNAME[id],r:lab});if(P.length===4)break}I.push({t:'pair',h:'Pairs',q:col===2?'Which test gives which result?':'Where or with what is the test done?',L:P.map(p=>p.l),R:axShuf(P.map((_,i)=>i),r).map(i=>({i,t:P[i].r}))})}}
+ if(g==='ablauf'){axShuf(Object.keys(TGUIDE).filter(id=>(TGUIDE[id].st||[]).length>=4),r).slice(0,N).forEach(id=>{const st=TGUIDE[id].st,k=Math.min(5,st.length),s0=Math.floor(r()*(st.length-k+1)),S=st.slice(s0,s0+k).map(x=>x[0]);I.push({t:'ord',h:TGUIDE[id].t,q:'Tap the steps in the correct order.',s:S,o:axShuf(S.map((_,i)=>i),r)})})}
+ return I}
+/* Spieler-Karten */
+function btMeBadges(){const S=bdS(),o={};BDG.forEach(b=>{const l=bdLvl(b,bdVal(S,b.id));if(l)o[b.id]=l});return o}
+function btBdg(L,n){const a=BDG.map(b=>[b,(L||{})[b.id]||0]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]).slice(0,n||4);return a.length?`<span class="btbd">${a.map(([b,l])=>`<span title="${esc((typeof b.n==='string'?b.n:b.n[0])+' · '+BDLV[l-1][0])}">${bdIcon(b,l)}</span>`).join('')}</span>`:(n===3?'':'<span class="btbd none">No badges yet</span>')}
+function btCrest(p,cls){try{return window.OXR?`<span class="${cls||'btcr'}">${OXR.badge(OXR.tierOf(p||0))}</span>`:''}catch(e){return ''}}
+function btTier(p){try{return window.OXR?OXR.T[OXR.tierOf(p||0)].n:''}catch(e){return ''}}
+function btCard(P,side){const pl=P.place?`Rank ${P.place}`:'';return `<div class="btpc ${side||''}"><div class="btcrw">${P.pts!=null?btCrest(P.pts):`<span class="btav">${esc(String(P.name||'?').trim().split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase())}</span>`}</div><b class="btnm">${esc(P.name||'')}</b><small>${[P.pts!=null?OXR_f(P.pts)+' Points':'',P.pts!=null?btTier(P.pts):'',pl].filter(Boolean).join(' · ')}</small>${P.bd!==undefined?btBdg(P.bd,4):''}</div>`}
+function OXR_f(n){try{return window.OXR?OXR.fmt(n):String(n)}catch(e){return String(n)}}
+/* DB */
+function btDB(){const A=window.oxAcc&&window.oxAcc();return !!(A&&window.oxDB&&rkName().length>=2)}
+function btCall(fn,b){const A=window.oxAcc();return window.oxDB(fn,Object.assign({p:A.c},b))}
+function btMe(){return {me:rkName(),tok:spTok()||null}}
+let BTR=null,BTB=null;
+function btPlayers(force){if(BTR&&!force&&Date.now()-BTR.t<60000)return Promise.resolve(BTR.L);return Promise.all([btCall('class_ranking',{me:rkName()}).catch(()=>[]),btCall('badges_all',{}).catch(()=>({}))]).then(([R,B])=>{R=Array.isArray(R)?R:[];B=B&&typeof B==='object'?B:{};const L=R.map((x,i)=>({name:x.name,h:x.h,pts:x.pts,place:i+1,me:x.me,bd:(B[x.h]||{}).l||{}}));BTR={t:Date.now(),L};return L})}
+let BTBP=0;function btBdPush(){if(!btDB())return;clearTimeout(BTBP);BTBP=setTimeout(()=>{btCall('badges_put',Object.assign(btMe(),{data:{l:btMeBadges(),x:(spGet()||{}).bsx||''}})).catch(()=>{})},1500)}
+/* Punkte */
+function btAw(){try{return JSON.parse(localStorage.getItem('oxivo-btaw')||'{}')}catch(e){return{}}}
+function btAward(id,win){const A=btAw();let e=0;if(!A[id]){A[id]='p';e+=5}if(win&&A[id]!=='w'){A[id]='w';e+=15;try{bdAdd('duel')}catch(x){}}if(e){try{const k=Object.keys(A);if(k.length>200)k.slice(0,k.length-200).forEach(x=>delete A[x]);localStorage.setItem('oxivo-btaw',JSON.stringify(A))}catch(x){}rkAdd(e);rkFlush()}return e}
+function btHotOk(){const d=new Date().toISOString().slice(0,10);let o={};try{o=JSON.parse(localStorage.getItem('oxivo-bthot')||'{}')}catch(e){}if(o.d!==d)o={d,n:0};o.n++;try{localStorage.setItem('oxivo-bthot',JSON.stringify(o))}catch(e){}return o.n<=5}
+/* Start */
+function btHome(){rkLib().catch(()=>{});btPre();const ov=lkOv('bt'),db=btDB(),M=BTH.mode;BTX=BTX&&BTX.keep?BTX:null;
+ const seg=[['hot','Two players','on one phone'],['duel','Duel','one after the other'],['live','Live','at the same time']].map(([k,n,s])=>`<button class="${M===k?'on':''}" data-btm="${k}"${k!=='hot'&&!db?' disabled':''}><b>${n}</b><small>${s}</small></button>`).join('');
+ ov.innerHTML=`<div class="lvbox btbox">${btTop('Battle')}
+ <div class="bthero"><div class="btvsl"><span>VS</span></div><div><b>Compete against others</b><small>Choose mode and game. Win +15 points, taking part +5.</small></div></div>
+ <div class="btseg">${seg}</div>${!db?'<p class="btnote">Duel and Live need an access code and your name in your profile. "Two players" always works, even offline.</p>':''}
+ <div id="btinbox"></div>
+ <h4 class="lkh">Choose game</h4><div class="btgrid">${BTG.map((x,i)=>`<button class="btg" data-btg="${x.id}" style="--d:${i*.03}s">${btIco(x.id)}<span><b>${esc(x.n)}</b><small>${esc(x.d)}</small></span></button>`).join('')}</div></div>`;
+ if(db)btInbox()}
+function btTop(t,back){return `<div class="lvtop"><div>${back?`<button class="lkback" data-bthome>‹ Back</button>`:mBack('Learning')}<b>${esc(t)}</b></div><div class="bttr"><button class="btmu" data-btmute aria-label="Sound">${rkMuted()?'Sound off':'Sound on'}</button><button class="lvx" data-btx aria-label="Close"><i class="ic ic-close"></i></button></div></div>`}
+function btInbox(){const el=$('btinbox');if(!el)return;btCall('battle_list',{me:rkName()}).then(L=>{L=Array.isArray(L)?L:[];BTB=L;const now=Date.now();
+  const open=L.filter(b=>b.me==='b'&&!b.b_res&&b.status!=='declined'&&(b.mode==='duel'||(!b.start_at&&now-new Date(b.created_at)<10*60000)));
+  const res=L.filter(b=>b.status==='done'||(b.status==='wait'&&b[b.me+'_res'])).slice(0,6);
+  res.forEach(b=>{if(b.status==='done'&&b.a_res&&b.b_res){const m=b[b.me+'_res'].s,o=b[(b.me==='a'?'b':'a')+'_res'].s;btAward(b.id,m>o)}});
+  const opp=b=>b.me==='a'?b.b:b.a;
+  el.innerHTML=(open.length?`<h4 class="lkh">Challenges for you</h4>${open.map(b=>`<button class="btin hot" data-btopen="${b.id}">${btIco(b.game)}<span><b>${esc(b.a)} challenges you</b><small>${esc(btGN(b.game))} · ${b.mode==='live'?'Live – waiting now':'Duel'}</small></span><em>Play</em></button>`).join('')}`:'')+
+  (res.length?`<h4 class="lkh">Recent duels</h4>${res.map(b=>{const m=b[b.me+'_res'],o=b[(b.me==='a'?'b':'a')+'_res'];const st=!o?'waiting':m.s>o.s?'Win':m.s<o.s?'Defeat':'Draw';return `<button class="btin" data-btopen="${b.id}">${btIco(b.game)}<span><b>${esc(opp(b))}</b><small>${esc(btGN(b.game))} · ${m.s}${o?' : '+o.s:''} Points</small></span><em class="${st==='Win'?'w':st==='Defeat'?'l':''}">${st}</em></button>`}).join('')}`:'')}).catch(()=>{})}
+/* Gegner wählen */
+function btPick(g){const ov=lkOv('bt'),M=BTH.mode;BTH.g=g;
+ if(M==='hot'){const me=rkName()||'';ov.innerHTML=`<div class="lvbox btbox">${btTop(btGN(g),1)}<div class="btsel">${btIco(g,1)}<div><b>${esc(btGN(g))}</b><small>Two players on one phone · ${BTN[g]||5} Laps</small></div></div>
+  <div class="bthot"><label>Player 1<input id="bt-n1" maxlength="24" value="${esc(me.split(' ')[0]||'')}" placeholder="Name"></label><label>Player 2<input id="bt-n2" maxlength="24" placeholder="Name"></label></div>
+  <p class="btnote">You both play the same questions. Before each turn, pass the phone – the other person looks away.</p><div class="btns"><button class="main" data-btgo>Start battle</button></div></div>`;return}
+ ov.innerHTML=`<div class="lvbox btbox">${btTop(btGN(g),1)}<div class="btsel">${btIco(g,1)}<div><b>${esc(btGN(g))}</b><small>${M==='live'?'Live – you play at the same time':'Duel – you play one after the other'} · ${BTN[g]||5} Laps</small></div></div><h4 class="lkh">Choose opponent</h4><div id="btpl" class="btpl"><p class="btnote">Loading ranking …</p></div></div>`;
+ Promise.all([btPlayers(),rkLib().catch(()=>{})]).then(([L])=>{const el=$('btpl');if(!el)return;const O=L.filter(x=>!x.me);if(!O.length){el.innerHTML='<p class="btnote">No other people in your class yet. As soon as someone has points, they appear here.</p>';return}
+  el.innerHTML=O.map(x=>`<button class="btpr" data-btopp="${esc(x.h)}">${btCrest(x.pts,'btcrs')}<span><b>${esc(x.name)}</b><small>Rank ${x.place} · ${OXR_f(x.pts)} Points</small></span>${btBdg(x.bd,3)}</button>`).join('')}).catch(()=>{const el=$('btpl');if(el)el.innerHTML='<p class="btnote">No connection. Try later or play "Two players".</p>'})}
+function btOpp(h){const L=(BTR&&BTR.L)||[],o=L.find(x=>x.h===h),me=L.find(x=>x.me);if(!o)return;const ov=lkOv('bt'),g=BTH.g;BTH.opp=o;
+ ov.innerHTML=`<div class="lvbox btbox">${btTop('Challenge',1)}<div class="btvsc">${btCard(Object.assign({name:rkName()},me||{},{bd:btMeBadges()}),'l')}<div class="btvsm">VS</div>${btCard(o,'r')}</div>
+ <div class="btsel">${btIco(g,1)}<div><b>${esc(btGN(g))}</b><small>${BTH.mode==='live'?'Live: ${o.name} gets a notification and must accept within 10 minutes.':'Duel: you play now, '+esc(o.name)+' later. Max. 5 duels per day against the same person.'}</small></div></div>
+ <div class="btns"><button class="main" data-btchal>${BTH.mode==='live'?'Challenge live':'Challenge and play'}</button></div><p class="btnote" id="btfb"></p></div>`.replace('${o.name}',esc(o.name))}
+function btChallenge(){const o=BTH.opp,g=BTH.g,fb=$('btfb');if(!o)return;const seed=Math.floor(Math.random()*2e9);if(fb)fb.textContent='Sending …';
+ btCall('battle_create',Object.assign(btMe(),{opp:o.h,game:g,seed,mode:BTH.mode})).then(R=>{if(!R||!R.ok){const e=R&&R.err;if(fb)fb.textContent=e==='limit'?'Already 5 duels against this person today. Try again tomorrow.':e==='pin'?'Please confirm your PIN in your profile first.':'That did not work. Please try again.';if(e==='pin')spPinLost();return}
+  const b=R.b;if(b.mode==='live')btLobby(b);else btStartDB(b)}).catch(()=>{if(fb)fb.textContent='No connection.'})}
+function btOpenId(id){if(!btDB())return;lkOv('bt');btCall('battle_get',{me:rkName(),id}).then(b=>{if(!b){btHome();return}const mine=b[b.me+'_res'];
+ if(mine||b.status==='declined'){btFinal(b);return}
+ if(b.mode==='live'){if(b.me==='b'&&!b.start_at){btCall('battle_accept',Object.assign(btMe(),{id:b.id})).then(x=>{if(x&&x.id)btLive(x)})}else if(b.start_at)btLive(b);else btLobby(b);return}
+ btStartDB(b)}).catch(()=>btHome())}
+/* Lobby (Live) */
+function btLobby(b){const ov=lkOv('bt');BTX={keep:0,b,lob:1};ov.innerHTML=`<div class="lvbox btbox">${btTop('Live battle',1)}<div class="btlob"><div class="btpulse">${btIco(b.game,1)}</div><b>Waiting for ${esc(b.b)} …</b><small>${esc(btGN(b.game))} · The invitation is valid for 10 minutes.</small></div></div>`;
+ const t0=Date.now();BTX.pl=setInterval(()=>{if(!BTX||!BTX.lob){return}if(Date.now()-t0>10*60000){clearInterval(BTX.pl);const s=ov.querySelector('.btlob small');if(s)s.textContent='No answer. Try again later.';return}
+  btCall('battle_get',{me:rkName(),id:b.id}).then(x=>{if(!BTX||!BTX.lob||!x)return;if(x.status==='declined'){clearInterval(BTX.pl);const s=ov.querySelector('.btlob b');if(s)s.textContent=x.b+' declined.';return}if(x.start_at){clearInterval(BTX.pl);BTX.lob=0;btLive(x)}}).catch(()=>{})},2000)}
+/* Spiel aufbauen */
+function btMk(g,seed,P,mode,b){const ov=lkOv('bt');ov.innerHTML=`<div class="lvbox btbox"><div class="btlob"><div class="btpulse">${btIco(g,1)}</div><b>Preparing game …</b></div></div>`;
+ return new Promise(res=>setTimeout(()=>{const I=btGen(g,seed);BTX={g,seed,I,P,mode,b,ri:0,cur:0,S:P.map(()=>[]),A:P.map(()=>[]),off:0,keep:0};res(BTX)},40))}
+function btStartHot(){const n1=($('bt-n1').value||'').trim()||'Player 1',n2=($('bt-n2').value||'').trim()||'Player 2';const g=BTH.g,seed=Math.floor(Math.random()*2e9);
+ btMk(g,seed,[{name:n1},{name:n2}],'hot').then(()=>btVS(()=>btHand()))}
+function btStartDB(b){const me=b.me,L=(BTR&&BTR.L)||[];const mk=(nm,h)=>{const x=L.find(y=>y.h===h)||{};return{name:nm,pts:x.pts,place:x.place,bd:x.me?btMeBadges():x.bd}};
+ const go=()=>{const P=me==='a'?[mk(b.a,b.ah),mk(b.b,b.bh)]:[mk(b.b,b.bh),mk(b.a,b.ah)];btMk(b.game,b.seed,P,'duel',b).then(()=>btVS(()=>btRound()))};
+ if(L.length)go();else btPlayers().then(go).catch(go)}
+function btLive(b){const me=b.me,L=(BTR&&BTR.L)||[];const mk=(nm,h)=>{const x=L.find(y=>y.h===h)||{};return{name:nm,pts:x.pts,place:x.place,bd:x.me?btMeBadges():x.bd}};
+ const go=()=>{const P=me==='a'?[mk(b.a,b.ah),mk(b.b,b.bh)]:[mk(b.b,b.bh),mk(b.a,b.ah)];btMk(b.game,b.seed,P,'live',b).then(B=>{B.off=new Date(b.now)-Date.now();B.st=new Date(b.start_at).getTime();btVS(null,1);btLiveRun()})};
+ Promise.all([L.length?L:btPlayers().catch(()=>[]),rkLib().catch(()=>{})]).then(go,go)}
+/* VS + Countdown */
+function btVS(next,live){const B=BTX,ov=lkOv('bt');ov.innerHTML=`<div class="btstage"><div class="btvsc big">${btCard(B.P[0],'l in')}<div class="btvsm slam">VS</div>${btCard(B.P[1],'r in')}</div><div class="btgame">${btIco(B.g,1)}<b>${esc(btGN(B.g))}</b><small>${B.I.length} rounds · ${B.mode==='hot'?'Two players':B.mode==='live'?'Live':'Duel'}</small></div><div class="btcd" id="btcd"></div></div>`;
+ setTimeout(()=>btSnd('vs'),180);if(live)return;B.to=setTimeout(()=>btCount(next),2300)}
+function btCount(next){const el=$('btcd');if(!el||!BTX){return}btSnd('cd');let i=0;const L=['3','2','1','Go!'];const step=()=>{if(!BTX||!$('btcd'))return;el.innerHTML=`<span class="${i===3?'go':''}">${L[i]}</span>`;if(++i<4)BTX.to=setTimeout(step,1000);else BTX.to=setTimeout(next,700)};step()}
+/* Zu zweit: Übergabe */
+function btHand(){const B=BTX,ov=lkOv('bt'),p=B.P[B.cur];ov.innerHTML=`<div class="lvbox btbox">${btTop(btGN(B.g),0)}${btHud()}<div class="bthand"><small>Round ${B.ri+1} of ${B.I.length}</small><b>${esc(p.name)} – your turn</b><p>Pass the phone to ${esc(p.name)}. The other person looks away.</p><button class="main" data-btready>I’m ready</button></div></div>`}
+function btHud(){const B=BTX,tot=B.S.map(a=>a.reduce((s,x)=>s+(x||0),0));const live=B.mode==='live'&&B.lv?B.lv:null;
+ return `<div class="bthud"><div class="bthp${B.mode==='hot'&&B.cur===0?' on':''}"><b>${esc(B.P[0].name)}</b><span id="bts0">${tot[0]}</span></div><div class="btri"><small>Lap</small><b>${Math.min(B.ri+1,B.I.length)}/${B.I.length}</b></div><div class="bthp r${B.mode==='hot'&&B.cur===1?' on':''}"><b>${esc(B.P[1].name)}</b><span id="bts1">${B.mode==='duel'?(B.b&&B.b[(B.b.me==='a'?'b':'a')+'_res']?'?':'–'):B.mode==='live'?(live?live.reduce((s,x)=>s+x.p,0):0):tot[1]}</span></div></div>`}
+/* Runde */
+function btRound(){const B=BTX,it=B.I[B.ri],ov=lkOv('bt');if(!it){btEnd();return}B.ans=null;B.sel=it.t==='pair'?{m:{},l:null}:it.t==='ord'?{s:[]}:null;B.Tm=BTS[B.g]||25;B.t0=Date.now();B.tk=0;btSnd('wh');
+ ov.innerHTML=`<div class="lvbox btbox btplay">${btTop(btGN(B.g),0)}${btHud()}<div class="bttime"><div><i id="bttb" style="animation-duration:${B.Tm}s"></i></div><span id="bttn">${B.Tm}</span></div><div class="btq in">${it.h?`<small>${esc(it.h)}</small>`:''}<b>${esc(it.q)}</b>${it.hint?`<span class="bthint">Formula: ${esc(it.hint)}</span>`:''}</div>${it.svg?`<div class="btfig">${it.svg}</div>`:''}<div id="btans">${btAnsHTML(it)}</div><div id="btfbk"></div></div>`;
+ clearInterval(B.tm);B.tm=setInterval(btTick,200);const inp=ov.querySelector('#btnum');if(inp)setTimeout(()=>inp.focus(),300)}
+function btRem(){const B=BTX;if(B.mode==='live')return Math.max(0,(B.st+B.ri*(B.Tm+5)*1000+B.Tm*1000-(Date.now()+B.off))/1000);return Math.max(0,B.Tm-(Date.now()-B.t0)/1000)}
+function btTick(){const B=BTX;if(!B||B.mode==='live')return;const r=btRem(),n=$('bttn');if(n)n.textContent=Math.ceil(r);if(r<=3.2&&!B.tk&&B.ans==null){B.tk=1;btSnd('tick')}if(r<=0&&B.ans==null)btAnswer(null)}
+function btAnsHTML(it){if(it.t==='mc')return `<div class="btopts${it.st?' st':''}${it.o.length===4&&!it.st&&!it.dec&&it.o.every(x=>x.length<34)?' two':''}">${it.o.map((o,i)=>{const p=it.st?o.split(' → '):null;return `<button data-bta="${i}" style="--d:${i*.05}s"><i>${'ABCD'[i]}</i><span>${p?`<small>${esc(p[0])}</small>${esc(p[1])}`:esc(o)}</span></button>`}).join('')}</div>`;
+ if(it.t==='num')return `<div class="btnum"><input id="btnum" type="number" step="any" inputmode="decimal" placeholder="Your estimate"><em>${esc(it.u)}</em><button class="main" data-btnum>OK</button></div>`;
+ if(it.t==='pair')return `<div class="btpair"><div>${it.L.map((l,i)=>`<button data-btpl="${i}"><span>${esc(l)}</span><i></i></button>`).join('')}</div><div>${it.R.map((x,j)=>`<button data-btpr="${j}"><i></i><span>${esc(x.t)}</span></button>`).join('')}</div></div><p class="btnote">Tap a test on the left, then the match on the right.</p><div class="btns"><button class="main" data-btpok disabled>Done</button></div>`;
+ if(it.t==='ord')return `<div class="btord">${it.o.map(i=>`<button data-btos="${i}"><i></i><span>${esc(it.s[i])}</span></button>`).join('')}</div><div class="btns"><button data-btoreset>Reset order</button></div>`;return ''}
+const BTPC=['#2563eb','#d9480f','#2f9e44','#ae3ec9'];
+function btPairUI(){const B=BTX,it=B.I[B.ri],S=B.sel,ov=$('bt');ov.querySelectorAll('[data-btpl]').forEach(b=>{const i=+b.dataset.btpl,j=S.m[i];b.classList.toggle('sel',S.l===i);b.style.setProperty('--pc',j!=null?BTPC[i]:'');b.classList.toggle('set',j!=null)});ov.querySelectorAll('[data-btpr]').forEach(b=>{const j=+b.dataset.btpr,i=Object.keys(S.m).find(k=>S.m[k]===j);b.style.setProperty('--pc',i!=null?BTPC[i]:'');b.classList.toggle('set',i!=null)});const ok=ov.querySelector('[data-btpok]');if(ok)ok.disabled=Object.keys(S.m).length<it.L.length}
+function btOrdUI(){const B=BTX,S=B.sel;$('bt').querySelectorAll('[data-btos]').forEach(b=>{const k=S.s.indexOf(+b.dataset.btos);b.classList.toggle('set',k>=0);b.querySelector('i').textContent=k>=0?k+1:''})}
+function btScore(it,a,rem,T){const sp=Math.round(50*Math.max(0,rem)/T);if(a==null)return 0;
+ if(it.t==='mc')return a===it.c?100+sp:0;
+ if(it.t==='num'){const e=Math.abs(a-it.v)/Math.max(Math.abs(it.v),1e-9);return e<=.01?150:Math.round(150*Math.max(0,1-e/.25))}
+ if(it.t==='pair'){const n=it.L.filter((_,i)=>it.R[a[i]]&&it.R[a[i]].i===i).length;return n*25+(n===it.L.length?sp:0)}
+ if(it.t==='ord'){const n=a.filter((x,i)=>x===i).length;return n===it.s.length?100+sp:n*15}return 0}
+function btAnswer(a){const B=BTX;if(!B||B.ans!=null)return;const it=B.I[B.ri],rem=btRem();B.ans=a==null?-1:a;if(B.mode!=='live')clearInterval(B.tm);const tb=$('bttb');if(tb)tb.style.animationPlayState='paused';
+ const pts=btScore(it,a,rem,B.Tm),pi=B.mode==='hot'?B.cur:0;B.S[pi][B.ri]=pts;B.A[pi][B.ri]=a;const good=pts>=100||(it.t==='num'&&pts>=90);btSnd(good?'ok':a==null?'no':pts>0?'ok':'no');
+ if(B.mode==='live'&&B.b)btCall('battle_live',Object.assign(btMe(),{id:B.b.id,rnd:B.ri,pts})).catch(()=>{});
+ if(it.g==='nomo'||B.g==='nomo'){if(a===it.c)try{bdAdd('nomo')}catch(e){}}
+ const ov=$('bt');
+ if(it.t==='mc')ov.querySelectorAll('[data-bta]').forEach(b=>{const i=+b.dataset.bta;b.disabled=true;if(i===it.c)b.classList.add('ok');else if(i===a)b.classList.add('no')});
+ if(it.t==='num'){const i=$('btnum');if(i)i.disabled=true;const bt=ov.querySelector('[data-btnum]');if(bt)bt.disabled=true}
+ if(it.t==='pair'){ov.querySelectorAll('[data-btpl]').forEach(b=>{const i=+b.dataset.btpl;b.disabled=true;b.classList.add(a&&it.R[a[i]]&&it.R[a[i]].i===i?'ok':'no')});ov.querySelectorAll('[data-btpr]').forEach(b=>b.disabled=true);const ok=ov.querySelector('[data-btpok]');if(ok)ok.remove()}
+ if(it.t==='ord'){ov.querySelectorAll('[data-btos]').forEach(b=>{b.disabled=true});const rs=ov.querySelector('[data-btoreset]');if(rs)rs.remove()}
+ const sol=it.t==='pair'?it.L.map((l,i)=>`${l} – ${it.R.find(x=>x.i===i).t}`).join(' · '):it.t==='ord'?it.s.map((s,i)=>`${i+1}. ${s}`).join(' · '):it.t==='mc'&&!(a===it.c)&&!/^(Abgelesen|Lösung)/.test(it.x||'')?(it.st?'The false statement was '+'ABCD'[it.c]+'. ':'Correct: '+it.o[it.c]+(it.x?'. ':'')):it.t==='num'&&a!=null?`Your answer: ${f(a,it.d)} ${it.u}. `:'';
+ const last=B.mode==='hot'?(B.cur===1?B.ri+1>=B.I.length:false):B.ri+1>=B.I.length;
+ const nxt=B.mode==='live'?'<p class="btnote" id="btwait">Next round coming up …</p>':`<div class="btns"><button class="main" data-btnext>${B.mode==='hot'&&B.cur===0?'Pass to '+esc(B.P[1].name):last?'See result':'Next round'}<i class="ic ic-chev"></i></button></div>`;
+ $('btfbk').innerHTML=`<div class="btfb ${good?'good':pts>0?'mid':'bad'}"><span class="btgain${pts?'':' z'}">+${pts}</span><p><b>${a==null?'Time’s up.':it.t==='num'?(pts>=140?'Bullseye!':pts>=90?'Close!':pts>0?'A bit off.':'Too far off.'):good?'Correct!':pts>0?'Partly correct.':'Not quite.'}</b> ${esc(sol)}${esc(it.x||'')}</p></div>${nxt}`;
+ const s=$('bts'+pi);if(s){s.textContent=B.S[pi].reduce((x,y)=>x+(y||0),0);s.parentNode.classList.remove('bump');void s.offsetWidth;s.parentNode.classList.add('bump')}
+ const fb=$('btfbk');if(fb&&fb.scrollIntoView)setTimeout(()=>fb.scrollIntoView({block:'nearest',behavior:'smooth'}),60)}
+function btNext(){const B=BTX;if(B.mode==='hot'){if(B.cur===0){B.cur=1;btHand();return}B.cur=0;B.ri++;if(B.ri>=B.I.length){btEnd();return}btHand();return}B.ri++;if(B.ri>=B.I.length){btEnd();return}btRound()}
+/* Live */
+function btLiveRun(){const B=BTX;B.Tm=BTS[B.g]||25;B.ri=-1;B.ph='';B.lv=[];clearInterval(B.tm);clearInterval(B.pl);
+ B.pl=setInterval(()=>{if(!BTX||BTX!==B)return;btCall('battle_get',{me:rkName(),id:B.b.id}).then(x=>{if(!x||BTX!==B)return;B.lv=x[(x.me==='a'?'b':'a')+'_live']||[];const s=$('bts1');if(s)s.textContent=B.lv.reduce((a,y)=>a+y.p,0);const w=$('btop');if(w){const d=B.lv.find(y=>y.r===B.ri);w.textContent=d?'has answered':'thinking …';w.className=d?'on':''}}).catch(()=>{})},1500);
+ B.tm=setInterval(()=>{if(!BTX||BTX!==B)return;const now=Date.now()+B.off,el=now-B.st,per=(B.Tm+5)*1000;
+  if(el<0){const c=$('btcd');const s=Math.ceil(-el/1000);if(c&&s<=3&&B.cds!==s){B.cds=s;if(s===3)btSnd('cd');c.innerHTML=`<span>${s}</span>`}return}
+  const i=Math.floor(el/per),ph=el-i*per<B.Tm*1000?'q':'r';if(i>=B.I.length){if(B.ph!=='end'){B.ph='end';clearInterval(B.tm);btEnd()}return}
+  if(i!==B.ri){B.ri=i;B.ph='q';btRoundLive();return}
+  const rem=btRem(),n=$('bttn');if(n)n.textContent=Math.ceil(rem);if(rem<=3.2&&!B.tk&&B.ans==null){B.tk=1;btSnd('tick')}
+  if(ph==='r'&&B.ph==='q'){B.ph='r';if(B.ans==null)btAnswer(null);const w=$('btwait');if(w){const d=B.lv.find(y=>y.r===B.ri);w.textContent=`${B.P[1].name}: ${d?'+'+d.p:'no answer'} · next round in 5 s`}}},200)}
+function btRoundLive(){const B=BTX;const keep=B.tm;B.tm=null;btRound();clearInterval(B.tm);B.tm=keep;B.tk=0;const h=document.querySelector('#bt .bthp.r small');const hp=document.querySelector('#bt .bthp.r');if(hp&&!hp.querySelector('#btop'))hp.insertAdjacentHTML('beforeend','<small id="btop">thinking …</small>');const tb=$('bttb');if(tb){const rem=btRem();tb.style.animationDuration=B.Tm+'s';tb.style.animationDelay=-(B.Tm-rem)+'s'}}
+/* Ende */
+function btEnd(){const B=BTX;clearInterval(B.tm);const t=B.S.map(a=>a.reduce((s,x)=>s+(x||0),0)),ok=B.S[0].filter(x=>x>=100).length;
+ if(B.mode==='hot'){const ow=btHotOk();let e=0;if(ow){e=5+(t[0]>t[1]?15:0);rkAdd(e);rkFlush();if(t[0]>t[1])try{bdAdd('duel')}catch(x){}}btFinalView({P:B.P,t,mode:'hot',e,lim:!ow});return}
+ const ov=lkOv('bt');ov.innerHTML=`<div class="lvbox btbox"><div class="btlob"><div class="btpulse">${btIco(B.g,1)}</div><b>Saving result …</b></div></div>`;
+ if(B.mode==='live'){const fin=n=>btCall('battle_get',{me:rkName(),id:B.b.id}).then(x=>{const o=(x&&x[(x.me==='a'?'b':'a')+'_live'])||[];if(o.length<B.I.length&&n<3&&x&&x[(x.me==='a'?'b':'a')+'_res']==null){setTimeout(()=>fin(n+1),1500);return}clearInterval(B.pl);btFinal(x,t[0])}).catch(()=>btFinal(null,t[0]));btCall('battle_result',Object.assign(btMe(),{id:B.b.id,res:{s:t[0],ok,n:B.I.length,t:0}})).then(()=>fin(0)).catch(()=>fin(0));return}
+ btCall('battle_result',Object.assign(btMe(),{id:B.b.id,res:{s:t[0],ok,n:B.I.length,t:Math.round((Date.now()-B.t0)/1000)}})).then(x=>btFinal(x,t[0])).catch(()=>btFinal(null,t[0]))}
+function btFinal(b,mine){if(!b){btFinalView({P:BTX?BTX.P:[{name:rkName()},{name:'?'}],t:[mine||0,null],mode:'duel',err:1});return}
+ const me=b.me,ot=me==='a'?'b':'a',L=(BTR&&BTR.L)||[],x=h=>L.find(y=>y.h===h)||{};const P=[{name:b[me],pts:x(b[me+'h']).pts,place:x(b[me+'h']).place},{name:b[ot],pts:x(b[ot+'h']).pts,place:x(b[ot+'h']).place}];
+ const m=b[me+'_res'],o=b[ot+'_res'];let ls=null;if(b.mode==='live'){ls=(b[ot+'_live']||[]).reduce((s,y)=>s+y.p,0)}
+ const t=[m?m.s:(mine||0),o?o.s:(b.mode==='live'?ls:null)];let e=0;if(m)e=btAward(b.id,o&&t[0]>t[1]);if(BTR)BTR.t=0;
+ btFinalView({P,t,mode:b.mode,e,b,decl:b.status==='declined'})}
+function btFinalView(R){const ov=lkOv('bt'),t=R.t,done=t[1]!=null,w=done?(t[0]>t[1]?0:t[1]>t[0]?1:-1):null,B=BTX;if(B){clearInterval(B.tm);clearInterval(B.pl)}
+ const me=R.mode==='hot'?null:0,iw=done&&(R.mode==='hot'?w>=0:w===0);
+ const head=R.decl?'Declined':!done?'Played!':w===-1?'Draw':R.mode==='hot'?`${esc(R.P[w].name)} wins!`:w===0?'Victory!':'So close';
+ const sub=R.decl?`${esc(R.P[1].name)} declined the challenge.`:!done?`${esc(R.P[1].name)} plays later. You will see the result here under "Recent duels".`:w===-1?'Same score – rematch?':R.mode==='hot'?'Great round, both of you.':w===0?'You won the battle.':'This time '+esc(R.P[1].name)+' won. Rematch?';
+ const col=i=>`<div class="btpod${w===i?' win':''}${w===-1?' draw':''}" style="--h:${done&&Math.max(t[0],t[1])?Math.max(.25,(t[i]||0)/Math.max(t[0],t[1])):.6}"><b>${esc(R.P[i].name)}</b><span class="btpt" data-to="${t[i]==null?'':t[i]}">${t[i]==null?'…':0}</span><i></i>${w===i?'<em class="btcrown"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m3 8 4 4 5-7 5 7 4-4-2 11H5z"/></svg></em>':''}</div>`;
+ ov.innerHTML=`<div class="lvbox btbox btfin${iw?' won':''}">${btTop('Result',1)}<div class="btres"><b>${head}</b><small>${sub}</small></div><div class="btpods">${col(0)}${col(1)}</div>
+ ${R.e?`<div class="btearn"><b>+${R.e}</b><span>points for your rank${R.e>=15?' · win +15':''}${R.e%15?' · taking part +5':''}</span></div>`:R.lim?'<p class="btnote">Already 5 two-player battles today – more no longer count for your rank.</p>':R.err?'<p class="btnote">Result could not be saved. Check your connection.</p>':''}
+ <div class="btns"><button class="main" data-btagain>${R.mode==='hot'?'Rematch':'New battle'}</button><button data-bthome>Overview</button></div></div>`;
+ ov.querySelectorAll('.btpt').forEach(el=>{const to=+el.dataset.to;if(!el.dataset.to)return;const t0=performance.now();const f2=n=>{const k=Math.min(1,(n-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f2)};requestAnimationFrame(f2)});
+ setTimeout(()=>{btSnd(done&&w!==-1&&(R.mode==='hot'||w===0)?'win':done?'lose':'ok');if(iw)btConfetti(ov)},500)}
+function btConfetti(ov){const c=document.createElement('div');c.className='btconf';const C=['#f59f00','#2563eb','#2f9e44','#e64980','#7048e8'];c.innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;background:${C[i%5]};--x:${(Math.random()*2-1)*80}px;--r:${Math.random()*720}deg;animation-delay:${Math.random()*.6}s;animation-duration:${1.8+Math.random()*1.4}s"></i>`).join('');ov.appendChild(c);setTimeout(()=>c.remove(),4200)}
+/* Klicks */
+document.addEventListener('click',e=>{const b=e.target.closest('#bt button,[data-bt]');if(!b)return;const d=b.dataset;
+ if(d.bt!=null){const x=document.querySelector('[data-mclose]');if(x)x.click();btHome();return}
+ if(d.btx!=null){btClose();return}
+ if(d.bthome!=null){if(BTX){clearInterval(BTX.tm);clearInterval(BTX.pl);clearTimeout(BTX.to)}BTX=null;btHalt();btHome();return}
+ if(d.btmute!=null){const m=!rkMuted();try{localStorage.setItem('oxivo-mute',m?'1':'0')}catch(x){}try{window.OXR&&OXR.mute(m)}catch(x){}if(m)btHalt();b.textContent=m?'Sound off':'Sound on';return}
+ if(d.btm){BTH.mode=d.btm;btHome();return}
+ if(d.btg){BTH.g=d.btg;btPick(d.btg);return}
+ if(d.btopp){btOpp(d.btopp);return}
+ if(d.btchal!=null){b.disabled=true;btChallenge();setTimeout(()=>{b.disabled=false},3000);return}
+ if(d.btgo!=null){btStartHot();return}
+ if(d.btopen){btOpenId(d.btopen);return}
+ if(d.btready!=null){btRound();return}
+ if(d.btnext!=null){btNext();return}
+ if(d.btagain!=null){if(BTX&&BTX.mode==='hot'){const P=BTX.P,g=BTX.g;btMk(g,Math.floor(Math.random()*2e9),[{name:P[0].name},{name:P[1].name}],'hot').then(()=>btVS(()=>btHand()))}else{BTX=null;BTH.g?btPick(BTH.g):btHome()}return}
+ if(!BTX||BTX.ans!=null)return;const it=BTX.I[BTX.ri];
+ if(d.bta!=null){btAnswer(+d.bta);return}
+ if(d.btnum!=null){const v=parseFloat(String($('btnum').value).replace(',','.'));if(Number.isFinite(v))btAnswer(v);return}
+ if(d.btpl!=null){const i=+d.btpl;if(BTX.sel.m[i]!=null){delete BTX.sel.m[i];BTX.sel.l=i}else BTX.sel.l=i;btPairUI();return}
+ if(d.btpr!=null){const j=+d.btpr,S=BTX.sel;Object.keys(S.m).forEach(k=>{if(S.m[k]===j)delete S.m[k]});if(S.l!=null){S.m[S.l]=j;S.l=it.L.findIndex((_,i)=>S.m[i]==null);if(S.l<0)S.l=null}btPairUI();return}
+ if(d.btpok!=null){btAnswer(it.L.map((_,i)=>BTX.sel.m[i]));return}
+ if(d.btos!=null){const i=+d.btos,S=BTX.sel;if(S.s.includes(i))S.s=S.s.filter(x=>x!==i);else S.s.push(i);btOrdUI();if(S.s.length===it.s.length)setTimeout(()=>{if(BTX&&BTX.ans==null&&BTX.sel.s.length===it.s.length)btAnswer(BTX.sel.s.slice())},350);return}
+ if(d.btoreset!=null){BTX.sel.s=[];btOrdUI();return}});
+document.addEventListener('keydown',e=>{if(!BTX||!$('bt')||$('bt').hidden)return;if(e.key==='Enter'){const n=document.querySelector('#bt [data-btnext],#bt [data-btready]');if(n){e.preventDefault();n.click();return}if(e.target&&e.target.id==='btnum'){e.preventDefault();const k=document.querySelector('#bt [data-btnum]');if(k)k.click()}return}
+ if(/^[1-4]$/.test(e.key)&&BTX.ans==null){const k=document.querySelector(`#bt [data-bta="${+e.key-1}"]`);if(k){e.preventDefault();k.click()}}});
+function btHash(){const m=location.hash.match(/^#battle=([0-9a-f-]{36})$/i);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>btOpenId(m[1]),300)}
+addEventListener('hashchange',btHash);setTimeout(btHash,1200);
+window.btState=()=>BTX;window.btSet=o=>Object.assign(BTH,o);
+
+/* ---------- Nachrichten ---------- */
+let CHS={th:null,tm:0,last:null,L:null};
+function chOn(){const A=window.oxAcc&&window.oxAcc();return !!(A&&window.oxDB)}
+function chArgs(){const A=window.oxAcc();return{p:A.c,me:rkName()||null,tok:spTok()||null}}
+function chT(d){const x=new Date(d),n=new Date();const same=x.toDateString()===n.toDateString();return same?x.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):x.toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit'})+' '+x.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
+function chIco(k){const P={all:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>',class:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c.6-3 3-5 6-5s5.4 2 6 5M15 14c3 0 5 1.6 6 4"/>',stud:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.6-6 7-6s6.2 2.5 7 6"/>'};return `<span class="chav ${k==='all'||k==='class'?k:k==='stud'?'s':'t'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[k]||'<path d="M4 6h16v10H8l-4 4z"/>'}</svg></span>`}
+function chOpen(){const x=document.querySelector('[data-mclose]');if(x)x.click();const ov=lkOv('chat');if(!chOn()){ov.innerHTML=`<div class="lvbox chbox">${chTop('Messages')}<p class="btnote">Messages need an access code and internet.</p></div>`;return}
+ const st=(document.documentElement.dataset.role||'')==='stud';if(st&&rkName().length<2){ov.innerHTML=`<div class="lvbox chbox">${chTop('Messages')}<p class="btnote">Please enter your name in your profile first.</p></div>`;return}
+ CHS.th=null;ov.innerHTML=`<div class="lvbox chbox">${chTop('Messages')}<div id="chl"><p class="btnote">Loading …</p></div></div>`;chList()}
+function chTop(t,back){return `<div class="lvtop"><div>${back?'<button class="lkback" data-chback>‹ Back</button>':mBack('My area')}<b>${esc(t)}</b></div><button class="lvx" data-chx aria-label="Close"><i class="ic ic-close"></i></button></div>`}
+function chList(){window.oxDB('chat_threads',chArgs()).then(R=>{const el=$('chl');if(!el)return;if(!R||R.err){el.innerHTML='<p class="btnote">'+(R&&R.err==='who'?'Please confirm your PIN in your profile.':'Could not be loaded.')+'</p>';if(R&&R.err==='who')spPinLost();return}
+  CHS.L=R;const T=R.threads||[],tea=['admin','doz'].includes(R.role);const grp=[['Channels',T.filter(x=>x.kind==='all'||x.kind==='class')],['Lecturers',T.filter(x=>['admin','doz','coach'].includes(x.kind))],['Students',T.filter(x=>x.kind==='stud')]];
+  el.innerHTML=(tea?`<div class="chnew"><button class="main" data-chnew>New message to a learner</button></div>`:`<p class="btnote">You can write to teachers. Channels show announcements to your class.</p>`)+grp.filter(g=>g[1].length).map(([h,L])=>`<h4 class="lkh">${h}</h4>`+L.map(x=>`<button class="chth${x.unread?' un':''}" data-chth="${esc(x.th)}" data-chn="${esc(x.name)}">${chIco(x.kind)}<span><b>${esc(x.name)}</b><small>${x.prev?esc(x.prev):(x.kind==='all'||x.kind==='class'?'No announcement yet':'No message yet')}</small></span><em>${x.last?chT(x.last):''}${x.unread?`<i>${x.unread}</i>`:''}</em></button>`).join('')).join('')}).catch(()=>{const el=$('chl');if(el)el.innerHTML='<p class="btnote">No connection.</p>'})}
+function chNew(){const ov=$('chat');ov.innerHTML=`<div class="lvbox chbox">${chTop('New message',1)}<label class="chsel">Class<select id="chcl"><option value="">Choose class …</option></select></label><div id="chpp"></div></div>`;
+ window.oxDB('list_classes',{p:window.oxAcc().c}).then(L=>{const s=$('chcl');if(!s)return;(Array.isArray(L)?L:[]).forEach(k=>{const o=document.createElement('option');o.value=o.textContent=k.name;s.appendChild(o)})}).catch(()=>{})}
+function chPeople(k){const el=$('chpp');if(!el)return;if(!k){el.innerHTML='';return}el.innerHTML='<p class="btnote">Loading …</p>';window.oxDB('chat_people',{p:window.oxAcc().c,class_name:k}).then(L=>{L=Array.isArray(L)?L:[];el.innerHTML=L.length?L.map(x=>`<button class="chth" data-chth="${esc(x.th)}" data-chn="${esc(x.name)}">${chIco('stud')}<span><b>${esc(x.name)}</b></span></button>`).join(''):'<p class="btnote">Nobody from this class yet.</p>'}).catch(()=>{el.innerHTML='<p class="btnote">No connection.</p>'})}
+function chThread(th,name){CHS.th=th;CHS.name=name;CHS.last=null;CHS.n=0;const ov=$('chat');ov.innerHTML=`<div class="lvbox chbox chthv">${chTop(name,1)}<div class="chmsgs" id="chm"><p class="btnote">Loading …</p></div><form class="chin" id="chf" hidden><textarea id="chtx" rows="1" maxlength="2000" placeholder="Write a message"></textarea><button class="main" aria-label="Send">Send</button></form><p class="btnote" id="chro" hidden></p></div>`;chLoad(1);clearInterval(CHS.tm);CHS.tm=setInterval(()=>{if(!$('chat')||$('chat').hidden||!CHS.th){clearInterval(CHS.tm);return}if(!document.hidden)chLoad()},4000)}
+function chLoad(first){const th=CHS.th;window.oxDB('chat_read',Object.assign(chArgs(),{th})).then(R=>{if(th!==CHS.th)return;const m=$('chm');if(!m)return;if(!R||R.err){m.innerHTML='<p class="btnote">No access.</p>';return}
+  const M=R.msgs||[];if(!first&&M.length===CHS.n)return;CHS.n=M.length;const near=m.scrollHeight-m.scrollTop-m.clientHeight<80;let dd='';
+  m.innerHTML=M.length?M.map(x=>{const d=new Date(x.at).toLocaleDateString('de-CH',{weekday:'short',day:'2-digit',month:'2-digit'});const sep=d!==dd?`<div class="chday">${dd=d}</div>`:'';return sep+`<div class="chmsg${x.mine?' me':''}">${x.mine?'':`<small>${esc(x.name||'')}</small>`}<p>${esc(x.body).replace(/\n/g,'<br>')}</p><time>${new Date(x.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</time></div>`}).join(''):'<p class="btnote chempty">No messages yet.</p>';
+  if(first||near)m.scrollTop=m.scrollHeight;$('chf').hidden=!R.can;const ro=$('chro');ro.hidden=!!R.can;ro.textContent='Only teachers can write here.';if(first&&R.can){const t=$('chtx');if(t&&matchMedia('(pointer:fine)').matches)t.focus()}chBadge()}).catch(()=>{})}
+function chSend(){const t=$('chtx'),v=(t.value||'').trim();if(!v)return;t.disabled=true;window.oxDB('chat_send',Object.assign(chArgs(),{th:CHS.th,body:v})).then(R=>{t.disabled=false;if(R&&R.ok){t.value='';t.style.height='';chLoad(1)}else{const ro=$('chro');ro.hidden=false;ro.textContent=R&&R.err==='rate'?'Too many messages in a short time. Wait a moment.':'Not sent. Please try again.'}}).catch(()=>{t.disabled=false})}
+function chClose(){clearInterval(CHS.tm);CHS.th=null;const o=$('chat');if(o){o.hidden=true;o.innerHTML=''}if(![...document.querySelectorAll('.lvov')].some(x=>!x.hidden))document.documentElement.classList.remove('lvon');chBadge()}
+let CHB=0;function chBadge(){if(!chOn())return;const r=(document.documentElement.dataset.role||'');if(r==='stud'&&rkName().length<2)return;clearTimeout(CHB);CHB=setTimeout(()=>{window.oxDB('chat_unread',chArgs()).then(n=>{n=+n||0;document.querySelectorAll('.chbadge').forEach(b=>{b.hidden=!n;b.textContent=n>9?'9+':n});const mb=$('menubtn');if(mb)mb.classList.toggle('chun',n>0)}).catch(()=>{})},400)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-chat],#chat button');if(!b)return;const d=b.dataset;
+ if(d.chat!=null){chOpen();return}if(d.chx!=null){chClose();return}if(d.chback!=null){clearInterval(CHS.tm);CHS.th=null;const ov=$('chat');ov.innerHTML=`<div class="lvbox chbox">${chTop('Messages')}<div id="chl"></div></div>`;chList();return}
+ if(d.chnew!=null){chNew();return}if(d.chth){chThread(d.chth,d.chn||'');return}});
+document.addEventListener('change',e=>{if(e.target.id==='chcl')chPeople(e.target.value)});
+document.addEventListener('submit',e=>{if(e.target.id==='chf'){e.preventDefault();chSend()}});
+document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='chtx'&&e.key==='Enter'&&!e.shiftKey&&matchMedia('(pointer:fine)').matches){e.preventDefault();chSend()}});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='chtx'){e.target.style.height='auto';e.target.style.height=Math.min(140,e.target.scrollHeight)+'px'}});
+function chHash(){if(location.hash==='#chat'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(chOpen,300)}}
+addEventListener('hashchange',chHash);setTimeout(chHash,1300);setTimeout(chBadge,2500);setInterval(()=>{if(!document.hidden)chBadge()},90000);
+/* Aktivität: zuletzt online */
+function seenPing(){if(!chOn())return;let t=0;try{t=+localStorage.getItem('oxivo-seen')||0}catch(e){}if(Date.now()-t<5*60000)return;try{localStorage.setItem('oxivo-seen',String(Date.now()))}catch(e){}const A=window.oxAcc();window.oxDB('seen',{p:A.c,me:rkName()||null}).catch(()=>{})}
+setTimeout(seenPing,3000);setInterval(()=>{if(!document.hidden)seenPing()},6*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)seenPing()});
+function adSeen(){const o=$('adseen'),A=window.oxAcc&&window.oxAcc();if(!o||!A)return;const d=+(($('adseend')||{}).dataset||{}).d||1;o.innerHTML='<p class="adnote">Loading …</p>';window.oxDB('admin_seen',{p:A.c,days:d}).then(L=>{L=Array.isArray(L)?L:[];const hm=x=>new Date(x).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  o.innerHTML=`<div class="adseg"><button data-adsd="1" class="${d===1?'on':''}">Today</button><button data-adsd="7" class="${d===7?'on':''}">7 days</button></div>`+(L.length?L.map(x=>`<div class="adseen"><b>${esc(x.who&&x.who.trim()?x.who:x.label)}</b><small>${esc(x.who&&x.who.trim()?x.label:(x.class?'Class '+x.class:x.role))}</small><span>${d>1?new Date(x.day).toLocaleDateString('de-CH',{weekday:'short',day:'2-digit',month:'2-digit'})+' · ':''}${hm(x.first)}${x.first!==x.last?' – '+hm(x.last):''}<em>${x.n}×</em></span></div>`).join(''):'<p class="adnote">No activity recorded yet.</p>')}).catch(()=>{o.innerHTML='<p class="adnote">Could not be loaded.</p>'})}
+document.addEventListener('toggle',e=>{if(e.target.id==='adseend'&&e.target.open)adSeen()},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if(!b)return;const d=$('adseend');if(d){d.dataset.d=b.dataset.adsd;adSeen()}});
+/*<BT*/
 /* ---- Lernvideos ---- */
 function sciSeen(){try{return JSON.parse(localStorage.getItem('oxivo-sci')||'{}')}catch(e){return{}}}
 function sciOv(){let ov=$('sci');if(!ov){ov=document.createElement('div');ov.id='sci';ov.className='lvov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov)}ov.hidden=false;document.documentElement.classList.add('lvon');return ov}
@@ -2491,14 +2888,16 @@ const BDG=[
  {id:'rounds',n:['Marathon Runner','Marathon Runner'],d:'Flashcard rounds completed',u:'Laps',lv:[5,20,50,100],ic:'<circle cx="14" cy="4" r="2"/><path d="m8 21 3-6 3 2v5M10 12l2-4 4 3 3-1M6 12l3-3"/>'},
  {id:'rankup',n:['Summit Climber','Summit Climber'],d:'Ranks climbed',u:'promotions',lv:[1,3,5,7],ic:'<path d="m3 20 6-10 4 6 3-4 5 8z"/><path d="m14 5 2-2 2 2"/>'},
  {id:'early',n:['Early Bird','Early Bird'],d:'Rounds before 8 am',u:'Laps',lv:[1,5,15,30],ic:'<circle cx="12" cy="14" r="4"/><path d="M12 3v3M4.9 6.9l2 2M19.1 6.9l-2 2M2 20h20"/>'},
- {id:'night',n:'Night Owl',d:'Rounds after 9 pm',u:'Laps',lv:[1,5,15,30],ic:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'}];
+ {id:'night',n:'Night Owl',d:'Rounds after 9 pm',u:'Laps',lv:[1,5,15,30],ic:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'},
+ {id:'duel',n:['Duelist','Duelist'],d:'Battles won',u:'wins',lv:[1,5,15,40],ic:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4"/>'},
+ {id:'nomo',n:['Nomogram King','Nomogram Queen'],d:'Nomograms read correctly in battles',u:'nomograms',lv:[3,10,25,60],ic:'<path d="M5 3v18M12 3v18M19 3v18"/><path d="M5 16 19 7"/><circle cx="12" cy="11.5" r="1.6"/>'}];
 function bdN(b){if(typeof b.n==='string')return b.n;const sx=(spGet()||{}).bsx;return sx==='w'?b.n[1]:sx==='m'?b.n[0]:(b.n[0]===b.n[1]?b.n[0]:b.n[0]+' / '+b.n[1])}
 const BDLV=[['Level I','#b06a34'],['Level II','#9aa5b1'],['Level III','#d9a31a'],['Level IV','#2bb3a9']];
 function bdS(){try{return JSON.parse(localStorage.getItem('oxivo-bdg')||'{}')||{}}catch(e){return {}}}
 function bdVal(S,id){if(id!=='streak')return +S[id]||0;const D=new Set(S.days||[]);let n=0,d=new Date();const f=x=>x.toISOString().slice(0,10);if(!D.has(f(d)))d.setDate(d.getDate()-1);while(D.has(f(d))){n++;d.setDate(d.getDate()-1)}return Math.max(n,+S.best||0)}
 function bdLvl(b,v){let l=0;b.lv.forEach((x,i)=>{if(v>=x)l=i+1});return l}
 function bdAdd(id,n){const S=bdS(),before=BDG.map(b=>bdLvl(b,bdVal(S,b.id)));if(id==='day'){const t=new Date().toISOString().slice(0,10);S.days=Array.from(new Set((S.days||[]).concat(t))).sort().slice(-60);const cur=bdVal({days:S.days},'streak');S.best=Math.max(+S.best||0,cur)}else S[id]=(+S[id]||0)+(n||1);
- try{localStorage.setItem('oxivo-bdg',JSON.stringify(S))}catch(e){}BDG.forEach((b,i)=>{const l=bdLvl(b,bdVal(S,b.id));if(l>before[i])setTimeout(()=>bdToast(b,l),600+i*300)})}
+ try{localStorage.setItem('oxivo-bdg',JSON.stringify(S))}catch(e){}BDG.forEach((b,i)=>{const l=bdLvl(b,bdVal(S,b.id));if(l>before[i])setTimeout(()=>bdToast(b,l),600+i*300)});try{btBdPush()}catch(e){}}
 function bdIcon(b,l,big){const c=l?BDLV[l-1][1]:'#c9c9c4';return `<span class="axb${l?'':' off'}${big?' big':''}" style="--bc:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${b.ic}</svg>${l?`<em>${['I','II','III','IV'][l-1]}</em>`:''}</span>`}
 function bdHTML(){const S=bdS();return `<div class="axbl">${BDG.map(b=>{const v=bdVal(S,b.id),l=bdLvl(b,v),nx=b.lv[l];return `<div class="axbi">${bdIcon(b,l)}<span><b>${esc(bdN(b))}</b><small>${l?BDLV[l-1][0]+' · ':''}${esc(b.d)}</small><i class="axbb"><i style="width:${nx?Math.min(100,v/nx*100):100}%"></i></i><small>${nx?`${Math.min(v,nx)} / ${nx} ${esc(b.u)}`:'Highest level reached'}</small></span></div>`}).join('')}</div>`}
 function bdToast(b,l){const o=document.createElement('div');o.className='bdtoast';o.innerHTML=`${bdIcon(b,l,1)}<span><small>New badge</small><b>${esc(bdN(b))} · ${BDLV[l-1][0]}</b></span>`;o.style.top=(18+document.querySelectorAll('.bdtoast').length*84)+'px';document.body.appendChild(o);setTimeout(()=>o.classList.add('out'),3800);setTimeout(()=>o.remove(),4400)}
@@ -2829,7 +3228,7 @@ function adRender(){const d=AD.d,RN=AD.RN,out=$('adout');if(!d)return;$('adcount
   <small class="adst"><span class="adpill ${x.active?'on':'off'}">${x.active?'active':'blocked'}</span><span class="adpill ${x.last?'in':'never'}">${x.last?'logged in':'never logged in'}</span>${x.last?' last '+String(x.last).split('-').reverse().join('.')+(x.days30?` · an ${x.days30} day${x.days30>1?'en':''} in 30 days`:''):''}${x.note?' · '+esc(x.note):''}</small></div>
   ${x.role==='admin'?'':`<div class="adbtns">${x.code?`<button data-adcopy="${esc(x.code)}" title="Copy code">Copy</button>`:''}<button data-adext="${x.id}" title="Extend expiry by one year">+1 year</button><button data-adtog="${x.id}" data-on="${x.active?1:0}">${x.active?'Block':'Activate'}</button><button class="addel" data-addel="${x.id}" title="Delete code permanently">Delete</button></div>`}</div>`};
  const kl=(d.classes||[]).map(k=>{const C=d.codes.filter(x=>x.class===k.name),n=C.length;return `<div class="adrow adrow2"><div><b>${esc(k.name)}</b><small>${n} Code${n===1?'':'s'}${k.valid_until?' · until '+String(k.valid_until).split('-').reverse().join('.'):''}</small>${C.map(x=>`<small class="adkc">${esc(x.label)}: ${x.code?`<code class="adcode">${esc(x.code)}</code><button class="adcp" data-adcp="${esc(x.code)}">Copy</button><button class="adcp" data-adqr="${esc(x.code)}" data-k="${esc(k.name)}">Login QR</button>`:'old code (checksum only)'}${x.active?'':' · locked'}</small>`).join('')}</div><div class="adbtns"><button class="addel" data-adkdel="${k.id}" data-n="${esc(k.name)}" title="Delete class with codes and submissions">Delete class</button></div></div>`}).join('');
- out.innerHTML=`<p class="adnote">Codes from the database (server in Zurich). Changes apply immediately, without an app update.</p>${form}<p class="adnote" id="addmsg" aria-live="polite"></p>`+(kl?`<details class="adnew"><summary>Classes <span>${d.classes.length}</span></summary><p class="adnote">“Delete class” permanently removes the class, its class codes and all submissions.</p>${kl}</details>`:'')+`<details class="adnew"><summary>Preview: what students see</summary><p class="adnote">For trying out. Does not change points or badges.</p><div class="adpv"><button data-adpv="intro">Intro at first login</button><button data-adpv="badge">New badge notice</button><button data-adpv="badges">Badge list</button><button data-adpv="up">Rank-up animation</button><button data-adpv="pin">Profile with PIN</button></div></details>`+`<details class="adnew" id="aderrd"><summary>Error reports from the app</summary><p class="adnote">Errors that happened on devices (reported automatically, kept 60 days).</p><div id="aderr"></div></details>`+grp.map(([r,G])=>`<h5 class="adh">${RN[r]} <span>${G.length}</span></h5>`+G.map(row).join('')).join('')+`<p class="adnote" style="margin-top:12px">Submissions in the database: <b>${d.submissions||0}</b></p>`;
+ out.innerHTML=`<p class="adnote">Codes from the database (server in Zurich). Changes apply immediately, without an app update.</p>${form}<p class="adnote" id="addmsg" aria-live="polite"></p>`+(kl?`<details class="adnew"><summary>Classes <span>${d.classes.length}</span></summary><p class="adnote">“Delete class” permanently removes the class, its class codes and all submissions.</p>${kl}</details>`:'')+`<details class="adnew"><summary>Preview: what students see</summary><p class="adnote">For trying out. Does not change points or badges.</p><div class="adpv"><button data-adpv="intro">Intro at first login</button><button data-adpv="badge">New badge notice</button><button data-adpv="badges">Badge list</button><button data-adpv="up">Rank-up animation</button><button data-adpv="pin">Profile with PIN</button></div></details>`+`<details class="adnew" id="adseend"><summary>Activity: who was online when</summary><p class="adnote">First and last access per person (Swiss time).</p><div id="adseen"></div></details><details class="adnew" id="aderrd"><summary>Error reports from the app</summary><p class="adnote">Errors that happened on devices (reported automatically, kept 60 days).</p><div id="aderr"></div></details>`+grp.map(([r,G])=>`<h5 class="adh">${RN[r]} <span>${G.length}</span></h5>`+G.map(row).join('')).join('')+`<p class="adnote" style="margin-top:12px">Submissions in the database: <b>${d.submissions||0}</b></p>`;
  const sync=()=>{const r=$('adr').value;$('adkw').hidden=r!=='stud';$('add').value=adDef(r);if(!$('adc').dataset.man)$('adc').value=(r==='stud'&&$('adk').value)?adKl($('adk').value):adGen($('adl').value)};
  $('adr').onchange=sync;$('adl').oninput=sync;$('adk').oninput=sync;$('adc').oninput=()=>{$('adc').dataset.man=1};sync()}
 function adDel(fn,id,msg){const A=window.oxAcc();if(!A||AD.busy)return;AD.busy=1;window.oxDB(fn,{p:A.c,id}).then(r=>{AD.busy=0;return window.oxDB('admin_overview',{p:A.c}).then(d=>{AD.d=d;adRender();const m=$('addmsg');if(m)m.textContent=msg(r)})}).catch(e=>{AD.busy=0;const m=$('addmsg')||$('admsg');if(m)m.textContent='Error: '+(/self/.test(e.message)?'You cannot delete your own code.':/admin/.test(e.message)?'Admin codes cannot be deleted.':e.message)})}
