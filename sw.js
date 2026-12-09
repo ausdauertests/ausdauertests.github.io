@@ -1,4 +1,4 @@
-const C='ausdauer-5698c74a',M='ausdauer-m-42c13675',F=['./','index.html','en.html','manifest.webmanifest','icon-192-v2.png','icon-512-v2.png','apple-touch-icon-v2.png','favicon-v2.png','dmsans-latin.woff2','dmsans-latin-ext.woff2'];
+const C='ausdauer-8d0eca3c',M='ausdauer-m-42c13675',F=['./','index.html','en.html','manifest.webmanifest','icon-192-v2.png','icon-512-v2.png','apple-touch-icon-v2.png','favicon-v2.png','dmsans-latin.woff2','dmsans-latin-ext.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==M).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const isMedia=u=>/\/media\//.test(new URL(u).pathname);
@@ -11,3 +11,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
  e.respondWith((nav?fetch(r.url,{cache:'no-cache',credentials:'same-origin'}):fetch(r)).then(x=>{if(x.status===200){const cp=x.clone();caches.open(C).then(c=>c.put(r,cp)).catch(()=>{})}return x}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))))});
 self.addEventListener('message',e=>{const d=e.data||{};if(d.type!=='precache')return;const src=e.source;
  e.waitUntil((async()=>{const c=await caches.open(M);let n=0,fail=0;for(const u of d.urls){try{const abs=new URL(u,self.registration.scope).href;if(!(await c.match(abs))){const x=await fetch(abs,{cache:'reload'});if(x.status===200)await c.put(abs,x);else fail++}}catch(err){fail++}n++;src&&src.postMessage({type:'precache',n,total:d.urls.length,fail})}})())});
+self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){d={title:'Oxivo',body:e.data?e.data.text():''}}
+ e.waitUntil(self.registration.showNotification(d.title||'Oxivo',{body:d.body||'',tag:d.tag||undefined,icon:'icon-192-v2.png',badge:'icon-192-v2.png',data:{url:d.url||'/'}}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=new URL((e.notification.data&&e.notification.data.url)||'/',self.location.origin).href;
+ e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{for(const c of L){if(c.url.startsWith(self.location.origin)){c.focus();c.navigate?c.navigate(u):0;return}}return clients.openWindow(u)}))});
