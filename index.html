@@ -1831,7 +1831,7 @@ function sciCov(x){return sIco(x.id)}
 const TVOK=['astrand','pwc','conconi','gehtest','laktat','ukk','cooper'];
 function sciVL(){sciNames();const V=sciSeen(),TV=tvSeen(),mm=x=>Math.floor(x/60)+':'+String(Math.round(x%60)).padStart(2,'0');
  return Object.keys(SAY).filter(id=>T[id]).map(id=>({id,s:TNAME[id],t:T[id].title,f:'tests',src:'media/tv_'+id+'.mp4',po:'media/tv_'+id+'.jpg',ck:id,n:(QUIZ[id]||[]).length+(QUIZ2[id]||[]).length,ico:TICO[id],len:mm(SAY[id])+' · gesprochen',on:!!TV[id]}))
- .concat(SCI.map(x=>({id:x.id,s:x.s,t:x.t,f:sciFold(x.id).id,src:'media/sci/ss_'+x.id+'.mp4',po:'media/sci/cv_'+x.id+'.jpg',ck:'sci_'+x.id,n:(QUIZ2['sci_'+x.id]||[]).length,ico:x.id,len:'1:00',on:!!V[x.id]})))}
+ .concat(SCI.map(x=>({id:x.id,s:x.s,t:x.t,f:sciFold(x.id).id,src:'media/sci/sv_'+x.id+'.mp4',po:'media/sci/cv_'+x.id+'.jpg',ck:'sci_'+x.id,n:(QUIZ2['sci_'+x.id]||[]).length,ico:x.id,len:'1:00',on:!!V[x.id]})))}
 function sciOpen(fold){const ov=sciOv(),L=sciVL(),n=L.length,seen=L.filter(x=>x.on).length,p=Math.round(seen/n*100);
  const top=(sm,t,back)=>`<div class="lvtop"><div>${back?`<button class="lkback" ${back}>‹ Zurück</button>`:`<small>${sm}</small>`}<b>${t}</b></div><button class="lvx" data-scix aria-label="Schliessen"><i class="ic ic-close"></i></button></div>`;
  const F=SCIF.find(f=>f.id===fold);
