@@ -979,6 +979,7 @@ html.mddock.mdcol #mdtog{right:0}
 .tq .tbtn button[data-dl]:hover{background:var(--card)!important}
 .tq .tbtn button[data-dl] .ic{width:18px;height:18px}
 @media(min-width:700px){.tq .tbtn{flex-direction:row!important;align-items:stretch!important;flex-wrap:nowrap}.tq .tbtn button{width:auto!important}.tq .tbtn button[data-dl]{width:auto!important}}
+#rkpop .rkbar i,#rkpop .rkbar .tip{transition:width 1.4s cubic-bezier(.2,.8,.2,1),left 1.4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}#rkpop .rkbar.glow i{box-shadow:0 0 0 3px rgb(255 255 255/.25),0 0 22px 6px var(--g3,#9fe);animation:rkglow .8s ease-in-out infinite alternate}@keyframes rkglow{to{box-shadow:0 0 0 5px rgb(255 255 255/.18),0 0 32px 10px var(--g3,#9fe)}}
 </style>
 </head>
 <body>
@@ -2612,7 +2613,10 @@ function rkPop(){const old=$('rkpop');if(old)old.remove();const nm=rkName();let 
   ${nm.length<2?'<button class="main rkpcta" data-sprof>Profil ausfüllen und Punkte sammeln</button>':''}
   <details class="rkall"><summary>Alle ${T.length} Ränge ansehen</summary><div class="rkgrid">${T.map((t,k)=>`<div class="${k===i?'on':''}${k<i?' done':''}">${rkB(k)}<b>${esc(t.n)}</b><small>ab ${O.fmt(t.p)}</small></div>`).join('')}</div><p class="rknote">Punkte gibt es für Fälle (bester Versuch: 20 pro richtigem Schritt, 50 Bonus wenn alles stimmt), Lernkarten (5 pro neue sichere Karte, 2–4 pro Wiederholung, Bonus für Serien und Runden) und Übungen.</p></details>
   <button class="rkplb" data-rkopen>Rangliste der Klasse</button></div>`;
-  document.body.appendChild(d)};
+  document.body.appendChild(d);
+  {let seen=0;try{seen=+(localStorage.getItem('oxivo-rkseen')||0)}catch(e){}try{localStorage.setItem('oxivo-rkseen',String(p))}catch(e){}
+   const br=d.querySelector('.rkbar'),bi=br&&br.querySelector('i'),tp=br&&br.querySelector('.tip');if(bi&&seen>0&&p>seen){const fin=bi.style.width,t0=T[i],nx=T[i+1],w0=O.tierOf(seen)===i&&nx?Math.max(3,(seen-t0.p)/(nx.p-t0.p)*100):0;bi.style.transition='none';bi.style.width=w0+'%';if(tp){tp.style.transition='none';tp.style.left=w0+'%'}void bi.offsetWidth;
+    setTimeout(()=>{bi.style.transition='';if(tp)tp.style.transition='';br.classList.add('glow');bi.style.width=fin;if(tp)tp.style.left=fin;const pe=d.querySelector('.rkpp b');if(pe){const a=seen,b=p,t1=performance.now();const tk=t=>{const k=Math.min(1,(t-t1)/1300);pe.textContent=O.fmt(Math.round(a+(b-a)*(1-Math.pow(1-k,3))));if(k<1&&pe.isConnected)requestAnimationFrame(tk)};requestAnimationFrame(tk)}setTimeout(()=>br.classList.remove('glow'),1900)},450)}}};
  rkLib().then(()=>{O=window.OXR;if(nm.length<2){show(0,0,0,0);return}return rkGet().then(R=>{R=Array.isArray(R)?R:[];const k=nm.toLowerCase(),j=(R.findIndex(x=>x.me)>=0?R.findIndex(x=>x.me):R.findIndex(x=>String(x.name||'').trim().toLowerCase()===k)),p=(j>=0?R[j].pts:0)+rkPend();show(O.tierOf(p),p,j>=0?j+1:0,R.length)})}).catch(()=>{})}
 document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-rkpop]')){rkPop();return}if(t.closest('[data-rkpx]')||t.id==='rkpop'){const o=$('rkpop');if(o)o.remove();return}if(t.closest('#rkpop [data-rkopen],#rkpop [data-sprof]')){const o=$('rkpop');if(o)o.remove()}},true);
 function adFill(){const box=$('mdadmin'),L=window.oxCodes?window.oxCodes():null;if(!box)return;box.hidden=!L;if(!L)return;
