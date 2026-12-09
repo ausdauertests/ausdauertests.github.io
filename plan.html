@@ -49,10 +49,12 @@ document.documentElement.lang=L==='en'?'en-GB':'de-CH';
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const app=document.getElementById('app');
 try{
- const h=location.hash.replace(/^#p=/,'');if(!h)throw 0;
+ let o;const hs=location.hash.match(/^#s=([A-Za-z0-9]{5,12})$/);
+ if(hs){try{const r=await fetch('https://yjjuzhejwlxwkmsxrmav.supabase.co/rest/v1/rpc/share_get',{method:'POST',headers:{apikey:'sb_publishable_uE0tUDzmugHzK5p8hp9EvQ_FsPGBkyD','Content-Type':'application/json'},body:JSON.stringify({id:hs[1]})});o=await r.json();if(o&&o.b)try{localStorage.setItem('oxs:'+hs[1],JSON.stringify(o))}catch(e){}}catch(e){}if(!o||!o.b){try{o=JSON.parse(localStorage.getItem('oxs:'+hs[1])||'null')}catch(e){}}if(!o||!o.b)throw 0}
+ else{const h=location.hash.replace(/^#p=/,'');if(!h)throw 0;
  const t=h[0],b=Uint8Array.from(atob(h.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  let raw=b;if(t==='Z')raw=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
- const o=JSON.parse(new TextDecoder().decode(raw));if(o.k==='r'){TX.t=TX.rep;TX.ft=TX.ftr}
+ o=JSON.parse(new TextDecoder().decode(raw))}if(o.k==='r'){TX.t=TX.rep;TX.ft=TX.ftr}
  document.title=(o.n?o.n+' · ':'')+TX.t;
  let html=`<main><div class="top"><div class="ox">${o.bn?'':'<svg viewBox="0 0 512 512" aria-hidden="true"><rect x="7" y="7" width="498" height="498" rx="100" fill="#fff" stroke="#141414" stroke-width="14"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/></svg>'}<span>${o.bn?E(o.bn):'Oxivo'}</span></div><div class="org">${o.bn?'':'<b>Ausdauerdiagnostik</b><br>'}${TX.t}</div></div><div class="ttl"><small>${TX.t}${o.tt?' · '+E(o.tt):''}</small><h1>${E(o.n||'')}</h1>${o.d?`<span>${TX.test} ${E(o.d)}</span>`:''}${o.r?`<br><span class="res">${TX.res}: ${E(o.r)}</span>`:''}</div>`;
  if(o.k!=='r'){const hd=(o.b.find(b=>b[0]==='hd')||[])[1]||[],gv=re=>((hd.find(x=>re.test(x[0]))||[])[1]||'');const wk=parseInt(gv(/Zeitraum|Period/i))||8,fq=parseInt(gv(/Häufigkeit|Frequency/i))||3;
