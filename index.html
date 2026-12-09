@@ -2716,7 +2716,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sci],[data
  if(b.dataset.ckt!=null&&b.closest('#sci')){sciClose()}});
 /* ---- Rangsystem ---- */
 let RKP=null,RKS=false;
-function rkLib(){if(window.OXR)return Promise.resolve();if(RKP)return RKP;RKP=new Promise((res,rej)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='media/rank/rank.css?v=3';document.head.appendChild(l);const s=document.createElement('script');s.src='media/rank/rank.js?v=3';s.onload=()=>{try{window.OXR.mute(rkMuted())}catch(e){}res()};s.onerror=()=>{RKP=null;rej()};document.head.appendChild(s)});return RKP}
+function rkLib(){if(window.OXR)return Promise.resolve();if(RKP)return RKP;RKP=new Promise((res,rej)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='media/rank/rank.css?v=4';document.head.appendChild(l);const s=document.createElement('script');s.src='media/rank/rank.js?v=4';s.onload=()=>{try{window.OXR.mute(rkMuted())}catch(e){}res()};s.onerror=()=>{RKP=null;rej()};document.head.appendChild(s)});return RKP}
 function spGet(){try{return JSON.parse(localStorage.getItem('oxivo-sprof')||'null')}catch(e){return null}}
 function spName(){const P=spGet();return P?(P.vn+' '+P.nn).trim():''}
 function rkName(){let n=spName();try{n=n||localStorage.getItem('oxivo-rkname')||(AU&&AU.name)||''}catch(e){}if(!n){const i=$('au-name');n=i?i.value:''}return String(n||'').trim()}
