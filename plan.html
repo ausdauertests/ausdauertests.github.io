@@ -43,8 +43,8 @@ button.m{background:var(--ink);color:var(--bg)}
 <script>
 (async()=>{
 const L=/^en/.test(new URLSearchParams(location.search).get('l')||'')?'en':'de';
-const TX={de:{t:'Trainingsplan',save:'Zum Home-Bildschirm: unten auf «Teilen» → «Zum Home-Bildschirm»',print:'Drucken',share:'Teilen',err:'Der Plan konnte nicht geöffnet werden. Bitte den QR-Code erneut scannen.',ft:'Erstellt mit Oxivo · oxivo.app · Der Plan ersetzt keine ärztliche Beratung.',test:'Test vom',res:'Ergebnis',trk:'Meine Einheiten',wk:'Woche',units:'Einheiten',rt:'Nächster Test:'},
- en:{t:'Training plan',save:'Home screen: tap «Share» at the bottom → «Add to Home Screen»',print:'Print',share:'Share',err:'The plan could not be opened. Please scan the QR code again.',ft:'Created with Oxivo · oxivo.app · The plan does not replace medical advice.',test:'Test of',res:'Result',trk:'My sessions',wk:'Week',units:'sessions',rt:'Next test:'}}[L];
+const TX={de:{t:'Trainingsplan',save:'Zum Home-Bildschirm: unten auf «Teilen» → «Zum Home-Bildschirm»',print:'Drucken',share:'Teilen',err:'Der Plan konnte nicht geöffnet werden. Bitte den QR-Code erneut scannen.',ft:'Erstellt mit Oxivo · oxivo.app · Der Plan ersetzt keine ärztliche Beratung.',test:'Test vom',res:'Ergebnis',trk:'Meine Einheiten',wk:'Woche',units:'Einheiten',rt:'Nächster Test:',rep:'Testbericht',ftr:'Erstellt mit Oxivo · oxivo.app · Der Bericht ersetzt keine ärztliche Beratung.'},
+ en:{t:'Training plan',save:'Home screen: tap «Share» at the bottom → «Add to Home Screen»',print:'Print',share:'Share',err:'The plan could not be opened. Please scan the QR code again.',ft:'Created with Oxivo · oxivo.app · The plan does not replace medical advice.',test:'Test of',res:'Result',trk:'My sessions',wk:'Week',units:'sessions',rt:'Next test:',rep:'Test report',ftr:'Created with Oxivo · oxivo.app · This report does not replace medical advice.'}}[L];
 document.documentElement.lang=L==='en'?'en-GB':'de-CH';
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const app=document.getElementById('app');
@@ -52,10 +52,10 @@ try{
  const h=location.hash.replace(/^#p=/,'');if(!h)throw 0;
  const t=h[0],b=Uint8Array.from(atob(h.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  let raw=b;if(t==='Z')raw=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
- const o=JSON.parse(new TextDecoder().decode(raw));
+ const o=JSON.parse(new TextDecoder().decode(raw));if(o.k==='r'){TX.t=TX.rep;TX.ft=TX.ftr}
  document.title=(o.n?o.n+' · ':'')+TX.t;
  let html=`<main><div class="top"><div class="ox">${o.bn?'':'<svg viewBox="0 0 512 512" aria-hidden="true"><rect x="7" y="7" width="498" height="498" rx="100" fill="#fff" stroke="#141414" stroke-width="14"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/></svg>'}<span>${o.bn?E(o.bn):'Oxivo'}</span></div><div class="org">${o.bn?'':'<b>Ausdauerdiagnostik</b><br>'}${TX.t}</div></div><div class="ttl"><small>${TX.t}${o.tt?' · '+E(o.tt):''}</small><h1>${E(o.n||'')}</h1>${o.d?`<span>${TX.test} ${E(o.d)}</span>`:''}${o.r?`<br><span class="res">${TX.res}: ${E(o.r)}</span>`:''}</div>`;
- {const hd=(o.b.find(b=>b[0]==='hd')||[])[1]||[],gv=re=>((hd.find(x=>re.test(x[0]))||[])[1]||'');const wk=parseInt(gv(/Zeitraum|Period/i))||8,fq=parseInt(gv(/Häufigkeit|Frequency/i))||3;
+ if(o.k!=='r'){const hd=(o.b.find(b=>b[0]==='hd')||[])[1]||[],gv=re=>((hd.find(x=>re.test(x[0]))||[])[1]||'');const wk=parseInt(gv(/Zeitraum|Period/i))||8,fq=parseInt(gv(/Häufigkeit|Frequency/i))||3;
   const KEY='oxp:'+location.hash.slice(3,60);let D={};try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   let rt='';const dm=String(o.d||'').match(/(\d+)\.(\d+)\.(\d{4})/);if(dm){const x=new Date(+dm[3],+dm[2]-1,+dm[1]+wk*7);rt=String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0')+'.'+x.getFullYear()}
   html+=`<div class="trk"><div class="trkh"><b>${TX.trk}</b><span id="trkn"></span></div><div class="trkbar"><i id="trkbar"></i></div><div class="trkg">${Array.from({length:wk},(_,w)=>`<div class="trkw"><small>${TX.wk} ${w+1}</small>${Array.from({length:fq},(_,j)=>`<label><input type="checkbox" data-k="${w}-${j}"${D[w+'-'+j]?' checked':''}><span></span></label>`).join('')}</div>`).join('')}</div>${rt?`<p class="s">${TX.rt} <b>${rt}</b></p>`:''}</div>`;
