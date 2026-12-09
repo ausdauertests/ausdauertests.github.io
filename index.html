@@ -773,6 +773,18 @@ html[data-role=stud] .stdue,html[data-role=doz] .stdue{display:none}
 .gxw{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;background:var(--card)}.gxw small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);font-weight:700}.gxw>b{display:block}.gxw p{margin:4px 0 0;font-size:14px}
 .mdpush{padding:12px 14px}.purow{display:flex;justify-content:space-between;align-items:center;gap:12px}.purow small{display:block;font-size:13px;color:var(--sub);font-weight:500}.purow button{flex:none;min-height:40px}.pulist{margin-top:10px;border-top:1px solid var(--line)}.pusw{display:flex!important;flex-direction:row!important;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;margin:0!important}.pusw input{width:22px;height:22px;accent-color:var(--ink)}.mdpush .fb:empty{display:none}
 .lvbox .lklink{display:block}
+.g2t .sum{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35}
+@media (max-width:760px){.simctl{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;align-items:stretch}
+.simctl>.big{grid-column:1/-1;width:100%;min-height:54px!important;justify-content:center}
+.simctl .acts{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;margin:0!important}
+.simctl .acts button{width:100%;min-height:48px!important;padding:6px 8px!important;font-size:14px!important;justify-content:center;margin:0!important;line-height:1.2}
+.simctl .acts .stopb{grid-column:1/-1}
+.simctl .keys{display:none}
+.simctl .spd{grid-column:1/-1;display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:0!important;margin:0!important;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;align-items:stretch;font-size:13px;color:var(--sub)}
+.simctl .keys+.spd{display:flex!important;padding-left:12px;align-items:center}.simctl .keys+.spd button{flex:1}.simctl .keys+.spd button:first-of-type{margin-left:10px!important;border-left:1.5px solid var(--line)!important}.simctl .spd button{white-space:nowrap;display:inline-flex!important;align-items:center;gap:5px}
+.simctl .spd button{border:0!important;border-radius:0!important;min-height:44px!important;margin:0!important;padding:4px 6px!important;font-size:14px!important;justify-content:center;width:100%}
+.simctl .spd button+button{border-left:1.5px solid var(--line)!important}
+.simctl .spd button.on{background:var(--ink)!important;color:var(--bg)!important}}
 </style>
 </head>
 <body>
@@ -1397,7 +1409,7 @@ function exSt(k,typ,x){const bar=$(k+'-exbar'),st=$(k+'-exst');if(!bar||!st)retu
 function build(){
  $('main').innerHTML=Object.entries(T).map(([id,t])=>{const U=new Set();CUR=U;UV[t.k]=U;return `
  <section class="view" id="v-${id}">
-  <ol class="stepper" id="${t.k}-stp" tabindex="0" aria-label="Schritte">${STEPS.map((x,i)=>`<li data-go="${t.k}-s${i}" id="${t.k}-st${i}"><span>${i}</span>${x}</li>`).join('')}</ol>
+  <ol class="stepper" id="${t.k}-stp" tabindex="0" aria-label="Schritte">${STEPS.map((x,i)=>`<li data-go="${t.k}-s${i}" id="${t.k}-st${i}"><span>${i||1}</span>${x}</li>`).join('')}</ol>
   <div class="hero"><video src="media/${id}${MV}.mp4" poster="media/${id}.jpg" style="object-position:${({gehtest:"62% 72%",ukk:"62% 72%",laktat:"70% 55%",conconi:"20% 12%",cooper:"20% 12%"})[id]||"72% 14%"}" muted loop playsinline preload="metadata" aria-hidden="true"></video><div class="herot"><small>${['astrand','pwc','conconi','laktat','gehtest','cooper','ukk'].indexOf(id)>=0?'TEST '+(['astrand','pwc','conconi','laktat','gehtest','cooper','ukk'].indexOf(id)+1):''}</small><b>${t.title}</b></div></div>
   <div class="tq" id="${t.k}-s0"><div class="tqt"><h2>${t.title}</h2><div class="chips">${t.chips.map(c=>`<span>${tip(c,U)}</span>`).join('')}</div></div>
    <div class="tbtn"><button class="main lvstart" data-live="${id}"><i class="ic ic-play"></i>Test mit Person durchführen</button><button data-dl="${id}"><i class="ic ic-doc"></i>Protokoll (PDF, ${PDFS[id].p} S.)</button></div></div>
@@ -2354,7 +2366,7 @@ const RND={
   for(let i=0;i<n;i++){const x=+(x0+i*st).toFixed(1),la=0.9+A*Math.exp(k*x)*R(0.95,1.05),h=Math.round(hr0+hs*st*i*(1-0.012*i)+R(-1,1));rows.push([x,h,+la.toFixed(1)]);if(la>7)break}
   if(rows.length<4||rows.at(-1)[2]<4.3)return RND.l();set('l',{unit,kg});fill('l',['x','HF','La'],rows)}};
 function newCase(k,lv){DEMO[k]=false;RND[k]();setTimeout(()=>gateReset(k));$(k+'-med').value=pick(lv?LVPOOL[lv]:SITPOOL);const zs=$(k+'-ziel');if(zs)zs.value=pick([...zs.options].map(o=>o.value));if(k==='p')$('p-sex').value=pick(['m','w']);shown[k]=false;const r=$(k+'-res');r.classList.add('hide');const sb=document.querySelector(`[data-show="${k}"]`);if(sb)sb.textContent='Ergebnis zeigen';$(k+'-chk').querySelectorAll('input').forEach(i=>i.value='');play(k);$(k+'-chk').querySelectorAll('.fb').forEach(f=>{f.textContent='';f.className='fb'})}
-function play(k){PLAYED[k]=true;DEMO[k]=true;anim[k]=true;run[k]();anim[k]=false}
+function play(k){DEMO[k]=true;anim[k]=true;run[k]();anim[k]=false}
 document.addEventListener('input',e=>{const v=e.target.closest('.view');if(!v||e.target.closest('.chk')||e.target.closest('.sim')||e.target.closest('.gate')||e.target.closest('.quiz')||!T[v.id.slice(2)])return;DEMO[T[v.id.slice(2)].k]=false;run[T[v.id.slice(2)].k]()});
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.quiz){quizAns(e.target.dataset.quiz,+e.target.dataset.qi,+e.target.value);return}const v=e.target.closest('.view');if(v&&T[v.id.slice(2)]&&e.target.tagName==='SELECT'){const k=T[v.id.slice(2)].k;if(e.target.id===k+'-med')gateReset(k);run[k]()}});
 const bub=$('bub');let bubFor=null;
@@ -2366,7 +2378,7 @@ document.addEventListener('click',e=>{const sg=e.target.closest('[data-go]');if(
  if(d.g){e.preventDefault();showBub(b);return}
  if((d.show||d.check)&&AU&&!AU.done){if(d.check){const r=$(`${d.check}-f${d.i}`);r.className='fb no';r.textContent='Gesperrt, bis du deinen Auftrag abgegeben hast.'}const lb=$('lockbar');lb.animate([{opacity:.3},{opacity:1}],{duration:500,iterations:2});lb.scrollIntoView({block:'nearest'});return}
  if(d.show){const k=d.show;shown[k]=!shown[k];$(k+'-res').classList.toggle('hide',!shown[k]);b.textContent=shown[k]?'Ergebnis verbergen':'Ergebnis zeigen';play(k)}
- if(d.play)play(d.play);
+ if(d.play){play(d.play);PLAYED[d.play]=true;progress(d.play)}
  if(d.ex){simHalt(d.ex[0]);EX[d.ex]();gateReset(d.ex[0]);play(d.ex[0]);exSt(d.ex[0],'ex',d.ex)}
  if(d.rnd){newCase(d.rnd,+d.lv||0);exSt(d.rnd,'rnd',+d.lv||0)}
  if(d.gate){gateCheck(d.gate);progress(d.gate)}
@@ -2515,7 +2527,7 @@ function simBuild(k){const borg=h=>Math.max(6,Math.min(20,Math.round(h/10)));con
  if(S.kind==='gang'&&(sc==='pause'||(sc==='rnd'&&Math.random()<.4))){S.ev.push({t:rr(120,300),pause:1})}
  return S}
 function simHF(S,t){const kf=S.kf;let i=kf.findIndex(p=>p[0]>=t);if(i<0)return kf[kf.length-1][1];if(i===0)return kf[0][1];const[a,ha]=kf[i-1],[b,hb]=kf[i],x=(t-a)/(b-a),y=ha+(hb-ha)*(1-Math.cos(Math.PI*x))/2,near=Math.min(Math.abs(t-b),Math.abs(t-a));let h=Math.round(y)+(near<6?0:Math.round(Math.sin(t*1.3)*.9+Math.sin(t*.41)*.6));if(S.rf&&t>S.rf.t)h+=Math.round(Math.min(12,(t-S.rf.t)/4));return h}
-function simHTML(k){return `<details class="fold sim" id="${k}-sim"><summary><span class="g2i gi-n" aria-hidden="true"><i class="ic ic-play"></i></span><span class="g2t"><b>Simulation: Durchführung üben</b><span class="sum">Übungsmodus mit virtueller Person – keine echten Messwerte</span></span></summary>
+function simHTML(k){return `<details class="fold sim" id="${k}-sim"><summary><span class="g2i gi-n" aria-hidden="true"><i class="ic ic-play"></i></span><span class="g2t"><b>Simulation: Durchführung üben</b><span class="sum">Üben mit virtueller Person, ohne echte Messwerte</span></span></summary>
  <p class="read" style="margin:10px 0">Du leitest den Test: Werte zur richtigen Zeit notieren, Borg erfragen, auf die Person achten. Jeder Durchgang ist anders – manchmal passiert etwas, auf das du reagieren musst.</p>
  <label class="scn"><span>Situation</span><select id="${k}-scn"><option value="rnd">Zufall – wie im Alltag</option><option value="norm">Ohne Zwischenfall</option><option value="rf">Warnzeichen während des Tests</option><option value="bp">Blutdruck vor dem Test zu hoch</option>${k==='a'?'<option value="ss">Kein Steady State</option>':''}${'apl'.includes(k)?`<option value="cad">Kadenz fällt ab${k==='l'?' (nur Velo)':''}</option>`:''}${k==='g'?'<option value="pause">Person muss pausieren</option>':''}</select></label>
  <div class="btns"><button class="main" data-sim="${k}" data-new="1"><i class="ic ic-play"></i>Neuer Fall (Werte verdeckt)</button><button data-sim="${k}"><i class="ic ic-play"></i>Mit den aktuellen Messwerten</button></div>
