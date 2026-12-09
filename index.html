@@ -766,6 +766,11 @@ html[data-role=stud] .stdue,html[data-role=doz] .stdue{display:none}
 .axin{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0;font-size:15px}.axu{display:flex;align-items:center;gap:6px;flex:none}.axu input{width:110px}.axu em{font-style:normal;color:var(--sub);min-width:44px}
 .cuadd{width:100%;margin:0 0 10px}
 .prmiss{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#e8a3201f;font-size:14px;line-height:1.4}.prmiss .linkb{font-weight:700}
+.gxbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 8px;font-size:14px;color:var(--sub);font-weight:600}label.gxsel{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;margin:0!important}.gxsel span{font-size:13px}.gxsel select{min-height:36px;padding:4px 10px;font-size:14px;width:auto}
+.gxcard{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px;margin:12px 0}.gxcard small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);font-weight:700}.gxwho{margin:2px 0 6px;font-size:14px;color:var(--sub)}.gxsit{margin:0;font-size:19px;font-weight:700;line-height:1.3}
+.gxq{font-weight:700;margin:14px 0 8px}.gxopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gxopts button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:10px 12px;min-height:64px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}.gxopts button b{font-size:15px}.gxopts button small{font-size:12px;color:var(--sub);line-height:1.3}.gxopts button.ok{border-color:#1f8a4c;background:#1f8a4c14}.gxopts button.no{border-color:#d64545;background:#d6454514}.gxopts button.dim{opacity:.45}
+.gxfb{margin:12px 0;padding:12px 14px;border-radius:12px;border:1px solid}.gxfb.ok{border-color:#1f8a4c;background:#1f8a4c10}.gxfb.no{border-color:#d64545;background:#d6454510}.gxfb p{margin:6px 0 0;font-size:14px;line-height:1.45}
+.gxw{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;background:var(--card)}.gxw small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);font-weight:700}.gxw>b{display:block}.gxw p{margin:4px 0 0;font-size:14px}
 </style>
 </head>
 <body>
@@ -1875,16 +1880,27 @@ function axSend(){const el=$('au-db'),A=window.oxAcc&&window.oxAcc();if(!el||!AX
 document.addEventListener('click',e=>{if(e.target.closest('[data-axsend]'))axSend()});
 function axRows(P){return (P.ans||[]).map((x,i)=>`<div class="way ${x.ok?'ok':'no'}"><div class="row"><span><b class="mk">${x.ok?'✓':'✗'}</b> ${i+1}. ${esc(x.q)}</span><b>${esc(x.a)}${x.ok?'':' · richtig: '+esc(x.c)}</b></div>${x.w?`<div class="f"><b>Begründung:</b> ${esc(x.w)}</div>`:''}</div>`).join('')}
 /* ---- Übung: Darf ich testen? ---- */
-let GX=null;
-function gateHome(){if(GX){const d=$(GX.k+'-gate');if(d&&GX.ph&&GX.ph.parentNode){GX.ph.parentNode.insertBefore(d,GX.ph);GX.ph.remove()}GX=null}}
-function gateOpen(id){gateHome();id=id||'astrand';const t=T[id];if(!t)return;const ov=lkOv('gatex');
- ov.innerHTML=`<div class="lvbox"><div class="lvtop"><div><small>Lernen · Übung</small><b>Darf ich testen?</b></div><button class="lvx" data-gxx aria-label="Schliessen"><i class="ic ic-close"></i></button></div><p class="scil">Wähle einen Test. Lies die Situation, entscheide und begründe in einem Satz.</p><div class="gxt">${Object.keys(T).map(x=>`<button data-gxt="${x}" class="${x===id?'on':''}">${esc(TNAME[x]||T[x].title)}</button>`).join('')}</div><div id="gx-in"></div><button class="lklink" data-cards>Zu den Lernkarten ›</button></div>`;
- const d=$(t.k+'-gate');if(!d)return;const ph=document.createComment('gate');d.parentNode.insertBefore(ph,d);GX={k:t.k,ph};$('gx-in').appendChild(d);d.open=true;try{gateReset(t.k)}catch(e){}setTimeout(()=>{const r=d.querySelector('[data-rsit]');if(r)r.click()},30)}
-function gateClose(){gateHome();const o=$('gatex');if(o){o.hidden=true;o.innerHTML=''}if(![...document.querySelectorAll('.lvov')].some(x=>!x.hidden))document.documentElement.classList.remove('lvon')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-gatex],[data-gxx],[data-gxt],#gatex [data-cards]');if(!b)return;
+let GX=null;const DECS=[['Testen','Test nach Protokoll durchführen'],['Testen mit Vorsicht','Test durchführen – mit Vorsichtsmassnahmen'],['Anderer Test','Ergebnis wäre verfälscht'],['Nicht testen','Verschieben bzw. ärztlich abklären']];
+function gateRound(f){const ts=f?[f]:Object.keys(T),S=Object.keys(SIT),I=[],seen=new Set();let g=0;while(I.length<10&&g++<500){const id=ts[Math.floor(Math.random()*ts.length)],s=S[Math.floor(Math.random()*S.length)];if(seen.has(id+s))continue;seen.add(id+s);const k=T[id].k,X=SIT[s],cs=CASES.filter(c=>c.id===id),c=cs[Math.floor(Math.random()*cs.length)];I.push({id,s,who:c?c.who:'',c:X.d[k]||0,x:typeof X.w==='string'?X.w:(X.w&&X.w[k])||''})}return{f:f||'',I,i:0,a:[]}}
+function gateOpen(f){GX=gateRound(f);gateShow()}
+function gateShow(){const ov=lkOv('gatex'),G=GX,it=G.I[G.i],ok=G.a.filter((x,j)=>x===G.I[j].c).length;
+ const top=`<div class="lvtop"><div><small>Lernen · Übung</small><b>Darf ich testen?</b></div><button class="lvx" data-gxx aria-label="Schliessen"><i class="ic ic-close"></i></button></div>`;
+ if(!it){const W=G.I.map((x,j)=>({...x,a:G.a[j]})).filter(x=>x.a!==x.c);rkAdd(ok);ov.innerHTML=`<div class="lvbox">${top}<div class="ckend"><div class="ckscore">${ok} / ${G.I.length}</div><p class="read">${ok===G.I.length?'Alles richtig – stark!':ok>=7?'Gut gemacht. Schau dir die Fehler nochmals an.':'Lies die Erklärungen und versuche es nochmals.'}</p></div>${W.length?`<h4 class="lkh">Nochmals anschauen</h4>${W.map(x=>`<div class="gxw"><small>${esc(T[x.id].title)}</small><b>${esc(SIT[x.s].l)}</b><p>Richtig: <b>${DECS[x.c][0]}</b> – ${esc(x.x)}</p></div>`).join('')}`:''}<div class="btns" style="justify-content:center;margin-top:14px"><button class="main" data-gxnew>Neue Runde</button><button data-cards>Zu den Lernkarten</button></div></div>`;return}
+ const ans=G.a[G.i];
+ ov.innerHTML=`<div class="lvbox">${top}<div class="gxbar"><label class="gxsel"><span>Test</span><select data-gxf><option value="">Alle Tests</option>${Object.keys(T).map(x=>`<option value="${x}"${x===G.f?' selected':''}>${esc(TNAME[x])}</option>`).join('')}</select></label><span>${G.i+1} / ${G.I.length} · ${ok} richtig</span></div>
+ <div class="ckbar">${G.I.map((x,j)=>`<i class="${j<G.a.length?(G.a[j]===x.c?'d':'x'):j===G.i?'c':''}"></i>`).join('')}</div>
+ <div class="gxcard">${sIco(TICO[it.id])}<div><small>${esc(T[it.id].title)}</small><p class="gxwho">${esc(it.who)}</p><p class="gxsit">${esc(SIT[it.s].l)}</p></div></div>
+ <p class="gxq">Darfst du den Test so durchführen?</p><div class="gxopts">${DECS.map((d,j)=>`<button data-gxa="${j}" class="${ans==null?'':j===it.c?'ok':j===ans?'no':'dim'}"${ans!=null?' disabled':''}><b>${d[0]}</b><small>${d[1]}</small></button>`).join('')}</div>
+ ${ans!=null?`<div class="gxfb ${ans===it.c?'ok':'no'}"><b>${ans===it.c?'Richtig!':'Nicht ganz. Richtig ist: '+DECS[it.c][0]}</b><p>${esc(it.x)}</p></div><div class="btns"><button class="main" data-gxn>${G.i+1<G.I.length?'Nächste Situation':'Auswertung'}</button></div>`:''}</div>`}
+function gateClose(){const o=$('gatex');if(o){o.hidden=true;o.innerHTML=''}if(![...document.querySelectorAll('.lvov')].some(x=>!x.hidden))document.documentElement.classList.remove('lvon')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gatex],[data-gxx],[data-gxa],[data-gxn],[data-gxnew],#gatex [data-cards]');if(!b)return;
  if(b.dataset.gatex!=null){const x=document.querySelector('[data-mclose]');if(x)x.click();gateOpen();return}
- if(b.dataset.gxx!=null){gateClose();return}if(b.dataset.gxt!=null){gateOpen(b.dataset.gxt);return}
+ if(b.dataset.gxx!=null){gateClose();return}
+ if(b.dataset.gxa!=null&&GX&&GX.a[GX.i]==null){GX.a[GX.i]=+b.dataset.gxa;gateShow();return}
+ if(b.dataset.gxn!=null){GX.i++;gateShow();$('gatex').scrollTop=0;return}
+ if(b.dataset.gxnew!=null){gateOpen(GX&&GX.f);return}
  if(b.matches('#gatex [data-cards]')){gateClose()}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-gxf]'))gateOpen(e.target.value)});
 function lkFold(id){return !id||id==='weak'||id==='sci'?'':id.startsWith('f:')?id.slice(2):T[id]?'tests':id.startsWith('sci_')?sciFold(id.slice(4)).id:''}
 function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTopics(),N=X.reduce((s,x)=>s+x.n,0),A=X.reduce((s,x)=>s+x.a,0),M=X.reduce((s,x)=>s+x.m,0),pa=Math.round(A/N*100),pm=A?Math.round(M/A*100):0;
  const sn=x=>x.g==='t'?x.name:((SCI.find(y=>'sci_'+y.id===x.id)||{}).s||x.name);const fo=x=>x.g==='t'?'tests':sciFold(x.id.replace(/^sci_/,'')).id,ico=x=>x.g==='t'?TICO[x.id]:x.id.replace(/^sci_/,'');
