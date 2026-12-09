@@ -964,15 +964,21 @@ button.lnk{border:0;background:none;padding:0;min-height:0;text-decoration:under
 html.mddock{--mdw:clamp(300px,27vw,380px)}html.mddock .mdr{left:auto;width:var(--mdw);z-index:800}
 html.mddock .mdbg,html.mddock .mdx{display:none}
 html.mddock .mdp{width:var(--mdw);box-shadow:none;animation:none;transition:transform .35s cubic-bezier(.2,.9,.25,1)}
-html.mddock body{padding-right:var(--mdw);transition:padding-right .35s cubic-bezier(.2,.9,.25,1)}
-html.mddock.mdcol body{padding-right:0}
+html.mddock body{padding-right:var(--mdw)}
+html.mddock.mdcol body{padding-right:0;transition:padding-right 0s linear .34s}
 html.mddock.mdcol .mdr{pointer-events:none}html.mddock.mdcol .mdp{transform:translateX(100%)}
-html.mddock #helpbtn{right:calc(var(--mdw) + 16px);transition:right .35s}html.mddock.mdcol #helpbtn{right:16px}
+html.mddock #helpbtn{right:calc(var(--mdw) + 16px)}html.mddock.mdcol #helpbtn{right:16px;transition:right 0s linear .34s}
 #mdtog{display:none}
 html.mddock #mdtog{display:grid;place-items:center;position:fixed;top:50%;right:var(--mdw);z-index:801;width:30px;height:72px;margin-top:-36px;padding:0;border:1px solid var(--line);border-right:0;border-radius:14px 0 0 14px;background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:-8px 0 18px rgb(0 0 0/.08);transition:right .35s cubic-bezier(.2,.9,.25,1)}
 html.mddock.mdcol #mdtog{right:0}
 #mdtog .ic{width:16px;height:16px;transition:transform .35s}html.mddock.mdcol #mdtog .ic{transform:rotate(180deg)}
 #mdtog:hover{background:var(--card)}
+.adst{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.adpill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}.adpill.on{background:#2f9e5a1f;border-color:#2f9e5a;color:#155e32}.adpill.off{background:#d645451a;border-color:#d64545;color:#9b1c1c}.adpill.in{background:var(--ink);color:var(--bg);border-color:var(--ink)}.adpill.never{color:var(--sub)}
+
+.tq .tbtn button[data-dl]{border:1.5px solid var(--ink)!important;background:var(--bg)!important;border-radius:12px;min-height:50px;padding:10px 18px!important;font-size:15px;font-weight:700;text-decoration:none!important;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%!important;align-self:stretch}
+.tq .tbtn button[data-dl]:hover{background:var(--card)!important}
+.tq .tbtn button[data-dl] .ic{width:18px;height:18px}
+@media(min-width:700px){.tq .tbtn{flex-direction:row!important;align-items:stretch!important;flex-wrap:nowrap}.tq .tbtn button{width:auto!important}.tq .tbtn button[data-dl]{width:auto!important}}
 </style>
 </head>
 <body>
@@ -2633,7 +2639,7 @@ function adRender(){const d=AD.d,RN=AD.RN,out=$('adout');if(!d)return;$('adcount
  const grp=['admin','stud','doz','coach','all'].map(r=>[r,d.codes.filter(x=>x.role===r)]).filter(g=>g[1].length);
  const row=x=>{const [t,c]=x.active?adStat(x.valid_until):['gesperrt','ad-x'];return `<div class="adrow adrow2${x.active?'':' adoff'}"><div><b>${esc(x.label)}</b>
   <small>${x.code?`Code <code class="adcode">${esc(x.code)}</code> · `:'alter Code (nur Prüfsumme) · '}${x.class?esc(x.class)+' · ':''}bis ${String(x.valid_until).split('-').reverse().join('.')} · <span class="${c}">${t}</span></small>
-  <small>${x.days30?`an ${x.days30} Tag${x.days30>1?'en':''} aktiv (30 Tage)`:'in den letzten 30 Tagen nicht aktiv'}${x.last?' · zuletzt '+String(x.last).split('-').reverse().join('.'):''}${x.note?' · '+esc(x.note):''}</small></div>
+  <small class="adst"><span class="adpill ${x.active?'on':'off'}">${x.active?'aktiv':'gesperrt'}</span><span class="adpill ${x.last?'in':'never'}">${x.last?'eingeloggt':'noch nie eingeloggt'}</span>${x.last?' zuletzt '+String(x.last).split('-').reverse().join('.')+(x.days30?` · an ${x.days30} Tag${x.days30>1?'en':''} in 30 Tagen`:''):''}${x.note?' · '+esc(x.note):''}</small></div>
   ${x.role==='admin'?'':`<div class="adbtns">${x.code?`<button data-adcopy="${esc(x.code)}" title="Code kopieren">Kopieren</button>`:''}<button data-adext="${x.id}" title="Ablaufdatum um ein Jahr verlängern">+1 Jahr</button><button data-adtog="${x.id}" data-on="${x.active?1:0}">${x.active?'Sperren':'Aktivieren'}</button><button class="addel" data-addel="${x.id}" title="Code endgültig löschen">Löschen</button></div>`}</div>`};
  const kl=(d.classes||[]).map(k=>{const n=d.codes.filter(x=>x.class===k.name).length;return `<div class="adrow adrow2"><div><b>${esc(k.name)}</b><small>${n} Code${n===1?'':'s'}${k.valid_until?' · bis '+String(k.valid_until).split('-').reverse().join('.'):''}</small></div><div class="adbtns"><button class="addel" data-adkdel="${k.id}" data-n="${esc(k.name)}" title="Klasse mit Codes und Abgaben löschen">Klasse löschen</button></div></div>`}).join('');
  out.innerHTML=`<p class="adnote">Codes aus der Datenbank (Server in Zürich). Änderungen gelten sofort, ohne App-Update.</p>${form}<p class="adnote" id="addmsg" aria-live="polite"></p>`+(kl?`<details class="adnew"><summary>Klassen <span>${d.classes.length}</span></summary><p class="adnote">«Klasse löschen» entfernt die Klasse, ihre Klassencodes und alle Abgaben endgültig.</p>${kl}</details>`:'')+grp.map(([r,G])=>`<h5 class="adh">${RN[r]} <span>${G.length}</span></h5>`+G.map(row).join('')).join('')+`<p class="adnote" style="margin-top:12px">Abgaben in der Datenbank: <b>${d.submissions||0}</b></p>`;
@@ -2652,7 +2658,7 @@ document.addEventListener('click',e=>{const t=e.target;
  const tg=t.closest('[data-adtog]');if(tg){const on=tg.dataset.on==='1';if(on&&!tg.dataset.sure){tg.dataset.sure=1;tg.textContent='Wirklich sperren?';return}adSave({id:tg.dataset.adtog,active:!on});return}
  const cp=t.closest('[data-adcopy]');if(cp){const v=cp.dataset.adcopy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{cp.textContent='Kopiert ✓';setTimeout(()=>cp.textContent='Kopieren',1500)}).catch(()=>{prompt('Code:',v)});return}});
 $('menubtn').onclick=()=>{if(document.documentElement.classList.contains('mddock')){mdCol(!document.documentElement.classList.contains('mdcol'));return}mdOpen(true)};
-(()=>{const b=document.createElement('button');b.id='mdtog';b.type='button';b.setAttribute('aria-label','Menü einklappen');b.setAttribute('aria-controls','mdrawer');b.innerHTML='<i class="ic ic-chev"></i>';b.onclick=()=>mdCol(!document.documentElement.classList.contains('mdcol'));document.body.appendChild(b);let last=null;const chk=()=>{const w=mdDockOn();if(w!==last){last=w;mdDock()}};setTimeout(chk,400);setInterval(chk,800);try{matchMedia('(min-width:1000px)').addEventListener('change',chk)}catch(e){}})();
+(()=>{const b=document.createElement('button');b.id='mdtog';b.type='button';b.setAttribute('aria-label','Menü einklappen');b.setAttribute('aria-controls','mdrawer');b.innerHTML='<i class="ic ic-chev"></i>';b.onclick=()=>mdCol(!document.documentElement.classList.contains('mdcol'));document.body.appendChild(b);let last=null;const chk=()=>{const w=mdDockOn();if(w!==last){last=w;mdDock()}};{const h=document.documentElement;if(mdDockOn()){let c='';try{c=localStorage.getItem('oxivo-mdcol')||''}catch(e){}h.classList.add('mddock');h.classList.toggle('mdcol',c==='1');$('mdrawer').hidden=false}}setTimeout(chk,300);setInterval(chk,800);try{matchMedia('(min-width:1000px)').addEventListener('change',chk)}catch(e){}})();
 $('mdrawer').addEventListener('click',e=>{const t=e.target;const th=t.closest('[data-th]');if(th){e.preventDefault();if(th.dataset.th!==(document.documentElement.dataset.theme||'light'))$('palbtn').click();mdFill();return}if(t.closest('[data-mclose]')){mdOpen(false);return}
  if(t.closest('[data-mintro]')){mdOpen(false);if(window.oxIntro)window.oxIntro();return}
  if(t.closest('[data-mhelp]')){mdOpen(false);const h=$('helpbtn');if(h)h.click();return}
