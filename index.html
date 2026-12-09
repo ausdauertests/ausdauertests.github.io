@@ -898,6 +898,16 @@ button.lnk{border:0;background:none;padding:0;min-height:0;text-decoration:under
 .mdp .mdav.rkav .rkb{width:64px;height:64px}
 @media(max-width:700px){#spov{padding:0;background:var(--bg);align-items:stretch!important}#spov .spbox{width:100%;max-height:none;height:100%;border-radius:0;box-shadow:none;padding:calc(18px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}#spov .sph h3{font-size:26px}#spov .btns{margin-top:18px}#spov .btns button{min-height:50px;flex:1}}
 .rknm .main{background:#fff;color:#111;border-color:#fff}
+#spov .spnk{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+#spov .spnl{display:block;font-weight:700;margin-bottom:8px}
+#spov .spm{display:flex;gap:6px}
+#spov .spm button{flex:1;min-height:44px;border-radius:999px}
+#spov .spm button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#spov .spnw{display:flex;gap:8px;margin-top:10px}
+#spov .spnw select{flex:1;min-width:0}
+#spov .spnw button{flex:none;width:48px;min-height:44px;padding:0}
+#spov .spnw[hidden]{display:none}
+#spov .spnp{font-size:13.5px;color:var(--sub);margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -2177,8 +2187,8 @@ function rkLoad(anim){setTimeout(hdRank,50);const rb=$('rkbox');if(rb)rb.hidden=
 function rkForm(){return `<div class="rknm"><p>Füll einmal dein Profil aus (Vor- und Nachname, Klasse). Dann siehst du deinen Rang und die Rangliste deiner Klasse.</p><button class="main" data-sprof>Profil ausfüllen</button></div>`}
 function rkOne(o,anim){if(!rkOn()){o.hidden=true;return}const nm=rkName(),A=window.oxAcc();
  if(nm.length<2){o.hidden=false;o.innerHTML=rkForm();return}
- Promise.all([rkLib(),rkFlush()]).then(()=>window.oxDB('class_ranking',{p:A.c})).then(R=>{R=Array.isArray(R)?R:[];const k=nm.toLowerCase(),me=R.find(x=>String(x.name||'').trim().toLowerCase()===k),p=me?me.pts:0,O=window.OXR,t=O.tierOf(p),show=me?me.name:nm;
-  o.hidden=false;o.innerHTML=`<div class="oxr">${O.me(show,p)}<div class="rkh"><h4>Rangliste deiner Klasse</h4>${R.length>5?`<button data-rkall>${RKS?'Weniger zeigen':'Alle zeigen'}</button>`:''}</div>${R.length?O.ladder(RKS?R:R.slice(0,5),nm,true):'<p class="rknote">Noch keine Abgaben in deiner Klasse.</p>'}<details><summary class="rknote" style="cursor:pointer">So sammelst du Punkte ›</summary><p class="rknote">Pro Fall zählt dein bester Versuch: 20 Punkte pro richtigem Schritt und 50 Bonus, wenn alles stimmt. Lernkarten und Übungen geben zusätzlich Punkte (höchstens 1000).</p>${O.tiers()}</details><p class="rknote" style="margin-top:8px">Angemeldet als <b>${esc(show)}</b> · <button class="lnk" data-rkname>Profil ändern</button></p></div>`;O.start(o);
+ Promise.all([rkLib(),rkFlush()]).then(()=>window.oxDB('class_ranking',{p:A.c,me:rkName()})).then(R=>{R=Array.isArray(R)?R:[];const k=nm.toLowerCase(),me=(R.find(x=>x.me)||R.find(x=>String(x.name||'').trim().toLowerCase()===k)),p=me?me.pts:0,O=window.OXR,t=O.tierOf(p),show=me?me.name:nm;
+  o.hidden=false;o.innerHTML=`<div class="oxr">${O.me(show,p)}<div class="rkh"><h4>Rangliste deiner Klasse</h4>${R.length>5?`<button data-rkall>${RKS?'Weniger zeigen':'Alle zeigen'}</button>`:''}</div>${R.length?O.ladder(RKS?R:R.slice(0,5),me?me.name:nm,!(me&&me.nick)):'<p class="rknote">Noch keine Abgaben in deiner Klasse.</p>'}<details><summary class="rknote" style="cursor:pointer">So sammelst du Punkte ›</summary><p class="rknote">Pro Fall zählt dein bester Versuch: 20 Punkte pro richtigem Schritt und 50 Bonus, wenn alles stimmt. Lernkarten und Übungen geben zusätzlich Punkte (höchstens 1000).</p>${O.tiers()}</details><p class="rknote" style="margin-top:8px">Angemeldet als <b>${esc(show)}</b> · <button class="lnk" data-rkname>Profil ändern</button></p></div>`;O.start(o);
   const key='oxivo-rk:'+k;let S=null;try{S=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
   if(S&&t>S.t&&anim!==false)O.up(S.t,t,S.p,p,show);
   try{localStorage.setItem(key,JSON.stringify({t,p}))}catch(e){}}).catch(()=>{o.hidden=true})}
@@ -2420,18 +2430,21 @@ function mdFill(){try{pushUI()}catch(e){}try{kdList()}catch(e){}try{cuList()}cat
  const ac=$('mdacc'),A=window.oxAcc?window.oxAcc():null;if(ac)ac.innerHTML=`<div class="mdacc"><div class="mdav" aria-hidden="true">${A?esc(String((document.documentElement.dataset.role==='stud'&&spName())||A.l).replace(/\(.*?\)/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()):'?'}</div><div class="mdai">${A?`<b>${esc((document.documentElement.dataset.role==='stud'&&spName())||A.l)}</b><small>${{all:'Gesamtansicht',stud:'Lernende',doz:'Dozierende',coach:'Trainer/in'}[document.documentElement.dataset.role||'all']}${document.documentElement.dataset.role==='stud'&&spName()?' · '+esc((spGet()||{}).kl||A.l):''} · Code ${esc(String(A.c).toUpperCase())}</small><small>gültig bis ${A.d.split('-').reverse().join('.')}</small>`:'<b>Ohne Zugangscode</b><small>Vorschau oder lokale Version</small>'}</div>${(window.oxBase||'all')==='all'?`<div class="mdrole" role="group" aria-label="Ansicht wechseln">${[['all','Gesamtansicht'],['stud','Lernende'],['doz','Dozierende'],['coach','Trainer/in']].map(([v,l])=>`<button data-mrole="${v}" class="${(document.documentElement.dataset.role||'all')===v?'on':''}">${l}</button>`).join('')}</div>`:''}${A?'<div class="mdab">'+(document.documentElement.dataset.role==='stud'?'<button data-sprof>Profil</button>':'')+'<button data-mwel="1">Mein Code</button><button data-mlogout="1">Abmelden</button></div>':''}</div>`;mdRank()}
 function mdRank(){const ac=$('mdacc'),box=ac&&ac.querySelector('.mdacc');if(!box||!rkOn())return;const nm=rkName(),A=window.oxAcc(),ai=box.querySelector('.mdai');
  if(nm.length<2){ai.insertAdjacentHTML('afterend','<button class="mdrk0" data-rkopen>Namen eintragen und Rang sehen</button>');return}
- rkGet().then(R=>{R=Array.isArray(R)?R:[];if(!box.isConnected)return;const k=nm.toLowerCase(),j=R.findIndex(x=>String(x.name||'').trim().toLowerCase()===k),p=j>=0?R[j].pts:0,O=window.OXR,i=O.tierOf(p),c=O.T[i].c;
+ rkGet().then(R=>{R=Array.isArray(R)?R:[];if(!box.isConnected)return;const k=nm.toLowerCase(),j=(R.findIndex(x=>x.me)>=0?R.findIndex(x=>x.me):R.findIndex(x=>String(x.name||'').trim().toLowerCase()===k)),p=j>=0?R[j].pts:0,O=window.OXR,i=O.tierOf(p),c=O.T[i].c;
   box.classList.add('rk');box.style.setProperty('--rk0',c[0]);box.style.setProperty('--rk1',c[1]);box.style.setProperty('--rk2',c[2]);box.style.setProperty('--rk3',c[3]);
   const av=box.querySelector('.mdav');av.classList.add('rkav');av.innerHTML=rkB(i);
   const key='oxivo-rk:'+k;let S=null;try{S=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}if(S&&i>S.t)setTimeout(()=>O.up(S.t,i,S.p,p,j>=0?R[j].name:nm),350);try{localStorage.setItem(key,JSON.stringify({t:i,p}))}catch(e){}
   ai.insertAdjacentHTML('afterend',`<button class="mdrk" data-rkopen><span><b>${esc(O.T[i].n)}</b> · ${O.fmt(p)} Punkte${j>=0?` · Rang ${j+1} von ${R.length}`:''}</span>${O.bar(i,p)}</button>`)}).catch(()=>{})}
-let RKC=null;function rkGet(f){const A=window.oxAcc&&window.oxAcc();if(!A)return Promise.reject();if(!f&&RKC&&Date.now()-RKC.t<30000)return RKC.p;RKC={t:Date.now(),p:Promise.all([rkLib(),rkFlush()]).then(()=>window.oxDB('class_ranking',{p:A.c}))};RKC.p.catch(()=>{RKC=null});return RKC.p}
+let RKC=null;function rkGet(f){const A=window.oxAcc&&window.oxAcc();if(!A)return Promise.reject();if(!f&&RKC&&Date.now()-RKC.t<30000)return RKC.p;RKC={t:Date.now(),p:Promise.all([rkLib(),rkFlush()]).then(()=>window.oxDB('class_ranking',{p:A.c,me:rkName()}))};RKC.p.catch(()=>{RKC=null});return RKC.p}
 function rkB(i,cls){const O=window.OXR,c=O.T[i].c;return `<span class="rkb t${i} ${cls||''}" style="--g:${c[2]};--g2:${c[3]}"><img src="media/rank/r${i}.webp" alt="${esc(O.T[i].n)}"><i class="rkshn" style="-webkit-mask:url(media/rank/r${i}.webp) center/contain no-repeat;mask:url(media/rank/r${i}.webp) center/contain no-repeat"></i></span>`}
 function hdRank(){const h=$('rkhd');if(!h)return;if(!rkOn()){h.hidden=true;return}const nm=rkName();
  const put=(i,tt)=>{h.hidden=false;h.title=tt;h.setAttribute('aria-label',tt);if(h.dataset.t!==String(i)){h.dataset.t=i;h.innerHTML=rkB(i)}};
- rkLib().then(()=>{if(nm.length<2){put(0,'Mein Rang');return}return rkGet().then(R=>{R=Array.isArray(R)?R:[];const k=nm.toLowerCase(),me=R.find(x=>String(x.name||'').trim().toLowerCase()===k),p=me?me.pts:0,i=window.OXR.tierOf(p);put(i,'Mein Rang: '+window.OXR.T[i].n)})}).catch(()=>{})}
+ rkLib().then(()=>{if(nm.length<2){put(0,'Mein Rang');return}return rkGet().then(R=>{R=Array.isArray(R)?R:[];const k=nm.toLowerCase(),me=(R.find(x=>x.me)||R.find(x=>String(x.name||'').trim().toLowerCase()===k)),p=me?me.pts:0,i=window.OXR.tierOf(p);put(i,'Mein Rang: '+window.OXR.T[i].n)})}).catch(()=>{})}
 setTimeout(hdRank,1200);
 document.addEventListener('click',e=>{if(!e.target.closest('[data-rkopen]'))return;const dr=$('mdrawer');if(dr&&dr.hidden){const mb=$('menubtn');if(mb)mb.click()}const b=$('rkbox');if(!b)return;b.hidden=false;b.open=true;rkLoad(false);setTimeout(()=>{b.scrollIntoView({behavior:'smooth',block:'start'});const i=b.querySelector('[data-rkin]');if(i)i.focus()},120)});
+const SPA=['Turbo','Power','Cardio','Puls','Laktat','Sprint','Blitz','Kraft','Gold','Eis','Berg','Ninja','Atom','Vollgas','Zen','Raketen'],SPB=['Gepard','Adler','Fuchs','Steinbock','Tiger','Falke','Wolf','Panther','Kolibri','Bär','Hase','Delfin','Luchs','Bison','Orca','Mustang'];
+function spNick(){const on=document.querySelector('#spov [data-spm="nick"]').classList.contains('on');return on?$('sp-n1').value+' '+$('sp-n2').value:''}
+function spNP(){const n=spNick(),p=$('sp-np');if(p)p.innerHTML=(n?'Die Klasse sieht: <b>'+esc(n)+'</b>.':'Die Klasse sieht deinen Namen.')+' Deine Lehrperson sieht immer deinen echten Namen.'}
 function spOpen(first){const dr=$('mdrawer');if(dr&&!dr.hidden){const x=dr.querySelector('[data-mclose]');if(x)x.click()}const rp=$('rkpop');if(rp)rp.remove();const A=window.oxAcc&&window.oxAcc(),P=spGet()||{vn:'',nn:'',kl:'',mail:''},old=$('spov');if(old)old.remove();
  let vn=P.vn,nn=P.nn;if(!vn&&!nn){const n=rkName().split(/\s+/);vn=n[0]||'';nn=n.slice(1).join(' ')}
  const d=document.createElement('div');d.id='spov';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
@@ -2439,15 +2452,24 @@ function spOpen(first){const dr=$('mdrawer');if(dr&&!dr.hidden){const x=dr.query
  <div class="grid"><label>Vorname<input id="sp-vn" autocomplete="given-name" value="${esc(vn)}"></label><label>Nachname<input id="sp-nn" autocomplete="family-name" value="${esc(nn)}"></label></div>
  <label>Klasse<input id="sp-kl" value="${esc(P.kl||(A&&window.oxBase==='stud'?A.l:'')||'')}"></label>
  <label>Schul-E-Mail <span class="sub">(für Erinnerungen)</span><input id="sp-ml" type="email" autocomplete="email" inputmode="email" placeholder="vorname.nachname@schule.ch" value="${esc(P.mail||'')}"></label>
+ <div class="spnk"><span class="spnl">Name in der Rangliste</span><div class="seg spm" role="group"><button type="button" data-spm="name" class="${P.nick?'':'on'}">Mein Name</button><button type="button" data-spm="nick" class="${P.nick?'on':''}">Spitzname</button></div>
+ <div class="spnw" ${P.nick?'':'hidden'}><select id="sp-n1" aria-label="Erstes Wort">${SPA.map(w=>`<option${(P.nick||'').split(' ')[0]===w?' selected':''}>${w}</option>`).join('')}</select><select id="sp-n2" aria-label="Zweites Wort">${SPB.map(w=>`<option${(P.nick||'').split(' ')[1]===w?' selected':''}>${w}</option>`).join('')}</select><button type="button" data-spr aria-label="Zufällig"><i class="ic ic-shuffle"></i></button></div>
+ <p class="spnp" id="sp-np">${P.nick?'Die Klasse sieht: <b>'+esc(P.nick)+'</b>.':'Die Klasse sieht deinen Namen.'} Deine Lehrperson sieht immer deinen echten Namen.</p></div>
  <p class="fb" id="sp-fb" aria-live="polite"></p>
  <div class="btns"><button class="main" data-spsave>Speichern</button>${first?'<button data-spx>Später</button>':''}</div></div>`;
  document.body.appendChild(d);setTimeout(()=>{const i=$(vn?'sp-ml':'sp-vn');if(i)i.focus()},80)}
-function spSave(){const g=i=>($(i).value||'').trim().replace(/\s+/g,' '),P={vn:g('sp-vn'),nn:g('sp-nn'),kl:g('sp-kl'),mail:g('sp-ml')},fb=$('sp-fb');
+function spSave(){const g=i=>($(i).value||'').trim().replace(/\s+/g,' '),P={vn:g('sp-vn'),nn:g('sp-nn'),kl:g('sp-kl'),mail:g('sp-ml'),nick:spNick()},fb=$('sp-fb');
  if(P.vn.length<2||P.nn.length<2){fb.className='fb no';fb.textContent='Bitte Vor- und Nachname eintragen.';return}
  if(P.mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(P.mail)){fb.className='fb no';fb.textContent='Die E-Mail-Adresse sieht nicht vollständig aus.';return}
- try{localStorage.setItem('oxivo-sprof',JSON.stringify(P));localStorage.setItem('oxivo-rkname',P.vn+' '+P.nn)}catch(e){}
+ const A=window.oxAcc&&window.oxAcc(),old=spGet()||{};
+ if(A&&window.oxDB&&(P.nick||old.nick)&&(P.nick!==old.nick)){fb.className='fb';fb.textContent='Speichere …';window.oxDB('set_nick',{p:A.c,student:P.vn+' '+P.nn,nick:P.nick||''}).then(r=>{if(r&&r.ok===false){fb.className='fb no';fb.textContent=r.err==='taken'?'Dieser Spitzname ist in deiner Klasse schon vergeben. Wähle einen anderen.':'Spitzname konnte nicht gespeichert werden.';return}spDone(P)}).catch(()=>{fb.className='fb no';fb.textContent='Keine Verbindung – Spitzname später nochmals speichern.'});return}
+ spDone(P)}
+function spDone(P){try{localStorage.setItem('oxivo-sprof',JSON.stringify(P));localStorage.setItem('oxivo-rkname',P.vn+' '+P.nn)}catch(e){}
  const an=$('au-name');if(an&&!(AU&&AU.name))an.value=P.vn+' '+P.nn;$('spov').remove();RKC=null;rkLoad(false);const dr=$('mdrawer');if(dr&&!dr.hidden&&typeof mdFill==='function')mdFill()}
-document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-sprof]')){spOpen();return}if(t.closest('[data-spsave]')){spSave();return}if(t.closest('[data-spx]')){const o=$('spov');if(o)o.remove();try{sessionStorage.setItem('oxivo-splater','1')}catch(x){}}});
+document.addEventListener('click',e=>{const t=e.target;const sm=t.closest('[data-spm]');if(sm){document.querySelectorAll('#spov [data-spm]').forEach(b=>b.classList.toggle('on',b===sm));const w=document.querySelector('#spov .spnw');if(w)w.hidden=sm.dataset.spm!=='nick';spNP();return}
+ if(t.closest('[data-spr]')){$('sp-n1').value=SPA[Math.floor(Math.random()*SPA.length)];$('sp-n2').value=SPB[Math.floor(Math.random()*SPB.length)];spNP();return}
+ if(t.closest('[data-sprof]')){spOpen();return}if(t.closest('[data-spsave]')){spSave();return}if(t.closest('[data-spx]')){const o=$('spov');if(o)o.remove();try{sessionStorage.setItem('oxivo-splater','1')}catch(x){}}});
+document.addEventListener('change',e=>{if(e.target.id==='sp-n1'||e.target.id==='sp-n2')spNP()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('#spov')&&e.target.tagName==='INPUT')spSave();if(e.key==='Escape'&&$('spov'))$('spov').remove()});
 (function spAuto(n){if(n>40)return;setTimeout(()=>{const R=document.documentElement.dataset.role;if(R!=='stud'||!(window.oxAcc&&window.oxAcc()))return spAuto(n+1);if(spGet())return;try{if(sessionStorage.getItem('oxivo-splater'))return}catch(e){}
  const busy=$('oxintro')||$('spov')||document.querySelector('#oxgate:not([hidden])');if(busy&&busy.offsetParent!==null)return spAuto(n+1);spOpen(true)},1500)})(0);
@@ -2459,7 +2481,7 @@ function rkPop(){const old=$('rkpop');if(old)old.remove();const nm=rkName(),O=wi
   <details class="rkall"><summary>Alle ${T.length} Ränge ansehen</summary><div class="rkgrid">${T.map((t,k)=>`<div class="${k===i?'on':''}${k<i?' done':''}">${rkB(k)}<b>${esc(t.n)}</b><small>ab ${O.fmt(t.p)}</small></div>`).join('')}</div><p class="rknote">Punkte gibt es für Fälle (bester Versuch: 20 pro richtigem Schritt, 50 Bonus wenn alles stimmt), Lernkarten und Übungen.</p></details>
   <button class="rkplb" data-rkopen>Rangliste der Klasse</button></div>`;
   document.body.appendChild(d)};
- rkLib().then(()=>{if(nm.length<2){show(0,0,0,0);return}return rkGet().then(R=>{R=Array.isArray(R)?R:[];const k=nm.toLowerCase(),j=R.findIndex(x=>String(x.name||'').trim().toLowerCase()===k),p=j>=0?R[j].pts:0;show(O.tierOf(p),p,j>=0?j+1:0,R.length)})}).catch(()=>{})}
+ rkLib().then(()=>{if(nm.length<2){show(0,0,0,0);return}return rkGet().then(R=>{R=Array.isArray(R)?R:[];const k=nm.toLowerCase(),j=(R.findIndex(x=>x.me)>=0?R.findIndex(x=>x.me):R.findIndex(x=>String(x.name||'').trim().toLowerCase()===k)),p=j>=0?R[j].pts:0;show(O.tierOf(p),p,j>=0?j+1:0,R.length)})}).catch(()=>{})}
 document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-rkpop]')){rkPop();return}if(t.closest('[data-rkpx]')||t.id==='rkpop'){const o=$('rkpop');if(o)o.remove();return}if(t.closest('#rkpop [data-rkopen],#rkpop [data-sprof]')){const o=$('rkpop');if(o)o.remove()}},true);
 function adFill(){const box=$('mdadmin'),L=window.oxCodes?window.oxCodes():null;if(!box)return;box.hidden=!L;if(!L)return;
  const out=$('adout');if(!out.dataset.db){out.dataset.db='1';adLoad()}}
