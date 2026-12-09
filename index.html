@@ -964,7 +964,7 @@ button.lnk{border:0;background:none;padding:0;min-height:0;text-decoration:under
 html.mddock{--mdw:clamp(300px,27vw,380px)}html.mddock .mdr{left:auto;width:var(--mdw);z-index:800}
 html.mddock .mdbg,html.mddock .mdx{display:none}
 html.mddock .mdp{width:var(--mdw);box-shadow:none;animation:none;transition:transform .35s cubic-bezier(.2,.9,.25,1)}
-html.mddock body{padding-right:var(--mdw)}html.mddock.mdanim body{transition:padding-right .38s cubic-bezier(.2,.9,.25,1)}
+html.mddock body{padding-right:clamp(0px,calc(2 * var(--mdw) + 1320px - 100vw),var(--mdw))}html.mddock.mdanim body{transition:padding-right .38s cubic-bezier(.2,.9,.25,1)}
 html.mddock.mdcol body{padding-right:0}
 html.mddock.mdcol .mdr{pointer-events:none}html.mddock.mdcol .mdp{transform:translateX(100%)}
 html.mddock #helpbtn{right:calc(var(--mdw) + 16px);transition:right .38s cubic-bezier(.2,.9,.25,1)}html.mddock.mdcol #helpbtn{right:16px}
