@@ -2566,7 +2566,10 @@ document.addEventListener('change',e=>{if(e.target&&(e.target.id==='rn-n1'||e.ta
 function spSave(){const g=i=>($(i).value||'').trim().replace(/\s+/g,' '),P={vn:g('sp-vn'),nn:g('sp-nn'),kl:g('sp-kl'),mail:g('sp-ml')},fb=$('sp-fb');
  if(P.vn.length<2||P.nn.length<2){fb.className='fb no';fb.textContent='Please enter first and last name.';return}
  if(P.mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(P.mail)){fb.className='fb no';fb.textContent='The e-mail address looks incomplete.';return}
- const A=window.oxAcc&&window.oxAcc(),old=spGet()||{};P.nick=old.nick||'';P.nm=old.nm||'';if(P.nm==='init'||P.nm==='ini2'){P.nick=rnVal(P.nm,P)}
+ const A=window.oxAcc&&window.oxAcc(),old=spGet()||{},on=(old.vn&&old.nn)?(old.vn+' '+old.nn).trim():'',nw=(P.vn+' '+P.nn).trim();
+ if(on&&on!==nw&&A&&window.oxDB&&(document.documentElement.dataset.role||'')==='stud'){fb.className='fb';fb.textContent='Saving …';window.oxDB('rename_student',{p:A.c,old_name:on,new_name:nw}).then(r=>{if(r&&r.ok===false){fb.className='fb no';fb.textContent=r.err==='taken'?'This name already exists in your class. Add e.g. a middle name.':'Name could not be changed.';return}try{if(AU&&AU.name&&AU.name.toLowerCase()===on.toLowerCase()){AU.name=nw;saveAU()}if(typeof AX!=='undefined'&&AX&&AX.name&&AX.name.toLowerCase()===on.toLowerCase()){AX.name=nw;axSave()}}catch(x){}spSave2(P,old,A,fb)}).catch(()=>{fb.className='fb no';fb.textContent='Changing your name needs an internet connection so your points move with you. Please save again later.'});return}
+ spSave2(P,old,A,fb)}
+function spSave2(P,old,A,fb){P.nick=old.nick||'';P.nm=old.nm||'';if(old.an)P.an=old.an;if(P.nm==='init'||P.nm==='ini2'){P.nick=rnVal(P.nm,P)}
  if(A&&window.oxDB&&P.nick&&(P.nick!==old.nick||P.vn!==old.vn||P.nn!==old.nn)){fb.className='fb';fb.textContent='Saving …';window.oxDB('set_nick',{p:A.c,student:P.vn+' '+P.nn,nick:P.nick||''}).then(r=>{if(r&&r.ok===false){fb.className='fb no';fb.textContent=r.err==='taken'?'This nickname is already taken in your class. Choose another one.':'Nickname could not be saved.';return}spDone(P)}).catch(()=>{fb.className='fb no';fb.textContent='No connection – save the nickname again later.'});return}
  spDone(P)}
 function spDone(P){try{localStorage.setItem('oxivo-sprof',JSON.stringify(P));localStorage.setItem('oxivo-rkname',P.vn+' '+P.nn)}catch(e){}
