@@ -260,6 +260,9 @@ html[data-role=coach] section.md-lern .mdl>:not([data-gatex]){display:none!impor
 html{--acc:transparent}
 html[data-acc=stud]{--acc:#9ea4ab}html[data-acc=doz]{--acc:#c9a227}html[data-acc=coach]{--acc:#c48a7a}
 html[data-acc] nav a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--acc)}
+html.mddock:not(.mdcol) #oxrails{display:none!important}
+html.mddock:not(.mdcol) body{padding-right:var(--mdw);padding-left:max(0px,calc((100vw - 1320px) / 2))}
+html.mddock.mdanim body{transition:padding .38s cubic-bezier(.2,.9,.25,1)}
 /*<BT*/</style>
 <title>Oxivo – App für Ausdauertests: Åstrand, Conconi, Cooper, PWC, Laktat</title>
 <link rel="preload" href="dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -2479,6 +2482,8 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  <div class="lkhero">${lkRing(pa,'bearbeitet')}<div><b>${M} von ${N} Karten sicher</b><small>${A?pm+' % deiner Antworten richtig':'Noch keine Karte beantwortet'}</small><div class="btns"><button class="main" data-ckt="">Gemischte Runde</button></div></div></div>
  <h4 class="lkh">Themen</h4>${SCIF.map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} Karten · ${m} sicher${a?'':' · neu'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
  <button class="lklink" data-sci>Zu den Lernvideos ›</button> <button class="lklink" data-gatex>Übung: Risiko-Check ›</button></div>`}
+
+
 
 
 
