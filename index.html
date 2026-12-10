@@ -375,6 +375,72 @@ html[data-acc] .stc:hover{box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 18%
 label.tmok{flex-direction:row!important;align-items:flex-start!important}.tmok input{width:18px!important;height:18px!important;min-height:0!important;padding:0!important;margin:2px 0 0!important}.tmok span{flex:1}
 
 #opsrs{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4000;padding:11px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14.5px;box-shadow:0 14px 34px rgb(0 0 0/.22);animation:opsup .4s cubic-bezier(.2,1.2,.4,1)}
+/* Klasse live */
+#clsv{position:fixed;inset:0;z-index:2150;background:var(--bg);color:var(--ink);overflow:auto}
+.clsin{max-width:1400px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 30px}
+.clshd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.clshd small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:700}
+.clshd h2{margin:2px 0 0;font-size:clamp(24px,3vw,36px)}
+.clsctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.clsctl select{min-height:42px;font-size:16px;min-width:160px}
+.clsctl button:not(.lvx){min-height:42px;padding:6px 14px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.clsctl .ic{margin:0}
+.clsnote{color:var(--sub);font-size:16px;padding:30px 0;text-align:center}
+.clssum{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.clssum>div{flex:1 1 160px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--card)}
+.clssum>div b{display:block;font-size:clamp(30px,4vw,48px);line-height:1;font-variant-numeric:tabular-nums}
+.clssum>div span{color:var(--sub);font-size:14px}
+.clsasg{flex:2 1 260px!important;display:flex;flex-direction:column;justify-content:center}
+.clsasg b{font-size:20px!important}
+.clsasg.run{border-color:#23803a!important;box-shadow:inset 5px 0 0 #23803a}
+.clsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.clsp{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);min-height:70px}
+.clsp.off{opacity:.55}
+.clsdot{flex:none;width:14px;height:14px;border-radius:50%;background:#c9c9c9}
+.clsp.on .clsdot{background:#23a04a;box-shadow:0 0 0 4px #23a04a2e}
+.clsp.day .clsdot{background:#e0a31c}
+.clspn{flex:1;min-width:0}
+.clspn b{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clspn small{display:block;color:var(--sub);font-size:13px}
+.clspn .clspa{color:var(--ink);font-weight:600}
+.clsp em{font-style:normal;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.clsft{color:var(--sub);font-size:12px;margin-top:14px}
+#clsv:fullscreen .clspn b{font-size:22px}
+@media(max-width:600px){.clsctl{width:100%}.clsctl select{flex:1}.clsgrid{grid-template-columns:1fr 1fr}.clsp{padding:10px;gap:8px}.clspn b{font-size:15px}.clsp em{font-size:15px}}
+/* Kunden: Werkzeuge, Auswertung, PT */
+.cutools{display:flex;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
+.cutools button{min-height:40px;padding:6px 12px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.cutools .ic{margin:0}
+.custb .lvtop small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:700}
+.custr{margin:12px 0}
+.custk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.custk>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.custk b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.custk span{color:var(--sub);font-size:13px}
+.custk .warn b{color:#b23a2a}
+.custk .pt{border-color:#23803a55}
+.custbars>div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 40px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.custbars i{display:block;height:10px;border-radius:5px;background:var(--ink);min-width:4px}
+.custbars b{text-align:right;font-variant-numeric:tabular-nums}
+.custt{width:100%;border-collapse:collapse;font-size:14px}.custt th,.custt td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.custk{grid-template-columns:1fr 1fr}.custk b{font-size:22px}}
+.ptb.on{background:#23803a;border-color:#23803a;color:#fff}
+/* Start-Folie (Login-QR) */
+.adqrin.adqr2{width:min(1180px,100%);text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.adqr2 .adqrl{text-align:center}
+.adqr2 .adqrc svg{width:min(52vh,40vw)}
+.adqr2 h2{font-size:clamp(30px,4vw,52px);margin:6px 0 18px}
+.adqr2 ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.adqr2 ol li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;margin:0 0 16px;font-size:clamp(17px,1.7vw,22px);line-height:1.35}
+.adqr2 ol li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#111;color:#fff;font-weight:800;font-size:20px}
+.adqr2 ol li small{display:block;color:#555;font-size:.78em;margin-top:2px}
+.adqrhs{border:2px solid #111;border-radius:16px;padding:12px 16px;margin-top:6px;font-size:clamp(15px,1.4vw,18px);line-height:1.45}
+.adqrhs b{display:block;margin-bottom:2px}
+@media(max-width:820px){.adqrin.adqr2{grid-template-columns:1fr}.adqr2 .adqrc svg{width:min(70vw,360px)}}
+.adqr2 ol li small{text-transform:none;letter-spacing:0;font-weight:400;color:#555}
+.clsctl select{width:auto}
+@media(max-width:600px){.clsgrid{grid-template-columns:1fr}.clsctl select{width:100%;flex:1 1 100%}}
+.custr select{width:auto;min-width:200px}
 /*<BT*/</style>
 <title>Oxivo – App für Ausdauertests: Åstrand, Conconi, Cooper, PWC, Laktat</title>
 <link rel="preload" href="dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -1389,7 +1455,7 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
 </header>
 <div id="mdrawer" class="mdr" hidden><div class="mdbg" data-mclose="1"></div><aside class="mdp" role="dialog" aria-modal="true" aria-labelledby="mdt"><div class="mdh"><div><b id="mdt">Menü</b><small id="mdwho"></small></div><button class="mdx" data-mclose="1" aria-label="Menü schliessen">×</button></div>
 <section class="md-top"><div id="mdacc"></div></section>
-<section class="only-doz md-unt"><h4>Unterricht</h4><div class="mdl"><a class="mdb" href="#auftrag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Auftrag für die Klasse</a><a class="mdb" href="#kontrolle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Kontrolle: Abgaben und Klassenstatistik</a></div></section>
+<section class="only-doz md-unt"><h4>Unterricht</h4><div class="mdl"><a class="mdb" href="#auftrag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Auftrag für die Klasse</a><a class="mdb" href="#kontrolle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Kontrolle: Abgaben und Klassenstatistik</a><button class="mdb" data-clslive><span class="mdi"><i class="ic ic-beamer"></i></span>Klasse live (Beamer)</button></div></section>
 <section class="no-coach md-lern"><h4>Lernen</h4><div class="mdl"><details class="dlcat no-doz" id="lsbox"><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/></svg>Mein Lernstand</summary><div id="lsout"></div></details><details class="dlcat no-doz" id="rkbox" hidden><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Mein Rang und Rangliste</summary><div id="rkout"></div></details><a class="mdb no-doz" href="#auftrag"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Auftrag: Dein Fall</a><button class="mdb" data-cards><span class="mdi"><i class="ic ic-list"></i></span>Lernkarten</button><button class="mdb" data-bt><span class="mdi"><i class="ic ic-vs"></i></span>Battle</button><button class="mdb" data-sci><span class="mdi"><i class="ic ic-play"></i></span>Lernvideos</button><button class="mdb" data-gatex><span class="mdi"><i class="ic ic-help"></i></span>Übung: Risiko-Check</button></div></section>
 <section class="md-mein"><h4>Mein Bereich</h4><div class="mdl"><button class="mdb tmonly" data-team><span class="mdi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c.6-3 3-5 6-5s5.4 2 6 5M15 14c3 0 5 1.6 6 4"/></svg></span>Mein Team</button><button class="mdb" data-chat><span class="mdi"><i class="ic ic-chat"></i></span>Nachrichten<em class="chbadge" hidden></em></button><details class="dlcat" id="cubox"><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></svg>Kunden<span id="cucount"></span></summary><div id="cuout"></div></details><details class="dlcat" id="msbox"><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 13h8M8 17h5M8 9h3"/></svg>Alle Messungen<span id="mscount"></span></summary><div id="msout"></div></details><details class="dlcat" id="kdbox" hidden><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.6 3 5.2"/></svg>Kundenkartei<span id="kdcount"></span></summary><div id="kdout"></div></details><details class="dlcat"><summary><span class="mdi"><i class="ic ic-doc"></i></span>Testprotokolle (PDF)</summary><div id="dlcat"></div></details><div id="mdbr"></div><details class="dlcat" id="bkbox"><summary><span class="mdi"><i class="ic ic-save"></i></span>Daten sichern und laden</summary><div><p class="read">Kunden, Messungen, Logo und Lernstand als Datei sichern – z. B. für ein neues Gerät.</p><div class="btns"><button data-bkout><i class="ic ic-save"></i>Sicherung herunterladen</button><label class="btnl"><input type="file" id="bk-in" accept="application/json,.json" hidden><span><i class="ic ic-doc"></i>Sicherung laden</span></label></div><p class="fb" id="bk-fb" aria-live="polite"></p></div></details></div></section>
 <section class="md-hilfe"><h4>Hilfe</h4><div class="mdl"><button class="mdb" data-news><span class="mdi"><i class="ic ic-bell"></i></span>Was ist neu</button><button class="mdb" data-guide="" id="mdguide"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/></svg><span>Anleitung</span></button><button class="mdb" data-mintro="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg><span id="mdintro">Einführung ansehen</span></button><button class="mdb" data-mhelp="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg><span id="mdask">Häufige Fragen</span></button><button class="mdb" data-fb="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Fehler melden</span></button></div></section>
@@ -2692,6 +2758,9 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
+
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Lernkarten',d:'Fragen aus allen Themen',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -3058,6 +3127,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 /* ---------- Was ist neu ---------- */
 const NEWS=[
+ {id:'n261210l1',d:'2026-12-10',r:['doz','admin'],go:'cls',ic:'chart',t:['Klasse live und Lernstand als PDF','Class live and progress as PDF'],x:['Menü → Unterricht → «Klasse live (Beamer)»: Wer ist heute da, wer ist gerade aktiv, wer hat den Auftrag abgegeben – aktualisiert alle 10 Sekunden, auch im Vollbild. Dazu der Lernstand der ganzen Klasse als PDF.','Menu → Teaching → «Class live (projector)»: who is here today, who is active right now, who has submitted the assignment – updated every 10 seconds, also full screen. Plus the progress of the whole class as a PDF.']},
+ {id:'n261210k1',d:'2026-12-10',r:['coach','admin'],go:'cust',ic:'chart',t:['Auswertung und Excel-Export','Statistics and Excel export'],x:['Unter «Kunden»: Auswertung mit Tests, Retests, neuen Kund/innen und PT-Abschlussquote. Im Kundenprofil «PT abgeschlossen» markieren. Alle Kunden und Tests als Excel-Tabelle exportieren.','Under «Clients»: statistics with tests, retests, new clients and PT conversion rate. Mark «PT booked» in the client profile. Export all clients and tests as an Excel table.']},
  {id:'n261210a2',d:'2026-12-10',r:['admin'],go:'rk',ic:'chart',t:['Gesamtansicht mit allem','Overview shows everything'],x:['In der Gesamtansicht siehst du jetzt auch alles der Lernenden: Rang und Rangliste, Profil, Auftrag mit Mitmachen-Teil, dazu alle Dozierenden-Funktionen und alle «Was ist neu»-Einträge.','The overview now also shows everything learners see: rank and ranking, profile, the join part of tasks, plus all teacher features and all What’s-new entries.']},
  {id:'n261210x1',d:'2026-12-10',r:['stud','doz','admin'],go:'bt',ic:'vs',t:['Battle und Nachrichten am PC','Battle and messages on desktop'],x:['Battle-Menü im neuen Arena-Look mit Farben pro Spiel. Am PC öffnen Battle und Nachrichten jetzt als grosses Fenster in der Mitte. Der Ton-Knopf im Rang-Fenster ist sauber ausgerichtet.','Battle menu in the new arena look with a colour per game. On desktop, battles and messages now open as a large centred window. The sound button in the rank window is aligned properly.']},
  {id:'n261210s1',d:'2026-12-10',r:['stud'],go:'bt',ic:'vs',t:['Battles','Battles'],x:['Tritt gegen andere an: 10 Spiele (Lernkarten, Nomogramm, Rechen-Sprint, Grafik, Risiko-Check und mehr). Zu zweit an einem Handy, als Duell oder live. Sieg +15 Punkte, Teilnahme +5.','Compete against others: 10 games (flashcards, nomogram, calc sprint, graphs, may I test? and more). Two players on one phone, as a duel or live. Win +15 points, taking part +5.']},
@@ -3092,7 +3163,7 @@ setTimeout(nwAuto,3500);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nwx],[data-nwgo],[data-news]');if(!b)return;const d=b.dataset;
  if(d.news!=null){const x=document.querySelector('[data-mclose]');if(x)x.click();nwShow(true);return}
  if(d.nwx!=null){nwClose();return}
- if(d.nwgo){nwClose();if(d.nwgo==='bt')btHome();else if(d.nwgo==='chat')chOpen();else if(d.nwgo==='rk'&&typeof rkPop==='function')rkPop();else if(d.nwgo==='team')tmOpen();else if(d.nwgo==='srch'&&typeof srOpen==='function')srOpen();return}});
+ if(d.nwgo){nwClose();if(d.nwgo==='bt')btHome();else if(d.nwgo==='chat')chOpen();else if(d.nwgo==='rk'&&typeof rkPop==='function')rkPop();else if(d.nwgo==='team')tmOpen();else if(d.nwgo==='srch'&&typeof srOpen==='function')srOpen();else if(d.nwgo==='cls'&&typeof clsOpen==='function')clsOpen();else if(d.nwgo==='cust'&&typeof cuStats==='function')cuStats();return}});
 /* Admin: alles sehen */
 function admFlag(){const A=window.oxAcc&&window.oxAcc();document.documentElement.classList.toggle('adm',!!(A&&A.s==='admin'))}
 admFlag();setInterval(admFlag,3000);addEventListener('hashchange',admFlag);
@@ -3382,6 +3453,97 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-opsrdone]'
 document.addEventListener('toggle',e=>{if(e.target.id==='adstatd'&&e.target.open)opsAdmin()},true);
 setInterval(()=>{const t=document.getElementById('adseend');if(t&&!document.getElementById('adstatd'))t.insertAdjacentHTML('beforebegin','<details class="adnew" id="adstatd"><summary>Übersicht: Nutzung, Abläufe, Anfragen</summary><div id="adstat"></div></details>')},1200);
 setInterval(()=>{try{opsExpUI()}catch(e){}},2500);
+
+/* ==== Klasse live, Lernstand-PDF, Kunden-Export, Auswertung, PT-Markierung (10.12.) ==== */
+const CLS={k:'',t:0,busy:0,L:null};
+function clsA(){return window.oxAcc&&window.oxAcc()}
+function clsT(d){try{return new Date(d).toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})}catch(e){return''}}
+function clsKey(n){return String(n||'').trim().toLowerCase().replace(/\s+/g,' ')}
+function clsName(n){return String(n||'').trim().replace(/\s+/g,' ').replace(/(^|\s|-)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase())}
+function clsClasses(){const A=clsA();if(CLS.L)return Promise.resolve(CLS.L);return window.oxDB('list_classes',{p:A.c}).then(L=>{CLS.L=(Array.isArray(L)?L:[]).filter(x=>!x.valid_until||x.valid_until>=msNow());return CLS.L})}
+function clsOpen(){const A=clsA();if(!A)return;try{mdOpen(false)}catch(e){}
+ let o=$('clsv');if(!o){o=document.createElement('div');o.id='clsv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}
+ document.documentElement.classList.add('lvon');
+ o.innerHTML=`<div class="clsin"><div class="clshd"><div><small>Unterricht</small><h2>Klasse live</h2></div><div class="clsctl"><select id="cls-k" aria-label="Klasse wählen"><option>Lade …</option></select><button data-clspdf><i class="ic ic-doc"></i>Lernstand (PDF)</button><button data-clsfs aria-label="Vollbild"><i class="ic ic-beamer"></i>Vollbild</button><button class="lvx" data-clsx aria-label="Schliessen"><i class="ic ic-close"></i></button></div></div><div id="cls-out"><p class="clsnote">Lade …</p></div></div>`;
+ clsClasses().then(L=>{const s=$('cls-k');if(!s)return;if(!L.length){s.innerHTML='<option value="">Keine Klasse</option>';$('cls-out').innerHTML='<p class="clsnote">Noch keine Klasse. Erstelle zuerst eine Klasse mit Code.</p>';return}
+  let k=CLS.k;try{k=k||localStorage.getItem('oxivo-clsk')||''}catch(e){}if(!L.some(x=>x.name===k))k=(L.slice().sort((a,b)=>(b.today||0)-(a.today||0))[0]||L[0]).name;CLS.k=k;
+  s.innerHTML=L.map(x=>`<option value="${esc(x.name)}"${x.name===k?' selected':''}>${esc(x.name)}${x.today?' · heute aktiv':''}</option>`).join('');clsLoad()}).catch(()=>{$('cls-out').innerHTML='<p class="clsnote">Keine Verbindung.</p>'});
+ clearInterval(CLS.t);CLS.t=setInterval(()=>{if(!$('clsv'))return clearInterval(CLS.t);if(!document.hidden)clsLoad(true)},10000)}
+function clsClose(){clearInterval(CLS.t);const o=$('clsv');if(o)o.remove();document.documentElement.classList.remove('lvon');try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+async function clsLoad(quiet){const A=clsA(),k=CLS.k,o=$('cls-out');if(!A||!k||!o||CLS.busy)return;CLS.busy=1;if(!quiet&&!o.dataset.k)o.innerHTML='<p class="clsnote">Lade …</p>';
+ try{const [seen,people,asg,rank]=await Promise.all([window.oxDB('admin_seen',{p:A.c,days:1}).catch(()=>[]),window.oxDB('chat_people',{p:A.c,class_name:k}).catch(()=>[]),window.oxDB('live_assignment',{p:A.c,class_name:k}).catch(()=>null),window.oxDB('class_ranking',{p:A.c,class_name:k}).catch(()=>[])]);
+  if(CLS.k!==k)return;const P={},add=n=>{const key=clsKey(n);if(key.length<2)return null;return P[key]=P[key]||{n:clsName(n),last:null,first:null,a:null,pts:null}};
+  (Array.isArray(people)?people:[]).forEach(x=>add(x.name));
+  (Array.isArray(seen)?seen:[]).filter(x=>x.class===k&&x.role==='stud'&&x.who).forEach(x=>{const p=add(x.who);if(!p)return;if(!p.last||x.last>p.last)p.last=x.last;if(!p.first||x.first<p.first)p.first=x.first});
+  const run=asg&&!asg.ended_at;(asg&&Array.isArray(asg.students)?asg.students:[]).forEach(s=>{const p=add(s.student);if(p)p.a=s});
+  (Array.isArray(rank)?rank:[]).forEach(r=>{const p=P[clsKey(r.name)];if(p)p.pts=r.pts});
+  const now=Date.now(),L=Object.values(P).map(p=>{const t=p.last?new Date(p.last).getTime():0;p.st=t&&now-t<5*60e3?'on':t?'day':'off';return p}).sort((a,b)=>({on:0,day:1,off:2}[a.st]-{on:0,day:1,off:2}[b.st])||a.n.localeCompare(b.n,'de'));
+  const nOn=L.filter(p=>p.st==='on').length,nDay=L.filter(p=>p.st!=='off').length;
+  let ah='';if(asg){const st=new Date(asg.started_at).getTime(),end=asg.ended_at?new Date(asg.ended_at).getTime():asg.due_at?new Date(asg.due_at).getTime():st+(asg.minutes||25)*60e3,left=Math.max(0,Math.round((end-now)/60e3)),nSub=(asg.students||[]).filter(s=>s.sub).length,nSt=(asg.students||[]).length;
+   ah=`<div class="clsasg${run?' run':''}"><b>${run?'Auftrag läuft':'Letzter Auftrag'}</b><span>${nSt} gestartet · ${nSub} abgegeben${run?` · noch ${left} min`:` · ${msDate(String(asg.started_at).slice(0,10))}`}</span></div>`}
+  o.dataset.k=k;o.innerHTML=`<div class="clssum"><div><b>${nDay}</b><span>von ${L.length} heute da</span></div><div><b>${nOn}</b><span>gerade aktiv</span></div>${ah}</div>
+  ${L.length?`<div class="clsgrid">${L.map(p=>{const a=p.a,sub=a&&a.sub;return `<div class="clsp ${p.st}"><i class="clsdot" aria-hidden="true"></i><div class="clspn"><b>${esc(p.n)}</b><small>${p.st==='on'?'aktiv · '+clsT(p.last):p.st==='day'?'heute · zuletzt '+clsT(p.last):'heute noch nicht da'}</small>${a?`<small class="clspa">${sub?`Fall ${a.case_no}: ${sub.ok}/${sub.n} richtig`:`Fall ${a.case_no||'–'} · am Lösen`}</small>`:''}</div>${p.pts!=null?`<em>${p.pts}</em>`:''}</div>`}).join('')}</div>`:'<p class="clsnote">Noch niemand aus dieser Klasse. Sobald sich Lernende mit Name und PIN anmelden, erscheinen sie hier.</p>'}
+  <p class="clsft">Aktualisiert ${clsT(now)} · alle 10 s · grün = in den letzten 5 Minuten aktiv · Zahl rechts = Rangpunkte</p>`}
+ catch(e){if(!quiet)o.innerHTML='<p class="clsnote">Keine Verbindung.</p>'}finally{CLS.busy=0}}
+/* ---- Lernstand der Klasse als PDF ---- */
+async function clsPDF(k){const A=clsA();k=k||CLS.k;if(!A||!k)return;const b=document.querySelector('[data-clspdf]');if(b){b.disabled=true}
+ try{const [subs,rank,seen]=await Promise.all([window.oxDB('list_submissions',{p:A.c,class_name:k,days:180}).catch(()=>[]),window.oxDB('class_ranking',{p:A.c,class_name:k}).catch(()=>[]),window.oxDB('admin_seen',{p:A.c,days:30}).catch(()=>[])]);
+  const P={},add=n=>{const key=clsKey(n);if(key.length<2)return null;return P[key]=P[key]||{n:clsName(n),pts:0,cases:new Set(),ok:0,nn:0,prac:0,days:new Set(),last:null}};
+  (Array.isArray(rank)?rank:[]).forEach(r=>{const p=add(r.name);if(p){p.pts=r.pts||0;p.prac=r.prac||0}});
+  (Array.isArray(subs)?subs:[]).forEach(s=>{const p=add(s.student);if(!p)return;if(s.case_no>0){p.cases.add(s.case_no);p.ok+=s.ok||0;p.nn+=s.n||0}if(!p.last||s.created_at>p.last)p.last=s.created_at});
+  (Array.isArray(seen)?seen:[]).filter(x=>x.class===k&&x.role==='stud'&&x.who).forEach(x=>{const p=add(x.who);if(!p)return;p.days.add(x.day);if(!p.last||x.last>p.last)p.last=x.last});
+  const L=Object.values(P).sort((a,b)=>b.pts-a.pts||a.n.localeCompare(b.n,'de')),cs=[...new Set((Array.isArray(subs)?subs:[]).filter(s=>s.case_no>0).map(s=>s.case_no))].length,td=new Date().toLocaleDateString('de-CH');
+  const avg=L.length?Math.round(L.reduce((s,p)=>s+p.pts,0)/L.length):0,act=L.filter(p=>p.days.size).length;
+  const html=`<!doctype html><html lang="de-CH"><head><meta charset="utf-8"><title>Lernstand ${esc(k)}</title><style>@page{size:A4;margin:14mm}body{font-family:'DM Sans',system-ui,sans-serif;color:#141414;font-size:10.5pt;margin:0}h1{font-size:19pt;margin:0 0 2pt}.sub{color:#666;margin:0 0 10pt}.kp{display:flex;gap:8pt;margin:0 0 12pt}.kp div{flex:1;border:1px solid #ddd;border-radius:6pt;padding:6pt 8pt}.kp b{display:block;font-size:15pt}.kp span{color:#666;font-size:8.5pt}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:8.5pt;color:#555;border-bottom:1.5pt solid #141414;padding:4pt 5pt}td{border-bottom:1px solid #e4e4e4;padding:4.5pt 5pt}td.n{text-align:right;font-variant-numeric:tabular-nums}th.n{text-align:right}.bar{display:inline-block;height:6pt;background:#141414;border-radius:3pt;vertical-align:middle}.ft{color:#888;font-size:8pt;margin-top:10pt}</style></head><body>
+  <h1>Lernstand · ${esc(k)}</h1><p class="sub">Oxivo · Stand ${td} · Fälle und Abgaben der letzten 180 Tage, Aktivität der letzten 30 Tage</p>
+  <div class="kp"><div><b>${L.length}</b><span>Lernende</span></div><div><b>${act}</b><span>aktiv in 30 Tagen</span></div><div><b>${avg}</b><span>Ø Rangpunkte</span></div><div><b>${cs}</b><span>verschiedene Fälle gelöst</span></div></div>
+  <table><thead><tr><th>Name</th><th class="n">Rangpunkte</th><th></th><th class="n">Fälle</th><th class="n">richtig</th><th class="n">Übungspunkte</th><th class="n">aktive Tage</th><th>zuletzt</th></tr></thead><tbody>${L.map(p=>{const mx=Math.max(1,...L.map(x=>x.pts));return `<tr><td>${esc(p.n)}</td><td class="n"><b>${p.pts}</b></td><td style="width:70pt"><span class="bar" style="width:${Math.round(p.pts/mx*66)}pt"></span></td><td class="n">${p.cases.size}</td><td class="n">${p.nn?Math.round(p.ok/p.nn*100)+' %':'–'}</td><td class="n">${p.prac}</td><td class="n">${p.days.size}</td><td>${p.last?new Date(p.last).toLocaleDateString('de-CH'):'–'}</td></tr>`}).join('')||'<tr><td colspan="8">Noch keine Daten.</td></tr>'}</tbody></table>
+  <p class="ft">Rangpunkte = Punkte aus Fällen und Übungen (wie in der Rangliste). «richtig» = Anteil richtiger Antworten in den abgegebenen Fällen. Aktive Tage = Tage mit Anmeldung in der App.</p></body></html>`;
+  let fr=$('cls-pf');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='cls-pf';fr.setAttribute('aria-hidden','true');fr.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.appendChild(fr);const d=fr.contentWindow.document;d.open();d.write(html);d.close();FW(d,()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(x){}})}
+ finally{if(b)b.disabled=false}}
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('[data-clslive]')){e.preventDefault();clsOpen();return}
+ if(t.closest('[data-clsx]')||t.id==='clsv'){clsClose();return}
+ if(t.closest('[data-clspdf]')){clsPDF();return}
+ if(t.closest('[data-clsfs]')){const o=$('clsv');try{document.fullscreenElement?document.exitFullscreen():o.requestFullscreen()}catch(x){}return}
+ if(t.closest('[data-cuxls]')){cuExport();return}
+ if(t.closest('[data-cust]')){cuStats();return}
+ if(t.closest('[data-custx]')||t.id==='cust'){const o=$('cust');if(o)o.remove();document.documentElement.classList.remove('lvon');return}
+ const pt=t.closest('[data-ptx]');if(pt){ptToggle(pt.dataset.ptx);return}});
+document.addEventListener('change',e=>{if(e.target.id==='cls-k'){CLS.k=e.target.value;try{localStorage.setItem('oxivo-clsk',CLS.k)}catch(x){}const o=$('cls-out');if(o)delete o.dataset.k;clsLoad()}if(e.target.id==='cust-r'){cuStats(e.target.value)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('clsv'))clsClose();else if($('cust')){$('cust').remove();document.documentElement.classList.remove('lvon')}}});
+/* ---- Kunden: Export als Excel-Tabelle (CSV) ---- */
+function cuCSV(rows){return '﻿'+rows.map(r=>r.map(v=>{v=String(v??'');return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n')}
+function cuExport(){const M=msAll(),K=kdAll(),byN={};K.forEach(k=>{byN[clsKey(k.n)]=k});
+ const sx=s=>s==='m'?'Mann':s==='w'?'Frau':'';const rows=[['Name','Geschlecht','Alter','Grösse (cm)','Gewicht (kg)','Ruhepuls','Telefon','E-Mail','PT abgeschlossen','Test','Datum','Ergebnis','Einordnung','Durchführung','Testleitung','Nächster Retest']];
+ const seen=new Set();M.slice().sort((a,b)=>(a.p||'').localeCompare(b.p||'','de')||(a.d||'').localeCompare(b.d||'')).forEach(m=>{const k=byN[clsKey(m.p)]||{},S=m.snap||{};seen.add(clsKey(m.p));rows.push([m.p||'',sx(k.sex),kdAge(k)||'',k.cm||'',k.kg||'',k.rhf||'',k.tel||'',k.mail||'',k.pt?msDate(k.pt):'',S.title||TNAME[m.t]||m.t,msDate(m.d),S.big||'',S.cat||'',S.vr||'',m.tl||'',(()=>{try{const r=retestOf(m);return r?msDate(r):''}catch(e){return''}})()])});
+ K.filter(k=>!seen.has(clsKey(k.n))).forEach(k=>rows.push([k.n,sx(k.sex),kdAge(k)||'',k.cm||'',k.kg||'',k.rhf||'',k.tel||'',k.mail||'',k.pt?msDate(k.pt):'','','','','','','','']));
+ const blob=new Blob([cuCSV(rows)],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Oxivo_Kunden_und_Tests_'+msNow()+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+/* ---- Kunden: Auswertung (Studio) ---- */
+function cuStats(range){range=range||(()=>{try{return localStorage.getItem('oxivo-custr')||'30'}catch(e){return'30'}})();try{localStorage.setItem('oxivo-custr',range)}catch(e){}
+ const td=msNow(),from=range==='all'?'0000':range==='y'?td.slice(0,4)+'-01-01':addDays(td,-(+range||30)),M=msAll(),K=kdAll();
+ const inR=d=>(d||'')>=from&&(d||'')<=td,MR=M.filter(m=>inR(m.d)),P={};M.forEach(m=>{const k=clsKey(m.p);if(!k)return;(P[k]=P[k]||[]).push(m)});
+ const persons=new Set(MR.map(m=>clsKey(m.p)).filter(Boolean)),neu=[...persons].filter(k=>!(P[k]||[]).some(m=>(m.d||'')<from)).length;
+ const re=MR.filter(m=>(P[clsKey(m.p)]||[]).some(x=>x.t===m.t&&((x.d||'')<(m.d||'')||((x.d||'')===(m.d||'')&&x.c<m.c)))).length;
+ let due=0,over=0;try{Object.values(P).forEach(L=>{const l=L.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||''))[0];const r=retestOf(l);if(r){if(r<=td)over++;else if(r<=addDays(td,14))due++}})}catch(e){}
+ const pt=K.filter(k=>k.pt&&inR(k.pt)).length,ptq=persons.size?Math.round(pt/persons.size*100):0;
+ const byT={};MR.forEach(m=>{const n=(m.snap&&m.snap.title)||TNAME[m.t]||m.t;byT[n]=(byT[n]||0)+1});const bt=Object.entries(byT).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...bt.map(x=>x[1]));
+ const byL={};MR.forEach(m=>{const n=(m.tl||'').trim()||'ohne Angabe';byL[n]=(byL[n]||0)+1});const bl=Object.entries(byL).sort((a,b)=>b[1]-a[1]);
+ const rl={'30':'letzte 30 Tage','90':'letzte 90 Tage','y':'dieses Jahr','all':'gesamt'};
+ let o=$('cust');if(!o){o=document.createElement('div');o.id='cust';o.className='lvov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}document.documentElement.classList.add('lvon');
+ o.innerHTML=`<div class="lvbox custb"><div class="lvtop"><div><small>Kunden</small><b>Auswertung</b></div><button class="lvx" data-custx aria-label="Schliessen"><i class="ic ic-close"></i></button></div>
+ <label class="sitl custr">Zeitraum<select id="cust-r">${Object.entries(rl).map(([v,l])=>`<option value="${v}"${v===range?' selected':''}>${l}</option>`).join('')}</select></label>
+ <div class="custk"><div><b>${MR.length}</b><span>Tests</span></div><div><b>${persons.size}</b><span>Personen getestet</span></div><div><b>${neu}</b><span>davon neu</span></div><div><b>${re}</b><span>Retests gemacht</span></div><div class="${over?'warn':''}"><b>${over}</b><span>Retests überfällig</span></div><div><b>${due}</b><span>Retests in 14 Tagen</span></div><div class="pt"><b>${pt}</b><span>PT abgeschlossen</span></div><div class="pt"><b>${ptq} %</b><span>Abschlussquote</span></div></div>
+ <h4>Tests nach Art</h4>${bt.length?`<div class="custbars">${bt.map(([n,v])=>`<div><span>${esc(n)}</span><i style="width:${Math.round(v/mx*100)}%"></i><b>${v}</b></div>`).join('')}</div>`:'<p class="note">Im Zeitraum noch keine Tests.</p>'}
+ ${bl.length>1||(bl[0]&&bl[0][0]!=='ohne Angabe')?`<h4>Nach Testleitung</h4><div class="custbars">${bl.map(([n,v])=>`<div><span>${esc(n)}</span><i style="width:${Math.round(v/Math.max(1,bl[0][1])*100)}%"></i><b>${v}</b></div>`).join('')}</div>`:''}
+ <div id="cust-tm"></div>
+ <p class="note">PT abgeschlossen: im Kundenprofil mit «PT abgeschlossen» markieren. Die Quote zeigt, wie viele getestete Personen danach ein Personal Training gebucht haben. Alle Zahlen stammen von diesem Gerät${typeof TML!=='undefined'?' und aus deinen Team-Kundenlisten':''}.</p>
+ <div class="btns"><button data-cuxls><i class="ic ic-save"></i>Als Excel-Tabelle exportieren</button></div></div>`;
+ try{if(typeof tmCall==='function'&&window.oxDB)tmCall('team_list').then(L=>{L=Array.isArray(L)?L:[];if(!L.length)return;return Promise.all(L.slice(0,3).map(t=>tmCall('tc_list',{team_id:t.id}).then(C=>[t,Array.isArray(C)?C:[]]).catch(()=>[t,[]]))).then(R=>{const box=$('cust-tm');if(!box)return;box.innerHTML=R.map(([t,C])=>{const by={};C.forEach(c=>{const n=c.by||'–';by[n]=by[n]||{k:0,m:0};by[n].k++;by[n].m+=c.n||0});const E=Object.entries(by).sort((a,b)=>b[1].m-a[1].m);return `<h4>Team ${esc(t.name||'')}</h4>${E.length?`<table class="custt"><thead><tr><th>Trainer/in</th><th>Kund/innen</th><th>Messungen</th></tr></thead><tbody>${E.map(([n,v])=>`<tr><td>${esc(n)}</td><td>${v.k}</td><td>${v.m}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Noch keine gemeinsamen Kund/innen.</p>'}`}).join('')})}).catch(()=>{})}catch(e){}}
+/* ---- PT abgeschlossen im Kundenprofil ---- */
+function ptToggle(name){const K=kdAll(),k=clsKey(name);let c=K.find(x=>clsKey(x.n)===k);if(!c){c={n:String(name).trim(),id:Date.now().toString(36)};K.push(c)}c.pt=c.pt?'':msNow();kdPut(K);try{profOpen(name)}catch(e){}try{cuList()}catch(e){}}
+(function(){if(typeof profOpen!=='function')return;const po=profOpen;profOpen=function(name,edit){const r=po.apply(this,arguments);try{const ov=$('prof');if(ov&&!edit&&name){const k=clsKey(name),c=kdAll().find(x=>clsKey(x.n)===k),bx=ov.querySelector('.prsd .btns');if(bx&&!bx.querySelector('[data-ptx]'))bx.insertAdjacentHTML('afterbegin',`<button class="ptb${c&&c.pt?' on':''}" data-ptx="${esc(name)}">${c&&c.pt?'✓ PT abgeschlossen · '+msDate(c.pt):'PT abgeschlossen?'}</button>`)}}catch(e){}return r}})();
+(function(){if(typeof cuList!=='function')return;const cl=cuList;cuList=function(){const r=cl.apply(this,arguments);try{const o=$('cuout'),a=o&&o.querySelector('.cuadd');if(a&&!o.querySelector('.cutools'))a.insertAdjacentHTML('afterend','<div class="cutools"><button data-cust><i class="ic ic-stat"></i>Auswertung</button><button data-cuxls><i class="ic ic-save"></i>Excel-Export</button></div>')}catch(e){}return r}})();
 /*<BT*/
 /* ---- Lernvideos ---- */
 function sciSeen(){try{return JSON.parse(localStorage.getItem('oxivo-sci')||'{}')}catch(e){return{}}}
@@ -3621,7 +3783,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-kocsv]'))koCSV(
 function errKind(v,t){if(!Number.isFinite(v)||!Number.isFinite(t)||t===0)return 'leer';const n=(a,b)=>Math.abs(a-b)<=Math.abs(b)*.025+1e-9;if(n(v,t*1000)||n(v,t/1000))return 'Einheit (L/ml)';if(n(v,t*60)||n(v,t/60))return 'Minuten/Sekunden';if(n(v,t*100)||n(v,t/100))return 'Prozent/Dezimal';if(n(v,t*10)||n(v,t/10))return 'Komma';if(Math.abs(v-t)<=Math.abs(t)*.06)return 'gerundet/ungenau';return 'Rechenweg'}
 /* ---- Login-QR für die Klasse ---- */
 function adQR(code,k){const url='https://oxivo.app/#code='+encodeURIComponent(code);let q='';try{const Q=qrcode(0,'M');Q.addData(url);Q.make();q=Q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch(e){}
- const d=document.createElement('div');d.id='adqr';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML=`<div class="adqrin"><button class="lvx" data-adqrx aria-label="Schliessen"><i class="ic ic-close"></i></button><small>Oxivo · ${esc(k||'')}</small><h2>Scannen und loslegen</h2><div class="adqrc">${q}</div><p class="adqrt">oder <b>oxivo.app</b> öffnen und den Code eingeben</p><div class="adqrcode">${esc(code)}</div><p class="adqrs">Nach dem Scannen: Nutzungsbedingungen bestätigen, «Weiter» tippen, Profil mit Name und PIN einrichten.</p></div>`;document.body.appendChild(d);document.documentElement.classList.add('lvon')}
+ const d=document.createElement('div');d.id='adqr';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML=`<div class="adqrin adqr2"><button class="lvx" data-adqrx aria-label="Schliessen"><i class="ic ic-close"></i></button><div class="adqrl"><small>Oxivo · ${esc(k||'')}</small><div class="adqrc">${q}</div><p class="adqrt">oder <b>oxivo.app</b> öffnen, Code eingeben:</p><div class="adqrcode">${esc(code)}</div></div><div class="adqrr"><h2>So startest du</h2><ol><li><span>QR-Code mit der Handy-Kamera scannen<small>Der Code ist danach schon eingetragen.</small></span></li><li><span>Nutzungsbedingungen bestätigen und «Öffnen» tippen</span></li><li><span>Profil einrichten: Vorname, Nachname und eine eigene PIN<small>Die PIN brauchst du auf jedem neuen Gerät. Gut merken.</small></span></li></ol><div class="adqrhs"><b>Als App auf den Homescreen</b>iPhone: Safari → Teilen-Symbol → «Zum Home-Bildschirm»<br>Android: Chrome → ⋮ → «App installieren»</div></div></div>`;document.body.appendChild(d);document.documentElement.classList.add('lvon')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-adqr]');if(b){adQR(b.dataset.adqr,b.dataset.k);return}if(e.target.closest('[data-adqrx]')||e.target.id==='adqr'){const d=$('adqr');if(d)d.remove();document.documentElement.classList.remove('lvon')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('adqr')){$('adqr').remove();document.documentElement.classList.remove('lvon')}});
 /* ---- Fehler automatisch melden ---- */
