@@ -441,6 +441,66 @@ label.tmok{flex-direction:row!important;align-items:flex-start!important}.tmok i
 .clsctl select{width:auto}
 @media(max-width:600px){.clsgrid{grid-template-columns:1fr}.clsctl select{width:100%;flex:1 1 100%}}
 .custr select{width:auto;min-width:200px}
+/* Zugangscodes-Fenster und PIN-Übersicht */
+.ic-refresh{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 12a8 8 0 1 1-2.4-5.7L20 8.5M20 3.5v5h-5%22/%3E%3C/svg%3E")}
+.ic-search{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2211%22 cy=%2211%22 r=%227%22/%3E%3Cpath d=%22m20 20-4.2-4.2%22/%3E%3C/svg%3E")}
+#admv,#pinv{position:fixed;inset:0;z-index:2140;background:var(--bg);color:var(--ink);overflow:auto}
+#pinv{z-index:2200}
+#admv[hidden],#pinv[hidden]{display:none}
+.admin2,.pinbox{max-width:1180px;margin:0 auto;padding:18px clamp(14px,3vw,36px) 40px}
+.pinbox{max-width:980px}
+#admv #adout>.adnote:first-of-type{margin:12px 0 4px}
+.admbar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0 8px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.admtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.admtabs::-webkit-scrollbar{display:none}
+.admtabs button{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px DM Sans,Arial;cursor:pointer;white-space:nowrap}
+.admtabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.admkpi{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.admkpi button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);color:var(--ink);cursor:pointer;min-height:0}
+.admkpi b{font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.admkpi span{font-size:12.5px;color:var(--sub);font-weight:500;line-height:1.25}
+.admkpi button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.admflt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.admsrch{flex:1 1 260px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);min-height:44px}
+.admsrch .ic{margin:0;opacity:.6;flex:none}
+.admsrch input{border:0!important;background:transparent!important;flex:1;min-width:0;font-size:16px;padding:10px 0!important;box-shadow:none!important;outline:0}
+.admflt select{flex:0 1 200px;min-height:44px;font-size:15px}
+.admempty{color:var(--sub);text-align:center;padding:24px 0}
+#admv .adrow2{display:grid;grid-template-columns:1fr auto;gap:14px;padding:12px 4px}
+#admv .adrow2[hidden],#admv .adh[hidden]{display:none}
+#admv .adbtns{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start;max-width:360px}
+#admv .adbtns button{padding:8px 12px;font-size:13px}
+#admv .adrow b{font-size:16px}
+#admv .adrow small{font-size:13.5px;line-height:1.45}
+#admv .adst{display:flex!important;flex-wrap:wrap;gap:4px;align-items:center;margin-top:5px}
+#admv details.adnew[hidden]{display:none}
+#admv details.adnew.admpane{border:0;padding:0}
+#admv details.adnew.admpane>summary{font-size:20px;padding:10px 0 6px;pointer-events:none}
+#admv .adform{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+#admv .adform .btns,#admv .adform .adnote{grid-column:1/-1}
+#admv .adkc{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}
+.pinnote{color:var(--sub);font-size:14px;line-height:1.5;margin:0 0 12px}
+.pinq{margin:0 0 10px}
+.clssum>div.pinlk{border-color:#d64545}
+.pintab{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.pinr{display:grid;grid-template-columns:minmax(0,2fr) 110px 100px 110px 80px 150px;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-size:15px}
+.pinr:first-child{border-top:0}
+.pinh{font:700 11.5px DM Sans,Arial;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);background:var(--bg)}
+.pinr b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pinr em{font-style:normal}
+.pinr.lk{background:#d645450d}
+.pinr button{display:inline-flex;align-items:center;gap:5px;font:700 12.5px DM Sans,Arial;padding:7px 11px;min-height:0;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;justify-self:end}
+.pinr button .ic{margin:0;width:14px;height:14px}
+.pinr button[data-sure="1"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pinmsg{color:var(--sub);font-size:14px;min-height:1.4em;margin-top:8px}
+@media(max-width:900px){.admkpi{grid-template-columns:repeat(3,1fr)}#admv .adform{grid-template-columns:1fr}}
+@media(max-width:600px){.admkpi{grid-template-columns:repeat(2,1fr);gap:6px}.admkpi b{font-size:22px}
+ #admv .adrow2{grid-template-columns:1fr;gap:8px}#admv .adbtns{justify-content:flex-start;max-width:none}
+ .pinh{display:none!important}.pinr{grid-template-columns:1fr auto;grid-template-areas:"n b" "p b";row-gap:2px;padding:10px 12px}
+ .pinr>span:nth-child(1){grid-area:n}.pinr>span:nth-child(2){grid-area:p}.pinr>span:nth-child(3),.pinr>span:nth-child(4),.pinr>span:nth-child(5){display:none}.pinr>span:nth-child(6){grid-area:b}}
+
+.admsrch input{min-height:0!important;height:42px}
+@media(max-width:600px){#admv .clshd,#pinv .clshd{flex-wrap:nowrap;align-items:center}#admv .clsctl,#pinv .clsctl{width:auto;flex-wrap:nowrap}#admv [data-admre] span{display:none}#admv [data-admre]{padding:6px 10px!important}}
 /*<BT*/</style>
 <title>Oxivo – App für Ausdauertests: Åstrand, Conconi, Cooper, PWC, Laktat</title>
 <link rel="preload" href="dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -2761,6 +2821,9 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
+
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Lernkarten',d:'Fragen aus allen Themen',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -3127,6 +3190,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 /* ---------- Was ist neu ---------- */
 const NEWS=[
+ {id:'n261210p1',d:'2026-12-10',r:['doz','admin'],go:'cls',ic:'chart',t:['PIN-Übersicht pro Klasse','PIN overview per class'],x:['In «Klasse live» oben auf «PINs»: Wer hat schon eine PIN, wer nicht, wer ist nach Fehlversuchen gesperrt – und vergessene PINs direkt zurücksetzen. Die PINs selbst bleiben verschlüsselt.','In «Class live», tap «PINs» at the top: who has set a PIN, who has not, who is locked after failed attempts – and reset forgotten PINs directly. The PINs themselves stay encrypted.']},
  {id:'n261210l1',d:'2026-12-10',r:['doz','admin'],go:'cls',ic:'chart',t:['Klasse live und Lernstand als PDF','Class live and progress as PDF'],x:['Menü → Unterricht → «Klasse live (Beamer)»: Wer ist heute da, wer ist gerade aktiv, wer hat den Auftrag abgegeben – aktualisiert alle 10 Sekunden, auch im Vollbild. Dazu der Lernstand der ganzen Klasse als PDF.','Menu → Teaching → «Class live (projector)»: who is here today, who is active right now, who has submitted the assignment – updated every 10 seconds, also full screen. Plus the progress of the whole class as a PDF.']},
  {id:'n261210k1',d:'2026-12-10',r:['coach','admin'],go:'cust',ic:'chart',t:['Auswertung und Excel-Export','Statistics and Excel export'],x:['Unter «Kunden»: Auswertung mit Tests, Retests, neuen Kund/innen und PT-Abschlussquote. Im Kundenprofil «PT abgeschlossen» markieren. Alle Kunden und Tests als Excel-Tabelle exportieren.','Under «Clients»: statistics with tests, retests, new clients and PT conversion rate. Mark «PT booked» in the client profile. Export all clients and tests as an Excel table.']},
  {id:'n261210a2',d:'2026-12-10',r:['admin'],go:'rk',ic:'chart',t:['Gesamtansicht mit allem','Overview shows everything'],x:['In der Gesamtansicht siehst du jetzt auch alles der Lernenden: Rang und Rangliste, Profil, Auftrag mit Mitmachen-Teil, dazu alle Dozierenden-Funktionen und alle «Was ist neu»-Einträge.','The overview now also shows everything learners see: rank and ranking, profile, the join part of tasks, plus all teacher features and all What’s-new entries.']},
@@ -3464,7 +3528,7 @@ function clsClasses(){const A=clsA();if(CLS.L)return Promise.resolve(CLS.L);retu
 function clsOpen(){const A=clsA();if(!A)return;try{mdOpen(false)}catch(e){}
  let o=$('clsv');if(!o){o=document.createElement('div');o.id='clsv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}
  document.documentElement.classList.add('lvon');
- o.innerHTML=`<div class="clsin"><div class="clshd"><div><small>Unterricht</small><h2>Klasse live</h2></div><div class="clsctl"><select id="cls-k" aria-label="Klasse wählen"><option>Lade …</option></select><button data-clspdf><i class="ic ic-doc"></i>Lernstand (PDF)</button><button data-clsfs aria-label="Vollbild"><i class="ic ic-beamer"></i>Vollbild</button><button class="lvx" data-clsx aria-label="Schliessen"><i class="ic ic-close"></i></button></div></div><div id="cls-out"><p class="clsnote">Lade …</p></div></div>`;
+ o.innerHTML=`<div class="clsin"><div class="clshd"><div><small>Unterricht</small><h2>Klasse live</h2></div><div class="clsctl"><select id="cls-k" aria-label="Klasse wählen"><option>Lade …</option></select><button data-clspdf><i class="ic ic-doc"></i>Lernstand (PDF)</button><button data-clspins><i class="ic ic-lock"></i>PINs</button><button data-clsfs aria-label="Vollbild"><i class="ic ic-beamer"></i>Vollbild</button><button class="lvx" data-clsx aria-label="Schliessen"><i class="ic ic-close"></i></button></div></div><div id="cls-out"><p class="clsnote">Lade …</p></div></div>`;
  clsClasses().then(L=>{const s=$('cls-k');if(!s)return;if(!L.length){s.innerHTML='<option value="">Keine Klasse</option>';$('cls-out').innerHTML='<p class="clsnote">Noch keine Klasse. Erstelle zuerst eine Klasse mit Code.</p>';return}
   let k=CLS.k;try{k=k||localStorage.getItem('oxivo-clsk')||''}catch(e){}if(!L.some(x=>x.name===k))k=(L.slice().sort((a,b)=>(b.today||0)-(a.today||0))[0]||L[0]).name;CLS.k=k;
   s.innerHTML=L.map(x=>`<option value="${esc(x.name)}"${x.name===k?' selected':''}>${esc(x.name)}${x.today?' · heute aktiv':''}</option>`).join('');clsLoad()}).catch(()=>{$('cls-out').innerHTML='<p class="clsnote">Keine Verbindung.</p>'});
@@ -3505,6 +3569,7 @@ document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('[data-clslive]')){e.preventDefault();clsOpen();return}
  if(t.closest('[data-clsx]')||t.id==='clsv'){clsClose();return}
  if(t.closest('[data-clspdf]')){clsPDF();return}
+ if(t.closest('[data-clspins]')){if(window.pinOpen&&CLS.k)pinOpen(CLS.k);return}
  if(t.closest('[data-clsfs]')){const o=$('clsv');try{document.fullscreenElement?document.exitFullscreen():o.requestFullscreen()}catch(x){}return}
  if(t.closest('[data-cuxls]')){cuExport();return}
  if(t.closest('[data-cust]')){cuStats();return}
@@ -3544,6 +3609,80 @@ function cuStats(range){range=range||(()=>{try{return localStorage.getItem('oxiv
 function ptToggle(name){const K=kdAll(),k=clsKey(name);let c=K.find(x=>clsKey(x.n)===k);if(!c){c={n:String(name).trim(),id:Date.now().toString(36)};K.push(c)}c.pt=c.pt?'':msNow();kdPut(K);try{profOpen(name)}catch(e){}try{cuList()}catch(e){}}
 (function(){if(typeof profOpen!=='function')return;const po=profOpen;profOpen=function(name,edit){const r=po.apply(this,arguments);try{const ov=$('prof');if(ov&&!edit&&name){const k=clsKey(name),c=kdAll().find(x=>clsKey(x.n)===k),bx=ov.querySelector('.prsd .btns');if(bx&&!bx.querySelector('[data-ptx]'))bx.insertAdjacentHTML('afterbegin',`<button class="ptb${c&&c.pt?' on':''}" data-ptx="${esc(name)}">${c&&c.pt?'✓ PT abgeschlossen · '+msDate(c.pt):'PT abgeschlossen?'}</button>`)}}catch(e){}return r}})();
 (function(){if(typeof cuList!=='function')return;const cl=cuList;cuList=function(){const r=cl.apply(this,arguments);try{const o=$('cuout'),a=o&&o.querySelector('.cuadd');if(a&&!o.querySelector('.cutools'))a.insertAdjacentHTML('afterend','<div class="cutools"><button data-cust><i class="ic ic-stat"></i>Auswertung</button><button data-cuxls><i class="ic ic-save"></i>Excel-Export</button></div>')}catch(e){}return r}})();
+
+/* ==== Zugangscodes als grosses Fenster: Bereiche, Kennzahlen, Suche, Filter · PIN-Übersicht pro Klasse (10.12.) ==== */
+const ADM={tab:'codes',q:'',r:'',s:''};
+function admA(){return window.oxAcc&&window.oxAcc()}
+function admOpen(){const out=$('adout');if(!out)return;let o=$('admv');
+ if(!o){o=document.createElement('div');o.id='admv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML=`<div class="admin2"><div class="clshd"><div><small>Verwaltung</small><h2>Zugangscodes</h2></div><div class="clsctl"><button data-admre aria-label="Aktualisieren"><i class="ic ic-refresh"></i><span>Aktualisieren</span></button><button class="lvx" data-admx aria-label="Schliessen"><i class="ic ic-close"></i></button></div></div><div id="admslot"></div></div>`;document.body.appendChild(o)}
+ o.hidden=false;$('admslot').appendChild(out);out.hidden=false;document.documentElement.classList.add('lvon');
+ try{if(!document.documentElement.classList.contains('mddock'))mdOpen(false)}catch(e){}
+ if(!out.dataset.db){out.dataset.db='1';adLoad()}else{const b=out.querySelector('.admbar');if(b)b.remove();admDecor()}}
+function admClose(){const o=$('admv'),out=$('adout'),box=$('adbox');if(box&&out)box.appendChild(out);if(box)box.open=false;if(o)o.hidden=true;if(!$('clsv')||$('clsv').hidden)document.documentElement.classList.remove('lvon')}
+function admSt(x){if(!x.active)return'off';const c=adStat(x.valid_until)[1];return c==='ad-x'?'exp':c==='ad-w'?'soon':'ok'}
+function admDecor(){const out=$('adout'),d=AD.d;if(!out||!d||!$('admv')||$('admv').hidden||out.querySelector('.admbar'))return;
+ const order=['admin','stud','doz','coach','all'],G=order.flatMap(r=>d.codes.filter(x=>x.role===r));
+ const kids=[...out.children],rows=kids.filter(e=>e.classList.contains('adrow2'));
+ rows.forEach((e,i)=>{const x=G[i];if(!x)return;e.dataset.r=x.role;e.dataset.s=admSt(x);e.dataset.n=x.last?'0':'1';e.dataset.q=[x.label,x.code,x.class,x.note].join(' ').toLowerCase()});
+ const wrap=document.createElement('div');wrap.id='admcodes';const first=kids.find(e=>e.classList.contains('adh'));
+ if(first){out.insertBefore(wrap,first);kids.slice(kids.indexOf(first)).forEach(e=>wrap.appendChild(e))}
+ const C=d.codes.filter(x=>x.role!=='admin'),n=f=>C.filter(f).length;
+ const K=[['','Codes',C.length],['ok','aktiv',n(x=>admSt(x)==='ok')],['in','eingeloggt (30 Tage)',n(x=>x.active&&x.days30>0)],['soon','laufen bald ab',n(x=>admSt(x)==='soon')],['never','noch nie eingeloggt',n(x=>x.active&&!x.last)],['off','gesperrt oder abgelaufen',n(x=>['off','exp'].includes(admSt(x)))]];
+ admTabs();
+ const tools=document.createElement('div');tools.className='admtools';
+ tools.innerHTML=`<div class="admkpi">${K.map(([s,t,v])=>`<button data-admst="${s}" aria-pressed="${ADM.s===s}"><b>${v}</b><span>${t}</span></button>`).join('')}</div>
+ <div class="admflt"><div class="admsrch"><i class="ic ic-search"></i><input id="admq" type="search" placeholder="Name, Code oder Klasse suchen" value="${esc(ADM.q)}" aria-label="Codes durchsuchen"></div>
+ <select id="admr" aria-label="Rolle filtern"><option value="">Alle Rollen</option>${order.map(r=>`<option value="${r}"${ADM.r===r?' selected':''}>${AD.RN[r]}</option>`).join('')}</select></div><p class="admempty" hidden>Keine Codes für diesen Filter.</p>`;
+ wrap.insertBefore(tools,wrap.firstChild);
+ $('admq').oninput=e=>{ADM.q=e.target.value.trim().toLowerCase();admFilter()};$('admr').onchange=e=>{ADM.r=e.target.value;admFilter()};
+ out.querySelectorAll('details.adnew .adrow2 [data-adkdel]').forEach(b=>{if(!b.parentNode.querySelector('[data-pins]'))b.insertAdjacentHTML('beforebegin',`<button data-pins="${esc(b.dataset.n)}" title="PIN-Übersicht der Klasse">PINs</button>`)});
+ admTab(ADM.tab);admFilter();admWatch()}
+function admTabs(){const out=$('adout');if(!out)return;const det=[...out.querySelectorAll(':scope>details.adnew')];
+ const tabs=[['codes','Codes']].concat(det.map((e,i)=>{const s=e.querySelector('summary');return['d'+i,(s?s.childNodes[0].textContent:'').replace(/^\+\s*/,'').replace(/:.*$/,'').trim()]}));
+ let bar=out.querySelector(':scope>.admbar');if(!bar){bar=document.createElement('div');bar.className='admbar';out.insertBefore(bar,out.firstChild)}
+ bar.innerHTML=`<div class="admtabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" data-admtab="${k}" aria-selected="${k===ADM.tab}">${esc(t)}</button>`).join('')}</div>`;bar.dataset.n=det.length}
+let ADMO=null;function admWatch(){const out=$('adout');if(!out||ADMO)return;ADMO=new MutationObserver(()=>{const o=$('admv');if(!o||o.hidden)return;const bar=out.querySelector(':scope>.admbar');if(!bar)return;const n=out.querySelectorAll(':scope>details.adnew').length;if(+bar.dataset.n!==n){admTabs();admTab(ADM.tab)}});ADMO.observe(out,{childList:true})}
+function admFilter(){const w=$('admcodes');if(!w)return;let vis=0;
+ w.querySelectorAll('.adrow2').forEach(e=>{const s=ADM.s,ok=(!ADM.r||e.dataset.r===ADM.r)&&(!ADM.q||e.dataset.q.includes(ADM.q))&&(!s||(s==='in'?e.dataset.n==='0'&&e.dataset.s!=='off':s==='never'?e.dataset.n==='1'&&e.dataset.s!=='off':s==='off'?['off','exp'].includes(e.dataset.s):e.dataset.s===s));e.hidden=!ok;if(ok)vis++});
+ w.querySelectorAll('.adh').forEach(h=>{let n=h.nextElementSibling,c=0;while(n&&!n.classList.contains('adh')){if(n.classList.contains('adrow2')&&!n.hidden)c++;n=n.nextElementSibling}h.hidden=!c});
+ w.querySelectorAll('[data-admst]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.admst===ADM.s)));
+ const em=w.querySelector('.admempty');if(em)em.hidden=!!vis}
+function admTab(k){const out=$('adout');if(!out)return;const det=[...out.querySelectorAll(':scope>details.adnew')];if(k!=='codes'&&!det[+k.slice(1)])k='codes';ADM.tab=k;
+ const w=$('admcodes');if(w)w.hidden=k!=='codes';
+ det.forEach((e,i)=>{const on=k==='d'+i;e.hidden=!on;e.classList.toggle('admpane',on);if(on&&!e.open){e.open=true;e.dispatchEvent(new Event('toggle'))}});
+ out.querySelectorAll('[data-admtab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.admtab===k)));
+ const top=out.querySelector(':scope>.adnote');if(top)top.hidden=k!=='codes'}
+(function(){if(typeof adRender!=='function')return;const r=adRender;adRender=function(){const v=r.apply(this,arguments);try{admDecor()}catch(e){}return v}})();
+document.addEventListener('click',e=>{const t=e.target;
+ const sm=t.closest('#adbox>summary');if(sm){e.preventDefault();admOpen();return}
+ if(t.closest('[data-admx]')){admClose();return}
+ if(t.closest('[data-admre]')){const b=$('adout').querySelector('.admbar');if(b)b.remove();adLoad();return}
+ const tb=t.closest('[data-admtab]');if(tb){admTab(tb.dataset.admtab);return}
+ const st=t.closest('[data-admst]');if(st){ADM.s=ADM.s===st.dataset.admst?'':st.dataset.admst;admFilter();return}
+ const pn=t.closest('[data-pins]');if(pn){pinOpen(pn.dataset.pins);return}
+ if(t.closest('[data-pinx]')){const o=$('pinv');if(o)o.hidden=true;return}
+ const rs=t.closest('[data-pinreset]');if(rs){pinReset(rs);return}},true);
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const p=$('pinv');if(p&&!p.hidden){p.hidden=true;return}const o=$('admv');if(o&&!o.hidden)admClose()});
+/* ---- PIN-Übersicht ---- */
+const PIN={k:'',L:[],q:''};
+function pinOpen(k){const A=admA();if(!A||!k)return;PIN.k=k;PIN.q='';let o=$('pinv');
+ if(!o){o=document.createElement('div');o.id='pinv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}o.hidden=false;
+ o.innerHTML=`<div class="pinbox"><div class="clshd"><div><small>PIN-Übersicht</small><h2>${esc(k)}</h2></div><div class="clsctl"><button class="lvx" data-pinx aria-label="Schliessen"><i class="ic ic-close"></i></button></div></div><div id="pin-out"><p class="clsnote">Lade …</p></div></div>`;
+ pinLoad()}
+function pinLoad(){const A=admA();window.oxDB('pin_list',{p:A.c,class_name:PIN.k}).then(L=>{PIN.L=Array.isArray(L)?L:[];pinRender()}).catch(e=>{const o=$('pin-out');if(o)o.innerHTML=`<p class="clsnote">${/forbidden/.test(e.message)?'Nur für Dozierende und Admin.':'Keine Verbindung zur Datenbank.'}</p>`})}
+function pinD(d){return d?String(d).slice(0,10).split('-').reverse().join('.'):'–'}
+function pinRender(){const o=$('pin-out');if(!o)return;const L=PIN.L,has=L.filter(x=>x.has_pin).length,lk=L.filter(x=>x.locked).length;
+ if(!L.length){o.innerHTML='<p class="clsnote">In dieser Klasse hat noch niemand ein Profil mit PIN gespeichert oder etwas abgegeben.</p>';return}
+ const R=L.filter(x=>!PIN.q||String(x.name).toLowerCase().includes(PIN.q));
+ o.innerHTML=`<div class="clssum"><div><b>${L.length}</b><span>Personen</span></div><div><b>${has}</b><span>mit PIN</span></div><div><b>${L.length-has}</b><span>ohne PIN</span></div><div${lk?' class="pinlk"':''}><b>${lk}</b><span>gesperrt (5 Fehlversuche)</span></div></div>
+ <p class="pinnote">PINs sind verschlüsselt gespeichert – niemand kann sie lesen, auch du nicht. PIN vergessen? Zurücksetzen: Beim nächsten Speichern des Profils legt die Person eine neue PIN fest. Eine Sperre löst sich nach 15 Minuten von selbst.</p>
+ ${L.length>8?`<div class="admsrch pinq"><i class="ic ic-search"></i><input id="pinq" type="search" placeholder="Name suchen" value="${esc(PIN.q)}" aria-label="Name suchen"></div>`:''}
+ <div class="pintab" role="table"><div class="pinr pinh" role="row"><span>Name</span><span>PIN</span><span>seit</span><span>Fehlversuche</span><span>Abgaben</span><span></span></div>
+ ${R.map(x=>`<div class="pinr${x.locked?' lk':''}" role="row"><span><b>${esc(x.name)}</b></span><span>${x.locked?'<em class="adpill off">gesperrt</em>':x.has_pin?'<em class="adpill on">gesetzt</em>':'<em class="adpill never">keine</em>'}</span><span>${x.has_pin?pinD(x.pin_since):'–'}</span><span>${x.fails||0}</span><span>${x.subs||0}</span><span>${x.has_pin?`<button data-pinreset="${esc(x.name)}"><i class="ic ic-lock"></i>Zurücksetzen</button>`:''}</span></div>`).join('')}</div><p class="pinmsg" id="pinmsg" aria-live="polite"></p>`;
+ const q=$('pinq');if(q){q.oninput=e=>{PIN.q=e.target.value.trim().toLowerCase();const p=q.selectionStart;pinRender();const n=$('pinq');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}}}}
+function pinReset(b){const A=admA(),nm=b.dataset.pinreset;if(!A)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich?';setTimeout(()=>{if(document.body.contains(b)&&b.dataset.sure==='1'){delete b.dataset.sure;b.innerHTML='<i class="ic ic-lock"></i>Zurücksetzen'}},4000);return}
+ b.disabled=true;window.oxDB('pin_reset',{p:A.c,class_name:PIN.k,student:nm}).then(()=>{pinLoad();setTimeout(()=>{const m=$('pinmsg');if(m)m.textContent=`PIN von ${nm} zurückgesetzt.`},400)}).catch(()=>{b.disabled=false;const m=$('pinmsg');if(m)m.textContent='Zurücksetzen hat nicht geklappt – keine Verbindung?'})}
 /*<BT*/
 /* ---- Lernvideos ---- */
 function sciSeen(){try{return JSON.parse(localStorage.getItem('oxivo-sci')||'{}')}catch(e){return{}}}
