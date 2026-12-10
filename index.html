@@ -293,6 +293,50 @@ html[data-acc] .stc{border-top-color:var(--acc)}
 html[data-acc] .stc:hover{box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 18%,transparent)}
 @media(max-width:640px){.brand{gap:8px}.brand .brhome{margin-right:auto}.brand .rkhd,.brand .srbtn,.brand .hlang,.brand .menubtn{margin-left:0!important}.brand .menubtn{height:40px;padding:0 12px;gap:6px;font-size:15px}.brand .menubtn svg{width:18px;height:18px}}
 @media(max-width:390px){.brand b.brhome{font-size:22px;flex:none}.brand .menubtn{padding:0 10px}.brand>svg{width:36px;height:36px}}
+/* Live-Test: Layout-Fixes (10.12.) – globale .cur/.ck-Regeln neutralisieren, Tabelle kompakt */
+#lv .lvrfok .ck{display:inline-grid;place-items:center;flex-direction:initial;gap:0;width:22px;height:22px;min-height:0;padding:0;margin:0;border:1.5px solid currentColor;border-radius:5px;background:none;font-size:14px;cursor:inherit;flex:none}
+#lv .lvrfok:not(.on) .ck{color:transparent}
+#lv .lvtab tr.cur{display:table-row;padding:0;border-bottom:0;gap:0}
+#lv .lvtab{table-layout:fixed;border-collapse:collapse}
+#lv .lvtab thead th:first-child,#lv .lvtab tbody th{width:104px}
+#lv .lvtab td{padding:3px 4px}
+#lv .lvtab tbody th{padding:4px 8px;border-radius:6px 0 0 6px}
+#lv .lvtab thead th{text-align:left;padding:0 4px 6px;font-size:13px;line-height:1.2;vertical-align:bottom}
+#lv .lvtab input{min-width:0;width:100%}
+@media(max-width:699px){
+ #lv .lvg1>label:first-child{grid-column:1/-1}
+ #lv .lvtab thead th:first-child,#lv .lvtab tbody th{width:70px;font-size:13px;padding-left:6px;padding-right:4px}
+ #lv .lvtab td{padding:3px 2px}
+ #lv .lvtab input{padding-left:8px;padding-right:2px}
+ #lv .scr{overflow-x:visible}
+}
+@media screen and (max-width:640px){
+ .lvres .cs{flex-wrap:nowrap}
+ .lvres .cs span{min-width:0;font-size:10.5px;line-height:1.2;padding:7px 1px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center}
+}
+#lv .lvtab tbody tr{scroll-margin-bottom:96px}
+@media(max-width:899px){#lv .lvtab tbody tr{scroll-margin-top:310px}}
+/* Handy/Tablet: Uhr, dann Tabelle bzw. Runden-Zähler, Notizen ans Ende */
+@media(max-width:899px){
+ #lv .lv3{display:flex;flex-direction:column;gap:0}
+ #lv .lv3>.lv3a{display:contents}
+ #lv .lv3a>*{order:0}
+ #lv .lv3a>.lvclock{order:1}
+ #lv .lv3a>#lv-ss{order:2}
+ #lv .lv3>.lv3b{order:3}
+ #lv .lv3a>.hrlink,#lv .lv3a>#lv-btmsg{order:4}
+ #lv .lv3a>.lvmore:has(#lv-note){order:5}
+ #lv .lv3.ng .lv3b{padding-top:4px}
+}
+@media(max-width:560px){
+ #lv .lvtop{align-items:center}
+ #lv .lvtop b{font-size:18px;line-height:1.25}
+ #lv .lvtr{display:flex;gap:8px;align-items:center;flex:none}
+ #lv .lvabt{display:inline-flex;flex-direction:row;align-items:center;gap:4px;min-height:36px;padding:4px 10px;font-size:13px;white-space:nowrap}
+ #lv .lvabt .ic{margin:0}
+ #lv .lv3.ng .lvwalk .lvlap{min-height:120px!important;font-size:26px!important}
+}
+#lv [data-lvrun].lvdone{opacity:.55;cursor:default}
 #opsupd{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4000;display:flex;align-items:center;gap:10px;width:min(560px,calc(100vw - 24px));padding:12px 12px 12px 16px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:0 18px 40px rgb(0 0 0/.25);animation:opsup .4s cubic-bezier(.2,1.2,.4,1)}
 #opsupd span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}#opsupd b{font-size:15px}#opsupd small{font-size:13px;opacity:.75}
 #opsupd .main{background:var(--bg);color:var(--ink);border-color:var(--bg);white-space:nowrap}#opsupd .opsx{background:none;border:0;color:var(--bg);opacity:.75;padding:0 6px}
@@ -1358,9 +1402,9 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
  var SB='https://yjjuzhejwlxwkmsxrmav.supabase.co/rest/v1/rpc/',SBK='sb_publishable_uE0tUDzmugHzK5p8hp9EvQ_FsPGBkyD',DC='oxivo-dbc';
  window.oxDB=function(fn,body){var ac=new AbortController();var tm=setTimeout(function(){ac.abort()},8000);return fetch(SB+fn,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(body||{}),signal:ac.signal}).then(function(r){clearTimeout(tm);return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){}if(!r.ok){var er=new Error((j&&j.message)||('HTTP '+r.status));er.db=1;throw er}return j})})};
  function dbc(){try{return JSON.parse(localStorage.getItem(DC)||'{}')}catch(e){return {}}}function dbcSet(c,d){var m=dbc();var k=String(c).trim().toUpperCase();if(d)m[k]=d;else delete m[k];try{localStorage.setItem(DC,JSON.stringify(m))}catch(e){}}
- function ok(c){var k=String(c||'').trim().toUpperCase(),m=dbc()[k],d=new Date().toISOString().slice(0,10);if(m){if(m.off||m.valid_until<d)return null;return [0,m.label,m.valid_until,m.slug,(m.role==='all'||m.role==='admin')?undefined:m.role]}return ok0(c)}
+ function ok(c){var k=String(c||'').trim().toUpperCase(),m=dbc()[k],d=new Date().toISOString().slice(0,10);if(m){if(m.off||m.valid_until<d)return null;var ro=m.role;if((!ro||ro==='all')&&(m.class||/^klasse\b/i.test(m.label||'')))ro='stud';return [0,m.label,m.valid_until,m.slug,(ro==='all'||ro==='admin')?undefined:ro]}return ok0(c)}
  window.oxCheck=function(){var x=null;try{x=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!x||!x.c)return;var d=new Date().toISOString().slice(0,10);var cu=true;try{if(localStorage.getItem('oxivo-dbday')===d+x.c)cu=false}catch(e){}
-  window.oxDB('check_code',{p:x.c,count_use:cu}).then(function(r){try{localStorage.setItem('oxivo-dbday',d+x.c)}catch(e){}if(r){dbcSet(x.c,r)}else{dbcSet(x.c,{off:1});try{localStorage.removeItem(K)}catch(e){}if(NEED)location.reload()}}).catch(function(){})};
+  window.oxDB('check_code',{p:x.c,count_use:cu}).then(function(r){try{localStorage.setItem('oxivo-dbday',d+x.c)}catch(e){}if(r){dbcSet(x.c,r);try{var b0=window.oxBase;window.oxRole();if(window.oxBase!==b0&&window.oxApplyRole)window.oxApplyRole()}catch(e){}}else{dbcSet(x.c,{off:1});try{localStorage.removeItem(K)}catch(e){}if(NEED)location.reload()}}).catch(function(){})};
 
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-legal]');if(!b)return;var d=document.getElementById('lgbox');if(d){d.open=true;var t=document.getElementById(b.dataset.legal);(t||d).scrollIntoView({block:'start'})}});
  var GC='https://oxivo.goatcounter.com/count',SENT={};
@@ -2538,6 +2582,12 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  <div class="lkhero">${lkRing(pa,'bearbeitet')}<div><b>${M} von ${N} Karten sicher</b><small>${A?pm+' % deiner Antworten richtig':'Noch keine Karte beantwortet'}</small><div class="btns"><button class="main" data-ckt="">Gemischte Runde</button></div></div></div>
  <h4 class="lkh">Themen</h4>${SCIF.map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} Karten · ${m} sicher${a?'':' · neu'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
  <button class="lklink" data-sci>Zu den Lernvideos ›</button> <button class="lklink" data-gatex>Übung: Risiko-Check ›</button></div>`}
+
+
+
+
+
+
 
 
 
@@ -4618,10 +4668,10 @@ function lvP3(){lvSetup();const id=LV.id,c=LVC[id],k=LV.k;let pre='';
  if(id==='pwc'){const tg=lvTarget();pre=`<p class="lvtarget">Ziel-HF <b>${tg||'–'} /min</b> · Kadenz 60 U/min</p><details class="lvmore"><summary>Einstellungen · Start ${LV.pw0||50} W, +${LV.pwd||25} W</summary><div class="grid lvgrid"><label>Start (W)<input id="lv-pw0" type="number" value="${LV.pw0||50}"></label><label>Erhöhung (W)<input id="lv-pwd" type="number" value="${LV.pwd||25}"></label></div></details>`}
  if(id==='conconi')pre=`<details class="lvmore"><summary>Einstellungen · Start ${LV.cv0||(LV.ort==='bahn'?12:8)} km/h</summary><div class="grid lvgrid"><label>Starttempo (km/h)<input id="lv-cv0" type="number" step="0.5" value="${LV.cv0||(LV.ort==='bahn'?12:8)}"></label></div></details>`;
  if(id==='laktat')pre=`<details class="lvmore"><summary>Einstellungen · Start ${LV.lx0||(LV.unit==='W'?100:8)} ${LV.unit}, +${LV.lxd||(LV.unit==='W'?50:2)} ${LV.unit}</summary><div class="grid lvgrid"><label>Start (${LV.unit})<input id="lv-lx0" type="number" step="any" value="${LV.lx0||(LV.unit==='W'?100:8)}"></label><label>Erhöhung (${LV.unit})<input id="lv-lxd" type="number" step="any" value="${LV.lxd||(LV.unit==='W'?50:2)}"></label></div></details>`;
- const grid=c.rows?`<div class="scr"><table class="lvtab"><thead><tr><th></th>${c.cols.map(([,h,u])=>`<th>${id==='laktat'&&h==='Last'?LV.unit:h}${u&&!(id==='laktat'&&h==='Last')?` <small>${u}</small>`:''}</th>`).join('')}</tr></thead><tbody>${LV.rows.map((r,i)=>`<tr id="lv-r${i}"><th>${c.lab(i)}<small id="lv-rt${i}"></small></th>${c.cols.map(([n])=>`<td><input data-lr="${i}" data-lc="${n}" type="number" inputmode="decimal" step="any" value="${lvE(r[n]||'')}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+ const grid=c.rows?`<div class="scr"><table class="lvtab"><thead><tr><th></th>${c.cols.map(([,h,u])=>`<th>${id==='laktat'&&h==='Last'?LV.unit:h}${u&&u!==h&&!(id==='laktat'&&h==='Last')?` <small>${u}</small>`:''}</th>`).join('')}</tr></thead><tbody>${LV.rows.map((r,i)=>`<tr id="lv-r${i}"><th>${c.lab(i)}<small id="lv-rt${i}"></small></th>${c.cols.map(([n])=>`<td><input data-lr="${i}" data-lc="${n}" type="number" inputmode="decimal" step="any" value="${lvE(r[n]||'')}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
  const ub=id==='ukk'&&LV.ort==='band';const walk=ub?`<div class="lvwalk"><button class="main lvlap" data-lvukk="1">2,00 km erreicht – Stopp</button><div><b>Laufband</b><small>Steigung 0–1 % · Tempo frei</small></div></div><p class="lvsay" id="lv-say">«Gehen Sie 2 km so schnell wie möglich – Tempo selbst einstellen, nicht rennen, Haltegriffe nicht benutzen.» Los!</p>`:id==='ukk'||id==='cooper'?`<div class="lvwalk"><button class="main lvlap" data-lvlap="1">Runde +1</button><div><b id="lv-laps">${LV.laps}</b><small>Runden · <span id="lv-dist">${LV.laps*400}</span> m${id==='ukk'?' von 2000 m':''}</small></div><button data-lvlap="-1">−1</button></div><p class="lvsay" id="lv-say">${id==='ukk'?'«Gehen Sie 2 km so schnell wie möglich in gleichmässigem Tempo – nicht rennen.» Los!':'«Laufen Sie 12 Minuten so weit wie möglich. Teilen Sie das Tempo gut ein.» Los!'}</p>`:id==='gehtest'?`<div class="lvwalk"><button class="main lvlap" data-lvlap="1">Runde +1</button><div><b id="lv-laps">${LV.laps}</b><small>Runden · <span id="lv-dist">${LV.laps*60}</span> m</small></div><button data-lvlap="-1">−1</button></div><p class="lvsay" id="lv-say">«Gehen Sie 6 Minuten so weit wie möglich hin und her – nicht rennen.» Los!</p>`:'';
  return `<div class="lv3${grid?'':' ng'}"><div class="lv3a">${c.hint?`<details class="lvmore lvhintd"><summary>Ablauf</summary><p class="read lvhint">${c.hint}</p></details>`:''}${pre}
- <div class="lvclock"><div><small id="lv-stg">${id==='gehtest'||id==='cooper'?'Restzeit':id==='ukk'?'Gehzeit':'Bereit'}</small><b id="lv-time">${id==='gehtest'?'6:00':id==='cooper'?'12:00':'0:00'}</b><span id="lv-next"></span></div><div class="lvprog" id="lv-prog" aria-hidden="true"></div><div class="lvctl"><button class="main" data-lvrun><i class="ic ic-play"></i><span>Start</span></button>${!LVW(id)?'<button data-lvnext>Nächste Stufe</button>':''}<button data-lvsnd aria-pressed="${LV.snd}"><i class="ic ${LV.snd?'ic-bell':'ic-belloff'}"></i>Ton</button><button data-btc class="btc"><i class="ic ic-bt"></i><span>Puls verbinden</span></button></div><button class="lvhr" id="lv-hr" data-bthr hidden title="Aktuelle HF in die laufende Zeile übernehmen"><small>HF live · antippen = übernehmen</small><b>–</b></button></div><button class="hrlink" data-hrhelp>Puls: Was kann ich verbinden?</button><p class="note" id="lv-btmsg" aria-live="polite"></p>
+ <div class="lvclock"><div><small id="lv-stg">${id==='gehtest'||id==='cooper'?'Restzeit':id==='ukk'?'Gehzeit':'Bereit'}</small><b id="lv-time">${id==='gehtest'?'6:00':id==='cooper'?'12:00':'0:00'}</b><span id="lv-next"></span></div><div class="lvprog" id="lv-prog" aria-hidden="true"></div><div class="lvctl"><button class="main" data-lvrun><i class="ic ic-play"></i><span>Start</span></button>${!LVW(id)?`<button data-lvnext>${id==='astrand'?'Nächste Minute':'Nächste Stufe'}</button>`:''}<button data-lvsnd aria-pressed="${LV.snd}"><i class="ic ${LV.snd?'ic-bell':'ic-belloff'}"></i>Ton</button><button data-btc class="btc"><i class="ic ic-bt"></i><span>Puls verbinden</span></button></div><button class="lvhr" id="lv-hr" data-bthr hidden title="Aktuelle HF in die laufende Zeile übernehmen"><small>HF live · antippen = übernehmen</small><b>–</b></button></div><button class="hrlink" data-hrhelp>Puls: Was kann ich verbinden?</button><p class="note" id="lv-btmsg" aria-live="polite"></p>
  ${grid?walk:''}<p class="lvss" id="lv-ss" aria-live="polite" hidden></p>
  <details class="lvmore"><summary>Notizen der Testleitung</summary><textarea id="lv-note" rows="2" maxlength="600" placeholder="z. B. Tagesform, Abbruchgrund, Beobachtungen">${lvE(LV.note||'')}</textarea></details></div><div class="lv3b">${grid||walk}</div></div>
  <div class="btns lvnav"><button data-lvgo="1">Zurück</button><button class="main" data-lvgo="3">Beenden → Ergebnis</button></div>`}
@@ -4663,7 +4713,7 @@ function lvHF(){const ss=$('lv-ss');if(!ss||!LV.rows)return;const id=LV.id,ins=[
  if(id==='pwc'){const tg=lvTarget();const i=h.findIndex(v=>Number.isFinite(v)&&tg&&v>=tg);if(i>=0){msg=`✓ Ziel-HF ${tg} /min in ${LVC.pwc.lab(i)} erreicht – Test beenden und auswerten.`;cls='ok'}}
  ss.hidden=!msg;ss.className='lvss '+cls;ss.textContent=msg}
 document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('#lv [data-lc="hf"]'))lvHF()});
-function lvRunBtn(){const b=document.querySelector('[data-lvrun]');if(!b)return;b.querySelector('span').textContent=LV.run?'Pause':(LV.t>0?'Weiter':'Start');b.querySelector('.ic').className='ic '+(LV.run?'ic-pause':'ic-play')}
+function lvRunBtn(){const b=document.querySelector('[data-lvrun]');if(!b)return;const end=!LV.run&&(((LV.id==='cooper'||LV.id==='gehtest')&&LV.t>=LVC[LV.id].sec)||(LV.id==='ukk'&&LV.ort!=='band'&&LV.laps>=5&&LV.t>0));b.disabled=end;b.classList.toggle('lvdone',end);b.querySelector('span').textContent=end?'Test beendet':LV.run?'Pause':(LV.t>0?'Weiter':'Start');b.querySelector('.ic').className='ic '+(end?'ic-stop':LV.run?'ic-pause':'ic-play')}
 function lvEndForm(){if($('lv-end'))return;const w=document.querySelector('.lvwalk');if(!w)return;if(LV.id==='ukk'){w.insertAdjacentHTML('afterend',`<div class="grid lvgrid" id="lv-end"><label>Gehzeit Minuten<input id="lv-umin" type="number" inputmode="numeric" value="${lvE(LV.umin||'')}"></label><label>Gehzeit Sekunden<input id="lv-usec" type="number" inputmode="numeric" value="${lvE(LV.usec||'')}"></label><label>HF im Ziel (/min)<input id="lv-ghf" type="number" inputmode="numeric" value="${lvE(LV.ghf||'')}"></label><label>Borg 6–20<input id="lv-bo1" type="number" step="any" value="${lvE(LV.bo1||'')}"></label></div>`);return}if(LV.id==='cooper'){w.insertAdjacentHTML('afterend',`<div class="grid lvgrid" id="lv-end"><label>Restmeter nach der letzten vollen Runde (m)<input id="lv-rest" type="number" inputmode="numeric" value="${lvE(LV.rest||'')}"></label><label>HF am Ende (/min)<input id="lv-ghf" type="number" inputmode="numeric" value="${lvE(LV.ghf||'')}"></label><label>Borg 6–20<input id="lv-bo1" type="number" step="any" value="${lvE(LV.bo1||'')}"></label></div>`);return}w.insertAdjacentHTML('afterend',`<div class="grid lvgrid" id="lv-end"><label>Restmeter nach der letzten Wende (m)<input id="lv-rest" type="number" inputmode="numeric" value="${lvE(LV.rest||'')}"></label><label>HF am Ende (/min)<input id="lv-ghf" type="number" inputmode="numeric" value="${lvE(LV.ghf||'')}"></label><label>Borg CR10 Atemnot nach<input id="lv-cr1" type="number" step="any" value="${lvE(LV.cr1||'')}"></label><label>Borg CR10 Müdigkeit nach<input id="lv-fa1" type="number" step="any" value="${lvE(LV.fa1||'')}"></label></div>`)}
 function lvGrab3(){const o=$('lv');o.querySelectorAll('[data-lr]').forEach(e=>{LV.rows[+e.dataset.lr][e.dataset.lc]=e.value.trim()});['aw','pw0','pwd','cv0','lx0','lxd','rest','ghf','cr1','fa1','note','umin','usec','bo1'].forEach(n=>{const e=$('lv-'+n);if(e)LV[n]=e.value.trim()})}
 /* ---- Übertragen in den Test und Ergebnis ---- */
@@ -5129,7 +5179,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-live
  if(d.lvnext!=null){const ends=lvStageEnds();const si=Math.max(0,LV.stage);if(si<ends.length-1){LV.t=ends[si];LV.last=performance.now()}return}
  if(d.lvsnd!=null){LV.snd=!LV.snd;b.setAttribute('aria-pressed',LV.snd);b.querySelector('.ic').className='ic '+(LV.snd?'ic-bell':'ic-belloff');return}
  if(d.lvukk){if(LV.id==='ukk'&&LV.t>0){LV.laps=5;LV.run=true;lvUpd()}return}
- if(d.lvlap){if(LVW(LV.id)){LV.laps=Math.max(0,LV.laps+ +d.lvlap);$('lv-laps').textContent=LV.laps;$('lv-dist').textContent=LV.laps*(LV.id==='gehtest'?60:400);if(+d.lvlap>0&&navigator.vibrate)navigator.vibrate(30)}return}
+ if(d.lvlap){if(LVW(LV.id)){LV.laps=Math.max(0,LV.laps+ +d.lvlap);$('lv-laps').textContent=LV.laps;$('lv-dist').textContent=LV.laps*(LV.id==='gehtest'?60:400);if(+d.lvlap>0&&navigator.vibrate)navigator.vibrate(30);lvRunBtn()}return}
  if(d.lvab!=null){const r=prompt('Grund für den Abbruch (z. B. Brustschmerz, Schwindel, Ausbelastung):',LV.abort||'');if(r==null)return;LV.abort=r.trim()||'ohne Angabe';LV.run=false;lvRunBtn();lvGrab3();LV.step=3;lvRender();return}
  if(e.target.closest('[data-lvres]')){const dr=lvDraft();if(dr){Object.assign(LV,dr);LV.run=false;localStorage.removeItem('lv-draft');lvRender()}return}
  if(e.target.closest('[data-lvdisc]')){localStorage.removeItem('lv-draft');lvRender();return}
