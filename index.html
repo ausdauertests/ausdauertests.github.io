@@ -349,6 +349,8 @@ html[data-acc] .stc:hover{box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 18%
  #prof .pra{text-align:right}
  #prof .pra button{padding:5px 8px;font-size:13px;min-height:34px;margin-left:4px}
 }
+/* Neuer Kunde / Kunde bearbeiten: am Handy Felder paarweise, keine Lücke */
+#prof .prsd .grid>label:not(.w){grid-column:auto}
 #opsupd{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4000;display:flex;align-items:center;gap:10px;width:min(560px,calc(100vw - 24px));padding:12px 12px 12px 16px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:0 18px 40px rgb(0 0 0/.25);animation:opsup .4s cubic-bezier(.2,1.2,.4,1)}
 #opsupd span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}#opsupd b{font-size:15px}#opsupd small{font-size:13px;opacity:.75}
 #opsupd .main{background:var(--bg);color:var(--ink);border-color:var(--bg);white-space:nowrap}#opsupd .opsx{background:none;border:0;color:var(--bg);opacity:.75;padding:0 6px}
@@ -2594,6 +2596,7 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  <div class="lkhero">${lkRing(pa,'bearbeitet')}<div><b>${M} von ${N} Karten sicher</b><small>${A?pm+' % deiner Antworten richtig':'Noch keine Karte beantwortet'}</small><div class="btns"><button class="main" data-ckt="">Gemischte Runde</button></div></div></div>
  <h4 class="lkh">Themen</h4>${SCIF.map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} Karten · ${m} sicher${a?'':' · neu'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
  <button class="lklink" data-sci>Zu den Lernvideos ›</button> <button class="lklink" data-gatex>Übung: Risiko-Check ›</button></div>`}
+
 
 
 
