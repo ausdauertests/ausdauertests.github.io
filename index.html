@@ -4795,14 +4795,16 @@ function pField(lab,D,m){const l=pN(lab),S=D.S,TP=D.TP;
  if(hasU&&bs<1){best=ure.test(String(S.big))?S.big:'';bs=2}
  if(best&&(bs>=2||hasU)){best=String(best);if(ure){const x=best.match(ure);if(x)return x[1]+' '+um[1]}return best}
  return ''}
-async function brStamp(doc,D0,FB){const b=BR(),on=(b.name||b.logo)&&!b.off;if(!on||!D0||!D0.logo)return;const {rgb}=PDFLib,pages=doc.getPages(),H=pages[0].getHeight();let img=null;
+async function brStamp(doc,D0,FB,FR){const b=BR(),on=(b.name||b.logo)&&!b.off;if(!on||!D0||!D0.logo)return;const {rgb}=PDFLib,pages=doc.getPages(),H=pages[0].getHeight();let img=null;
  if(b.logo){const u=await new Promise(ok=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width||300,im.height||100)),c=document.createElement('canvas');c.width=Math.round((im.width||300)*k*2);c.height=Math.round((im.height||100)*k*2);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(logoTrim(c).c.toDataURL('image/png'))};im.onerror=()=>ok(b.logo);im.src=b.logo});try{if(u)img=await doc.embedPng(u)}catch(e){}}
  const nm=pAnsi(b.name||'');D0.logo.forEach(L=>{const p=pages[L.p];if(!p)return;const ar=img?img.width/img.height:4,hh=ar<1.5?27:ar<3?25:23,top=39-hh,right=553.5;let x=right;
   if(img){let h2=hh,w2=img.width*h2/img.height;if(w2>150){w2=150;h2=w2*img.height/img.width}p.drawImage(img,{x:right-w2,y:H-top-hh+(hh-h2)/2,width:w2,height:h2});x=right-w2-8}
-  if(nm){const lim=x-Math.max(L.x0||380,300);let sz=img?9:10;while(sz>6.5&&FB.widthOfTextAtSize(nm,sz)>lim)sz-=.5;if(FB.widthOfTextAtSize(nm,sz)<=lim){const w=FB.widthOfTextAtSize(nm,sz);p.drawText(nm,{x:x-w,y:H-top-(img?hh/2+sz*.35:17),size:sz,font:FB,color:rgb(.08,.08,.08)})}}})}
+  if(nm){if(img){let ln=pAnsi(b.line||''),sz=7.5;const xe=(String(D0.f||'').indexOf('_EN')>0?534.4:504.5)-14,xs=225,sep=' · ';const wd=()=>FB.widthOfTextAtSize(nm,sz)+(ln&&FR?FR.widthOfTextAtSize(sep+ln,sz):0);
+    while(sz>6.5&&wd()>xe-xs)sz-=.5;if(wd()>xe-xs)ln='';if(wd()<=xe-xs){const x0=xe-wd(),yb=H-806.9,c=rgb(.33,.33,.33);p.drawText(nm,{x:x0,y:yb,size:sz,font:FB,color:c});if(ln&&FR)p.drawText(sep+ln,{x:x0+FB.widthOfTextAtSize(nm,sz),y:yb,size:sz,font:FR,color:c})}}
+   else{let sz=10;const lim=right-Math.max(L.x0||380,300);while(sz>6.5&&FB.widthOfTextAtSize(nm,sz)>lim)sz-=.5;const w=FB.widthOfTextAtSize(nm,sz);p.drawText(nm,{x:right-w,y:H-top-17,size:sz,font:FB,color:rgb(.08,.08,.08)})}}})}
 async function brPDF(id,blob){const b=BR();if(!((b.name||b.logo)&&!b.off))return blob;try{await needPL();if(!PMAP)PMAP=await fetch('media/protomap.json').then(r=>r.json());const en=document.documentElement.lang.startsWith('en'),D0=PMAP[(en?'en_':'de_')+id];if(!D0)return blob;
- const {PDFDocument,StandardFonts}=PDFLib;const doc=await PDFDocument.load(await blob.arrayBuffer());let FB;try{await needFK();doc.registerFontkit(window.fontkit);FB=await doc.embedFont(await fetch('media/DMSans-700.ttf').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),{subset:true})}catch(e){FB=await doc.embedFont(StandardFonts.HelveticaBold)}
- await brStamp(doc,D0,FB);return new Blob([await doc.save()],{type:'application/pdf'})}catch(e){return blob}}
+ const {PDFDocument,StandardFonts}=PDFLib;const doc=await PDFDocument.load(await blob.arrayBuffer());let FB,FR;try{await needFK();doc.registerFontkit(window.fontkit);const [b4,b7]=await Promise.all([400,700].map(w=>fetch('media/DMSans-'+w+'.ttf').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})));FR=await doc.embedFont(b4,{subset:true});FB=await doc.embedFont(b7,{subset:true})}catch(e){FB=await doc.embedFont(StandardFonts.HelveticaBold);FR=await doc.embedFont(StandardFonts.Helvetica)}
+ await brStamp(doc,D0,FB,FR);return new Blob([await doc.save()],{type:'application/pdf'})}catch(e){return blob}}
 async function protoPDF(m){await needPL();if(!PMAP)PMAP=await fetch('media/protomap.json').then(r=>r.json());
  const en=document.documentElement.lang.startsWith('en'),D0=PMAP[(en?'en_':'de_')+m.t];if(!D0)throw new Error('map');
  const {PDFDocument,StandardFonts,rgb}=PDFLib;const bytes=await fetch('media/'+D0.f).then(r=>r.arrayBuffer());const doc=await PDFDocument.load(bytes);let F,FB;try{await needFK();doc.registerFontkit(window.fontkit);const [b4,b7]=await Promise.all([400,700].map(w=>fetch('media/DMSans-'+w+'.ttf').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})));F=await doc.embedFont(b4,{subset:true});FB=await doc.embedFont(b7,{subset:true})}catch(e){F=await doc.embedFont(StandardFonts.Helvetica);FB=await doc.embedFont(StandardFonts.HelveticaBold)}
@@ -4834,7 +4836,7 @@ async function protoPDF(m){await needPL();if(!PMAP)PMAP=await fetch('media/proto
  if((!S.tr||!S.tr.length)&&D0.tables.length){const t=D0.tables[0],hc=t.cols.findIndex(c=>/^(hf|hr)/i.test(c.h)),lc=t.cols.findIndex(c=>/^(last|load)/i.test(c.h)),ld=(S.ins.find(x=>/^(Last|Load)/i.test(x[0]))||[])[1];
   t.rows.forEach(r=>{if(!/^\d+$/.test(r.t))return;const h=(S.ins.find(x=>new RegExp('^(HF|HR) (Minute|minute|min) ?'+r.t+'\\b').test(x[0]))||[])[1];if(h){if(hc>0)put(t.p,t.cols[hc].x0+5,r.y,t.cols[hc].x1-t.cols[hc].x0-8,h,9.5,FB);if(lc>0&&ld)put(t.p,t.cols[lc].x0+5,r.y,t.cols[lc].x1-t.cols[lc].x0-8,ld,9.5,FB)}})}
  // Logo / Studio
- await brStamp(doc,D0,FB);
+ await brStamp(doc,D0,FB,F);
  const out=await doc.save();return new Blob([out],{type:'application/pdf'})}
 async function protoOpen(m,btn){const o=btn&&btn.innerHTML;if(btn){btn.disabled=true;btn.textContent='PDF wird erstellt …'}
  try{const bl=await protoPDF(m),u=URL.createObjectURL(bl),fn='Protokoll_'+m.snap.title.replace(/[^A-Za-zÄÖÜäöüÅå0-9]+/g,'-')+'_'+(m.p||'Person').replace(/[^A-Za-zÄÖÜäöü0-9]+/g,'-')+'.pdf';
