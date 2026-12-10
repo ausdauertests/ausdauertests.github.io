@@ -214,6 +214,25 @@ html[data-role=coach] [data-bt]{display:none!important}
 .adtmm button,.adtmb button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}.adtmb{display:flex;flex-wrap:wrap;gap:6px}.adtmb .dng,.adtmm button{color:var(--bad)}
 .tmmem span{display:inline-flex;align-items:center;gap:2px}.tmmem .tmkick{min-height:0!important;height:auto;line-height:1;width:auto;font-size:16px}
 .adtmm button,.adtmb button{min-height:0!important;line-height:1.3}
+.srbtn{display:inline-flex;align-items:center;gap:6px;height:36px;min-height:36px;padding:0 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;font:inherit;font-size:13.5px;cursor:pointer;margin-right:6px}
+.srbtn span,.srbtn kbd{display:none}.srbtn kbd{font:inherit;font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+@media(min-width:900px){.srbtn{padding:0 12px;min-width:220px;justify-content:flex-start;color:var(--sub)}.srbtn span{display:inline;flex:1;text-align:left}.srbtn kbd{display:inline}}
+#srov{position:fixed;inset:0;z-index:9650;background:rgb(0 0 0/.45);display:flex;justify-content:center;align-items:flex-start;padding:0}
+.srbox{background:var(--bg);width:100%;height:100%;display:flex;flex-direction:column;animation:btin .2s both}
+@media(min-width:900px){#srov{padding-top:10vh}.srbox{width:min(720px,92vw);height:auto;max-height:78vh;border-radius:18px;box-shadow:0 30px 80px rgb(0 0 0/.4);overflow:hidden}}
+.srbar{display:flex;gap:10px;align-items:center;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));border-bottom:1px solid var(--line);color:var(--sub)}
+.srbar input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:18px;outline:none;padding:6px 0}
+.srx2{border:0;background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;min-height:0;padding:6px}
+.srres{overflow:auto;padding:4px 14px 24px;flex:1}.srres .lkh em{font-style:normal;color:var(--sub);font-weight:500;margin-left:4px}
+.srrow{display:flex;gap:11px;align-items:center;width:100%;text-align:left;border:0;border-radius:12px;background:none;color:var(--ink);padding:9px 8px;font:inherit;cursor:pointer}
+.srrow:hover,.srrow.sel{background:var(--card)}.srrow>span:nth-child(2){flex:1;min-width:0}.srrow b{display:block;font-size:15px;font-weight:600}.srrow small{display:block;color:var(--sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srrow mark{background:color-mix(in srgb,#f59f00 35%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.srrow .srx{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:var(--ink);background:var(--card);border-radius:10px;padding:8px 10px;white-space:normal}.srrow.open{background:var(--card)}
+.sric{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--card);border:1px solid var(--line)}.sric svg{width:18px;height:18px}
+.srmore{border:0;background:none;color:#7048e8;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;padding:4px 8px;min-height:0}
+.srchips{display:flex;flex-wrap:wrap;gap:6px}.srchips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:0}
+.srrow .srx[hidden]{display:none}
+.srbar input,.srbar input:focus{border:0!important;box-shadow:none!important;outline:none;height:auto;min-height:0;padding:6px 0;background:none}
 /*<BT*/</style>
 <title>Oxivo – Endurance test app: Åstrand, Conconi, Cooper, PWC, lactate</title>
 <link rel="preload" href="dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -2472,6 +2491,11 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
+
+
+
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Flashcards',d:'Questions from all topics',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -2846,9 +2870,10 @@ const NEWS=[
  {id:'n261210s4',d:'2026-12-10',r:['stud'],go:'rk',ic:'badge',t:['Neue Abzeichen und flüssigere Aufstiege','New badges and smoother rank-ups'],x:['Neu: Duellant/in und Nomogramm-König/in. Deine Abzeichen sehen andere jetzt auf deiner Spielerkarte. Die Aufstiegs-Animation läuft flüssiger.','New: Duelist and Nomogram King/Queen. Others now see your badges on your player card. The rank-up animation runs more smoothly.']},
  {id:'n261210d1',d:'2026-12-10',r:['doz','admin'],go:'bt',ic:'beamer',t:['Battles für Dozierende','Battles for teachers'],x:['Im Battle-Menü unter «Für Dozierende»: Klassen-Übersicht (wer spielt, welche Spiele laufen schlecht), Turnier am Beamer mit Live-Rangliste, Battle-Auftrag mit Frist. Du kannst Lernende auch selbst herausfordern.','In the battle menu under "For teachers": class overview (who plays, which games go badly), projector tournament with live ranking, battle task with due date. You can also challenge learners yourself.']},
  {id:'n261210d2',d:'2026-12-10',r:['doz','admin'],go:'chat',ic:'chat',t:['Messages','Messages'],x:['Menü → Mein Bereich → Nachrichten: an die Klasse, an einzelne Lernende und an Kolleg/innen. Mit Fotos und PDF, Gelesen-Status («gelesen 12/18»), Anpinnen und Löschen.','Menu → My area → Messages: to the class, to single learners and to colleagues. With photos and PDFs, read status ("read 12/18"), pinning and deleting.']},
+ {id:'n261210s5',d:'2026-12-10',r:['stud','doz','coach','admin'],go:'srch',ic:'srch',t:['Search','Search'],x:['Tap “Search” at the top (Ctrl K on PC): find tests, test procedures, terms, flashcards, knowledge and features in one place – with the answer right in the list.','Tap “Search” at the top (Ctrl K on PC): find tests, test procedures, terms, flashcards, knowledge and features in one place – with the answer right in the list.']},
  {id:'n261210c2',d:'2026-12-10',r:['coach'],go:'team',ic:'chat',t:['Trainer-Teams','Trainer teams'],x:['Menü → Mein Bereich → Mein Team: Team erstellen und Kolleg/innen mit Code oder QR einladen. Im Team habt ihr einen Team-Chat, schreibt euch direkt und gebt Kund/innen samt Messungen weiter (z. B. für Vertretungen). Dozierende siehst du nicht mehr.','Menu → My area → My team: create a team and invite colleagues by code or QR. Your team gets a team chat, direct messages and can pass on clients with all measurements (e.g. for cover). Teachers are no longer listed.']},
  {id:'n261210a1',d:'2026-12-10',r:['admin'],go:'',ic:'chart',t:['Aktivität und Chat an alle','Activity and message to all'],x:['Verwaltung → «Aktivität»: wer war wann online (erster und letzter Zugriff). Im Kanal «An alle» erreichst du alle Geräte mit Push.','Admin → "Activity": who was online when (first and last access). The "To all" channel reaches every device by push.']}];
-const NWI={vs:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4"/>',beamer:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',badge:'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+const NWI={srch:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',vs:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4"/>',beamer:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',badge:'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
 function nwEN(){return (document.documentElement.lang||'').startsWith('en')}
 function nwRole(){const A=window.oxAcc&&window.oxAcc();if(!A)return null;return A.s==='all'?'doz':A.s}
 function nwFor(all){const r=nwRole();if(!r)return[];return NEWS.filter(n=>r==='admin'?true:n.r.includes(r)).filter(n=>all||!nwSeen().includes(n.id))}
@@ -2867,7 +2892,7 @@ setTimeout(nwAuto,3500);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nwx],[data-nwgo],[data-news]');if(!b)return;const d=b.dataset;
  if(d.news!=null){const x=document.querySelector('[data-mclose]');if(x)x.click();nwShow(true);return}
  if(d.nwx!=null){nwClose();return}
- if(d.nwgo){nwClose();if(d.nwgo==='bt')btHome();else if(d.nwgo==='chat')chOpen();else if(d.nwgo==='rk'&&typeof rkPop==='function')rkPop();else if(d.nwgo==='team')tmOpen();return}});
+ if(d.nwgo){nwClose();if(d.nwgo==='bt')btHome();else if(d.nwgo==='chat')chOpen();else if(d.nwgo==='rk'&&typeof rkPop==='function')rkPop();else if(d.nwgo==='team')tmOpen();else if(d.nwgo==='srch'&&typeof srOpen==='function')srOpen();return}});
 /* Admin: alles sehen */
 function admFlag(){const A=window.oxAcc&&window.oxAcc();document.documentElement.classList.toggle('adm',!!(A&&A.s==='admin'))}
 admFlag();setInterval(admFlag,3000);addEventListener('hashchange',admFlag);
@@ -2924,6 +2949,50 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tmkick],[d
  if(d.tmkick){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=b.classList.contains('tmkick')?'?':'Really?';return}tmCall('team_kick',{id:d.tmt,h:d.tmkick}).then(re);return}
  if(d.tmrenew){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Old code stops working – confirm';return}tmCall('team_renew',{id:d.tmrenew}).then(re);return}
  if(d.tmdel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Delete team and chat for good?';return}tmCall('team_delete',{id:d.tmdel}).then(re);return}});
+
+/* ---------- Suche ---------- */
+const srN=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss').replace(/[₂]/g,'2');
+function srRole(){const A=window.oxAcc&&window.oxAcc(),r=document.documentElement.dataset.role||'';return{r,s:A?A.s:'',adm:!!(A&&A.s==='admin')}}
+const SRI={test:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',step:'<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>',term:'<path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h4"/>',card:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>',video:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',person:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.6-6 7-6s6.2 2.5 7 6"/>',vs:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6"/>',shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/>'};
+let SRX=null;
+function srIndex(){const R=srRole(),I=[],tea=['doz','admin'].includes(R.s),coach=R.r==='coach'||R.s==='coach';
+ Object.keys(T).forEach(id=>{const x=T[id];I.push({g:'Tests',ic:'test',t:x.title,s:(x.chips||[]).join(' · '),k:(x.what||'')+' '+(x.how||''),go:()=>{srClose();location.hash='#'+id;scrollTo({top:0,behavior:'smooth'})}})});
+ Object.keys(TGUIDE).forEach(id=>(TGUIDE[id].st||[]).forEach((st,i)=>I.push({g:'Test procedure',ic:'step',t:st[0],s:TGUIDE[id].t+' · Step '+(i+1),k:st[1],x:st[1],go:()=>{srClose();location.hash='#'+id}})));
+ Object.keys(G).forEach(k=>{if(k==='Help')return;I.push({g:'Glossary',ic:'term',t:k,s:String(G[k]).replace(/<[^>]+>/g,'').slice(0,90),k:String(G[k]).replace(/<[^>]+>/g,''),x:String(G[k]).replace(/<[^>]+>/g,'')})});
+ try{sciNames()}catch(e){}SCI.forEach(x=>I.push({g:'Knowledge',ic:'video',t:x.t,s:'Video with explanation',k:x.s,go:()=>{srClose();const f=sciFold(x.id);sciOpen(f?f.id:'');setTimeout(()=>sciPlay(x.id),60)}}));
+ Object.keys(QUIZ).concat(Object.keys(QUIZ2||{})).forEach(id=>((QUIZ[id]||[]).concat((QUIZ2||{})[id]||[])).forEach(q=>I.push({g:'Flashcards',ic:'card',t:q[0],s:(TNAME[id]||'')+' · Show answer',k:q[1].join(' '),x:'Answer: '+q[1][q[2]]+(q[3]?'. '+q[3]:'')})));
+ if(!coach&&typeof BTG!=='undefined')BTG.forEach(x=>I.push({g:'Battle',ic:'vs',t:'Battle: '+x.n,s:x.d,k:'spiel duell gegner',go:()=>{srClose();btHome();setTimeout(()=>btPick(x.id),80)}}));
+ Object.keys(SIT||{}).forEach(k=>{const X=SIT[k];if(!X||!X.l||k==='none')return;I.push({g:'May I test?',ic:'shield',t:X.l,s:'Check situation',k:typeof X.w==='string'?X.w:Object.values(X.w||{}).join(' '),x:typeof X.w==='string'?X.w:'Depends on the test – check under “Can I test?” in the test.'})});
+ document.querySelectorAll('#mdrawer .mdb,#mdrawer details>summary').forEach(b=>{const t=(b.textContent||'').replace(/\s+/g,' ').trim();if(!t||t.length>40)return;let el=b,ok=true;while(el&&el.id!=='mdrawer'){if(el.hidden||getComputedStyle(el).display==='none'){ok=false;break}el=el.parentElement}if(!ok)return;I.push({g:'Menu',ic:'menu',t,s:'Open in menu',k:'',go:()=>{srClose();if(b.tagName==='SUMMARY'){const m=$('menubtn');if(m&&m.getAttribute('aria-expanded')!=='true')m.click();setTimeout(()=>{b.parentElement.open=true;b.scrollIntoView({block:'start'})},250)}else b.click()}})});
+ if(coach||tea||R.adm){const P={};kdAll().forEach(c=>{P[c.n.trim().toLowerCase()]={n:c.n.trim(),m:0}});msAll().forEach(m=>{const n=(m.p||'').trim();if(!n)return;const k=n.toLowerCase();P[k]=P[k]||{n,m:0};P[k].m++;P[k].last=m});Object.values(P).forEach(p=>I.push({g:'Clients',ic:'person',t:p.n,s:p.m?p.m+' Measurement'+(p.m===1?'':'en')+(p.last&&T[p.last.t]?' · last '+T[p.last.t].title:''):'Client profile',k:'',go:()=>{srClose();profOpen(p.n)}}))}
+ I.forEach(x=>{x.nt=srN(x.t);x.ns=srN(x.s+' '+(x.k||''))});return I}
+function srFind(q){const w=srN(q).split(/\s+/).filter(Boolean);if(!w.length)return[];const I=SRX||(SRX=srIndex());const R=[];
+ I.forEach(x=>{let sc=0;for(const t of w){if(x.nt.startsWith(t))sc+=6;else if(x.nt.includes(t))sc+=4;else if(x.ns.includes(t))sc+=1;else return}if(srN(q)===x.nt)sc+=10;R.push([sc,x])});
+ return R.sort((a,b)=>b[0]-a[0]).map(r=>r[1])}
+const SRG=['Menu','Tests','Clients','Glossary','Test procedure','Knowledge','May I test?','Battle','Flashcards'];
+function srHi(t,q){let h=esc(t);srN(q).split(/\s+/).filter(x=>x.length>1).forEach(w=>{const n=srN(t),i=n.indexOf(w);if(i>=0&&n.length===t.length){h=esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+w.length))+'</mark>'+esc(t.slice(i+w.length))}});return h}
+let SRLST=[],SRS=0;
+function srRender(){const q=$('srq').value,el=$('srr');if(!el)return;
+ if(!q.trim()){let rec=[];try{rec=JSON.parse(localStorage.getItem('oxivo-srrec')||'[]')}catch(e){}el.innerHTML=(rec.length?`<h4 class="lkh">Recent searches</h4><div class="srchips">${rec.map(r=>`<button data-srq="${esc(r)}">${esc(r)}</button>`).join('')}</div>`:'')+`<h4 class="lkh">For example</h4><div class="srchips">${['Åstrand','Borg scale','VO₂max','Intensity','Lactate','Steady state','Cooper','Can I test'].map(r=>`<button data-srq="${esc(r)}">${esc(r)}</button>`).join('')}</div><p class="btnote">Search for tests, terms, test procedures, flashcards, videos, menu items${srRole().s!=='stud'?' and clients':''}.</p>`;SRLST=[];return}
+ const A=srFind(q);SRLST=[];if(!A.length){el.innerHTML=`<p class="btnote">Nothing found for «${esc(q)}».</p>`;return}
+ const by={};A.forEach(x=>{(by[x.g]=by[x.g]||[]).push(x)});let h='';
+ SRG.filter(g=>by[g]).sort((a,b)=>(by[b][0]&&by[a][0]?0:0)).forEach(g=>{const L=by[g],open=SRS===g;h+=`<h4 class="lkh">${esc(g)} <em>${L.length}</em></h4>`+L.slice(0,open?40:g==='Flashcards'?3:5).map(x=>{const i=SRLST.push(x)-1;return `<button class="srrow" data-sri="${i}"><span class="sric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${SRI[x.ic]||''}</svg></span><span><b>${srHi(x.t,q)}</b><small>${esc(x.s||'')}</small><span class="srx" hidden>${esc(x.x||'')}</span></span>${x.go?'<i class="ic ic-chev"></i>':''}</button>`}).join('')+(L.length>(g==='Flashcards'?3:5)&&!open?`<button class="srmore" data-srmore="${esc(g)}">All ${L.length} show</button>`:'')});
+ el.innerHTML=h;srSel(0)}
+function srSel(i){const B=[...document.querySelectorAll('#srr .srrow')];B.forEach((b,k)=>b.classList.toggle('sel',k===i));const b=B[i];if(b)b.scrollIntoView({block:'nearest'})}
+function srPick(i,b){const x=SRLST[i];if(!x)return;const q=$('srq').value.trim();try{let r=JSON.parse(localStorage.getItem('oxivo-srrec')||'[]');r=[q].concat(r.filter(y=>y!==q)).slice(0,6);localStorage.setItem('oxivo-srrec',JSON.stringify(r))}catch(e){}
+ if(x.go){x.go();return}const s=b&&b.querySelector('.srx');if(s){s.hidden=!s.hidden;b.classList.toggle('open',!s.hidden)}}
+function srOpen(){SRX=null;SRS=0;let o=$('srov');if(!o){o=document.createElement('div');o.id='srov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}o.hidden=false;document.documentElement.classList.add('lvon');
+ o.innerHTML=`<div class="srbox"><div class="srbar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="srq" type="search" placeholder="Search: test, term, client, feature …" autocomplete="off" enterkeyhint="search"><button class="srx2" data-srx aria-label="Close">Cancel</button></div><div class="srres" id="srr"></div></div>`;
+ const i=$('srq');srRender();setTimeout(()=>i.focus(),30)}
+function srClose(){const o=$('srov');if(o){o.hidden=true;o.innerHTML=''}if(![...document.querySelectorAll('.lvov')].some(x=>!x.hidden))document.documentElement.classList.remove('lvon')}
+document.addEventListener('input',e=>{if(e.target.id==='srq'){SRS=0;srRender()}});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();srOpen();return}
+ if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&!document.querySelector('.lvov:not([hidden])')){e.preventDefault();srOpen();return}
+ const o=$('srov');if(!o||o.hidden)return;const B=[...document.querySelectorAll('#srr .srrow')],k=B.findIndex(b=>b.classList.contains('sel'));
+ if(e.key==='Escape'){srClose();return}if(e.key==='ArrowDown'){e.preventDefault();srSel(Math.min(B.length-1,k+1))}if(e.key==='ArrowUp'){e.preventDefault();srSel(Math.max(0,k-1))}if(e.key==='Enter'&&B[k]){e.preventDefault();srPick(+B[k].dataset.sri,B[k])}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-srch],[data-srx],[data-sri],[data-srq],[data-srmore]');if(!b){const o=$('srov');if(o&&!o.hidden&&e.target===o)srClose();return}const d=b.dataset;
+ if(d.srch!=null){srOpen();return}if(d.srx!=null){srClose();return}if(d.sri!=null){srPick(+d.sri,b);return}if(d.srq!=null){$('srq').value=d.srq;srRender();return}if(d.srmore){SRS=d.srmore;srRender();return}});
+(function(){const l=document.querySelector('header .hlang');if(l&&!document.querySelector('[data-srch]'))l.insertAdjacentHTML('beforebegin','<button class="srbtn" data-srch aria-label="Search" title="Search (Ctrl+K)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>')})();
 /*<BT*/
 /* ---- Lernvideos ---- */
 function sciSeen(){try{return JSON.parse(localStorage.getItem('oxivo-sci')||'{}')}catch(e){return{}}}
