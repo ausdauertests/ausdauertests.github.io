@@ -289,6 +289,10 @@ html.mddock.mdanim body{transition:padding .38s cubic-bezier(.2,.9,.25,1)}
 .oxrvs,.oxrvs2{stroke-dasharray:14 130;stroke-dashoffset:14;opacity:0;animation:oxspark .9s .12s cubic-bezier(.4,0,.3,1) forwards}
 .oxrvs2{stroke-dasharray:6 130;stroke-dashoffset:10}
 @keyframes oxspark{0%{opacity:1;stroke-dashoffset:14}85%{opacity:1}100%{opacity:0;stroke-dashoffset:-100}}
+html[data-acc] .stc{border-top-color:var(--acc)}
+html[data-acc] .stc:hover{box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 18%,transparent)}
+@media(max-width:640px){.brand{gap:8px}.brand .brhome{margin-right:auto}.brand .rkhd,.brand .srbtn,.brand .hlang,.brand .menubtn{margin-left:0!important}.brand .menubtn{height:40px;padding:0 12px;gap:6px;font-size:15px}.brand .menubtn svg{width:18px;height:18px}}
+@media(max-width:390px){.brand b.brhome{font-size:22px;flex:none}.brand .menubtn{padding:0 10px}.brand>svg{width:36px;height:36px}}
 #opsupd{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4000;display:flex;align-items:center;gap:10px;width:min(560px,calc(100vw - 24px));padding:12px 12px 12px 16px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:0 18px 40px rgb(0 0 0/.25);animation:opsup .4s cubic-bezier(.2,1.2,.4,1)}
 #opsupd span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}#opsupd b{font-size:15px}#opsupd small{font-size:13px;opacity:.75}
 #opsupd .main{background:var(--bg);color:var(--ink);border-color:var(--bg);white-space:nowrap}#opsupd .opsx{background:none;border:0;color:var(--bg);opacity:.75;padding:0 6px}
@@ -1353,14 +1357,14 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
  window.oxDB=function(fn,body){var ac=new AbortController();var tm=setTimeout(function(){ac.abort()},8000);return fetch(SB+fn,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(body||{}),signal:ac.signal}).then(function(r){clearTimeout(tm);return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){}if(!r.ok){var er=new Error((j&&j.message)||('HTTP '+r.status));er.db=1;throw er}return j})})};
  function dbc(){try{return JSON.parse(localStorage.getItem(DC)||'{}')}catch(e){return {}}}function dbcSet(c,d){var m=dbc();var k=String(c).trim().toUpperCase();if(d)m[k]=d;else delete m[k];try{localStorage.setItem(DC,JSON.stringify(m))}catch(e){}}
  function ok(c){var k=String(c||'').trim().toUpperCase(),m=dbc()[k],d=new Date().toISOString().slice(0,10);if(m){if(m.off||m.valid_until<d)return null;return [0,m.label,m.valid_until,m.slug,(m.role==='all'||m.role==='admin')?undefined:m.role]}return ok0(c)}
- window.oxCheck=function(){var x=null;try{x=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!x||!x.c)return;var d=new Date().toISOString().slice(0,10);try{if(localStorage.getItem('oxivo-dbday')===d+x.c)return}catch(e){}
-  window.oxDB('check_code',{p:x.c,count_use:true}).then(function(r){try{localStorage.setItem('oxivo-dbday',d+x.c)}catch(e){}if(r){dbcSet(x.c,r)}else{dbcSet(x.c,{off:1});try{localStorage.removeItem(K)}catch(e){}if(NEED)location.reload()}}).catch(function(){})};
+ window.oxCheck=function(){var x=null;try{x=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!x||!x.c)return;var d=new Date().toISOString().slice(0,10);var cu=true;try{if(localStorage.getItem('oxivo-dbday')===d+x.c)cu=false}catch(e){}
+  window.oxDB('check_code',{p:x.c,count_use:cu}).then(function(r){try{localStorage.setItem('oxivo-dbday',d+x.c)}catch(e){}if(r){dbcSet(x.c,r)}else{dbcSet(x.c,{off:1});try{localStorage.removeItem(K)}catch(e){}if(NEED)location.reload()}}).catch(function(){})};
 
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-legal]');if(!b)return;var d=document.getElementById('lgbox');if(d){d.open=true;var t=document.getElementById(b.dataset.legal);(t||d).scrollIntoView({block:'start'})}});
  var GC='https://oxivo.goatcounter.com/count',SENT={};
  function tr(path,title,ev){if(!NEED)return;try{var u=GC+'?p='+encodeURIComponent(path)+'&t='+encodeURIComponent(title||path)+(ev?'&e=true':'')+'&s='+encodeURIComponent(screen.width+','+screen.height+','+(devicePixelRatio||1))+'&rnd='+Math.random().toString(36).slice(2);if(navigator.sendBeacon)navigator.sendBeacon(u);else new Image().src=u}catch(e){}}
  window.oxTrack=tr;
- window.oxRole=function(){var base='all';try{var x=JSON.parse(localStorage.getItem(K)||'null');var r=x&&ok(x.c);if(r&&r[4])base=r[4]}catch(e){}window.oxBase=base;var v=base;if(base==='all'){try{var w=localStorage.getItem('oxivo-view');if(/^(stud|doz|coach)$/.test(w||''))v=w}catch(e){}}document.documentElement.dataset.role=v;return v};window.oxRole();window.oxAcc=function(){try{var x=JSON.parse(localStorage.getItem(K)||'null');var r=x&&ok(x.c);return r?{c:x.c,l:r[1],d:r[2],r:r[4]||'all',s:r[3]}:null}catch(e){return null}};window.oxCodes=function(){var A=window.oxAcc();if(!A)return null;var m=dbc()[String(A.c||'').trim().toUpperCase()];if(A.s!=='admin'&&!(m&&m.role==='admin'))return null;return C.map(function(x){return {l:x[1],d:x[2],s:x[3],r:x[4]||'all'}})};
+ window.oxRole=function(){var base='all';try{var x=JSON.parse(localStorage.getItem(K)||'null');var r=x&&ok(x.c);if(r&&r[4])base=r[4]}catch(e){}window.oxBase=base;var v=base;if(base==='all'){try{var w=localStorage.getItem('oxivo-view');if(/^(stud|doz|coach)$/.test(w||''))v=w}catch(e){}}document.documentElement.dataset.role=v;return v};window.oxRole();window.oxAcc=function(){try{var x=JSON.parse(localStorage.getItem(K)||'null');var r=x&&ok(x.c);var dm=r&&dbc()[String(x.c).trim().toUpperCase()],adm=r&&(r[3]==='admin'||(dm&&dm.role==='admin'));return r?{c:x.c,l:r[1],d:r[2],r:adm?'admin':(r[4]||'all'),s:adm?'admin':(r[4]||'all'),slug:r[3]}:null}catch(e){return null}};window.oxCodes=function(){var A=window.oxAcc();if(!A)return null;var m=dbc()[String(A.c||'').trim().toUpperCase()];if(A.s!=='admin'&&!(m&&m.role==='admin'))return null;return C.map(function(x){return {l:x[1],d:x[2],s:x[3],r:x[4]||'all'}})};
  function who(){try{var x=JSON.parse(localStorage.getItem(K)||'null');var r=x&&ok(x.c);return r?r[3]:''}catch(e){return ''}}
  function view(){var h=(location.hash||'#wahl').slice(1).split(/[?&]/)[0]||'wahl';if(/^(m|k)=/.test(h))h='import';tr('/'+h,'Bereich: '+h)}
  function daily(){var w=who();if(!w)return;var d=new Date().toISOString().slice(0,10),k='oxivo-tag';try{if(localStorage.getItem(k)===d+w)return;localStorage.setItem(k,d+w)}catch(e){}tr('zugang/'+w,'Aktiv: '+w,true)}
@@ -1525,6 +1529,7 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
   if(mob&&!rm){try{var au=new Audio('media/oxivo_splash.mp3');au.addEventListener('playing',start,{once:true});var pr=au.play();if(pr&&pr.catch)pr.catch(start)}catch(e){start()}setTimeout(start,400)}else setTimeout(start,30)}
  window.oxSplash=oxSplash;
  if(!NEED){oxSplash();return}
+ try{var hm=/[#&]oxt=([A-Za-z0-9_-]+)/.exec(location.hash||'');if(hm){history.replaceState(null,'',location.pathname+location.search);if(!localStorage.getItem(K)){var j=JSON.parse(decodeURIComponent(escape(atob(hm[1].replace(/-/g,'+').replace(/_/g,'/')))));if(j&&j.c){if(j.m)dbcSet(j.c,j.m);localStorage.setItem(K,JSON.stringify({c:String(j.c).trim().toUpperCase(),t:Date.now()}));if(j.p&&!localStorage.getItem('oxivo-sprof'))localStorage.setItem('oxivo-sprof',JSON.stringify(j.p));if(j.n&&!localStorage.getItem('oxivo-rkname'))localStorage.setItem('oxivo-rkname',j.n);if(j.l)localStorage.setItem('oxivo-look',j.l);['oxivo-wel1','oxivo-intro','oxivo-intro2','oxivo-xfer'].forEach(function(q){localStorage.setItem(q,'1')});if(j.k)Object.keys(j.k).forEach(function(q){if(/^oxivo-/.test(q)&&localStorage.getItem(q)==null)localStorage.setItem(q,j.k[q])})}}}}catch(e){}
  var s=null;try{s=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
  if(s&&ok(s.c)){setTimeout(window.oxCheck,1500);var sr=ok(s.c),seen=null;try{seen=localStorage.getItem('oxivo-wel1')}catch(e){}if(!seen&&GN[sr[3]]){document.documentElement.classList.remove('oxs');setTimeout(function(){window.oxWelcome(intro)},300)}else oxSplash(function(){setTimeout(intro,200)});return}
  var g=document.createElement('div');g.id='oxgate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
@@ -1626,6 +1631,7 @@ async function dl(id,btn){const P=PDFS[id];const old=btn.innerHTML;btn.textConte
  let blob=null;
  if(!blob){try{const r=await fetch(P.u);if(r.ok)blob=await r.blob()}catch(e){}}
  if(!blob){btn.innerHTML=old;return}
+ blob=await brPDF(id,blob);
  let d=null;try{d=window.claude&&claude.use?await Promise.race([claude.use('downloads'),new Promise(res=>setTimeout(()=>res(null),1500))]):null}catch(e){d=null}
  if(d){try{await d.save({filename:P.f,data:blob});btn.innerHTML=old;return}catch(e){}}
  try{save(blob);done()}catch(e){try{window.open(URL.createObjectURL(blob),'_blank')}catch(e2){}btn.innerHTML=old}}
@@ -2605,6 +2611,12 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
+
+
+
+
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Lernkarten',d:'Fragen aus allen Themen',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -3156,9 +3168,9 @@ const OXRN={stud:'Lernende',doz:'Dozierende',coach:'Trainer/in'};
 let OXLK=null;
 function oxGrad(id,r,dur){const[a,b,c]=OXC[r];return `<linearGradient id="${id}" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse" spreadMethod="reflect"><stop offset="0" stop-color="${c}"/><stop offset=".35" stop-color="${b}"/><stop offset=".5" stop-color="${a}"/><stop offset=".65" stop-color="${b}"/><stop offset="1" stop-color="${c}"/>${dur?`<animateTransform attributeName="gradientTransform" type="translate" values="-512 -512;512 512" dur="${dur}" repeatCount="indefinite"/>`:''}</linearGradient>`}
 function oxRM(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
-function oxLogoSet(r){document.querySelectorAll('.brand svg').forEach(s=>{const rc=s.querySelector('rect');if(!rc)return;let d=s.querySelector('defs.oxacc');if(d)d.remove();
+function oxLogoSet(r){document.querySelectorAll('.brand svg, svg.stlg').forEach(s=>{const rc=s.querySelector('rect');if(!rc)return;let d=s.querySelector('defs.oxacc');if(d)d.remove();
   if(r){const ns='http://www.w3.org/2000/svg';d=document.createElementNS(ns,'defs');d.setAttribute('class','oxacc');d.innerHTML=oxGrad('oxaccg',r,oxRM()?'':'6s');s.insertBefore(d,s.firstChild);rc.setAttribute('stroke','url(#oxaccg)');rc.setAttribute('stroke-width','30')}else{rc.setAttribute('stroke','#141414');rc.setAttribute('stroke-width','14')}})}
-function oxReveal(r,pv){if(oxRM()){oxLogoSet(r);return}let o=document.getElementById('oxrev');if(o)o.remove();o=document.createElement('div');o.id='oxrev';o.setAttribute('aria-hidden','true');
+function oxReveal(r,pv){if(!pv&&(document.getElementById('oxintro')||document.getElementById('oxgate'))){setTimeout(()=>oxReveal(r,pv),700);return}if(oxRM()){oxLogoSet(r);return}let o=document.getElementById('oxrev');if(o)o.remove();o=document.createElement('div');o.id='oxrev';o.setAttribute('aria-hidden','true');
  o.innerHTML=`<div class="oxrv"><div class="oxlg" style="--c1:${OXC[r][0]};--c2:${OXC[r][1]}"><i class="oxsun"></i><svg viewBox="0 0 512 512"><defs>${oxGrad('oxrvg',r,'2.4s')}<filter id="oxglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter></defs><rect x="7" y="7" width="498" height="498" rx="96" fill="#fff" stroke="#141414" stroke-width="14"/><rect class="oxrvf" x="7" y="7" width="498" height="498" rx="96" fill="none" stroke="url(#oxrvg)" stroke-width="30" pathLength="100"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline class="oxrvp" points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round" pathLength="100"/><polyline class="oxrvs" points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="${OXC[r][0]}" stroke-width="40" stroke-linejoin="round" stroke-linecap="round" pathLength="100" filter="url(#oxglow)"/><polyline class="oxrvs2" points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" pathLength="100"/></svg><i class="oxgl"></i></div><b style="color:${OXC[r][1]}">${OXRN[r]}</b><small>Tipp: App neu auf dem Homescreen ablegen, dann hat auch das App-Icon deine Farbe.</small></div>`;
  document.body.appendChild(o);try{if(!(typeof rkMuted==='function'&&rkMuted())){const au=new Audio('media/bt/rv.mp3');au.volume=.8;setTimeout(()=>au.play().catch(()=>{}),350)}}catch(e){}const fin=()=>{const t=document.querySelector('.brand svg'),v=o.querySelector('.oxrv .oxlg');if(t&&v){const a=t.getBoundingClientRect(),b=v.getBoundingClientRect();v.style.transform=`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width})`}o.classList.add('out');setTimeout(()=>{oxLogoSet(r)},450);setTimeout(()=>{try{typeof opsIntro==='function'&&opsIntro(r,!!pv)}catch(e){}},1000);setTimeout(()=>o.remove(),900)};
  setTimeout(fin,3600);o.addEventListener('click',()=>{fin()},{once:true})}
@@ -3176,17 +3188,28 @@ function oxLook(){const A=window.oxAcc&&window.oxAcc();if(A&&A.s==='admin'){if(O
  set('link[rel=apple-touch-icon]',r?`apple-touch-icon-${r}.png`:'apple-touch-icon-v2.png');
  set('link[rel=icon][sizes="192x192"]',r?`icon-192-${r}.png`:'/icon-192-v2.png');
  set('link[rel=icon][sizes="48x48"][type="image/png"]',r?`favicon-${r}.png`:'/favicon-v2.png');
- set('link[rel=manifest]',r?`manifest-${r}.webmanifest`:'manifest.webmanifest?v=2')}
+ set('link[rel=manifest]',r?`manifest-${r}.webmanifest`:'manifest.webmanifest?v=2');OXMF='';oxMan()}
 setTimeout(oxLook,300);setInterval(oxLook,1200);
+/* iPhone/iPad: App vom Homescreen hat eigenen Speicher. Code und Profil gehen per Start-Link mit, damit man sich nicht nochmal anmelden muss. */
+let OXMF='';function oxIOS(){const u=navigator.userAgent||'';return /iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)}
+function oxMan(){try{if(!oxIOS()||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone)return;const L=k=>localStorage.getItem(k);const x=JSON.parse(L('oxivo-zugang')||'null');if(!x||!x.c)return;const C=String(x.c).trim().toUpperCase(),M=(JSON.parse(L('oxivo-dbc')||'{}'))[C]||null;
+ const j={c:C};if(M)j.m=M;const P=JSON.parse(L('oxivo-sprof')||'null');if(P)j.p=P;if(L('oxivo-rkname'))j.n=L('oxivo-rkname');if(L('oxivo-look'))j.l=L('oxivo-look');const kk={};['oxivo-ver','oxivo-news','oxivo-news-init','oxivo-seen','oxivo-stin','oxivo-lang','oxivo-mute','oxivo-view','oxivo-rkseen','oxivo-mdcol'].forEach(q=>{const v=L(q);if(v!=null&&v.length<600)kk[q]=v});j.k=kk;
+ const pl=btoa(unescape(encodeURIComponent(JSON.stringify(j)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');const l=document.querySelector('link[rel=manifest]');if(!l)return;
+ const h=l.getAttribute('href')||'',src=h.startsWith('data:')?l.dataset.src:h;if(!src)return;const key=src+'|'+pl;if(key===OXMF)return;OXMF=key;
+ fetch(src).then(r=>r.json()).then(m=>{const o=location.origin,en=(document.documentElement.lang||'').startsWith('en');m.start_url=o+'/'+(en?'en.html':'')+'#oxt='+pl;m.scope=o+'/';m.id=o+'/';(m.icons||[]).forEach(i=>{i.src=new URL(i.src,o+'/').href});l.dataset.src=src;l.setAttribute('href','data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m)))}).catch(()=>{OXMF=''})}catch(e){}}
+setInterval(oxMan,5000);setTimeout(oxMan,2500);
 
 /* ---------- Betrieb: Update-Hinweis, Rollen-Einführung, Cloud-Sicherung, Code-Ablauf, Nutzung, Admin-Übersicht ---------- */
 function opsA(){return window.oxAcc&&window.oxAcc()}
 function opsArgs(b){const A=opsA();return Object.assign({p:A&&A.c,me:(typeof rkName==='function'&&rkName())||null,tok:(typeof spTok==='function'&&spTok())||null},b||{})}
 function opsDate(d){try{return new Date(d).toLocaleDateString(document.documentElement.lang.startsWith('en')?'en-GB':'de-CH')}catch(e){return d}}
 
+/* Nach Übernahme in die Homescreen-App: Cloud-Sicherung automatisch holen */
+setTimeout(()=>{try{if(localStorage.getItem('oxivo-xfer')){localStorage.removeItem('oxivo-xfer');if(opsA())opsBkLoad()}}catch(e){}},4000);
+
 /* Update-Hinweis: neue Version im Hintergrund geladen */
 (function(){if(!('serviceWorker' in navigator))return;let had=!!navigator.serviceWorker.controller;
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)opsUpd();had=true});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return}const g=document.getElementById('oxgate');if(g){const i=document.getElementById('oxcode');if(i&&!i.value.trim())location.reload();return}if(performance.now()<25000||document.getElementById('oxrev')||document.getElementById('oxintro')||document.getElementById('spov'))return;opsUpd()});
  const chk=()=>{navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,30*60e3)})();
 function opsUpd(){if(document.getElementById('opsupd'))return;const d=document.createElement('div');d.id='opsupd';d.setAttribute('role','status');
@@ -4771,6 +4794,14 @@ function pField(lab,D,m){const l=pN(lab),S=D.S,TP=D.TP;
  if(hasU&&bs<1){best=ure.test(String(S.big))?S.big:'';bs=2}
  if(best&&(bs>=2||hasU)){best=String(best);if(ure){const x=best.match(ure);if(x)return x[1]+' '+um[1]}return best}
  return ''}
+async function brStamp(doc,D0,FB){const b=BR(),on=(b.name||b.logo)&&!b.off;if(!on||!D0||!D0.logo)return;const {rgb}=PDFLib,pages=doc.getPages(),H=pages[0].getHeight();let img=null;
+ if(b.logo){const u=await new Promise(ok=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width||300,im.height||100)),c=document.createElement('canvas');c.width=Math.round((im.width||300)*k*2);c.height=Math.round((im.height||100)*k*2);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(logoTrim(c).c.toDataURL('image/png'))};im.onerror=()=>ok(b.logo);im.src=b.logo});try{if(u)img=await doc.embedPng(u)}catch(e){}}
+ const nm=pAnsi(b.name||'');D0.logo.forEach(L=>{const p=pages[L.p];if(!p)return;const ar=img?img.width/img.height:4,hh=ar<1.5?27:ar<3?25:23,top=39-hh,right=553.5;let x=right;
+  if(img){let h2=hh,w2=img.width*h2/img.height;if(w2>150){w2=150;h2=w2*img.height/img.width}p.drawImage(img,{x:right-w2,y:H-top-hh+(hh-h2)/2,width:w2,height:h2});x=right-w2-8}
+  if(nm){const lim=x-Math.max(L.x0||380,300);let sz=img?9:10;while(sz>6.5&&FB.widthOfTextAtSize(nm,sz)>lim)sz-=.5;if(FB.widthOfTextAtSize(nm,sz)<=lim){const w=FB.widthOfTextAtSize(nm,sz);p.drawText(nm,{x:x-w,y:H-top-(img?hh/2+sz*.35:17),size:sz,font:FB,color:rgb(.08,.08,.08)})}}})}
+async function brPDF(id,blob){const b=BR();if(!((b.name||b.logo)&&!b.off))return blob;try{await needPL();if(!PMAP)PMAP=await fetch('media/protomap.json').then(r=>r.json());const en=document.documentElement.lang.startsWith('en'),D0=PMAP[(en?'en_':'de_')+id];if(!D0)return blob;
+ const {PDFDocument,StandardFonts}=PDFLib;const doc=await PDFDocument.load(await blob.arrayBuffer());let FB;try{await needFK();doc.registerFontkit(window.fontkit);FB=await doc.embedFont(await fetch('media/DMSans-700.ttf').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}),{subset:true})}catch(e){FB=await doc.embedFont(StandardFonts.HelveticaBold)}
+ await brStamp(doc,D0,FB);return new Blob([await doc.save()],{type:'application/pdf'})}catch(e){return blob}}
 async function protoPDF(m){await needPL();if(!PMAP)PMAP=await fetch('media/protomap.json').then(r=>r.json());
  const en=document.documentElement.lang.startsWith('en'),D0=PMAP[(en?'en_':'de_')+m.t];if(!D0)throw new Error('map');
  const {PDFDocument,StandardFonts,rgb}=PDFLib;const bytes=await fetch('media/'+D0.f).then(r=>r.arrayBuffer());const doc=await PDFDocument.load(bytes);let F,FB;try{await needFK();doc.registerFontkit(window.fontkit);const [b4,b7]=await Promise.all([400,700].map(w=>fetch('media/DMSans-'+w+'.ttf').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})));F=await doc.embedFont(b4,{subset:true});FB=await doc.embedFont(b7,{subset:true})}catch(e){F=await doc.embedFont(StandardFonts.Helvetica);FB=await doc.embedFont(StandardFonts.HelveticaBold)}
@@ -4802,8 +4833,7 @@ async function protoPDF(m){await needPL();if(!PMAP)PMAP=await fetch('media/proto
  if((!S.tr||!S.tr.length)&&D0.tables.length){const t=D0.tables[0],hc=t.cols.findIndex(c=>/^(hf|hr)/i.test(c.h)),lc=t.cols.findIndex(c=>/^(last|load)/i.test(c.h)),ld=(S.ins.find(x=>/^(Last|Load)/i.test(x[0]))||[])[1];
   t.rows.forEach(r=>{if(!/^\d+$/.test(r.t))return;const h=(S.ins.find(x=>new RegExp('^(HF|HR) (Minute|minute|min) ?'+r.t+'\\b').test(x[0]))||[])[1];if(h){if(hc>0)put(t.p,t.cols[hc].x0+5,r.y,t.cols[hc].x1-t.cols[hc].x0-8,h,9.5,FB);if(lc>0&&ld)put(t.p,t.cols[lc].x0+5,r.y,t.cols[lc].x1-t.cols[lc].x0-8,ld,9.5,FB)}})}
  // Logo / Studio
- const b=BR(),on=(b.name||b.logo)&&!b.off;if(on){let img=null;if(b.logo){let u=b.logo;{u=await new Promise(ok=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/Math.max(im.width||300,im.height||100)),c=document.createElement('canvas');c.width=Math.round((im.width||300)*k*2);c.height=Math.round((im.height||100)*k*2);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(logoTrim(c).c.toDataURL('image/png'))};im.onerror=()=>ok(b.logo);im.src=u})}try{if(u)img=await doc.embedPng(u)}catch(e){}}
-  D0.logo.forEach(L=>{const p=pages[L.p],ar=img?img.width/img.height:4,hh=ar<1.5?27:ar<3?25:23,top=39-hh,right=553.5;if(img){let h2=hh,w2=img.width*h2/img.height;if(w2>150){w2=150;h2=w2*img.height/img.width}p.drawImage(img,{x:right-w2,y:H-top-hh+(hh-h2)/2,width:w2,height:h2})}else{const t=pAnsi(b.name),sz=10,w=FB.widthOfTextAtSize(t,sz);p.drawText(t,{x:right-w,y:H-top-17,size:sz,font:FB,color:rgb(.08,.08,.08)})}})}
+ await brStamp(doc,D0,FB);
  const out=await doc.save();return new Blob([out],{type:'application/pdf'})}
 async function protoOpen(m,btn){const o=btn&&btn.innerHTML;if(btn){btn.disabled=true;btn.textContent='PDF wird erstellt …'}
  try{const bl=await protoPDF(m),u=URL.createObjectURL(bl),fn='Protokoll_'+m.snap.title.replace(/[^A-Za-zÄÖÜäöüÅå0-9]+/g,'-')+'_'+(m.p||'Person').replace(/[^A-Za-zÄÖÜäöü0-9]+/g,'-')+'.pdf';
