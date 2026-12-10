@@ -276,6 +276,8 @@ html.mddock.mdanim body{transition:padding .38s cubic-bezier(.2,.9,.25,1)}
 @keyframes oxrvt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes oxrvbg{from{opacity:0}to{opacity:1}}
 @keyframes oxrvbgo{to{opacity:0;visibility:hidden}}
+.oxrv small{max-width:300px;text-align:center;font:500 14px/1.4 DM Sans,Arial;color:var(--sub);opacity:0;animation:oxrvt .5s 2s ease forwards}
+#oxrev.out .oxrv small{opacity:0!important}
 /*<BT*/</style>
 <title>Oxivo – Endurance test app: Åstrand, Conconi, Cooper, PWC, lactate</title>
 <link rel="preload" href="dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -2557,6 +2559,10 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
+
+
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Flashcards',d:'Questions from all topics',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -2931,6 +2937,7 @@ const NEWS=[
  {id:'n261210s4',d:'2026-12-10',r:['stud'],go:'rk',ic:'badge',t:['Neue Abzeichen und flüssigere Aufstiege','New badges and smoother rank-ups'],x:['Neu: Duellant/in und Nomogramm-König/in. Deine Abzeichen sehen andere jetzt auf deiner Spielerkarte. Die Aufstiegs-Animation läuft flüssiger.','New: Duelist and Nomogram King/Queen. Others now see your badges on your player card. The rank-up animation runs more smoothly.']},
  {id:'n261210d1',d:'2026-12-10',r:['doz','admin'],go:'bt',ic:'beamer',t:['Battles für Dozierende','Battles for teachers'],x:['Im Battle-Menü unter «Für Dozierende»: Klassen-Übersicht (wer spielt, welche Spiele laufen schlecht), Turnier am Beamer mit Live-Rangliste, Battle-Auftrag mit Frist. Du kannst Lernende auch selbst herausfordern.','In the battle menu under "For teachers": class overview (who plays, which games go badly), projector tournament with live ranking, battle task with due date. You can also challenge learners yourself.']},
  {id:'n261210d2',d:'2026-12-10',r:['doz','admin'],go:'chat',ic:'chat',t:['Messages','Messages'],x:['Menü → Mein Bereich → Nachrichten: an die Klasse, an einzelne Lernende und an Kolleg/innen. Mit Fotos und PDF, Gelesen-Status («gelesen 12/18»), Anpinnen und Löschen.','Menu → My area → Messages: to the class, to single learners and to colleagues. With photos and PDFs, read status ("read 12/18"), pinning and deleting.']},
+ {id:'n261210f1',d:'2026-12-10',r:['stud','doz','coach','admin'],go:'',ic:'badge',t:['Your logo in your colour','Your logo in your colour'],x:['Depending on your code, the Oxivo logo now has a shiny frame: sapphire for students, gold for teachers, ruby for trainers. To get the new app icon, add the app to your home screen again.','Depending on your code, the Oxivo logo now has a shiny frame: sapphire for students, gold for teachers, ruby for trainers. To get the new app icon, add the app to your home screen again.']},
  {id:'n261210h1',d:'2026-12-10',r:['stud','doz','coach','admin'],go:'',ic:'chart',t:['Heart rate: what can I connect?','Heart rate: what can I connect?'],x:['In a test, tap “?” next to “Connect heart rate”: shows whether your phone supports Bluetooth, which straps and watches work (including Apple Watch with a sender app) – and without a device you count for 15 s and Oxivo calculates the heart rate.','In a test, tap “?” next to “Connect heart rate”: shows whether your phone supports Bluetooth, which straps and watches work (including Apple Watch with a sender app) – and without a device you count for 15 s and Oxivo calculates the heart rate.']},
  {id:'n261210t1',d:'2026-12-10',r:['stud','doz','coach','admin'],go:'team',ic:'chat',t:['Teams for your gym or workplace','Teams for your gym or workplace'],x:['Menu → My area → My team: create your own team or join with a code – separate from your class. In the team you message each other, share a client list with all measurements and pass on clients.','Menu → My area → My team: create your own team or join with a code – separate from your class. In the team you message each other, share a client list with all measurements and pass on clients.']},
  {id:'n261210s5',d:'2026-12-10',r:['stud','doz','coach','admin'],go:'srch',ic:'srch',t:['Search','Search'],x:['Tap “Search” at the top (Ctrl K on PC): find tests, test procedures, terms, flashcards, knowledge and features in one place – with the answer right in the list.','Tap “Search” at the top (Ctrl K on PC): find tests, test procedures, terms, flashcards, knowledge and features in one place – with the answer right in the list.']},
@@ -2949,7 +2956,7 @@ function nwShow(all){const L=nwFor(all);if(!L.length){if(all){const o=lkOv('nwov
  <div class="btns nwbtn"><button class="main" data-nwx>${en?'Got it':'Got it'}</button></div></div>`;
  try{localStorage.setItem('oxivo-news',JSON.stringify(Array.from(new Set(nwSeen().concat(L.map(n=>n.id)))).slice(-200)))}catch(e){}}
 function nwClose(){const o=$('nwov');if(o){o.hidden=true;o.innerHTML=''}if(![...document.querySelectorAll('.lvov')].some(x=>!x.hidden))document.documentElement.classList.remove('lvon')}
-function nwAuto(){if(!nwRole())return;if([...document.querySelectorAll('.lvov,#spov,#rkpop,#stin,#oxguide')].some(x=>!x.hidden&&x.offsetParent!==null))return setTimeout(nwAuto,4000);if(nwRole()==='stud'&&(typeof spGet==='function')&&!spGet())return;
+function nwAuto(){if(!nwRole())return;if((document.getElementById('oxrev')||[...document.querySelectorAll('.lvov,#spov,#rkpop,#stin,#oxguide')].some(x=>!x.hidden&&x.offsetParent!==null)))return setTimeout(nwAuto,4000);if(nwRole()==='stud'&&(typeof spGet==='function')&&!spGet())return;
  let f=0;try{f=localStorage.getItem('oxivo-news-init')?0:1;localStorage.setItem('oxivo-news-init','1')}catch(e){}nwShow(false)}
 setTimeout(nwAuto,3500);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nwx],[data-nwgo],[data-news]');if(!b)return;const d=b.dataset;
@@ -3109,10 +3116,16 @@ function oxRM(){try{return matchMedia('(prefers-reduced-motion: reduce)').matche
 function oxLogoSet(r){document.querySelectorAll('.brand svg').forEach(s=>{const rc=s.querySelector('rect');if(!rc)return;let d=s.querySelector('defs.oxacc');if(d)d.remove();
   if(r){const ns='http://www.w3.org/2000/svg';d=document.createElementNS(ns,'defs');d.setAttribute('class','oxacc');d.innerHTML=oxGrad('oxaccg',r,oxRM()?'':'6s');s.insertBefore(d,s.firstChild);rc.setAttribute('stroke','url(#oxaccg)');rc.setAttribute('stroke-width','30')}else{rc.setAttribute('stroke','#141414');rc.setAttribute('stroke-width','14')}})}
 function oxReveal(r){if(oxRM()){oxLogoSet(r);return}let o=document.getElementById('oxrev');if(o)o.remove();o=document.createElement('div');o.id='oxrev';o.setAttribute('aria-hidden','true');
- o.innerHTML=`<div class="oxrv"><svg viewBox="0 0 512 512"><defs>${oxGrad('oxrvg',r,'2.4s')}</defs><rect x="7" y="7" width="498" height="498" rx="96" fill="#fff" stroke="#141414" stroke-width="14"/><rect class="oxrvf" x="7" y="7" width="498" height="498" rx="96" fill="none" stroke="url(#oxrvg)" stroke-width="30" pathLength="100"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline class="oxrvp" points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round" pathLength="100"/></svg><b>${OXRN[r]}</b></div>`;
+ o.innerHTML=`<div class="oxrv"><svg viewBox="0 0 512 512"><defs>${oxGrad('oxrvg',r,'2.4s')}</defs><rect x="7" y="7" width="498" height="498" rx="96" fill="#fff" stroke="#141414" stroke-width="14"/><rect class="oxrvf" x="7" y="7" width="498" height="498" rx="96" fill="none" stroke="url(#oxrvg)" stroke-width="30" pathLength="100"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline class="oxrvp" points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round" pathLength="100"/></svg><b style="color:${OXC[r][1]}">${OXRN[r]}</b><small>Tip: add the app to your home screen again to give the app icon your colour too.</small></div>`;
  document.body.appendChild(o);const fin=()=>{const t=document.querySelector('.brand svg'),v=o.querySelector('.oxrv svg');if(t&&v){const a=t.getBoundingClientRect(),b=v.getBoundingClientRect();v.style.transform=`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width})`}o.classList.add('out');setTimeout(()=>{oxLogoSet(r)},450);setTimeout(()=>o.remove(),900)};
- setTimeout(fin,2600);o.addEventListener('click',()=>{fin()},{once:true})}
-function oxLook(){const A=window.oxAcc&&window.oxAcc(),r=A&&['stud','doz','coach'].includes(A.s)?A.s:'';if(r===OXLK)return;const first=OXLK===null;OXLK=r;const H=document.documentElement;if(r)H.dataset.acc=r;else delete H.dataset.acc;
+ setTimeout(fin,3600);o.addEventListener('click',()=>{fin()},{once:true})}
+let OXADV=null;const OXADS=new Set();
+function oxAdmView(){const A=window.oxAcc&&window.oxAcc();if(!A||A.s!=='admin')return;const v=document.documentElement.dataset.role||'all',r=['stud','doz','coach'].includes(v)?v:'';if(r===OXADV)return;const first=OXADV===null;OXADV=r;const H=document.documentElement;if(r)H.dataset.acc=r;else delete H.dataset.acc;
+ if(r&&!first&&!OXADS.has(r)){OXADS.add(r);oxReveal(r)}else oxLogoSet(r)}
+function oxPreview(r){oxReveal(r);const A=window.oxAcc&&window.oxAcc();if(A&&A.s==='admin'){setTimeout(()=>{const v=document.documentElement.dataset.role,rr=['stud','doz','coach'].includes(v)?v:'';const H=document.documentElement;if(rr)H.dataset.acc=rr;else delete H.dataset.acc;oxLogoSet(rr)},4800)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-oxprev]');if(b)oxPreview(b.dataset.oxprev)});
+setTimeout(()=>{const t=document.getElementById('adteamd');if(t&&!document.getElementById('adlookd')){t.insertAdjacentHTML('afterend','<details class="adnew" id="adlookd"><summary>Role animations</summary><p class="adnote">This is the transformation when someone enters their code. Tap to watch.</p><div class="btns"><button data-oxprev="stud">Students · sapphire</button><button data-oxprev="doz">Dozierende · Gold</button><button data-oxprev="coach">Trainer · ruby</button></div></details>')}},1500);
+function oxLook(){const A=window.oxAcc&&window.oxAcc();if(A&&A.s==='admin'){if(OXLK!=='admin'){OXLK='admin';try{localStorage.removeItem('oxivo-look')}catch(e){}}oxAdmView();return}OXADV=null;const r=A&&['stud','doz','coach'].includes(A.s)?A.s:'';if(r===OXLK)return;const first=OXLK===null;OXLK=r;const H=document.documentElement;if(r)H.dataset.acc=r;else delete H.dataset.acc;
  let seen='';try{seen=localStorage.getItem('oxivo-look')||''}catch(e){}
  if(r&&seen!==r){try{localStorage.setItem('oxivo-look',r)}catch(e){}setTimeout(()=>oxReveal(r),first?900:200)}else oxLogoSet(r);
  if(!r){try{localStorage.removeItem('oxivo-look')}catch(e){}}
