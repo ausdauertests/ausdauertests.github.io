@@ -1,0 +1,33 @@
+{
+ "name": "Oxivo – Ausdauertests",
+ "short_name": "Oxivo",
+ "description": "Oxivo – Ausdauertests verstehen, durchführen und rechnen",
+ "lang": "de-CH",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
+ "icons": [
+  {
+   "src": "icon-192-coach.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512-coach.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-coach.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/"
+}

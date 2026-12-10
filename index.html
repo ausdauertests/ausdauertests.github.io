@@ -257,6 +257,9 @@ html[data-role=coach] [data-bt]{display:none!important}
 .hrlink{display:inline-block;background:none;border:0;padding:6px 0;min-height:0;color:var(--sub);font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 html[data-role=coach] section.md-lern.no-coach{display:block!important}
 html[data-role=coach] section.md-lern .mdl>:not([data-gatex]){display:none!important}
+html{--acc:transparent}
+html[data-acc=stud]{--acc:#9ea4ab}html[data-acc=doz]{--acc:#c9a227}html[data-acc=coach]{--acc:#c48a7a}
+html[data-acc] nav a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--acc)}
 /*<BT*/</style>
 <title>Oxivo – App für Ausdauertests: Åstrand, Conconi, Cooper, PWC, Laktat</title>
 <link rel="preload" href="dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -2530,6 +2533,8 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Lernkarten',d:'Fragen aus allen Themen',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -3074,6 +3079,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-hrhelp],[d
  if(d.hrgo!=null){clearInterval(HRC);let t=15;const s=$('hrt');b.disabled=true;s.textContent=t;s.classList.add('on');HRC=setInterval(()=>{t--;s.textContent=t;if(t<=0){clearInterval(HRC);s.classList.remove('on');s.textContent='Stopp';b.disabled=false;b.textContent='Nochmals';try{navigator.vibrate&&navigator.vibrate(200)}catch(x){}const i=$('hrn');if(i)i.focus()}},1000);return}
  if(d.hrput!=null){const v=hrCalc(),fb=$('hrfb');if(!v)return;let el=null;if(typeof LV!=='undefined'&&LV.stage>=0&&$('lv'))el=$('lv').querySelector(`[data-lr="${LV.stage}"][data-lc="hf"]`);if(!el&&$('lv'))el=[...$('lv').querySelectorAll('[data-lc="hf"]')].find(x=>!x.value);if(!el)el=$('lv-ghf');
   if(el){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));if(typeof LV!=='undefined'&&LV.rows&&el.dataset.lr!=null&&LV.rows[+el.dataset.lr])LV.rows[+el.dataset.lr].hf=String(v);fb.className='fb ok';fb.textContent=v+' /min eingetragen.'}else{fb.className='fb no';fb.textContent='Kein offenes HF-Feld – starte zuerst einen Test.'}return}});
+/* ---------- Rollen-Look: Rahmen im Logo in Rollenfarbe + dezenter Akzent, App-Icon je Code ---------- */
+let OXLK=null;
+function oxLook(){const A=window.oxAcc&&window.oxAcc(),r=A&&['stud','doz','coach'].includes(A.s)?A.s:'';if(r===OXLK)return;OXLK=r;const H=document.documentElement;if(r)H.dataset.acc=r;else delete H.dataset.acc;
+ const G={stud:['#e2e5e9','#8d939a'],doz:['#ecd27a','#a8801a'],coach:['#ebbcae','#a86a5a']};document.querySelectorAll('.brand svg').forEach(s=>{const rc=s.querySelector('rect');if(!rc)return;let g=s.querySelector('#oxaccg');if(!g){const ns='http://www.w3.org/2000/svg',d=document.createElementNS(ns,'defs');d.innerHTML='<linearGradient id="oxaccg" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient>';s.insertBefore(d,s.firstChild);g=s.querySelector('#oxaccg')}
+  if(r){const[a,b]=G[r],st=g.querySelectorAll('stop');st[0].setAttribute('stop-color',a);st[1].setAttribute('stop-color',b);st[2].setAttribute('stop-color',a);rc.setAttribute('stroke','url(#oxaccg)');rc.setAttribute('stroke-width','26')}else{rc.setAttribute('stroke','#141414');rc.setAttribute('stroke-width','14')}});
+ const set=(q,v)=>{const l=document.querySelector(q);if(l)l.setAttribute('href',v)};
+ set('link[rel=apple-touch-icon]',r?`apple-touch-icon-${r}.png`:'apple-touch-icon-v2.png');
+ set('link[rel=icon][sizes="192x192"]',r?`icon-192-${r}.png`:'/icon-192-v2.png');
+ set('link[rel=icon][sizes="48x48"][type="image/png"]',r?`favicon-${r}.png`:'/favicon-v2.png');
+ set('link[rel=manifest]',r?`manifest-${r}.webmanifest`:'manifest.webmanifest?v=2')}
+setTimeout(oxLook,300);setInterval(oxLook,1500);
 /*<BT*/
 /* ---- Lernvideos ---- */
 function sciSeen(){try{return JSON.parse(localStorage.getItem('oxivo-sci')||'{}')}catch(e){return{}}}
