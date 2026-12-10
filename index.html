@@ -315,6 +315,8 @@ html[data-acc] .stc:hover{box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 18%
 .opsfr button{padding:6px 12px;min-height:0;font-size:13px}
 .tmok{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;margin:8px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,var(--card));cursor:pointer}.tmok input{margin-top:3px;width:18px;height:18px;flex:none}
 label.tmok{flex-direction:row!important;align-items:flex-start!important}.tmok input{width:18px!important;height:18px!important;min-height:0!important;padding:0!important;margin:2px 0 0!important}.tmok span{flex:1}
+
+#opsrs{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4000;padding:11px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14.5px;box-shadow:0 14px 34px rgb(0 0 0/.22);animation:opsup .4s cubic-bezier(.2,1.2,.4,1)}
 /*<BT*/</style>
 <title>Oxivo – App für Ausdauertests: Åstrand, Conconi, Cooper, PWC, Laktat</title>
 <link rel="preload" href="dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -2618,6 +2620,8 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Lernkarten',d:'Fragen aus allen Themen',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -3210,12 +3214,30 @@ setTimeout(()=>{try{if(localStorage.getItem('oxivo-xfer')){localStorage.removeIt
 
 /* Update-Hinweis: neue Version im Hintergrund geladen */
 (function(){if(!('serviceWorker' in navigator))return;let had=!!navigator.serviceWorker.controller;
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return}const g=document.getElementById('oxgate');if(g){const i=document.getElementById('oxcode');if(i&&!i.value.trim())location.reload();return}if(performance.now()<25000||document.getElementById('oxrev')||document.getElementById('oxintro')||document.getElementById('spov'))return;opsUpd()});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return}const g=document.getElementById('oxgate');if(g){const i=document.getElementById('oxcode');if(i&&!i.value.trim())location.reload();return}opsUpdWait()});
  const chk=()=>{navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,30*60e3)})();
+/* Nicht stören: Hinweis erst zeigen, wenn gerade nichts bearbeitet wird */
+let OPST=0,OPSW=null;document.addEventListener('input',()=>{OPST=Date.now()},true);document.addEventListener('keydown',()=>{OPST=Date.now()},true);
+function opsBusy(){const a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return true;if(Date.now()-OPST<45000)return true;if(performance.now()<25000)return true;
+ if(['oxrev','oxintro','spov','oxgate'].some(i=>document.getElementById(i)))return true;const lv=document.getElementById('lv');if(lv&&!lv.hidden)return true;
+ return [...document.querySelectorAll('[role=dialog],.lvov')].some(x=>!x.hidden&&x.offsetParent!==null&&x.id!=='opsupd')}
+function opsUpdWait(){clearInterval(OPSW);if(!opsBusy()){opsUpd();return}OPSW=setInterval(()=>{if(!opsBusy()){clearInterval(OPSW);opsUpd()}},10000)}
+/* Vor dem Neuladen: angefangene Eingaben merken, danach wiederherstellen */
+function opsSnap(){const V={};document.querySelectorAll('input[id],textarea[id],select[id]').forEach(e=>{if(/^(ox|sp-pin|adc)/.test(e.id)||e.type==='password'||e.type==='file'||e.type==='hidden'||e.closest('#oxgate'))return;
+  if(e.type==='checkbox'||e.type==='radio'){if(e.checked!==e.defaultChecked)V[e.id]={c:e.checked}}else if(e.value!==''&&e.value!==e.defaultValue&&String(e.value).length<4000)V[e.id]={v:e.value}});
+ let lv=null;try{const o=document.getElementById('lv');if(o&&!o.hidden&&typeof LV!=='undefined'&&LV.id&&LV.step>0&&LV.step<3&&!LV.m){lv=LV.id;if(typeof lvClose==='function')lvClose()}}catch(e){}
+ try{sessionStorage.setItem('oxivo-resume',JSON.stringify({ts:Date.now(),h:location.hash,y:scrollY,V,lv}))}catch(e){}}
+function opsResume(){let S=null;try{S=JSON.parse(sessionStorage.getItem('oxivo-resume')||'null');sessionStorage.removeItem('oxivo-resume')}catch(e){}if(!S||Date.now()-S.ts>10*60e3)return;
+ if(S.h&&S.h.length>1&&location.hash!==S.h&&!/oxt=|code=/.test(S.h))location.hash=S.h;
+ setTimeout(()=>{let n=0;Object.entries(S.V||{}).forEach(([id,x])=>{const e=document.getElementById(id);if(!e)return;if('c' in x){if(e.checked!==x.c){e.checked=x.c;n++}}else if(e.value!==x.v){e.value=x.v;n++}else return;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});
+  if(S.lv&&typeof lvOpen==='function'){try{lvOpen(S.lv);const dr=typeof lvDraft==='function'&&lvDraft();if(dr){Object.assign(LV,dr);LV.run=false;localStorage.removeItem('lv-draft');lvRender();n++}}catch(e){}}
+  else scrollTo(0,S.y||0);
+  if(n){const t=document.createElement('div');t.id='opsrs';t.setAttribute('role','status');t.textContent=nwEN&&nwEN()?'Updated. Your entries are back.':'Aktualisiert. Deine Eingaben sind wieder da.';document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}},1600)}
+setTimeout(opsResume,300);
 function opsUpd(){if(document.getElementById('opsupd'))return;const d=document.createElement('div');d.id='opsupd';d.setAttribute('role','status');
- d.innerHTML='<span><b>Neue Version von Oxivo</b><small>Kurz neu laden, dann ist alles aktuell.</small></span><button class="main" data-opsreload>Jetzt laden</button><button class="opsx" data-opsupdx aria-label="Später">Später</button>';document.body.appendChild(d)}
-document.addEventListener('click',e=>{if(e.target.closest('[data-opsreload]'))location.reload();if(e.target.closest('[data-opsupdx]')){const d=document.getElementById('opsupd');if(d)d.remove()}});
+ d.innerHTML='<span><b>Neue Version von Oxivo</b><small>Kurz neu laden. Was du gerade eingibst, bleibt erhalten.</small></span><button class="main" data-opsreload>Jetzt laden</button><button class="opsx" data-opsupdx aria-label="Später">Später</button>';document.body.appendChild(d)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-opsreload]')){opsSnap();location.reload()}if(e.target.closest('[data-opsupdx]')){const d=document.getElementById('opsupd');if(d)d.remove()}});
 
 /* Einführung pro Rolle nach der Verwandlung */
 const OPSI={stud:[['Tests verstehen','Rechnen, simulieren und Grafiken lesen – zu jedem Test.',"location.hash='#astrand'"],['Lernen mit Biss','Lernkarten, Lernvideos, Risiko-Check und Battles gegen andere.','typeof btHome==="function"&&btHome()'],['Aufsteigen','Punkte sammeln, Abzeichen holen, in der Rangliste steigen.','typeof rkPop==="function"&&rkPop()']],
