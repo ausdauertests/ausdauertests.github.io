@@ -11,7 +11,7 @@
 <style>@font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(dmsans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}@font-face{font-family:'DM Sans';font-weight:100 1000;font-display:swap;src:url(dmsans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:light;--bg:#fff;--ink:#1a1a1a;--sub:#6a6864;--line:#dcdcda;--card:#f6f6f4}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 DM Sans,Arial,Helvetica,sans-serif}
-main{max-width:860px;margin:0 auto;padding:16px 16px 40px}
+main{max-width:860px;margin:0 auto;padding:16px 16px 40px}#rep{display:block;width:100%;border:0;min-height:60vh;margin:0 0 18px}main.rep .trk{margin-top:4px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
 .ox{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:700}.ox svg{width:30px;height:30px;flex:none}
 .org{text-align:right;font-size:12px;color:var(--sub);line-height:1.4}.org b{color:var(--ink);font-size:13px}
@@ -55,13 +55,15 @@ try{
  let raw=b;if(t==='Z')raw=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
  o=JSON.parse(new TextDecoder().decode(raw))}if(o.k==='r'){TX.t=TX.rep;TX.ft=TX.ftr}
  document.title=(o.n?o.n+' · ':'')+TX.t;
- let html=`<main><div class="top"><div class="ox">${o.bn?'':'<svg viewBox="0 0 512 512" aria-hidden="true"><rect x="7" y="7" width="498" height="498" rx="100" fill="#fff" stroke="#141414" stroke-width="14"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/></svg>'}<span>${o.bn?E(o.bn):'Oxivo'}</span></div><div class="org">${o.bn?'':'<b>Ausdauerdiagnostik</b><br>'}${TX.t}</div></div><div class="ttl"><small>${TX.t}${o.tt?' · '+E(o.tt):''}</small><h1>${E(o.n||'')}</h1>${o.d?`<span>${TX.test} ${E(o.d)}</span>`:''}${o.r?`<br><span class="res">${TX.res}: ${E(o.r)}</span>`:''}</div>`;
+ const REP=typeof o.h==='string'&&o.h.length>200&&o.k!=='r';
+ let html=REP?'<main class="rep">':`<main><div class="top"><div class="ox">${o.bn?'':'<svg viewBox="0 0 512 512" aria-hidden="true"><rect x="7" y="7" width="498" height="498" rx="100" fill="#fff" stroke="#141414" stroke-width="14"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/></svg>'}<span>${o.bn?E(o.bn):'Oxivo'}</span></div><div class="org">${o.bn?'':'<b>Ausdauerdiagnostik</b><br>'}${TX.t}</div></div><div class="ttl"><small>${TX.t}${o.tt?' · '+E(o.tt):''}</small><h1>${E(o.n||'')}</h1>${o.d?`<span>${TX.test} ${E(o.d)}</span>`:''}${o.r?`<br><span class="res">${TX.res}: ${E(o.r)}</span>`:''}</div>`;
+ if(REP)html+='<iframe id="rep" title="'+TX.rep+'" sandbox="allow-same-origin allow-modals" scrolling="no"></iframe>';
  if(o.k!=='r'){const hd=(o.b.find(b=>b[0]==='hd')||[])[1]||[],gv=re=>((hd.find(x=>re.test(x[0]))||[])[1]||'');const wk=parseInt(gv(/Zeitraum|Period/i))||8,fq=parseInt(gv(/Häufigkeit|Frequency/i))||3;
   const KEY='oxp:'+location.hash.slice(3,60);let D={};try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   let rt='';const dm=String(o.d||'').match(/(\d+)\.(\d+)\.(\d{4})/);if(dm){const x=new Date(+dm[3],+dm[2]-1,+dm[1]+wk*7);rt=String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0')+'.'+x.getFullYear()}
   html+=`<div class="trk"><div class="trkh"><b>${TX.trk}</b><span id="trkn"></span></div><div class="trkbar"><i id="trkbar"></i></div><div class="trkg">${Array.from({length:wk},(_,w)=>`<div class="trkw"><small>${TX.wk} ${w+1}</small>${Array.from({length:fq},(_,j)=>`<label><input type="checkbox" data-k="${w}-${j}"${D[w+'-'+j]?' checked':''}><span></span></label>`).join('')}</div>`).join('')}</div>${rt?`<p class="s">${TX.rt} <b>${rt}</b></p>`:''}</div>`;
   setTimeout(()=>{const upd=()=>{const b=[...document.querySelectorAll('.trk input')],n=b.filter(x=>x.checked).length;document.getElementById('trkn').textContent=`${n} / ${b.length} ${TX.units}`;document.getElementById('trkbar').style.width=(b.length?n/b.length*100:0)+'%'};document.querySelectorAll('.trk input').forEach(x=>x.onchange=()=>{D[x.dataset.k]=x.checked?1:0;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}upd()});upd()},0)}
- for(const blk of o.b){const [k,v,w,cb]=blk;
+ if(!REP)for(const blk of o.b){const [k,v,w,cb]=blk;
   if(k==='h3')continue;
   if(k==='h4')html+=`<h4>${E(v)}</h4>`;
   else if(k==='hd')html+=`<div class="hd">${v.map(([a,c])=>`<div><span>${E(a)}</span><b>${E(c)}</b></div>`).join('')}</div>`;
@@ -69,8 +71,12 @@ try{
   else if(k==='ul')html+=`<ul>${v.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`;
   else if(k==='s')html+=`<p class="s">${E(v)}</p>`;
   else if(k==='p'&&!/^Zone 1 · (locker|easy)/.test(v))html+=`<p>${E(v)}</p>`}
- html+=`<div class="act"><button class="m" onclick="print()">${TX.print}</button>${navigator.share?`<button id="sh">${TX.share}</button>`:''}</div>${/iPhone|iPad/.test(navigator.userAgent)?`<p class="s">${TX.save}</p>`:''}<p class="ft">${TX.ft}</p></main>`;
- app.innerHTML=html;const sh=document.getElementById('sh');if(sh)sh.onclick=()=>navigator.share({title:document.title,url:location.href}).catch(()=>{});
+ html+=`<div class="act"><button class="m" id="pr">${TX.print}</button>${navigator.share?`<button id="sh">${TX.share}</button>`:''}</div>${/iPhone|iPad/.test(navigator.userAgent)?`<p class="s">${TX.save}</p>`:''}<p class="ft">${TX.ft}</p></main>`;
+ app.innerHTML=html;
+ const pr=document.getElementById('pr');if(pr)pr.onclick=()=>{const f=document.getElementById('rep');try{if(f&&f.contentWindow){f.contentWindow.focus();f.contentWindow.print();return}}catch(e){}print()};
+ if(REP){const f=document.getElementById('rep');const d=new DOMParser().parseFromString(o.h,'text/html');d.querySelectorAll('script,iframe,object,embed,form,link,meta,base').forEach(x=>x.remove());d.querySelectorAll('*').forEach(x=>{[...x.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))x.removeAttribute(a.name)})});
+  const st=d.createElement('style');st.textContent='@media screen{html{background:#fff}body{margin:0;padding:0 0 8px;font-size:10.5pt}.pg{min-height:0!important;display:block!important;padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid #e3e3e3}.pg:last-child{border-bottom:0;margin-bottom:0}.foot{display:none!important}.top{flex-wrap:wrap;gap:12px}.top img{max-width:60%!important}.ttl{flex-wrap:wrap;gap:6px 16px}.ttl .pid{text-align:left!important}table{display:block;overflow-x:auto;width:100%}td,th{font-size:9.5pt}.tpwks{overflow-x:auto}.sc{flex-wrap:wrap}}@media screen and (max-width:520px){td,th{font-size:8.6pt!important;padding:1.1mm 1.4mm!important}.ttl h1{font-size:15pt}}';d.head.appendChild(st);
+  f.srcdoc='<!DOCTYPE html>'+d.documentElement.outerHTML;const fit=()=>{try{const b=f.contentDocument;if(b&&b.documentElement)f.style.height=b.documentElement.scrollHeight+'px'}catch(e){}};f.onload=()=>{fit();setTimeout(fit,400);setTimeout(fit,1500)};addEventListener('resize',fit)}const sh=document.getElementById('sh');if(sh)sh.onclick=()=>navigator.share({title:document.title,url:location.href}).catch(()=>{});
 }catch(e){app.innerHTML=`<p class="err">${TX.err}</p>`}
 })();
 </script>
