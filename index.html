@@ -2462,6 +2462,7 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Lernkarten',d:'Fragen aus allen Themen',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -2767,7 +2768,7 @@ function chOpen(){const x=document.querySelector('[data-mclose]');if(x)x.click()
  CHS.th=null;ov.innerHTML=`<div class="lvbox chbox">${chTop('Nachrichten')}<div id="chl"><p class="btnote">Lade …</p></div></div>`;chList()}
 function chTop(t,back){return `<div class="lvtop"><div>${back?'<button class="lkback" data-chback>‹ Zurück</button>':mBack('Mein Bereich')}<b>${esc(t)}</b></div><button class="lvx" data-chx aria-label="Schliessen"><i class="ic ic-close"></i></button></div>`}
 function chList(){window.oxDB('chat_threads',chArgs()).then(R=>{const el=$('chl');if(!el)return;if(!R||R.err){el.innerHTML='<p class="btnote">'+(R&&R.err==='who'?'Bitte im Profil deine PIN bestätigen.':'Konnte nicht geladen werden.')+'</p>';if(R&&R.err==='who')spPinLost();return}
-  CHS.L=R;const T=R.threads||[],tea=['admin','doz'].includes(R.role);const grp=[['Kanäle',T.filter(x=>x.kind==='all'||x.kind==='class'||x.kind==='team')],[R.role==='coach'?'Team und Admin':'Dozierende',T.filter(x=>['admin','doz'].includes(x.kind)||(x.kind==='coach'))],['Lernende',T.filter(x=>x.kind==='stud')]];
+  CHS.L=R;const T=R.threads||[],tea=['admin','doz'].includes(R.role);const grp=[['Kanäle',T.filter(x=>x.kind==='all'||x.kind==='class'||x.kind==='team')],[R.role==='coach'?'Team':'Dozierende',T.filter(x=>['admin','doz'].includes(x.kind)||(x.kind==='coach'))],['Lernende',T.filter(x=>x.kind==='stud')]];
   el.innerHTML=(tea?`<div class="chnew"><button class="main" data-chnew>Neue Nachricht an Lernende</button></div>`:`<p class="btnote">Du kannst Dozierenden schreiben. Im Klassenkanal siehst du Mitteilungen und kannst antworten.</p>`)+grp.filter(g=>g[1].length).map(([h,L])=>`<h4 class="lkh">${h}</h4>`+L.map(x=>`<button class="chth${x.unread?' un':''}" data-chth="${esc(x.th)}" data-chn="${esc(x.name)}">${chIco(x.kind)}<span><b>${esc(x.name)}</b><small>${x.prev?esc(x.prev):(x.kind==='all'||x.kind==='class'?'Noch keine Mitteilung':'Noch keine Nachricht')}</small></span><em>${x.last?chT(x.last):''}${x.unread?`<i>${x.unread}</i>`:''}</em></button>`).join('')).join('')}).catch(()=>{const el=$('chl');if(el)el.innerHTML='<p class="btnote">Keine Verbindung.</p>'})}
 function chNew(){const ov=$('chat');ov.innerHTML=`<div class="lvbox chbox">${chTop('Neue Nachricht',1)}<label class="chsel">Klasse<select id="chcl"><option value="">Klasse wählen …</option></select></label><div id="chpp"></div></div>`;
  window.oxDB('list_classes',{p:window.oxAcc().c}).then(L=>{const s=$('chcl');if(!s)return;(Array.isArray(L)?L:[]).forEach(k=>{const o=document.createElement('option');o.value=o.textContent=k.name;s.appendChild(o)})}).catch(()=>{})}
