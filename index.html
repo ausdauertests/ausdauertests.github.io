@@ -337,6 +337,18 @@ html[data-acc] .stc:hover{box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 18%
  #lv .lv3.ng .lvwalk .lvlap{min-height:120px!important;font-size:26px!important}
 }
 #lv [data-lvrun].lvdone{opacity:.55;cursor:default}
+/* Messung löschen */
+.lvsavedl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lvmdel{color:#b23a2a!important;font-size:14px;font-weight:600}
+.pra .prmdel{color:#b23a2a;border-color:#e3b3ab}
+.pra .prmdel[data-sure="1"]{background:#b23a2a;color:#fff;border-color:#b23a2a}
+.pra{white-space:nowrap}
+@media(max-width:600px){
+ #prof .prb .tpt th:nth-child(3),#prof .prb .tpt td:nth-child(3){display:none}
+ #prof .prb .tpt{width:100%;min-width:0}
+ #prof .pra{text-align:right}
+ #prof .pra button{padding:5px 8px;font-size:13px;min-height:34px;margin-left:4px}
+}
 #opsupd{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4000;display:flex;align-items:center;gap:10px;width:min(560px,calc(100vw - 24px));padding:12px 12px 12px 16px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:0 18px 40px rgb(0 0 0/.25);animation:opsup .4s cubic-bezier(.2,1.2,.4,1)}
 #opsupd span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}#opsupd b{font-size:15px}#opsupd small{font-size:13px;opacity:.75}
 #opsupd .main{background:var(--bg);color:var(--ink);border-color:var(--bg);white-space:nowrap}#opsupd .opsx{background:none;border:0;color:var(--bg);opacity:.75;padding:0 6px}
@@ -2672,6 +2684,9 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
+
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Lernkarten',d:'Fragen aus allen Themen',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -4463,6 +4478,8 @@ function msCmpHTML(a,b){const R=msCmpRows(a,b),w=msVarWarn(a,b);return `<div cla
  L.forEach(x=>x.on=on.has(x.id)?1:0);msPut(L);MON=true;msList();document.querySelectorAll('.msp').forEach(p=>{if(!p.hidden)msPanel(p.id.split('-')[0])})}catch(e){MCOL=null}})();
 async function msUp(m){if(!MCOL)return false;try{const o=JSON.parse(JSON.stringify(m));delete o.on;await MCOL.doc('m_'+m.id).set(o);return true}catch(e){return false}}
 async function msSave(m,online){const L=msAll(),i=L.findIndex(x=>x.id===m.id);m.u=Date.now();if(i<0)L.push(m);else L[i]=m;m.on=0;if(online)m.on=await msUp(m)?1:0;const ok=msPut(L);msList();return ok}
+function msAfterDel(){try{const pv=$('prof');if(pv&&!pv.hidden&&pv.dataset.name){const n=pv.dataset.name.trim().toLowerCase();if(msAll().some(m=>(m.p||'–').trim().toLowerCase()===n)||kdAll().some(x=>x.n.trim().toLowerCase()===n))profOpen(pv.dataset.name);else profClose()}}catch(x){}try{cuList()}catch(x){}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-lvmdel]');if(!b||!LV.m)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich löschen? Nochmals tippen';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Messung löschen'}},4000);return}const id=LV.m.id;LV.m=null;await msDel(id);msAfterDel();lvClose()});
 async function msDel(id){const L=msAll().filter(x=>x.id!==id);msPut(L);MSEL.delete(id);if(MCOL)try{await MCOL.doc('m_'+id).delete()}catch(e){}msList()}
 /* ---- Teilen: kompakter Code ---- */
 const b64u=u8=>{let s='';u8.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
@@ -4548,7 +4565,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,[da
  if(d.ms==='pdf'){const o=b.innerHTML;b.textContent='…';try{await msPDF(m)}catch(x){out.innerHTML='<p class="fb no">PDF konnte nicht erstellt werden.</p>'}b.innerHTML=o;return}
   if(d.ms==='up'){b.textContent='…';m.on=await msUp(m)?1:0;msPut(L);msList();return}
   if(d.ms==='share'){const code=await msEnc(m),u=APPURL+'#m='+code;out.innerHTML=`<div class="qrbox"><div class="qrimg">${qrSVG(u)}</div><div><b>Messung teilen · ${esc(m.p)} · ${esc(m.snap.title)}</b><p class="read">QR-Code mit der Handykamera scannen: Die Messung öffnet sich in der App und wird dort gespeichert. Oder den Code kopieren und unter «Meine Messungen» einfügen.</p><textarea readonly rows="3" class="mscode">${esc(code)}</textarea><div class="btns"><button data-mcopy="1">Code kopieren</button>${navigator.share?'<button data-mshare="1">Teilen …</button>':''}</div></div></div>`;out.dataset.code=code;out.dataset.url=u;out.scrollIntoView({block:'nearest'});return}
-  if(d.ms==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich?';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Löschen'}},3000);return}await msDel(id);return}}
+  if(d.ms==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich?';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Löschen'}},3000);return}await msDel(id);msAfterDel();return}}
  if(d.mcopy){const o=$('ms-act');try{await navigator.clipboard.writeText(o.dataset.code);b.textContent='✓ Kopiert'}catch(x){const t=o.querySelector('textarea');t.select()}return}
  if(d.mshare){const o=$('ms-act');try{await navigator.share({title:'Messung',text:'Ausdauertest-Messung öffnen:',url:o.dataset.url})}catch(x){}return}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.msel){t.checked?MSEL.add(t.dataset.msel):MSEL.delete(t.dataset.msel);const c=$('ms-cmpb');if(c)c.disabled=MSEL.size!==2;return}
@@ -4744,7 +4761,7 @@ function lvP4(){lvApply();const k=LV.k,P=LV.P||{};const c=msCap(k);
  ${pv?`<h4>Verlauf</h4>${tr}<p class="note">Vortest ${msDate(pv.d)}: ${lvE(cr[1])} → heute ${lvE(cr[2])}${cr[3]?' · <b>'+lvE(cr[3])+'</b>':''}${msVarWarn(pv,LV.m)?' · '+lvE(msVarWarn(pv,LV.m)):''}</p>`:''}
  ${rt?`<p class="lrrt"><i class="ic ic-bell"></i>Nächster Test empfohlen: <b>${msDate(rt)}</b> · gleiches Protokoll</p>`:''}
  ${S.plan.length?`<details class="fold lvkurz"><summary>Kurzempfehlung aus dem Test</summary>${S.lvl?`<p class="note">${lvE(S.lvl)}</p>`:''}<ul>${S.plan.map(x=>`<li>${lvE(x)}</li>`).join('')}</ul></details>`:''}</div>
- <p class="fb ok" id="lv-saved">✓ Gespeichert unter «Kunden»</p>
+ <p class="fb ok lvsavedl" id="lv-saved"><span>✓ Gespeichert unter «Kunden»</span><button class="linkb lvmdel" data-lvmdel>Messung löschen</button></p>
  <div class="lvact"><button class="main lvpri" data-lvprint><i class="ic ic-print"></i><span><b>Bericht + Trainingsplan drucken</b><small>Kompakt im Oxivo-Layout, 2 Seiten</small></span></button><button class="lvsec" data-lvproto><i class="ic ic-doc"></i><span><b>Testprotokoll ausgefüllt</b><small>Original-PDF mit Resultat, Messwerten und Logo</small></span></button></div>
  <div class="tpphone" id="tp-phone" hidden></div>
  <h4 class="lvoh">Weitere Ausgaben</h4><div class="tgrp lvlist"><button data-tpphone><i class="ic ic-ext"></i><span>Ergebnis und Plan aufs Handy (QR)</span></button><button data-tpprint><i class="ic ic-print"></i><span>Nur Trainingsplan drucken</span></button><button data-lvics><i class="ic ic-bell"></i><span>Retest in Kalender eintragen</span></button><button data-lvpdf><i class="ic ic-doc"></i><span>Messprotokoll als PDF</span></button></div>
@@ -4970,7 +4987,7 @@ function profOpen(name,edit){const nk=String(name).trim().toLowerCase(),L=msAll(
  const sex=(C&&C.sex)||lv('sex'),age=(C&&kdAge(C))||lv('age'),cm=(C&&C.cm)||lv('cm'),kg=(C&&C.kg)||lv('kg'),rhf=(C&&C.rhf)||'',note=(C&&C.note)||'',tel=(C&&C.tel)||'',mail=(C&&C.mail)||'';const byT={};L.forEach(m=>(byT[m.t]=byT[m.t]||[]).push(m));
  const blocks=Object.entries(byT).map(([t,ms])=>{const nums=ms.map(m=>msNum(m.snap.big));const d=nums.length>1&&Number.isFinite(nums[nums.length-1])&&Number.isFinite(nums[nums.length-2])?nums[nums.length-1]-nums[nums.length-2]:null;
   return `<div class="prb"><div class="prh"><b>${esc(ms[0].snap.title)}</b>${profSpark(nums)}${d!=null?`<span class="prd ${d>0?'up':d<0?'dn':''}">${d>0?'▲ +':d<0?'▼ ':'= '}${f(d,Math.abs(d)<10?1:0)} seit letztem Test</span>`:''}</div>
-  <table class="tpt"><thead><tr><th>Datum</th><th>Ergebnis</th><th>Durchführung</th><th></th></tr></thead><tbody>${ms.slice().reverse().map(m=>`<tr><td>${msDate(m.d)}</td><td><b>${esc(m.snap.big)}</b></td><td>${esc(m.snap.vr||'–')}</td><td class="pra"><button data-ms="pdf" data-id="${esc(m.id)}">PDF</button>${m.tp&&m.tp.html?`<button data-ms="tpp" data-id="${esc(m.id)}">Plan</button>`:''}</td></tr>`).join('')}</tbody></table></div>`}).join('');
+  <table class="tpt"><thead><tr><th>Datum</th><th>Ergebnis</th><th>Durchführung</th><th></th></tr></thead><tbody>${ms.slice().reverse().map(m=>`<tr><td>${msDate(m.d)}</td><td><b>${esc(m.snap.big)}</b></td><td>${esc(m.snap.vr||'–')}</td><td class="pra"><button data-ms="pdf" data-id="${esc(m.id)}">PDF</button>${m.tp&&m.tp.html?`<button data-ms="tpp" data-id="${esc(m.id)}">Plan</button>`:''}<button class="prmdel" data-ms="del" data-id="${esc(m.id)}" title="Messung löschen">Löschen</button></td></tr>`).join('')}</tbody></table></div>`}).join('');
  const prog=Object.entries(byT).map(([t,ms])=>{const v=ms.map(m=>[m,msNum(m.snap.big)]).filter(x=>Number.isFinite(x[1]));if(v.length<2)return '';const a=v[0],z=v[v.length-1],d=z[1]-a[1],pc=a[1]?d/Math.abs(a[1])*100:0;return `<div class="prgi"><b>${esc(ms[0].snap.title)}</b><span>${esc(a[0].snap.big)} → <b>${esc(z[0].snap.big)}</b></span><span class="prd ${d>0?'up':d<0?'dn':''}">${d>0?'+':d<0?'−':'±'}${f(Math.abs(pc),0)} % seit ${msDate(a[0].d)}</span></div>`}).join('');
  const rt=last?retestOf(last):null;const opts=Object.entries(T).map(([id,t])=>`<option value="${id}"${last&&id===last.t?' selected':''}>${t.title}</option>`).join('');
  let ov=$('prof');if(!ov){ov=document.createElement('div');ov.id='prof';ov.className='lvov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov)}
