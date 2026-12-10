@@ -219,6 +219,24 @@ html[data-role=coach] [data-bt]{display:none!important}
 #tmcl .tminb{flex-wrap:wrap;gap:8px}
 #tmcl .tminb>span{flex:1 1 100%}
 #tmcl .tminb button{padding:8px 14px;font-size:.92em}
+
+#tmqr[hidden],#btb[hidden],#chview[hidden],#srov[hidden],#opsupd[hidden],#oxrev[hidden]{display:none!important}
+#tmqr{padding:16px;overflow:auto}
+.tmqrb{position:relative;width:min(92vw,400px)!important;padding:26px 22px 20px!important}
+.tmqrb small{display:block;font:700 12px DM Sans,Arial;letter-spacing:.12em;text-transform:uppercase;color:#6b6b67}
+.tmqrb h3{margin:4px 40px 10px;font-size:22px;line-height:1.2}
+.tmqrb svg{max-width:280px;margin:0 auto;display:block}
+.tmqrb p{margin:6px 0 12px;font-size:15px;line-height:1.45;color:#444}
+.tmqrx{position:absolute;top:12px;right:12px}
+.tmqrbt{display:flex;flex-direction:column;gap:8px}
+.tmqrbt button{min-height:46px;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tmqrbt .ic{margin:0}
+.tmqrfb{min-height:1.3em;font-size:14px!important;color:#23803a!important;margin:8px 0 0!important}
+.tmcode{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;align-items:center}
+.tmcode small{grid-column:1/-1}.tmcode b{grid-column:1/-1;font-size:22px}
+.tmcode button{width:100%;margin:0!important}
+@media(max-height:900px){.tmqrb svg{max-width:220px}.tmqrb h3{font-size:19px}.tmqrb p{font-size:14px}}
+.tmqrbt{display:grid;grid-template-columns:1fr 1fr}.tmqrbt .main{grid-column:1/-1}
 .srbtn{display:inline-flex;align-items:center;gap:6px;height:36px;min-height:36px;padding:0 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;font:inherit;font-size:13.5px;cursor:pointer;margin-right:6px}
 .srbtn span,.srbtn kbd{display:none}.srbtn kbd{font:inherit;font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
 @media(min-width:900px){.srbtn{padding:0 12px;min-width:220px;justify-content:flex-start;color:var(--sub)}.srbtn span{display:inline;flex:1;text-align:left}.srbtn kbd{display:inline}}
@@ -2824,6 +2842,8 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Lernkarten',d:'Fragen aus allen Themen',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -3244,13 +3264,21 @@ function tmOpen(){const x=document.querySelector('[data-mclose]');if(x)x.click()
 function tmTop(){return `<div class="lvtop"><div>${mBack('Mein Bereich')}<b>Mein Team</b></div><button class="lvx" data-tmx aria-label="Schliessen"><i class="ic ic-close"></i></button></div>`}
 function tmRender(){tmList().then(L=>{const el=$('tml');if(!el)return;const mine=L.filter(t=>t.mine),other=L.filter(t=>!t.mine);
  el.innerHTML=(mine.length?mine.map(t=>`<div class="tmcard"><div class="tmhd"><span class="tmav">${esc(t.name.slice(0,2).toUpperCase())}</span><div><b>${esc(t.name)}</b><small>${t.members.length} ${t.members.length===1?'Mitglied':'Mitglieder'}${t.owner?' · du leitest das Team':''}</small></div></div>
-  <div class="tmcode"><small>Einladungscode</small><b>${esc(t.join_code)}</b><button data-tmcopy="${esc(t.join_code)}">Kopieren</button><button data-tmqr="${esc(t.join_code)}">QR</button></div>
+  <div class="tmcode"><small>Einladungscode</small><b>${esc(t.join_code)}</b><button data-tmcopy="${esc(t.join_code)}">Kopieren</button><button data-tmqr="${esc(t.join_code)}" data-tmn="${esc(t.name)}">QR</button><button data-tmshl="${esc(t.join_code)}" data-tmn="${esc(t.name)}">Link teilen</button></div>
   <div class="tmmem">${t.members.map(m=>`<span class="${m.me?'me':''}">${esc(m.name)}${m.owner?' <em>Leitung</em>':TMR[m.role]?` <em>${TMR[m.role]}</em>`:''}${t.owner&&!m.me?`<button class="tmkick" data-tmkick="${m.h}" data-tmt="${t.id}" aria-label="Entfernen">×</button>`:''}</span>`).join('')}</div>${t.owner?`<button class="tmlink" data-tmrenew="${t.id}">Neuen Einladungscode erstellen</button>`:''}
   <div class="btns"><button class="main" data-tmchat="${t.id}" data-tmn="${esc(t.name)}">Team-Chat</button><button data-tmcl="${t.id}" data-tmn="${esc(t.name)}">Kundenliste (${t.clients||0})</button><button data-tmleave="${t.id}">Team verlassen</button></div></div>`).join(''):'<p class="btnote">Du bist noch in keinem Team. Ein Team ist z. B. dein Gym oder Arbeitsort – unabhängig von der Klasse. Im Team schreibt ihr euch, teilt eine gemeinsame Kundenliste und gebt Kund/innen weiter, z. B. für Vertretungen.</p>')+
  `<div class="tmform"><h4 class="lkh">Team erstellen</h4><div class="tmrow"><input id="tm-n" maxlength="60" placeholder="z. B. Name deines Gyms"><button class="main" data-tmnew>Erstellen</button></div>
   <h4 class="lkh">Team beitreten</h4><div class="tmrow"><input id="tm-c" maxlength="8" placeholder="T-XXXXXX" autocapitalize="characters"><button data-tmjoin>Beitreten</button></div><p class="fb" id="tmfb" aria-live="polite"></p><p class="btnote">Du kannst ein Team leiten und in bis zu 3 Teams sein. Ein Team hat höchstens 25 Personen. Beitreten kann nur, wer schon einen eigenen Oxivo-Code hat.</p></div>`+
  (other.length?`<h4 class="lkh">Alle Teams (Admin)</h4>${other.map(t=>`<div class="tmcard sm"><b>${esc(t.name)}</b><small>${t.members.map(m=>esc(m.name)).join(', ')} · Code ${esc(t.join_code)}</small><button data-tmchat="${t.id}" data-tmn="${esc(t.name)}">Chat ansehen</button></div>`).join('')}`:'')}).catch(()=>{const el=$('tml');if(el)el.innerHTML='<p class="btnote">Keine Verbindung.</p>'})}
-function tmQR(code){const url='https://oxivo.app/#team='+code;let q='';try{const Q=qrcode(0,'M');Q.addData(url);Q.make();q=Q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){}let o=$('tmqr');if(!o){o=document.createElement('div');o.id='tmqr';document.body.appendChild(o)}o.hidden=false;o.innerHTML=`<div class="tmqrb">${q}<b>${esc(code)}</b><p>Scannen oder Code bei «Team beitreten» eingeben.</p><button class="main" data-tmqrx>Schliessen</button></div>`}
+function tmQRx(){const o=$('tmqr');if(o){o.hidden=true;o.innerHTML=''}}
+document.addEventListener('click',e=>{if(e.target.id==='tmqr')tmQRx()});addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$('tmqr');if(o&&!o.hidden)tmQRx()}});
+function tmURL(code){return 'https://oxivo.app/#team='+code}
+function tmQR(code,name){const url=tmURL(code);let q='';try{const Q=qrcode(0,'M');Q.addData(url);Q.make();q=Q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){}let o=$('tmqr');if(!o){o=document.createElement('div');o.id='tmqr';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}o.hidden=false;
+ o.innerHTML=`<div class="tmqrb"><button class="lvx tmqrx" data-tmqrx aria-label="Schliessen"><i class="ic ic-close"></i></button><small>Ins Team einladen</small><h3>${esc(name||'Team')}</h3>${q}<b>${esc(code)}</b><p>Scannen oder Link schicken. Wer schon einen eigenen Oxivo-Code hat, tritt mit einem Tipp bei.</p><div class="tmqrbt"><button class="main" data-tmshl="${esc(code)}" data-tmn="${esc(name||'')}"><i class="ic ic-ext"></i>Link teilen</button><button data-tmcpl="${esc(code)}">Link kopieren</button><button data-tmcopy="${esc(code)}">Code kopieren</button></div><p class="tmqrfb" aria-live="polite"></p></div>`}
+function tmShare(code,name,b){const url=tmURL(code),text=`Komm in mein Oxivo-Team${name?' «'+name+'»':''}: Link öffnen und beitreten (Code ${code}).`;
+ if(navigator.share){navigator.share({title:'Oxivo-Team',text,url}).catch(()=>{});return}tmCopyL(code,b)}
+function tmCopyL(code,b){const url=tmURL(code),done=()=>{const f=document.querySelector('#tmqr .tmqrfb');if(f)f.textContent='Link kopiert – z. B. in WhatsApp einfügen.';if(b){const t=b.innerHTML;b.textContent='Kopiert ✓';setTimeout(()=>{if(document.body.contains(b))b.innerHTML=t},1500)}};
+ (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(done).catch(()=>{prompt('Link:',url)})}
 /* Kunden weitergeben */
 function tmShare(name){const box=document.querySelector('#prof .prnew');if(!box)return;let el=$('tmsh');if(!el){box.insertAdjacentHTML('afterend','<div class="tpphone" id="tmsh"></div>');el=$('tmsh')}el.innerHTML='<p class="btnote">Lade Team …</p>';
  tmList().then(L=>{const M=L.filter(t=>t.mine);if(!M.length){el.innerHTML='<h4>Team</h4><p class="btnote">Du bist noch in keinem Team. Menü → Mein Bereich → Mein Team.</p>';return}
@@ -3272,12 +3300,12 @@ function tmCl(team,tn){TMC={team,tn};const el=$('tml');if(!el)return;const T=(TM
  <p class="btnote">Profil und alle Messungen werden im Team gespeichert. Gibt es die Person schon, wird sie aktualisiert. Ohne Änderung werden Einträge nach 12 Monaten gelöscht.</p></div>`;
  tmCall('tc_list',{team_id:team}).then(L=>{const o=$('tmcl');if(!o)return;L=Array.isArray(L)?L:[];o.innerHTML=L.length?L.map(c=>`<div class="tminb"><span><b>${esc(c.name)}</b><small>${c.n} ${c.n===1?'Messung':'Messungen'} · von ${esc(c.by||'')} · ${new Date(c.at).toLocaleDateString('de-CH')}</small></span><button class="main" data-tmget="${c.id}">Übernehmen</button>${c.mine||own?`<button data-tmcdel="${c.id}" aria-label="Aus Liste entfernen">Entfernen</button>`:''}</div>`).join(''):'<p class="btnote">Noch keine Kund/innen in der Team-Liste.</p>'}).catch(()=>{const o=$('tmcl');if(o)o.innerHTML='<p class="btnote">Keine Verbindung.</p>'})}
 try{const _cl=cuList;cuList=function(){_cl.apply(this,arguments);tmInbox()}}catch(e){}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-team],[data-tmx],[data-tmnew],[data-tmjoin],[data-tmcopy],[data-tmqr],[data-tmqrx],[data-tmchat],[data-tmleave],[data-tmshare],[data-tmto],[data-tmtake],[data-tmdrop],[data-tmcl],[data-tmback],[data-tmadd],[data-tmget],[data-tmcdel],[data-tmput]');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-team],[data-tmx],[data-tmnew],[data-tmjoin],[data-tmcopy],[data-tmqr],[data-tmqrx],[data-tmshl],[data-tmcpl],[data-tmchat],[data-tmleave],[data-tmshare],[data-tmto],[data-tmtake],[data-tmdrop],[data-tmcl],[data-tmback],[data-tmadd],[data-tmget],[data-tmcdel],[data-tmput]');if(!b)return;const d=b.dataset;
  if(d.team!=null){tmOpen();return}if(d.tmx!=null){const o=$('team');if(o){o.hidden=true;o.innerHTML=''}if(![...document.querySelectorAll('.lvov')].some(x=>!x.hidden))document.documentElement.classList.remove('lvon');return}
  const fb=$('tmfb');
  if(d.tmnew!=null){const n=($('tm-n').value||'').trim();if(n.length<2){fb.className='fb no';fb.textContent='Bitte Teamnamen eingeben.';return}tmCall('team_create',{name:n}).then(R=>{if(R&&R.ok)tmRender();else{fb.className='fb no';fb.textContent=tmErr(R&&R.err)}});return}
  if(d.tmjoin!=null){const c=($('tm-c').value||'').trim().toUpperCase();if(!/^T-[A-Z0-9]{6}$/.test(c)){fb.className='fb no';fb.textContent='Code im Format T-XXXXXX eingeben.';return}tmCall('team_join',{join_code:c}).then(R=>{if(R&&R.ok)tmRender();else{fb.className='fb no';fb.textContent=tmErr(R&&R.err)}});return}
- if(d.tmcopy){try{navigator.clipboard.writeText(d.tmcopy);b.textContent='Kopiert'}catch(x){}return}if(d.tmqr){tmQR(d.tmqr);return}if(d.tmqrx!=null){const o=$('tmqr');if(o){o.hidden=true;o.innerHTML=''}return}
+ if(d.tmcopy){try{navigator.clipboard.writeText(d.tmcopy);b.textContent='Kopiert'}catch(x){}return}if(d.tmqr){tmQR(d.tmqr,d.tmn);return}if(d.tmshl){tmShare(d.tmshl,d.tmn,b);return}if(d.tmcpl){tmCopyL(d.tmcpl,b);return}if(d.tmqrx!=null){tmQRx();return}
  if(d.tmchat){const o=$('team');if(o){o.hidden=true;o.innerHTML=''}chOpen();setTimeout(()=>chThread('g:'+d.tmchat,'Team '+(d.tmn||'')),200);return}
  if(d.tmleave){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich verlassen?';return}tmCall('team_leave',{id:d.tmleave}).then(tmRender);return}
  if(d.tmshare!=null){const ov=$('prof'),n=ov&&ov.dataset.name;if(n)tmShare(n);return}
@@ -3288,7 +3316,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-team],[dat
  if(d.tmcdel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich?';return}tmCall('tc_del',{id:d.tmcdel}).then(()=>tmList().then(()=>TMC&&tmCl(TMC.team,TMC.tn)));return}
  if(d.tmput){const ov=$('prof'),n=ov&&ov.dataset.name;if(n){b.disabled=true;tmPut(d.tmput,n,$('tmshfb'),($('tm-ok')||{}).checked).then(()=>{b.disabled=false})}return}
  if(d.tmtake){tmTake(d.tmtake);return}if(d.tmdrop){tmCall('team_take',{id:d.tmdrop,drop_it:true}).then(tmInbox);return}});
-function tmHash(){const m=location.hash.match(/^#team=(T-[A-Z0-9]{6})$/i);if(m){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{tmOpen();setTimeout(()=>{const i=$('tm-c');if(i)i.value=m[1].toUpperCase()},800)},800)}else if(location.hash==='#kunden'){}}
+function tmHash(){const m=location.hash.match(/^#team=(T-[A-Z0-9]{6})$/i);if(m){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{tmOpen();setTimeout(()=>{const i=$('tm-c');if(i){i.value=m[1].toUpperCase();const f=$('tmfb'),j=document.querySelector('[data-tmjoin]');if(f){f.className='fb ok';f.textContent='Einladung erkannt – tippe auf «Beitreten».'}if(j){j.classList.add('main');j.scrollIntoView({block:'center'});j.focus()}}},900)},800)}else if(location.hash==='#kunden'){}}
 addEventListener('hashchange',tmHash);setTimeout(tmHash,1400);
 
 /* Verwaltung: Teams (Admin) */
