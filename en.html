@@ -821,14 +821,14 @@ html[data-role=coach] .prav{background:#b3243f}html[data-role=doz] .prav{backgro
 .bqsum{text-align:center}
 .nwrl{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}.nwrl em{font-style:normal;font-weight:600;font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:1px 8px;white-space:nowrap}
 /* Auftrag: Zeitwahl und Push-Vorschau */
-.kotm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.kotm button{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);min-height:0}.kotm button b{font-size:14.5px}.kotm button small{font-size:12px;color:var(--sub);font-weight:500;line-height:1.35}.kotm button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
-@media(max-width:480px){.kotm{grid-template-columns:1fr}}
+.kotmd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}.kotmd button{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);min-height:0}.kotmd button b{font-size:14.5px}.kotmd button small{font-size:12px;color:var(--sub);font-weight:500;line-height:1.35}.kotmd button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+@media(max-width:480px){.kotmd{grid-template-columns:1fr}}
 .kofr input[type=datetime-local]{width:100%;max-width:100%;box-sizing:border-box;text-align:left}.kofr .sitl{min-width:0}
 .kopush{margin:14px 0 4px;padding:12px;border-radius:14px;background:linear-gradient(160deg,#2b3a55,#1d2433)}.kopush .lvoh{color:rgb(255 255 255/.75);margin:0 0 8px}.kopush .note{color:rgb(255 255 255/.6);margin:8px 0 0;font-size:12px}
 .kopn{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:6px;border-radius:14px;background:rgb(255 255 255/.92);color:#111;backdrop-filter:blur(10px)}.kopi{flex:none;width:30px;height:30px;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0/.08)}
 .kopn>div{min-width:0;display:flex;flex-direction:column}.kopn small{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.04em}.kopn b{font-size:14px;line-height:1.25}.kopn span{font-size:13px;color:#333;line-height:1.35}
 .koedf{margin:10px 0}
-.kotm button,.kotm button b,.kotm button small{white-space:normal!important;overflow-wrap:anywhere}.kotm button{width:100%;box-sizing:border-box}
+.kotmd button,.kotmd button b,.kotmd button small{white-space:normal!important;overflow-wrap:anywhere}.kotmd button{width:100%;box-sizing:border-box}
 /* Tipp-Rückmeldung */
 button,.btnl,a.stc,.stc{transition:transform .09s ease,background-color .15s ease,box-shadow .15s ease,filter .15s ease;-webkit-tap-highlight-color:transparent}
 button:not(:disabled):active,.btnl:active,a.stc:active{transform:scale(.96);filter:brightness(.92)}
@@ -841,6 +841,8 @@ button.cpdone{background:#2b8a3e!important;border-color:#2b8a3e!important;color:
 .punb{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}.punb button{min-height:38px;padding:6px 12px;white-space:nowrap}
 @media(max-width:420px){.punudge{flex-wrap:wrap}.punb{flex-direction:row;width:100%;justify-content:flex-end}}
 .punudge{text-align:left}
+.kotmd button>b,.kotmd button>small{display:block;width:100%;min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:break-word;word-break:normal;hyphens:auto}
+.kotmd button{overflow:hidden;font-size:inherit;font-weight:inherit;color:inherit}
 /* Menü: Schnellzugriff-Kacheln, kompaktere Listen */
 .chbadge[hidden]{display:none!important}
 .md-q{margin:0 0 4px}
@@ -2955,7 +2957,7 @@ function koPushPrev(){const F=KOF;if(F.kind==='battle')return '';const du=F.due|
  const n=(t,b,w)=>`<div class="kopn"><span class="kopi"><svg viewBox="0 0 512 512" width="22" height="22" aria-hidden="true"><rect x="7" y="7" width="498" height="498" rx="110" fill="#fff"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/></svg></span><div><small>Oxivo · ${w}</small><b>${esc(t)}</b><span>${esc(b)}</span></div></div>`;
  return `<div class="kopush"><h4 class="lvoh">This is what the push notification looks like</h4>${n(P.t,P.b,'now')}${P.r?n(P.r.t,P.r.b,P.r.w):''}<p class="note">Only for students who allowed notifications. Without push they see the assignment when they open the app.</p></div>`}
 function koFri(){const d=new Date();d.setDate(d.getDate()+((5-d.getDay()+7)%7||7));d.setHours(18,0,0,0);const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T18:00`}
-function koTimeFields(M,minV,dueV,pre){return `<div class="kotm" role="radiogroup" aria-label="Time"><button type="button" data-${pre}mode="due" class="${M==='due'?'on':''}"><b>Due date only</b><small>Pause any time and continue later</small></button><button type="button" data-${pre}mode="min" class="${M==='min'?'on':''}"><b>Time limit from start</b><small>The timer runs as soon as someone starts – e.g. in class</small></button></div><div class="kofr">${M==='min'?`<label class="sitl">minutes per person<input id="${pre}-min" type="number" min="5" max="240" step="5" value="${minV||25}" inputmode="numeric"></label>`:''}<label class="sitl">${M==='due'?'Due':'Due date (optional)'}<input id="${pre}-due" type="datetime-local" value="${dueV||''}"><small>No submissions after this</small></label></div>`}
+function koTimeFields(M,minV,dueV,pre){return `<div class="kotmd" role="radiogroup" aria-label="Time"><button type="button" data-${pre}mode="due" class="${M==='due'?'on':''}"><b>Due date only</b><small>Pause any time and continue later</small></button><button type="button" data-${pre}mode="min" class="${M==='min'?'on':''}"><b>Time limit from start</b><small>The timer runs as soon as someone starts – e.g. in class</small></button></div><div class="kofr">${M==='min'?`<label class="sitl">minutes per person<input id="${pre}-min" type="number" min="5" max="240" step="5" value="${minV||25}" inputmode="numeric"></label>`:''}<label class="sitl">${M==='due'?'Due':'Due date (optional)'}<input id="${pre}-due" type="datetime-local" value="${dueV||''}"><small>No submissions after this</small></label></div>`}
 function koForm(){const F=KOF,ts=F.kind==='grafik'?AGRAF:Object.keys(T),sel=id=>!F.tests.length||F.tests.includes(id);
  const CK='<svg class="kock" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',allOn=!F.tests.length;
  const chips=`<div class="kochips" role="group" aria-label="Choose tests"><small>Tests</small><button type="button" data-kot="*" class="${allOn?'on':''}" aria-pressed="${allOn}">${allOn?CK:''}All tests</button>${ts.map(id=>{const on=F.tests.includes(id);return `<button type="button" data-kot="${id}" class="${on?'on':''}" aria-pressed="${on}">${on?CK:''}${esc(TNAME[id])}</button>`}).join('')}</div><p class="kosel">${allOn?`Selected: <b>all ${ts.length} Tests</b> – tap single tests to use only those.`:`Selected (${F.tests.length} of ${ts.length}): <b>${F.tests.map(id=>esc(TNAME[id])).join(', ')}</b>`}</p>`;
@@ -3151,6 +3153,7 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  <div class="lkhero">${lkRing(pa,'done')}<div><b>${M} of ${N} cards confident</b><small>${A?pm+' % of your answers correct':'No card answered yet'}</small><div class="btns"><button class="main" data-ckt="">Mixed round</button></div></div></div>
  <h4 class="lkh">Topics</h4>${SCIF.map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} cards · ${m} mastered${a?'':' · new'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
  <button class="lklink" data-sci>To the learning videos ›</button> <button class="lklink" data-gatex>Exercise: risk check ›</button></div>`}
+
 
 
 
