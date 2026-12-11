@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('oxivo-th')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>if(!Array.prototype.at){Object.defineProperty(Array.prototype,'at',{value:function(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return this[n]},writable:true,configurable:true})}if(!String.prototype.at){Object.defineProperty(String.prototype,'at',{value:function(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return this[n]},writable:true,configurable:true})}</script><script>try{document.documentElement.dataset.theme=localStorage.getItem('oxivo-th')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <script>try{if(localStorage.getItem('oxivo-lang')==='en'&&!/en\.html$/.test(location.pathname))location.replace('en.html'+location.search+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{if(localStorage.getItem('oxivo-zugang')||!/(^|\.)oxivo\.(app|ch)$|github\.io$/.test(location.hostname))document.documentElement.classList.add('oxs')}catch(e){}</script>
@@ -624,6 +624,41 @@ label.tmok{flex-direction:row!important;align-items:flex-start!important}.tmok i
 .sprn small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);font-weight:700}
 .sprn b{display:block;font-size:16px;margin-top:2px}
 .sprn em{font-style:normal;font-weight:800;color:var(--acc,#2f5fb3);white-space:nowrap}
+/* Druckvorschau (11.12.) */
+#pvov{position:fixed;inset:0;z-index:9800;background:#e7e7e4;display:flex;flex-direction:column}
+html[data-theme=dark] #pvov{background:#1b1b1b}
+#pvov .pvh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(10px,env(safe-area-inset-top)) 14px 10px;background:var(--bg,#fff);border-bottom:1px solid var(--line)}
+#pvov .pvt{min-width:0}#pvov .pvt small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);font-weight:700}
+#pvov .pvt b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pvov .pvb{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+#pvov .pvb .main{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px}
+#pvov .pvw{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 8px;position:relative}
+#pvov .pvs{margin:0 auto;box-shadow:0 6px 24px rgb(0 0 0/.18);background:#fff;overflow:hidden}
+#pvov iframe{display:block;border:0;background:#fff;transform-origin:0 0}
+#pvov .pvl{position:absolute;top:40%;left:0;right:0;text-align:center;color:var(--sub);font-weight:700}
+#pvov .pvn{margin:0;padding:8px 14px max(10px,env(safe-area-inset-bottom));font-size:12px;color:var(--sub);text-align:center;background:var(--bg,#fff);border-top:1px solid var(--line)}
+@media print{html.pvon body>*:not(#pvov){display:none!important}}
+/* Neuer Code: klarer Ablauf (11.12.) */
+#adkw[hidden]{display:none!important}
+.adstep{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;margin:14px 0 8px;grid-column:1/-1}
+.adstep span{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:12px}
+.adroles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;grid-column:1/-1}
+@media(max-width:700px){.adroles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.adrole{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px;border:1.5px solid var(--line);border-left:5px solid var(--rc);border-radius:12px;background:var(--card);min-height:72px;cursor:pointer}
+.adrole b{font-size:15px}.adrole small{font-size:12px;color:var(--sub);line-height:1.35}
+.adrole.on{border-color:var(--rc);box-shadow:0 0 0 2px var(--rc) inset;background:color-mix(in srgb,var(--rc) 8%,var(--card))}
+.adsum{grid-column:1/-1;border:1.5px solid var(--line);border-left:5px solid var(--rc,#999);border-radius:12px;padding:12px 14px;background:var(--card)}
+.adsum .adsr{display:flex;align-items:center;gap:8px;font-size:15px}.adsum .adsr i{width:10px;height:10px;border-radius:50%}
+.adsum .adsl{font-size:14px;margin-top:6px;line-height:1.6}.adsum em{font-style:normal;font-size:12px;font-weight:700;color:#b35c00;margin-left:6px}.adsum em.ok{color:#2b8a3e}
+.adsum .adw{margin:8px 0 0;font-size:13px;font-weight:700;color:#c92a2a}.adsum .adw.ok{color:#2b8a3e}
+/* Abzeichen mit Bild (11.12.) */
+.axb.axi{background:#1c1c1e;overflow:visible}
+.axb.axi img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.axb.axi img+svg{display:none}
+.axb.axi{box-shadow:0 0 0 3px var(--bc),0 4px 10px rgb(0 0 0/.25)}
+.axb.axi.off{box-shadow:0 0 0 2px #d6d6d2}
+.axb.axi.off img{filter:grayscale(1) brightness(1.35) contrast(.7);opacity:.45}
+.axb.axi em{z-index:1}
 /* Menü: Schnellzugriff-Kacheln, kompaktere Listen */
 .chbadge[hidden]{display:none!important}
 .md-q{margin:0 0 4px}
@@ -3007,6 +3042,11 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
+
+
+
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Lernkarten',d:'Fragen aus allen Themen',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -3112,7 +3152,7 @@ function btOpp(h){const L=(BTR&&BTR.L)||[],o=L.find(x=>x.h===h),me=L.find(x=>x.m
  <div class="btns"><button class="main" data-btchal>${BTH.mode==='live'?'Live herausfordern':'Herausfordern und spielen'}</button></div><p class="btnote" id="btfb"></p></div>`.replace('${o.name}',esc(o.name))}
 function btChallenge(){const o=BTH.opp,g=BTH.g,fb=$('btfb');if(!o)return;const seed=Math.floor(Math.random()*2e9);if(fb)fb.textContent='Sende …';
  (btT()?btCall('battle_create_t',{class_name:BTH.cls,opp:o.h,game:g,seed,mode:BTH.mode}):btCall('battle_create',Object.assign(btMe(),{opp:o.h,game:g,seed,mode:BTH.mode}))).then(R=>{if(!R||!R.ok){const e=R&&R.err;if(fb)fb.textContent=e==='limit'?'Heute schon 5 Duelle gegen diese Person. Morgen wieder.':e==='pin'?'Bitte zuerst im Profil deine PIN bestätigen.':'Das hat nicht geklappt. Bitte nochmals versuchen.';if(e==='pin')spPinLost();return}
-  const b=R.b;if(b.mode==='live')btLobby(b);else btStartDB(b)}).catch(()=>{if(fb)fb.textContent='Keine Verbindung.'})}
+  const b=R.b;try{bdAdd('chal')}catch(e){}if(b.mode==='live')btLobby(b);else btStartDB(b)}).catch(()=>{if(fb)fb.textContent='Keine Verbindung.'})}
 function btOpenId(id){if(!btDB())return;lkOv('bt');btCall('battle_get',{me:rkName(),id}).then(b=>{if(!b){btHome();return}const mine=b[b.me+'_res'];
  if(mine||b.status==='declined'){btFinal(b);return}
  if(b.mode==='live'){if(b.me==='b'&&!b.start_at){btCall('battle_accept',Object.assign(btMe(),{id:b.id})).then(x=>{if(x&&x.id)btLive(x)})}else if(b.start_at)btLive(b);else btLobby(b);return}
@@ -3161,7 +3201,7 @@ function btScore(it,a,rem,T){const sp=Math.round(50*Math.max(0,rem)/T);if(a==nul
 function btAnswer(a){const B=BTX;if(!B||B.ans!=null)return;const it=B.I[B.ri],rem=btRem();B.ans=a==null?-1:a;if(B.mode!=='live'&&B.mode!=='tour')clearInterval(B.tm);const tb=$('bttb');if(tb)tb.style.animationPlayState='paused';
  const pts=btScore(it,a,rem,B.Tm),pi=B.mode==='hot'?B.cur:0;B.S[pi][B.ri]=pts;B.A[pi][B.ri]=a;const good=pts>=100||(it.t==='num'&&pts>=90);btSnd(good?'ok':a==null?'no':pts>0?'ok':'no');
  if(B.mode==='live'&&B.b)btCall('battle_live',Object.assign(btMe(),{id:B.b.id,rnd:B.ri,pts})).catch(()=>{});if(B.mode==='tour')btCall('tour_pts',Object.assign(btMe(),{id:B.tour.id,rnd:B.ri,pts})).catch(()=>{});
- if(it.g==='nomo'||B.g==='nomo'){if(a===it.c)try{bdAdd('nomo')}catch(e){}}
+ if(it.g==='nomo'||B.g==='nomo'){if(a===it.c)try{bdAdd('nomo')}catch(e){}}try{if(good){if(B.g==='gate'||it.g==='gate')bdAdd('gate');if(B.g==='grafik'||it.g==='grafik')bdAdd('graph');B.cmb=(B.cmb||0)+1;if(B.cmb>=5)bdAdd('combo',B.cmb)}else B.cmb=0}catch(e){}
  const ov=$('bt');
  if(it.t==='mc')ov.querySelectorAll('[data-bta]').forEach(b=>{const i=+b.dataset.bta;b.disabled=true;if(i===it.c)b.classList.add('ok');else if(i===a)b.classList.add('no')});
  if(it.t==='num'){const i=$('btnum');if(i)i.disabled=true;const bt=ov.querySelector('[data-btnum]');if(bt)bt.disabled=true}
@@ -3289,7 +3329,7 @@ function btTourJoin(t){const v=$('btinv');if(v)v.remove();try{localStorage.setIt
   ov.innerHTML=`<div class="btstage"><div class="btgame">${btIco(t.game,1)}<b>Klassen-Turnier</b><small>${esc(btGN(t.game))} · ${B.I.length} Runden</small></div><div class="btcd" id="btcd"><span class="wt">Du bist dabei</span></div><p class="btnote" id="btlobw" style="text-align:center;color:#cfd">Warte, bis deine Lehrperson startet. Die Fragen kommen hier aufs Handy.</p></div>`;btSnd('vs');btLiveRun()})}
 function btTourPoll(B){btCall('tour_board',{id:B.tour.id,me:rkName()}).then(R=>{if(!R||BTX!==B)return;if(R.start_at){B.st=new Date(R.start_at).getTime();if(R.now)B.off=new Date(R.now)-Date.now()}if(R.closed&&B.ri<0){const w=$('btlobw');if(w)w.textContent='Das Turnier wurde beendet.';clearInterval(B.tm);clearInterval(B.pl);return}const lw=$('btlobw');if(lw&&B.ri<0){const n=(R.board||[]).length;lw.textContent=`${n} ${n===1?'Person ist':'Personen sind'} dabei. Warte, bis deine Lehrperson startet.`}const L=R.board||[],k=L.findIndex(x=>x.me);B.of=L.length;B.place=k>=0?k+1:0;B.tb=L;const s=$('bts1');if(s)s.textContent=B.place?B.place+'.':'–';const sm=document.querySelector('#bt .bthp.r small');if(sm)sm.textContent=B.of?'von '+B.of:'Platz'}).catch(()=>{})}
 function btTourEnd(B){clearInterval(B.pl);const ov=lkOv('bt');ov.innerHTML=`<div class="lvbox btbox"><div class="btlob"><div class="btpulse">${btIco(B.g,1)}</div><b>Rangliste wird berechnet …</b></div></div>`;
- setTimeout(()=>btCall('tour_board',{id:B.tour.id,me:rkName()}).then(R=>{const L=(R&&R.board)||[],k=L.findIndex(x=>x.me),pl=k+1;const e=btAward('t'+B.tour.id,pl===1);
+ setTimeout(()=>btCall('tour_board',{id:B.tour.id,me:rkName()}).then(R=>{const L=(R&&R.board)||[],k=L.findIndex(x=>x.me),pl=k+1;const e=btAward('t'+B.tour.id,pl===1);if(pl===1)try{bdAdd('tour')}catch(x){}
   const t=B.S[0].reduce((s,x)=>s+(x||0),0);ov.innerHTML=`<div class="lvbox btbox btfin${pl===1?' won':''}">${btTop('Turnier-Resultat',1)}<div class="btres"><b>${pl?pl===1?'Turniersieg!':'Platz '+pl:'Gespielt!'}</b><small>${t} Punkte · ${L.length} Teilnehmende</small></div>
   ${L.slice(0,10).map((x,i)=>`<div class="btprow${x.me?' me':''}"><i>${i+1}</i><b>${esc(x.name)}</b><small>${x.pts} Punkte</small></div>`).join('')}
   ${e?`<div class="btearn"><b>+${e}</b><span>Punkte für deinen Rang</span></div>`:''}<div class="btns"><button data-bthome>Übersicht</button></div></div>`;setTimeout(()=>{btSnd(pl===1?'win':'ok');if(pl===1)btConfetti(ov)},400)}).catch(()=>{}),2500)}
@@ -3783,7 +3823,7 @@ async function clsPDF(k){const A=clsA();k=k||CLS.k;if(!A||!k)return;const b=docu
   <div class="kp"><div><b>${L.length}</b><span>Lernende</span></div><div><b>${act}</b><span>aktiv in 30 Tagen</span></div><div><b>${avg}</b><span>Ø Rangpunkte</span></div><div><b>${cs}</b><span>verschiedene Fälle gelöst</span></div></div>
   <table><thead><tr><th>Name</th><th class="n">Rangpunkte</th><th></th><th class="n">Fälle</th><th class="n">richtig</th><th class="n">Übungspunkte</th><th class="n">aktive Tage</th><th>zuletzt</th></tr></thead><tbody>${L.map(p=>{const mx=Math.max(1,...L.map(x=>x.pts));return `<tr><td>${esc(p.n)}</td><td class="n"><b>${p.pts}</b></td><td style="width:70pt"><span class="bar" style="width:${Math.round(p.pts/mx*66)}pt"></span></td><td class="n">${p.cases.size}</td><td class="n">${p.nn?Math.round(p.ok/p.nn*100)+' %':'–'}</td><td class="n">${p.prac}</td><td class="n">${p.days.size}</td><td>${p.last?new Date(p.last).toLocaleDateString('de-CH'):'–'}</td></tr>`}).join('')||'<tr><td colspan="8">Noch keine Daten.</td></tr>'}</tbody></table>
   <p class="ft">Rangpunkte = Punkte aus Fällen und Übungen (wie in der Rangliste). «richtig» = Anteil richtiger Antworten in den abgegebenen Fällen. Aktive Tage = Tage mit Anmeldung in der App.</p></body></html>`;
-  let fr=$('cls-pf');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='cls-pf';fr.setAttribute('aria-hidden','true');fr.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.appendChild(fr);const d=fr.contentWindow.document;d.open();d.write(html);d.close();FW(d,()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(x){}})}
+  pvOpen(html,'Lernstand · '+k)}
  finally{if(b)b.disabled=false}}
 document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('[data-clslive]')){e.preventDefault();clsOpen();return}
@@ -3931,7 +3971,7 @@ function sciSeen(){try{return JSON.parse(localStorage.getItem('oxivo-sci')||'{}'
 function sciOv(){let ov=$('sci');if(!ov){ov=document.createElement('div');ov.id='sci';ov.className='lvov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov)}ov.hidden=false;document.documentElement.classList.add('lvon');return ov}
 const SAY={astrand:56,pwc:62,conconi:51,gehtest:49,laktat:53,ukk:97,cooper:68};
 function tvSeen(){try{return JSON.parse(localStorage.getItem('oxivo-tv')||'{}')}catch(e){return{}}}
-document.addEventListener('ended',e=>{const a=e.target;if(a&&a.id&&a.id.startsWith('say-')){const k=a.id.slice(4),id=Object.keys(T).find(x=>T[x].k===k);if(id){const S=tvSeen();if(!S[id]){S[id]=1;try{localStorage.setItem('oxivo-tv',JSON.stringify(S))}catch(x){}rkAdd(10)}}}},true);
+document.addEventListener('ended',e=>{const a=e.target;if(a&&a.id&&a.id.startsWith('say-')){const k=a.id.slice(4),id=Object.keys(T).find(x=>T[x].k===k);if(id){const S=tvSeen();if(!S[id]){S[id]=1;try{localStorage.setItem('oxivo-tv',JSON.stringify(S))}catch(x){}rkAdd(10);try{bdAdd('video')}catch(x){}}}}},true);
 const SCIF=[{id:'tests',n:'Ausdauertests',s:'Beispiel mit Erklärung, gesprochen',ico:'ekg'},{id:'bp',n:'Belastungsparameter',s:'Intensität, Volumen, Frequenz, Dichte, Tempo',ids:['intensitaet','volumen','frequenz','dichte','tempo','wechsel'],ico:'gauge'},{id:'more',n:'Energie & Beweglichkeit',s:'Energiebilanz und Dehnen',ids:['energie','dehnen'],ico:'energie'}];
 function sciFold(id){return SCIF.find(f=>f.id===id||(f.ids&&f.ids.includes(id)))}
 const SICO={intensitaet:'<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4.5-5"/><circle cx="12" cy="16" r="1.4"/>',volumen:'<path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/>',frequenz:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8 14l1.5 1.5L12 13M13 16.5l1.5 1.5L17 15.5"/>',dichte:'<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M10 3h4M12 3v3"/>',tempo:'<path d="M9 3h6l3 17H6z"/><path d="M12 17l3.5-10"/><path d="M8 14h8"/>',wechsel:'<path d="M5 9a7 7 0 0 1 12-3l2 2"/><path d="M19 4v4h-4"/><path d="M19 15a7 7 0 0 1-12 3l-2-2"/><path d="M5 20v-4h4"/>',energie:'<path d="M12 4v16M6 20h12"/><path d="M4 9h16"/><path d="M6 9l-2.5 5a2.5 2.5 0 0 0 5 0zM18 9l-2.5 5a2.5 2.5 0 0 0 5 0z"/><circle cx="12" cy="4" r="1"/>',dehnen:'<circle cx="13" cy="4.5" r="1.8"/><path d="M13 7l-1 6-6 3"/><path d="M12 13l5 3 2 4"/><path d="M13 9l5-2"/>',bike:'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l2 7h-6M14 6h2.5"/>',run:'<circle cx="14" cy="4.5" r="1.8"/><path d="M8 20l3-6 3 2v5"/><path d="M11 14l1.5-6 4 3 3 0"/><path d="M12.5 8l-4 1-2 3"/>',walk:'<circle cx="12" cy="4.5" r="1.8"/><path d="M12 7.5v6l-3 7M12 13.5l3 7M12 9l-3.5 3.5M12 9l3.5 3"/>',drop:'<path d="M12 3.5C9 8 6.5 11 6.5 14.5a5.5 5.5 0 0 0 11 0C17.5 11 15 8 12 3.5z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',ekg:'<path d="M3 12h4l2-4 3 9 3-11 2 6h4"/>',gauge:'<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4.5-5"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'};
@@ -4108,7 +4148,7 @@ document.addEventListener('keydown',e=>{const ov=$('cards');if(!ov||ov.hidden||!
  else if(e.key==='Enter'){const nb=ov.querySelector('[data-ckn]');if(nb){e.preventDefault();nb.click()}}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cards],[data-ckx],[data-ckt],[data-cka],[data-ckn],[data-ckhome],[data-ckf]');if(!b)return;if(b.dataset.ckhome!=null){cardsHome(lkFold(LK&&LK.t)||undefined);return}if(b.dataset.ckf!=null){cardsHome(b.dataset.ckf);return}
  if(b.dataset.cards!=null){const x=document.querySelector('[data-mclose]');if(x)x.click();cardsHome();return}if(b.dataset.ckx!=null){rkFlush();const o=$('cards');o.hidden=true;o.innerHTML='';if(![...document.querySelectorAll('.lvov')].some(x=>!x.hidden))document.documentElement.classList.remove('lvon');return}
- if(b.dataset.ckt!=null){cardsOpen(b.dataset.ckt);return}if(b.dataset.cka!=null){const c=LK.pool[LK.i];if(!c||LK.ans!=null)return;LK.ans=+b.dataset.cka;LK.res[LK.i]=LK.ans===c.q[2];(LK.pick=LK.pick||[])[LK.i]=LK.ans;lkPts(c,LK.ans===c.q[2]);lkSave(c.id,c.q,LK.ans===c.q[2]);if(LK.ans===c.q[2])LK.known++;try{const t=T[c.id],qi=(QUIZ[c.id]||[]).indexOf(c.q);if(t&&qi>=0){const ok=LK.ans===c.q[2];lsMark('q',t.k,qi,ok,QUIZ[c.id].length);QZ[t.k]=QZ[t.k]||{};QZ[t.k][qi]=ok;progress(t.k)}}catch(x){}cardsShow();return}
+ if(b.dataset.ckt!=null){cardsOpen(b.dataset.ckt);return}if(b.dataset.cka!=null){const c=LK.pool[LK.i];if(!c||LK.ans!=null)return;LK.ans=+b.dataset.cka;LK.res[LK.i]=LK.ans===c.q[2];(LK.pick=LK.pick||[])[LK.i]=LK.ans;lkPts(c,LK.ans===c.q[2]);lkSave(c.id,c.q,LK.ans===c.q[2]);if(LK.ans===c.q[2]){LK.known++;LK.cmb=(LK.cmb||0)+1;if(LK.cmb>=5)try{bdAdd('combo',LK.cmb)}catch(x){}}else LK.cmb=0;try{const t=T[c.id],qi=(QUIZ[c.id]||[]).indexOf(c.q);if(t&&qi>=0){const ok=LK.ans===c.q[2];lsMark('q',t.k,qi,ok,QUIZ[c.id].length);QZ[t.k]=QZ[t.k]||{};QZ[t.k][qi]=ok;progress(t.k)}}catch(x){}cardsShow();return}
  if(b.dataset.ckn!=null){LK.i++;LK.ans=null;cardsShow()}});
 function lsBadges(){let O={};try{O=JSON.parse(localStorage.getItem('ausdauer-ls2')||'{}')}catch(e){}const L=lsGet(),ID={A:'astrand',P:'pwc',C:'conconi',G:'gehtest',L:'laktat',U:'ukk',K:'cooper'};
  return Object.entries(ID).map(([l,id])=>{const k=l.toLowerCase(),c=O['c'+k]||{n:0,r:{}},q=O['q'+k]||{n:0,r:{}},cr=Object.values(c.r).filter(Boolean).length,qr=Object.values(q.r).filter(Boolean).length,si=L.filter(x=>x.typ==='s'&&x.L===l),au=L.filter(x=>x.typ==='a'&&x.t===id);
@@ -4183,7 +4223,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adqr]');if
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('adqr')){$('adqr').remove();document.documentElement.classList.remove('lvon')}});
 /* ---- Fehler automatisch melden ---- */
 (function(){let n=0;const seen=new Set();function send(msg,src){if(n>=8)return;const k=String(msg||'').slice(0,240);if(!k||seen.has(k))return;seen.add(k);n++;setTimeout(()=>{try{const A=window.oxAcc&&window.oxAcc();if(window.oxDB)window.oxDB('error_log',{p:A?A.c:null,msg:k,src:String(src||'').slice(0,300),ua:navigator.userAgent.slice(0,200),url:(location.hash||'/').slice(0,80)}).catch(()=>{})}catch(e){}},500)}
- addEventListener('error',e=>{if(!e.message)return;send(e.message,(String(e.filename||'').split('/').pop())+':'+e.lineno+':'+e.colno)});
+ let LAST='';document.addEventListener('click',e=>{try{const t=e.target.closest('button,a,[data-btopen],[role=button]');if(t)LAST=(t.tagName.toLowerCase()+(t.id?'#'+t.id:'')+[...t.attributes].filter(a=>a.name.startsWith('data-')).map(a=>'['+a.name+']').slice(0,2).join('')+' «'+(t.textContent||'').trim().slice(0,30)+'»')}catch(x){}},true);
+ addEventListener('error',e=>{if(!e.message)return;const sa=!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);const tg=e.target&&e.target!==window&&e.target.tagName?' '+e.target.tagName:'';send(e.message+(/^Script error/.test(e.message)?' ['+(sa?'App':'Browser')+(LAST?', zuletzt: '+LAST:'')+']':''),(String(e.filename||'').split('/').pop())+':'+e.lineno+':'+e.colno+tg)});
  addEventListener('unhandledrejection',e=>{const r=e.reason,m=r&&r.message||String(r);if(/HTTP \d|Failed to fetch|abort|NetworkError|Load failed|forbidden|^code$|^pin$|^name$|network|timeout/i.test(m))return;send('Promise: '+m,String(r&&r.stack||'').split('\n').slice(0,2).join(' | '))})})();
 function adErr(){const o=$('aderr'),A=window.oxAcc&&window.oxAcc();if(!o||!A)return;o.innerHTML='<p class="adnote">Lade …</p>';window.oxDB('admin_errors',{p:A.c}).then(L=>{L=Array.isArray(L)?L:[];o.innerHTML=L.length?L.map(x=>`<div class="aderr"><small>${new Date(x.created_at).toLocaleString('de-CH',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${esc(x.label||'ohne Code')}${x.role?' ('+esc(x.role)+')':''} · ${esc(x.url||'')}</small><b>${esc(x.msg||'')}</b><small>${esc(x.src||'')} · ${esc((x.ua||'').replace(/Mozilla\/5.0 \(|\) AppleWebKit.*$/g,''))}</small></div>`).join(''):'<p class="adnote">Keine Fehlermeldungen. Gut so.</p>'}).catch(()=>{o.innerHTML='<p class="adnote">Konnte nicht geladen werden.</p>'})}
 document.addEventListener('toggle',e=>{if(e.target.id==='aderrd'&&e.target.open)adErr()},true);
@@ -4208,15 +4249,23 @@ const BDG=[
  {id:'early',n:['Frühaufsteher','Frühaufsteherin'],d:'Lernrunden vor 8 Uhr',u:'Runden',lv:[1,5,15,30],ic:'<circle cx="12" cy="14" r="4"/><path d="M12 3v3M4.9 6.9l2 2M19.1 6.9l-2 2M2 20h20"/>'},
  {id:'night',n:'Nachteule',d:'Lernrunden nach 21 Uhr',u:'Runden',lv:[1,5,15,30],ic:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'},
  {id:'duel',n:['Duellant','Duellantin'],d:'Battles gewonnen',u:'Siege',lv:[1,5,15,40],ic:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4"/>'},
- {id:'nomo',n:['Nomogramm-König','Nomogramm-Königin'],d:'Nomogramme im Battle richtig abgelesen',u:'Nomogramme',lv:[3,10,25,60],ic:'<path d="M5 3v18M12 3v18M19 3v18"/><path d="M5 16 19 7"/><circle cx="12" cy="11.5" r="1.6"/>'}];
+ {id:'nomo',n:['Nomogramm-König','Nomogramm-Königin'],d:'Nomogramme im Battle richtig abgelesen',u:'Nomogramme',lv:[3,10,25,60],ic:'<path d="M5 3v18M12 3v18M19 3v18"/><path d="M5 16 19 7"/><circle cx="12" cy="11.5" r="1.6"/>'},
+ {id:'gate',n:['Risiko-Checker','Risiko-Checkerin'],d:'Risiko-Checks richtig entschieden',u:'Entscheide',lv:[3,10,25,60],ic:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>'},
+ {id:'graph',n:['Grafik-Profi','Grafik-Profi'],d:'Grafiken richtig gelesen',u:'Grafiken',lv:[3,10,25,60],ic:'<path d="M4 20V4M4 20h16M7 15l4-4 3 3 5-6"/>'},
+ {id:'video',n:['Cineast','Cineastin'],d:'Lernvideos bis zum Schluss geschaut',u:'Videos',lv:[1,3,5,7],ic:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>'},
+ {id:'tour',n:['Turniersieger','Turniersiegerin'],d:'Klassen-Turniere gewonnen',u:'Siege',lv:[1,3,6,10],ic:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 21h8M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/>'},
+ {id:'combo',n:'Feuer und Flamme',d:'Richtige Antworten in Folge (beste Serie)',u:'in Folge',lv:[5,10,20,40],max:1,ic:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/>'},
+ {id:'alltests',n:['Allrounder','Allrounderin'],d:'Verschiedene Ausdauertests geübt',u:'Tests',lv:[2,4,6,7],max:1,ic:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'},
+ {id:'chal',n:['Herausforderer','Herausforderin'],d:'Andere zu einem Battle herausgefordert',u:'Herausforderungen',lv:[1,5,15,40],ic:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20a5 5 0 0 1 10 0M11 20a5 5 0 0 1 10 0"/>'},
+ {id:'weekend',n:['Wochenend-Held','Wochenend-Heldin'],d:'Am Wochenende gelernt',u:'Tage',lv:[1,4,10,20],ic:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'}];
 function bdN(b){if(typeof b.n==='string')return b.n;const sx=(spGet()||{}).bsx;return sx==='w'?b.n[1]:sx==='m'?b.n[0]:(b.n[0]===b.n[1]?b.n[0]:b.n[0]+'/in')}
 const BDLV=[['Stufe I','#b06a34'],['Stufe II','#9aa5b1'],['Stufe III','#d9a31a'],['Stufe IV','#2bb3a9']];
 function bdS(){try{return JSON.parse(localStorage.getItem('oxivo-bdg')||'{}')||{}}catch(e){return {}}}
 function bdVal(S,id){if(id!=='streak')return +S[id]||0;const D=new Set(S.days||[]);let n=0,d=new Date();const f=x=>x.toISOString().slice(0,10);if(!D.has(f(d)))d.setDate(d.getDate()-1);while(D.has(f(d))){n++;d.setDate(d.getDate()-1)}return Math.max(n,+S.best||0)}
 function bdLvl(b,v){let l=0;b.lv.forEach((x,i)=>{if(v>=x)l=i+1});return l}
-function bdAdd(id,n){const S=bdS(),before=BDG.map(b=>bdLvl(b,bdVal(S,b.id)));if(id==='day'){const t=new Date().toISOString().slice(0,10);S.days=Array.from(new Set((S.days||[]).concat(t))).sort().slice(-60);const cur=bdVal({days:S.days},'streak');S.best=Math.max(+S.best||0,cur)}else S[id]=(+S[id]||0)+(n||1);
+function bdAdd(id,n){const S=bdS(),before=BDG.map(b=>bdLvl(b,bdVal(S,b.id)));if(id==='day'){const t=new Date().toISOString().slice(0,10);S.days=Array.from(new Set((S.days||[]).concat(t))).sort().slice(-60);const cur=bdVal({days:S.days},'streak');S.best=Math.max(+S.best||0,cur)}else{const b=BDG.find(x=>x.id===id);if(b&&b.max)S[id]=Math.max(+S[id]||0,n||0);else S[id]=(+S[id]||0)+(n||1)}if(id==='day'){const dw=new Date().getDay(),t=new Date().toISOString().slice(0,10);if((dw===0||dw===6)&&S.wkl!==t){S.wkl=t;S.weekend=(+S.weekend||0)+1}}
  try{localStorage.setItem('oxivo-bdg',JSON.stringify(S))}catch(e){}BDG.forEach((b,i)=>{const l=bdLvl(b,bdVal(S,b.id));if(l>before[i])setTimeout(()=>bdToast(b,l),600+i*300)});try{btBdPush()}catch(e){}}
-function bdIcon(b,l,big){const c=l?BDLV[l-1][1]:'#c9c9c4';return `<span class="axb${l?'':' off'}${big?' big':''}" style="--bc:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${b.ic}</svg>${l?`<em>${['I','II','III','IV'][l-1]}</em>`:''}</span>`}
+function bdIcon(b,l,big){const c=l?BDLV[l-1][1]:'#c9c9c4';return `<span class="axb axi${l?'':' off'}${big?' big':''}" style="--bc:${c}"><img src="media/bdg/${b.id}.webp?v=1" alt="" loading="lazy" decoding="async" onerror="this.remove()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${b.ic}</svg>${l?`<em>${['I','II','III','IV'][l-1]}</em>`:''}</span>`}
 function bdHTML(){const S=bdS();return `<div class="axbl">${BDG.map(b=>{const v=bdVal(S,b.id),l=bdLvl(b,v),nx=b.lv[l];return `<div class="axbi">${bdIcon(b,l)}<span><b>${esc(bdN(b))}</b><small>${l?BDLV[l-1][0]+' · ':''}${esc(b.d)}</small><i class="axbb"><i style="width:${nx?Math.min(100,v/nx*100):100}%"></i></i><small>${nx?`${Math.min(v,nx)} / ${nx} ${esc(b.u)}`:'Höchste Stufe erreicht'}</small></span></div>`}).join('')}</div>`}
 function bdToast(b,l){const o=document.createElement('div');o.className='bdtoast';o.innerHTML=`${bdIcon(b,l,1)}<span><small>Neues Abzeichen</small><b>${esc(bdN(b))} · ${BDLV[l-1][0]}</b></span>`;o.style.top=(18+document.querySelectorAll('.bdtoast').length*84)+'px';document.body.appendChild(o);setTimeout(()=>o.classList.add('out'),3800);setTimeout(()=>o.remove(),4400)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-bdgopen]')){const o=$('spov');if(o)o.remove();bdOpen()}});
@@ -4534,13 +4583,14 @@ function adStatic(){const L=window.oxCodes(),RN=AD.RN,day=864e5,today=adToday();
 function adRender(){const d=AD.d,RN=AD.RN,out=$('adout');if(!d)return;$('adcount').textContent=` (${d.codes.length})`;
  const cls=(d.classes||[]).map(k=>k.name);
  const form=`<details class="adnew" id="adnew"><summary>+ Neuer Code</summary><div class="adform">
+  <div class="adstep"><span>1</span>Für wen ist der Code?</div><div class="adroles" role="radiogroup" aria-label="Art des Zugangs">${ADRL.map(([v,t,x,c])=>`<button type="button" role="radio" class="adrole" data-adrole="${v}" style="--rc:${c}"><b>${t}</b><small>${x}</small></button>`).join('')}</div><select id="adr" hidden aria-hidden="true"><option value="stud">Lernende (Klasse)</option><option value="doz">Dozierende</option><option value="coach">Trainer/in</option><option value="all">Testzugang (alles)</option></select>
+  <div class="adstep"><span>2</span>Angaben</div>
   <label>Name / Bezeichnung<input id="adl" maxlength="60" placeholder="z. B. Klasse HWS 27a, Lara Muster"></label>
-  <label>Ansicht<select id="adr"><option value="stud">Lernende (Klasse)</option><option value="doz">Dozierende</option><option value="coach">Trainer/in</option><option value="all">Testzugang (alles)</option></select></label>
   <label id="adkw">Klasse<input id="adk" list="adkl" maxlength="40" placeholder="z. B. HWS 27a"><datalist id="adkl">${cls.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
   <label>Gültig bis<input id="add" type="date"></label>
   <label>Code<input id="adc" maxlength="24" autocapitalize="characters" spellcheck="false"></label>
   <label>Notiz (nur für dich)<input id="adn" maxlength="120"></label>
-  <div class="btns"><button class="main" data-adsave>Code erstellen</button></div><p class="adnote" id="admsg" aria-live="polite"></p></div></details>`;
+  <div class="adstep"><span>3</span>Prüfen und erstellen</div><div class="adsum" id="adsum" aria-live="polite"></div><div class="btns"><button class="main" data-adsave>Code erstellen</button></div><p class="adnote" id="admsg" aria-live="polite"></p></div></details>`;
  const grp=['admin','stud','doz','coach','all'].map(r=>[r,d.codes.filter(x=>x.role===r)]).filter(g=>g[1].length);
  const row=x=>{const [t,c]=x.active?adStat(x.valid_until):['gesperrt','ad-x'];return `<div class="adrow adrow2${x.active?'':' adoff'}"><div><b>${esc(x.label)}</b>
   <small>${x.code?`Code <code class="adcode">${esc(x.code)}</code> · `:'alter Code (nur Prüfsumme) · '}${x.class?esc(x.class)+' · ':''}bis ${String(x.valid_until).split('-').reverse().join('.')} · <span class="${c}">${t}</span></small>
@@ -4548,14 +4598,24 @@ function adRender(){const d=AD.d,RN=AD.RN,out=$('adout');if(!d)return;$('adcount
   ${x.role==='admin'?'':`<div class="adbtns">${x.code?`<button data-adcopy="${esc(x.code)}" title="Code kopieren">Kopieren</button>`:''}<button data-adext="${x.id}" title="Ablaufdatum um ein Jahr verlängern">+1 Jahr</button><button data-adtog="${x.id}" data-on="${x.active?1:0}">${x.active?'Sperren':'Aktivieren'}</button><button class="addel" data-addel="${x.id}" title="Code endgültig löschen">Löschen</button></div>`}</div>`};
  const kl=(d.classes||[]).map(k=>{const C=d.codes.filter(x=>x.class===k.name),n=C.length;return `<div class="adrow adrow2"><div><b>${esc(k.name)}</b><small>${n} Code${n===1?'':'s'}${k.valid_until?' · bis '+String(k.valid_until).split('-').reverse().join('.'):''}</small>${C.map(x=>`<small class="adkc">${esc(x.label)}: ${x.code?`<code class="adcode">${esc(x.code)}</code><button class="adcp" data-adcp="${esc(x.code)}">Kopieren</button><button class="adcp" data-adqr="${esc(x.code)}" data-k="${esc(k.name)}">Login-QR</button>`:'alter Code (nur Prüfsumme)'}${x.active?'':' · gesperrt'}</small>`).join('')}</div><div class="adbtns"><button class="addel" data-adkdel="${k.id}" data-n="${esc(k.name)}" title="Klasse mit Codes und Abgaben löschen">Klasse löschen</button></div></div>`}).join('');
  out.innerHTML=`<p class="adnote">Codes aus der Datenbank (Server in Zürich). Änderungen gelten sofort, ohne App-Update.</p>${form}<p class="adnote" id="addmsg" aria-live="polite"></p>`+(kl?`<details class="adnew"><summary>Klassen <span>${d.classes.length}</span></summary><p class="adnote">«Klasse löschen» entfernt die Klasse, ihre Klassencodes und alle Abgaben endgültig.</p>${kl}</details>`:'')+`<details class="adnew"><summary>Vorschau: was Lernende sehen</summary><p class="adnote">Zum Ausprobieren. Ändert nichts an Punkten oder Abzeichen.</p><div class="adpv"><button data-adpv="intro">Einführung beim ersten Login</button><button data-adpv="badge">Hinweis neues Abzeichen</button><button data-adpv="badges">Abzeichen-Liste</button><button data-adpv="up">Aufstieg-Animation</button><button data-adpv="pin">Profil mit PIN</button></div></details>`+`<details class="adnew" id="adseend"><summary>Aktivität: wer war wann online</summary><p class="adnote">Erster und letzter Zugriff pro Person (Uhrzeit, Schweiz).</p><div id="adseen"></div></details><details class="adnew" id="adteamd"><summary>Teams</summary><p class="adnote">Alle Teams mit Mitgliedern. Entfernen, Code erneuern (alter Code wird ungültig) oder Team löschen.</p><div id="adteam"></div></details><details class="adnew" id="aderrd"><summary>Fehlermeldungen aus der App</summary><p class="adnote">Fehler, die auf Geräten passiert sind (automatisch gemeldet, 60 Tage gespeichert).</p><div id="aderr"></div></details>`+grp.map(([r,G])=>`<h5 class="adh">${RN[r]} <span>${G.length}</span></h5>`+G.map(row).join('')).join('')+`<p class="adnote" style="margin-top:12px">Abgaben in der Datenbank: <b>${d.submissions||0}</b></p>`;
- const sync=()=>{const r=$('adr').value;$('adkw').hidden=r!=='stud';$('add').value=adDef(r);if(!$('adc').dataset.man)$('adc').value=(r==='stud'&&$('adk').value)?adKl($('adk').value):adGen($('adl').value)};
- $('adr').onchange=sync;$('adl').oninput=sync;$('adk').oninput=sync;$('adc').oninput=()=>{$('adc').dataset.man=1};sync()}
+ const sync=()=>{const r=$('adr').value;$('adkw').hidden=r!=='stud';if(!$('add').dataset.man)$('add').value=adDef(r);if(!$('adc').dataset.man)$('adc').value=(r==='stud'&&$('adk').value)?adKl($('adk').value):adGen($('adl').value);adSum()};$('add').onchange=()=>{$('add').dataset.man=1;adSum()};$('adn').oninput=adSum;
+ $('adr').onchange=sync;$('adl').oninput=sync;$('adk').oninput=sync;$('adc').oninput=()=>{$('adc').dataset.man=1;adSum()};sync()}
+const ADRL=[['stud','Lernende','Klasse · Lernkarten, Battles, Aufträge','#2f5fb3'],['doz','Dozierende','Unterricht · Aufträge, Kontrolle, Klasse live','#b8891c'],['coach','Trainer/in','Kunden testen · Bericht, Trainingsplan','#b3243f'],['all','Testzugang','Alles ansehen · zum Ausprobieren','#141414']];
+function adSum(){const o=$('adsum');if(!o)return;const r=$('adr').value,l=$('adl').value.trim(),k=$('adk').value.trim(),c=$('adc').value.trim().toUpperCase(),v=$('add').value,R=ADRL.find(x=>x[0]===r)||ADRL[0];
+ document.querySelectorAll('[data-adrole]').forEach(b=>{const on=b.dataset.adrole===r;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')});
+ const ph={stud:'z. B. Klasse HWS 27a',doz:'z. B. Stefano Limone',coach:'z. B. Lara Muster',all:'z. B. Testzugang Messe'};const li=$('adl');if(li)li.placeholder=ph[r]||'';
+ const D=(AD.d&&AD.d.codes)||[],dup=c&&D.some(x=>String(x.code||'').toUpperCase()===c),KL=((AD.d&&AD.d.classes)||[]).map(x=>x.name),neu=r==='stud'&&k&&!KL.some(x=>x.toLowerCase()===k.toLowerCase());
+ const P=[];if(l.length<2)P.push('Name fehlt');if(r==='stud'&&!k)P.push('Klasse fehlt');if(c.length<6)P.push('Code zu kurz (mind. 6 Zeichen)');if(dup)P.push('Diesen Code gibt es schon');if(!v)P.push('Ablaufdatum fehlt');
+ o.className='adsum'+(P.length?' warn':' ok');o.style.setProperty('--rc',R[3]);
+ o.innerHTML=`<div class="adsr"><i style="background:${R[3]}"></i><b>${esc(R[1])}</b>${l?' · '+esc(l):''}</div><div class="adsl">${r==='stud'?`Klasse: <b>${esc(k||'–')}</b>${neu?' <em>neue Klasse wird angelegt</em>':k?' <em class="ok">bestehende Klasse</em>':''}<br>`:''}Code: <b><code>${esc(c||'–')}</code></b> · gültig bis <b>${v?v.split('-').reverse().join('.'):'–'}</b></div>${P.length?`<p class="adw">Noch offen: ${P.map(esc).join(' · ')}</p>`:'<p class="adw ok">Alles bereit.</p>'}`;
+ const sb=document.querySelector('[data-adsave]');if(sb){sb.textContent=P.length?'Code erstellen':`${R[1]}-Code erstellen`;sb.disabled=false}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-adrole]');if(!b)return;const s=$('adr');if(!s)return;s.value=b.dataset.adrole;s.dispatchEvent(new Event('change'))});
 function adDel(fn,id,msg){const A=window.oxAcc();if(!A||AD.busy)return;AD.busy=1;window.oxDB(fn,{p:A.c,id}).then(r=>{AD.busy=0;return window.oxDB('admin_overview',{p:A.c}).then(d=>{AD.d=d;adRender();const m=$('addmsg');if(m)m.textContent=msg(r)})}).catch(e=>{AD.busy=0;const m=$('addmsg')||$('admsg');if(m)m.textContent='Fehler: '+(/self/.test(e.message)?'Deinen eigenen Code kannst du nicht löschen.':/admin/.test(e.message)?'Admin-Codes lassen sich nicht löschen.':e.message)})}
 function adSave(args,msg){const A=window.oxAcc();if(!A||AD.busy)return Promise.resolve();AD.busy=1;
  return window.oxDB('admin_save_code',Object.assign({p:A.c,id:null,code:null,label:null,role:null,valid_until:null,class_name:null,active:null,note:null},args)).then(r=>{AD.busy=0;return window.oxDB('admin_overview',{p:A.c}).then(d=>{AD.d=d;adRender();if(msg)msg(r)})}).catch(e=>{AD.busy=0;const m=$('admsg');if(m)m.textContent='Fehler: '+(/duplicate|unique/.test(e.message)?'Dieser Code existiert schon.':e.message)})}
 document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('[data-adsave]')){const l=$('adl').value.trim(),r=$('adr').value,k=r==='stud'?$('adk').value.trim():'',c=$('adc').value.trim().toUpperCase(),v=$('add').value,m=$('admsg');
-  if(l.length<2){m.textContent='Bitte einen Namen eingeben.';return}if(c.length<6){m.textContent='Der Code braucht mindestens 6 Zeichen.';return}if(r==='stud'&&!k){m.textContent='Bitte die Klasse angeben.';return}
+  if(l.length<2){m.textContent='Bitte einen Namen eingeben.';return}if(c.length<6){m.textContent='Der Code braucht mindestens 6 Zeichen.';return}if(r==='stud'&&!k){m.textContent='Bitte die Klasse angeben.';return}if(((AD.d&&AD.d.codes)||[]).some(x=>String(x.code||'').toUpperCase()===c)){m.textContent='Diesen Code gibt es schon. Bitte einen anderen wählen.';return}if(!v){m.textContent='Bitte ein Ablaufdatum wählen.';return}
   m.textContent='Speichere …';adSave({code:c,label:l,role:r,valid_until:v,class_name:k||null,note:$('adn').value.trim()||null},()=>{const n=$('adnew');if(n)n.open=true;const mm=$('admsg');if(mm)mm.innerHTML=`Erstellt: <code class="adcode">${esc(c)}</code> für ${esc(l)} <button data-adcopy="${esc(c)}">Kopieren</button>`});return}
  const ex=t.closest('[data-adext]');if(ex){const x=AD.d.codes.find(q=>q.id===ex.dataset.adext);if(!x)return;const b=new Date(Math.max(new Date(x.valid_until),new Date()));b.setFullYear(b.getFullYear()+1);adSave({id:x.id,valid_until:b.toISOString().slice(0,10)});return}
  const dl=t.closest('[data-addel]');if(dl){if(!dl.dataset.sure){dl.dataset.sure=1;dl.textContent='Endgültig löschen?';setTimeout(()=>{if(document.body.contains(dl)){delete dl.dataset.sure;dl.textContent='Löschen'}},4000);return}adDel('admin_delete_code',dl.dataset.addel,()=>'Code gelöscht.');return}
@@ -4976,7 +5036,8 @@ let SND=true;try{SND=localStorage.getItem('simsnd')!=='0'}catch(e){}
 let ACX=null;function simBeep(){if(!SND)return;try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();const o=ACX.createOscillator(),g=ACX.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,ACX.currentTime);g.gain.exponentialRampToValueAtTime(.2,ACX.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ACX.currentTime+.25);o.connect(g).connect(ACX.destination);o.start();o.stop(ACX.currentTime+.3)}catch(e){}}
 const DL={a:'A',p:'P',c:'C',g:'G',l:'L',u:'U',k:'K'},DERR={1:'Warnzeichen verpasst',2:'ohne Grund abgebrochen',4:'Kadenz nicht korrigiert',8:'Steady State falsch',16:'Ziel-HF falsch gestoppt',32:'trotz hohem Blutdruck getestet',64:'Borg nie erfragt',128:'Blutdruck nicht gemessen'};
 const LSK='ausdauer-lernstand';function lsGet(){try{return JSON.parse(localStorage.getItem(LSK)||'[]')}catch(e){return[]}}
-function lsAdd(e){try{if(e&&e.typ==='s'&&e.n&&e.ok===e.n&&!e.E){const L0=lsGet();if(!L0.some(x=>x.key===e.key&&x.ok===x.n&&!x.E))bdAdd('sim')}}catch(x){}try{const L=lsGet(),i=L.findIndex(x=>x.key===e.key);if(i>=0)L[i]=e;else L.push(e);localStorage.setItem(LSK,JSON.stringify(L.slice(-200)))}catch(err){}lsShow()}
+function lsAdd(e){setTimeout(bdAllT,50);try{if(e&&e.typ==='s'&&e.n&&e.ok===e.n&&!e.E){const L0=lsGet();if(!L0.some(x=>x.key===e.key&&x.ok===x.n&&!x.E))bdAdd('sim')}}catch(x){}try{const L=lsGet(),i=L.findIndex(x=>x.key===e.key);if(i>=0)L[i]=e;else L.push(e);localStorage.setItem(LSK,JSON.stringify(L.slice(-200)))}catch(err){}lsShow()}
+function bdAllT(){try{const L=lsGet(),S=new Set();L.forEach(x=>{const k=x.typ==='s'?x.L:x.t;if(k)S.add(k)});if(S.size)bdAdd('alltests',Math.min(7,S.size))}catch(e){}}
 function lsLogSim(k,ok,n,E){const S=SIMS[k];if(!S)return;if(!S.lsk)S.lsk=Date.now();lsAdd({key:'s'+k+S.lsk,typ:'s',L:DL[k],ok,n,E:E||0,d:Date.now()});rkAdd(n&&ok===n?8:2)}
 function lsShow(){const o=$('lsout');if(!o)return;const L=lsGet();let O={};try{O=JSON.parse(localStorage.getItem('ausdauer-ls2')||'{}')}catch(e){}
  const LN={A:'Åstrand',P:'PWC',C:'Conconi',G:'6-Minuten-Gehtest',L:'Laktat',U:'UKK-Walkingtest',K:'Cooper-Test'},ID={A:'astrand',P:'pwc',C:'conconi',G:'gehtest',L:'laktat',U:'ukk',K:'cooper'},pc=(a,b)=>b?Math.round(a/b*100):0;
@@ -5002,7 +5063,7 @@ function simPrint(k,pr){const S=SIMS[k];if(!S)return;const id=Object.keys(T).fin
 ${S.after?`<table><tr>${S.after.map(x=>`<th>${E(S.cells[x.c].l)}</th>`).join('')}</tr><tr>${S.after.map(x=>`<td>${E(v(x.c))}</td>`).join('')}</tr></table>`:''}
 ${S.res?`<p>Ergebnis: ${S.res.ok} von ${S.res.n} korrekt · Fehler: ${E(derrTxt(S.res.E?S.res.E.toString(36):''))}${nm?' · Code '+dcode(nm,DL[k],S.res.ok,S.res.n,S.res.E):''}</p>`:''}<p style="color:#888;font-size:9.5px;border-top:1px solid #cfcfcf;padding-top:5px;margin-top:20px">Erstellt mit Oxivo</p>${pr?'<script>window.onload=()=>setTimeout(()=>print(),300)<\/script>':''}</html>`;
  const blob=new Blob([html],{type:'text/html'}),fn=`Simulation_${T[id].title.split(/[- ]/)[0]}_${d.replace(/\./g,'-')}.html`;
- if(pr){try{const u=URL.createObjectURL(blob),w=window.open(u,'_blank');if(w)return;}catch(e){}}
+ if(pr){pvOpen(html,'Simulation · '+T[id].title);return}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 
 function buildSim(){Object.entries(T).forEach(([id,t])=>{const g=$(t.k+'-gate');if(g)g.insertAdjacentHTML('afterend',simHTML(t.k))})}
@@ -5380,6 +5441,18 @@ function aPlain(m){const S=m.snap,A=S.catAll||[],i=S.catI,t=m.t;
  if(t==='gehtest')return ['Die Gehstrecke liegt unter dem Normbereich. Bitte besprechen Sie das Ergebnis mit Ihrer Ärztin oder Ihrem Arzt.','Die Gehstrecke liegt im Normbereich, aber noch unter dem Sollwert – mit regelmässigem Gehen lässt sie sich gut steigern.','Sie haben den Sollwert erreicht – eine gute Grundlage für den Alltag.'][i]||'';
  if(A.length===3)return ['Ihre Leistung liegt unter dem Richtwert. Gerade am Anfang bringt regelmässiges Training schnell spürbare Fortschritte.','Ihre Leistung liegt im erwarteten Bereich. Mit gezieltem Training können Sie sie weiter steigern.','Ihre Leistung liegt über dem Richtwert – eine sehr gute Basis.'][i]||'';
  const r=i/(A.length-1);return r<.4?'Ihre Ausdauer liegt unter dem Durchschnitt Ihrer Altersgruppe. Die gute Nachricht: Gerade am Anfang bringt Training schnell spürbare Fortschritte.':r<.6?'Ihre Ausdauer liegt etwa im Durchschnitt Ihrer Altersgruppe. Mit zwei bis drei Einheiten pro Woche verbessern Sie sich gut.':'Ihre Ausdauer ist besser als bei den meisten Menschen in Ihrem Alter – eine sehr gute Basis.'}
+/* ---- Druckvorschau (11.12.) ---- */
+function pvOpen(html,ttl){let o=$('pvov');if(o)o.remove();o=document.createElement('div');o.id='pvov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Druckvorschau');
+ o.innerHTML=`<div class="pvh"><div class="pvt"><small>Vorschau</small><b>${esc(ttl||'Dokument')}</b></div><div class="pvb"><button class="main" data-pvprint><i class="ic ic-doc"></i><span>Drucken / PDF</span></button><button class="lvx" data-pvx aria-label="Schliessen"><i class="ic ic-close"></i></button></div></div><div class="pvw" id="pvw"><div class="pvs" id="pvs"><iframe id="pvf" title="Vorschau"></iframe></div><p class="pvl" id="pvl">Lade Vorschau …</p></div><p class="pvn">Im Druckfenster «Als PDF sichern» wählen, um eine PDF-Datei zu erhalten.</p>`;
+ document.body.appendChild(o);document.documentElement.classList.add('pvon');const f=$('pvf');const d=f.contentWindow.document;d.open();d.write(html);d.close();o._h=html;try{const st=d.createElement('style');st.textContent='@media screen{html{background:#fff}body{margin:0!important;padding:12mm 12mm!important;box-sizing:border-box}}';(d.head||d.documentElement).appendChild(st)}catch(e){}
+ pvReady(d).then(()=>{const l=$('pvl');if(l)l.remove();pvFit()});setTimeout(pvFit,60)}
+function pvReady(d){return new Promise(ok=>{const imgs=[...d.images].filter(i=>!i.complete);let n=imgs.length;const go=()=>FW(d,ok);if(!n){go();return}const t=setTimeout(go,4000);imgs.forEach(i=>{const f=()=>{if(--n<=0){clearTimeout(t);go()}};i.addEventListener('load',f,{once:true});i.addEventListener('error',f,{once:true})})})}
+function pvFit(){const f=$('pvf'),w=$('pvw'),sc=$('pvs');if(!f||!w||!sc)return;let W=820,h=1123;f.style.width=W+'px';try{const de=f.contentWindow.document.documentElement;W=Math.max(820,de.scrollWidth+8);f.style.width=W+'px';h=Math.max(400,de.scrollHeight)}catch(e){}const k=Math.min(1,(w.clientWidth-16)/W);f.style.width=W+'px';f.style.height=h+'px';f.style.transform=`scale(${k})`;sc.style.width=W*k+'px';sc.style.height=h*k+'px'}
+function pvClose(){const o=$('pvov');if(o)o.remove();document.documentElement.classList.remove('pvon')}
+addEventListener('resize',()=>{if($('pvov'))pvFit()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pvov'))pvClose()});
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-pvx]')){pvClose();return}const b=t.closest('[data-pvprint]');if(!b)return;const f=$('pvf'),o=$('pvov');if(!f||!o)return;b.disabled=true;const sp=b.querySelector('span');if(sp)sp.textContent='Bereite vor …';
+ pvReady(f.contentWindow.document).then(()=>{b.disabled=false;if(sp)sp.textContent='Drucken / PDF';try{f.contentWindow.focus();f.contentWindow.print()}catch(x){const w=window.open('','_blank');if(w){w.document.write(o._h);w.document.close();FW(w.document,()=>w.print())}}})});
 function lvReport(m){const S=m.snap,E=lvE;const pv=msPrev(m),plan=aPlan(m),tot=plan?2:1;
  const ins=S.ins.filter(x=>!(S.vr&&x[1]===S.vr)&&!/^(Geschlecht|Alter|Sex|Age)/i.test(x[0]));const kv=[];for(let i=0;i<ins.length;i+=2)kv.push(ins.slice(i,i+2));
  const A=S.catAll||[];
@@ -5398,9 +5471,7 @@ function lvReport(m){const S=m.snap,E=lvE;const pv=msPrev(m),plan=aPlan(m),tot=p
  <div class="foot"><span>Testbericht · ${E(m.p||'')} · ${E(msDate(m.d))}</span><span>Erstellt mit Oxivo · Gesundheitsdaten vertraulich · Seite 1/${tot}</span></div></div>
  ${plan?aPlanPage(m,'2/2'):''}
  </body></html>`}
-function lvPrint(m){const html=lvReport(m);let fr=$('lv-pf');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='lv-pf';fr.setAttribute('aria-hidden','true');fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';document.body.appendChild(fr);
- const d=fr.contentWindow.document;d.open();d.write(html);d.close();
- FW(d,()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();FW(w.document,()=>w.print())}}})}
+function lvPrint(m){pvOpen(lvReport(m),'Testbericht · '+(m.p||''))}
 /* ---- Option 2: Original-Testprotokoll ausgefüllt ---- */
 let FKJ=null;function needFK(){if(window.fontkit)return Promise.resolve();return FKJ||(FKJ=new Promise((ok,no)=>{const x=document.createElement('script');x.src='media/fontkit.js';x.onload=ok;x.onerror=()=>{FKJ=null;no(new Error('fk'))};document.head.appendChild(x)}))}
 let PLJ=null,PMAP=null;function needPL(){if(window.PDFLib)return Promise.resolve();return PLJ||(PLJ=new Promise((ok,no)=>{const x=document.createElement('script');x.src='media/pdflib.js';x.onload=ok;x.onerror=()=>{PLJ=null;no(new Error('pdf'))};document.head.appendChild(x)}))}
@@ -5568,7 +5639,7 @@ function profReport(name){const L=msAll().filter(m=>(m.p||'–').trim()===name).
  return `<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8"><title>Verlauf – ${E(name)}</title><style>${FFC()}${ACSS}</style></head><body><div class="pg">${aTop(last)}<div class="ttl"><div><small>Leistungsdiagnostik · Verlauf</small><h1>${E(name)}</h1></div><div class="pid"><b>${L.length} ${L.length===1?'Test':'Tests'}</b>${E(msDate(L[0].d))} – ${E(msDate(last.d))}</div></div>${sec}${rt?`<p class="rt">Nächster Test empfohlen: <b>${E(msDate(rt))}</b> · mit gleichem Protokoll und gleicher Variante</p>`:''}<div class="foot"><span>Verlauf · ${E(name)}</span><span>Erstellt mit Oxivo · Gesundheitsdaten vertraulich</span></div></div></body></html>`}
 function profClose(){const o=$('prof');if(o){o.hidden=true;o.innerHTML=''}if(!$('lv')||$('lv').hidden)document.documentElement.classList.remove('lvon')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-prof],[data-profx],[data-profnew],[data-profics],[data-lvics],[data-profprint],[data-profedit],[data-profsave],[data-profdel],[data-profadd]');if(!b)return;
- if(b.dataset.profprint!=null){const nm=$('prof')&&$('prof').dataset.name;if(!nm)return;const html=profReport(nm);let fr=$('lv-pf');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='lv-pf';fr.setAttribute('aria-hidden','true');fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';document.body.appendChild(fr);const d=fr.contentWindow.document;d.open();d.write(html);d.close();FW(d,()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(x){}});return}
+ if(b.dataset.profprint!=null){const nm=$('prof')&&$('prof').dataset.name;if(!nm)return;pvOpen(profReport(nm),'Bericht · '+nm);return}
  if(b.dataset.profadd!=null){profOpen('',true);return}if(b.dataset.prof!=null){if(b.classList.contains('cur')&&e.target.closest('[data-remind],[data-kdx]'))return;profOpen(b.dataset.prof);return}
  if(b.dataset.profx!=null){profClose();return}
  if(b.dataset.profedit!=null){profOpen($('prof').dataset.name,b.dataset.profedit==='1');return}
@@ -5742,7 +5813,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='tp-plan'||(t.closest&&t.closest('#tp-plan'))){LV.tpEd=true;tpSave()}if(t.dataset&&t.dataset.tp==='note'){LV.tp.note=t.value;clearTimeout(TPS);TPS=setTimeout(()=>tpRender(),500)}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-tpre]')){LV.tpEd=false;if(LV.m&&LV.m.tp)LV.m.tp.ed=false;tpRender(true)}});
 function tpPrintHTML(m,only){const S=m.snap,E=lvE;return `<!DOCTYPE html><html lang="de-CH"><head><meta charset="utf-8"><title>Trainingsplan – ${E(m.p)}</title><style>${FFC()}${FFC()}${ACSS}</style></head><body>${aPlanPage(m,'')}</body></html>`}
-function tpPrint(m){const html=tpPrintHTML(m);let fr=$('lv-pf');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='lv-pf';fr.setAttribute('aria-hidden','true');fr.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';document.body.appendChild(fr);const d=fr.contentWindow.document;d.open();d.write(html);d.close();FW(d,()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();FW(w.document,()=>w.print())}}})}
+function tpPrint(m){pvOpen(tpPrintHTML(m),'Trainingsplan · '+(m.p||''))}
 
 /* ---- Ereignisse ---- */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-live],[data-lvx],[data-lvgo],[data-lvsrc],[data-lvrun],[data-lvnext],[data-lvsnd],[data-lvlap],[data-lvukk],[data-lvab],[data-lvprint],[data-tpprint],[data-lvpdf],[data-lvnew],[data-lvres],[data-lvdisc],[data-btc],[data-bthr]');if(!b)return;const d=b.dataset;
