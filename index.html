@@ -843,6 +843,7 @@ button.cpdone{background:#2b8a3e!important;border-color:#2b8a3e!important;color:
 .punudge{text-align:left}
 .kotmd button>b,.kotmd button>small{display:block;width:100%;min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:break-word;word-break:normal;hyphens:auto}
 .kotmd button{overflow:hidden;font-size:inherit;font-weight:inherit;color:inherit}
+html.oxnat,html.oxnat body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 /* Menü: Schnellzugriff-Kacheln, kompaktere Listen */
 .chbadge[hidden]{display:none!important}
 .md-q{margin:0 0 4px}
@@ -3095,6 +3096,7 @@ const PUSHT={asg:['Neuer Auftrag','stud'],due:['Abgabe bald fällig','stud'],fb:
 function pushRoles(){const r=document.documentElement.dataset.role||'all';return r==='stud'?['stud','coach']:r==='doz'?['doz','coach']:r==='coach'?['coach']:['stud','doz','coach']}
 function pushOk(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
 function oxNative(){try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(x){return false}}
+(function(){if(!oxNative())return;document.documentElement.classList.add('oxnat');try{const m=document.querySelector('meta[name=viewport]');if(m)m.content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no'}catch(x){}const b=document.getElementById('instb');if(b){b.hidden=true;b.style.display='none'}})();
 function pushIOS(){if(oxNative())return false;return /iPhone|iPad|iPod/.test(navigator.userAgent)&&!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)}
 function pushB64(b){const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))}
 async function pushSub(){const reg=await navigator.serviceWorker.ready;return reg.pushManager.getSubscription()}
@@ -3154,6 +3156,7 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  <div class="lkhero">${lkRing(pa,'bearbeitet')}<div><b>${M} von ${N} Karten sicher</b><small>${A?pm+' % deiner Antworten richtig':'Noch keine Karte beantwortet'}</small><div class="btns"><button class="main" data-ckt="">Gemischte Runde</button></div></div></div>
  <h4 class="lkh">Themen</h4>${SCIF.map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} Karten · ${m} sicher${a?'':' · neu'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
  <button class="lklink" data-sci>Zu den Lernvideos ›</button> <button class="lklink" data-gatex>Übung: Risiko-Check ›</button></div>`}
+
 
 
 
@@ -6503,7 +6506,7 @@ window.addEventListener('hashchange',()=>{if(TR)stop()});
 <script>
 (()=>{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
  const st=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;let seen=false;try{seen=localStorage.getItem('instb')==='1'}catch(e){}
- if(st||seen)return;const b=document.getElementById('instb'),t=document.getElementById('instt'),go=document.getElementById('instgo'),x=document.getElementById('instx');
+ if(st||seen||(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()))return;const b=document.getElementById('instb'),t=document.getElementById('instt'),go=document.getElementById('instgo'),x=document.getElementById('instx');
  const close=()=>{b.hidden=true;b.style.display='none';try{localStorage.setItem('instb','1')}catch(e){}};x.onclick=close;
  const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),mac=/Macintosh/.test(ua)&&!ios,safari=/Safari/.test(ua)&&!/Chrome|Chromium|Edg|Firefox|CriOS|FxiOS/.test(ua);let ev=null,msg='';
  const free=()=>!document.getElementById('oxgate')&&!document.getElementById('oxintro')&&!document.getElementById('oxnews')&&!document.getElementById('oxsp');
