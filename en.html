@@ -2873,6 +2873,7 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Flashcards',d:'Questions from all topics',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -3239,6 +3240,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 /* ---------- Was ist neu ---------- */
 const NEWS=[
+ {id:'n261211m1',d:'2026-12-11',r:['stud','doz','coach','admin','all'],go:'menu',ic:'chart',t:['Quick access in the menu','Quick access in the menu'],x:['At the top of the menu you now find the 6 most important functions for your role as tiles – one tap and you are there.','At the top of the menu you now find the 6 most important functions for your role as tiles – one tap and you are there.']},
+ {id:'n261211t1',d:'2026-12-11',r:['doz','coach','admin','all'],go:'team',ic:'chart',t:['Invite to your team by link','Invite to your team by link'],x:['In «My team», tap «Share link»: send the invitation directly via WhatsApp or SMS. Whoever opens the link joins with one tap.','In «My team», tap «Share link»: send the invitation directly via WhatsApp or SMS. Whoever opens the link joins with one tap.']},
  {id:'n261210p1',d:'2026-12-10',r:['doz','admin'],go:'cls',ic:'chart',t:['PIN overview per class','PIN overview per class'],x:['In «Class live», tap «PINs» at the top: who has set a PIN, who has not, who is locked after failed attempts – and reset forgotten PINs directly. The PINs themselves stay encrypted.','In «Class live», tap «PINs» at the top: who has set a PIN, who has not, who is locked after failed attempts – and reset forgotten PINs directly. The PINs themselves stay encrypted.']},
  {id:'n261210l1',d:'2026-12-10',r:['doz','admin'],go:'cls',ic:'chart',t:['Klasse live und Lernstand als PDF','Class live and progress as PDF'],x:['Menü → Unterricht → «Klasse live (Beamer)»: Wer ist heute da, wer ist gerade aktiv, wer hat den Auftrag abgegeben – aktualisiert alle 10 Sekunden, auch im Vollbild. Dazu der Lernstand der ganzen Klasse als PDF.','Menu → Teaching → «Class live (projector)»: who is here today, who is active right now, who has submitted the assignment – updated every 10 seconds, also full screen. Plus the progress of the whole class as a PDF.']},
  {id:'n261210k1',d:'2026-12-10',r:['coach','admin'],go:'cust',ic:'chart',t:['Auswertung und Excel-Export','Statistics and Excel export'],x:['Unter «Kunden»: Auswertung mit Tests, Retests, neuen Kund/innen und PT-Abschlussquote. Im Kundenprofil «PT abgeschlossen» markieren. Alle Kunden und Tests als Excel-Tabelle exportieren.','Under «Clients»: statistics with tests, retests, new clients and PT conversion rate. Mark «PT booked» in the client profile. Export all clients and tests as an Excel table.']},
@@ -3276,7 +3279,7 @@ setTimeout(nwAuto,3500);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nwx],[data-nwgo],[data-news]');if(!b)return;const d=b.dataset;
  if(d.news!=null){const x=document.querySelector('[data-mclose]');if(x)x.click();nwShow(true);return}
  if(d.nwx!=null){nwClose();return}
- if(d.nwgo){nwClose();if(d.nwgo==='bt')btHome();else if(d.nwgo==='chat')chOpen();else if(d.nwgo==='rk'&&typeof rkPop==='function')rkPop();else if(d.nwgo==='team')tmOpen();else if(d.nwgo==='srch'&&typeof srOpen==='function')srOpen();else if(d.nwgo==='cls'&&typeof clsOpen==='function')clsOpen();else if(d.nwgo==='cust'&&typeof cuStats==='function')cuStats();return}});
+ if(d.nwgo){nwClose();if(d.nwgo==='bt')btHome();else if(d.nwgo==='chat')chOpen();else if(d.nwgo==='rk'&&typeof rkPop==='function')rkPop();else if(d.nwgo==='team')tmOpen();else if(d.nwgo==='menu'){try{mdOpen(true)}catch(e){}}else if(d.nwgo==='srch'&&typeof srOpen==='function')srOpen();else if(d.nwgo==='cls'&&typeof clsOpen==='function')clsOpen();else if(d.nwgo==='cust'&&typeof cuStats==='function')cuStats();return}});
 /* Admin: alles sehen */
 function admFlag(){const A=window.oxAcc&&window.oxAcc();document.documentElement.classList.toggle('adm',!!(A&&A.s==='admin'))}
 admFlag();setInterval(admFlag,3000);addEventListener('hashchange',admFlag);
