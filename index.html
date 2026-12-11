@@ -2875,6 +2875,7 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Lernkarten',d:'Fragen aus allen Themen',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -4506,7 +4507,7 @@ function route(){const RL=document.documentElement.dataset.role||'all',h0=locati
 window.addEventListener('hashchange',route);
 if(views.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);
 Object.entries(EX).forEach(([x,fn])=>{if(x!=='l2')fn()});
-function applyRole(){const R=document.documentElement.dataset.role||'all';if(R==='coach'){Object.values(T).forEach(t=>{shown[t.k]=true;const r=$(t.k+'-res');if(r)r.classList.remove('hide')})}route()}
+function applyRole(){const R=document.documentElement.dataset.role||'all';if(R==='coach'){Object.values(T).forEach(t=>{shown[t.k]=true;const r=$(t.k+'-res');if(r)r.classList.remove('hide')})}route();try{const md=$('mdrawer');if(md&&(!md.hidden||document.documentElement.classList.contains('mddock')))mdFill()}catch(e){}}
 window.oxApplyRole=applyRole;applyRole();
 const ro=new ResizeObserver(()=>{if(window.__tourOn)return;const t=T[cur||'astrand'];if(t)run[t.k]()});ro.observe($('main'));
 if(AU&&AU.done){showDone();setTimeout(auSend,300)}else if(AU){$('au-name').value=AU.name;$('au-n').value=AU.n;auftrag()}
