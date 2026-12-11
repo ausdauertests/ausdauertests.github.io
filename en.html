@@ -164,7 +164,7 @@
 .chin{display:flex;gap:8px;align-items:flex-end;padding:8px 0 max(4px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .chin textarea{flex:1;font:inherit;font-size:16px;resize:none;border:1px solid var(--line);border-radius:18px;padding:9px 14px;background:var(--bg);color:var(--ink);max-height:140px}
 .chin button{border-radius:18px}
-.chbadge{margin-left:auto;font-style:normal;background:#e8590c;color:#fff;border-radius:99px;min-width:20px;height:20px;padding:0 6px;display:inline-grid;place-items:center;font-weight:700;font-size:11.5px}
+.chbadge{margin-left:auto;font-style:normal;background:#e8590c;color:#fff;border-radius:99px;min-width:20px;height:20px;padding:0 6px;display:inline-grid;place-items:center;font-weight:700;font-size:11.5px}.chbadge[hidden]{display:none!important}
 #menubtn.chun{position:relative}#menubtn.chun::after{content:'';position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#e8590c;box-shadow:0 0 0 2px var(--bg)}
 .adseen{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:7px 0;border-bottom:1px solid var(--line)}.adseen small{grid-column:1;color:var(--sub);font-size:12px}.adseen span{grid-column:2;grid-row:1/3;align-self:center;font-variant-numeric:tabular-nums;font-size:13.5px;text-align:right}.adseen em{font-style:normal;color:var(--sub);margin-left:8px;font-size:12px}
 .adseg{display:flex;gap:6px;margin:6px 0}.adseg button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}.adseg button.on{background:var(--ink);color:var(--bg)}
@@ -369,6 +369,20 @@ html[data-acc] .stc:hover{box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 18%
 }
 /* Neuer Kunde / Kunde bearbeiten: am Handy Felder paarweise, keine Lücke */
 #prof .prsd .grid>label:not(.w){grid-column:auto}
+/* Master-Test 11.12.: Konto-Knöpfe ohne Umbruch, grössere Klickflächen am Handy */
+html .mdab button{white-space:nowrap;padding:0 8px}
+html .mdrole button{min-height:40px}
+html.mddock #helppanel{right:calc(var(--mdw) + 40px);max-width:calc(100vw - var(--mdw) - 56px)}html.mddock.mdcol #helppanel{right:16px;max-width:none}
+@media (max-width:600px){
+ html .oxr .rkseg button,html #ko-rkx .rkseg button{height:40px}
+ .oxr .rkln{height:40px!important}
+ html .lkback{min-height:40px}
+ html .srx2{min-height:40px;padding:6px 10px}
+ #lv .lvabt{min-height:40px}
+ html #oxguide [data-gtab]{min-height:40px}
+ html .tmmem .tmkick{min-width:40px;min-height:40px!important;margin:-10px -8px -10px 0;padding:0 6px}
+ :where(main,#mdrawer,.oxr,#lv) details>summary{min-height:40px;align-content:center}
+}
 #opsupd{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4000;display:flex;align-items:center;gap:10px;width:min(560px,calc(100vw - 24px));padding:12px 12px 12px 16px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:0 18px 40px rgb(0 0 0/.25);animation:opsup .4s cubic-bezier(.2,1.2,.4,1)}
 #opsupd span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}#opsupd b{font-size:15px}#opsupd small{font-size:13px;opacity:.75}
 #opsupd .main{background:var(--bg);color:var(--ink);border-color:var(--bg);white-space:nowrap}#opsupd .opsx{background:none;border:0;color:var(--bg);opacity:.75;padding:0 6px}
@@ -1469,7 +1483,7 @@ button.lnk{border:0;background:none;padding:0;min-height:0;text-decoration:under
 .rnopt>i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);transition:all .2s}.rnopt.on{border-color:var(--ink)}.rnopt.on>i{border:6px solid var(--ink)}
 .rnopt b{display:block;font-size:15px}.rnopt small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
 .rnx[hidden]{display:none}.rnx{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:2px 4px 6px}.rnx select{flex:1;min-width:120px}.rnx input{flex:1 1 100%}.rnx small{flex:1 1 100%;font-size:12px}
-.rnx [data-rnr]{flex:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.rnx [data-rnr] .ic{margin:0!important}.rnx [data-rnr]{flex:none;width:44px;height:44px;padding:0;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .rnprev{margin-top:14px}.rnprev small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:700}
 .rnrow{display:flex;align-items:center;gap:12px;margin-top:6px;padding:10px 14px;border-radius:14px;background:var(--ink);color:var(--bg);animation:lkpop .35s ease}.rnrow .p{font-weight:800;opacity:.7}.rnrow b{display:block;font-size:16px}.rnrow small{display:block;font-size:12px;opacity:.7}
 .rkchg{display:block;margin:8px 0 0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:13px;text-decoration:underline;opacity:.85;cursor:pointer}.rkpname{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px auto 0;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:inherit;font:inherit;font-size:13px;cursor:pointer}.rkpname span{text-decoration:underline;opacity:.85}
@@ -1484,7 +1498,7 @@ html.mddock #helpbtn{right:calc(var(--mdw) + 16px);transition:right .38s cubic-b
 #mdtog{display:none}
 html.mddock #mdtog{display:grid;place-items:center;position:fixed;top:50%;right:var(--mdw);z-index:801;width:30px;height:72px;margin-top:-36px;padding:0;border:1px solid var(--line);border-right:0;border-radius:14px 0 0 14px;background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:-8px 0 18px rgb(0 0 0/.08);transition:right .35s cubic-bezier(.2,.9,.25,1)}
 html.mddock.mdcol #mdtog{right:0}
-#mdtog .ic{width:16px;height:16px;transition:transform .35s}html.mddock.mdcol #mdtog .ic{transform:rotate(180deg)}
+#mdtog .ic{width:16px;height:16px;margin:0;transition:transform .35s}html.mddock.mdcol #mdtog .ic{transform:rotate(180deg)}
 #mdtog:hover{background:var(--card)}
 .adst{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.adpill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}.adpill.on{background:#2f9e5a1f;border-color:#2f9e5a;color:#155e32}.adpill.off{background:#d645451a;border-color:#d64545;color:#9b1c1c}.adpill.in{background:var(--ink);color:var(--bg);border-color:var(--ink)}.adpill.never{color:var(--sub)}
 
@@ -3417,7 +3431,7 @@ function oxAdmView(){const A=window.oxAcc&&window.oxAcc();if(!A||A.s!=='admin')r
  if(r&&!first&&!OXADS.has(r)){OXADS.add(r);oxReveal(r)}else oxLogoSet(r)}
 function oxPreview(r){oxReveal(r,1);const A=window.oxAcc&&window.oxAcc();if(A&&A.s==='admin'){setTimeout(()=>{const v=document.documentElement.dataset.role,rr=['stud','doz','coach'].includes(v)?v:'';const H=document.documentElement;if(rr)H.dataset.acc=rr;else delete H.dataset.acc;oxLogoSet(rr)},4800)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-oxprev]');if(b)oxPreview(b.dataset.oxprev)});
-setInterval(()=>{const t=document.getElementById('adteamd');if(t&&!document.getElementById('adlookd')){t.insertAdjacentHTML('afterend','<details class="adnew" id="adlookd"><summary>Role animations</summary><p class="adnote">This is the transformation when someone enters their code. Tap to watch.</p><div class="btns"><button data-oxprev="stud">Students · sapphire</button><button data-oxprev="doz">Dozierende · Gold</button><button data-oxprev="coach">Trainer · ruby</button></div></details>')}},1200);
+setInterval(()=>{const t=document.getElementById('adteamd');if(t&&!document.getElementById('adlookd')){t.insertAdjacentHTML('afterend','<details class="adnew" id="adlookd"><summary>Role animations</summary><p class="adnote">This is the transformation when someone enters their code. Tap to watch.</p><div class="btns"><button data-oxprev="stud">Students · sapphire</button><button data-oxprev="doz">Lecturers · gold</button><button data-oxprev="coach">Coach · ruby</button></div></details>')}},1200);
 function oxLook(){const A=window.oxAcc&&window.oxAcc();if(A&&A.s==='admin'){if(OXLK!=='admin'){OXLK='admin';try{localStorage.removeItem('oxivo-look')}catch(e){}}oxAdmView();return}OXADV=null;const r=A&&['stud','doz','coach'].includes(A.s)?A.s:'';if(r===OXLK)return;const first=OXLK===null;OXLK=r;const H=document.documentElement;if(r)H.dataset.acc=r;else delete H.dataset.acc;
  let seen='';try{seen=localStorage.getItem('oxivo-look')||''}catch(e){}
  if(r&&seen!==r){try{localStorage.setItem('oxivo-look',r)}catch(e){}setTimeout(()=>oxReveal(r),first?900:200)}else oxLogoSet(r);
@@ -3943,7 +3957,7 @@ function knCreate(){const A=window.oxAcc&&window.oxAcc(),nm=$('kn-name').value.t
  const cd=adGen(nm.replace(/^klasse\s*/i,''));o.innerHTML='<p class="fb">Creating …</p>';
  window.oxDB('doz_create_class',{p:A.c,class_name:nm,valid_until:u,code:cd}).then(r=>{const url=APPURL+'#code='+encodeURIComponent(r.code);o.innerHTML=`<div class="knres"><div class="qrimg">${qrSVG(url)}</div><div><small>Class code for ${esc(r.class)}</small><b class="kncode">${esc(r.code)}</b><p class="read">Valid until ${msDate(String(r.valid_until))}. Learners scan the QR code or enter the code at oxivo.app.</p><div class="btns"><button data-kncopy="${esc(r.code)}"><i class="ic ic-doc"></i>Copy code</button></div></div></div>`;KOAUTO=0;koDB()}).catch(er=>{o.innerHTML=`<p class="fb no">${esc(dbMsg(er))}</p>`})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kncopy]');if(!b)return;try{navigator.clipboard.writeText(b.dataset.kncopy);b.lastChild.textContent='Copied ✓'}catch(x){}});
-function koCSV(){const k=$('ko-dbk').value,L=KOL.filter(x=>!k||x.class===k);if(!L.length)return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+function koCSV(){const k=$('ko-dbk').value,L=KOL.filter(x=>!k||x.class===k);if(!L.length){const b=document.querySelector('[data-kocsv]');if(b&&!b.dataset.t){b.dataset.t=b.innerHTML;b.textContent='No submissions in this class';setTimeout(()=>{b.innerHTML=b.dataset.t;delete b.dataset.t},2200)}return}const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
  const rows=[['Class','Name','Case','Test','Points','Of','Percent','Date','Note']].concat(L.map(x=>{const c=CASES.find(y=>y.n===x.case_no);return [x.class||'',x.student,x.case_no,c?TNAME[c.id]:'',x.ok,x.n,x.n?Math.round(x.ok/x.n*100):'',String(x.created_at||'').slice(0,10),x.payload&&x.payload.note||'']}));
  const blob=new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Oxivo_submissions_${(k||'all').replace(/[^A-Za-z0-9]+/g,'-')}_${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-kocsv]'))koCSV()});
