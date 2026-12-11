@@ -167,6 +167,20 @@
 .btblob .btns{display:flex;justify-content:center;margin-top:18px}
 .btblob .btbgo{background:#ffd43b!important;color:#111!important;border:0!important;border-radius:999px;box-shadow:0 10px 30px rgb(255 212 59/.35)}
 .btblob .btbgo:hover{filter:brightness(1.05)}
+.btrev{margin:14px 0 6px;border:1px solid var(--line,rgb(127 127 127/.25));border-radius:14px;background:color-mix(in srgb,currentColor 4%,transparent);text-align:left}
+.btrev summary{cursor:pointer;padding:12px 14px;font-weight:800;font-size:15px;list-style:none}
+.btrev summary::-webkit-details-marker{display:none}
+.btrev summary::after{content:"›";float:right;transition:transform .2s;font-size:18px;line-height:1}
+.btrev[open] summary::after{transform:rotate(90deg)}
+.btrev ol{list-style:none;margin:0;padding:0 10px 10px;display:grid;gap:8px;max-height:46vh;overflow:auto}
+.btrev li{display:flex;gap:10px;padding:10px;border-radius:12px;background:color-mix(in srgb,currentColor 6%,transparent)}
+.btrev li>i{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:14px;color:#fff}
+.btrev li.ok>i{background:#2f9e44}.btrev li.no>i{background:#e03131}.btrev li.mid>i{background:#f08c00}
+.btrev li small{display:block;opacity:.65;font-size:11px;margin-bottom:2px}
+.btrev li b{display:block;font-size:14px;line-height:1.35}
+.btrev li span{display:block;font-size:13px;margin-top:4px;line-height:1.35}
+.btrev .m{color:#c92a2a;text-decoration:line-through}.btrev .c{color:#2b8a3e;font-weight:700}
+html[data-theme=dark] .btrev .m,.btstage .btrev .m{color:#ffa8a8}html[data-theme=dark] .btrev .c,.btstage .btrev .c{color:#8ce99a}
 .chbox{max-width:760px}
 .chth{display:flex;gap:11px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer;margin-bottom:6px}
 .chth:hover{border-color:var(--ink)}.chth>span:not(.chav){flex:1;min-width:0}.chth b{display:block;font-size:14.5px}.chth small{display:block;color:var(--sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -601,6 +615,15 @@ label.tmok{flex-direction:row!important;align-items:flex-start!important}.tmok i
 @media (prefers-reduced-motion:reduce){.stc.asgon,.asgdot,.stc.asgon .asgb::before{animation:none}}
 .asgopen #mdq [data-mq="#auftrag"]{position:relative}
 .asgopen #mdq [data-mq="#auftrag"]::after{content:"";position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:#e03131;box-shadow:0 0 0 2px var(--card);animation:asgpl 1.4s ease-in-out infinite}
+/* Klassen-Rangliste für Admin/Dozierende (11.12.) */
+.rkcls{display:flex;flex-direction:column;gap:4px;margin:6px 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.rkcls select{min-height:44px;font-size:16px;text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink)}
+.rkkpi{margin:8px 0 4px}.rkkpi b{color:inherit;font-weight:800}
+/* Profil: Name in der Rangliste direkt ändern (11.12.) */
+.sprn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;margin:4px 0 12px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--acc,#2f5fb3) 7%,var(--card));cursor:pointer;min-height:56px}
+.sprn small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);font-weight:700}
+.sprn b{display:block;font-size:16px;margin-top:2px}
+.sprn em{font-style:normal;font-weight:800;color:var(--acc,#2f5fb3);white-space:nowrap}
 /* Menü: Schnellzugriff-Kacheln, kompaktere Listen */
 .chbadge[hidden]{display:none!important}
 .md-q{margin:0 0 4px}
@@ -2973,6 +2996,16 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
+
+
+
+
+
+
+
+
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Lernkarten',d:'Fragen aus allen Themen',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -3269,7 +3302,7 @@ setInterval(()=>btTourCheck(),6000);setTimeout(()=>btTourCheck(),3000);addEventL
 window.btState=()=>BTX;window.btSet=o=>Object.assign(BTH,o);
 
 /* Herausforderungen überall anzeigen (11.12.) */
-let BTCH={seen:{}};function btChPoll(){if(document.hidden||!btDB()||btT())return;const o=$('bt');if(o&&!o.hidden)return;if(BTX&&!BTX.lob&&BTX.g)return;
+let BTCH={seen:{}};function btChPoll(){if(document.hidden||!btDB()||btT())return;const o=$('bt');if(o&&!o.hidden)return;
  btCall('battle_list',{me:rkName()}).then(L=>{L=Array.isArray(L)?L:[];const now=Date.now();const b=L.find(b=>b.me==='b'&&!b.b_res&&b.status!=='declined'&&!BTCH.seen[b.id]&&(b.mode==='duel'?now-new Date(b.created_at)<6*3600000:(!b.start_at&&now-new Date(b.created_at)<10*60000)));
   if(!b||$('btchb'))return;const x=BTG.find(y=>y.id===b.game)||BTG[0],d=document.createElement('div');d.id='btchb';d.setAttribute('role','alertdialog');d.setAttribute('aria-label','Herausforderung');
   d.innerHTML=`<div class="btinvb" style="--gc:${x.c}">${btIco(b.game,1)}<span><small>${b.mode==='live'?'Live – wartet jetzt auf dich':'Duell'}</small><b>${esc(b.a)}</b><small>fordert dich heraus · ${esc(x.n)}</small></span><button class="main" data-btchgo="${b.id}">Antreten</button><button data-btchx="${b.id}" aria-label="Später"><i class="ic ic-close"></i></button></div>`;document.body.appendChild(d);try{btSnd('vs')}catch(e){}}).catch(()=>{})}
@@ -3278,6 +3311,18 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-btchgo]'),
  if(g){const id=g.dataset.btchgo;BTCH.seen[id]=1;const d=$('btchb');if(d)d.remove();btOpenId(id);return}
  if(x){BTCH.seen[x.dataset.btchx]=1;const d=$('btchb');if(d)d.remove();return}
  if(pf){try{const o=$('bt');if(o){o.hidden=true}document.documentElement.classList.remove('lvon')}catch(e){}if(typeof spOpen==='function')spOpen()}});
+
+/* Battle-Resultat: Übersicht richtig/falsch (11.12.) */
+function btRev(){const B=BTX,ov=$('bt');if(!B||!B.I||!ov||ov.querySelector('.btrev'))return;const pi=0,S=B.S[pi]||[],A=B.A[pi]||[];if(!S.some(x=>x!=null))return;
+ const rows=B.I.map((it,i)=>{const p=S[i],a=A[i];if(p==null)return '';const ok=it.t==='num'?p>=90:p>=100,part=!ok&&p>0;let mine='',cor='';
+  if(it.t==='mc'){mine=a==null||a<0?'Keine Antwort':(it.st?'Aussage '+'ABCD'[a]:it.o[a]);cor=it.st?'Falsch war Aussage '+'ABCD'[it.c]:it.o[it.c]}
+  else if(it.t==='num'){mine=a==null?'Keine Antwort':f(a,it.d)+' '+it.u;cor=f(it.v,it.d)+' '+it.u}
+  else if(it.t==='pair'){cor=it.L.map((l,j)=>l+' – '+it.R.find(r=>r.i===j).t).join(' · ')}
+  else if(it.t==='ord'){cor=it.s.map((s,j)=>(j+1)+'. '+s).join(' · ')}
+  return `<li class="${ok?'ok':part?'mid':'no'}"><i>${ok?'✓':part?'~':'✗'}</i><div><small>Runde ${i+1} · +${p}</small><b>${esc(it.q)}</b>${!ok&&mine?`<span class="m">Deine Antwort: ${esc(mine)}</span>`:''}${!ok&&cor?`<span class="c">Richtig: ${esc(cor)}</span>`:''}</div></li>`}).join('');
+ const n=S.filter((p,i)=>p!=null&&(B.I[i].t==='num'?p>=90:p>=100)).length,m=S.filter(p=>p!=null).length;
+ const box=ov.querySelector('.btbox')||ov.firstElementChild;if(!box)return;const btns=box.querySelector('.btns');const h=`<details class="btrev"${n<m?' open':''}><summary>Deine Antworten · ${n} von ${m} richtig</summary><ol>${rows}</ol></details>`;if(btns)btns.insertAdjacentHTML('beforebegin',h);else box.insertAdjacentHTML('beforeend',h)}
+const _btFV=btFinalView;btFinalView=function(R){_btFV(R);try{btRev()}catch(e){}};
 
 /* ---------- Nachrichten ---------- */
 let CHS={th:null,tm:0,last:null,L:null};
@@ -3599,7 +3644,9 @@ let OPST=0,OPSW=null;document.addEventListener('input',()=>{OPST=Date.now()},tru
 function opsBusy(){const a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return true;if(Date.now()-OPST<45000)return true;if(performance.now()<25000)return true;
  if(['oxrev','oxintro','spov','oxgate'].some(i=>document.getElementById(i)))return true;const lv=document.getElementById('lv');if(lv&&!lv.hidden)return true;
  return [...document.querySelectorAll('[role=dialog],.lvov')].some(x=>!x.hidden&&x.offsetParent!==null&&x.id!=='opsupd')}
-function opsUpdWait(){clearInterval(OPSW);if(!opsBusy()){opsUpd();return}OPSW=setInterval(()=>{if(!opsBusy()){clearInterval(OPSW);opsUpd()}},10000)}
+/* Höchstens ein Hinweis pro 30 Minuten; sonst still beim nächsten Zurückkehren in die App laden (11.12.) */
+let OPSP=false,OPSH=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){OPSH=Date.now();return}if(OPSP&&OPSH&&Date.now()-OPSH>60000&&!opsBusy()){try{opsSnap()}catch(e){}location.reload()}});
+function opsUpdWait(){OPSP=true;let last=0;try{last=+localStorage.getItem('oxivo-updb')||0}catch(e){}if(Date.now()-last<30*60e3)return;clearInterval(OPSW);if(!opsBusy()){opsUpd();return}OPSW=setInterval(()=>{if(!opsBusy()){clearInterval(OPSW);opsUpd()}},10000)}
 /* Vor dem Neuladen: angefangene Eingaben merken, danach wiederherstellen */
 function opsSnap(){const V={};document.querySelectorAll('input[id],textarea[id],select[id]').forEach(e=>{if(/^(ox|sp-pin|adc)/.test(e.id)||e.type==='password'||e.type==='file'||e.type==='hidden'||e.closest('#oxgate'))return;
   if(e.type==='checkbox'||e.type==='radio'){if(e.checked!==e.defaultChecked)V[e.id]={c:e.checked}}else if(e.value!==''&&e.value!==e.defaultValue&&String(e.value).length<4000)V[e.id]={v:e.value}});
@@ -3612,7 +3659,7 @@ function opsResume(){let S=null;try{S=JSON.parse(sessionStorage.getItem('oxivo-r
   else scrollTo(0,S.y||0);
   if(n){const t=document.createElement('div');t.id='opsrs';t.setAttribute('role','status');t.textContent=nwEN&&nwEN()?'Updated. Your entries are back.':'Aktualisiert. Deine Eingaben sind wieder da.';document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}},1600)}
 setTimeout(opsResume,300);
-function opsUpd(){if(document.getElementById('opsupd'))return;const d=document.createElement('div');d.id='opsupd';d.setAttribute('role','status');
+function opsUpd(){if(document.getElementById('opsupd'))return;try{localStorage.setItem('oxivo-updb',String(Date.now()))}catch(e){}const d=document.createElement('div');d.id='opsupd';d.setAttribute('role','status');
  d.innerHTML='<span><b>Neue Version von Oxivo</b><small>Kurz neu laden. Was du gerade eingibst, bleibt erhalten.</small></span><button class="main" data-opsreload>Jetzt laden</button><button class="opsx" data-opsupdx aria-label="Später">Später</button>';document.body.appendChild(d)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-opsreload]')){opsSnap();location.reload()}if(e.target.closest('[data-opsupdx]')){const d=document.getElementById('opsupd');if(d)d.remove()}});
 
@@ -3929,10 +3976,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sci],[data
 /* ---- Rangsystem ---- */
 let RKP=null,RKS=false;
 function rkLib(){if(window.OXR)return Promise.resolve();if(RKP)return RKP;RKP=new Promise((res,rej)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='media/rank/rank.css?v=4';document.head.appendChild(l);const s=document.createElement('script');s.src='media/rank/rank.js?v=4';s.onload=()=>{try{window.OXR.mute(rkMuted())}catch(e){}res()};s.onerror=()=>{RKP=null;rej()};document.head.appendChild(s)});return RKP}
+function spDisp(){const P=spGet()||{};const m=P.nm||(P.nick?'nick':'full');return m==='full'?((P.vn||'')+' '+(P.nn||'')).trim():(m==='nick'||m==='own')?(P.nick||''):rnVal(m,P)||((P.vn||'')+' '+(P.nn||'')).trim()}
 function spGet(){try{return JSON.parse(localStorage.getItem('oxivo-sprof')||'null')}catch(e){return null}}
 function spName(){const P=spGet();return P?(P.vn+' '+P.nn).trim():''}
 function rkName(){let n=spName();try{n=n||localStorage.getItem('oxivo-rkname')||(AU&&AU.name)||''}catch(e){}if(!n){const i=$('au-name');n=i?i.value:''}return String(n||'').trim()}
-function rkOn(){const A=window.oxAcc&&window.oxAcc(),r=document.documentElement.dataset.role||'';return !!(A&&window.oxDB&&(r==='stud'||(A.s==='admin'&&r==='all')))}
+function rkOn(){const A=window.oxAcc&&window.oxAcc(),r=document.documentElement.dataset.role||'';return !!(A&&window.oxDB&&(r==='stud'||(A.s==='admin'&&r!=='coach')||(A.s==='doz'&&r==='doz')))}
+function rkTeach(){const A=window.oxAcc&&window.oxAcc(),r=document.documentElement.dataset.role||'';return !!(A&&(A.s==='admin'||A.s==='doz')&&r!=='stud')}
+let RKCL=null,RKCK=null;try{RKCK=localStorage.getItem('oxivo-rkcls')}catch(e){}
+function rkAdm(o){const A=window.oxAcc();o.hidden=false;if(!o.querySelector('.rkadm'))o.innerHTML='<div class="oxr rkadm"><p class="rknote">Lade Klassen …</p></div>';
+ (RKCL?Promise.resolve(RKCL):window.oxDB('list_classes',{p:A.c}).then(L=>RKCL=(Array.isArray(L)?L:[]).filter(x=>!x.valid_until||x.valid_until>=msNow()))).then(C=>{if(!C.length){o.innerHTML='<div class="oxr rkadm"><p class="rknote">Keine aktiven Klassen.</p></div>';return}if(!RKCK||!C.some(x=>x.name===RKCK))RKCK=C[0].name;const k=RKCK;
+  return rkLib().then(()=>window.oxDB(RKW?'class_ranking_week':'class_ranking',RKW?{p:A.c,class_name:k,days:7}:{p:A.c,class_name:k})).then(L=>{L=Array.isArray(L)?L:[];if(RKCK!==k)return;const O=window.OXR,tot=L.reduce((a,x)=>a+(x.pts||0),0);
+   o.innerHTML=`<div class="oxr rkadm"><div class="rkh" style="margin-top:0"><h4>Klassen-Rangliste</h4>${L.length>8?`<button data-rkall>${RKS?'Weniger zeigen':'Alle zeigen'}</button>`:''}</div><label class="rkcls"><span>Klasse</span><select data-rkcls>${C.map(x=>`<option${x.name===k?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label><div class="rkseg"><button data-rkw="0" class="${RKW?'':'on'}">Gesamt</button><button data-rkw="1" class="${RKW?'on':''}">Diese Woche</button></div><p class="rknote rkkpi"><b>${L.length}</b> ${L.length===1?'Person':'Personen'} · <b>${tot.toLocaleString('de-CH')}</b> Punkte${L.length?' · Ø '+Math.round(tot/L.length):''}</p>${L.length?O.ladder(RKS?L:L.slice(0,8),'',false):`<p class="rknote">${RKW?'Diese Woche noch keine Punkte in dieser Klasse.':'Noch keine Punkte in dieser Klasse.'}</p>`}</div>`;O.start(o)})}).catch(()=>{o.innerHTML='<div class="oxr rkadm"><p class="rknote">Rangliste konnte nicht geladen werden.</p></div>'})}
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('[data-rkcls]')){RKCK=t.value;try{localStorage.setItem('oxivo-rkcls',RKCK)}catch(x){}const o=t.closest('#oxr-me,#rkout');if(o)rkAdm(o)}});
 function rkAdd(n){try{const q=+(localStorage.getItem('oxivo-rkq')||0)+n;localStorage.setItem('oxivo-rkq',String(Math.min(q,1500)))}catch(e){}RKC=null}
 function spTok(){const P=spGet();return P&&P.tok||''}
 let SPLOST=0;function spPinLost(){if(SPLOST++)return;const P=spGet();if(P){delete P.pinok;delete P.tok;try{localStorage.setItem('oxivo-sprof',JSON.stringify(P))}catch(e){}}setTimeout(()=>{spOpen();const fb=$('sp-fb');if(fb){fb.className='fb no';fb.textContent='Bitte bestätige kurz deine PIN, damit deine Punkte gespeichert werden.'}},300)}
@@ -3942,10 +3997,10 @@ function rkPend(){let q=0;try{q=+(localStorage.getItem('oxivo-rkq')||0)}catch(e)
 let RKF=null;function rkFlush(){if(!RKF)RKF=rkFlush1().finally(()=>{RKF=null});return RKF}
 async function rkFlush1(){if(!rkOn())return;const nm=rkName();if(nm.length<2)return;const A=window.oxAcc();let q=0;try{q=+(localStorage.getItem('oxivo-rkq')||0)}catch(e){}
  while(q>=5){const v=Math.min(60,q);try{await window.oxDB('submit_case',{p:A.c,student:nm,case_no:0,ok:v,n:0,payload:{type:'practice'}})}catch(e){return}q-=v;try{localStorage.setItem('oxivo-rkq',String(q))}catch(e){}}}
-function rkLoad(anim){setTimeout(hdRank,50);const rb=$('rkbox');if(rb)rb.hidden=!rkOn();const T=[$('oxr-me'),rb&&rb.open?$('rkout'):null].filter(Boolean);if(!T.length)return;T.forEach(o=>rkOne(o,anim))}
+function rkLoad(anim){setTimeout(hdRank,50);const rb=$('rkbox');if(rb){rb.hidden=!rkOn();const sm=rb.querySelector('summary');if(sm){const tn=[...sm.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(tn)tn.textContent=rkTeach()?'Klassen-Ranglisten':'Mein Rang und Rangliste'}}const T=[$('oxr-me'),rb&&rb.open?$('rkout'):null].filter(Boolean);if(!T.length)return;T.forEach(o=>rkOne(o,anim))}
 function rkForm(){return `<div class="rknm"><p>Füll einmal dein Profil aus (Vor- und Nachname, Klasse). Dann siehst du deinen Rang und die Rangliste deiner Klasse.</p><button class="main" data-sprof>Profil ausfüllen</button></div>`}
 var RKW=false,KORW=false;
-function rkOne(o,anim){if(!rkOn()){o.hidden=true;return}const nm=rkName(),A=window.oxAcc();
+function rkOne(o,anim){if(!rkOn()){o.hidden=true;return}const nm=rkName(),A=window.oxAcc();if(rkTeach()){if(o.id==='oxr-me'){o.hidden=true;return}rkAdm(o);return}
  if(nm.length<2){o.hidden=false;o.innerHTML=rkForm();return}
  Promise.all([rkLib(),rkFlush()]).then(()=>Promise.all([window.oxDB('class_ranking',{p:A.c,me:rkName()}),RKW?window.oxDB('class_ranking_week',{p:A.c,me:rkName(),days:7}).catch(()=>[]):null])).then(([R,W])=>{R=Array.isArray(R)?R:[];W=Array.isArray(W)?W:[];const L=RKW?W:R;const k=nm.toLowerCase(),me=(R.find(x=>x.me)||R.find(x=>String(x.name||'').trim().toLowerCase()===k)),p=(me?me.pts:0)+rkPend(),O=window.OXR,t=O.tierOf(p),show=me?me.name:nm;
   o.hidden=false;o.innerHTML=`<div class="oxr">${O.me(show,p)}<div class="rkh"><h4>Rangliste deiner Klasse</h4>${L.length>5?`<button data-rkall>${RKS?'Weniger zeigen':'Alle zeigen'}</button>`:''}</div><div class="rkseg"><button data-rkw="0" class="${RKW?'':'on'}">Gesamt</button><button data-rkw="1" class="${RKW?'on':''}">Diese Woche</button></div>${L.length?O.ladder(RKS?L:L.slice(0,5),me?me.name:nm,!(me&&me.nick)):`<p class="rknote">${RKW?'Diese Woche noch keine Punkte in deiner Klasse. Sei die oder der Erste!':'Noch keine Abgaben in deiner Klasse.'}</p>`}<details class="rkhow"><summary>So sammelst du Punkte</summary><p class="rknote">Pro Fall zählt dein bester Versuch: 20 Punkte pro richtigem Schritt und 50 Bonus, wenn alles stimmt. Lernkarten (5 pro neue sichere Karte, 2–4 pro Wiederholung, Bonus für Serien und Runden) und Übungen geben zusätzlich Punkte (höchstens 3000).</p>${O.tiers()}</details><div class="rkfoot"><span>Angemeldet als <b>${esc(show)}</b></span><span class="rkfl"><button class="rkln" data-rkname>Profil</button>${spGet()?'<button class="rkln" data-rnopen>Name in der Rangliste</button>':''}</span></div></div>`;O.start(o);
@@ -4376,6 +4431,7 @@ function spOpen(first){const dr=$('mdrawer');if(dr&&!dr.hidden){const x=dr.query
  d.innerHTML=`<div class="spbox"><div class="sph"><div><small>Dein Profil</small><h3>${first?'Einmal kurz einrichten':'Profil bearbeiten'}</h3></div><button class="mdx" data-spx aria-label="Schliessen">×</button></div>
  <div class="grid"><label>Vorname<input id="sp-vn" autocomplete="given-name" value="${esc(vn)}"></label><label>Nachname<input id="sp-nn" autocomplete="family-name" value="${esc(nn)}"></label></div>
  <label>Klasse<input id="sp-kl" value="${esc(P.kl||(A&&window.oxBase==='stud'?A.l:'')||'')}"></label>
+ ${!first&&spGet()&&(document.documentElement.dataset.role||'')==='stud'?`<button type="button" class="sprn" data-rnopen><span><small>Name in Rangliste und Battles</small><b>${esc(spDisp())}</b></span><em>Ändern ›</em></button>`:''}
  <label>Titel der Abzeichen<select id="sp-bsx"><option value=""${!P.bsx?' selected':''}>neutral (z. B. Kartenkönig/in)</option><option value="w"${P.bsx==='w'?' selected':''}>weiblich (Kartenkönigin)</option><option value="m"${P.bsx==='m'?' selected':''}>männlich (Kartenkönig)</option></select></label>
  <label>Schul-E-Mail <span class="sub">(für Erinnerungen)</span><input id="sp-ml" type="email" autocomplete="email" inputmode="email" placeholder="vorname.nachname@schule.ch" value="${esc(P.mail||'')}"></label>
  ${spPinNeed()?`<label>PIN <span class="sub">(4 Ziffern, schützt dein Profil)</span><input id="sp-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" placeholder="••••"></label><p class="spnp">${P.pinok?'Neuer Name: gib deine PIN ein.':'Neu hier: wähle eine PIN und merk sie dir. Schon eingerichtet (z. B. am anderen Gerät): gib deine PIN ein.'}</p>`:''}
