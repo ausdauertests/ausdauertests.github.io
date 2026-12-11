@@ -519,6 +519,16 @@ label.tmok{flex-direction:row!important;align-items:flex-start!important}.tmok i
 
 .admsrch input{min-height:0!important;height:42px}
 @media(max-width:600px){#admv .clshd,#pinv .clshd{flex-wrap:nowrap;align-items:center}#admv .clsctl,#pinv .clsctl{width:auto;flex-wrap:nowrap}#admv [data-admre] span{display:none}#admv [data-admre]{padding:6px 10px!important}}
+/* Einführung in der Farbe der Rolle */
+#oxintro.irc{--ia:var(--rc);--ion:#fff}
+#oxintro.irc .ib{border-top:6px solid var(--rc)}
+#oxintro.irc .ih small{color:var(--rc)}
+#oxintro.irc .ih svg{box-shadow:0 0 0 2.5px var(--rc)}
+#oxintro.irc .idots i.on{background:var(--rc)!important}
+#oxintro.irc #oxinext{background:var(--rc)!important;border-color:var(--rc)!important;color:#fff!important}
+#oxintro.irc .itx b{color:var(--rcd)}
+#oxintro.irc .itx li::marker{color:var(--rc)}
+[data-theme="dark"] #oxintro.irc .itx b{color:var(--rcl)}
 /*<BT*/</style>
 <title>Oxivo – App für Ausdauertests: Åstrand, Conconi, Cooper, PWC, Laktat</title>
 <link rel="preload" href="dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -1678,11 +1688,12 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
    alt:{all:{l:['Im Menü unter <b>Anleitung</b>: Abläufe für Dozierende, Lernende und Trainer/innen','Im Menü unter <b>Konto</b> die Ansicht wechseln: Lernende, Dozierende, Trainer/in','<b>Offline speichern</b>: Videos und Protokolle auch ohne Internet']},doz:{l:['Im Menü unter <b>Anleitung</b>: Unterrichtsablauf und Fallübersicht','<b>Kontrolle</b> direkt oben in der Leiste','Hell oder Dunkel: im Menü unter «Einstellungen»']},stud:{l:['Im Menü unter <b>Anleitung</b>: So lernst du mit Oxivo','<b>Mein Lernstand</b> zeigt, was dir noch fehlt','Lernvideos folgen bald im Menü']},coach:{p:'Oben rechts im <b>Menü</b> findest du Meine Messungen, Testprotokolle, deinen Briefkopf und alle Einstellungen.',l:['Im Menü unter <b>Anleitung</b>: Test mit Kundinnen und Kunden','Messungen und Kundendaten bleiben auf diesem Gerät','<b>Offline speichern</b>: auch ohne Internet im Studio']}}}
  ];
  function intro(force){if(!force){try{if(localStorage.getItem('oxivo-intro2')){news();return}}catch(e){}}
-  var R=document.documentElement.dataset.role||'all';var SN=0;var KEEP={coach:['Willkommen bei Oxivo','Passenden Test wählen','Test verstehen','Test mit Person durchführen','Kundinnen und Kunden begleiten','Deine ersten Schritte'],stud:['Willkommen bei Oxivo','Test verstehen','Selbst rechnen und prüfen','Durchführung üben','Auftrag und Kontrolle','Lernstand und Lernkarten','Deine ersten Schritte'],doz:['Willkommen bei Oxivo','Test verstehen','Durchführung üben','Klasse anlegen','Auftrag starten','Abgaben auswerten','Deine ersten Schritte'],all:['Willkommen bei Oxivo','Passenden Test wählen','Selbst rechnen und prüfen','Test mit Person durchführen','Wo du was findest','Deine ersten Schritte']}[R]||null;var SL=SL0.filter(function(x){return KEEP?KEEP.indexOf(x.h)>=0:!(x.no&&x.no.indexOf(R)>=0)}).map(function(x){var y={};if(/^Schritt/.test(x.k)){SN++;y.k0='Schritt '+SN}for(var q in x)y[q]=x[q];if(x.alt&&x.alt[R])for(var q2 in x.alt[R])y[q2]=x.alt[R][q2];if(y.k0){y.k=y.k0;delete y.k0}if(y.l)y.l=y.l.slice(0,3);if(y.s)y.s=y.s.filter(function(st){return !(st[3]&&st[3].indexOf(R)>=0)});return y});
+  var R=document.documentElement.dataset.role||'all';var SN=0;var KEEP={coach:['Willkommen bei Oxivo','Passenden Test wählen','Test mit Person durchführen','Kundinnen und Kunden begleiten'],stud:['Willkommen bei Oxivo','Selbst rechnen und prüfen','Auftrag und Kontrolle','Lernstand und Lernkarten'],doz:['Willkommen bei Oxivo','Klasse anlegen','Auftrag starten','Abgaben auswerten'],all:['Willkommen bei Oxivo','Passenden Test wählen','Test mit Person durchführen','Wo du was findest']}[R]||null;var SL=SL0.filter(function(x){return KEEP?KEEP.indexOf(x.h)>=0:!(x.no&&x.no.indexOf(R)>=0)}).map(function(x){var y={};if(/^Schritt/.test(x.k)){SN++;y.k0='Schritt '+SN}for(var q in x)y[q]=x[q];if(x.alt&&x.alt[R])for(var q2 in x.alt[R])y[q2]=x.alt[R][q2];if(y.k0){y.k=y.k0;delete y.k0}if(y.l)y.l=y.l.slice(0,2);if(y.s)y.s=y.s.filter(function(st){return !(st[3]&&st[3].indexOf(R)>=0)});return y});
   var old=document.getElementById('oxintro');if(old)old.remove();
   var o=document.createElement('div');o.id='oxintro';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Einführung');
   o.innerHTML='<div class="ib"><div class="ih">'+LOGO.replace(/SZ/g,'40')+'<div><small id="oxik"></small><h3 id="oxih"></h3></div><button class="ix" id="oxix" aria-label="Einführung schliessen">×</button></div><div class="mk" id="oxim" aria-hidden="true"></div><div class="itx" id="oxit" aria-live="polite"></div><div class="idots">'+SL.map(function(_,j){return '<i data-j="'+j+'" title="'+(j+1)+'"></i>'}).join('')+'</div><div class="ibt"><button class="sec" id="oxiback">Zurück</button><button id="oxinext">Weiter</button></div></div>';
   document.body.appendChild(o);document.documentElement.style.overflow='hidden';
+  try{var RC={stud:['#a9c4f5','#2f5fb3','#173a7a'],doz:['#f6e3a1','#b8891c','#7a5a0c'],coach:['#f5a3b4','#b3243f','#6e1023']}[R]||null;if(RC){o.classList.add('irc');o.style.setProperty('--rc',RC[1]);o.style.setProperty('--rcl',RC[0]);o.style.setProperty('--rcd',RC[2])}}catch(e){}
   var mk=o.querySelector('#oxim'),tx=o.querySelector('#oxit'),dt=o.querySelectorAll('.idots i'),nx=o.querySelector('#oxinext'),bk=o.querySelector('#oxiback'),i=0,tm=[],iv=[],rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function clr(){tm.forEach(clearTimeout);iv.forEach(clearInterval);tm=[];iv=[]}
   function T(f,ms){tm.push(setTimeout(f,ms))}
@@ -1704,7 +1715,7 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
     else{t+=s[2]||300;T(function(){e.classList.add('on');fx(e)},t)}});
    T(function(){p.style.opacity=0},t+500);
    T(function(){if(document.body.contains(o)&&SL[i]===S)render()},t+4800)}
-  function done(){clr();try{localStorage.setItem('oxivo-intro','1');localStorage.setItem('oxivo-intro2','1');localStorage.setItem('oxivo-ver',VER)}catch(e){}document.documentElement.style.overflow='';o.style.transition='opacity .25s';o.style.opacity='0';setTimeout(function(){o.remove()},250)}
+  function done(){clr();try{localStorage.setItem('oxivo-intro','1');localStorage.setItem('oxivo-intro2','1');localStorage.setItem('oxivo-rintro-'+R,'1');localStorage.setItem('oxivo-ver',VER)}catch(e){}document.documentElement.style.overflow='';o.style.transition='opacity .25s';o.style.opacity='0';setTimeout(function(){o.remove()},250)}
   function go(j){i=Math.max(0,Math.min(SL.length-1,j));render()}
   nx.addEventListener('click',function(){if(i<SL.length-1)go(i+1);else done()});bk.addEventListener('click',function(){go(i-1)});o.querySelector('#oxix').addEventListener('click',done);
   dt.forEach(function(d){d.addEventListener('click',function(){go(+d.dataset.j)})});
@@ -2740,6 +2751,9 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  <div class="lkhero">${lkRing(pa,'bearbeitet')}<div><b>${M} von ${N} Karten sicher</b><small>${A?pm+' % deiner Antworten richtig':'Noch keine Karte beantwortet'}</small><div class="btns"><button class="main" data-ckt="">Gemischte Runde</button></div></div></div>
  <h4 class="lkh">Themen</h4>${SCIF.map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} Karten · ${m} sicher${a?'':' · neu'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
  <button class="lklink" data-sci>Zu den Lernvideos ›</button> <button class="lklink" data-gatex>Übung: Risiko-Check ›</button></div>`}
+
+
+
 
 
 

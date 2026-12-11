@@ -519,6 +519,16 @@ label.tmok{flex-direction:row!important;align-items:flex-start!important}.tmok i
 
 .admsrch input{min-height:0!important;height:42px}
 @media(max-width:600px){#admv .clshd,#pinv .clshd{flex-wrap:nowrap;align-items:center}#admv .clsctl,#pinv .clsctl{width:auto;flex-wrap:nowrap}#admv [data-admre] span{display:none}#admv [data-admre]{padding:6px 10px!important}}
+/* Einführung in der Farbe der Rolle */
+#oxintro.irc{--ia:var(--rc);--ion:#fff}
+#oxintro.irc .ib{border-top:6px solid var(--rc)}
+#oxintro.irc .ih small{color:var(--rc)}
+#oxintro.irc .ih svg{box-shadow:0 0 0 2.5px var(--rc)}
+#oxintro.irc .idots i.on{background:var(--rc)!important}
+#oxintro.irc #oxinext{background:var(--rc)!important;border-color:var(--rc)!important;color:#fff!important}
+#oxintro.irc .itx b{color:var(--rcd)}
+#oxintro.irc .itx li::marker{color:var(--rc)}
+[data-theme="dark"] #oxintro.irc .itx b{color:var(--rcl)}
 /*<BT*/</style>
 <title>Oxivo – Endurance test app: Åstrand, Conconi, Cooper, PWC, lactate</title>
 <link rel="preload" href="dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -1678,11 +1688,12 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
    alt:{all:{l:['In the menu under <b>Guide</b>: workflows for lecturers, students and coaches','In the menu under <b>Account</b> switch the view: students, lecturers, coach','<b>Save offline</b>: videos and protocols without internet']},doz:{l:['In the menu under <b>Guide</b>: lesson plan and case overview','<b>Check</b> right at the top in the bar','Light or dark: in the menu under «Settings»']},stud:{l:['In the menu under <b>Guide</b>: How to learn with Oxivo','<b>My progress</b> shows what you still need','Learning videos coming soon in the menu']},coach:{p:'Top right in the <b>Menu</b> you find my measurements, test protocols, your letterhead and all settings.',l:['In the menu under <b>Guide</b>: Testing with clients','Measurements and client data stay on this device','<b>Save offline</b>: also without internet in the gym']}}}
  ];
  function intro(force){if(!force){try{if(localStorage.getItem('oxivo-intro2')){news();return}}catch(e){}}
-  var R=document.documentElement.dataset.role||'all';var SN=0;var KEEP={coach:['Welcome to Oxivo','Choose the right test','Understand the test','Run test with a person','Following up with clients','Your first steps'],stud:['Welcome to Oxivo','Understand the test','Calculate and check yourself','Practise the procedure','Assignment and check','Progress and flashcards','Your first steps'],doz:['Welcome to Oxivo','Understand the test','Practise the procedure','Create a class','Start assignment','Review submissions','Your first steps'],all:['Welcome to Oxivo','Choose the right test','Calculate and check yourself','Run test with a person','Where to find what','Your first steps']}[R]||null;var SL=SL0.filter(function(x){return KEEP?KEEP.indexOf(x.h)>=0:!(x.no&&x.no.indexOf(R)>=0)}).map(function(x){var y={};if(/^Schritt/.test(x.k)){SN++;y.k0='Step '+SN}for(var q in x)y[q]=x[q];if(x.alt&&x.alt[R])for(var q2 in x.alt[R])y[q2]=x.alt[R][q2];if(y.k0){y.k=y.k0;delete y.k0}if(y.l)y.l=y.l.slice(0,3);if(y.s)y.s=y.s.filter(function(st){return !(st[3]&&st[3].indexOf(R)>=0)});return y});
+  var R=document.documentElement.dataset.role||'all';var SN=0;var KEEP={coach:['Welcome to Oxivo','Choose the right test','Run test with a person','Following up with clients'],stud:['Welcome to Oxivo','Calculate and check yourself','Assignment and check','Progress and flashcards'],doz:['Welcome to Oxivo','Create a class','Start assignment','Review submissions'],all:['Welcome to Oxivo','Choose the right test','Run test with a person','Where to find what']}[R]||null;var SL=SL0.filter(function(x){return KEEP?KEEP.indexOf(x.h)>=0:!(x.no&&x.no.indexOf(R)>=0)}).map(function(x){var y={};if(/^Schritt/.test(x.k)){SN++;y.k0='Step '+SN}for(var q in x)y[q]=x[q];if(x.alt&&x.alt[R])for(var q2 in x.alt[R])y[q2]=x.alt[R][q2];if(y.k0){y.k=y.k0;delete y.k0}if(y.l)y.l=y.l.slice(0,2);if(y.s)y.s=y.s.filter(function(st){return !(st[3]&&st[3].indexOf(R)>=0)});return y});
   var old=document.getElementById('oxintro');if(old)old.remove();
   var o=document.createElement('div');o.id='oxintro';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Introduction');
   o.innerHTML='<div class="ib"><div class="ih">'+LOGO.replace(/SZ/g,'40')+'<div><small id="oxik"></small><h3 id="oxih"></h3></div><button class="ix" id="oxix" aria-label="Close introduction">×</button></div><div class="mk" id="oxim" aria-hidden="true"></div><div class="itx" id="oxit" aria-live="polite"></div><div class="idots">'+SL.map(function(_,j){return '<i data-j="'+j+'" title="'+(j+1)+'"></i>'}).join('')+'</div><div class="ibt"><button class="sec" id="oxiback">Back</button><button id="oxinext">Continue</button></div></div>';
   document.body.appendChild(o);document.documentElement.style.overflow='hidden';
+  try{var RC={stud:['#a9c4f5','#2f5fb3','#173a7a'],doz:['#f6e3a1','#b8891c','#7a5a0c'],coach:['#f5a3b4','#b3243f','#6e1023']}[R]||null;if(RC){o.classList.add('irc');o.style.setProperty('--rc',RC[1]);o.style.setProperty('--rcl',RC[0]);o.style.setProperty('--rcd',RC[2])}}catch(e){}
   var mk=o.querySelector('#oxim'),tx=o.querySelector('#oxit'),dt=o.querySelectorAll('.idots i'),nx=o.querySelector('#oxinext'),bk=o.querySelector('#oxiback'),i=0,tm=[],iv=[],rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function clr(){tm.forEach(clearTimeout);iv.forEach(clearInterval);tm=[];iv=[]}
   function T(f,ms){tm.push(setTimeout(f,ms))}
@@ -1704,7 +1715,7 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
     else{t+=s[2]||300;T(function(){e.classList.add('on');fx(e)},t)}});
    T(function(){p.style.opacity=0},t+500);
    T(function(){if(document.body.contains(o)&&SL[i]===S)render()},t+4800)}
-  function done(){clr();try{localStorage.setItem('oxivo-intro','1');localStorage.setItem('oxivo-intro2','1');localStorage.setItem('oxivo-ver',VER)}catch(e){}document.documentElement.style.overflow='';o.style.transition='opacity .25s';o.style.opacity='0';setTimeout(function(){o.remove()},250)}
+  function done(){clr();try{localStorage.setItem('oxivo-intro','1');localStorage.setItem('oxivo-intro2','1');localStorage.setItem('oxivo-rintro-'+R,'1');localStorage.setItem('oxivo-ver',VER)}catch(e){}document.documentElement.style.overflow='';o.style.transition='opacity .25s';o.style.opacity='0';setTimeout(function(){o.remove()},250)}
   function go(j){i=Math.max(0,Math.min(SL.length-1,j));render()}
   nx.addEventListener('click',function(){if(i<SL.length-1)go(i+1);else done()});bk.addEventListener('click',function(){go(i-1)});o.querySelector('#oxix').addEventListener('click',done);
   dt.forEach(function(d){d.addEventListener('click',function(){go(+d.dataset.j)})});
@@ -2740,6 +2751,9 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  <div class="lkhero">${lkRing(pa,'done')}<div><b>${M} of ${N} cards confident</b><small>${A?pm+' % of your answers correct':'No card answered yet'}</small><div class="btns"><button class="main" data-ckt="">Mixed round</button></div></div></div>
  <h4 class="lkh">Topics</h4>${SCIF.map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} cards · ${m} mastered${a?'':' · new'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
  <button class="lklink" data-sci>To the learning videos ›</button> <button class="lklink" data-gatex>Exercise: risk check ›</button></div>`}
+
+
+
 
 
 
