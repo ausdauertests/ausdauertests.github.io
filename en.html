@@ -478,6 +478,9 @@ label.tmok{flex-direction:row!important;align-items:flex-start!important}.tmok i
 .clsctl select{width:auto}
 @media(max-width:600px){.clsgrid{grid-template-columns:1fr}.clsctl select{width:100%;flex:1 1 100%}}
 .custr select{width:auto;min-width:200px}
+/* Schliessen immer oben rechts (11.12.) */
+.clshd{position:relative;padding-right:60px}
+.clshd .clsctl .lvx{position:absolute;top:0;right:0;margin:0}
 /* Zugangscodes-Fenster und PIN-Übersicht */
 .ic-refresh{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 12a8 8 0 1 1-2.4-5.7L20 8.5M20 3.5v5h-5%22/%3E%3C/svg%3E")}
 .ic-search{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2211%22 cy=%2211%22 r=%227%22/%3E%3Cpath d=%22m20 20-4.2-4.2%22/%3E%3C/svg%3E")}
@@ -2847,6 +2850,7 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  <div class="lkhero">${lkRing(pa,'done')}<div><b>${M} of ${N} cards confident</b><small>${A?pm+' % of your answers correct':'No card answered yet'}</small><div class="btns"><button class="main" data-ckt="">Mixed round</button></div></div></div>
  <h4 class="lkh">Topics</h4>${SCIF.map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} cards · ${m} mastered${a?'':' · new'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
  <button class="lklink" data-sci>To the learning videos ›</button> <button class="lklink" data-gatex>Exercise: risk check ›</button></div>`}
+
 
 
 
