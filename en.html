@@ -673,6 +673,10 @@ html[data-theme=dark] #pvov{background:#1b1b1b}
 .mqn{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mdp .mdl .mdb{min-height:44px}
 .mdp section{margin-bottom:14px}
+/* Menükopf: volle Breite, saubere Kante beim Scrollen (11.12.) */
+.mdp .mdh{margin:0 -20px;padding:16px 20px 12px;box-shadow:0 1px 0 var(--line),0 10px 14px -12px rgb(0 0 0/.35);z-index:5}
+@media(max-width:760px){.mdp .mdh{margin:0 -16px;padding:14px 16px 10px}}
+.mdp .mdh+*{margin-top:12px}
 /*<BT*/</style>
 <title>Oxivo – Endurance test app: Åstrand, Conconi, Cooper, PWC, lactate</title>
 <link rel="preload" href="dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -2908,6 +2912,7 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  <div class="lkhero">${lkRing(pa,'done')}<div><b>${M} of ${N} cards confident</b><small>${A?pm+' % of your answers correct':'No card answered yet'}</small><div class="btns"><button class="main" data-ckt="">Mixed round</button></div></div></div>
  <h4 class="lkh">Topics</h4>${SCIF.map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} cards · ${m} mastered${a?'':' · new'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
  <button class="lklink" data-sci>To the learning videos ›</button> <button class="lklink" data-gatex>Exercise: risk check ›</button></div>`}
+
 
 
 

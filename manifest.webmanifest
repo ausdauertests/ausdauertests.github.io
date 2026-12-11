@@ -1,7 +1,7 @@
 {
  "name": "Oxivo – Ausdauertests",
  "short_name": "Oxivo",
- "description": "Oxivo – Ausdauertests verstehen, durchführen und rechnen",
+ "description": "Ausdauertests lernen, üben und durchführen: Åstrand, PWC, Conconi, Cooper, UKK, 6-Minuten-Gehtest und Laktat – mit Lernkarten, Battles, Bericht und Trainingsplan.",
  "lang": "de-CH",
  "start_url": "/",
  "scope": "/",
@@ -29,5 +29,50 @@
    "purpose": "maskable"
   }
  ],
- "id": "/"
+ "id": "/",
+ "categories": [
+  "education",
+  "health",
+  "fitness"
+ ],
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "dir": "ltr",
+ "shortcuts": [
+  {
+   "name": "Auftrag",
+   "short_name": "Auftrag",
+   "url": "/#auftrag",
+   "icons": [
+    {
+     "src": "icon-192-v2.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Battle",
+   "short_name": "Battle",
+   "url": "/#battle",
+   "icons": [
+    {
+     "src": "icon-192-v2.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Kunden",
+   "short_name": "Kunden",
+   "url": "/#kunden",
+   "icons": [
+    {
+     "src": "icon-192-v2.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
 }
