@@ -2874,6 +2874,7 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Lernkarten',d:'Fragen aus allen Themen',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -3751,7 +3752,7 @@ const MQ={
  doz:[['Auftrag','#auftrag','task'],['Kontrolle','#kontrolle','chart'],['Klasse live','[data-clslive]','beamer'],['Team','[data-team]','team'],['Nachrichten','[data-chat]','chat'],['Kunden','t:Kunden','users']],
  all:[['Person testen','#wahl','test'],['Zugangscodes','#adbox>summary','key'],['Klasse live','[data-clslive]','beamer'],['Kontrolle','#kontrolle','chart'],['Kunden','t:Kunden','users'],['Nachrichten','[data-chat]','chat']]};
 const MQI={test:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',team:'<circle cx="12" cy="7" r="3.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="19" cy="10" r="2.5"/><path d="M6.5 20a5.5 5.5 0 0 1 11 0M1.5 19a4 4 0 0 1 5-3.5M22.5 19a4 4 0 0 0-5-3.5"/>',chat:'<path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.3-4.8A8 8 0 1 1 21 12z"/>',pdf:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6M9 15l3 3 3-3"/>',task:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',cards:'<rect x="3" y="6" width="14" height="15" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',vs:'<path d="M5 4l7 8-7 8M19 4l-7 8 7 8"/>',chart:'<path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/>',play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',beamer:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>'};
-function mqRole(){let r='coach';try{r=window.oxBase||(window.oxRole&&window.oxRole())||'coach'}catch(e){}if(r==='admin')r='all';return MQ[r]?r:'coach'}
+function mqRole(){let r=document.documentElement.dataset.role||window.oxBase||'all';if(r==='admin')r='all';return MQ[r]?r:'all'}
 function mqFind(sel){if(sel.startsWith('t:')){const t=sel.slice(2);return[...document.querySelectorAll('#mdrawer .mdb,#mdrawer details>summary')].find(e=>e.textContent.trim().startsWith(t))}if(sel.startsWith('#')&&!sel.includes('>')&&!document.querySelector('#mdrawer '+sel))return null;return document.querySelector('#mdrawer '+sel)||document.querySelector(sel)}
 function mqBuild(){const top=document.querySelector('#mdrawer .md-top');if(!top)return;let w=document.getElementById('mdq');const r=mqRole();if(w&&w.dataset.r===r){mqBadge();return}if(w)w.remove();
  const items=MQ[r].filter(([,s])=>s.startsWith('#')&&!s.includes('>')&&!s.startsWith('#adbox')?true:!!mqFind(s));
@@ -3763,7 +3764,7 @@ function mqBadge(){const src=document.querySelector('#mdrawer [data-chat] .chbad
 document.addEventListener('click',e=>{const t=e.target.closest('[data-mq]');if(!t)return;const s=t.dataset.mq;e.preventDefault();
  if(/^#(wahl|auftrag|kontrolle)$/.test(s)){try{mdOpen(false)}catch(x){}location.hash=s;return}
  const el=mqFind(s);if(!el)return;if(el.tagName==='SUMMARY'){const d=el.parentNode;if(!d.open)el.click();setTimeout(()=>d.scrollIntoView({block:'start',behavior:'smooth'}),50);return}el.click()});
-(function(){const o=new MutationObserver(()=>{const d=document.getElementById('mdrawer');if(d&&!d.hidden)mqBuild()});const d=document.getElementById('mdrawer');if(d)o.observe(d,{attributes:true,attributeFilter:['hidden','class']});
+(function(){const o=new MutationObserver(()=>{const d=document.getElementById('mdrawer');if(d&&!d.hidden)mqBuild()});new MutationObserver(()=>{const d=document.getElementById('mdrawer');if(d&&!d.hidden)mqBuild()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-role']});const d=document.getElementById('mdrawer');if(d)o.observe(d,{attributes:true,attributeFilter:['hidden','class']});
  setInterval(()=>{const d=document.getElementById('mdrawer');if(d&&!d.hidden)mqBadge()},3000)})();
 /*<BT*/
 /* ---- Lernvideos ---- */
