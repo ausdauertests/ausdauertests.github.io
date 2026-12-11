@@ -7,7 +7,7 @@ const LITE=!/rkfull/.test(location.search)&&(/rklite/.test(location.search)||mat
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let busy=false,uid=0,NAME='',DONE=null,MUTE=false;
 const L=EN?{pts:'points',miss:(a,b)=>a+' points to '+b,top:'Highest rank reached',skip:'Skip',up:'Promoted'}:{pts:'Punkte',miss:(a,b)=>'Noch '+a+' Punkte bis '+b,top:'Höchster Rang erreicht',skip:'Überspringen',up:'Aufgestiegen'};
-const T=[{n:'Holz',p:0,c:['#4a2e18','#7a4e2c','#b07a48','#e7c49a']},{n:'Bronze',p:150,c:['#5a3214','#8f5527','#cd8a4f','#ffd2a3']},{n:'Silber',p:400,c:['#4d5662','#7f8a96','#c3ccd6','#f4f7fa']},{n:'Gold',p:800,c:['#6e4c00','#a87700','#f0c23b','#fff3bf']},{n:'Platin',p:1400,c:['#0f4f4c','#1f7c78','#7fd6cd','#e2fffb']},{n:'Diamant',p:2200,c:['#16367d','#2652b8','#7fb0ff','#e6f0ff']},{n:'Master',p:3200,c:['#2f1863','#4d2a96','#a98cf0','#f1e9ff']},{n:'Legende',p:4000,c:['#5e0d14','#8f1a24','#f0634f','#ffe0d8']}];
+const T=[{n:'Holz',p:0,c:['#4a2e18','#7a4e2c','#b07a48','#e7c49a']},{n:'Bronze',p:150,c:['#5a3214','#8f5527','#cd8a4f','#ffd2a3']},{n:'Silber',p:400,c:['#4d5662','#7f8a96','#c3ccd6','#f4f7fa']},{n:'Gold',p:800,c:['#6e4c00','#a87700','#f0c23b','#fff3bf']},{n:'Platin',p:1800,c:['#0f4f4c','#1f7c78','#7fd6cd','#e2fffb']},{n:'Diamant',p:2700,c:['#16367d','#2652b8','#7fb0ff','#e6f0ff']},{n:'Master',p:3800,c:['#2f1863','#4d2a96','#a98cf0','#f1e9ff']},{n:'Legende',p:5000,c:['#5e0d14','#8f1a24','#f0634f','#ffe0d8']}];
 
 const tierOf=p=>{let i=0;T.forEach((t,k)=>{if(p>=t.p)i=k});return i};
 const hex=(r,cx=100,cy=100)=>[0,1,2,3,4,5].map(k=>{const a=Math.PI/3*k-Math.PI/2;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');

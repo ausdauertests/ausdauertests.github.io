@@ -3006,6 +3006,7 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Lernkarten',d:'Fragen aus allen Themen',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -3975,7 +3976,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sci],[data
  if(b.dataset.ckt!=null&&b.closest('#sci')){sciClose()}});
 /* ---- Rangsystem ---- */
 let RKP=null,RKS=false;
-function rkLib(){if(window.OXR)return Promise.resolve();if(RKP)return RKP;RKP=new Promise((res,rej)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='media/rank/rank.css?v=4';document.head.appendChild(l);const s=document.createElement('script');s.src='media/rank/rank.js?v=4';s.onload=()=>{try{window.OXR.mute(rkMuted())}catch(e){}res()};s.onerror=()=>{RKP=null;rej()};document.head.appendChild(s)});return RKP}
+function rkLib(){if(window.OXR)return Promise.resolve();if(RKP)return RKP;RKP=new Promise((res,rej)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='media/rank/rank.css?v=4';document.head.appendChild(l);const s=document.createElement('script');s.src='media/rank/rank.js?v=5';s.onload=()=>{try{window.OXR.mute(rkMuted())}catch(e){}res()};s.onerror=()=>{RKP=null;rej()};document.head.appendChild(s)});return RKP}
 function spDisp(){const P=spGet()||{};const m=P.nm||(P.nick?'nick':'full');return m==='full'?((P.vn||'')+' '+(P.nn||'')).trim():(m==='nick'||m==='own')?(P.nick||''):rnVal(m,P)||((P.vn||'')+' '+(P.nn||'')).trim()}
 function spGet(){try{return JSON.parse(localStorage.getItem('oxivo-sprof')||'null')}catch(e){return null}}
 function spName(){const P=spGet();return P?(P.vn+' '+P.nn).trim():''}
