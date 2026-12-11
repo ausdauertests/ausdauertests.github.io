@@ -382,7 +382,22 @@ html.mddock #helppanel{right:calc(var(--mdw) + 40px);max-width:calc(100vw - var(
  html #oxguide [data-gtab]{min-height:40px}
  html .tmmem .tmkick{min-width:40px;min-height:40px!important;margin:-10px -8px -10px 0;padding:0 6px}
  :where(main,#mdrawer,.oxr,#lv) details>summary{min-height:40px;align-content:center}
+ html .tour{padding:10px 12px 12px;border-radius:14px}
+ html .tour .tcap{font-size:16px;margin-top:6px}
+ html .tour .tctl{margin-top:8px}
+ html .tour .tctl button,html .tour .tx{min-height:40px;padding:0 12px}
+ html .tour .tx{min-width:40px;display:inline-flex;align-items:center;justify-content:center}
+ html #spov .mdx{width:40px;height:40px;min-height:40px}
+ html .help>summary{position:relative}
+ html .help>summary::after{content:"";position:absolute;inset:-6px}
+ html button[data-legal],html .hrlink,html .stin,html .whatmore,html .linkb[data-lvrfopen],html a.gcue{padding-top:11px!important;padding-bottom:11px!important;margin-top:-11px!important;margin-bottom:-11px!important}
+ html .whatmore{margin-bottom:-1px!important;padding-left:5px!important;padding-right:5px!important;margin-left:-5px;margin-right:-5px}
+ html [data-srq],html [data-gtab]{min-height:40px!important}
+ html .mdx[data-spx]{width:40px!important;min-width:40px;height:40px;min-height:40px}
+ html .oxr details>summary,html details.legal>summary,html .au-step details.fold>summary,html .oxr .rkhow summary,html #rkpop details>summary,html #oxgate details>summary{min-height:40px!important;align-content:center}
 }
+/* Erklär-Leiste («Beispiel mit Erklärung») bleibt unter den Tabs statt darüber */
+html .tour{top:calc(var(--navh,0px) + 6px)}
 #opsupd{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4000;display:flex;align-items:center;gap:10px;width:min(560px,calc(100vw - 24px));padding:12px 12px 12px 16px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:0 18px 40px rgb(0 0 0/.25);animation:opsup .4s cubic-bezier(.2,1.2,.4,1)}
 #opsupd span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}#opsupd b{font-size:15px}#opsupd small{font-size:13px;opacity:.75}
 #opsupd .main{background:var(--bg);color:var(--ink);border-color:var(--bg);white-space:nowrap}#opsupd .opsx{background:none;border:0;color:var(--bg);opacity:.75;padding:0 6px}
@@ -3450,6 +3465,10 @@ function oxMan(){try{if(!oxIOS()||(window.matchMedia&&matchMedia('(display-mode:
  const h=l.getAttribute('href')||'',src=h.startsWith('data:')?l.dataset.src:h;if(!src)return;const key=src+'|'+pl;if(key===OXMF)return;OXMF=key;
  fetch(src).then(r=>r.json()).then(m=>{const o=location.origin,en=(document.documentElement.lang||'').startsWith('en');m.start_url=o+'/'+(en?'en.html':'')+'#oxt='+pl;m.scope=o+'/';m.id=o+'/';(m.icons||[]).forEach(i=>{i.src=new URL(i.src,o+'/').href});l.dataset.src=src;l.setAttribute('href','data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m)))}).catch(()=>{OXMF=''})}catch(e){}}
 setInterval(oxMan,5000);setTimeout(oxMan,2500);
+/* tour bar: nav height, pause on other overlays, stop on view change */
+(()=>{const nh=()=>{const n=document.getElementById('nav');if(n)document.documentElement.style.setProperty('--navh',n.offsetHeight+'px')};addEventListener('resize',nh);setTimeout(nh,400);setInterval(nh,4000);
+ document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('[data-ckt],[data-live],[data-cards],[data-bt],[data-chat],[data-sci],[data-team],#menubtn,#helpbtn,#rkhd'))return;const p=document.querySelector('.tour:not([hidden]) [data-tpp]');if(p&&p.querySelector('.ic[class*="ic-pau"]'))p.click()},true);
+ addEventListener('hashchange',()=>setTimeout(()=>{document.querySelectorAll('.tour:not([hidden])').forEach(t=>{if(!t.closest('.view.on')){const x=t.querySelector('[data-tourx]');if(x)x.click()}})},50))})();
 
 /* ---------- Betrieb: Update-Hinweis, Rollen-Einführung, Cloud-Sicherung, Code-Ablauf, Nutzung, Admin-Übersicht ---------- */
 function opsA(){return window.oxAcc&&window.oxAcc()}
