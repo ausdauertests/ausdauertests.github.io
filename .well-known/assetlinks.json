@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.oxivo",
+        "sha256_cert_fingerprints": ["D4:DC:0C:4D:4C:67:57:F5:53:A0:F7:2C:FB:AB:DF:DB:5F:E8:76:75:42:10:BC:90:B7:61:E4:D4:C5:EE:49:40"]
+      }
+    }]
