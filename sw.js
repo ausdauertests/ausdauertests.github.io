@@ -1,4 +1,4 @@
-const C='ausdauer-85e1c297',M='ausdauer-m-42c13675',F=['./','index.html','en.html','manifest.webmanifest','icon-192-v2.png','icon-512-v2.png','apple-touch-icon-v2.png','favicon-v2.png','dmsans-latin.woff2','dmsans-latin-ext.woff2'];
+const C='ausdauer-95d0a8a6',M='ausdauer-m-9aa6c7c7',F=['./','index.html','en.html','fr.html','manifest.webmanifest','icon-192-v2.png','icon-512-v2.png','apple-touch-icon-v2.png','favicon-v2.png','dmsans-latin.woff2','dmsans-latin-ext.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==M).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const isMedia=u=>/\/media\//.test(new URL(u).pathname);
@@ -7,7 +7,7 @@ async function fromMedia(req){const c=await caches.open(M);const hit=await c.mat
  return new Response(b.slice(s,e+1),{status:206,headers:{'Content-Type':hit.headers.get('Content-Type')||'video/mp4','Content-Range':`bytes ${s}-${e}/${b.size}`,'Content-Length':String(e-s+1),'Accept-Ranges':'bytes'}})}
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
  if(isMedia(r.url)){e.respondWith(fromMedia(r).then(x=>x||fetch(r)).catch(()=>fetch(r)));return}
- const nav=r.mode==='navigate'||/\/(index\.html|en\.html)?$/.test(new URL(r.url).pathname);
+ const nav=r.mode==='navigate'||/\/(index\.html|en\.html|fr\.html)?$/.test(new URL(r.url).pathname);
  if(nav){const net=fetch(r.url,{cache:'no-cache',credentials:'same-origin'}).then(x=>{if(x.status===200){const cp=x.clone();caches.open(C).then(c=>c.put(r,cp)).catch(()=>{})}return x});e.waitUntil(net.then(()=>{},()=>{}));
   e.respondWith((async()=>{try{const x=await Promise.race([net,new Promise(res=>setTimeout(res,500,null))]);if(x)return x}catch(err){}const m=await caches.match(r);if(m)return m;try{return await net}catch(err){return (await caches.match('index.html'))||Response.error()}})());return}
  e.respondWith(fetch(r).then(x=>{if(x.status===200){const cp=x.clone();caches.open(C).then(c=>c.put(r,cp)).catch(()=>{})}return x}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))))});
