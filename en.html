@@ -1012,6 +1012,41 @@ html[lang^=de] .langmenu a[data-lang=de],html[lang^=en] .langmenu a[data-lang=en
 html[lang^=de] .langmenu a[data-lang=de]::after,html[lang^=en] .langmenu a[data-lang=en]::after,html[lang^=fr] .langmenu a[data-lang=fr]::after{content:"✓"}
 .glang>summary.langbtn{color:inherit;border-color:currentColor}
 html[data-theme=dark] .langdd .langmenu{background:#1d1d1d;color:#f2f2f2;border-color:rgba(255,255,255,.14)}
+/* Live-Test: Stoppuhr-Karte neu (12.12.) */
+#lv .lvclock{background:#141414!important;color:#fff;border:0!important;border-radius:20px!important;padding:16px 16px 14px!important;margin:12px 0!important;box-shadow:0 10px 28px rgba(0,0,0,.18)!important;gap:12px!important;display:flex;flex-wrap:wrap;align-items:flex-start}
+#lv .lvclock>div:first-child{flex:1 1 auto!important;min-width:0}
+#lv .lvclock small{color:rgba(255,255,255,.62)!important;font-size:12px;letter-spacing:.14em}
+#lv .lvclock b{color:#fff;font-size:clamp(60px,15vw,96px)!important;font-weight:700;letter-spacing:-2px!important;line-height:.95;display:block;margin-top:6px}
+#lv .lvclock #lv-next{color:rgba(255,255,255,.85);font-size:14px;font-weight:600;margin-top:8px}
+#lv .lvclock #lv-next.now{background:#e8962b;color:#fff;padding:4px 10px;border-radius:99px}
+#lv .lvclock .lvprog{gap:4px;margin:2px 0 4px}
+#lv .lvclock .lvprog i{height:6px;border-radius:3px;background:rgba(255,255,255,.16)}
+#lv .lvclock .lvprog i span{background:#3ccf73}
+#lv .lvclock .lvprog i::after{background:#e8962b}
+#lv .lvclock .lvctl{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:100%}
+#lv .lvclock .lvctl>button{grid-column:span 2;min-height:48px!important;flex-direction:row!important;gap:6px!important;padding:6px 8px!important;font-size:14px!important;font-weight:600;line-height:1.15;background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:12px!important;text-align:left;justify-content:center}
+#lv .lvclock .lvctl>button .ic{background:currentColor;opacity:.9;width:16px;height:16px}
+#lv .lvclock .lvctl>button:hover{background:rgba(255,255,255,.14)!important}
+#lv .lvclock .lvctl>button[aria-pressed=false]{color:rgba(255,255,255,.6)!important}
+#lv .lvclock .lvctl>button.main{grid-column:1/-1;min-height:58px!important;font-size:18px!important;font-weight:700;background:#fff!important;color:#141414!important;border-color:#fff!important;border-radius:14px!important;justify-content:center}
+#lv .lvclock .lvctl>button.main .ic{width:18px;height:18px}
+#lv .lvclock .lvctl>button:nth-child(2):nth-last-child(2),#lv .lvclock .lvctl>button:nth-child(3):nth-last-child(1){grid-column:span 3}
+#lv .lvclock .lvctl>button.btc.on,#lv .lvclock .lvctl>button.btc[aria-pressed=true]{border-color:#3ccf73!important;color:#3ccf73!important}
+#lv .lvclock .lvhr{color:#fff}#lv .lvclock .lvhr small{color:rgba(255,255,255,.62)!important}#lv .lvclock .lvhr b{font-size:clamp(34px,8vw,52px)!important;margin:2px 0 0}
+#lv .lvclock.run{box-shadow:0 0 0 3px #3ccf73,0 10px 28px rgba(0,0,0,.18)!important;background:#141414!important}
+#lv .lvclock.run small#lv-stg{color:#3ccf73!important}
+#lv .lvclock.run .lvctl>button.main{background:#3ccf73!important;border-color:#3ccf73!important;color:#0b2414!important}
+#lv .lvclock.meas{background:#141414!important;box-shadow:0 0 0 3px #e8962b,0 10px 28px rgba(0,0,0,.18)!important}
+#lv .lvclock.meas small#lv-stg{color:#e8962b!important}
+html[data-theme=dark] #lv .lvclock{background:#202020!important;box-shadow:0 0 0 1px rgba(255,255,255,.1)!important}
+@media (max-width:899px){#lv .lvclock{position:sticky;top:6px!important;margin:10px 0!important}}
+@media (min-width:900px){#lv .lvclock .lvctl>button.main{grid-column:1/3}#lv .lvclock .lvctl>button{grid-column:span 1}#lv .lvclock .lvctl{grid-template-columns:2fr 1fr 1fr 1fr}#lv .lvclock .lvctl>button:nth-child(2):nth-last-child(2),#lv .lvclock .lvctl>button:nth-child(3):nth-last-child(1){grid-column:span 1}}
+#lv .lvclock .lvctl>button:not(.main){flex-direction:column!important;gap:4px!important;font-size:13px!important;text-align:center;min-height:58px!important;padding:6px 4px!important}
+#lv .lvclock .lvctl>button:not(.main) span{display:block;line-height:1.15}
+@media (min-width:900px){#lv .lvclock .lvctl>button:not(.main){flex-direction:row!important;font-size:14px!important;min-height:58px!important}}
+#lv .lvwalk .lvlap{border-radius:16px!important}
+@media (min-width:900px){#lv .lvclock .lvctl{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))!important}#lv .lvclock .lvctl>button.main{grid-column:1/2!important}#lv .lvclock .lvctl>button:not(.main){grid-column:auto!important}#lv .lvclock .lvctl:not(:has([data-lvnext])){grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))!important}}
+@media (min-width:900px){#lv .lvclock .lvctl>button:not(.main){flex-direction:column!important;font-size:13px!important;text-align:center!important}}
 /* Menü: Schnellzugriff-Kacheln, kompaktere Listen */
 .chbadge[hidden]{display:none!important}
 .md-q{margin:0 0 4px}
@@ -3414,6 +3449,10 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  <div class="lkhero">${lkRing(pa,'done')}<div><b>${M} of ${N} cards confident</b><small>${A?pm+' % of your answers correct':'No card answered yet'}</small><div class="btns"><button class="main" data-ckt="">Mixed round</button></div></div></div>
  <h4 class="lkh">Topics</h4>${SCIF.map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} cards · ${m} mastered${a?'':' · new'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
  <button class="lklink" data-sci>To the learning videos ›</button> <button class="lklink" data-gatex>Exercise: risk check ›</button></div>`}
+
+
+
+
 
 
 
@@ -6206,7 +6245,7 @@ function lvP3(){lvSetup();const id=LV.id,c=LVC[id],k=LV.k;let pre=lvPh(0);
  const grid=c.rows?`<div class="scr"><table class="lvtab"><thead><tr><th></th>${c.cols.map(([,h,u])=>`<th>${id==='laktat'&&h==='Load'?LV.unit:h}${u&&u!==h&&!(id==='laktat'&&h==='Load')?` <small>${u}</small>`:''}</th>`).join('')}</tr></thead><tbody>${LV.rows.map((r,i)=>`<tr id="lv-r${i}"><th>${c.lab(i)}<small id="lv-rt${i}"></small></th>${c.cols.map(([n])=>`<td><input data-lr="${i}" data-lc="${n}" type="number" inputmode="decimal" step="any" value="${lvE(r[n]||'')}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
  const ub=id==='ukk'&&LV.ort==='band';const walk=ub?`<div class="lvwalk"><button class="main lvlap" data-lvukk="1">2.00 km reached – stop</button><div><b>Treadmill</b><small>0–1 % incline · free pace</small></div></div><p class="lvsay" id="lv-say">“Walk 2 km as fast as you can – set the pace yourself, don’t run, don’t hold the handrails.” Go!</p>`:id==='ukk'||id==='cooper'?`<div class="lvwalk"><button class="main lvlap" data-lvlap="1">Lap +1</button><div><b id="lv-laps">${LV.laps}</b><small>laps · <span id="lv-dist">${LV.laps*400}</span> m${id==='ukk'?' of 2000 m':''}</small></div><button data-lvlap="-1">−1</button></div><p class="lvsay" id="lv-say">${id==='ukk'?'“Walk 2 km as fast as possible at an even pace – no running.” Go!':'“Run as far as you can in 12 minutes. Pace yourself well.” Go!'}</p>`:id==='gehtest'?`<div class="lvwalk"><button class="main lvlap" data-lvlap="1">Lap +1</button><div><b id="lv-laps">${LV.laps}</b><small>laps · <span id="lv-dist">${LV.laps*60}</span> m</small></div><button data-lvlap="-1">−1</button></div><p class="lvsay" id="lv-say">«Walk as far as possible back and forth for 6 minutes – do not run.» Go!</p>`:'';
  return `<div class="lv3${grid?'':' ng'}"><div class="lv3a">${c.hint?`<details class="lvmore lvhintd"><summary>Procedure</summary><p class="read lvhint">${c.hint}</p></details>`:''}${pre}
- <div class="lvclock"><div><small id="lv-stg">${id==='gehtest'||id==='cooper'?'Time left':id==='ukk'?'Walking time':'Ready'}</small><b id="lv-time">${id==='gehtest'?'6:00':id==='cooper'?'12:00':'0:00'}</b><span id="lv-next"></span></div><div class="lvprog" id="lv-prog" aria-hidden="true"></div><div class="lvctl"><button class="main" data-lvrun><i class="ic ic-play"></i><span>Start</span></button>${!LVW(id)?`<button data-lvnext>${id==='astrand'?'Next minute':'Next stage'}</button>`:''}<button data-lvsnd aria-pressed="${LV.snd}"><i class="ic ${LV.snd?'ic-bell':'ic-belloff'}"></i>Sound</button><button data-btc class="btc"><i class="ic ic-bt"></i><span>Connect pulse</span></button></div><button class="lvhr" id="lv-hr" data-bthr hidden title="Apply current HR to the current row"><small>HR live · tap = apply</small><b>–</b></button></div><button class="hrlink" data-hrhelp>Heart rate: what can I connect?</button><p class="note" id="lv-btmsg" aria-live="polite"></p>
+ <div class="lvclock"><div><small id="lv-stg">${id==='gehtest'||id==='cooper'?'Time left':id==='ukk'?'Walking time':'Ready'}</small><b id="lv-time">${id==='gehtest'?'6:00':id==='cooper'?'12:00':'0:00'}</b><span id="lv-next"></span></div><div class="lvprog" id="lv-prog" aria-hidden="true"></div><div class="lvctl"><button class="main" data-lvrun><i class="ic ic-play"></i><span>Start</span></button>${!LVW(id)?`<button data-lvnext><i class="ic ic-chev"></i><span>${id==='astrand'?'Next minute':'Next stage'}</span></button>`:''}<button data-lvsnd aria-pressed="${LV.snd}"><i class="ic ${LV.snd?'ic-bell':'ic-belloff'}"></i>Sound</button><button data-btc class="btc"><i class="ic ic-bt"></i><span>Connect pulse</span></button></div><button class="lvhr" id="lv-hr" data-bthr hidden title="Apply current HR to the current row"><small>HR live · tap = apply</small><b>–</b></button></div><button class="hrlink" data-hrhelp>Heart rate: what can I connect?</button><p class="note" id="lv-btmsg" aria-live="polite"></p>
  ${grid?walk:''}<p class="lvss" id="lv-ss" aria-live="polite" hidden></p>
  <details class="lvmore"><summary>Tester’s notes</summary><textarea id="lv-note" rows="2" maxlength="600" placeholder="e.g. form on the day, reason for stopping, observations">${lvE(LV.note||'')}</textarea></details></div><div class="lv3b">${grid||walk}</div></div>
  <div class="btns lvnav"><button data-lvgo="1">Back</button><button class="main" data-lvgo="3">Finish → Result</button></div>`}
