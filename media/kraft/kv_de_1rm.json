@@ -1,0 +1,45 @@
+{
+ "chapters": [
+  {
+   "t": 0.1,
+   "name": "Einstieg"
+  },
+  {
+   "t": 9.62,
+   "name": "Sicherheit"
+  },
+  {
+   "t": 19.22,
+   "name": "Aufwärmen"
+  },
+  {
+   "t": 32.87,
+   "name": "Steigern"
+  },
+  {
+   "t": 46.34,
+   "name": "Fehler"
+  },
+  {
+   "t": 55.86,
+   "name": "Auswertung"
+  },
+  {
+   "t": 66.5,
+   "name": "Frage"
+  },
+  {
+   "t": 76.86,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 71.18,
+  "q": "Deine Frage: In wie vielen Versuchen solltest du beim 1RM landen?",
+  "a": [
+   "In 1–2 Versuchen",
+   "In 3–5 Versuchen"
+  ],
+  "ok": 1
+ }
+}

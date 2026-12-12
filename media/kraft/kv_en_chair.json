@@ -1,0 +1,49 @@
+{
+ "chapters": [
+  {
+   "t": 0.1,
+   "name": "Intro"
+  },
+  {
+   "t": 9.59,
+   "name": "Equipment"
+  },
+  {
+   "t": 15.99,
+   "name": "Position"
+  },
+  {
+   "t": 21.66,
+   "name": "Procedure"
+  },
+  {
+   "t": 38.77,
+   "name": "Mistakes"
+  },
+  {
+   "t": 46.66,
+   "name": "Evaluation"
+  },
+  {
+   "t": 57.14,
+   "name": "Cut-off"
+  },
+  {
+   "t": 64.1,
+   "name": "Question"
+  },
+  {
+   "t": 74.09,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 68.5,
+  "q": "Your question: does a stand count if the person uses the arms to help?",
+  "a": [
+   "No, test invalid",
+   "Yes, it counts"
+  ],
+  "ok": 0
+ }
+}

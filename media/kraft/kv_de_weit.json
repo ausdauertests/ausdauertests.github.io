@@ -1,0 +1,41 @@
+{
+ "chapters": [
+  {
+   "t": 0.1,
+   "name": "Einstieg"
+  },
+  {
+   "t": 8.14,
+   "name": "Material"
+  },
+  {
+   "t": 14.14,
+   "name": "Ablauf"
+  },
+  {
+   "t": 24.22,
+   "name": "Messen"
+  },
+  {
+   "t": 33.38,
+   "name": "Auswertung"
+  },
+  {
+   "t": 42.18,
+   "name": "Frage"
+  },
+  {
+   "t": 51.02,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 45.14,
+  "q": "Deine Frage: Bis wohin misst du die Weite?",
+  "a": [
+   "Bis zur Fussspitze",
+   "Bis zur hintersten Ferse"
+  ],
+  "ok": 1
+ }
+}

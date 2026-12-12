@@ -1,0 +1,49 @@
+{
+ "chapters": [
+  {
+   "t": 0.24,
+   "name": "Einstieg"
+  },
+  {
+   "t": 9.74,
+   "name": "Material"
+  },
+  {
+   "t": 16.78,
+   "name": "Position"
+  },
+  {
+   "t": 22.91,
+   "name": "Ablauf"
+  },
+  {
+   "t": 39.74,
+   "name": "Fehler"
+  },
+  {
+   "t": 46.8,
+   "name": "Auswertung"
+  },
+  {
+   "t": 57.31,
+   "name": "Grenzwert"
+  },
+  {
+   "t": 63.76,
+   "name": "Frage"
+  },
+  {
+   "t": 74.04,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 68.6,
+  "q": "So, deine Frage: Zählt eine Wiederholung, wenn die Person die Arme zur Hilfe nimmt?",
+  "a": [
+   "Nein, Test ungültig",
+   "Ja, sie zählt"
+  ],
+  "ok": 0
+ }
+}

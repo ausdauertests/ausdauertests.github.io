@@ -1,0 +1,45 @@
+{
+ "chapters": [
+  {
+   "t": 0.16,
+   "name": "Intro"
+  },
+  {
+   "t": 8.56,
+   "name": "Equipment"
+  },
+  {
+   "t": 14.32,
+   "name": "Procedure"
+  },
+  {
+   "t": 31.52,
+   "name": "Mistakes"
+  },
+  {
+   "t": 37.84,
+   "name": "Evaluation"
+  },
+  {
+   "t": 52.68,
+   "name": "Cut-off"
+  },
+  {
+   "t": 61.28,
+   "name": "Question"
+  },
+  {
+   "t": 70.92,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 63.44,
+  "q": "Your question: when do you stop the clock?",
+  "a": [
+   "At the 5th stand",
+   "When seated again after it"
+  ],
+  "ok": 1
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "chapters": [
+  {
+   "t": 0.16,
+   "name": "Einstieg"
+  },
+  {
+   "t": 6.56,
+   "name": "Material"
+  },
+  {
+   "t": 14.22,
+   "name": "Position"
+  },
+  {
+   "t": 22.75,
+   "name": "Ablauf"
+  },
+  {
+   "t": 34.83,
+   "name": "Auswertung"
+  },
+  {
+   "t": 48.19,
+   "name": "Sicherheit"
+  },
+  {
+   "t": 54.56,
+   "name": "Frage"
+  },
+  {
+   "t": 64.6,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 57.87,
+  "q": "Deine Frage: Wie lange dauert der Test höchstens?",
+  "a": [
+   "240 Sekunden",
+   "120 Sekunden"
+  ],
+  "ok": 0
+ }
+}

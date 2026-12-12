@@ -1,0 +1,45 @@
+{
+ "chapters": [
+  {
+   "t": 0.16,
+   "name": "Einstieg"
+  },
+  {
+   "t": 8.88,
+   "name": "Material"
+  },
+  {
+   "t": 15.31,
+   "name": "Ablauf"
+  },
+  {
+   "t": 32.03,
+   "name": "Fehler"
+  },
+  {
+   "t": 38.24,
+   "name": "Auswertung"
+  },
+  {
+   "t": 54.16,
+   "name": "Grenzwert"
+  },
+  {
+   "t": 63.34,
+   "name": "Frage"
+  },
+  {
+   "t": 72.68,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 66.0,
+  "q": "Deine Frage: Wann stoppst du die Uhr?",
+  "a": [
+   "Beim 5. Aufstehen",
+   "Wenn sie danach wieder sitzt"
+  ],
+  "ok": 1
+ }
+}

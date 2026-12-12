@@ -1,0 +1,45 @@
+{
+ "chapters": [
+  {
+   "t": 0.16,
+   "name": "Intro"
+  },
+  {
+   "t": 7.84,
+   "name": "Equipment"
+  },
+  {
+   "t": 16.91,
+   "name": "Procedure"
+  },
+  {
+   "t": 30.8,
+   "name": "Calculation"
+  },
+  {
+   "t": 41.68,
+   "name": "Mistakes"
+  },
+  {
+   "t": 49.82,
+   "name": "Evaluation"
+  },
+  {
+   "t": 58.24,
+   "name": "Question"
+  },
+  {
+   "t": 67.59,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 61.92,
+  "q": "Your question: what happens if someone lands with bent knees?",
+  "a": [
+   "Height is overestimated",
+   "Height is underestimated"
+  ],
+  "ok": 0
+ }
+}

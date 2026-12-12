@@ -1,0 +1,49 @@
+{
+ "chapters": [
+  {
+   "t": 0.1,
+   "name": "Intro"
+  },
+  {
+   "t": 9.22,
+   "name": "Equipment"
+  },
+  {
+   "t": 18.02,
+   "name": "Position"
+  },
+  {
+   "t": 28.94,
+   "name": "Procedure"
+  },
+  {
+   "t": 43.46,
+   "name": "Mistakes"
+  },
+  {
+   "t": 54.02,
+   "name": "Evaluation"
+  },
+  {
+   "t": 67.7,
+   "name": "Cut-off"
+  },
+  {
+   "t": 77.54,
+   "name": "Question"
+  },
+  {
+   "t": 88.06,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 81.38,
+  "q": "Now it's your turn: which value counts – the average or the highest?",
+  "a": [
+   "Average of the trials",
+   "Highest value of both hands"
+  ],
+  "ok": 1
+ }
+}

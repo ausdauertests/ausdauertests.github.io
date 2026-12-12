@@ -1,0 +1,41 @@
+{
+ "chapters": [
+  {
+   "t": 0.24,
+   "name": "Einstieg"
+  },
+  {
+   "t": 8.16,
+   "name": "Vorgabe"
+  },
+  {
+   "t": 19.15,
+   "name": "Ablauf"
+  },
+  {
+   "t": 27.96,
+   "name": "Auswertung"
+  },
+  {
+   "t": 35.16,
+   "name": "Hinweis"
+  },
+  {
+   "t": 45.44,
+   "name": "Frage"
+  },
+  {
+   "t": 54.44,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 48.48,
+  "q": "Deine Frage: Wonach bewertest du das Ergebnis?",
+  "a": [
+   "Nach einer ACSM-Norm",
+   "Nach der Testbatterie"
+  ],
+  "ok": 1
+ }
+}

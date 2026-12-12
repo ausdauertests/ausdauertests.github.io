@@ -1,0 +1,41 @@
+{
+ "chapters": [
+  {
+   "t": 0.1,
+   "name": "Intro"
+  },
+  {
+   "t": 6.5,
+   "name": "Variant"
+  },
+  {
+   "t": 14.34,
+   "name": "Procedure"
+  },
+  {
+   "t": 25.14,
+   "name": "Stopping"
+  },
+  {
+   "t": 30.94,
+   "name": "Evaluation"
+  },
+  {
+   "t": 39.78,
+   "name": "Question"
+  },
+  {
+   "t": 49.34,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 43.86,
+  "q": "Your question: in which variant do women test according to CSEP?",
+  "a": [
+   "On their knees",
+   "On their toes"
+  ],
+  "ok": 0
+ }
+}

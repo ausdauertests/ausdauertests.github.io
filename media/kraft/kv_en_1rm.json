@@ -1,0 +1,45 @@
+{
+ "chapters": [
+  {
+   "t": 0.1,
+   "name": "Intro"
+  },
+  {
+   "t": 9.57,
+   "name": "Safety"
+  },
+  {
+   "t": 19.57,
+   "name": "Warm-up"
+  },
+  {
+   "t": 30.71,
+   "name": "Increase"
+  },
+  {
+   "t": 42.42,
+   "name": "Mistakes"
+  },
+  {
+   "t": 51.14,
+   "name": "Evaluation"
+  },
+  {
+   "t": 60.42,
+   "name": "Question"
+  },
+  {
+   "t": 69.82,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 64.38,
+  "q": "Your question: within how many attempts should you reach the 1RM?",
+  "a": [
+   "Within 1–2 attempts",
+   "Within 3–5 attempts"
+  ],
+  "ok": 1
+ }
+}

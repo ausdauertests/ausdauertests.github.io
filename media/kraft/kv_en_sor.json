@@ -1,0 +1,45 @@
+{
+ "chapters": [
+  {
+   "t": 0.16,
+   "name": "Intro"
+  },
+  {
+   "t": 6.56,
+   "name": "Equipment"
+  },
+  {
+   "t": 13.52,
+   "name": "Position"
+  },
+  {
+   "t": 21.68,
+   "name": "Procedure"
+  },
+  {
+   "t": 33.6,
+   "name": "Evaluation"
+  },
+  {
+   "t": 47.04,
+   "name": "Safety"
+  },
+  {
+   "t": 52.88,
+   "name": "Question"
+  },
+  {
+   "t": 63.2,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 56.48,
+  "q": "Your question: what is the maximum duration of the test?",
+  "a": [
+   "240 seconds",
+   "120 seconds"
+  ],
+  "ok": 0
+ }
+}

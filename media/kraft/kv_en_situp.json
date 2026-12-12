@@ -1,0 +1,41 @@
+{
+ "chapters": [
+  {
+   "t": 0.16,
+   "name": "Intro"
+  },
+  {
+   "t": 8.19,
+   "name": "Requirements"
+  },
+  {
+   "t": 18.32,
+   "name": "Procedure"
+  },
+  {
+   "t": 26.27,
+   "name": "Evaluation"
+  },
+  {
+   "t": 33.36,
+   "name": "Note"
+  },
+  {
+   "t": 42.64,
+   "name": "Question"
+  },
+  {
+   "t": 51.72,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 45.24,
+  "q": "Your question: how do you rate the result?",
+  "a": [
+   "By an ACSM norm",
+   "By the test battery"
+  ],
+  "ok": 1
+ }
+}

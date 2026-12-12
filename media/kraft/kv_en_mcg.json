@@ -1,0 +1,41 @@
+{
+ "chapters": [
+  {
+   "t": 0.1,
+   "name": "Intro"
+  },
+  {
+   "t": 6.34,
+   "name": "The tests"
+  },
+  {
+   "t": 20.34,
+   "name": "Procedure"
+  },
+  {
+   "t": 27.22,
+   "name": "Ratios"
+  },
+  {
+   "t": 41.26,
+   "name": "Example"
+  },
+  {
+   "t": 52.26,
+   "name": "Question"
+  },
+  {
+   "t": 62.3,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 56.58,
+  "q": "Your question: what is more meaningful, the individual times or the ratios?",
+  "a": [
+   "The individual times",
+   "The ratios"
+  ],
+  "ok": 1
+ }
+}

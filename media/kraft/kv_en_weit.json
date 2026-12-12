@@ -1,0 +1,41 @@
+{
+ "chapters": [
+  {
+   "t": 0.1,
+   "name": "Intro"
+  },
+  {
+   "t": 8.02,
+   "name": "Equipment"
+  },
+  {
+   "t": 12.9,
+   "name": "Procedure"
+  },
+  {
+   "t": 22.77,
+   "name": "Measuring"
+  },
+  {
+   "t": 30.5,
+   "name": "Evaluation"
+  },
+  {
+   "t": 38.58,
+   "name": "Question"
+  },
+  {
+   "t": 46.86,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 41.14,
+  "q": "Your question: where do you measure to?",
+  "a": [
+   "To the toes",
+   "To the rearmost heel"
+  ],
+  "ok": 1
+ }
+}

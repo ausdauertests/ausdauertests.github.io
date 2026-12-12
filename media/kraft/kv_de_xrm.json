@@ -1,0 +1,45 @@
+{
+ "chapters": [
+  {
+   "t": 0.1,
+   "name": "Einstieg"
+  },
+  {
+   "t": 10.58,
+   "name": "Material"
+  },
+  {
+   "t": 18.15,
+   "name": "Aufwärmen"
+  },
+  {
+   "t": 29.46,
+   "name": "Testsatz"
+  },
+  {
+   "t": 45.94,
+   "name": "Rechnen"
+  },
+  {
+   "t": 64.55,
+   "name": "Grenzen"
+  },
+  {
+   "t": 74.23,
+   "name": "Frage"
+  },
+  {
+   "t": 83.98,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 78.82,
+  "q": "Kurze Frage an dich: Bis zu wie vielen Wiederholungen ist die Schätzung zuverlässig?",
+  "a": [
+   "Bis 10 Wiederholungen",
+   "Bis 20 Wiederholungen"
+  ],
+  "ok": 0
+ }
+}

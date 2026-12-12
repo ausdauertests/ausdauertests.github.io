@@ -1,0 +1,45 @@
+{
+ "chapters": [
+  {
+   "t": 0.16,
+   "name": "Einstieg"
+  },
+  {
+   "t": 7.28,
+   "name": "Material"
+  },
+  {
+   "t": 17.34,
+   "name": "Ablauf"
+  },
+  {
+   "t": 31.39,
+   "name": "Rechnen"
+  },
+  {
+   "t": 43.36,
+   "name": "Fehler"
+  },
+  {
+   "t": 51.66,
+   "name": "Auswertung"
+  },
+  {
+   "t": 60.0,
+   "name": "Frage"
+  },
+  {
+   "t": 69.92,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 64.24,
+  "q": "Deine Frage: Was passiert, wenn jemand mit gebeugten Knien landet?",
+  "a": [
+   "Höhe wird überschätzt",
+   "Höhe wird unterschätzt"
+  ],
+  "ok": 0
+ }
+}

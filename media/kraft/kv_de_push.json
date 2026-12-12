@@ -1,0 +1,41 @@
+{
+ "chapters": [
+  {
+   "t": 0.16,
+   "name": "Einstieg"
+  },
+  {
+   "t": 6.51,
+   "name": "Variante"
+  },
+  {
+   "t": 14.46,
+   "name": "Ablauf"
+  },
+  {
+   "t": 26.7,
+   "name": "Abbruch"
+  },
+  {
+   "t": 32.43,
+   "name": "Auswertung"
+  },
+  {
+   "t": 42.3,
+   "name": "Frage"
+  },
+  {
+   "t": 51.52,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 46.56,
+  "q": "Deine Frage: In welcher Variante testen Frauen nach CSEP?",
+  "a": [
+   "Auf den Knien",
+   "Auf den Zehen"
+  ],
+  "ok": 0
+ }
+}

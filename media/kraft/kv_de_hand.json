@@ -1,0 +1,49 @@
+{
+ "chapters": [
+  {
+   "t": 0.17,
+   "name": "Einstieg"
+  },
+  {
+   "t": 10.15,
+   "name": "Material"
+  },
+  {
+   "t": 19.86,
+   "name": "Position"
+  },
+  {
+   "t": 31.75,
+   "name": "Ablauf"
+  },
+  {
+   "t": 45.62,
+   "name": "Fehler"
+  },
+  {
+   "t": 57.35,
+   "name": "Auswertung"
+  },
+  {
+   "t": 72.33,
+   "name": "Grenzwert"
+  },
+  {
+   "t": 83.38,
+   "name": "Frage"
+  },
+  {
+   "t": 94.95,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 88.14,
+  "q": "Welcher Wert zählt?",
+  "a": [
+   "Mittelwert der Versuche",
+   "Höchster Wert beider Hände"
+  ],
+  "ok": 1
+ }
+}

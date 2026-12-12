@@ -1,0 +1,41 @@
+{
+ "chapters": [
+  {
+   "t": 0.1,
+   "name": "Einstieg"
+  },
+  {
+   "t": 6.58,
+   "name": "Die Tests"
+  },
+  {
+   "t": 22.06,
+   "name": "Ablauf"
+  },
+  {
+   "t": 28.74,
+   "name": "Verhältnisse"
+  },
+  {
+   "t": 42.22,
+   "name": "Beispiel"
+  },
+  {
+   "t": 53.3,
+   "name": "Frage"
+  },
+  {
+   "t": 63.5,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 58.26,
+  "q": "Deine Frage: Was ist aussagekräftiger, die einzelnen Zeiten oder die Verhältnisse?",
+  "a": [
+   "Die einzelnen Zeiten",
+   "Die Verhältnisse"
+  ],
+  "ok": 1
+ }
+}
