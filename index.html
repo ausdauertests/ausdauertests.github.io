@@ -2178,6 +2178,52 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
 .oxr .rkseg{display:grid;grid-template-columns:1fr 1fr;width:100%;box-sizing:border-box;margin:4px 0 12px}.oxr .rkseg button,#ko-rkx .rkseg button{min-height:0!important;height:34px;border:0!important;background:none!important;color:inherit!important;box-shadow:none!important;padding:0 10px!important;font-size:13px;font-weight:700;border-radius:999px!important;opacity:.7;letter-spacing:0}.oxr .rkseg button.on,#ko-rkx .rkseg button.on{background:#fff!important;color:#111!important;opacity:1}
 .oxr .rkhow{margin-top:12px;border-top:1px solid rgb(255 255 255/.12);padding-top:10px}.oxr .rkhow summary{cursor:pointer;font-size:13px;font-weight:700;opacity:.85;list-style:none;color:#fff!important;background:none!important;border:0!important;padding:4px 0!important;min-height:0!important;margin:0!important;display:flex;justify-content:space-between;align-items:center}.oxr .rkhow summary::-webkit-details-marker{display:none}.oxr .rkhow summary::after{content:'›';font-size:18px;transition:transform .2s}.oxr .rkhow[open] summary::after{transform:rotate(90deg)}
 .oxr .rkfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgb(255 255 255/.12);font-size:12.5px;opacity:.9}.oxr .rkfl{display:flex;gap:6px;flex-wrap:wrap}.oxr .rkln{min-height:0!important;height:30px;padding:0 12px!important;border-radius:999px!important;border:1px solid rgb(255 255 255/.3)!important;background:rgb(255 255 255/.06)!important;color:inherit!important;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none}.oxr .rkln:hover{background:rgb(255 255 255/.14)!important}.rkseg button{border:0;background:none;color:inherit;font:inherit;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;opacity:.75}.rkseg button.on{background:#fff;color:#111;opacity:1}
+/* Navigation: Handy-Dock unten (A) + PC-Seitenleiste links (C) */
+#oxdock{display:none}.md-nav{display:none}html.oxdk .sthx,html.mddock .sthx{display:none}#oxdock [hidden]{display:none!important}
+#oxdock .dk-stud,#oxdock .dk-doz,#oxdock .dk-coach{display:none!important}
+html[data-role=stud] #oxdock .dk-stud,html[data-role=doz] #oxdock .dk-doz,html[data-role=all] #oxdock .dk-doz,html[data-role=coach] #oxdock .dk-coach{display:grid!important}
+html[data-role=coach] #oxdock .dk-lern{display:none!important}
+@media(max-width:760px){
+html.oxdk body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+html.oxdk #oxdock{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;margin:0;z-index:40;padding:6px 4px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+html.oxdk.mdon #oxdock,html.oxdk.lvon #oxdock{display:none}
+#oxdock>a,#oxdock>button{display:grid;justify-items:center;align-content:start;gap:2px;margin:0;padding:2px 0;min-height:0;border:0;border-radius:0;background:none!important;box-shadow:none!important;color:var(--sub);font:600 10.5px/1.2 DM Sans,Arial,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#oxdock svg{width:52px;height:30px;padding:4px 15px;border-radius:999px;transition:background .2s}
+#oxdock [aria-current]{color:var(--ink)}#oxdock [aria-current] svg{background:color-mix(in srgb,var(--mB,#888) 16%,var(--bg));color:light-dark(var(--mC,#555),var(--mA,#ddd))}
+html.oxdk #helpbtn{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+html.oxdk #menubtn{display:none}
+html.oxdk nav#nav .navhome,html.oxdk nav#nav a[href="#auftrag"],html.oxdk nav#nav a[href="#kontrolle"]{display:none}
+html.oxdk[data-tab=start] nav#nav,html.oxdk[data-tab=auftrag] nav#nav,html.oxdk[data-tab=kontrolle] nav#nav{display:none}
+html.oxdk .mdp{top:auto;left:0;right:0;width:100%;max-height:88dvh;border-left:0;border-top:1px solid var(--line);border-radius:24px 24px 0 0;box-shadow:0 -20px 50px rgb(0 0 0/.3);animation:mdup .32s cubic-bezier(.2,.9,.25,1)}
+html.oxdk .mdp .mdh{padding-top:22px}html.oxdk .mdp .mdh::before{content:'';position:absolute;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:9px;background:var(--line)}
+@keyframes mdup{from{transform:translateY(70px);opacity:0}}
+}
+#mdrawer[data-mf] .mdp>section{display:none}
+#mdrawer[data-mf=lern] .mdp>section.md-lern,#mdrawer[data-mf=unt] .mdp>section.md-unt{display:block}
+/* PC: Menü als Seitenleiste links, mit Navigation */
+html.mddock .mdr{left:0;right:auto}
+html.mddock .mdp{left:0;right:auto;border-left:0;border-right:1px solid var(--line)}
+html.mddock.mdcol .mdp{transform:translateX(-100%)}
+html.mddock:not(.mdcol) body,html.mddock body{padding-right:0!important;padding-left:var(--mdw)!important}
+html.mddock.mdcol body{padding-left:0!important}
+html.mddock #helpbtn,html.mddock.mdcol #helpbtn{right:16px}
+html.mddock #mdtog{right:auto;left:var(--mdw);border-right:1px solid var(--line);border-left:0;border-radius:0 14px 14px 0;box-shadow:8px 0 18px rgb(0 0 0/.08);transition:left .35s cubic-bezier(.2,.9,.25,1)}
+html.mddock.mdcol #mdtog{left:0;right:auto}
+html.mddock #mdtog .ic{transform:rotate(180deg)}html.mddock.mdcol #mdtog .ic{transform:none}
+html.mddock nav#nav{display:none!important}
+html.mddock #menubtn{display:none}
+html.mddock .md-nav{display:block;margin:4px 0 6px}
+.md-nav .mdn,.md-nav .mdnh{display:flex;align-items:center;gap:10px;width:100%;margin:0;min-height:0;padding:9px 10px;border:0;border-radius:12px;background:none;box-shadow:none;font:700 15px DM Sans,Arial,sans-serif;color:var(--ink);text-decoration:none;text-align:left;cursor:pointer}
+.md-nav .mdnh::after{content:'';margin-left:auto;width:8px;height:8px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.md-nav .mdng.cl .mdnh::after{transform:rotate(-45deg)}.md-nav .mdng.cl .mdns{display:none}
+.md-nav svg{width:20px;height:20px;flex:none}
+.md-nav .mdn:hover,.md-nav .mdnh:hover{background:var(--card)}
+.md-nav .mdn[aria-current],.md-nav .mdng.mdcur>.mdnh{background:color-mix(in srgb,var(--mB,#888) 13%,var(--bg))}
+.md-nav .mdns{display:grid;gap:1px;margin:2px 0 6px 29px;padding-left:12px;border-left:2px solid var(--line)}
+.md-nav .mdns a{position:relative;padding:6px 10px;border-radius:9px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
+.md-nav .mdns a:hover{background:var(--card)}
+.md-nav .mdns a[aria-current]{font-weight:700;background:var(--card)}
+.md-nav .mdns a[aria-current]::before{content:'';position:absolute;left:-14px;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--met,var(--ink))}
 </style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
@@ -2245,7 +2291,7 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
 <div class="stg st-coach"><a class="stc" href="#wahl"><b>Person testen</b><span>Erfassen, Test wählen, live durchführen</span></a><a class="stc" href="#" data-stms><b>Kunden</b><span>Verlauf und fällige Retests</span></a><a class="stc" href="#gehtest"><b>6-Min-Gehtest</b><span>Schneller Test ohne Geräte</span></a></div>
 <div class="stg st-doz"><a class="stc" href="#wahl"><b>Testauswahl</b><span>Fälle zeigen und Tests vorführen</span></a><a class="stc" href="#auftrag"><b>Aufträge</b><span>Übungsfälle an die Klasse verteilen</span></a><a class="stc" href="#kontrolle"><b>Kontrolle</b><span>Abgaben der Klasse auswerten</span></a></div>
 <button class="stdue" id="stdue" data-stms hidden></button>
-<p class="sth">Oder oben einen Test wählen · <button class="stin" onclick="window.oxIntro&&window.oxIntro()">Einführung ansehen</button></p>
+<p class="sth"><span class="sthx">Oder oben einen Test wählen · </span><button class="stin" onclick="window.oxIntro&&window.oxIntro()">Einführung ansehen</button></p>
 </section>
 <main id="main"></main><script>
 (function(){
@@ -7220,6 +7266,34 @@ window.addEventListener('hashchange',()=>{if(TR)stop()});
 </script>
 <script>document.addEventListener('click',e=>{const a=e.target.closest('[data-lang]');if(!a)return;e.preventDefault();const L=a.dataset.lang;try{localStorage.setItem('oxivo-lang',L)}catch(x){}location.href=a.getAttribute('href')+location.hash});</script>
 <script>(function(){var H=document.documentElement;function tab(){H.dataset.tab=(location.hash||'#').slice(1).split('?')[0]||'start';clamp()}function clamp(){document.querySelectorAll('.view .what,.view p.read').forEach(function(p){if(p.closest('.tinfo')||p.dataset.cl||p.textContent.length<(p.classList.contains('read')?150:170)||p.closest('details:not([open])')&&!p.offsetParent)return;p.dataset.cl=1;p.classList.add('clamp');var b=document.createElement('button');b.type='button';b.className='whatmore';b.textContent='Mehr lesen';b.onclick=function(){var o=p.classList.toggle('clamp');b.textContent=o?'Mehr lesen':'Weniger'};p.after(b)})}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-stms]');if(!b)return;e.preventDefault();var m=document.getElementById('menubtn');if(m)m.click();setTimeout(function(){var x=document.getElementById('cubox')||document.getElementById('msbox');if(x){x.open=true;x.scrollIntoView({block:'start'})}},250)});document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.brhome,.brand>svg');if(!t)return;history.pushState(null,'',location.pathname+location.search);dispatchEvent(new HashChangeEvent('hashchange'));scrollTo(0,0)});document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('brhome'))e.target.click()});addEventListener('hashchange',tab);addEventListener('load',function(){tab();setTimeout(clamp,500)});tab();try{var v=document.getElementById('oxver');if(v&&window.oxVER)v.textContent='Version '+window.oxVER}catch(e){}})();</script>
+<script>/* Navigation: Handy-Dock (A) + PC-Seitenleiste (C); Platz für Kraft (dk-kraft/mdn-kraft, noch versteckt) */
+(function(){const H=document.documentElement,$=i=>document.getElementById(i),nav=$('nav'),dr=$('mdrawer');if(!nav||!dr)return;
+const AUS=['wahl','astrand','pwc','conconi','cooper','gehtest','ukk','laktat'];
+const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const P={home:'<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',pulse:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',kraft:'<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>',learn:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/>',task:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',cls:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',more:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'};
+const hm=nav.querySelector('.navhome span'),stT=hm?hm.textContent:'Start',auT=(nav.querySelector('a[href="#auftrag"]')||{}).textContent||'Auftrag';
+const d=document.createElement('div');d.id='oxdock';d.setAttribute('role','navigation');d.setAttribute('aria-label','Hauptbereiche');
+d.innerHTML=`<a href="#" data-dk="start">${sv(P.home)}<span>${stT}</span></a><a href="#wahl" data-dk="aus">${sv(P.pulse)}<span>Ausdauer</span></a><a href="#kraft" data-dk="kraft" class="dk-kraft" hidden>${sv(P.kraft)}<span>Kraft</span></a><button type="button" data-dk="lern" class="dk-lern">${sv(P.learn)}<span>Lernen</span></button><a href="#auftrag" data-dk="auf" class="dk-stud">${sv(P.task)}<span>${auT.trim()}</span></a><button type="button" data-dk="unt" class="dk-doz">${sv(P.cls)}<span>Unterricht</span></button><button type="button" data-dk="kun" class="dk-coach" data-stms>${sv(P.users)}<span>Kunden</span></button><button type="button" data-dk="mehr">${sv(P.more)}<span>Mehr</span></button>`;
+document.body.appendChild(d);
+const mT=$('mdt'),mT0=mT?mT.textContent:'';
+function focus(f,t){if(f)dr.dataset.mf=f;else delete dr.dataset.mf;if(mT)mT.textContent=t||mT0;try{mdOpen(true)}catch(e){}const p=dr.querySelector('.mdp');if(p)p.scrollTop=0}
+d.addEventListener('click',e=>{const b=e.target.closest('button[data-dk]');if(!b)return;const k=b.dataset.dk;if(k==='lern')focus('lern','Lernen');else if(k==='unt')focus('unt','Unterricht');else if(k==='mehr')focus('')});
+new MutationObserver(()=>{if(dr.hidden){delete dr.dataset.mf;if(mT)mT.textContent=mT0}}).observe(dr,{attributes:true,attributeFilter:['hidden']});
+/* PC-Seitenleiste: Navigation oben im angedockten Menü */
+const tests=[...nav.querySelectorAll('a[href^="#"]')].filter(a=>AUS.includes(a.getAttribute('href').slice(1)));
+const sec=document.createElement('section');sec.className='md-nav';sec.setAttribute('aria-label','Navigation');
+sec.innerHTML=`<a class="mdn" href="#" data-nt="start">${sv(P.home)}${stT}</a><div class="mdng" data-ng="aus"><button type="button" class="mdnh" aria-expanded="true">${sv(P.pulse)}Ausdauer</button><div class="mdns">${tests.map(a=>`<a href="${a.getAttribute('href')}" data-nt="${a.getAttribute('href').slice(1)}">${a.textContent.trim()}</a>`).join('')}</div></div><div class="mdng mdn-kraft" data-ng="kraft" hidden><button type="button" class="mdnh" aria-expanded="true">${sv(P.kraft)}Kraft</button><div class="mdns"></div></div>`;
+sec.addEventListener('click',e=>{const h=e.target.closest('.mdnh');if(!h)return;const g=h.parentNode,c=!g.classList.contains('cl');g.classList.toggle('cl',c);h.setAttribute('aria-expanded',!c)});
+const mp=dr.querySelector('.mdp'),mh=mp&&mp.querySelector('.mdh');if(mh)mh.after(sec);
+function mark(){const t=H.dataset.tab||'start',a=AUS.includes(t);
+d.querySelectorAll('[data-dk]').forEach(x=>{const k=x.dataset.dk,on=(k==='start'&&t==='start')||(k==='aus'&&a)||(k==='auf'&&t==='auftrag')||(k==='unt'&&(t==='auftrag'||t==='kontrolle'));on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});
+sec.querySelectorAll('[data-nt]').forEach(x=>{x.dataset.nt===t?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});
+const g=sec.querySelector('[data-ng=aus]');if(g){g.classList.toggle('mdcur',a);if(a){g.classList.remove('cl');g.querySelector('.mdnh').setAttribute('aria-expanded','true')}}}
+new MutationObserver(mark).observe(H,{attributes:true,attributeFilter:['data-tab','data-role']});addEventListener('hashchange',()=>setTimeout(mark,30));mark();
+const mq=matchMedia('(max-width:760px)');function chk(){let on=false;try{on=mq.matches&&!!(window.oxAcc&&window.oxAcc())&&!(document.getElementById('oxgate')||{}).offsetParent}catch(e){}H.classList.toggle('oxdk',on)}
+chk();setInterval(chk,800);try{mq.addEventListener('change',chk)}catch(e){}
+})();</script>
+
 <div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:9px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Installieren</button>
