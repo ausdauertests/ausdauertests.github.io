@@ -1,44 +1,44 @@
 {
  "chapters": [
   {
-   "t": 0.1,
+   "t": 0.0,
    "name": "Intro"
   },
   {
-   "t": 9.57,
+   "t": 10.56,
    "name": "Safety"
   },
   {
-   "t": 19.57,
+   "t": 21.68,
    "name": "Warm-up"
   },
   {
-   "t": 30.71,
+   "t": 34.32,
    "name": "Increase"
   },
   {
-   "t": 42.42,
+   "t": 48.16,
    "name": "Mistakes"
   },
   {
-   "t": 51.14,
+   "t": 58.08,
    "name": "Evaluation"
   },
   {
-   "t": 60.42,
+   "t": 68.8,
    "name": "Question"
   },
   {
-   "t": 69.82,
+   "t": 85.88,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 64.38,
-  "q": "Your question: within how many attempts should you reach the 1RM?",
+  "t": 76.08,
+  "q": "Your question: a client has a blood pressure of 170 over 105. How do you find her maximal strength?",
   "a": [
-   "Within 1–2 attempts",
-   "Within 3–5 attempts"
+   "Direct 1RM test",
+   "Multiple-repetition test"
   ],
   "ok": 1
  }

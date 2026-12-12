@@ -1,45 +1,45 @@
 {
  "chapters": [
   {
-   "t": 0.1,
+   "t": 0.0,
    "name": "Einstieg"
   },
   {
-   "t": 10.58,
+   "t": 11.04,
    "name": "Material"
   },
   {
-   "t": 18.15,
+   "t": 19.36,
    "name": "Aufwärmen"
   },
   {
-   "t": 29.46,
+   "t": 31.6,
    "name": "Testsatz"
   },
   {
-   "t": 45.94,
+   "t": 49.36,
    "name": "Rechnen"
   },
   {
-   "t": 64.55,
+   "t": 69.04,
    "name": "Grenzen"
   },
   {
-   "t": 74.23,
+   "t": 79.52,
    "name": "Frage"
   },
   {
-   "t": 83.98,
+   "t": 93.48,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 78.82,
-  "q": "Kurze Frage an dich: Bis zu wie vielen Wiederholungen ist die Schätzung zuverlässig?",
+  "t": 84.6,
+  "q": "Deine Frage: Jemand schafft mit 60 Kilo 14 Wiederholungen. Was machst du?",
   "a": [
-   "Bis 10 Wiederholungen",
-   "Bis 20 Wiederholungen"
+   "Mit Brzycki rechnen",
+   "Schwerer nachtesten"
   ],
-  "ok": 0
+  "ok": 1
  }
 }

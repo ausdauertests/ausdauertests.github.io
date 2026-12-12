@@ -1,0 +1,49 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Introduction"
+  },
+  {
+   "t": 8.88,
+   "name": "Matériel"
+  },
+  {
+   "t": 15.6,
+   "name": "Position"
+  },
+  {
+   "t": 21.2,
+   "name": "Déroulement"
+  },
+  {
+   "t": 39.44,
+   "name": "Erreurs"
+  },
+  {
+   "t": 46.92,
+   "name": "Évaluation"
+  },
+  {
+   "t": 57.76,
+   "name": "Seuil"
+  },
+  {
+   "t": 64.88,
+   "name": "Question"
+  },
+  {
+   "t": 79.44,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 69.52,
+  "q": "Ta question : une femme de 72 ans réussit huit levers. Comment l’évalues-tu ?",
+  "a": [
+   "Dans la norme",
+   "Sous la norme"
+  ],
+  "ok": 1
+ }
+}

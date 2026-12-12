@@ -1,49 +1,49 @@
 {
  "chapters": [
   {
-   "t": 0.24,
+   "t": 0.0,
    "name": "Einstieg"
   },
   {
-   "t": 9.74,
+   "t": 10.32,
    "name": "Material"
   },
   {
-   "t": 16.78,
+   "t": 17.92,
    "name": "Position"
   },
   {
-   "t": 22.91,
+   "t": 24.48,
    "name": "Ablauf"
   },
   {
-   "t": 39.74,
+   "t": 42.56,
    "name": "Fehler"
   },
   {
-   "t": 46.8,
+   "t": 50.32,
    "name": "Auswertung"
   },
   {
-   "t": 57.31,
+   "t": 61.68,
    "name": "Grenzwert"
   },
   {
-   "t": 63.76,
+   "t": 68.56,
    "name": "Frage"
   },
   {
-   "t": 74.04,
+   "t": 84.68,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 68.6,
-  "q": "So, deine Frage: Zählt eine Wiederholung, wenn die Person die Arme zur Hilfe nimmt?",
+  "t": 74.52,
+  "q": "Deine Frage: Eine 72-jährige Frau schafft acht Wiederholungen. Wie ordnest du das ein?",
   "a": [
-   "Nein, Test ungültig",
-   "Ja, sie zählt"
+   "In der Norm",
+   "Unter der Norm"
   ],
-  "ok": 0
+  "ok": 1
  }
 }

@@ -1,0 +1,45 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Introduction"
+  },
+  {
+   "t": 7.87,
+   "name": "Matériel"
+  },
+  {
+   "t": 13.52,
+   "name": "Déroulement"
+  },
+  {
+   "t": 31.44,
+   "name": "Erreurs"
+  },
+  {
+   "t": 37.76,
+   "name": "Évaluation"
+  },
+  {
+   "t": 53.36,
+   "name": "Seuil"
+  },
+  {
+   "t": 62.8,
+   "name": "Question"
+  },
+  {
+   "t": 77.4,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 67.44,
+  "q": "Ta question : un homme de 75 ans met 16 secondes. Qu’est-ce que cela signifie ?",
+  "a": [
+   "Un peu lent, sans gravité",
+   "Force des jambes faible"
+  ],
+  "ok": 1
+ }
+}

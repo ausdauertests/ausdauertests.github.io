@@ -1,40 +1,40 @@
 {
  "chapters": [
   {
-   "t": 0.16,
+   "t": 0.0,
    "name": "Intro"
   },
   {
-   "t": 8.19,
+   "t": 8.24,
    "name": "Requirements"
   },
   {
-   "t": 18.32,
+   "t": 19.76,
    "name": "Procedure"
   },
   {
-   "t": 26.27,
+   "t": 27.8,
    "name": "Evaluation"
   },
   {
-   "t": 33.36,
+   "t": 35.2,
    "name": "Note"
   },
   {
-   "t": 42.64,
+   "t": 45.12,
    "name": "Question"
   },
   {
-   "t": 51.72,
+   "t": 61.72,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 45.24,
-  "q": "Your question: how do you rate the result?",
+  "t": 54.16,
+  "q": "Your question: a police applicant does 45 sit-ups, but with his hands behind his neck. The test battery requires crossed arms. What applies?",
   "a": [
-   "By an ACSM norm",
-   "By the test battery"
+   "45 count",
+   "Retest as required"
   ],
   "ok": 1
  }

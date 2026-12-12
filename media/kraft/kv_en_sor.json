@@ -1,45 +1,45 @@
 {
  "chapters": [
   {
-   "t": 0.16,
+   "t": 0.0,
    "name": "Intro"
   },
   {
-   "t": 6.56,
+   "t": 7.2,
    "name": "Equipment"
   },
   {
-   "t": 13.52,
+   "t": 15.04,
    "name": "Position"
   },
   {
-   "t": 21.68,
+   "t": 24.0,
    "name": "Procedure"
   },
   {
-   "t": 33.6,
+   "t": 37.28,
    "name": "Evaluation"
   },
   {
-   "t": 47.04,
+   "t": 52.72,
    "name": "Safety"
   },
   {
-   "t": 52.88,
+   "t": 59.12,
    "name": "Question"
   },
   {
-   "t": 63.2,
+   "t": 73.0,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 56.48,
-  "q": "Your question: what is the maximum duration of the test?",
+  "t": 63.84,
+  "q": "Your question: a man holds 150 seconds. How do you rate that?",
   "a": [
-   "240 seconds",
-   "120 seconds"
+   "Low risk",
+   "Higher risk"
   ],
-  "ok": 0
+  "ok": 1
  }
 }

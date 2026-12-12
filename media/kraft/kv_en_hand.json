@@ -1,48 +1,48 @@
 {
  "chapters": [
   {
-   "t": 0.1,
+   "t": 0.0,
    "name": "Intro"
   },
   {
-   "t": 9.22,
+   "t": 9.84,
    "name": "Equipment"
   },
   {
-   "t": 18.02,
+   "t": 19.28,
    "name": "Position"
   },
   {
-   "t": 28.94,
+   "t": 30.64,
    "name": "Procedure"
   },
   {
-   "t": 43.46,
+   "t": 45.84,
    "name": "Mistakes"
   },
   {
-   "t": 54.02,
+   "t": 56.96,
    "name": "Evaluation"
   },
   {
-   "t": 67.7,
+   "t": 71.12,
    "name": "Cut-off"
   },
   {
-   "t": 77.54,
+   "t": 81.2,
    "name": "Question"
   },
   {
-   "t": 88.06,
+   "t": 97.64,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 81.38,
-  "q": "Now it's your turn: which value counts – the average or the highest?",
+  "t": 87.68,
+  "q": "Your question: a man squeezes 25 kilos on the right and 29 on the left. What does that mean?",
   "a": [
-   "Average of the trials",
-   "Highest value of both hands"
+   "Sign of sarcopenia",
+   "Fine, 29 kg counts"
   ],
   "ok": 1
  }

@@ -1,49 +1,49 @@
 {
  "chapters": [
   {
-   "t": 0.1,
+   "t": 0.0,
    "name": "Intro"
   },
   {
-   "t": 9.59,
+   "t": 10.16,
    "name": "Equipment"
   },
   {
-   "t": 15.99,
+   "t": 17.28,
    "name": "Position"
   },
   {
-   "t": 21.66,
+   "t": 23.36,
    "name": "Procedure"
   },
   {
-   "t": 38.77,
+   "t": 42.0,
    "name": "Mistakes"
   },
   {
-   "t": 46.66,
+   "t": 50.4,
    "name": "Evaluation"
   },
   {
-   "t": 57.14,
+   "t": 61.84,
    "name": "Cut-off"
   },
   {
-   "t": 64.1,
+   "t": 69.36,
    "name": "Question"
   },
   {
-   "t": 74.09,
+   "t": 84.44,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 68.5,
-  "q": "Your question: does a stand count if the person uses the arms to help?",
+  "t": 74.48,
+  "q": "Your question: a 72-year-old woman manages eight stands. How do you rate that?",
   "a": [
-   "No, test invalid",
-   "Yes, it counts"
+   "Within the norm",
+   "Below the norm"
   ],
-  "ok": 0
+  "ok": 1
  }
 }

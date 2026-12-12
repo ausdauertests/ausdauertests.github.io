@@ -1,0 +1,41 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Introduction"
+  },
+  {
+   "t": 6.72,
+   "name": "Les tests"
+  },
+  {
+   "t": 22.4,
+   "name": "Déroulement"
+  },
+  {
+   "t": 29.48,
+   "name": "Rapports"
+  },
+  {
+   "t": 46.24,
+   "name": "Exemple"
+  },
+  {
+   "t": 56.56,
+   "name": "Question"
+  },
+  {
+   "t": 74.84,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 63.04,
+  "q": "Ta question : gainage latéral droit 80 secondes, gauche 64 secondes. Qu’est-ce que cela montre ?",
+  "a": [
+   "Équilibré",
+   "Gauche plus faible"
+  ],
+  "ok": 1
+ }
+}

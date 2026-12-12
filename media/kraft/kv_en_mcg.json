@@ -1,40 +1,40 @@
 {
  "chapters": [
   {
-   "t": 0.1,
+   "t": 0.0,
    "name": "Intro"
   },
   {
-   "t": 6.34,
+   "t": 7.04,
    "name": "The tests"
   },
   {
-   "t": 20.34,
+   "t": 22.4,
    "name": "Procedure"
   },
   {
-   "t": 27.22,
+   "t": 30.0,
    "name": "Ratios"
   },
   {
-   "t": 41.26,
+   "t": 45.36,
    "name": "Example"
   },
   {
-   "t": 52.26,
+   "t": 57.2,
    "name": "Question"
   },
   {
-   "t": 62.3,
+   "t": 74.76,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 56.58,
-  "q": "Your question: what is more meaningful, the individual times or the ratios?",
+  "t": 63.36,
+  "q": "Your question: side plank right 80 seconds, left 64 seconds. What does that show?",
   "a": [
-   "The individual times",
-   "The ratios"
+   "Balanced",
+   "Left side weaker"
   ],
   "ok": 1
  }

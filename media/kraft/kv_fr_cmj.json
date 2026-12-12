@@ -1,0 +1,45 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Introduction"
+  },
+  {
+   "t": 7.8,
+   "name": "Matériel"
+  },
+  {
+   "t": 17.76,
+   "name": "Déroulement"
+  },
+  {
+   "t": 33.44,
+   "name": "Calcul"
+  },
+  {
+   "t": 46.16,
+   "name": "Erreurs"
+  },
+  {
+   "t": 55.04,
+   "name": "Évaluation"
+  },
+  {
+   "t": 64.56,
+   "name": "Question"
+  },
+  {
+   "t": 79.2,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 70.24,
+  "q": "Ta question : la personne atterrit genoux fléchis, et l’app affiche 38 centimètres. Que fais-tu ?",
+  "a": [
+   "Noter la valeur",
+   "Refaire l’essai"
+  ],
+  "ok": 1
+ }
+}

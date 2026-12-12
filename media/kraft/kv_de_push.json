@@ -1,41 +1,41 @@
 {
  "chapters": [
   {
-   "t": 0.16,
+   "t": 0.0,
    "name": "Einstieg"
   },
   {
-   "t": 6.51,
+   "t": 6.96,
    "name": "Variante"
   },
   {
-   "t": 14.46,
+   "t": 15.68,
    "name": "Ablauf"
   },
   {
-   "t": 26.7,
+   "t": 28.72,
    "name": "Abbruch"
   },
   {
-   "t": 32.43,
+   "t": 35.12,
    "name": "Auswertung"
   },
   {
-   "t": 42.3,
+   "t": 45.84,
    "name": "Frage"
   },
   {
-   "t": 51.52,
+   "t": 61.0,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 46.56,
-  "q": "Deine Frage: In welcher Variante testen Frauen nach CSEP?",
+  "t": 52.08,
+  "q": "Deine Frage: Eine Frau macht ihre Liegestütze auf den Zehen. Darfst du die CSEP-Norm verwenden?",
   "a": [
-   "Auf den Knien",
-   "Auf den Zehen"
+   "Ja",
+   "Nein"
   ],
-  "ok": 0
+  "ok": 1
  }
 }

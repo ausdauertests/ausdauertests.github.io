@@ -1,40 +1,40 @@
 {
  "chapters": [
   {
-   "t": 0.1,
+   "t": 0.0,
    "name": "Intro"
   },
   {
-   "t": 8.02,
+   "t": 8.88,
    "name": "Equipment"
   },
   {
-   "t": 12.9,
+   "t": 14.32,
    "name": "Procedure"
   },
   {
-   "t": 22.77,
+   "t": 25.12,
    "name": "Measuring"
   },
   {
-   "t": 30.5,
+   "t": 33.6,
    "name": "Evaluation"
   },
   {
-   "t": 38.58,
+   "t": 42.24,
    "name": "Question"
   },
   {
-   "t": 46.86,
+   "t": 55.08,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 41.14,
-  "q": "Your question: where do you measure to?",
+  "t": 49.31,
+  "q": "Your question: someone jumps 2.1 metres but puts a hand down behind them on landing. What applies?",
   "a": [
-   "To the toes",
-   "To the rearmost heel"
+   "2.1 m counts",
+   "Invalid, repeat"
   ],
   "ok": 1
  }

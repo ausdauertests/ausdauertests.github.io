@@ -1,0 +1,45 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Introduction"
+  },
+  {
+   "t": 7.36,
+   "name": "Matériel"
+  },
+  {
+   "t": 15.68,
+   "name": "Position"
+  },
+  {
+   "t": 24.96,
+   "name": "Déroulement"
+  },
+  {
+   "t": 38.08,
+   "name": "Évaluation"
+  },
+  {
+   "t": 52.0,
+   "name": "Sécurité"
+  },
+  {
+   "t": 59.36,
+   "name": "Question"
+  },
+  {
+   "t": 71.88,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 63.28,
+  "q": "Ta question : un homme tient 150 secondes. Comment l’évalues-tu ?",
+  "a": [
+   "Risque faible",
+   "Risque accru"
+  ],
+  "ok": 1
+ }
+}

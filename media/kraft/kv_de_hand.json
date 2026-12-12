@@ -1,48 +1,48 @@
 {
  "chapters": [
   {
-   "t": 0.17,
+   "t": 0.0,
    "name": "Einstieg"
   },
   {
-   "t": 10.15,
+   "t": 11.6,
    "name": "Material"
   },
   {
-   "t": 19.86,
+   "t": 21.68,
    "name": "Position"
   },
   {
-   "t": 31.75,
+   "t": 32.88,
    "name": "Ablauf"
   },
   {
-   "t": 45.62,
+   "t": 47.6,
    "name": "Fehler"
   },
   {
-   "t": 57.35,
+   "t": 58.32,
    "name": "Auswertung"
   },
   {
-   "t": 72.33,
+   "t": 73.36,
    "name": "Grenzwert"
   },
   {
-   "t": 83.38,
+   "t": 85.12,
    "name": "Frage"
   },
   {
-   "t": 94.95,
-   "name": "Merke"
+   "t": 102.04,
+   "name": "Zusammenfassung"
   }
  ],
  "quiz": {
-  "t": 88.14,
-  "q": "Welcher Wert zählt?",
+  "t": 91.12,
+  "q": "Deine Frage: Ein Mann drückt rechts 25 und links 29 Kilo. Was heisst das?",
   "a": [
-   "Mittelwert der Versuche",
-   "Höchster Wert beider Hände"
+   "Hinweis auf Sarkopenie",
+   "Unauffällig, 29 kg zählt"
   ],
   "ok": 1
  }

@@ -1,0 +1,41 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Introduction"
+  },
+  {
+   "t": 8.76,
+   "name": "Exigences"
+  },
+  {
+   "t": 19.8,
+   "name": "Déroulement"
+  },
+  {
+   "t": 28.8,
+   "name": "Évaluation"
+  },
+  {
+   "t": 36.24,
+   "name": "Remarque"
+  },
+  {
+   "t": 47.2,
+   "name": "Question"
+  },
+  {
+   "t": 64.52,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 55.68,
+  "q": "Ta question : un candidat de police fait 45 redressements, mais les mains derrière la nuque. La batterie de tests exige les bras croisés. Que retiens-tu ?",
+  "a": [
+   "45 comptent",
+   "Refaire selon les exigences"
+  ],
+  "ok": 1
+ }
+}

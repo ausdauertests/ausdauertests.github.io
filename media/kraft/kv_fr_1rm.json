@@ -1,0 +1,45 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Introduction"
+  },
+  {
+   "t": 10.32,
+   "name": "Sécurité"
+  },
+  {
+   "t": 21.2,
+   "name": "Échauffement"
+  },
+  {
+   "t": 34.08,
+   "name": "Progression"
+  },
+  {
+   "t": 47.6,
+   "name": "Erreurs"
+  },
+  {
+   "t": 56.56,
+   "name": "Évaluation"
+  },
+  {
+   "t": 67.08,
+   "name": "Question"
+  },
+  {
+   "t": 82.76,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 73.36,
+  "q": "Ta question : une cliente a une tension de 170 sur 105. Comment détermines-tu sa force maximale ?",
+  "a": [
+   "Test 1RM direct",
+   "Test à répétitions multiples"
+  ],
+  "ok": 1
+ }
+}

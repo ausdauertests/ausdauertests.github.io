@@ -1,40 +1,40 @@
 {
  "chapters": [
   {
-   "t": 0.1,
+   "t": 0.0,
    "name": "Einstieg"
   },
   {
-   "t": 6.58,
+   "t": 7.04,
    "name": "Die Tests"
   },
   {
-   "t": 22.06,
+   "t": 23.04,
    "name": "Ablauf"
   },
   {
-   "t": 28.74,
+   "t": 30.0,
    "name": "Verhältnisse"
   },
   {
-   "t": 42.22,
+   "t": 44.0,
    "name": "Beispiel"
   },
   {
-   "t": 53.3,
+   "t": 55.36,
    "name": "Frage"
   },
   {
-   "t": 63.5,
+   "t": 72.6,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 58.26,
-  "q": "Deine Frage: Was ist aussagekräftiger, die einzelnen Zeiten oder die Verhältnisse?",
+  "t": 61.76,
+  "q": "Deine Frage: Seitstütz rechts 80 Sekunden, links 64 Sekunden. Was zeigt das?",
   "a": [
-   "Die einzelnen Zeiten",
-   "Die Verhältnisse"
+   "Ausgeglichen",
+   "Links schwächer"
   ],
   "ok": 1
  }

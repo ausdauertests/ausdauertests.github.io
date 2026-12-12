@@ -1,40 +1,40 @@
 {
  "chapters": [
   {
-   "t": 0.24,
+   "t": 0.0,
    "name": "Einstieg"
   },
   {
-   "t": 8.16,
+   "t": 8.72,
    "name": "Vorgabe"
   },
   {
-   "t": 19.15,
+   "t": 20.64,
    "name": "Ablauf"
   },
   {
-   "t": 27.96,
+   "t": 30.12,
    "name": "Auswertung"
   },
   {
-   "t": 35.16,
+   "t": 37.68,
    "name": "Hinweis"
   },
   {
-   "t": 45.44,
+   "t": 48.8,
    "name": "Frage"
   },
   {
-   "t": 54.44,
+   "t": 66.6,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 48.48,
-  "q": "Deine Frage: Wonach bewertest du das Ergebnis?",
+  "t": 58.28,
+  "q": "Deine Frage: Ein Polizeianwärter schafft 45 Sit-ups, hält die Hände aber im Nacken. Die Testbatterie verlangt verschränkte Arme. Was gilt?",
   "a": [
-   "Nach einer ACSM-Norm",
-   "Nach der Testbatterie"
+   "45 zählen",
+   "Nach Vorgabe wiederholen"
   ],
   "ok": 1
  }

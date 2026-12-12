@@ -1,44 +1,44 @@
 {
  "chapters": [
   {
-   "t": 0.16,
+   "t": 0.0,
    "name": "Intro"
   },
   {
-   "t": 8.56,
+   "t": 9.68,
    "name": "Equipment"
   },
   {
-   "t": 14.32,
+   "t": 16.08,
    "name": "Procedure"
   },
   {
-   "t": 31.52,
+   "t": 34.88,
    "name": "Mistakes"
   },
   {
-   "t": 37.84,
+   "t": 41.92,
    "name": "Evaluation"
   },
   {
-   "t": 52.68,
+   "t": 58.4,
    "name": "Cut-off"
   },
   {
-   "t": 61.28,
+   "t": 67.84,
    "name": "Question"
   },
   {
-   "t": 70.92,
+   "t": 83.36,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 63.44,
-  "q": "Your question: when do you stop the clock?",
+  "t": 72.96,
+  "q": "Your question: a 75-year-old man takes 16 seconds. What does that mean?",
   "a": [
-   "At the 5th stand",
-   "When seated again after it"
+   "A bit slow, no concern",
+   "Low leg strength"
   ],
   "ok": 1
  }

@@ -1,45 +1,45 @@
 {
  "chapters": [
   {
-   "t": 0.16,
+   "t": 0.0,
    "name": "Einstieg"
   },
   {
-   "t": 7.28,
+   "t": 8.16,
    "name": "Material"
   },
   {
-   "t": 17.34,
+   "t": 19.2,
    "name": "Ablauf"
   },
   {
-   "t": 31.39,
+   "t": 34.72,
    "name": "Rechnen"
   },
   {
-   "t": 43.36,
+   "t": 48.08,
    "name": "Fehler"
   },
   {
-   "t": 51.66,
+   "t": 57.2,
    "name": "Auswertung"
   },
   {
-   "t": 60.0,
+   "t": 66.64,
    "name": "Frage"
   },
   {
-   "t": 69.92,
+   "t": 82.76,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 64.24,
-  "q": "Deine Frage: Was passiert, wenn jemand mit gebeugten Knien landet?",
+  "t": 73.64,
+  "q": "Deine Frage: Die Person landet mit gebeugten Knien, und die App zeigt 38 Zentimeter. Was machst du?",
   "a": [
-   "Höhe wird überschätzt",
-   "Höhe wird unterschätzt"
+   "Wert notieren",
+   "Versuch wiederholen"
   ],
-  "ok": 0
+  "ok": 1
  }
 }

@@ -1,45 +1,45 @@
 {
  "chapters": [
   {
-   "t": 0.1,
+   "t": 0.0,
    "name": "Intro"
   },
   {
-   "t": 10.18,
+   "t": 10.72,
    "name": "Equipment"
   },
   {
-   "t": 16.46,
+   "t": 17.12,
    "name": "Warm-up"
   },
   {
-   "t": 26.26,
+   "t": 27.76,
    "name": "Test set"
   },
   {
-   "t": 42.66,
+   "t": 45.04,
    "name": "Calculation"
   },
   {
-   "t": 61.38,
+   "t": 64.48,
    "name": "Limits"
   },
   {
-   "t": 71.86,
+   "t": 75.52,
    "name": "Question"
   },
   {
-   "t": 81.1,
+   "t": 89.24,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 75.58,
-  "q": "Quick question: up to how many reps is the estimate reliable?",
+  "t": 80.48,
+  "q": "Your question: someone does 14 reps with 60 kilos. What do you do?",
   "a": [
-   "Up to 10 reps",
-   "Up to 20 reps"
+   "Calculate with Brzycki",
+   "Retest heavier"
   ],
-  "ok": 0
+  "ok": 1
  }
 }

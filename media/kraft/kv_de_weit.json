@@ -1,40 +1,40 @@
 {
  "chapters": [
   {
-   "t": 0.1,
+   "t": 0.0,
    "name": "Einstieg"
   },
   {
-   "t": 8.14,
+   "t": 8.64,
    "name": "Material"
   },
   {
-   "t": 14.14,
+   "t": 14.96,
    "name": "Ablauf"
   },
   {
-   "t": 24.22,
+   "t": 25.68,
    "name": "Messen"
   },
   {
-   "t": 33.38,
+   "t": 35.2,
    "name": "Auswertung"
   },
   {
-   "t": 42.18,
+   "t": 44.64,
    "name": "Frage"
   },
   {
-   "t": 51.02,
+   "t": 58.84,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 45.14,
-  "q": "Deine Frage: Bis wohin misst du die Weite?",
+  "t": 52.2,
+  "q": "Deine Frage: Eine Person springt 2,10 Meter, greift bei der Landung aber mit der Hand nach hinten. Was gilt?",
   "a": [
-   "Bis zur Fussspitze",
-   "Bis zur hintersten Ferse"
+   "2,10 m zählt",
+   "Ungültig, wiederholen"
   ],
   "ok": 1
  }

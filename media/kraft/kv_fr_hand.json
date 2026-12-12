@@ -1,0 +1,49 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Introduction"
+  },
+  {
+   "t": 10.88,
+   "name": "Matériel"
+  },
+  {
+   "t": 20.32,
+   "name": "Position"
+  },
+  {
+   "t": 31.76,
+   "name": "Déroulement"
+  },
+  {
+   "t": 46.08,
+   "name": "Erreurs"
+  },
+  {
+   "t": 57.64,
+   "name": "Évaluation"
+  },
+  {
+   "t": 71.44,
+   "name": "Seuil"
+  },
+  {
+   "t": 81.28,
+   "name": "Question"
+  },
+  {
+   "t": 96.68,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 86.96,
+  "q": "Ta question : un homme serre 25 kilos à droite et 29 à gauche. Qu’est-ce que cela signifie ?",
+  "a": [
+   "Signe de sarcopénie",
+   "Normal, 29 kg compte"
+  ],
+  "ok": 1
+ }
+}

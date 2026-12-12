@@ -1,0 +1,45 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Introduction"
+  },
+  {
+   "t": 11.12,
+   "name": "Matériel"
+  },
+  {
+   "t": 18.36,
+   "name": "Échauffement"
+  },
+  {
+   "t": 30.2,
+   "name": "Série test"
+  },
+  {
+   "t": 48.32,
+   "name": "Calcul"
+  },
+  {
+   "t": 69.16,
+   "name": "Limites"
+  },
+  {
+   "t": 80.4,
+   "name": "Question"
+  },
+  {
+   "t": 94.88,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 84.88,
+  "q": "Ta question : quelqu’un fait 14 répétitions avec 60 kilos. Que fais-tu ?",
+  "a": [
+   "Calculer avec Brzycki",
+   "Refaire plus lourd"
+  ],
+  "ok": 1
+ }
+}

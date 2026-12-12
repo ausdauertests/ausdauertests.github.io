@@ -1,41 +1,41 @@
 {
  "chapters": [
   {
-   "t": 0.1,
+   "t": 0.0,
    "name": "Intro"
   },
   {
-   "t": 6.5,
+   "t": 7.2,
    "name": "Variant"
   },
   {
-   "t": 14.34,
+   "t": 16.0,
    "name": "Procedure"
   },
   {
-   "t": 25.14,
+   "t": 27.68,
    "name": "Stopping"
   },
   {
-   "t": 30.94,
+   "t": 34.0,
    "name": "Evaluation"
   },
   {
-   "t": 39.78,
+   "t": 43.6,
    "name": "Question"
   },
   {
-   "t": 49.34,
+   "t": 58.68,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 43.86,
-  "q": "Your question: in which variant do women test according to CSEP?",
+  "t": 48.88,
+  "q": "Your question: a woman does her push-ups on her toes. Can you use the CSEP norm?",
   "a": [
-   "On their knees",
-   "On their toes"
+   "Yes",
+   "No"
   ],
-  "ok": 0
+  "ok": 1
  }
 }
