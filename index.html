@@ -863,11 +863,6 @@ html.oxnat .gabo,html.oxtwa .gabo{display:none!important}
 .abobox{position:relative;background:var(--bg,#fff);border-radius:20px;max-width:440px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:24px 22px 18px;text-align:left;box-shadow:0 30px 80px rgb(0 0 0/.35)}
 .abobox h2{margin:2px 0 6px;font-size:24px}.aboey{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#666}
 .abosub{margin:0 0 14px;color:#555;font-size:14px;line-height:1.4}.abox{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;padding:0;font-size:20px;line-height:1}
-.aboplans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
-.aboplans label{display:block;cursor:pointer;position:relative}.aboplans input{position:absolute;opacity:0;left:8px;top:8px;width:1px;height:1px;margin:0}
-.aboplans span{display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--line,#ddd);border-radius:14px;padding:12px;height:100%;box-sizing:border-box}
-.aboplans input:checked+span{border-color:var(--ink,#141414);box-shadow:0 0 0 1px var(--ink,#141414) inset}
-.aboplans em{font-style:normal;font-size:13px;color:#444}.aboplans i{font-style:normal;font-size:11px;font-weight:700;color:#2b8a3e}
 .abobox input#aboname,.abobox input#abomail{width:100%;box-sizing:border-box;margin:0 0 8px}
 .abonb{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:4px 0 8px}.abofine{font-size:12px;color:#666;margin:0 0 12px;line-height:1.4}
 .abobox #abogo{width:100%}.abocode{font-size:26px;font-weight:800;letter-spacing:.08em;margin:10px 0;font-variant-numeric:tabular-nums;user-select:all}
@@ -894,10 +889,6 @@ html.oxnat .gabo,html.oxtwa .gabo{display:none!important}
 [data-admtab].orgdue::after{content:attr(data-due);display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;margin-left:6px;border-radius:9px;background:#d9822b;color:#fff;font-size:11px;font-weight:800;padding:0 5px}
 @media(max-width:560px){.orgk{grid-template-columns:1fr 1fr}.orgg,.orgg3{grid-template-columns:1fr}.orgtop b{font-size:17px}}
 .orgal label{display:flex!important;flex-direction:row!important;align-items:center!important;text-align:left!important;justify-content:flex-start!important}.orgal label span{display:flex;flex-direction:column;align-items:flex-start}
-.aboplans label:last-child{grid-column:1/-1}
-.aboplans label:last-child span{background:linear-gradient(135deg,#fff8e6,#fff);border-color:#e8c766}
-.aboplans label:last-child input:checked+span{border-color:#b8860b;box-shadow:0 0 0 1px #b8860b inset}
-.aboplans s{color:#999;font-weight:400;margin-right:4px}
 .gabo .gabf{display:block;font-size:12px;font-weight:700;color:#f2d27a;text-align:center;margin-top:2px}
 #frwall{position:fixed;inset:0;z-index:10050;background:rgb(0 0 0/.45);display:flex;align-items:center;justify-content:center;padding:16px}
 #frwall .main{width:100%;min-height:48px;margin-top:4px}
@@ -908,6 +899,34 @@ html.oxfree .frbar b{color:#9ad3a8}
 html.oxfree .frbar button{min-height:36px;padding:6px 14px;border-radius:10px;background:#fff;color:#141414;border:0;font-weight:800;font-size:13px}
 html.oxfree [data-team],html.oxfree [data-chat]{display:none!important}
 html.oxnat .frbar,html.oxtwa .frbar{display:none!important}
+
+.aboplans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 14px}
+.aboplans label{display:block;cursor:pointer;position:relative;margin:0}
+.aboplans input{position:absolute;opacity:0;left:8px;top:8px;width:1px;height:1px;margin:0}
+.aboplans .pl{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;height:100%;box-sizing:border-box;padding:26px 14px 14px;border:1.5px solid #e3e3e0;border-radius:16px;background:#fff;transition:border-color .15s,box-shadow .15s,transform .15s}
+.aboplans .pl::after{content:"";position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;border:1.5px solid #cfcfcb;background:#fff;box-sizing:border-box}
+.aboplans input:checked+.pl{border-color:#141414;box-shadow:0 0 0 1.5px #141414 inset,0 10px 24px rgb(0 0 0/.08)}
+.aboplans input:checked+.pl::after{border-color:#141414;background:#141414 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.aboplans input:focus-visible+.pl{outline:2px solid #2f5fb3;outline-offset:2px}
+.aboplans .plt{font-size:14px;font-weight:700;color:#555}
+.aboplans .plp{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 5px;line-height:1.1}
+.aboplans .plp strong{font-size:26px;font-weight:800;letter-spacing:-.02em;color:#141414}
+.aboplans .plp small{font-size:13px;color:#666}
+.aboplans .plp s{font-size:14px;color:#9a9a96;width:100%}
+.aboplans .pld{font-style:normal;font-size:12px;line-height:1.35;color:#666}
+.aboplans .plb{position:absolute;top:-9px;left:12px;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:#141414;color:#fff}
+.aboplans .plg{background:#2b8a3e}
+.aboplans .pllife{grid-column:1/-1}
+.aboplans .pllife .pl{background:linear-gradient(135deg,#1c1c1c,#2b2416);border-color:#c9a54a;color:#fff;padding-top:24px}
+.aboplans .pllife .plt{color:#e9cf86}
+.aboplans .pllife .plp strong{color:#fff;font-size:30px}
+.aboplans .pllife .plp small,.aboplans .pllife .pld{color:#cfc6b0}
+.aboplans .pllife .plp s{color:#8f8670;width:auto}
+.aboplans .pllife .plb.plgold{background:linear-gradient(90deg,#e9cf86,#c9a54a);color:#141414}
+.aboplans .pllife .pl::after{border-color:#8f8670;background-color:transparent}
+.aboplans .pllife input:checked+.pl{border-color:#e9cf86;box-shadow:0 0 0 1.5px #e9cf86 inset,0 14px 30px rgb(0 0 0/.25)}
+.aboplans .pllife input:checked+.pl::after{border-color:#e9cf86;background-color:#e9cf86;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.8' fill='none' stroke='%23141414' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (max-width:360px){.aboplans .plp strong{font-size:22px}}
 /* Menü: Schnellzugriff-Kacheln, kompaktere Listen */
 .chbadge[hidden]{display:none!important}
 .md-q{margin:0 0 4px}
@@ -2158,9 +2177,9 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
  window.oxAboForm=function(){var o=document.getElementById('aboov');if(o)o.remove();o=document.createElement('div');o.id='aboov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
   var TR=OXL?'1 Monat gratis testen':'14 Tage gratis testen';
   o.innerHTML='<div class="abobox"><button class="abox" aria-label="Schliessen" data-abox>×</button><p class="aboey">Oxivo für Trainer/innen</p><h2 id="aboh">'+TR+'</h2><p class="abosub" id="abosub"></p>'+
-  '<div class="aboplans"><label><input type="radio" name="abopl" value="month" checked><span><b>Monatlich</b><em>'+(OXL?'2 Monate CHF 4.90, dann CHF 9.90 / Monat':'CHF 9.90 / Monat')+'</em>'+(OXL?'<i>Launch-Angebot</i>':'')+'</span></label>'+
-  '<label><input type="radio" name="abopl" value="year"><span><b>Jährlich</b><em>CHF 89.– / Jahr</em><i>3 Monate geschenkt</i></span></label>'+
-  '<label><input type="radio" name="abopl" value="life"><span><b>'+(OXF?'Gründer-Lifetime':'Lifetime')+'</b><em>'+(OXF?'<s>CHF 199.–</s> CHF 129.– einmalig':'CHF 199.– einmalig')+'</em><i id="abofl">'+(OXF?'Nur bis 31.07.2027 · max. 50 Plätze':'Einmal zahlen, immer nutzen')+'</i></span></label></div>'+
+  '<div class="aboplans"><label><input type="radio" name="abopl" value="month" checked><span class="pl">'+(OXL?'<i class="plb">Launch</i>':'')+'<b class="plt">Monatlich</b><span class="plp">'+(OXL?'<s>9.90</s>':'')+'<strong>CHF '+(OXL?'4.90':'9.90')+'</strong><small>/ Monat</small></span><em class="pld">'+(OXL?'die ersten 2 Monate, dann CHF 9.90':'monatlich kündbar')+'</em></span></label>'+
+  '<label><input type="radio" name="abopl" value="year"><span class="pl"><i class="plb plg">−25 %</i><b class="plt">Jährlich</b><span class="plp"><strong>CHF 89.–</strong><small>/ Jahr</small></span><em class="pld">nur CHF 7.40 pro Monat</em></span></label>'+
+  '<label class="pllife"><input type="radio" name="abopl" value="life"><span class="pl"><i class="plb plgold" id="abofl">'+(OXF?'Nur 50 Plätze':'Einmal zahlen')+'</i><b class="plt" id="aboflt">'+(OXF?'Gründer-Lifetime':'Lifetime')+'</b><span class="plp">'+(OXF?'<s>199.–</s>':'')+'<strong id="aboflp">CHF '+(OXF?'129.–':'199.–')+'</strong><small>einmalig</small></span><em class="pld" id="aboflx">'+(OXF?'Für immer nutzen · nur bis 31.07.2027':'Einmal zahlen, immer nutzen')+'</em></span></label></div>'+
   '<input id="aboname" placeholder="Vor- und Nachname" autocomplete="name"><input id="abomail" type="email" placeholder="E-Mail" autocomplete="email">'+
   '<label class="abonb"><input type="checkbox" id="abonb"> <span>Ich akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung.</span></label>'+
   '<p class="abofine" id="abofine"></p><button id="abogo" class="main"></button><p class="gerr" id="aboerr" role="alert"></p></div>';
@@ -2168,7 +2187,7 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
   var BS='Gratis starten',BL='Jetzt kaufen';
   var upd=function(){var l=((o.querySelector('input[name=abopl]:checked')||{}).value==='life');o.querySelector('#abofine').textContent=l?FL:FS;o.querySelector('#abogo').textContent=l?BL:BS;o.querySelector('#aboh').textContent=l?(OXF?'Gründer-Lifetime':'Lifetime'):TR;o.querySelector('#abosub').textContent=l?'Alle Tests, Kunden, Berichte und Trainingspläne – einmal bezahlt, unbefristet nutzen.':'Alle Tests, Kunden, Berichte und Trainingspläne. Kündbar jederzeit, auch während der Gratiszeit.'};
   o.querySelectorAll('input[name=abopl]').forEach(function(x){x.onchange=upd});upd();
-  if(OXF)window.oxAboFn('info',{}).then(function(r){var f=o.querySelector('#abofl');if(!f)return;var n=+r.founder_left;if(n<=0){var L=o.querySelector('input[value=life]').closest('label');L.querySelector('b').textContent='Lifetime';L.querySelector('em').textContent='CHF 199.– einmalig';f.textContent='Einmal zahlen, immer nutzen';OXF=false;upd()}else if(n<=20)f.textContent=n+' von 50 Gründerplätzen frei'}).catch(function(){});
+  if(OXF)window.oxAboFn('info',{}).then(function(r){var f=o.querySelector('#abofl');if(!f)return;var n=+r.founder_left;if(n<=0){var L=o.querySelector('input[value=life]').closest('label');var ps=L.querySelector('.plp s');if(ps)ps.remove();o.querySelector('#aboflt').textContent='Lifetime';o.querySelector('#aboflp').textContent='CHF 199.–';o.querySelector('#aboflx').textContent='Einmal zahlen, immer nutzen';f.textContent='Einmal zahlen';OXF=false;upd()}else if(n<=20)f.textContent=n+' Plätze frei'}).catch(function(){});
   document.body.appendChild(o);o.querySelector('#aboname').focus();
   o.addEventListener('click',function(e){if(e.target===o||e.target.closest('[data-abox]'))o.remove()});
   o.querySelector('#abogo').onclick=function(){var b=this,er=o.querySelector('#aboerr'),nm=o.querySelector('#aboname').value.trim(),em=o.querySelector('#abomail').value.trim(),pl=(o.querySelector('input[name=abopl]:checked')||{}).value||'month';
@@ -2246,10 +2265,10 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
 </aside>
 <footer><p class="fbrow"><button class="fbbtn fbmain" data-fb="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5h.01"/></svg>Fehler melden / Feedback</button> </p><details class="dlcat legal" id="lgbox"><summary><svg class="ics" style="margin-right:.45em" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>Rechtliches: Impressum, Datenschutz, Nutzungsbedingungen</summary>
 <h4 id="lg-imp">Impressum</h4>
-<p>Oxivo – Ausdauertests verstehen und rechnen<br>Andrin Giacomelli, Lausen BL, Schweiz<br>E-Mail: <a href="mailto:info@oxivo.app">info@oxivo.app</a><br>Web: oxivo.app</p>
+<p>Oxivo – Ausdauertests verstehen und rechnen<br>Andrin Giacomelli, Bahnweg 14, 4415 Lausen, Schweiz<br>E-Mail: <a href="mailto:info@oxivo.app">info@oxivo.app</a><br>Web: oxivo.app</p>
 
 <h4 id="lg-ds">Datenschutzerklärung</h4>
-<p class="dsmeta">Stand: 11. Dezember 2026 · nach Schweizer Datenschutzgesetz (DSG)</p>
+<p class="dsmeta">Stand: 12. Dezember 2026 · nach Schweizer Datenschutzgesetz (DSG)</p>
 <div class="dschips"><span>Keine Cookies</span><span>Keine Werbung</span><span>Daten in der Schweiz</span><span>Kein Verkauf von Daten</span></div>
 <dl class="dsl">
 <dt>Verantwortlich</dt><dd>Andrin Giacomelli, Lausen BL, info@oxivo.app. Für Kundendaten ist die jeweilige Trainerin, der Trainer oder das Studio verantwortlich. Oxivo bearbeitet diese Daten ausschliesslich in deren Auftrag.</dd>
@@ -2263,13 +2282,13 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
 
 <h4 id="lg-nb">Nutzungsbedingungen</h4>
 <ul>
-<li><b>Testversion:</b> Oxivo befindet sich in der Testphase. Funktionen und Inhalte können sich ändern. Der Zugang ist persönlich bzw. auf die eigene Klasse beschränkt und darf nicht weitergegeben werden.</li>
+<li><b>Anbieter:</b> Andrin Giacomelli, Bahnweg 14, 4415 Lausen, Schweiz, info@oxivo.app.</li><li><b>Zugang:</b> Der Zugang ist persönlich bzw. auf die eigene Klasse oder das eigene Studio beschränkt und darf nicht weitergegeben werden. Oxivo wird laufend weiterentwickelt; Funktionen und Inhalte können sich ändern.</li><li><b>Basis-Version:</b> Gratis und ohne Anmeldung, mit allen Tests und bis zu 3 gespeicherten Kund/innen. Daten der Basis-Version bleiben auf dem Gerät.</li><li><b>Pro-Abo:</b> CHF 9.90 pro Monat oder CHF 89.– pro Jahr, inkl. allfälliger Gebühren. Neue Abos starten mit einer Gratiszeit (bis 31.03.2027: 1 Monat, danach 2 Monate zu CHF 4.90; später 14 Tage). Nach der Gratiszeit verlängert sich das Abo automatisch um die gewählte Laufzeit und wird im Voraus belastet, bis es gekündigt wird. Vor Ende der Gratiszeit gibt es eine Erinnerung per E-Mail.</li><li><b>Kündigung:</b> Jederzeit im Menü unter «Mein Abo» oder per E-Mail an info@oxivo.app. Die Kündigung gilt auf Ende der laufenden Periode; bis dahin bleibt der Zugang bestehen. Bereits bezahlte Perioden werden nicht anteilig zurückerstattet. Wer während der Gratiszeit kündigt, zahlt nichts.</li><li><b>Lifetime:</b> Einmalige Zahlung (CHF 199.–, Gründer-Lifetime CHF 129.– bis 31.07.2027 für die ersten 50 Käufe). Gilt unbefristet für die persönliche Nutzung der Ausdauertests in Oxivo inklusive aller Updates, solange Oxivo betrieben wird. Grössere neue Module (z. B. Krafttests) können separat angeboten werden. Rückerstattung innert 14 Tagen nach dem Kauf auf Anfrage an info@oxivo.app.</li><li><b>Lizenzen:</b> Für Schulen und Studios gelten die schriftlich vereinbarten Bedingungen und die Rechnung.</li><li><b>Zahlung:</b> Über Stripe mit Karte, Apple Pay, Google Pay oder TWINT. Preisänderungen für bestehende Abos werden mindestens 30 Tage im Voraus per E-Mail angekündigt; wer nicht einverstanden ist, kann auf das Ende der Periode kündigen.</li>
 <li><b>Urheberrecht:</b> App, Texte, Fallbeispiele, Grafiken, Videos, Tonaufnahmen und Protokolle sind urheberrechtlich geschützt. © 2026 Andrin Giacomelli, alle Rechte vorbehalten. Kopieren, Weitergeben, Veröffentlichen oder kommerzielle Nutzung, auch auszugsweise, nur mit schriftlicher Zustimmung.</li>
 <li><b>Kundendaten:</b> Wer Daten anderer Personen erfasst, informiert diese und holt ihre ausdrückliche Einwilligung ein – eine Vorlage gibt es im Kundenprofil. Oxivo bearbeitet diese Daten nur in deinem Auftrag, nutzt sie für keine eigenen Zwecke und löscht sie auf Anweisung.</li>
 <li><b>Zweck:</b> Oxivo dient der Aus- und Weiterbildung sowie der Trainingsplanung. Es ist kein Medizinprodukt und stellt keine Diagnose. Ergebnisse sind Schätzungen, die eine ärztliche Abklärung nicht ersetzen. Bei Beschwerden oder Warnzeichen Test abbrechen.</li>
 <li><b>Haftung:</b> Die Inhalte werden sorgfältig erstellt. Für Richtigkeit, Vollständigkeit und Folgen der Anwendung wird jede Haftung ausgeschlossen, soweit gesetzlich zulässig.</li>
 <li><b>Open Source:</b> Oxivo verwendet jsPDF und qrcode-generator, beide unter der MIT-Lizenz.</li>
-<li><b>Recht:</b> Es gilt Schweizer Recht.</li>
+<li><b>Recht:</b> Es gilt Schweizer Recht. Gerichtsstand ist Liestal, soweit gesetzlich zulässig.</li>
 </ul>
 </details><p class="by">© 2026 Oxivo · Andrin Giacomelli, Spezialist Bewegungs- und Gesundheitsförderung mit eidg. Fachausweis</p><p>Fälle erfunden · kein Medizinprodukt, ersetzt keine ärztliche Abklärung.</p><p class="lg"><button data-legal="lg-imp">Impressum</button><button data-legal="lg-ds">Datenschutz</button><button data-legal="lg-nb">Nutzungsbedingungen</button><span>Alle Rechte vorbehalten.</span></p><p class="ver" id="oxver">Testversion</p></footer>
 
@@ -3280,6 +3299,8 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  <div class="lkhero">${lkRing(pa,'bearbeitet')}<div><b>${M} von ${N} Karten sicher</b><small>${A?pm+' % deiner Antworten richtig':'Noch keine Karte beantwortet'}</small><div class="btns"><button class="main" data-ckt="">Gemischte Runde</button></div></div></div>
  <h4 class="lkh">Themen</h4>${SCIF.map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} Karten · ${m} sicher${a?'':' · neu'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
  <button class="lklink" data-sci>Zu den Lernvideos ›</button> <button class="lklink" data-gatex>Übung: Risiko-Check ›</button></div>`}
+
+
 
 
 
