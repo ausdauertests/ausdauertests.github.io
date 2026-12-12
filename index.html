@@ -973,6 +973,8 @@ input[type=datetime-local]::-webkit-date-and-time-value,input[type=date]::-webki
 #oxgate .gbox.gprof label.gpl small{display:inline!important}
 #oxgate .gbox.gprof label.gpl input,#oxgate .gbox.gprof label.gpl select{display:block!important;width:100%!important;max-width:100%!important;margin:5px 0 0!important;text-transform:none!important;letter-spacing:0!important;text-align:left!important;font-size:16px!important}
 #oxgate .gbox.gprof label.gpnb{display:flex!important}
+#frwall .frok{display:block;width:100%;margin-top:8px;background:transparent;border:0;color:var(--muted,#6b6b6b);font:inherit;font-size:14px;padding:10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#frwall .abobox h2{padding-right:46px}
 /* Menü: Schnellzugriff-Kacheln, kompaktere Listen */
 .chbadge[hidden]{display:none!important}
 .md-q{margin:0 0 4px}
@@ -2034,7 +2036,7 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
  function dbc(){try{return JSON.parse(localStorage.getItem(DC)||'{}')}catch(e){return {}}}function dbcSet(c,d){var m=dbc();var k=String(c).trim().toUpperCase();if(d)m[k]=d;else delete m[k];try{localStorage.setItem(DC,JSON.stringify(m))}catch(e){}}
  function ok(c){if(String(c||'').trim().toUpperCase()==='GRATIS')return [0,'Basis-Version (gratis)','2099-12-31','free','coach'];var k=String(c||'').trim().toUpperCase(),m=dbc()[k],d=new Date().toISOString().slice(0,10);if(m){if(m.off||m.valid_until<d)return null;var ro=m.role;if((!ro||ro==='all')&&(m.class||/^klasse\b/i.test(m.label||'')))ro='stud';return [0,m.label,m.valid_until,m.slug,(ro==='all'||ro==='admin')?undefined:ro]}return ok0(c)}
  window.oxCheck=function(){var x=null;try{x=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!x||!x.c||String(x.c).toUpperCase()==='GRATIS')return;var d=new Date().toISOString().slice(0,10);var cu=true;try{if(localStorage.getItem('oxivo-dbday')===d+x.c)cu=false}catch(e){}
-  window.oxDB('check_code',{p:x.c,count_use:cu}).then(function(r){try{localStorage.setItem('oxivo-dbday',d+x.c)}catch(e){}if(r){dbcSet(x.c,r);try{var b0=window.oxBase;window.oxRole();if(window.oxBase!==b0&&window.oxApplyRole)window.oxApplyRole()}catch(e){}}else{dbcSet(x.c,{off:1});try{localStorage.removeItem(K)}catch(e){}if(NEED)location.reload()}}).catch(function(){})};
+  window.oxDB('check_code',{p:x.c,count_use:cu}).then(function(r){try{localStorage.setItem('oxivo-dbday',d+x.c)}catch(e){}if(r){dbcSet(x.c,r);try{var b0=window.oxBase;window.oxRole();if(window.oxBase!==b0&&window.oxApplyRole)window.oxApplyRole()}catch(e){}}else{var pv=dbc()[String(x.c).trim().toUpperCase()];dbcSet(x.c,{off:1});if(pv&&/^abo-/.test(pv.slug||'')){try{localStorage.setItem(K,JSON.stringify({c:'GRATIS',t:Date.now()}));localStorage.setItem('oxivo-aboend','1');localStorage.setItem('oxivo-intro2','1')}catch(e){}location.reload();return}try{localStorage.removeItem(K)}catch(e){}if(NEED)location.reload()}}).catch(function(){})};
 
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-legal]');if(!b)return;var d=document.getElementById('lgbox');if(d){d.open=true;var t=document.getElementById(b.dataset.legal);(t||d).scrollIntoView({block:'start'})}});
  var GC='https://oxivo.goatcounter.com/count',SENT={};
@@ -2247,11 +2249,11 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
  function pe(v){return String(v||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('[data-free]')))return;e.preventDefault();var gg=document.getElementById('oxgate'),bx=gg&&gg.querySelector('.gbox');if(!bx)return;var P=window.oxProf();
   try{var au=new Audio('media/oxivo_intro.mp3');au.volume=0;var pp=au.play();if(pp&&pp.then)pp.then(function(){au.pause();au.currentTime=0}).catch(function(){});window.__wAu=au}catch(x){}
-  gg.scrollTop=0;bx.classList.add('gprof');bx.innerHTML='<p class="aboey">Basis-Version · gratis</p><h2>Kurz dein Profil</h2><p class="gsub">Dein Name bzw. Studio steht dann auf Testbericht und Trainingsplan – und ein späterer Wechsel zu Pro geht ohne neue Eingaben.</p>'+
+  gg.scrollTop=0;bx.classList.add('gprof');bx.innerHTML='<p class="aboey">Basis-Version · gratis</p><h2>Kurz dein Profil</h2><p class="gsub">Dein Name bzw. Studio steht dann auf Testbericht und Trainingsplan.</p>'+
    '<label class="gpl">Vor- und Nachname<input id="gpn" autocomplete="name" value="'+pe(P.n)+'"></label>'+
    '<label class="gpl">Ich bin<select id="gpt"><option value="trainer">Trainer/in</option><option value="studio">Studio / Inhaber/in</option><option value="lern">In Ausbildung</option><option value="andere">Etwas anderes</option></select></label>'+
    '<label class="gpl">Studio oder Firma <small>optional</small><input id="gps" autocomplete="organization" value="'+pe(P.s)+'"></label>'+
-   '<label class="gpl">E-Mail <small>optional – für Pro und Sicherung</small><input id="gpe" type="email" autocomplete="email" value="'+pe(P.e)+'"></label>'+
+   '<label class="gpl">E-Mail <small>optional</small><input id="gpe" type="email" autocomplete="email" value="'+pe(P.e)+'"></label>'+
    '<label class="gpnb"><input type="checkbox" id="gpnb"> <span>Ich akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung.</span></label>'+
    '<p class="gerr" id="gperr" role="alert"></p><button id="gpgo">Weiter</button><button type="button" class="gpback" id="gpback">Zurück</button>';
   if(P.t)bx.querySelector('#gpt').value=P.t;bx.querySelector('#gpn').focus();
@@ -2262,9 +2264,10 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
    var o={n:n,t:bx.querySelector('#gpt').value,s:bx.querySelector('#gps').value.trim(),e:em,at:Date.now()};try{localStorage.setItem('oxivo-prof',JSON.stringify(o));if(!localStorage.getItem('oxivo-rkname'))localStorage.setItem('oxivo-rkname',n.split(' ')[0])}catch(x){}
    bx.classList.remove('gprof');go2('GRATIS',ok('GRATIS'))}});
  var FWT=0;window.oxFreeWall=function(k){if(Date.now()-FWT<120000)return;FWT=Date.now();var o=document.getElementById('frwall');if(o)o.remove();o=document.createElement('div');o.id='frwall';o.className='aboov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
-  var T={kd:['Mehr als 3 Kund/innen speichern','In der Basis-Version speicherst du bis zu 3 Kund/innen. Mit Pro sind es unbegrenzt viele – inklusive Verlauf und Vergleich.'],logo:['Dein Logo auf Ausdrucken','Eigenes Logo und Studioname auf Testbericht und Trainingsplan gibt es mit Pro.']}[k]||['Pro freischalten','Diese Funktion gibt es mit Pro.'];var NT=document.documentElement.classList.contains('oxnat')||document.documentElement.classList.contains('oxtwa');if(NT)T=({kd:['Maximal 3 Kund/innen','In der Basis-Version speicherst du bis zu 3 Kund/innen.'],logo:['Eigenes Logo','In der Basis-Version ist das eigene Logo auf Ausdrucken nicht verfügbar.']})[k]||['Basis-Version','Diese Funktion ist in der Basis-Version nicht verfügbar.'];
-  o.innerHTML='<div class="abobox"><button class="abox" aria-label="Schliessen" data-abox>×</button><p class="aboey">'+(NT?'Basis-Version':'Oxivo Pro')+'</p><h2>'+T[0]+'</h2><p class="abosub">'+T[1]+'</p><button class="main" data-abo>'+(OXL?'1 Monat gratis testen':'14 Tage gratis testen')+'</button></div>';
+  var T={kd:['Mehr als 3 Kund/innen speichern','In der Basis-Version speicherst du bis zu 3 Kund/innen. Mit Pro sind es unbegrenzt viele – inklusive Verlauf und Vergleich.'],logo:['Dein Logo auf Ausdrucken','Eigenes Logo und Studioname auf Testbericht und Trainingsplan gibt es mit Pro.'],end:['Dein Pro-Abo ist beendet','Du nutzt jetzt die Basis-Version. Deine Kund/innen und Tests bleiben gespeichert – Pro kannst du jederzeit wieder aktivieren.']}[k]||['Pro freischalten','Diese Funktion gibt es mit Pro.'];var NT=document.documentElement.classList.contains('oxnat')||document.documentElement.classList.contains('oxtwa');if(NT)T=({kd:['Maximal 3 Kund/innen','In der Basis-Version speicherst du bis zu 3 Kund/innen.'],logo:['Eigenes Logo','In der Basis-Version ist das eigene Logo auf Ausdrucken nicht verfügbar.'],end:['Pro-Zugang beendet','Du nutzt jetzt die Basis-Version. Deine Kund/innen und Tests bleiben gespeichert.']})[k]||['Basis-Version','Diese Funktion ist in der Basis-Version nicht verfügbar.'];
+  o.innerHTML='<div class="abobox"><button class="abox" aria-label="Schliessen" data-abox>×</button><p class="aboey">'+(NT?'Basis-Version':'Oxivo Pro')+'</p><h2>'+T[0]+'</h2><p class="abosub">'+T[1]+'</p><button class="main" data-abo>'+(k==='end'?'Pro wieder aktivieren':OXL?'1 Monat gratis testen':'14 Tage gratis testen')+'</button>'+(k==='end'?'<button class="frok" data-abox>Weiter mit der Basis-Version</button>':'')+'</div>';
   document.body.appendChild(o);o.addEventListener('click',function(e){if(e.target===o||e.target.closest('[data-abox]'))o.remove()})};
+ try{if(localStorage.getItem('oxivo-aboend')){localStorage.removeItem('oxivo-aboend');setTimeout(function(){FWT=0;window.oxFreeWall('end')},900)}}catch(e){}
  document.addEventListener('click',function(e){if(!document.documentElement.classList.contains('oxfree'))return;var b=e.target.closest&&e.target.closest('.brset>summary');if(b){e.preventDefault();e.stopPropagation();FWT=0;window.oxFreeWall('logo')}},true);
 
  var s=null;try{s=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
@@ -3618,6 +3621,8 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Lernkarten',d:'Fragen aus allen Themen',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -4323,7 +4328,7 @@ function opsBkAuto(){const s=opsBkSt();if(!s.on)return;if(s.h===opsBkHash())retu
 setInterval(opsBkAuto,90e3);document.addEventListener('visibilitychange',()=>{if(document.hidden)opsBkAuto()});
 
 /* Code läuft bald ab: Hinweis im Menü + Verlängerung anfragen */
-function opsExpDays(){const A=opsA();if(!A||!A.d||!['doz','coach'].includes(A.s))return null;const d=Math.round((new Date(A.d+'T23:59:59')-new Date())/864e5);return d}
+function opsExpDays(){const A=opsA();if(!A||!A.d||!['doz','coach'].includes(A.s)||/^abo-/.test(A.slug||''))return null;const d=Math.round((new Date(A.d+'T23:59:59')-new Date())/864e5);return d}
 function opsExpUI(){const d=opsExpDays(),host=document.querySelector('#mdrawer .md-mein');let el=$('opsexp');if(d==null||d>14||d<0){if(el)el.remove();return}
  if(!el&&host){host.insertAdjacentHTML('beforebegin','<div id="opsexp"></div>');el=$('opsexp')}if(!el)return;
  el.innerHTML=`<b>${d===0?'Dein Code läuft heute ab':d===1?'Dein Code läuft morgen ab':'Dein Code läuft in '+d+' Tagen ab'}</b><small>Gültig bis ${opsDate(opsA().d)}</small><button class="main" data-opsrenew>Code verlängern</button>`}
