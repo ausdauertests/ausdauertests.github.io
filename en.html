@@ -2143,7 +2143,7 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
  if(!NEED){oxSplash();return}
  try{var hm=/[#&]oxt=([A-Za-z0-9_-]+)/.exec(location.hash||'');if(hm){history.replaceState(null,'',location.pathname+location.search);if(!localStorage.getItem(K)){var j=JSON.parse(decodeURIComponent(escape(atob(hm[1].replace(/-/g,'+').replace(/_/g,'/')))));if(j&&j.c){if(j.m)dbcSet(j.c,j.m);localStorage.setItem(K,JSON.stringify({c:String(j.c).trim().toUpperCase(),t:Date.now()}));if(j.p&&!localStorage.getItem('oxivo-sprof'))localStorage.setItem('oxivo-sprof',JSON.stringify(j.p));if(j.n&&!localStorage.getItem('oxivo-rkname'))localStorage.setItem('oxivo-rkname',j.n);if(j.l)localStorage.setItem('oxivo-look',j.l);['oxivo-wel1','oxivo-intro','oxivo-intro2','oxivo-xfer'].forEach(function(q){localStorage.setItem(q,'1')});if(j.k)Object.keys(j.k).forEach(function(q){if(/^oxivo-/.test(q)&&localStorage.getItem(q)==null)localStorage.setItem(q,j.k[q])})}}}}catch(e){}
  /* Abo (Stripe): Rückkehr von der Zahlungsseite */
- var ABO_LIVE=false;var OXL=Date.now()<Date.parse('2027-04-01T00:00:00+02:00'),OXF=Date.now()<Date.parse('2027-08-01T00:00:00+02:00');window.oxLaunch=OXL;window.oxFounder=OXF;try{if(ABO_LIVE||localStorage.getItem('oxivo-abotest')==='1')document.documentElement.classList.add('aboon')}catch(e){}
+ var ABO_LIVE=true;var OXL=Date.now()<Date.parse('2027-04-01T00:00:00+02:00'),OXF=Date.now()<Date.parse('2027-08-01T00:00:00+02:00');window.oxLaunch=OXL;window.oxFounder=OXF;try{if(ABO_LIVE||localStorage.getItem('oxivo-abotest')==='1')document.documentElement.classList.add('aboon')}catch(e){}
  var AFN='https://yjjuzhejwlxwkmsxrmav.supabase.co/functions/v1/abo?a=';
  window.oxAboFn=function(a,body){return fetch(AFN+a,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.error)||('HTTP '+r.status));return j})})};
  try{var am=/[#&]abo-ok=(cs_[A-Za-z0-9_]+)/.exec(location.hash||'');if(am){history.replaceState(null,'',location.pathname+location.search);
@@ -2256,7 +2256,7 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
 <dt>Data</dt><dd>Learning progress, measurements, clients and settings are stored on your device. Only code use, submissions for the teacher, feedback, and the logo and clients with consent (for syncing between your devices) are stored securely online.</dd>
 <dt>Health data</dt><dd>Processed only with the explicit consent of the person concerned and solely for testing and training. No advertising, no sale, no disclosure to third parties.</dd>
 <dt>Security</dt><dd>Encrypted transfer, stored in Switzerland, access only with a personal, time-limited code.</dd>
-<dt>Service providers</dt><dd>Supabase (database in Switzerland), Infomaniak (domain, email, Switzerland), GitHub Pages (app delivery, USA), GoatCounter (statistics without cookies or IP address), Anthropic (USA, Claude view only). For the USA, the Swiss-U.S. Data Privacy Framework or standard contractual clauses apply.</dd>
+<dt>Service providers</dt><dd>Supabase (database in Switzerland), Infomaniak (domain, e-mail, Switzerland), GitHub Pages (app delivery, USA), GoatCounter (statistics without cookies or IP address), Stripe (payment processing for subscription and lifetime: name, e-mail, payment details – Oxivo itself never sees card or account data; Stripe Payments Europe, Ireland, with transfer to the USA), Anthropic (USA, Claude view only). For the USA, the Swiss-U.S. Data Privacy Framework or standard contractual clauses apply.</dd>
 <dt>Deletion</dt><dd>You can delete device data yourself at any time. Submissions are deleted when the class code expires, other online data as soon as you delete it or the code. On request we delete it promptly.</dd>
 <dt>Your rights</dt><dd>You are entitled at any time to access, correction, deletion and a copy of your data: info@oxivo.app. You may also lodge a complaint with the FDPIC.</dd>
 </dl>
@@ -3280,6 +3280,7 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  <div class="lkhero">${lkRing(pa,'done')}<div><b>${M} of ${N} cards confident</b><small>${A?pm+' % of your answers correct':'No card answered yet'}</small><div class="btns"><button class="main" data-ckt="">Mixed round</button></div></div></div>
  <h4 class="lkh">Topics</h4>${SCIF.map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} cards · ${m} mastered${a?'':' · new'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
  <button class="lklink" data-sci>To the learning videos ›</button> <button class="lklink" data-gatex>Exercise: risk check ›</button></div>`}
+
 
 
 
