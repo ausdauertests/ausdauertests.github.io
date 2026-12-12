@@ -2108,6 +2108,14 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
  window.oxDB=function(fn,body){var ac=new AbortController();var tm=setTimeout(function(){ac.abort()},8000);return fetch(SB+fn,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(body||{}),signal:ac.signal}).then(function(r){clearTimeout(tm);return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){}if(!r.ok){var er=new Error((j&&j.message)||('HTTP '+r.status));er.db=1;throw er}return j})})};
  function dbc(){try{return JSON.parse(localStorage.getItem(DC)||'{}')}catch(e){return {}}}function dbcSet(c,d){var m=dbc();var k=String(c).trim().toUpperCase();if(d)m[k]=d;else delete m[k];try{localStorage.setItem(DC,JSON.stringify(m))}catch(e){}}
  function ok(c){if(String(c||'').trim().toUpperCase()==='GRATIS')return [0,'Basic version (free)','2099-12-31','free','coach'];var k=String(c||'').trim().toUpperCase(),m=dbc()[k],d=new Date().toISOString().slice(0,10);if(m){if(m.off||m.valid_until<d)return null;var ro=m.role;if((!ro||ro==='all')&&(m.class||/^klasse\b/i.test(m.label||'')))ro='stud';return [0,m.label,m.valid_until,m.slug,(ro==='all'||ro==='admin')?undefined:ro]}return ok0(c)}
+ var DEVX=/^(oxivo-(zugang|owner|lang|th|mute|spl|ver|updb|news|news-init|seen|intro|intro2|wel1|xfer|dev|view|mdcol|tv|tourx|dbc|dbday|stin|rkseen|tl)$|oxivo-vault:|oxivo-rintro-|sim(snd|view|intro)$)/;
+ window.oxOwner=function(){try{var x=JSON.parse(localStorage.getItem(K)||'null');if(!x||!x.c)return false;var c=String(x.c).trim().toUpperCase(),id=c==='GRATIS'?'free':'c'+h(c),own=localStorage.getItem('oxivo-owner');
+  if(!own||own===id||own==='free'||(id==='free'&&localStorage.getItem('oxivo-aboend'))){if(own!==id)localStorage.setItem('oxivo-owner',id);return false}
+  var ks=[],v={},i;for(i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&!DEVX.test(k))ks.push(k)}
+  ks.forEach(function(k){v[k]=localStorage.getItem(k)});localStorage.setItem('oxivo-vault:'+own,JSON.stringify(v));ks.forEach(function(k){localStorage.removeItem(k)});
+  var nv=localStorage.getItem('oxivo-vault:'+id);if(nv){var o=JSON.parse(nv);Object.keys(o).forEach(function(k){localStorage.setItem(k,o[k])});localStorage.removeItem('oxivo-vault:'+id)}
+  localStorage.setItem('oxivo-owner',id);return true}catch(e){return false}};
+ window.oxOwner();
  window.oxCheck=function(){var x=null;try{x=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!x||!x.c||String(x.c).toUpperCase()==='GRATIS')return;var d=new Date().toISOString().slice(0,10);var cu=true;try{if(localStorage.getItem('oxivo-dbday')===d+x.c)cu=false}catch(e){}
   window.oxDB('check_code',{p:x.c,count_use:cu}).then(function(r){try{localStorage.setItem('oxivo-dbday',d+x.c)}catch(e){}if(r){dbcSet(x.c,r);try{var b0=window.oxBase;window.oxRole();if(window.oxBase!==b0&&window.oxApplyRole)window.oxApplyRole()}catch(e){}}else{var pv=dbc()[String(x.c).trim().toUpperCase()];dbcSet(x.c,{off:1});if(pv&&/^abo-/.test(pv.slug||'')){try{localStorage.setItem(K,JSON.stringify({c:'GRATIS',t:Date.now()}));localStorage.setItem('oxivo-aboend','1');localStorage.setItem('oxivo-intro2','1')}catch(e){}location.reload();return}try{localStorage.removeItem(K)}catch(e){}if(NEED)location.reload()}}).catch(function(){})};
 
@@ -2283,6 +2291,7 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
  window.oxSplash=oxSplash;
  if(!NEED){oxSplash();return}
  try{var hm=/[#&]oxt=([A-Za-z0-9_-]+)/.exec(location.hash||'');if(hm){history.replaceState(null,'',location.pathname+location.search);if(!localStorage.getItem(K)){var j=JSON.parse(decodeURIComponent(escape(atob(hm[1].replace(/-/g,'+').replace(/_/g,'/')))));if(j&&j.c){if(j.m)dbcSet(j.c,j.m);localStorage.setItem(K,JSON.stringify({c:String(j.c).trim().toUpperCase(),t:Date.now()}));if(j.p&&!localStorage.getItem('oxivo-sprof'))localStorage.setItem('oxivo-sprof',JSON.stringify(j.p));if(j.n&&!localStorage.getItem('oxivo-rkname'))localStorage.setItem('oxivo-rkname',j.n);if(j.l)localStorage.setItem('oxivo-look',j.l);['oxivo-wel1','oxivo-intro','oxivo-intro2','oxivo-xfer'].forEach(function(q){localStorage.setItem(q,'1')});if(j.k)Object.keys(j.k).forEach(function(q){if(/^oxivo-/.test(q)&&localStorage.getItem(q)==null)localStorage.setItem(q,j.k[q])})}}}}catch(e){}
+ window.oxOwner();
  /* Abo (Stripe): Rückkehr von der Zahlungsseite */
  var ABO_LIVE=true;var OXL=Date.now()<Date.parse('2027-04-01T00:00:00+02:00'),OXF=Date.now()<Date.parse('2027-08-01T00:00:00+02:00');window.oxLaunch=OXL;window.oxFounder=OXF;try{if(ABO_LIVE||localStorage.getItem('oxivo-abotest')==='1')document.documentElement.classList.add('aboon')}catch(e){}
  var AFN='https://yjjuzhejwlxwkmsxrmav.supabase.co/functions/v1/abo?a=';
@@ -2376,6 +2385,7 @@ nav#nav,html.mddock nav#nav{padding-left:max(20px,calc(50% - 628px))}html.mddock
    .catch(function(e){gb.disabled=false;gb.textContent=gt;var r=ok(c);if(!r){er.textContent=e&&e.db?'Code invalid or expired.':'No connection – please check the internet.';return}go2(c,r)})}
  function go2(c,r){
   try{localStorage.setItem(K,JSON.stringify({c:c.trim().toUpperCase(),t:Date.now()}))}catch(e){}
+  if(window.oxOwner()){location.reload();return}
   var pb0=document.getElementById('pub');if(pb0)pb0.remove();g.scrollTop=0;g.classList.add('gfull');var bx=g.querySelector('.gbox');bx.innerHTML=welHTML(r);bx.classList.add('gwin');wSnd(g);var wb=document.getElementById('oxwgo');wb.focus();
   wb.onclick=function(){g.remove();document.documentElement.style.overflow='';window.oxRole();if(window.oxApplyRole)window.oxApplyRole();daily();intro()}}
  document.getElementById('oxgo').addEventListener('click',go);
