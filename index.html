@@ -2200,6 +2200,25 @@ html.oxdk .mdp .mdh{padding-top:22px}html.oxdk .mdp .mdh::before{content:'';posi
 }
 #mdrawer[data-mf] .mdp>section{display:none}
 #mdrawer[data-mf=lern] .mdp>section.md-lern,#mdrawer[data-mf=unt] .mdp>section.md-unt{display:block}
+
+/* Profil oben, kompakt; Admin-Ansicht */
+html.mddock #mdrawer .mdh{display:none}
+html.mddock .mdp .md-top{padding-top:16px}
+.mdp .mdacc{gap:2px 12px;padding:14px}
+.mdp .mdai b{font-size:16px}
+.mdp .mdacc small{font-size:12.5px;line-height:1.35}
+.mdp .mdav.rkav,.mdp .mdav.rkav .bl{width:52px;height:52px}
+.mdp .mdrk,.mdp .mdrk0{margin-top:10px;padding:9px 11px;font-size:13px}
+.mdp .mdrk .rkbar{margin-top:6px}
+.mdp .mdrole{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:10px;padding:3px;border-radius:12px;background:color-mix(in srgb,#000 22%,transparent)}
+.mdp .mdrole .mdrl{grid-column:1/-1;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.8;padding:3px 6px 4px}
+.mdp .mdrole button:not(.on){color:inherit!important;opacity:.85}
+html:is([data-role=stud],[data-role=doz],[data-role=coach]) .mdp .mdav:not(.rkav){background:#fff!important;color:#141414!important}
+.mdp .mdrole button{min-height:32px!important;padding:0 4px!important;border:0!important;border-radius:9px!important;background:none!important;font:700 12px/1.1 DM Sans,Arial,sans-serif!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:none!important}
+.mdp .mdrole button.on{background:var(--bg)!important;color:var(--ink)!important;box-shadow:0 1px 4px rgb(0 0 0/.2)!important}
+.mdp .mdab{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin-top:10px}
+.mdp .mdab:has(>button:nth-child(4)){grid-template-columns:1fr 1fr}
+.mdp .mdab button{min-height:34px;padding:0 8px;font-size:13px;white-space:nowrap}
 /* PC: Menü als Seitenleiste links, mit Navigation */
 html.mddock .mdr{left:0;right:auto}
 html.mddock .mdp{left:0;right:auto;border-left:0;border-right:1px solid var(--line)}
@@ -2211,7 +2230,8 @@ html.mddock #mdtog{right:auto;left:var(--mdw);border-right:1px solid var(--line)
 html.mddock.mdcol #mdtog{left:0;right:auto}
 html.mddock #mdtog .ic{transform:rotate(180deg)}html.mddock.mdcol #mdtog .ic{transform:none}
 html.mddock nav#nav{display:none!important}
-html.mddock #menubtn{display:none}
+html.mddock:not(.mdcol) #menubtn{display:none}
+html.mddock.mdcol #mdtog{width:34px;height:92px;margin-top:-46px;background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:6px 0 20px rgb(0 0 0/.18)}html.mddock.mdcol #mdtog:hover{background:var(--ink);opacity:.9}
 html.mddock .md-nav{display:block;margin:4px 0 6px}
 .md-nav .mdn,.md-nav .mdnh{display:flex;align-items:center;gap:10px;width:100%;margin:0;min-height:0;padding:9px 10px;border:0;border-radius:12px;background:none;box-shadow:none;font:700 15px DM Sans,Arial,sans-serif;color:var(--ink);text-decoration:none;text-align:left;cursor:pointer}
 .md-nav .mdnh::after{content:'';margin-left:auto;width:8px;height:8px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
@@ -5661,7 +5681,7 @@ document.addEventListener('input',e=>{if(e.target.id==='cu-q'){CUQ=e.target.valu
 function mdFill(){try{pushUI()}catch(e){}try{kdList()}catch(e){}try{cuList()}catch(e){}try{adFill()}catch(e){}{const w=$('mdwho'),A0=window.oxAcc?window.oxAcc():null;if(w)w.textContent={all:'Gesamtansicht',stud:'Lernende',doz:'Dozierende',coach:'Trainer/in'}[document.documentElement.dataset.role||'all']+(A0?' · '+A0.l:'')}{const ib=$('mdintro');if(ib)ib.textContent='Einführung'}{const gb=$('mdguide');if(gb)gb.querySelector('span').textContent='Anleitung'}const L=/^en/.test(document.documentElement.lang)?'en':'de';document.querySelectorAll('#mdth a').forEach(a=>a.classList.toggle('on',a.dataset.th===(document.documentElement.dataset.theme||'light')));document.querySelectorAll('.mdseg a[data-lang]').forEach(a=>a.classList.toggle('on',a.dataset.lang===L));
  {const pb=$('palbtn');if(pb&&pb.parentNode&&!pb.parentNode.classList.contains('mdrow'))pb.parentNode.style.display='none'}const ob=$('offbtn'),mo=$('mdoff');if(ob&&mo&&!mo.contains(ob)){mo.append(ob.parentNode);const oi=$('offinfo');if(oi)mo.append(oi)}if(mo)mo.hidden=!ob;
  const br=$('mdbr');if(br&&typeof brHTML==='function')br.innerHTML=brHTML();
- const ac=$('mdacc'),A=window.oxAcc?window.oxAcc():null;if(ac)ac.innerHTML=`<div class="mdacc"><div class="mdav" aria-hidden="true">${A?esc(String((document.documentElement.dataset.role==='stud'&&spName())||A.l).replace(/\(.*?\)/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()):'?'}</div><div class="mdai">${A?`<b>${esc((document.documentElement.dataset.role==='stud'&&spName())||A.l)}</b><small>${{all:'Gesamtansicht',stud:'Lernende',doz:'Dozierende',coach:'Trainer/in'}[document.documentElement.dataset.role||'all']}${document.documentElement.dataset.role==='stud'&&spName()?' · '+esc((spGet()||{}).kl||A.l):''} · Code ${esc(String(A.c).toUpperCase())}</small><small>gültig bis ${A.d.split('-').reverse().join('.')}</small>`:'<b>Ohne Zugangscode</b><small>Vorschau oder lokale Version</small>'}</div>${(window.oxBase||'all')==='all'?`<div class="mdrole" role="group" aria-label="Ansicht wechseln">${[['all','Gesamtansicht'],['stud','Lernende'],['doz','Dozierende'],['coach','Trainer/in']].map(([v,l])=>`<button data-mrole="${v}" class="${(document.documentElement.dataset.role||'all')===v?'on':''}">${l}</button>`).join('')}</div>`:''}${A?'<div class="mdab">'+(document.documentElement.dataset.role==='stud'||(A.s==='admin'&&document.documentElement.dataset.role==='all')?'<button data-sprof>Profil</button>'+(document.documentElement.dataset.role==='stud'?'<button data-skin>Farbe</button>':''):'')+'<button data-mwel="1">Mein Code</button><button data-mlogout="1">Abmelden</button></div>':''}</div>`;mdRank()}
+ const ac=$('mdacc'),A=window.oxAcc?window.oxAcc():null;if(ac)ac.innerHTML=`<div class="mdacc"><div class="mdav" aria-hidden="true">${A?esc(String((document.documentElement.dataset.role==='stud'&&spName())||A.l).replace(/\(.*?\)/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()):'?'}</div><div class="mdai">${A?`<b>${esc((document.documentElement.dataset.role==='stud'&&spName())||A.l)}</b><small>${{all:'Gesamtansicht',stud:'Lernende',doz:'Dozierende',coach:'Trainer/in'}[document.documentElement.dataset.role||'all']}${document.documentElement.dataset.role==='stud'&&spName()?' · '+esc((spGet()||{}).kl||A.l):''} · Code ${esc(String(A.c).toUpperCase())}</small><small>gültig bis ${A.d.split('-').reverse().join('.')}</small>`:'<b>Ohne Zugangscode</b><small>Vorschau oder lokale Version</small>'}</div>${(window.oxBase||'all')==='all'?`<div class="mdrole" role="group" aria-label="Ansicht wechseln"><span class="mdrl">Ansicht</span>${[['all','Alle'],['stud','Lernende'],['doz','Dozierende'],['coach','Trainer/in']].map(([v,l])=>`<button data-mrole="${v}" class="${(document.documentElement.dataset.role||'all')===v?'on':''}">${l}</button>`).join('')}</div>`:''}${A?'<div class="mdab">'+(document.documentElement.dataset.role==='stud'||(A.s==='admin'&&document.documentElement.dataset.role==='all')?'<button data-sprof>Profil</button>'+(document.documentElement.dataset.role==='stud'?'<button data-skin>Farbe</button>':''):'')+'<button data-mwel="1">Mein Code</button><button data-mlogout="1">Abmelden</button></div>':''}</div>`;mdRank()}
 function mdRank(){const ac=$('mdacc'),box=ac&&ac.querySelector('.mdacc');if(!box||!rkOn())return;const nm=rkName(),A=window.oxAcc(),ai=box.querySelector('.mdai');
  if(nm.length<2){ai.insertAdjacentHTML('afterend','<button class="mdrk0" data-rkopen>Namen eintragen und Rang sehen</button>');return}
  rkGet().then(R=>{R=Array.isArray(R)?R:[];if(!box.isConnected)return;const k=nm.toLowerCase(),j=(R.findIndex(x=>x.me)>=0?R.findIndex(x=>x.me):R.findIndex(x=>String(x.name||'').trim().toLowerCase()===k)),p=(j>=0?R[j].pts:0)+rkPend(),O=window.OXR,i=O.tierOf(p),c=O.T[i].c;
@@ -7284,7 +7304,7 @@ const tests=[...nav.querySelectorAll('a[href^="#"]')].filter(a=>AUS.includes(a.g
 const sec=document.createElement('section');sec.className='md-nav';sec.setAttribute('aria-label','Navigation');
 sec.innerHTML=`<a class="mdn" href="#" data-nt="start">${sv(P.home)}${stT}</a><div class="mdng" data-ng="aus"><button type="button" class="mdnh" aria-expanded="true">${sv(P.pulse)}Ausdauer</button><div class="mdns">${tests.map(a=>`<a href="${a.getAttribute('href')}" data-nt="${a.getAttribute('href').slice(1)}">${a.textContent.trim()}</a>`).join('')}</div></div><div class="mdng mdn-kraft" data-ng="kraft" hidden><button type="button" class="mdnh" aria-expanded="true">${sv(P.kraft)}Kraft</button><div class="mdns"></div></div>`;
 sec.addEventListener('click',e=>{const h=e.target.closest('.mdnh');if(!h)return;const g=h.parentNode,c=!g.classList.contains('cl');g.classList.toggle('cl',c);h.setAttribute('aria-expanded',!c)});
-const mp=dr.querySelector('.mdp'),mh=mp&&mp.querySelector('.mdh');if(mh)mh.after(sec);
+const mp=dr.querySelector('.mdp'),mt=mp&&(mp.querySelector('.md-top')||mp.querySelector('.mdh'));if(mt)mt.after(sec);
 function mark(){const t=H.dataset.tab||'start',a=AUS.includes(t);
 d.querySelectorAll('[data-dk]').forEach(x=>{const k=x.dataset.dk,on=(k==='start'&&t==='start')||(k==='aus'&&a)||(k==='auf'&&t==='auftrag')||(k==='unt'&&(t==='auftrag'||t==='kontrolle'));on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});
 sec.querySelectorAll('[data-nt]').forEach(x=>{x.dataset.nt===t?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});
