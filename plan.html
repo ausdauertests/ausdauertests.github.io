@@ -35,15 +35,15 @@ button.m{background:var(--ink);color:var(--bg)}
 @media print{.act{display:none}body{font-size:12px}.card{break-inside:avoid}}
 .trk{border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:4px;padding:12px 14px;margin:16px 0}.trkh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.trkh span{font-size:14px;color:var(--sub);font-weight:700}.trkbar{height:8px;background:var(--card);border-radius:4px;margin:8px 0 12px;overflow:hidden}.trkbar i{display:block;height:100%;width:0;background:#23803a;transition:width .3s}.trkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.trkw{border:1px solid var(--line);border-radius:6px;padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.trkw small{flex-basis:100%;font-size:11px;color:var(--sub);font-weight:700;text-transform:uppercase;letter-spacing:.06em}.trkw label{display:inline-flex}.trkw input{position:absolute;opacity:0;width:0;height:0}.trkw span{width:24px;height:24px;border:1.5px solid var(--ink);border-radius:5px;display:inline-grid;place-items:center;cursor:pointer}.trkw input:checked+span{background:#23803a;border-color:#23803a}.trkw input:checked+span::after{content:"✓";color:#fff;font-size:15px;font-weight:700}
 @media print{.trk{display:none}}
-</style>
+.wm{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:50}.wm span{transform:rotate(-32deg);font:700 56px/1 sans-serif;color:rgba(0,0,0,.06);white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wmf{font-size:12px;color:#777;text-align:center;margin-top:8px}</style>
 </head>
 <body>
 <div id="app"><p class="err">…</p></div>
 <script>
 (async()=>{
 const L=/^en/.test(new URLSearchParams(location.search).get('l')||'')?'en':'de';
-const TX={de:{t:'Trainingsplan',save:'Zum Home-Bildschirm: unten auf «Teilen» → «Zum Home-Bildschirm»',print:'Drucken',share:'Teilen',err:'Der Plan konnte nicht geöffnet werden. Bitte den QR-Code erneut scannen.',ft:'Erstellt mit Oxivo · oxivo.app · Der Plan ersetzt keine ärztliche Beratung.',test:'Test vom',res:'Ergebnis',trk:'Meine Einheiten',wk:'Woche',units:'Einheiten',rt:'Nächster Test:',rep:'Testbericht',ftr:'Erstellt mit Oxivo · oxivo.app · Der Bericht ersetzt keine ärztliche Beratung.'},
- en:{t:'Training plan',save:'Home screen: tap «Share» at the bottom → «Add to Home Screen»',print:'Print',share:'Share',err:'The plan could not be opened. Please scan the QR code again.',ft:'Created with Oxivo · oxivo.app · The plan does not replace medical advice.',test:'Test of',res:'Result',trk:'My sessions',wk:'Week',units:'sessions',rt:'Next test:',rep:'Test report',ftr:'Created with Oxivo · oxivo.app · This report does not replace medical advice.'}}[L];
+const TX={de:{wmv:'Basis-Version',wmf:'Erstellt mit der Basis-Version von Oxivo · oxivo.app',t:'Trainingsplan',save:'Zum Home-Bildschirm: unten auf «Teilen» → «Zum Home-Bildschirm»',print:'Drucken',share:'Teilen',err:'Der Plan konnte nicht geöffnet werden. Bitte den QR-Code erneut scannen.',ft:'Erstellt mit Oxivo · oxivo.app · Der Plan ersetzt keine ärztliche Beratung.',test:'Test vom',res:'Ergebnis',trk:'Meine Einheiten',wk:'Woche',units:'Einheiten',rt:'Nächster Test:',rep:'Testbericht',ftr:'Erstellt mit Oxivo · oxivo.app · Der Bericht ersetzt keine ärztliche Beratung.'},
+ en:{wmv:'Basic version',wmf:'Created with the Oxivo Basic version · oxivo.app',t:'Training plan',save:'Home screen: tap «Share» at the bottom → «Add to Home Screen»',print:'Print',share:'Share',err:'The plan could not be opened. Please scan the QR code again.',ft:'Created with Oxivo · oxivo.app · The plan does not replace medical advice.',test:'Test of',res:'Result',trk:'My sessions',wk:'Week',units:'sessions',rt:'Next test:',rep:'Test report',ftr:'Created with Oxivo · oxivo.app · This report does not replace medical advice.'}}[L];
 document.documentElement.lang=L==='en'?'en-GB':'de-CH';
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const app=document.getElementById('app');
@@ -71,7 +71,7 @@ try{
   else if(k==='ul')html+=`<ul>${v.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`;
   else if(k==='s')html+=`<p class="s">${E(v)}</p>`;
   else if(k==='p'&&!/^Zone 1 · (locker|easy)/.test(v))html+=`<p>${E(v)}</p>`}
- html+=`<div class="act"><button class="m" id="pr">${TX.print}</button>${navigator.share?`<button id="sh">${TX.share}</button>`:''}</div>${/iPhone|iPad/.test(navigator.userAgent)?`<p class="s">${TX.save}</p>`:''}<p class="ft">${TX.ft}</p></main>`;
+ html+=`<div class="act"><button class="m" id="pr">${TX.print}</button>${navigator.share?`<button id="sh">${TX.share}</button>`:''}</div>${/iPhone|iPad/.test(navigator.userAgent)?`<p class="s">${TX.save}</p>`:''}<p class="ft">${TX.ft}</p>${o.wm?`<div class="wm"><span>Oxivo ${TX.wmv}</span></div><p class="wmf">${TX.wmf}</p>`:''}</main>`;
  app.innerHTML=html;
  const pr=document.getElementById('pr');if(pr)pr.onclick=()=>{const f=document.getElementById('rep');try{if(f&&f.contentWindow){f.contentWindow.focus();f.contentWindow.print();return}}catch(e){}print()};
  if(REP){const f=document.getElementById('rep');const d=new DOMParser().parseFromString(o.h,'text/html');d.querySelectorAll('script,iframe,object,embed,form,link,meta,base').forEach(x=>x.remove());d.querySelectorAll('*').forEach(x=>{[...x.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))x.removeAttribute(a.name)})});
