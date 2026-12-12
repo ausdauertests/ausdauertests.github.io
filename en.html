@@ -927,6 +927,21 @@ html.oxnat .frbar,html.oxtwa .frbar{display:none!important}
 .aboplans .pllife input:checked+.pl{border-color:#e9cf86;box-shadow:0 0 0 1.5px #e9cf86 inset,0 14px 30px rgb(0 0 0/.25)}
 .aboplans .pllife input:checked+.pl::after{border-color:#e9cf86;background-color:#e9cf86;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.8' fill='none' stroke='%23141414' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 @media (max-width:360px){.aboplans .plp strong{font-size:22px}}
+.abw{display:flex;flex-direction:column;gap:12px}
+.abtop{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.abtop>div{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);min-width:0}
+.abtop small{display:block;color:var(--sub);font-size:12px}.abtop b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin:2px 0}.abtop em{font-style:normal;font-size:12px;color:var(--sub)}
+.abtop .warn{border-color:#d9822b;background:#fff6ec}.abtop .warn b{color:#b35c00}
+.abf{display:flex;flex-wrap:wrap;gap:6px}.abf button{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:700;color:var(--ink,#141414)}.abf button i{font-style:normal;color:var(--sub);font-weight:600;margin-left:2px}.abf button.on{background:#141414;color:#fff;border-color:#141414}.abf button.on i{color:#bbb}
+.abq{width:100%;box-sizing:border-box;min-height:42px;border-radius:12px;border:1px solid var(--line);padding:8px 12px;font-size:15px}
+.abl{display:flex;flex-direction:column;gap:8px}
+.abrow{display:grid;grid-template-columns:minmax(0,1.3fr) 104px minmax(0,1.6fr) auto;gap:6px 12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg)}
+.abm{min-width:0}.abm b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.abm small{display:block;color:var(--sub);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.abi{display:flex;flex-direction:column;font-size:12px;color:var(--sub);min-width:0}.abi span:first-child{color:var(--ink,#141414);font-weight:700}
+.aba{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.aba a{font-size:12px;font-weight:700;color:var(--ink,#141414)}
+.abcp{min-height:30px;padding:2px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.abst{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap;justify-self:start}
+.ab-t{background:#e8f0ff;color:#2f5fb3}.ab-p{background:#e6f4ea;color:#1e6b34}.ab-l{background:#fbf1d6;color:#8a6a10}.ab-e{background:#f1f1ef;color:#666}.ab-d{background:#fff0e0;color:#b35c00}.ab-o{background:#f1f1ef;color:#999}
+@media (max-width:700px){.abtop{grid-template-columns:1fr 1fr}.abrow{grid-template-columns:minmax(0,1fr) auto}.abi{grid-column:1/-1}.aba{grid-column:1/-1;justify-content:flex-start}}
 /* Menü: Schnellzugriff-Kacheln, kompaktere Listen */
 .chbadge[hidden]{display:none!important}
 .md-q{margin:0 0 4px}
@@ -3538,6 +3553,8 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
 
 
 
+
+
 /*BT>*//* ---------- Battle ---------- */
 const BTG=[
  {id:'karten',c:'#2563eb',n:'Flashcards',d:'Questions from all topics',ic:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>'},
@@ -4518,6 +4535,26 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest
   (navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>{if(window.oxToast)oxToast('Invoice text copied','Paste into an email or invoice template')}).catch(()=>{orgMsg(b,tx)});return}});
 document.addEventListener('input',e=>{const q=e.target.closest&&e.target.closest('[data-orgq]');if(!q)return;const v=q.value.trim().toLowerCase();q.parentNode.querySelectorAll('.orgal label').forEach(l=>l.hidden=!!v&&!l.dataset.q.includes(v))});
 (function(){if(typeof adRender!=='function')return;const r=adRender;adRender=function(){const v=r.apply(this,arguments);try{orgEnsure()}catch(e){}return v}})();
+/* ===== Abos (Stripe/Apple/Google) – Admin-Übersicht ===== */
+const ABO={d:null,f:'all',q:''};
+function aboEnsure(){const out=$('adout');if(!out||!AD.d)return;let el=$('adabo');if(!el){el=document.createElement('details');el.className='adnew';el.id='adabo';el.innerHTML='<summary>Subscriptions</summary><div class="abw" id="abw"><p class="adnote">Loading subscriptions …</p></div>';const o=$('adorg');if(o&&o.nextSibling)out.insertBefore(el,o.nextSibling);else out.insertBefore(el,out.querySelector(':scope>details.adnew')||null);el.addEventListener('toggle',()=>{if(el.open)aboLoad()})}if(ABO.d)aboRender()}
+function aboLoad(){const A=admA();if(!A)return;window.oxDB('admin_abos',{p:A.c}).then(d=>{ABO.d=d||{rows:[]};aboRender()}).catch(()=>{const w=$('abw');if(w)w.innerHTML='<p class="adnote">Subscriptions could not be loaded – no connection?</p>'})}
+const aboD=v=>v?new Date(v).toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'}):'–';
+function aboKind(x){if(/^life/.test(x.plan||''))return 'life';if(x.status==='trialing')return x.cancel_at_end?'end':'trial';if(x.status==='active')return x.cancel_at_end?'end':'paid';if(x.status==='past_due'||x.status==='unpaid'||x.status==='incomplete')return 'due';return 'off'}
+const ABK={trial:['Free period','ab-t'],paid:['Paying','ab-p'],life:['Lifetime','ab-l'],end:['Expiring','ab-e'],due:['Payment due','ab-d'],off:['Ended','ab-o']};
+const ABP={month:'Monthly',year:'Yearly',life:'Lifetime',life_f:'Founder lifetime'};
+function aboRender(){const w=$('abw');if(!w||!ABO.d)return;const R=ABO.d.rows||[];R.forEach(x=>x._k=aboKind(x));
+ const n=k=>R.filter(x=>x._k===k).length,paid=R.filter(x=>x._k==='paid'),mrr=paid.reduce((a,x)=>a+(x.plan==='year'?89/12:9.9),0),lf=R.filter(x=>x.plan==='life_f').length,lifeSum=R.reduce((a,x)=>a+(x.plan==='life_f'?129:x.plan==='life'?199:0),0);
+ const chf=v=>'CHF '+v.toLocaleString('de-CH',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+ const top=`<div class="abtop"><div><small>Paying subscriptions</small><b>${paid.length}</b><em>${n('trial')} in free period</em></div><div><small>Monthly recurring</small><b>${chf(Math.round(mrr*100)/100)}</b><em>${chf(Math.round(mrr*12))} per year</em></div><div><small>Lifetime</small><b>${n('life')}</b><em>Founder ${lf} / 50 · ${chf(lifeSum)}</em></div>${n('due')?`<div class="warn"><small>Payment due</small><b>${n('due')}</b><em>Stripe is retrying</em></div>`:`<div><small>Expiring / ended</small><b>${n('end')+n('off')}</b><em>cancelled</em></div>`}</div>`;
+ const F=[['all','All',R.length],['trial','Free period',n('trial')],['paid','Paying',paid.length],['life','Lifetime',n('life')],['end','Expiring',n('end')],['due','Open',n('due')],['off','Ended',n('off')]].filter(f=>f[0]==='all'||f[2]);
+ const q=ABO.q.toLowerCase(),L=R.filter(x=>(ABO.f==='all'||x._k===ABO.f)&&(!q||((x.name||'')+' '+(x.email||'')+' '+(x.code||'')).toLowerCase().includes(q)));
+ const when=x=>x._k==='life'?'unlimited':x._k==='trial'?'free until '+aboD(x.trial_end):x._k==='end'?'expires on '+aboD(x.period_end||x.trial_end):x._k==='off'?'ended':'next payment '+aboD(x.period_end);
+ const row=x=>`<div class="abrow"><div class="abm"><b>${esc(x.name||'–')}</b><small>${esc(x.email||'')}</small></div><span class="abst ${ABK[x._k][1]}">${ABK[x._k][0]}</span><div class="abi"><span>${ABP[x.plan]||esc(x.plan||'')}${x.provider&&x.provider!=='stripe'?' · '+(x.provider==='apple'?'App Store':'Play Store'):''}</span><span>${when(x)}</span><span>since ${aboD(x.created_at)}${x.last_day?' · last active '+aboD(x.last_day):''}</span></div><div class="aba">${x.code?`<button class="abcp" data-abcp="${esc(x.code)}">${esc(x.code)}</button>`:''}${x.email&&x.provider==='stripe'?`<a href="https://dashboard.stripe.com/search?query=${encodeURIComponent(x.email)}" target="_blank" rel="noopener">In Stripe</a>`:''}</div></div>`;
+ w.innerHTML=top+`<div class="abf">${F.map(f=>`<button class="${ABO.f===f[0]?'on':''}" data-abf="${f[0]}">${f[1]} <i>${f[2]}</i></button>`).join('')}</div><input class="abq" data-abq placeholder="Search name, e-mail or code" value="${esc(ABO.q)}">`+(L.length?`<div class="abl">${L.map(row).join('')}</div>`:`<p class="adnote">${R.length?'No matches.':'No subscriptions yet – they appear here as soon as someone signs up.'}</p>`)+`<p class="adnote">Amounts estimated at list price (without discounts and fees). Exact figures and payouts in Stripe. <button class="linkb" data-abr>Refresh</button></p>`}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-abf]');if(f){ABO.f=f.dataset.abf;aboRender();return}if(e.target.closest('[data-abr]')){ABO.d=null;aboLoad();return}const c=e.target.closest('[data-abcp]');if(c){try{navigator.clipboard.writeText(c.dataset.abcp);oxToast('Code copied','Subscriptions')}catch(x){}}});
+document.addEventListener('input',e=>{const q=e.target.closest('[data-abq]');if(!q)return;ABO.q=q.value;const p=q.selectionStart;aboRender();const n=document.querySelector('[data-abq]');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}});
+(function(){if(typeof adRender!=='function')return;const r=adRender;adRender=function(){const v=r.apply(this,arguments);try{aboEnsure()}catch(e){}return v}})();
 
 /* ==== Menü: Schnellzugriff als Kacheln (Variante A, 11.12.) ==== */
 const MQ={
