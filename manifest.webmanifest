@@ -1,7 +1,7 @@
 {
- "name": "Oxivo – Ausdauertests",
+ "name": "Oxivo",
  "short_name": "Oxivo",
- "description": "Ausdauertests lernen, üben und durchführen: Åstrand, PWC, Conconi, Cooper, UKK, 6-Minuten-Gehtest und Laktat – mit Lernkarten, Battles, Bericht und Trainingsplan.",
+ "description": "Oxivo – Leistungstests lernen, üben und durchführen: Åstrand, PWC, Conconi, Cooper, UKK, 6-Minuten-Gehtest und Laktat – mit Lernkarten, Battles, Bericht und Trainingsplan.",
  "lang": "de-CH",
  "start_url": "/",
  "scope": "/",
