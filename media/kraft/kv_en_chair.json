@@ -1,44 +1,44 @@
 {
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.08,
    "name": "Intro"
   },
   {
-   "t": 10.16,
+   "t": 10.0,
    "name": "Equipment"
   },
   {
-   "t": 17.28,
+   "t": 17.12,
    "name": "Position"
   },
   {
-   "t": 23.36,
+   "t": 22.96,
    "name": "Procedure"
   },
   {
-   "t": 42.0,
+   "t": 41.84,
    "name": "Mistakes"
   },
   {
-   "t": 50.4,
+   "t": 50.48,
    "name": "Evaluation"
   },
   {
-   "t": 61.84,
+   "t": 62.08,
    "name": "Cut-off"
   },
   {
-   "t": 69.35,
+   "t": 69.28,
    "name": "Question"
   },
   {
-   "t": 90.77,
+   "t": 90.6,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 79.43,
+  "t": 79.76,
   "q": "Your question: A 70-year-old man stands up eleven times and is more than halfway up at the stop. Twice he pushed off his knees with his hands. What applies?",
   "a": [
    "11",

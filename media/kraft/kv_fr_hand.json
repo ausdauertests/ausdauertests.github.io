@@ -1,35 +1,35 @@
 {
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.08,
    "name": "Introduction"
   },
   {
-   "t": 10.88,
+   "t": 10.8,
    "name": "Matériel"
   },
   {
-   "t": 20.32,
+   "t": 20.04,
    "name": "Position"
   },
   {
-   "t": 31.76,
+   "t": 31.52,
    "name": "Déroulement"
   },
   {
-   "t": 46.08,
+   "t": 45.84,
    "name": "Erreurs"
   },
   {
-   "t": 57.64,
+   "t": 57.12,
    "name": "Évaluation"
   },
   {
-   "t": 71.44,
+   "t": 70.92,
    "name": "Seuil"
   },
   {
-   "t": 81.38,
+   "t": 81.04,
    "name": "Question"
   },
   {
@@ -38,7 +38,7 @@
   }
  ],
  "quiz": {
-  "t": 90.02,
+  "t": 90.0,
   "q": "Ta question : une femme de 75 ans serre 15, 17 et 16 kilos à droite et 14, 15 et 15 à gauche. Qu’en conclus-tu ?",
   "a": [
    "Signe de sarcopénie",

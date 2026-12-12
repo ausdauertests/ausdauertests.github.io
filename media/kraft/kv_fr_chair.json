@@ -1,44 +1,44 @@
 {
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.08,
    "name": "Introduction"
   },
   {
-   "t": 8.88,
+   "t": 8.48,
    "name": "Matériel"
   },
   {
-   "t": 15.6,
+   "t": 15.08,
    "name": "Position"
   },
   {
-   "t": 21.2,
+   "t": 20.96,
    "name": "Déroulement"
   },
   {
-   "t": 39.44,
+   "t": 39.0,
    "name": "Erreurs"
   },
   {
-   "t": 46.92,
+   "t": 46.24,
    "name": "Évaluation"
   },
   {
-   "t": 57.76,
+   "t": 56.92,
    "name": "Seuil"
   },
   {
-   "t": 65.11,
+   "t": 64.12,
    "name": "Question"
   },
   {
-   "t": 83.79,
+   "t": 83.36,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 73.75,
+  "t": 73.04,
   "q": "Ta question : un homme de 70 ans se lève onze fois et est à plus de mi-hauteur au stop. Deux fois, il s’est poussé avec les mains sur les genoux. Qu’est-ce qui vaut ?",
   "a": [
    "11",

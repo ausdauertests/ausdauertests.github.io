@@ -1,7 +1,7 @@
 {
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.08,
    "name": "Intro"
   },
   {
@@ -9,36 +9,36 @@
    "name": "Equipment"
   },
   {
-   "t": 17.12,
+   "t": 17.28,
    "name": "Warm-up"
   },
   {
-   "t": 27.76,
+   "t": 28.32,
    "name": "Test set"
   },
   {
-   "t": 45.04,
+   "t": 45.92,
    "name": "Calculation"
   },
   {
-   "t": 64.48,
+   "t": 66.56,
    "name": "Limits"
   },
   {
-   "t": 75.85,
+   "t": 78.0,
    "name": "Question"
   },
   {
-   "t": 93.37,
+   "t": 99.08,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 82.49,
-  "q": "Your question: A client manages eight reps with 80 kilos. What does Brzycki give, roughly?",
+  "t": 83.52,
+  "q": "Your question: A client manages seven reps with 80 kilos. What does Brzycki give?",
   "a": [
    "≈ 88 kg",
-   "≈ 99 kg",
+   "≈ 96 kg",
    "≈ 107 kg"
   ],
   "ok": 1

@@ -5,37 +5,37 @@
    "name": "Intro"
   },
   {
-   "t": 8.8,
+   "t": 8.72,
    "name": "Equipment"
   },
   {
-   "t": 18.96,
+   "t": 18.72,
    "name": "Procedure"
   },
   {
-   "t": 34.4,
+   "t": 34.0,
    "name": "Calculation"
   },
   {
-   "t": 46.96,
+   "t": 46.24,
    "name": "Mistakes"
   },
   {
-   "t": 56.32,
+   "t": 55.2,
    "name": "Evaluation"
   },
   {
-   "t": 65.55,
+   "t": 64.16,
    "name": "Question"
   },
   {
-   "t": 83.47,
+   "t": 82.36,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 71.59,
-  "q": "Your question: The flight time is 0.4 seconds. Roughly how high is the jump?",
+  "t": 71.68,
+  "q": "Your question: The flight time is 0.4 seconds. Roughly how high is the jump? Use g equals 10.",
   "a": [
    "≈ 20 cm",
    "≈ 30 cm",

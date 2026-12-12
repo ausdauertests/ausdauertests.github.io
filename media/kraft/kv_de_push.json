@@ -5,37 +5,37 @@
    "name": "Einstieg"
   },
   {
-   "t": 6.96,
+   "t": 7.04,
    "name": "Variante"
   },
   {
-   "t": 15.68,
+   "t": 15.76,
    "name": "Ablauf"
   },
   {
-   "t": 28.72,
+   "t": 28.88,
    "name": "Abbruch"
   },
   {
-   "t": 35.12,
+   "t": 35.28,
    "name": "Auswertung"
   },
   {
-   "t": 46.07,
+   "t": 45.96,
    "name": "Frage"
   },
   {
-   "t": 67.53,
+   "t": 68.04,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 55.03,
-  "q": "Deine Frage: Ein Mann, 25 Jahre, macht 26 Liegestütze, die letzten drei aber nur noch halb tief. Was trägst du ein?",
+  "t": 54.96,
+  "q": "Deine Frage: Ein Mann, 25 Jahre, macht 26 Liegestütze, die letzten zwei aber nur noch halb tief. Was trägst du ein?",
   "a": [
    "26, gut",
-   "23, gut",
-   "23, unter der Norm"
+   "24, gut",
+   "24, unter der Norm"
   ],
   "ok": 1
  }

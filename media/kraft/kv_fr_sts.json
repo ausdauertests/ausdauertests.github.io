@@ -5,36 +5,36 @@
    "name": "Introduction"
   },
   {
-   "t": 7.87,
+   "t": 8.08,
    "name": "Matériel"
   },
   {
-   "t": 13.52,
+   "t": 14.16,
    "name": "Déroulement"
   },
   {
-   "t": 31.44,
+   "t": 32.2,
    "name": "Erreurs"
   },
   {
-   "t": 37.76,
+   "t": 38.64,
    "name": "Évaluation"
   },
   {
-   "t": 53.36,
+   "t": 54.24,
    "name": "Seuil"
   },
   {
-   "t": 62.95,
+   "t": 63.64,
    "name": "Question"
   },
   {
-   "t": 82.21,
+   "t": 83.48,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 68.31,
+  "t": 69.2,
   "q": "Ta question : une femme de 74 ans met 13,1 secondes. Comment l’interprètes-tu ?",
   "a": [
    "Rien d’anormal",

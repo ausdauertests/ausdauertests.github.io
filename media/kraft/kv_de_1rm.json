@@ -1,40 +1,40 @@
 {
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.08,
    "name": "Einstieg"
   },
   {
-   "t": 10.16,
+   "t": 10.08,
    "name": "Sicherheit"
   },
   {
-   "t": 20.56,
+   "t": 20.12,
    "name": "Aufwärmen"
   },
   {
-   "t": 34.96,
+   "t": 33.96,
    "name": "Steigern"
   },
   {
-   "t": 49.44,
+   "t": 48.36,
    "name": "Fehler"
   },
   {
-   "t": 59.76,
+   "t": 58.44,
    "name": "Auswertung"
   },
   {
-   "t": 71.07,
+   "t": 69.88,
    "name": "Frage"
   },
   {
-   "t": 93.89,
+   "t": 92.08,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 82.11,
+  "t": 80.84,
   "q": "Deine Frage: Ein Kunde mit 80 Kilo Körpergewicht hat in der Kniebeuge ein 1RM von 120 Kilo. Du planst mit 75 Prozent. Welche Werte stimmen?",
   "a": [
    "1,5 × KG · 90 kg",

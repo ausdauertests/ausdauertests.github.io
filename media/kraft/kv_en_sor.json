@@ -1,15 +1,15 @@
 {
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.08,
    "name": "Intro"
   },
   {
-   "t": 7.2,
+   "t": 7.04,
    "name": "Equipment"
   },
   {
-   "t": 15.04,
+   "t": 14.8,
    "name": "Position"
   },
   {
@@ -21,20 +21,20 @@
    "name": "Evaluation"
   },
   {
-   "t": 52.72,
+   "t": 52.64,
    "name": "Safety"
   },
   {
-   "t": 59.15,
+   "t": 59.28,
    "name": "Question"
   },
   {
-   "t": 78.73,
+   "t": 78.2,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 64.55,
+  "t": 64.16,
   "q": "Your question: A woman holds for 160 seconds. How do you rate that?",
   "a": [
    "Increased risk",

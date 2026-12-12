@@ -1,19 +1,19 @@
 {
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.08,
    "name": "Intro"
   },
   {
-   "t": 7.2,
+   "t": 7.04,
    "name": "Variant"
   },
   {
-   "t": 16.0,
+   "t": 15.56,
    "name": "Procedure"
   },
   {
-   "t": 27.68,
+   "t": 27.52,
    "name": "Stopping"
   },
   {
@@ -21,21 +21,21 @@
    "name": "Evaluation"
   },
   {
-   "t": 43.59,
+   "t": 43.92,
    "name": "Question"
   },
   {
-   "t": 64.53,
+   "t": 65.64,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 51.87,
-  "q": "Your question: A man, 25, does 26 push-ups, but the last three only go halfway down. What do you record?",
+  "t": 51.68,
+  "q": "Your question: A man, 25, does 26 push-ups, but the last two only go halfway down. What do you record?",
   "a": [
    "26, good",
-   "23, good",
-   "23, below norm"
+   "24, good",
+   "24, below norm"
   ],
   "ok": 1
  }

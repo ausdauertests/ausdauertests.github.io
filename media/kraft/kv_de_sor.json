@@ -1,40 +1,40 @@
 {
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.08,
    "name": "Einstieg"
   },
   {
-   "t": 7.08,
+   "t": 7.52,
    "name": "Material"
   },
   {
-   "t": 15.28,
+   "t": 16.0,
    "name": "Position"
   },
   {
-   "t": 24.48,
+   "t": 25.16,
    "name": "Ablauf"
   },
   {
-   "t": 37.44,
+   "t": 38.4,
    "name": "Auswertung"
   },
   {
-   "t": 51.92,
+   "t": 53.12,
    "name": "Sicherheit"
   },
   {
-   "t": 59.43,
+   "t": 60.8,
    "name": "Frage"
   },
   {
-   "t": 77.53,
+   "t": 79.08,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 64.47,
+  "t": 66.04,
   "q": "Deine Frage: Eine Frau hält 160 Sekunden. Wie ordnest du das ein?",
   "a": [
    "Erhöhtes Risiko",

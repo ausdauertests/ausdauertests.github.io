@@ -1,36 +1,36 @@
 {
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.08,
    "name": "Einstieg"
   },
   {
-   "t": 8.72,
+   "t": 8.4,
    "name": "Vorgabe"
   },
   {
-   "t": 20.64,
+   "t": 20.36,
    "name": "Ablauf"
   },
   {
-   "t": 30.12,
+   "t": 29.88,
    "name": "Auswertung"
   },
   {
-   "t": 37.68,
+   "t": 37.44,
    "name": "Hinweis"
   },
   {
-   "t": 49.03,
+   "t": 48.56,
    "name": "Frage"
   },
   {
-   "t": 70.09,
+   "t": 68.6,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 56.95,
+  "t": 55.92,
   "q": "Deine Frage: Eine 40-jährige Kundin ohne Testbatterie will ihre Bauchmuskeln für die Gesundheit testen. Was empfiehlst du?",
   "a": [
    "Voller Sit-up, 60 s",

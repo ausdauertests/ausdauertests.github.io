@@ -5,36 +5,36 @@
    "name": "Introduction"
   },
   {
-   "t": 8.76,
+   "t": 8.84,
    "name": "Exigences"
   },
   {
-   "t": 19.8,
+   "t": 20.04,
    "name": "Déroulement"
   },
   {
-   "t": 28.8,
+   "t": 29.04,
    "name": "Évaluation"
   },
   {
-   "t": 36.24,
+   "t": 36.56,
    "name": "Remarque"
   },
   {
-   "t": 47.31,
+   "t": 47.76,
    "name": "Question"
   },
   {
-   "t": 67.65,
+   "t": 67.72,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 54.11,
+  "t": 54.48,
   "q": "Ta question : une cliente de 40 ans sans batterie de tests veut évaluer ses abdominaux pour la santé. Que lui conseilles-tu ?",
   "a": [
-   "Sit-up complet, 60 s",
-   "Curl-up cadencé",
+   "Redressement complet, 60 s",
+   "Curl-up rythmé",
    "Norme de la police"
   ],
   "ok": 1

@@ -1,11 +1,11 @@
 {
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.08,
    "name": "Intro"
   },
   {
-   "t": 9.68,
+   "t": 9.52,
    "name": "Equipment"
   },
   {
@@ -13,28 +13,28 @@
    "name": "Procedure"
   },
   {
-   "t": 34.88,
+   "t": 34.8,
    "name": "Mistakes"
   },
   {
-   "t": 41.92,
+   "t": 41.76,
    "name": "Evaluation"
   },
   {
-   "t": 58.4,
+   "t": 58.32,
    "name": "Cut-off"
   },
   {
-   "t": 67.87,
+   "t": 67.84,
    "name": "Question"
   },
   {
-   "t": 88.83,
+   "t": 88.36,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 74.11,
+  "t": 73.68,
   "q": "Your question: A 74-year-old woman needs 13.1 seconds. How do you rate that?",
   "a": [
    "Unremarkable",

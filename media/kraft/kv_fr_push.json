@@ -1,7 +1,7 @@
 {
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.08,
    "name": "Introduction"
   },
   {
@@ -9,33 +9,33 @@
    "name": "Variante"
   },
   {
-   "t": 15.36,
+   "t": 15.2,
    "name": "Déroulement"
   },
   {
-   "t": 27.76,
+   "t": 27.2,
    "name": "Arrêt"
   },
   {
-   "t": 34.56,
+   "t": 33.72,
    "name": "Évaluation"
   },
   {
-   "t": 42.99,
+   "t": 41.68,
    "name": "Question"
   },
   {
-   "t": 60.75,
+   "t": 61.0,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 49.11,
-  "q": "Ta question : un homme de 25 ans fait 26 pompes, mais les trois dernières ne descendent qu’à mi-chemin. Que notes-tu ?",
+  "t": 47.84,
+  "q": "Ta question : un homme de 25 ans fait 26 pompes, mais les deux dernières ne descendent qu’à mi-chemin. Que notes-tu ?",
   "a": [
    "26, bien",
-   "23, bien",
-   "23, sous la norme"
+   "24, bien",
+   "24, sous la norme"
   ],
   "ok": 1
  }

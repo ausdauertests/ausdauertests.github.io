@@ -1,36 +1,36 @@
 {
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.08,
    "name": "Einstieg"
   },
   {
-   "t": 7.04,
+   "t": 7.28,
    "name": "Die Tests"
   },
   {
-   "t": 23.04,
+   "t": 23.44,
    "name": "Ablauf"
   },
   {
-   "t": 30.0,
+   "t": 30.64,
    "name": "Verhältnisse"
   },
   {
-   "t": 44.0,
+   "t": 44.88,
    "name": "Beispiel"
   },
   {
-   "t": 55.51,
+   "t": 56.32,
    "name": "Frage"
   },
   {
-   "t": 79.17,
+   "t": 79.88,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 65.27,
+  "t": 65.92,
   "q": "Deine Frage: Flexion 130, Extension 120, Seitstütz rechts 80 und links 78 Sekunden. Was fällt auf?",
   "a": [
    "Seiten ungleich",

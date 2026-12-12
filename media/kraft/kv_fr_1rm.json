@@ -1,40 +1,40 @@
 {
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.08,
    "name": "Introduction"
   },
   {
-   "t": 10.32,
+   "t": 10.68,
    "name": "Sécurité"
   },
   {
-   "t": 21.2,
+   "t": 21.92,
    "name": "Échauffement"
   },
   {
-   "t": 34.08,
+   "t": 34.72,
    "name": "Progression"
   },
   {
-   "t": 47.6,
+   "t": 48.36,
    "name": "Erreurs"
   },
   {
-   "t": 56.56,
+   "t": 57.36,
    "name": "Évaluation"
   },
   {
-   "t": 67.41,
+   "t": 67.92,
    "name": "Question"
   },
   {
-   "t": 87.03,
+   "t": 87.2,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 75.25,
+  "t": 75.84,
   "q": "Ta question : un client de 80 kilos a un 1RM de 120 kilos au squat. Tu prévois 75 pour cent. Quelles valeurs sont justes ?",
   "a": [
    "1,5 × PC · 90 kg",

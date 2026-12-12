@@ -5,36 +5,36 @@
    "name": "Intro"
   },
   {
-   "t": 10.56,
+   "t": 10.32,
    "name": "Safety"
   },
   {
-   "t": 21.68,
+   "t": 21.2,
    "name": "Warm-up"
   },
   {
-   "t": 34.32,
+   "t": 34.16,
    "name": "Increase"
   },
   {
-   "t": 48.16,
+   "t": 47.92,
    "name": "Mistakes"
   },
   {
-   "t": 58.08,
+   "t": 57.6,
    "name": "Evaluation"
   },
   {
-   "t": 68.75,
+   "t": 68.0,
    "name": "Question"
   },
   {
-   "t": 90.99,
+   "t": 89.64,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 79.15,
+  "t": 77.84,
   "q": "Your question: A client weighing 80 kilos has a squat 1RM of 120 kilos. You plan at 75 percent. Which values are right?",
   "a": [
    "1.5 × BW · 90 kg",

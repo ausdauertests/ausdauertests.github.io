@@ -1,40 +1,40 @@
 {
  "chapters": [
   {
-   "t": 0.0,
+   "t": 0.08,
    "name": "Einstieg"
   },
   {
-   "t": 9.48,
+   "t": 9.28,
    "name": "Material"
   },
   {
-   "t": 16.4,
+   "t": 16.24,
    "name": "Ablauf"
   },
   {
-   "t": 34.72,
+   "t": 34.16,
    "name": "Fehler"
   },
   {
-   "t": 41.52,
+   "t": 40.88,
    "name": "Auswertung"
   },
   {
-   "t": 58.12,
+   "t": 57.44,
    "name": "Grenzwert"
   },
   {
-   "t": 67.87,
+   "t": 67.36,
    "name": "Frage"
   },
   {
-   "t": 89.53,
+   "t": 88.88,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 74.27,
+  "t": 73.76,
   "q": "Deine Frage: Eine 74-jährige Frau braucht 13,1 Sekunden. Wie ordnest du das ein?",
   "a": [
    "Unauffällig",
