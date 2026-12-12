@@ -989,6 +989,16 @@ html.oxfree .frbar button{min-height:44px;width:100%;padding:10px 18px;border-ra
 .abopro li{position:relative;padding-left:26px;font-size:14px;line-height:1.35;color:#3a3a3a}
 .abopro li::before{content:"";position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:#1f8a4c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat}
 .abopro b{color:#141414}
+.lvph{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#eef6f0;border:1px solid #cfe5d6;text-align:left}
+.lvph.lvcd{background:#eef3fb;border-color:#cddbf0}
+.lvpht{flex:1 1 240px;min-width:0}
+.lvpht small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1f7a45}
+.lvcd .lvpht small{color:#2a5ea8}
+.lvpht p{margin:3px 0 0;font-size:14px;line-height:1.4;color:#222}
+.lvphb{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:11px;border:0;background:#141414;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.lvphb.run{background:#1f7a45}.lvcd .lvphb.run{background:#2a5ea8}
+.lvphb.done{background:#e3e3df;color:#333}
+@media(max-width:520px){.lvphb{width:100%;justify-content:center}}
 /* Menü: Schnellzugriff-Kacheln, kompaktere Listen */
 .chbadge[hidden]{display:none!important}
 .md-q{margin:0 0 4px}
@@ -3390,6 +3400,8 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  <div class="lkhero">${lkRing(pa,'bearbeitet')}<div><b>${M} von ${N} Karten sicher</b><small>${A?pm+' % deiner Antworten richtig':'Noch keine Karte beantwortet'}</small><div class="btns"><button class="main" data-ckt="">Gemischte Runde</button></div></div></div>
  <h4 class="lkh">Themen</h4>${SCIF.map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} Karten · ${m} sicher${a?'':' · neu'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
  <button class="lklink" data-sci>Zu den Lernvideos ›</button> <button class="lklink" data-gatex>Übung: Risiko-Check ›</button></div>`}
+
+
 
 
 
@@ -6049,7 +6061,7 @@ function msList(msg,keepFocus){const o=$('msout');if(!o)return;const L=msAll(),q
 msList();
 {const lb=$('lsbox');if(lb)lb.addEventListener('toggle',()=>{if(lb.open)lsShow()})}
 /* ================= Testdurchführung mit echter Person ================= */
-const LV={id:null,k:null,step:0,t:0,run:false,last:0,raf:0,beeped:{},stage:-1,laps:0,abort:'',snd:true,m:null};
+const LV={id:null,k:null,step:0,t:0,run:false,last:0,raf:0,beeped:{},stage:-1,laps:0,abort:'',snd:true,m:null};window.oxLV=()=>LV;window.oxLvR=()=>lvRender();
 const LVC={
  astrand:{kind:'min',sec:60,rows:7,cols:[['hf','HF','/min'],['bo','Borg','6–20']],hint:'Pro Minute in den letzten 15 s HF ablesen. Borg am Ende von Minute 3 und 6. Minute 7 nur, wenn Minute 5 und 6 mehr als 5 Schläge auseinander liegen. Am Schluss Cool-down: 3–5 min ohne Last locker weiterfahren.',lab:i=>'Minute '+(i+1)},
  pwc:{kind:'stage',sec:180,rows:6,cols:[['w','Watt','W'],['hf','HF Stufenende','/min'],['bo','Borg','6–20']],hint:'Stufen à 3 min. HF in den letzten 15 s jeder Stufe ablesen, dann Borg. Stopp, sobald die Ziel-HF am Stufenende erreicht ist. Am Schluss Cool-down: 3–5 min locker weiterfahren.',lab:i=>'Stufe '+(i+1)},
@@ -6145,11 +6157,28 @@ function lvSetup(){const id=LV.id,c=LVC[id],P=LV.P||{};LV.ort=P.ort||lvTab('ort'
   if(id==='pwc'){const s=+LV.pw0||50,d=+LV.pwd||25;LV.rows.forEach((r,i)=>r.w=String(s+i*d))}}}
 function lvStageEnds(){const id=LV.id,c=LVC[id];if(id==='conconi'&&LV.ort==='bahn'){let t=0;return LV.rows.map(r=>{const v=lvNum(r.v)||12;t+=720/v;return t})}return LV.rows.map((_,i)=>(i+1)*c.sec)}
 function lvTarget(){if(LV.id!=='pwc')return null;const v=(LV.P||{}).var||lvTab('var')||'170',age=lvNum((LV.P||{}).age);if(v==='75')return Number.isFinite(age)?Math.round(.75*(208-.7*age)):null;return +v}
-function lvP3(){lvSetup();const id=LV.id,c=LVC[id],k=LV.k;let pre='';
- if(id==='astrand')pre=`<div class="grid lvgrid"><label>Last (Watt)<input id="lv-aw" type="number" inputmode="numeric" value="${lvE(LV.aw||'')}" placeholder="z. B. 100"></label><p class="note">${(LV.P||{}).sex==='w'?'Frau: 50 W (untrainiert) bzw. 75 W (trainiert).':(LV.P||{}).sex==='m'?'Mann: 50 W (untrainiert) bzw. 100 W (trainiert).':'Männer 50 W (untrainiert) bzw. 100 W, Frauen 50 W bzw. 75 W.'} Ziel: Steady-State-HF 125–170 /min. Kadenz 50 U/min.</p></div>`;
- if(id==='pwc'){const tg=lvTarget();pre=`<p class="lvtarget">Ziel-HF <b>${tg||'–'} /min</b> · Kadenz 60 U/min</p><details class="lvmore"><summary>Einstellungen · Start ${LV.pw0||50} W, +${LV.pwd||25} W</summary><div class="grid lvgrid"><label>Start (W)<input id="lv-pw0" type="number" value="${LV.pw0||50}"></label><label>Erhöhung (W)<input id="lv-pwd" type="number" value="${LV.pwd||25}"></label></div></details>`}
- if(id==='conconi')pre=`<details class="lvmore"><summary>Einstellungen · Start ${LV.cv0||(LV.ort==='bahn'?12:8)} km/h</summary><div class="grid lvgrid"><label>Starttempo (km/h)<input id="lv-cv0" type="number" step="0.5" value="${LV.cv0||(LV.ort==='bahn'?12:8)}"></label></div></details>`;
- if(id==='laktat')pre=`<details class="lvmore"><summary>Einstellungen · Start ${LV.lx0||(LV.unit==='W'?100:8)} ${LV.unit}, +${LV.lxd||(LV.unit==='W'?50:2)} ${LV.unit}</summary><div class="grid lvgrid"><label>Start (${LV.unit})<input id="lv-lx0" type="number" step="any" value="${LV.lx0||(LV.unit==='W'?100:8)}"></label><label>Erhöhung (${LV.unit})<input id="lv-lxd" type="number" step="any" value="${LV.lxd||(LV.unit==='W'?50:2)}"></label></div></details>`;
+/* Warm-up / Cool-down als eigene Phase (12.12.) */
+const LVPH={astrand:[[180,'2–3 min ohne Last einfahren, Kadenz 50 U/min üben.'],[300,'3–5 min ohne oder mit sehr geringer Last locker weiterfahren. HF nach 1 und 3 min notieren. Erst absteigen, wenn es der Person gut geht.']],
+ pwc:[[180,'2–3 min ohne Last einfahren, Kadenz 60 U/min konstant halten.'],[300,'3–5 min ohne oder mit sehr geringer Last locker weiterfahren. HF nach 1 und 3 min notieren. Erst absteigen, wenn es der Person gut geht.']],
+ conconi:[[600,'10–15 min locker einlaufen bzw. einfahren, zum Schluss 2–3 kurze Steigerungen.'],[600,'10 min locker auslaufen bzw. ausfahren. Nicht abrupt stehen bleiben oder hinlegen – Kreislauf beobachten.']],
+ cooper:[[600,'10–15 min locker einlaufen, zum Schluss 2–3 kurze Steigerungen.'],[600,'10 min locker auslaufen oder gehen. Nicht abrupt stehen bleiben – Kreislauf beobachten.']],
+ laktat:[[300,'3–5 min locker auf Startniveau einlaufen bzw. einfahren.'],[600,'Laktat nach 1 und 3 min (optional), danach 10 min locker auslaufen bzw. ausfahren. Kreislauf beobachten.']],
+ ukk:[[420,'5–10 min locker gehen, Puls ruhig ansteigen lassen.'],[300,'5 min locker weitergehen. Danach Befinden erfragen.']],
+ gehtest:[[600,'Kein Aufwärmen: mindestens 10 min ruhig sitzen, dann starten.','Ruhephase'],[180,'Sofort hinsetzen lassen. HF, SpO₂ und Borg erfassen. Bei Beschwerden beobachten, bis sich die Werte normalisieren.','Erholung']]};
+function lvPh(i){const d=(LVPH[LV.id]||[])[i];if(!d)return '';const key=LV.id+i,on=LV.ph&&LV.ph.k===key,lb=d[2]||(i?'Cool-down':'Warm-up');
+ return `<div class="lvph${i?' lvcd':''}" id="lvph${i}"><div class="lvpht"><small>${i?'Nach dem Test':'Vor dem Start'} · ${lb}</small><p>${d[1]}</p></div><button type="button" class="lvphb" data-lvph="${i}">${on?'':'<i class="ic ic-timer"></i>'+lb+' '+durMS(d[0])+' starten'}</button></div>`}
+function durMS(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+let LVPT=0;function lvPhTick(){clearInterval(LVPT);LVPT=setInterval(()=>{if(!LV.ph){clearInterval(LVPT);return}const b=document.querySelector(`[data-lvph="${LV.ph.i}"]`);const left=(LV.ph.end-Date.now())/1000;
+ if(left<=0){if(b){b.innerHTML='<i class="ic ic-check"></i>'+(LV.ph.lb)+' fertig';b.classList.add('done')}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}try{if(typeof beep==='function')beep(880,.25)}catch(e){}LV.ph=null;clearInterval(LVPT);return}
+ if(b){b.classList.add('run');b.innerHTML='<i class="ic ic-timer"></i>'+LV.ph.lb+' · noch '+durMS(left)}},250)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lvph]');if(!b)return;const i=+b.dataset.lvph,d=(LVPH[LV.id]||[])[i];if(!d)return;
+ if(LV.ph&&LV.ph.i===i){LV.ph=null;clearInterval(LVPT);b.classList.remove('run');b.innerHTML='<i class="ic ic-timer"></i>'+(d[2]||(i?'Cool-down':'Warm-up'))+' '+durMS(d[0])+' starten';return}
+ LV.ph={i,k:LV.id+i,end:Date.now()+d[0]*1000,lb:d[2]||(i?'Cool-down':'Warm-up')};lvPhTick()});
+function lvP3(){lvSetup();const id=LV.id,c=LVC[id],k=LV.k;let pre=lvPh(0);
+ if(id==='astrand')pre+=`<div class="grid lvgrid"><label>Last (Watt)<input id="lv-aw" type="number" inputmode="numeric" value="${lvE(LV.aw||'')}" placeholder="z. B. 100"></label><p class="note">${(LV.P||{}).sex==='w'?'Frau: 50 W (untrainiert) bzw. 75 W (trainiert).':(LV.P||{}).sex==='m'?'Mann: 50 W (untrainiert) bzw. 100 W (trainiert).':'Männer 50 W (untrainiert) bzw. 100 W, Frauen 50 W bzw. 75 W.'} Ziel: Steady-State-HF 125–170 /min. Kadenz 50 U/min.</p></div>`;
+ if(id==='pwc'){const tg=lvTarget();pre+=`<p class="lvtarget">Ziel-HF <b>${tg||'–'} /min</b> · Kadenz 60 U/min</p><details class="lvmore"><summary>Einstellungen · Start ${LV.pw0||50} W, +${LV.pwd||25} W</summary><div class="grid lvgrid"><label>Start (W)<input id="lv-pw0" type="number" value="${LV.pw0||50}"></label><label>Erhöhung (W)<input id="lv-pwd" type="number" value="${LV.pwd||25}"></label></div></details>`}
+ if(id==='conconi')pre+=`<details class="lvmore"><summary>Einstellungen · Start ${LV.cv0||(LV.ort==='bahn'?12:8)} km/h</summary><div class="grid lvgrid"><label>Starttempo (km/h)<input id="lv-cv0" type="number" step="0.5" value="${LV.cv0||(LV.ort==='bahn'?12:8)}"></label></div></details>`;
+ if(id==='laktat')pre+=`<details class="lvmore"><summary>Einstellungen · Start ${LV.lx0||(LV.unit==='W'?100:8)} ${LV.unit}, +${LV.lxd||(LV.unit==='W'?50:2)} ${LV.unit}</summary><div class="grid lvgrid"><label>Start (${LV.unit})<input id="lv-lx0" type="number" step="any" value="${LV.lx0||(LV.unit==='W'?100:8)}"></label><label>Erhöhung (${LV.unit})<input id="lv-lxd" type="number" step="any" value="${LV.lxd||(LV.unit==='W'?50:2)}"></label></div></details>`;
  const grid=c.rows?`<div class="scr"><table class="lvtab"><thead><tr><th></th>${c.cols.map(([,h,u])=>`<th>${id==='laktat'&&h==='Last'?LV.unit:h}${u&&u!==h&&!(id==='laktat'&&h==='Last')?` <small>${u}</small>`:''}</th>`).join('')}</tr></thead><tbody>${LV.rows.map((r,i)=>`<tr id="lv-r${i}"><th>${c.lab(i)}<small id="lv-rt${i}"></small></th>${c.cols.map(([n])=>`<td><input data-lr="${i}" data-lc="${n}" type="number" inputmode="decimal" step="any" value="${lvE(r[n]||'')}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
  const ub=id==='ukk'&&LV.ort==='band';const walk=ub?`<div class="lvwalk"><button class="main lvlap" data-lvukk="1">2,00 km erreicht – Stopp</button><div><b>Laufband</b><small>Steigung 0–1 % · Tempo frei</small></div></div><p class="lvsay" id="lv-say">«Gehen Sie 2 km so schnell wie möglich – Tempo selbst einstellen, nicht rennen, Haltegriffe nicht benutzen.» Los!</p>`:id==='ukk'||id==='cooper'?`<div class="lvwalk"><button class="main lvlap" data-lvlap="1">Runde +1</button><div><b id="lv-laps">${LV.laps}</b><small>Runden · <span id="lv-dist">${LV.laps*400}</span> m${id==='ukk'?' von 2000 m':''}</small></div><button data-lvlap="-1">−1</button></div><p class="lvsay" id="lv-say">${id==='ukk'?'«Gehen Sie 2 km so schnell wie möglich in gleichmässigem Tempo – nicht rennen.» Los!':'«Laufen Sie 12 Minuten so weit wie möglich. Teilen Sie das Tempo gut ein.» Los!'}</p>`:id==='gehtest'?`<div class="lvwalk"><button class="main lvlap" data-lvlap="1">Runde +1</button><div><b id="lv-laps">${LV.laps}</b><small>Runden · <span id="lv-dist">${LV.laps*60}</span> m</small></div><button data-lvlap="-1">−1</button></div><p class="lvsay" id="lv-say">«Gehen Sie 6 Minuten so weit wie möglich hin und her – nicht rennen.» Los!</p>`:'';
  return `<div class="lv3${grid?'':' ng'}"><div class="lv3a">${c.hint?`<details class="lvmore lvhintd"><summary>Ablauf</summary><p class="read lvhint">${c.hint}</p></details>`:''}${pre}
@@ -6221,7 +6250,8 @@ function lvP4(){lvApply();const k=LV.k,P=LV.P||{};const c=msCap(k);
  else{Object.assign(LV.m,c,{n:lvNotes(),R:LV.R||LV.m.R||null});msSave(LV.m,false)}
  const S=LV.m.snap;
  const pv=msPrev(LV.m),cr=pv?msCmpRows(pv,LV.m)[0]:null,tr=aTrend(LV.m),rt=retestOf(LV.m);
- return `<div class="lvres"><div class="lrh"><small>Ergebnis · ${lvE(S.title)}</small><span>${lvE(P.p||'')} · ${msDate(LV.m.d)}</span></div><div class="lrb"><b${catCol(S)?` style="color:${catCol(S)}"`:''}>${lvE(S.big)}</b>${S.cat?`<span class="lrf" style="border-color:${aTxt(S)};color:${aTxt(S)}">${lvE(S.cat)}</span>`:''}</div>${aPlain(LV.m)?`<p class="lrpl">${lvE(aPlain(LV.m))}</p>`:''}${S.rows.length?`<table class="lrt">${S.rows.map(([a,b])=>`<tr><td>${lvE(a)}</td><td>${lvE(b)}</td></tr>`).join('')}</table>`:''}
+ if(LV.ph)setTimeout(lvPhTick,0);
+ return `${lvPh(1)}<div class="lvres"><div class="lrh"><small>Ergebnis · ${lvE(S.title)}</small><span>${lvE(P.p||'')} · ${msDate(LV.m.d)}</span></div><div class="lrb"><b${catCol(S)?` style="color:${catCol(S)}"`:''}>${lvE(S.big)}</b>${S.cat?`<span class="lrf" style="border-color:${aTxt(S)};color:${aTxt(S)}">${lvE(S.cat)}</span>`:''}</div>${aPlain(LV.m)?`<p class="lrpl">${lvE(aPlain(LV.m))}</p>`:''}${S.rows.length?`<table class="lrt">${S.rows.map(([a,b])=>`<tr><td>${lvE(a)}</td><td>${lvE(b)}</td></tr>`).join('')}</table>`:''}
  ${S.catAll&&S.catAll.length>1||S.catNote?`<h4>Einordnung</h4>${S.catAll&&S.catAll.length>1?catScale(S):''}<p class="note">${lvE(S.catNote)}</p>`:''}
  ${pv?`<h4>Verlauf</h4>${tr}<p class="note">Vortest ${msDate(pv.d)}: ${lvE(cr[1])} → heute ${lvE(cr[2])}${cr[3]?' · <b>'+lvE(cr[3])+'</b>':''}${msVarWarn(pv,LV.m)?' · '+lvE(msVarWarn(pv,LV.m)):''}</p>`:''}
  ${rt?`<p class="lrrt"><i class="ic ic-bell"></i>Nächster Test empfohlen: <b>${msDate(rt)}</b> · gleiches Protokoll</p>`:''}
