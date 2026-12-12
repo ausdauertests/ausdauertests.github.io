@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB">
-<head>
+<head><script>(function(){try{var i=new Image();i.onerror=function(){window.__noWebp=1};i.onload=function(){if(!i.width)window.__noWebp=1};i.src='data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA';var n=navigator,ios=/iP(hone|ad|od)/.test(n.userAgent)||(n.platform==='MacIntel'&&n.maxTouchPoints>1);if(ios&&(n.standalone||(window.webkit&&window.webkit.messageHandlers)))document.documentElement.classList.add('iosapp')}catch(e){}})();</script>
 <meta charset="utf-8">
 <script>if(!Array.prototype.at){Object.defineProperty(Array.prototype,'at',{value:function(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return this[n]},writable:true,configurable:true})}if(!String.prototype.at){Object.defineProperty(String.prototype,'at',{value:function(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return this[n]},writable:true,configurable:true})}</script><script>try{document.documentElement.dataset.theme=localStorage.getItem('oxivo-th')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <script>try{localStorage.setItem('oxivo-lang','en')}catch(e){}</script>
@@ -2191,6 +2191,7 @@ html.oxdk.mdon #oxdock,html.oxdk.lvon #oxdock{display:none}
 #oxdock svg{width:52px;height:30px;padding:4px 15px;border-radius:999px;transition:background .2s}
 #oxdock [aria-current]{color:var(--ink)}#oxdock [aria-current] svg{background:color-mix(in srgb,var(--mB,#888) 16%,var(--bg));color:light-dark(var(--mC,#555),var(--mA,#ddd))}
 html.oxdk #helpbtn{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+html.oxdk.iosapp #oxdock{padding-bottom:calc(10px + max(env(safe-area-inset-bottom),22px))}html.oxdk.iosapp body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}html.oxdk.iosapp #helpbtn{bottom:calc(100px + env(safe-area-inset-bottom))!important}
 html.oxdk #menubtn{display:none}
 html.oxdk nav#nav .navhome,html.oxdk nav#nav a[href="#auftrag"],html.oxdk nav#nav a[href="#kontrolle"]{display:none}
 html.oxdk[data-tab=start] nav#nav,html.oxdk[data-tab=auftrag] nav#nav,html.oxdk[data-tab=kontrolle] nav#nav{display:none}
@@ -5044,7 +5045,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sci],[data
  if(b.dataset.ckt!=null&&b.closest('#sci')){sciClose()}});
 /* ---- Rangsystem ---- */
 let RKP=null,RKS=false;
-function rkLib(){if(window.OXR)return Promise.resolve();if(RKP)return RKP;RKP=new Promise((res,rej)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='media/rank/rank.css?v=4';document.head.appendChild(l);const s=document.createElement('script');s.src='media/rank/rank.js?v=5';s.onload=()=>{try{window.OXR.mute(rkMuted())}catch(e){}res()};s.onerror=()=>{RKP=null;rej()};document.head.appendChild(s)});return RKP}
+function rkLib(){if(window.OXR)return Promise.resolve();if(RKP)return RKP;RKP=new Promise((res,rej)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='media/rank/rank.css?v=4';document.head.appendChild(l);const s=document.createElement('script');s.src='media/rank/rank.js?v=6';s.onload=()=>{try{window.OXR.mute(rkMuted())}catch(e){}res()};s.onerror=()=>{RKP=null;rej()};document.head.appendChild(s)});return RKP}
 function spDisp(){const P=spGet()||{};const m=P.nm||(P.nick?'nick':'full');return m==='full'?((P.vn||'')+' '+(P.nn||'')).trim():(m==='nick'||m==='own')?(P.nick||''):rnVal(m,P)||((P.vn||'')+' '+(P.nn||'')).trim()}
 function spGet(){try{return JSON.parse(localStorage.getItem('oxivo-sprof')||'null')}catch(e){return null}}
 function spName(){const P=spGet();return P?(P.vn+' '+P.nn).trim():''}
@@ -5690,7 +5691,7 @@ function mdRank(){const ac=$('mdacc'),box=ac&&ac.querySelector('.mdacc');if(!box
   const key='oxivo-rk:'+k;let S=null;try{S=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}if(S&&i>S.t)setTimeout(()=>O.up(S.t,i,S.p,p,''),350);try{localStorage.setItem(key,JSON.stringify({t:i,p}))}catch(e){}
   ai.insertAdjacentHTML('afterend',`<button class="mdrk" data-rkopen><span><b>${esc(O.T[i].n)}</b> · ${O.fmt(p)} points${j>=0?` · rank ${j+1} of ${R.length}`:''}</span>${O.bar(i,p)}</button>`)}).catch(()=>{})}
 function rkGet(f){const A=window.oxAcc&&window.oxAcc();if(!A)return Promise.reject();if(!f&&RKC&&Date.now()-RKC.t<30000)return RKC.p;RKC={t:Date.now(),p:Promise.all([rkLib(),rkFlush()]).then(()=>window.oxDB('class_ranking',{p:A.c,me:rkName()}))};RKC.p.catch(()=>{RKC=null});return RKC.p}
-function rkB(i,cls){const O=window.OXR,c=O.T[i].c;return `<span class="rkb t${i} ${cls||''}" style="--g:${c[2]};--g2:${c[3]}"><img src="media/rank/r${i}.webp" alt="${esc(O.T[i].n)}" loading="lazy" decoding="async"><i class="rkshn" style="-webkit-mask:url(media/rank/r${i}.webp) center/contain no-repeat;mask:url(media/rank/r${i}.webp) center/contain no-repeat"></i></span>`}
+function rkB(i,cls){const O=window.OXR,c=O.T[i].c,x=window.__noWebp?'png':'webp';return `<span class="rkb t${i} ${cls||''}" style="--g:${c[2]};--g2:${c[3]}"><img src="media/rank/r${i}.${x}" alt="${esc(O.T[i].n)}" decoding="async" onerror="if(!/png$/.test(this.src)){window.__noWebp=1;this.src='media/rank/r${i}.png';var m=this.nextElementSibling;if(m)m.style.display='none'}"><i class="rkshn" style="-webkit-mask:url(media/rank/r${i}.${x}) center/contain no-repeat;mask:url(media/rank/r${i}.${x}) center/contain no-repeat"></i></span>`}
 function hdRank(){const h=$('rkhd');if(!h)return;if(!rkOn()){h.hidden=true;return}const nm=rkName();
  const put=(i,tt)=>{try{const H=document.documentElement;window.__rkTier=nm.length>=2?i:-1;const sk=skinGet(),u=sk==='saphir'?-1:sk==='auto'?i:Math.min(+sk,i),c=window.OXR.T[Math.max(0,u)].c;if(nm.length>=2&&u>=0){H.style.setProperty('--rkm',`linear-gradient(135deg,${c[0]} 0%,${c[1]} 35%,color-mix(in srgb,${c[3]} 55%,${c[2]}) 50%,${c[1]} 65%,${c[0]} 100%)`);H.style.setProperty('--rkt',[2,3,4].includes(i)?'#141414':'#fff');H.style.setProperty('--rkA',c[3]);H.style.setProperty('--rkB',c[1]);H.style.setProperty('--rkC',c[0]);H.dataset.rkon=i}else delete H.dataset.rkon}catch(e){}h.hidden=false;h.title=tt;h.setAttribute('aria-label',tt);if(h.dataset.t!==String(i)){h.dataset.t=i;h.innerHTML=rkB(i)}};
  rkLib().then(()=>{if(nm.length<2){put(0,'My rank');return}return rkGet().then(R=>{R=Array.isArray(R)?R:[];const k=nm.toLowerCase(),me=(R.find(x=>x.me)||R.find(x=>String(x.name||'').trim().toLowerCase()===k)),p=(me?me.pts:0)+rkPend(),i=window.OXR.tierOf(p);put(i,'My rank: '+window.OXR.T[i].n)})}).catch(()=>{})}

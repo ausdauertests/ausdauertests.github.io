@@ -15,7 +15,7 @@ function emb(i,c){return ['<path d="M78 92H122M78 108H122" stroke="'+c+'" stroke
 
 
 const TN_EN=['Wood','Bronze','Silver','Gold','Platinum','Diamond','Master','Legend'];if(EN)T.forEach((t,i)=>t.n=TN_EN[i]);
-const IMG=T.map((t,i)=>B+'r'+i+'.webp');
+const WX=window.__noWebp?'.png':'.webp';const IMG=T.map((t,i)=>B+'r'+i+WX);
 function badge(i,cls){return '<img class="bdi '+(cls||'')+'" src="'+IMG[i]+'" alt="'+T[i].n+'">'}
 const PARTS=[[{x:160,y:140,rx:98,ry:66,k:'emb'}],[{x:160,y:160,rx:74,ry:70,k:'chev'}],[{x:160,y:160,rx:74,ry:72,k:'chev'}],[{x:160,y:145,rx:70,ry:80,k:'chev'}],[{x:152,y:138,rx:62,ry:66,k:'gem'}],[{x:158,y:136,rx:66,ry:62,k:'gem'}],[{x:152,y:50,rx:54,ry:42,k:'crown'},{x:160,y:162,rx:64,ry:68,k:'gem'}],[{x:152,y:58,rx:48,ry:36,k:'crown'},{x:155,y:150,rx:42,ry:58,k:'gem'}]];
 function live(i){const u=IMG[i],w=i>=3;let h=(i>=6?'<div class="aura a'+i+'"></div>':'')+'<div class="bl t'+i+'" style="--m:url('+u+')">';
@@ -35,7 +35,7 @@ function live(i){const u=IMG[i],w=i>=3;let h=(i>=6?'<div class="aura a'+i+'"></d
   else g=I();
   let pt='';P.forEach((p,k)=>{if(p.k!=='crown')pt+='<g class="sk" style="opacity:0" mask="url(#p'+q+k+')">'+I(' filter="url(#d'+q+')"')+'</g>';
    pt+='<g class="pt" data-k="'+k+'" data-t="'+p.k+'" data-o="o'+q+k+'" data-l="l'+q+'" style="transform-box:view-box;transform-origin:'+p.x+'px '+(p.y+(p.k==='crown'?p.ry*.6:0))+'px">'+(i===7&&k===1&&!LITE?'<g filter="url(#Y'+q+')"><g mask="url(#t'+q+')">'+I()+'</g></g>':'')+'<g mask="url(#p'+q+k+')">'+I(i===7&&k===1&&!LITE?' filter="url(#Z'+q+')"':'')+'<g class="fx'+(i===7&&k===1&&!LITE?' flk':'')+'" style="opacity:0">'+I(' filter="url(#b'+q+')"')+'</g></g></g>'});
-  if(i===7&&LITE)h+='<div class="fsp f7"><img src="'+B+'fire7.webp" alt=""></div>';h+='<svg class="bsv" viewBox="0 0 320 320" aria-label="'+T[i].n+'">'+d+'</defs>'+(i===7&&!LITE?'<g class="fire" mask="url(#M'+q+')">'+I(' filter="url(#F'+q+')"')+'</g>':'')+'<g class="bg">'+g+'</g>'+pt+'</svg>'+(i===7&&LITE?'<div class="fsp fl7"><img src="'+B+'flame7.webp" alt=""></div>':'')}
+  if(i===7&&LITE)h+='<div class="fsp f7"><img src="'+B+'fire7'+WX+'" alt=""></div>';h+='<svg class="bsv" viewBox="0 0 320 320" aria-label="'+T[i].n+'">'+d+'</defs>'+(i===7&&!LITE?'<g class="fire" mask="url(#M'+q+')">'+I(' filter="url(#F'+q+')"')+'</g>':'')+'<g class="bg">'+g+'</g>'+pt+'</svg>'+(i===7&&LITE?'<div class="fsp fl7"><img src="'+B+'flame7'+WX+'" alt=""></div>':'')}
  h+='<div class="sh"></div>';
  if(i===4||i===5)h+=[[30,28],[70,34],[50,72],[22,62],[78,66]].map((p,k)=>'<i class="spk" style="left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:'+(k*.37)+'s"></i>').join('');
  if(i===7)h+=Array.from({length:10},(_,k)=>'<i class="emr" style="left:'+(22+Math.random()*56).toFixed(0)+'%;top:'+(30+Math.random()*35).toFixed(0)+'%;--dx:'+((Math.random()-.5)*30).toFixed(0)+'cqw;animation-delay:'+(Math.random()*2.4).toFixed(2)+'s;animation-duration:'+(1.8+Math.random()*1.4).toFixed(2)+'s"></i>').join('');
