@@ -11,19 +11,19 @@
  "theme_color": "#ffffff",
  "icons": [
   {
-   "src": "icon-192-doz.png",
+   "src": "icon-192-doz.png?v=3",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-512-doz.png",
+   "src": "icon-512-doz.png?v=3",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-maskable-doz.png",
+   "src": "icon-maskable-doz.png?v=3",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

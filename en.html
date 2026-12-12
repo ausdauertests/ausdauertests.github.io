@@ -4650,10 +4650,10 @@ function oxLook(){if(document.getElementById('oxgate')&&!window.__oxFlow)return;
  if(r&&seen!==r){try{localStorage.setItem('oxivo-look',r)}catch(e){}if(window.__oxFlow)window.__oxRevR=r;else setTimeout(()=>oxReveal(r),first?900:200)}else oxLogoSet(r);
  if(!r){try{localStorage.removeItem('oxivo-look')}catch(e){}}
  const set=(q,v)=>{const l=document.querySelector(q);if(l)l.setAttribute('href',v)};
- set('link[rel=apple-touch-icon]',r?`apple-touch-icon-${r}.png`:'apple-touch-icon-v2.png');
- set('link[rel=icon][sizes="192x192"]',r?`icon-192-${r}.png`:'/icon-192-v2.png');
+ set('link[rel=apple-touch-icon]',r?`apple-touch-icon-${r}.png?v=3`:'apple-touch-icon-v2.png?v=3');
+ set('link[rel=icon][sizes="192x192"]',r?`icon-192-${r}.png?v=3`:'/icon-192-v2.png?v=3');
  set('link[rel=icon][sizes="48x48"][type="image/png"]',r?`favicon-${r}.png`:'/favicon-v2.png');
- set('link[rel=manifest]',r?`manifest-${r}.webmanifest`:'manifest.webmanifest?v=2');OXMF='';oxMan()}
+ set('link[rel=manifest]',r?`manifest-${r}.webmanifest?v=3`:'manifest.webmanifest?v=3');OXMF='';oxMan()}
 setTimeout(oxLook,300);setInterval(oxLook,1200);
 /* iPhone/iPad: App vom Homescreen hat eigenen Speicher. Code und Profil gehen per Start-Link mit, damit man sich nicht nochmal anmelden muss. */
 let OXMF='';function oxIOS(){const u=navigator.userAgent||'';return /iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)}
