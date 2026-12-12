@@ -25,21 +25,22 @@
    "name": "Évaluation"
   },
   {
-   "t": 64.56,
+   "t": 64.67,
    "name": "Question"
   },
   {
-   "t": 79.2,
+   "t": 81.79,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 70.24,
-  "q": "Ta question : la personne atterrit genoux fléchis, et l’app affiche 38 centimètres. Que fais-tu ?",
+  "t": 69.95,
+  "q": "Ta question : le temps de vol est de 0,4 seconde. Quelle est environ la hauteur du saut ?",
   "a": [
-   "Noter la valeur",
-   "Refaire l’essai"
+   "≈ 20 cm",
+   "≈ 30 cm",
+   "≈ 40 cm"
   ],
-  "ok": 1
+  "ok": 0
  }
 }

@@ -21,20 +21,21 @@
    "name": "Auswertung"
   },
   {
-   "t": 44.64,
+   "t": 44.75,
    "name": "Frage"
   },
   {
-   "t": 58.84,
+   "t": 67.59,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 52.2,
-  "q": "Deine Frage: Eine Person springt 2,10 Meter, greift bei der Landung aber mit der Hand nach hinten. Was gilt?",
+  "t": 56.75,
+  "q": "Deine Frage: Eine Person springt 2,30 Meter weit, landet aber mit einem Fuss vorne und einem hinten. Die hintere Ferse liegt bei 2,05 Metern. Was trägst du ein?",
   "a": [
-   "2,10 m zählt",
-   "Ungültig, wiederholen"
+   "2,30 m",
+   "2,05 m",
+   "Ungültig"
   ],
   "ok": 1
  }

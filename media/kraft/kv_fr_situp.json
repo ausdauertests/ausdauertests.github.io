@@ -21,20 +21,21 @@
    "name": "Remarque"
   },
   {
-   "t": 47.2,
+   "t": 47.31,
    "name": "Question"
   },
   {
-   "t": 64.52,
+   "t": 67.65,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 55.68,
-  "q": "Ta question : un candidat de police fait 45 redressements, mais les mains derrière la nuque. La batterie de tests exige les bras croisés. Que retiens-tu ?",
+  "t": 54.11,
+  "q": "Ta question : une cliente de 40 ans sans batterie de tests veut évaluer ses abdominaux pour la santé. Que lui conseilles-tu ?",
   "a": [
-   "45 comptent",
-   "Refaire selon les exigences"
+   "Sit-up complet, 60 s",
+   "Curl-up cadencé",
+   "Norme de la police"
   ],
   "ok": 1
  }

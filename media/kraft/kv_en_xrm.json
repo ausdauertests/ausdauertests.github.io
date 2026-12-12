@@ -25,20 +25,21 @@
    "name": "Limits"
   },
   {
-   "t": 75.52,
+   "t": 75.85,
    "name": "Question"
   },
   {
-   "t": 89.24,
+   "t": 93.37,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 80.48,
-  "q": "Your question: someone does 14 reps with 60 kilos. What do you do?",
+  "t": 82.49,
+  "q": "Your question: A client manages eight reps with 80 kilos. What does Brzycki give, roughly?",
   "a": [
-   "Calculate with Brzycki",
-   "Retest heavier"
+   "≈ 88 kg",
+   "≈ 99 kg",
+   "≈ 107 kg"
   ],
   "ok": 1
  }

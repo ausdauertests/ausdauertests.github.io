@@ -21,20 +21,21 @@
    "name": "Example"
   },
   {
-   "t": 57.2,
+   "t": 57.15,
    "name": "Question"
   },
   {
-   "t": 74.76,
+   "t": 81.27,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 63.36,
-  "q": "Your question: side plank right 80 seconds, left 64 seconds. What does that show?",
+  "t": 67.19,
+  "q": "Your question: Flexion 130, extension 120, side plank right 80 and left 78 seconds. What stands out?",
   "a": [
-   "Balanced",
-   "Left side weaker"
+   "Sides uneven",
+   "Back too weak",
+   "All balanced"
   ],
   "ok": 1
  }

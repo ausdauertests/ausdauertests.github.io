@@ -25,21 +25,22 @@
    "name": "Sicherheit"
   },
   {
-   "t": 59.2,
+   "t": 59.43,
    "name": "Frage"
   },
   {
-   "t": 73.0,
+   "t": 77.53,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 64.16,
-  "q": "Deine Frage: Ein Mann hält 150 Sekunden. Wie ordnest du das ein?",
+  "t": 64.47,
+  "q": "Deine Frage: Eine Frau hält 160 Sekunden. Wie ordnest du das ein?",
   "a": [
+   "Erhöhtes Risiko",
    "Geringes Risiko",
-   "Erhöhtes Risiko"
+   "Nur für den Verlauf"
   ],
-  "ok": 1
+  "ok": 2
  }
 }

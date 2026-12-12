@@ -29,20 +29,21 @@
    "name": "Grenzwert"
   },
   {
-   "t": 85.12,
+   "t": 85.28,
    "name": "Frage"
   },
   {
-   "t": 102.04,
+   "t": 108.58,
    "name": "Zusammenfassung"
   }
  ],
  "quiz": {
-  "t": 91.12,
-  "q": "Deine Frage: Ein Mann drückt rechts 25 und links 29 Kilo. Was heisst das?",
+  "t": 96.24,
+  "q": "Deine Frage: Eine Frau, 75 Jahre, drückt rechts 15, 17 und 16 Kilo, links 14, 15 und 15. Was gilt?",
   "a": [
    "Hinweis auf Sarkopenie",
-   "Unauffällig, 29 kg zählt"
+   "Unauffällig, 17 kg zählt",
+   "Mittelwert zählt"
   ],
   "ok": 1
  }

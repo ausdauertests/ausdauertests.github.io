@@ -29,21 +29,22 @@
    "name": "Seuil"
   },
   {
-   "t": 64.88,
+   "t": 65.11,
    "name": "Question"
   },
   {
-   "t": 79.44,
+   "t": 83.79,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 69.52,
-  "q": "Ta question : une femme de 72 ans réussit huit levers. Comment l’évalues-tu ?",
+  "t": 73.75,
+  "q": "Ta question : un homme de 70 ans se lève onze fois et est à plus de mi-hauteur au stop. Deux fois, il s’est poussé avec les mains sur les genoux. Qu’est-ce qui vaut ?",
   "a": [
-   "Dans la norme",
-   "Sous la norme"
+   "11",
+   "12",
+   "Non valable"
   ],
-  "ok": 1
+  "ok": 2
  }
 }

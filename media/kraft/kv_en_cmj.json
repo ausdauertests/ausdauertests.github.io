@@ -25,21 +25,22 @@
    "name": "Evaluation"
   },
   {
-   "t": 65.52,
+   "t": 65.55,
    "name": "Question"
   },
   {
-   "t": 81.48,
+   "t": 83.47,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 71.6,
-  "q": "Your question: the person lands with bent knees, and the app shows 38 centimetres. What do you do?",
+  "t": 71.59,
+  "q": "Your question: The flight time is 0.4 seconds. Roughly how high is the jump?",
   "a": [
-   "Record the value",
-   "Repeat the trial"
+   "≈ 20 cm",
+   "≈ 30 cm",
+   "≈ 40 cm"
   ],
-  "ok": 1
+  "ok": 0
  }
 }

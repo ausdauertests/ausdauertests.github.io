@@ -21,20 +21,21 @@
    "name": "Évaluation"
   },
   {
-   "t": 42.88,
+   "t": 42.99,
    "name": "Question"
   },
   {
-   "t": 57.4,
+   "t": 60.75,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 47.76,
-  "q": "Ta question : une femme fait ses pompes sur les pieds. Peux-tu utiliser la norme CSEP ?",
+  "t": 49.11,
+  "q": "Ta question : un homme de 25 ans fait 26 pompes, mais les trois dernières ne descendent qu’à mi-chemin. Que notes-tu ?",
   "a": [
-   "Oui",
-   "Non"
+   "26, bien",
+   "23, bien",
+   "23, sous la norme"
   ],
   "ok": 1
  }

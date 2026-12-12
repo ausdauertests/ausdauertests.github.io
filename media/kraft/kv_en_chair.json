@@ -29,21 +29,22 @@
    "name": "Cut-off"
   },
   {
-   "t": 69.36,
+   "t": 69.35,
    "name": "Question"
   },
   {
-   "t": 84.44,
+   "t": 90.77,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 74.48,
-  "q": "Your question: a 72-year-old woman manages eight stands. How do you rate that?",
+  "t": 79.43,
+  "q": "Your question: A 70-year-old man stands up eleven times and is more than halfway up at the stop. Twice he pushed off his knees with his hands. What applies?",
   "a": [
-   "Within the norm",
-   "Below the norm"
+   "11",
+   "12",
+   "Invalid"
   ],
-  "ok": 1
+  "ok": 2
  }
 }

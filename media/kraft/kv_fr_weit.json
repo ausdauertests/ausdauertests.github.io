@@ -21,20 +21,21 @@
    "name": "Évaluation"
   },
   {
-   "t": 44.08,
+   "t": 44.27,
    "name": "Question"
   },
   {
-   "t": 57.0,
+   "t": 63.41,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 50.48,
-  "q": "Ta question : une personne saute 2,10 mètres, mais pose une main en arrière à la réception. Que retiens-tu ?",
+  "t": 52.99,
+  "q": "Ta question : une personne saute 2,30 mètres, mais atterrit un pied devant l’autre. Le talon arrière est à 2,05 mètres. Que notes-tu ?",
   "a": [
-   "2,10 m compte",
-   "Non valable, refaire"
+   "2,30 m",
+   "2,05 m",
+   "Non valable"
   ],
   "ok": 1
  }

@@ -25,21 +25,22 @@
    "name": "Auswertung"
   },
   {
-   "t": 66.64,
+   "t": 66.87,
    "name": "Frage"
   },
   {
-   "t": 82.76,
+   "t": 84.33,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 73.64,
-  "q": "Deine Frage: Die Person landet mit gebeugten Knien, und die App zeigt 38 Zentimeter. Was machst du?",
+  "t": 72.55,
+  "q": "Deine Frage: Die Flugzeit beträgt 0,4 Sekunden. Wie hoch ist der Sprung etwa?",
   "a": [
-   "Wert notieren",
-   "Versuch wiederholen"
+   "≈ 20 cm",
+   "≈ 30 cm",
+   "≈ 40 cm"
   ],
-  "ok": 1
+  "ok": 0
  }
 }

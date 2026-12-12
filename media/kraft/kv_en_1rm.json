@@ -25,21 +25,22 @@
    "name": "Evaluation"
   },
   {
-   "t": 68.8,
+   "t": 68.75,
    "name": "Question"
   },
   {
-   "t": 85.88,
+   "t": 90.99,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 76.08,
-  "q": "Your question: a client has a blood pressure of 170 over 105. How do you find her maximal strength?",
+  "t": 79.15,
+  "q": "Your question: A client weighing 80 kilos has a squat 1RM of 120 kilos. You plan at 75 percent. Which values are right?",
   "a": [
-   "Direct 1RM test",
-   "Multiple-repetition test"
+   "1.5 × BW · 90 kg",
+   "0.67 × BW · 90 kg",
+   "1.5 × BW · 75 kg"
   ],
-  "ok": 1
+  "ok": 0
  }
 }

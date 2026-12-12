@@ -25,21 +25,22 @@
    "name": "Sécurité"
   },
   {
-   "t": 59.36,
+   "t": 59.57,
    "name": "Question"
   },
   {
-   "t": 71.88,
+   "t": 77.31,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 63.28,
-  "q": "Ta question : un homme tient 150 secondes. Comment l’évalues-tu ?",
+  "t": 63.57,
+  "q": "Ta question : une femme tient 160 secondes. Comment l’interprètes-tu ?",
   "a": [
+   "Risque accru",
    "Risque faible",
-   "Risque accru"
+   "Suivi seulement"
   ],
-  "ok": 1
+  "ok": 2
  }
 }

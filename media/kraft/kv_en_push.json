@@ -21,20 +21,21 @@
    "name": "Evaluation"
   },
   {
-   "t": 43.6,
+   "t": 43.59,
    "name": "Question"
   },
   {
-   "t": 58.68,
+   "t": 64.53,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 48.88,
-  "q": "Your question: a woman does her push-ups on her toes. Can you use the CSEP norm?",
+  "t": 51.87,
+  "q": "Your question: A man, 25, does 26 push-ups, but the last three only go halfway down. What do you record?",
   "a": [
-   "Yes",
-   "No"
+   "26, good",
+   "23, good",
+   "23, below norm"
   ],
   "ok": 1
  }

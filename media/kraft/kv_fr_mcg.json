@@ -21,20 +21,21 @@
    "name": "Exemple"
   },
   {
-   "t": 56.56,
+   "t": 56.79,
    "name": "Question"
   },
   {
-   "t": 74.84,
+   "t": 78.99,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 63.04,
-  "q": "Ta question : gainage latéral droit 80 secondes, gauche 64 secondes. Qu’est-ce que cela montre ?",
+  "t": 65.19,
+  "q": "Ta question : flexion 130, extension 120, gainage latéral droit 80 et gauche 78 secondes. Qu’est-ce qui ressort ?",
   "a": [
-   "Équilibré",
-   "Gauche plus faible"
+   "Côtés inégaux",
+   "Dos trop faible",
+   "Tout équilibré"
   ],
   "ok": 1
  }

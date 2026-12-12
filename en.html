@@ -4823,9 +4823,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tvp]');if(
 function SVL(){return ({de:'de_',fr:'fr_',en:'en_'})[oxLang()]||'de_'}
 function AVL(){return ({fr:'fr_',en:'en_'})[oxLang()]||'de_'}
 function AVD(id){const d=(AVDUR[oxLang()]||AVDUR.de||{})[id];return d?Math.floor(d/60)+':'+String(Math.round(d%60)).padStart(2,'0'):''}
-const AVDUR={"de":{"astrand":98,"pwc":105,"conconi":89,"laktat":104,"gehtest":104,"ukk":112,"cooper":98},"fr":{"astrand":97,"pwc":100,"conconi":90,"laktat":97,"gehtest":102,"ukk":104,"cooper":95},"en":{"astrand":97,"pwc":104,"conconi":91,"laktat":100,"gehtest":104,"ukk":107,"cooper":92}};
+const AVDUR={"de":{"astrand":102,"pwc":113,"conconi":97,"laktat":110,"gehtest":104,"ukk":112,"cooper":101},"fr":{"astrand":99,"pwc":103,"conconi":95,"laktat":102,"gehtest":104,"ukk":105,"cooper":97},"en":{"astrand":100,"pwc":112,"conconi":98,"laktat":106,"gehtest":103,"ukk":107,"cooper":95}};
 function SVD(id){const d=(SVDUR[oxLang()]||{})[id];return d?Math.floor(d/60)+':'+String(Math.round(d%60)).padStart(2,'0'):'1:00'}
-const SVDUR={"de":{"dichte":77,"intensitaet":87,"volumen":80,"frequenz":68,"tempo":71,"wechsel":64,"energie":90,"dehnen":86},"fr":{"dichte":77,"intensitaet":82,"volumen":76,"frequenz":71,"tempo":69,"wechsel":62,"energie":101,"dehnen":86},"en":{"dichte":74,"intensitaet":81,"volumen":76,"frequenz":67,"tempo":64,"wechsel":62,"energie":85,"dehnen":81}};
+const SVDUR={"de":{"dichte":80,"intensitaet":94,"volumen":84,"frequenz":75,"tempo":70,"wechsel":65,"energie":96,"dehnen":91},"fr":{"dichte":80,"intensitaet":87,"volumen":79,"frequenz":78,"tempo":68,"wechsel":64,"energie":102,"dehnen":88},"en":{"dichte":77,"intensitaet":85,"volumen":79,"frequenz":73,"tempo":65,"wechsel":63,"energie":91,"dehnen":85}};
 function sciPlay(id,dir){const A=sciVL(),x=A.find(y=>y.id===id);if(!x)return;if(x.f==='tests'&&!TVOK.includes(id)){tvPlay(id);return}const L=A.filter(y=>y.f===x.f),k=L.indexOf(x),ov=sciOv(),nx=L[k+1],pv=L[k-1];
  ov.innerHTML=`<div class="lvbox"><div class="lvtop"><div><button class="lkback" data-sciback="${x.f}">‹ Back</button><b>${esc(x.s)}</b></div><button class="lvx" data-scix aria-label="Close"><i class="ic ic-close"></i></button></div>
  <div class="scisw${dir?' in'+dir:''}"><video class="sciv" src="${x.src}" poster="${x.po}" controls playsinline preload="metadata"></video>

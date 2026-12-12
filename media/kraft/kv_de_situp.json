@@ -21,20 +21,21 @@
    "name": "Hinweis"
   },
   {
-   "t": 48.8,
+   "t": 49.03,
    "name": "Frage"
   },
   {
-   "t": 66.6,
+   "t": 70.09,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 58.28,
-  "q": "Deine Frage: Ein Polizeianwärter schafft 45 Sit-ups, hält die Hände aber im Nacken. Die Testbatterie verlangt verschränkte Arme. Was gilt?",
+  "t": 56.95,
+  "q": "Deine Frage: Eine 40-jährige Kundin ohne Testbatterie will ihre Bauchmuskeln für die Gesundheit testen. Was empfiehlst du?",
   "a": [
-   "45 zählen",
-   "Nach Vorgabe wiederholen"
+   "Voller Sit-up, 60 s",
+   "Curl-up mit Takt",
+   "Polizei-Norm"
   ],
   "ok": 1
  }

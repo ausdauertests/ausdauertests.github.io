@@ -21,20 +21,21 @@
    "name": "Beispiel"
   },
   {
-   "t": 55.36,
+   "t": 55.51,
    "name": "Frage"
   },
   {
-   "t": 72.6,
+   "t": 79.17,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 61.76,
-  "q": "Deine Frage: Seitstütz rechts 80 Sekunden, links 64 Sekunden. Was zeigt das?",
+  "t": 65.27,
+  "q": "Deine Frage: Flexion 130, Extension 120, Seitstütz rechts 80 und links 78 Sekunden. Was fällt auf?",
   "a": [
-   "Ausgeglichen",
-   "Links schwächer"
+   "Seiten ungleich",
+   "Rückseite zu schwach",
+   "Alles ausgeglichen"
   ],
   "ok": 1
  }

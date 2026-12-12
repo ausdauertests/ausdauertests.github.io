@@ -29,20 +29,21 @@
    "name": "Cut-off"
   },
   {
-   "t": 81.2,
+   "t": 81.32,
    "name": "Question"
   },
   {
-   "t": 97.64,
+   "t": 105.18,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 87.68,
-  "q": "Your question: a man squeezes 25 kilos on the right and 29 on the left. What does that mean?",
+  "t": 92.84,
+  "q": "Your question: A woman, 75, squeezes 15, 17 and 16 kilos on the right and 14, 15 and 15 on the left. What applies?",
   "a": [
    "Sign of sarcopenia",
-   "Fine, 29 kg counts"
+   "Fine, 17 kg counts",
+   "Average counts"
   ],
   "ok": 1
  }

@@ -25,21 +25,22 @@
    "name": "Safety"
   },
   {
-   "t": 59.12,
+   "t": 59.15,
    "name": "Question"
   },
   {
-   "t": 73.0,
+   "t": 78.73,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 63.84,
-  "q": "Your question: a man holds 150 seconds. How do you rate that?",
+  "t": 64.55,
+  "q": "Your question: A woman holds for 160 seconds. How do you rate that?",
   "a": [
+   "Increased risk",
    "Low risk",
-   "Higher risk"
+   "Progress only"
   ],
-  "ok": 1
+  "ok": 2
  }
 }

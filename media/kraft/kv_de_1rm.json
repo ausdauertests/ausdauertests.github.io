@@ -25,21 +25,22 @@
    "name": "Auswertung"
   },
   {
-   "t": 70.96,
+   "t": 71.07,
    "name": "Frage"
   },
   {
-   "t": 86.84,
+   "t": 93.89,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 78.08,
-  "q": "Deine Frage: Eine Kundin hat einen Blutdruck von 170 zu 105. Wie bestimmst du ihre Maximalkraft?",
+  "t": 82.11,
+  "q": "Deine Frage: Ein Kunde mit 80 Kilo Körpergewicht hat in der Kniebeuge ein 1RM von 120 Kilo. Du planst mit 75 Prozent. Welche Werte stimmen?",
   "a": [
-   "Direkter 1RM-Test",
-   "Mehrwiederholungstest"
+   "1,5 × KG · 90 kg",
+   "0,67 × KG · 90 kg",
+   "1,5 × KG · 75 kg"
   ],
-  "ok": 1
+  "ok": 0
  }
 }

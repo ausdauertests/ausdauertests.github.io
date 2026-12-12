@@ -21,20 +21,21 @@
    "name": "Auswertung"
   },
   {
-   "t": 45.84,
+   "t": 46.07,
    "name": "Frage"
   },
   {
-   "t": 61.0,
+   "t": 67.53,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 52.08,
-  "q": "Deine Frage: Eine Frau macht ihre Liegestütze auf den Zehen. Darfst du die CSEP-Norm verwenden?",
+  "t": 55.03,
+  "q": "Deine Frage: Ein Mann, 25 Jahre, macht 26 Liegestütze, die letzten drei aber nur noch halb tief. Was trägst du ein?",
   "a": [
-   "Ja",
-   "Nein"
+   "26, gut",
+   "23, gut",
+   "23, unter der Norm"
   ],
   "ok": 1
  }

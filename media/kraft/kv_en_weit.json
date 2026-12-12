@@ -21,20 +21,21 @@
    "name": "Evaluation"
   },
   {
-   "t": 42.24,
+   "t": 42.55,
    "name": "Question"
   },
   {
-   "t": 55.08,
+   "t": 63.75,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 49.31,
-  "q": "Your question: someone jumps 2.1 metres but puts a hand down behind them on landing. What applies?",
+  "t": 53.31,
+  "q": "Your question: A person jumps 2.30 metres but lands with one foot in front of the other. The back heel is at 2.05 metres. What do you record?",
   "a": [
-   "2.1 m counts",
-   "Invalid, repeat"
+   "2.30 m",
+   "2.05 m",
+   "Invalid"
   ],
   "ok": 1
  }

@@ -25,20 +25,21 @@
    "name": "Grenzwert"
   },
   {
-   "t": 67.76,
+   "t": 67.87,
    "name": "Frage"
   },
   {
-   "t": 83.56,
+   "t": 89.53,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 73.4,
-  "q": "Deine Frage: Ein 75-jähriger Mann braucht 16 Sekunden. Was bedeutet das?",
+  "t": 74.27,
+  "q": "Deine Frage: Eine 74-jährige Frau braucht 13,1 Sekunden. Wie ordnest du das ein?",
   "a": [
-   "Leicht langsam, unbedenklich",
-   "Schwache Beinkraft"
+   "Unauffällig",
+   "Sturzrisiko prüfen",
+   "Hinweis auf Sarkopenie"
   ],
   "ok": 1
  }

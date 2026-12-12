@@ -25,20 +25,21 @@
    "name": "Limites"
   },
   {
-   "t": 80.4,
+   "t": 80.63,
    "name": "Question"
   },
   {
-   "t": 94.88,
+   "t": 97.11,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 84.88,
-  "q": "Ta question : quelqu’un fait 14 répétitions avec 60 kilos. Que fais-tu ?",
+  "t": 86.07,
+  "q": "Ta question : un client réussit huit répétitions avec 80 kilos. Que donne Brzycki environ ?",
   "a": [
-   "Calculer avec Brzycki",
-   "Refaire plus lourd"
+   "≈ 88 kg",
+   "≈ 99 kg",
+   "≈ 107 kg"
   ],
   "ok": 1
  }

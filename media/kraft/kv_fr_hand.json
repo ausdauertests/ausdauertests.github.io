@@ -29,20 +29,21 @@
    "name": "Seuil"
   },
   {
-   "t": 81.28,
+   "t": 81.38,
    "name": "Question"
   },
   {
-   "t": 96.68,
+   "t": 101.48,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 86.96,
-  "q": "Ta question : un homme serre 25 kilos à droite et 29 à gauche. Qu’est-ce que cela signifie ?",
+  "t": 90.02,
+  "q": "Ta question : une femme de 75 ans serre 15, 17 et 16 kilos à droite et 14, 15 et 15 à gauche. Qu’en conclus-tu ?",
   "a": [
    "Signe de sarcopénie",
-   "Normal, 29 kg compte"
+   "Normal, 17 kg compte",
+   "La moyenne compte"
   ],
   "ok": 1
  }

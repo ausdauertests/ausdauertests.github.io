@@ -29,21 +29,22 @@
    "name": "Grenzwert"
   },
   {
-   "t": 68.56,
+   "t": 68.79,
    "name": "Frage"
   },
   {
-   "t": 84.68,
+   "t": 90.61,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 74.52,
-  "q": "Deine Frage: Eine 72-jährige Frau schafft acht Wiederholungen. Wie ordnest du das ein?",
+  "t": 79.11,
+  "q": "Deine Frage: Ein 70-jähriger Mann steht elfmal auf und ist beim Stopp mehr als halb oben. Zweimal hat er sich mit den Händen auf den Knien abgestossen. Was gilt?",
   "a": [
-   "In der Norm",
-   "Unter der Norm"
+   "11",
+   "12",
+   "Ungültig"
   ],
-  "ok": 1
+  "ok": 2
  }
 }

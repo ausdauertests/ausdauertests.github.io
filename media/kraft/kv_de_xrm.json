@@ -25,20 +25,21 @@
    "name": "Grenzen"
   },
   {
-   "t": 79.52,
+   "t": 79.75,
    "name": "Frage"
   },
   {
-   "t": 93.48,
+   "t": 96.77,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 84.6,
-  "q": "Deine Frage: Jemand schafft mit 60 Kilo 14 Wiederholungen. Was machst du?",
+  "t": 85.95,
+  "q": "Deine Frage: Ein Kunde schafft mit 80 Kilo acht Wiederholungen. Was ergibt Brzycki etwa?",
   "a": [
-   "Mit Brzycki rechnen",
-   "Schwerer nachtesten"
+   "≈ 88 kg",
+   "≈ 99 kg",
+   "≈ 107 kg"
   ],
   "ok": 1
  }

@@ -25,20 +25,21 @@
    "name": "Cut-off"
   },
   {
-   "t": 67.84,
+   "t": 67.87,
    "name": "Question"
   },
   {
-   "t": 83.36,
+   "t": 88.83,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 72.96,
-  "q": "Your question: a 75-year-old man takes 16 seconds. What does that mean?",
+  "t": 74.11,
+  "q": "Your question: A 74-year-old woman needs 13.1 seconds. How do you rate that?",
   "a": [
-   "A bit slow, no concern",
-   "Low leg strength"
+   "Unremarkable",
+   "Check fall risk",
+   "Sign of sarcopenia"
   ],
   "ok": 1
  }

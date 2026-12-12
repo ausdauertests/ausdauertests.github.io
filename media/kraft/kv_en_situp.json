@@ -21,20 +21,21 @@
    "name": "Note"
   },
   {
-   "t": 45.12,
+   "t": 45.43,
    "name": "Question"
   },
   {
-   "t": 61.72,
+   "t": 66.07,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 54.16,
-  "q": "Your question: a police applicant does 45 sit-ups, but with his hands behind his neck. The test battery requires crossed arms. What applies?",
+  "t": 52.95,
+  "q": "Your question: A 40-year-old client with no test battery wants to test her abdominal muscles for health. What do you recommend?",
   "a": [
-   "45 count",
-   "Retest as required"
+   "Full sit-up, 60 s",
+   "Cadenced curl-up",
+   "Police norm"
   ],
   "ok": 1
  }

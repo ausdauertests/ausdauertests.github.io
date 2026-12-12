@@ -25,20 +25,21 @@
    "name": "Seuil"
   },
   {
-   "t": 62.8,
+   "t": 62.95,
    "name": "Question"
   },
   {
-   "t": 77.4,
+   "t": 82.21,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 67.44,
-  "q": "Ta question : un homme de 75 ans met 16 secondes. Qu’est-ce que cela signifie ?",
+  "t": 68.31,
+  "q": "Ta question : une femme de 74 ans met 13,1 secondes. Comment l’interprètes-tu ?",
   "a": [
-   "Un peu lent, sans gravité",
-   "Force des jambes faible"
+   "Rien d’anormal",
+   "Vérifier le risque de chute",
+   "Signe de sarcopénie"
   ],
   "ok": 1
  }
