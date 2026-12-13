@@ -2231,7 +2231,7 @@ html.oxdk.mdon #oxdock,html.oxdk.lvon #oxdock{display:none}
 #oxdock svg{width:52px;height:30px;padding:4px 15px;border-radius:999px;transition:background .2s}
 #oxdock [aria-current]{color:var(--ink)}#oxdock [aria-current] svg{background:color-mix(in srgb,var(--mB,#888) 16%,var(--bg));color:light-dark(var(--mC,#555),var(--mA,#ddd))}
 html.oxdk #helpbtn{bottom:calc(86px + env(safe-area-inset-bottom))!important}
-html.oxdk.iosapp #oxdock{padding-bottom:calc(10px + max(env(safe-area-inset-bottom),22px))}html.oxdk.iosapp body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}html.oxdk.iosapp #helpbtn{bottom:calc(100px + env(safe-area-inset-bottom))!important}
+html.oxnat #oxdock [data-dk=kraft],html.oxnat .md-nav .mdn-kraft{display:none!important}html.oxdk.iosapp #oxdock{padding-bottom:calc(10px + max(env(safe-area-inset-bottom),22px))}html.oxdk.iosapp body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}html.oxdk.iosapp #helpbtn{bottom:calc(100px + env(safe-area-inset-bottom))!important}
 html.oxdk #menubtn{display:none}
 html.oxdk nav#nav .navhome,html.oxdk nav#nav a[href="#auftrag"],html.oxdk nav#nav a[href="#kontrolle"]{display:none}
 html.oxdk[data-tab=start] nav#nav,html.oxdk[data-tab=auftrag] nav#nav,html.oxdk[data-tab=kontrolle] nav#nav{display:none}
@@ -7471,8 +7471,8 @@ function steps(R){const ph=H.classList.contains('oxdk'),pc=H.classList.contains(
   tog:['Collapse and expand the menu','Collapse it for more space. The «Menu» button then appears at the top right.'],
   help:['Help','Explains the page you are on.']};
  const S=(k,sel,box)=>({t:T[k][0],x:T[k][1],sel,box});let L=[];
- if(ph){L=[S('start','#oxdock [data-dk=start]'),S('aus','#oxdock [data-dk=aus]'),S('kraft','#oxdock [data-dk=kraft]')];if(!co)L.push(S('lern','#oxdock [data-dk=lern]'));if(st)L.push(S('auf','#oxdock [data-dk=auf]'));if(dz)L.push(S('unt','#oxdock [data-dk=unt]'));if(co)L.push(S('kun','#oxdock [data-dk=kun]'));L.push(S('mehr','#oxdock [data-dk=mehr]'))}
- else if(pc){L=[S('prof','#mdacc .mdacc',1)];if(ad)L.push(S('role','#mdacc .mdrole',1));L.push(S('start','.md-nav [data-nt=start]',1),S('aus','.md-nav [data-ng=aus]',1),S('kraft','.md-nav [data-ng=kraft]',1));if(!co)L.push(S('lern','.mdp .md-lern',1));if(dz)L.push(S('unt','.mdp .md-unt',1));if(co)L.push(S('mein','.mdp .md-mein',1));L.push(S('tog','#mdtog'))}
+ if(ph){L=[S('start','#oxdock [data-dk=start]'),S('aus','#oxdock [data-dk=aus]'),].concat(document.documentElement.classList.contains('oxnat')?[]:[S('kraft','#oxdock [data-dk=kraft]')]);if(!co)L.push(S('lern','#oxdock [data-dk=lern]'));if(st)L.push(S('auf','#oxdock [data-dk=auf]'));if(dz)L.push(S('unt','#oxdock [data-dk=unt]'));if(co)L.push(S('kun','#oxdock [data-dk=kun]'));L.push(S('mehr','#oxdock [data-dk=mehr]'))}
+ else if(pc){L=[S('prof','#mdacc .mdacc',1)];if(ad)L.push(S('role','#mdacc .mdrole',1));L.push(S('start','.md-nav [data-nt=start]',1),S('aus','.md-nav [data-ng=aus]',1));if(!document.documentElement.classList.contains('oxnat'))L.push(S('kraft','.md-nav [data-ng=kraft]',1));if(!co)L.push(S('lern','.mdp .md-lern',1));if(dz)L.push(S('unt','.mdp .md-unt',1));if(co)L.push(S('mein','.mdp .md-mein',1));L.push(S('tog','#mdtog'))}
  else{L=[{t:'Tests',x:'In the bar at the top you choose Start, the test selection and the 7 endurance tests.',sel:'#nav'},{t:'Menu',x:'Profile, learning, teaching, clients, settings and help.',sel:'#menubtn'}]}
  L.push(S('search','.srbtn'));if(st)L.push(S('rank','#rkhd'));L.push(S('help','#helpbtn'));
  return L}
