@@ -361,6 +361,25 @@ html.oxtop #oxtop{border-bottom:0}
 .oxtek1{stroke:var(--mC,var(--acc,#888));stroke-width:2;stroke-dasharray:90 1000;stroke-dashoffset:90;animation:oxtek 7s linear infinite;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--mC,var(--acc,#888)) 60%,transparent))}
 @keyframes oxtek{0%{stroke-dashoffset:90}70%,100%{stroke-dashoffset:-1000}}
 @media(prefers-reduced-motion:reduce){.oxtek1{animation:none;stroke-dasharray:none;opacity:.35}}
+/* PC-Layout (13.12. 18:30, Andrin): grosses Logo-Band auf der Startseite, mehr Breite, Bereiche als ganze Seite statt schmaler Seitenleiste */
+@media(min-width:1000px){
+html.oxtop.st2on #ox-start{display:flex!important;flex-direction:column;padding-top:14px!important}
+html.oxtop.st2on #ox-start>.stband:not(#st2){display:block!important;order:-1;width:100%;box-sizing:border-box;max-width:1440px;margin:6px auto 26px}
+html.oxtop.st2on #st2{width:100%;box-sizing:border-box;max-width:1440px;grid-template-columns:minmax(340px,.85fr) 1.6fr;gap:0 36px;padding-top:0}
+html.oxtop #st2 .st2d{margin-top:0}
+html.oxpg .mdr{left:0!important;right:0!important;width:auto!important;top:72px!important;z-index:40!important;pointer-events:auto!important}
+html.oxpg .mdp{width:auto!important;left:0!important;right:0!important;border:0!important;box-shadow:none!important;transform:none!important;animation:oxpgin .22s ease-out!important;padding:8px max(28px,calc(50% - 560px)) 56px!important}
+@keyframes oxpgin{from{opacity:0;transform:translateY(6px)}}
+html.oxpg body{padding-left:0!important}html.oxpg #oxtop{left:0!important}html.oxpg #mdtog{display:none!important}
+html.oxpg #mdrawer .mdh{display:flex!important;align-items:center;border:0;padding:18px 0 8px;position:static;background:none}html.oxpg #mdrawer .mdh .mdx{display:none!important}html.oxpg #mdt{font-size:30px;font-weight:700;letter-spacing:-.01em}
+html.oxpg #mdrawer[data-mf] .mdp>section>h4{display:none}html.oxpg #mdrawer .mdh{box-shadow:none!important;border:0!important}html.oxpg .mdp .mdl>*{border:1px solid var(--line)!important;border-radius:16px!important;background:var(--card)!important;margin:0!important}html.oxpg #mdrawer[data-mf=kun] .mdp .mdl>*{border:0!important;background:none!important}html.oxpg #mdrawer[data-mf=kun] #cubox>summary{display:none}html.oxtop .stepper{top:66px;padding-top:14px}html.oxtop .aubar{top:78px;box-shadow:0 -14px 0 var(--bg)}html.oxtop .tour{top:80px}.oxtic{padding:0}html.oxtop #lockbar{top:72px}
+html.oxtop.mddock.mdcol .mdr{visibility:hidden}
+html.oxpg .mdp .mdl{align-items:start}html.oxpg .mdp .mdl>details[open]{grid-column:1/-1;order:-1}
+#mdrawer[data-mf=kun] .mdp>section.md-mein{display:block}#mdrawer[data-mf=kun] .md-mein>*:not(.mdl){display:none}#mdrawer[data-mf=kun] .md-mein .mdl>*:not(#cubox):not(#msbox){display:none!important}html.oxpg #mdrawer[data-mf=kun] .mdp .mdl{display:block}html.oxpg #mdrawer[data-mf=kun] .dlcat{margin-bottom:14px}
+html.oxpg .mdp .mdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;border:0;background:none}
+html.oxpg .mdp .mdl>.mdb{border:1px solid var(--line);border-radius:16px;min-height:64px;background:var(--card)}
+}
+
 
 /* Battle «Arena Graphit» (13.12.) */
 #bt .btbox{--bg:#17181c;--card:#1f2127;--ink:#f4f4f2;--sub:#a9acb2;--line:#34373f;--tl:#2a2d34;background:radial-gradient(120% 55% at 50% 0%,#33363d 0%,#1b1c21 55%,#141518 100%);color:var(--ink);border-color:#2c2f36}
@@ -390,6 +409,18 @@ html.oxtop #oxtop{border-bottom:0}
 @media(min-width:700px){#bt .btgrid{grid-template-columns:repeat(3,1fr)}}
 
 #bt .btrnd{background:linear-gradient(180deg,#2c2f36,#1f2127);color:#f4f4f2;border:1.5px solid #c9ced4;box-shadow:0 0 0 1px rgb(201 206 212/.2),0 8px 20px rgb(0 0 0/.35)}#bt .btrnd:hover{border-color:#fff}
+/* Master-Prüfung 13.12.: Battle-Layout (Avatar passt in die Karte, keine Schrift über Rand) */
+.btvsc.big .btcrw{height:auto!important;min-height:84px;padding:2px 0}
+.btvsc.big .btav{width:76px!important;height:76px!important;font-size:30px!important}
+.btvsc.big .btcr svg,.btvsc.big .btcr img,.btcrw svg,.btcrw img{max-width:84px;max-height:84px}
+.btpc{overflow:hidden;padding:12px 8px}.btpc .btnm{line-height:1.25;padding-top:2px}
+#bt .btg b,#bt .btg small{overflow-wrap:anywhere;hyphens:auto;min-width:0}#bt .btg span{min-width:0}
+#bt .btvsm small{white-space:normal!important;line-height:1.3}
+#bt .btseg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#bt .btseg small{line-height:1.25}
+@media(max-width:400px){.btvsc.big .btav{width:64px!important;height:64px!important;font-size:26px!important}.btpc .btnm{font-size:14.5px}#bt .btg b{font-size:15px}}
+/* Master-Prüfung 13.12.: Klickflächen am Handy mindestens 40 px */
+@media(max-width:760px){button[data-gtab]{min-height:40px!important;height:auto!important}.linkb[data-cunocons]{padding-top:10px!important;padding-bottom:10px!important;margin-top:-10px;margin-bottom:-10px}.cuw[data-remind],button[data-prof],.cudel[data-kdx]{min-height:40px!important;min-width:40px!important}}
+
 
 #bt .btg.btpick{border-color:#f0c23b!important;box-shadow:0 0 0 2px #f0c23b,0 10px 26px rgb(240 194 59/.35)!important}
 /* Handy-Startseite «Dein Tag» (13.12.) */
@@ -6393,6 +6424,7 @@ function rkSeg(d,k,a,b,cb){const O=window.OXR,bx=d.querySelector('.rkpb');if(!bx
  if(bi){bi.style.transition='none';bi.style.width=w0;if(tp){tp.style.transition='none';tp.style.left=w0}void bi.offsetWidth;bi.style.transition='';if(tp)tp.style.transition='';br.classList.add('glow');requestAnimationFrame(()=>{bi.style.width=w1;if(tp)tp.style.left=w1})}
  const ms=bx.querySelector('.rkmiss');if(ms)ms.style.opacity='0';const pe=bx.querySelector('.rkpp b'),t1=performance.now();const tk=t=>{const q=Math.min(1,(t-t1)/1300);if(pe&&pe.isConnected)pe.textContent=O.fmt(Math.round(a+(b-a)*(1-Math.pow(1-q,3))));if(q<1&&d.isConnected)requestAnimationFrame(tk)};requestAnimationFrame(tk);
  setTimeout(()=>{if(br)br.classList.remove('glow');if(ms)ms.style.opacity='';cb&&cb()},1500)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const x=document.querySelector('#rkpop [data-rkpx]');if(x)x.click()}});
 function rkPop(){const old=$('rkpop');if(old)old.remove();const nm=rkName();let O=window.OXR;
  const show=(i,p,pos,n)=>{const T=O.T,nx=T[i+1],d=document.createElement('div');d.id='rkpop';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
   d.innerHTML=`<div class="rkpb" style="--g:${T[i].c[1]};--g0:${T[i].c[0]};--g3:${T[i].c[3]}"><button class="mdx rkpx" data-rkpx aria-label="Fermer">×</button><button class="rkmute" data-rkmute aria-label="Activer ou couper le son" title="Son activé/coupé">${rkSpk()}</button>
@@ -8189,7 +8221,7 @@ function st2Strip(D){const r=st2Role(),A=(window.oxAcc&&window.oxAcc())||{};let 
   top=`<div class="st2pt"><span class="st2av">${esc(ini)}</span><span class="st2pn"><b>${esc(nm||rl)}</b><small>${rl}</small></span></div>`;
   K=r==='doz'?[[D.cls!=null?D.cls:'–','Classes'],[D.subs||0,'nouveaux rendus'],[D.subs7!=null?D.subs7:'–','en 7 jours']]:r==='coach'?[[D.kd||0,'Client·e·s'],[(D.rtToday||0)+(D.rtOver||0),'retests dus'],[D.ms!=null?D.ms:'–','Mesures']]:r==='admin'?[[D.act!=null?D.act:'–','actifs aujourd’hui'],[D.fb||0,'Retours'],[D.err||0,'erreurs ouvertes']]:[[(D.asg||[]).length,'tâches ouvertes'],[D.lkp!=null?D.lkp+'%':'–','cartes maîtrisées'],['–','Rang']]}
  return `<div class="st2pk">${top}${st2Ekg()}${bar}${K?`<div class="st2ks">${K.map(x=>`<span><b>${esc(String(x[0]))}</b><small>${x[1]}</small></span>`).join('')}</div>`:''}</div>`}
-function st2Quick(){const r=st2Role(),Q=r==='stud'?[['test','Exercer les tests','8 Ausdauertests','#wahl'],['card','Fiches','Exercer par thème','fn:cardsHome'],['play','Vidéos d’apprentissage','expliqué en bref','fn:sciOpen'],['trophy','Classement','ta classe','fn:rkPop']]:r==='doz'?[['cls','Classe en direct','Quiz projecteur, classement','fn:clsOpen'],['test','Présenter un test','Montrer des cas','#wahl'],['card','Fiches','les tiennes et toutes','fn:cardsHome'],['task','Contrôle','Vérifier les remises','#kontrolle']]:r==='coach'?[['test','Lancer le test','Choisir la personne','#wahl'],['user','Client·e·s','Fichier et historique','stms'],['team','Team','avec des collègues','fn:tmOpen'],['chat','Chat','Messages','fn:chOpen']]:r==='admin'?[['stat','Cockpit','Utilisation et codes','ck:home'],['test','Test','Saisir la personne','#wahl'],['user','Client·e·s','Fichier','stms'],['heart','Mode de vie','Questionnaire','fn:ern']]:[];
+function st2Quick(){const r=st2Role(),Q=r==='stud'?[['test','Exercer les tests','8 Ausdauertests','#wahl'],['card','Fiches','Exercer par thème','fn:cardsHome'],['play','Vidéos d’apprentissage','expliqué en bref','fn:sciOpen'],['trophy','Classement','ta classe','fn:rkPop']]:r==='doz'?[['cls','Classe en direct','Quiz projecteur, classement','fn:clsOpen'],['test','Présenter un test','Montrer des cas','#wahl'],['card','Fiches','les tiennes et toutes','fn:cardsHome'],['task','Contrôle','Vérifier les remises','#kontrolle']]:r==='coach'?[['test','Lancer le test','Choisir la personne','#wahl'],['user','Client·e·s','Fichier et historique','stms'],['team','Team','avec des collègues','fn:tmOpen'],['chat','Chat','Messages','fn:chOpen']]:r==='admin'?[['stat','Cockpit','Utilisation et codes','ck:home'],['test','Test','Saisir la personne','#wahl'],['user','Client·e·s','Fichier','stms'],['heart','Mode de vie','Questionnaire','dk:ern']]:[];
  return Q.length?`<p class="st2sec">Démarrage rapide</p><div class="st2q">${Q.map(x=>`<button class="st2qt" data-st2go="${x[3]}">${st2Svg(x[0])}<b>${esc(x[1])}</b><small>${esc(x[2])}</small></button>`).join('')}</div>`:''}
 function st2Render(){const el=$('st2');if(!el)return;const D=ST2.d,L=st2Items(D);
  el.innerHTML=`<p class="st2d">${st2Date()}</p><h2 class="st2h">${esc(st2Title(D))}</h2>${st2Strip(D)}<div class="st2m"><p class="st2sec">À faire aujourd’hui</p><div class="st2l">${L.map((x,i)=>`<button class="st2i${i===0?' top':''}" data-st2go="${esc(x.go)}"><span class="st2ic">${st2Svg(x.ic)}</span><span class="st2tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="st2b">${esc(x.b)}</span></button>`).join('')}</div>${st2Quick()}</div>`}
@@ -8378,7 +8410,8 @@ function role(){const A=window.oxAcc&&window.oxAcc();if(!A)return'';if(A.s==='ad
 function tabs(r){const T={home:['Vue d’ensemble'],tests:['Tests',1],lern:['Apprendre'],auf:['Devoirs'],unt:['Enseignement'],kun:['Client·e·s'],team:['Team'],chat:['Chat'],ern:['Mode de vie'],adm:['Administration']};
  const L=r==='stud'?['home','tests','lern','auf','chat']:r==='doz'||r==='all'?['home','unt','tests','lern','chat']:r==='coach'?['home','kun','tests','team','chat']:r==='admin'?['home','tests','lern','unt','kun','ern','adm']:['home','tests','lern'];
  return L.map(k=>({k,t:T[k][0],dd:T[k][1]}))}
-function cur(){const t=H.dataset.tab||'start';return t==='start'?'home':AUS.includes(t)?'tests':t==='auftrag'?'auf':''}
+function cur(){if(H.classList.contains('oxpg')){const f=($('mdrawer')||{dataset:{}}).dataset.mf;return f==='tests'?'tests':f||''}const t=H.dataset.tab||'start';return t==='start'?'home':AUS.includes(t)?'tests':t==='auftrag'?'auf':''}
+const PGF=['kun','lern','unt','tests'];function pg(){const dr=$('mdrawer'),on=H.classList.contains('oxtop')&&H.classList.contains('mddock')&&!H.classList.contains('mdcol')&&!!dr&&PGF.includes(dr.dataset.mf||'');if(on!==H.classList.contains('oxpg')){H.classList.toggle('oxpg',on);if(on){const p=dr.querySelector('.mdp');if(p)p.scrollTop=0}}mark()}
 function who(){const A=window.oxAcc&&window.oxAcc()||{},r=role();let n='',s='',img='';
  if(r==='stud'){try{n=rkName()||(typeof spName==='function'&&spName())||''}catch(e){}let t=-1;try{t=window.__rkTier==null?-1:+window.__rkTier}catch(e){}
   if(t>=0&&window.OXR){s=window.OXR.T[t].n;try{if(!rkHide())img=`media/rank/r${t}.webp`}catch(e){}}else s='Apprenant·e·s'}
@@ -8394,9 +8427,10 @@ function ddClose(){if(dd){dd.remove();dd=null;const b=bar&&bar.querySelector('[a
 function ddTests(b){if(dd){ddClose();return}const nav=$('nav'),L=nav?[...nav.querySelectorAll('a[href^="#"]')].filter(a=>AUS.includes(a.getAttribute('href').slice(1))):[];
  dd=document.createElement('div');dd.id='oxtdd';dd.innerHTML=`<div class="oxtdg"><small>Endurance</small>${L.map(a=>`<a href="${a.getAttribute('href')}">${esc(a.textContent.trim())}</a>`).join('')}</div><div class="oxtdg oxtk"><small>Force</small><button type="button" data-oxsoon>Tests de force<em>bientôt</em></button></div>`;
  const r=b.getBoundingClientRect();dd.style.left=Math.max(12,r.left)+'px';dd.style.top=(r.bottom+8)+'px';document.body.appendChild(dd);b.setAttribute('aria-expanded','true')}
+function kunPg(){const dr=$('mdrawer');if(!dr||!H.classList.contains('oxtop')){const x=document.querySelector('#oxdock [data-dk="kun"]');if(x)x.click();return}dr.dataset.mf='kun';const t=$('mdt');if(t)t.textContent='Client·e·s';try{mdOpen(true)}catch(e){}setTimeout(()=>{const x=$('cubox');if(x&&!x.open){x.open=true;x.dispatchEvent(new Event('toggle'))}pg()},80)}
 function go(k,b){ddClose();const dk=s=>{const x=document.querySelector('#oxdock [data-dk="'+s+'"]');if(x)x.click()};
- if(k==='home'||k==='auf'){try{mdCol(true)}catch(e){}}if(k==='home'){location.hash='';try{window.scrollTo(0,0)}catch(e){}}else if(k==='tests')ddTests(b);else if(k==='lern')dk('lern');else if(k==='unt')dk('unt');else if(k==='kun')dk('kun');else if(k==='auf')location.hash='#auftrag';
- else if(k==='chat'&&typeof chOpen==='function')chOpen();else if(k==='team'&&typeof tmOpen==='function')tmOpen();else if(k==='ern'&&typeof ern==='function')ern();else if(k==='adm'&&typeof ckOpen==='function')ckOpen();else if(k==='me'){const H2=document.documentElement;if(H2.classList.contains('mddock')&&!H2.classList.contains('mdcol')&&!$('mdrawer').dataset.mf){try{mdCol(true)}catch(e){}}else dk('mehr')}}
+ if(k==='home'||k==='auf'){try{mdCol(true)}catch(e){}}if(k==='home'){location.hash='';try{window.scrollTo(0,0)}catch(e){}}else if(k==='tests')ddTests(b);else if(k==='lern')dk('lern');else if(k==='unt')dk('unt');else if(k==='kun')kunPg();else if(k==='auf')location.hash='#auftrag';
+ else if(k==='chat'&&typeof chOpen==='function')chOpen();else if(k==='team'&&typeof tmOpen==='function')tmOpen();else if(k==='ern'){if(typeof ern==='function')ern();else dk('ern')}else if(k==='adm'&&typeof ckOpen==='function')ckOpen();else if(k==='me'){const H2=document.documentElement;if(H2.classList.contains('mddock')&&!H2.classList.contains('mdcol')&&!$('mdrawer').dataset.mf){try{mdCol(true)}catch(e){}}else dk('mehr')}}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-oxsoon]');if(s){ddClose();const x=document.querySelector('.md-nav [data-soon]:not([data-soon="ern"])');if(x)x.click();return}
  if(dd&&e.target.closest('#oxtdd a')){ddClose();return}const b=e.target.closest('#oxtop [data-oxt]');if(b){e.preventDefault();go(b.dataset.oxt,b);return}if(e.target.closest('#oxtop .oxtb')){e.preventDefault();go('home');return}if(dd&&!e.target.closest('#oxtdd'))ddClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ddClose()});addEventListener('resize',ddClose);
@@ -8405,7 +8439,8 @@ function chk(){let on=false;try{on=mq.matches&&!!(window.oxAcc&&window.oxAcc())&
  const was=H.classList.contains('oxtop');H.classList.toggle('oxtop',on);
  if(on){if(!bar||role()!==R0)build();else{const W=who(),n=bar.querySelector('.oxtnm');if(n&&n.textContent!==W.n+W.s)build()}if(!forced&&H.classList.contains('mddock')&&!H.classList.contains('mdcol')){forced=1;try{mdCol(true)}catch(e){}}}
  else if(was){ddClose();const lgd=bar&&bar.querySelector('details.hlang'),hd=document.querySelector('header .rkhd');if(lgd&&hd)hd.after(lgd)}}
-new MutationObserver(()=>{mark();if(H.classList.contains('oxtop')&&role()!==R0)build()}).observe(H,{attributes:true,attributeFilter:['data-tab','data-role']});addEventListener('hashchange',()=>setTimeout(mark,30));
+new MutationObserver(()=>{mark();if(H.classList.contains('oxtop')&&role()!==R0)build()}).observe(H,{attributes:true,attributeFilter:['data-tab','data-role']});addEventListener('hashchange',()=>{if(H.classList.contains('oxpg')){try{mdCol(true)}catch(e){}}setTimeout(pg,30)});
+new MutationObserver(pg).observe(H,{attributes:true,attributeFilter:['class']});{const dr0=$('mdrawer');if(dr0)new MutationObserver(pg).observe(dr0,{attributes:true,attributeFilter:['data-mf','hidden']})}
 chk();setInterval(chk,900);try{mq.addEventListener('change',chk)}catch(e){}
 })();
 </script>

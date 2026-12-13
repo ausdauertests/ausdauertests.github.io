@@ -446,7 +446,7 @@ const CSS=`#lsov{position:fixed;inset:0;z-index:9050;background:var(--bg,#fff);c
 #lsov .lyn button[aria-pressed=true]{background:var(--ink,#141414);color:var(--bg,#fff);border-color:var(--ink,#141414)}
 #lsov .lsc{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;flex:1 1 300px;max-width:440px}#lsov .lsc button{min-width:0;min-height:36px;padding:0;border-radius:8px;border:1px solid var(--line,#ccc);background:none;color:inherit;font-size:13px;cursor:pointer}
 #lsov .lsc button[aria-pressed=true]{background:var(--ink,#141414);color:var(--bg,#fff)}
-#lsov .lb{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--ink,#141414);color:var(--bg,#fff);font-weight:700;cursor:pointer}#lsov .lb.s{background:none;color:inherit;border:1px solid var(--line,#ccc)}#lsov .lb.sm{min-height:36px;padding:0 12px;font-size:13px}
+#lsov .lb{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--ink,#141414);color:var(--bg,#fff);font-weight:700;cursor:pointer}#lsov .lb.s{background:none;color:inherit;border:1px solid var(--line,#ccc)}#lsov .lb.sm{min-height:40px;padding:0 12px;font-size:13px}
 #lsov .lrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
 #lsov .lbox{border-radius:14px;padding:12px 14px;margin:0 0 12px;border:1px solid var(--line,#ddd)}
 #lsov .lsub{font-size:12.5px;opacity:.75}
