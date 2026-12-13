@@ -323,6 +323,36 @@ html[data-role=coach] [data-bt]{display:none!important}
 .ntcbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:8000;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:0 10px 30px rgba(0,0,0,.25)}.ntcbar>div{flex:1;min-width:0}.ntcbar b{display:block;font-size:15px}.ntcbar span{display:block;font-size:13.5px;opacity:.85;margin-top:2px}
 .ntcgo{min-height:36px;padding:0 12px;border-radius:10px;border:0;background:var(--bg);color:var(--ink);font:700 13px DM Sans,Arial;cursor:pointer}.ntcx{width:36px;height:36px;min-height:36px;border-radius:50%;border:0;background:transparent;color:var(--bg);cursor:pointer;display:grid;place-items:center}.ntcx .ic{background:currentColor}
 html.mddock .ntcbar{bottom:24px}body:has(#oxtour) .ntcbar,html.asview .ntcbar{display:none}
+/* Battle «Arena Graphit» (13.12.) */
+#bt .btbox{--bg:#17181c;--card:#1f2127;--ink:#f4f4f2;--sub:#a9acb2;--line:#34373f;--tl:#2a2d34;background:radial-gradient(120% 55% at 50% 0%,#33363d 0%,#1b1c21 55%,#141518 100%);color:var(--ink);border-color:#2c2f36}
+#bt .btbox .lvtop,#bt .btbox .lkh,#bt .btbox h3,#bt .btbox h4{color:var(--ink)}#bt .btbox .lvx,#bt .btbox .lkback{color:var(--ink);border-color:rgb(255 255 255/.25);background:rgb(255 255 255/.06)}
+#bt .btbox button:not(.main):not(.btg):not(.on):not([class*=btrnd]){color:var(--ink)}
+#bt .btbox .main{background:linear-gradient(135deg,#9aa1a9,#f1f3f5 50%,#9aa1a9);color:#1d1f23;border:0}
+.btvs{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 12px;padding:6px 4px}
+.btpl{display:flex;flex-direction:column;align-items:center;gap:3px;width:104px;text-align:center}.btpl img,.btpl .btav,.btpl .btq{width:66px;height:66px}.btpl b{font-size:15px}.btpl small{color:var(--sub);font-size:12px}
+.btav{border-radius:50%;display:grid;place-items:center;font:800 22px DM Sans,Arial;background:linear-gradient(135deg,#5a6068,#c9ced4 50%,#5a6068);color:#1d1f23}
+.btq{border-radius:50%;border:2px dashed rgb(255 255 255/.35);display:grid;place-items:center;font:700 26px DM Sans,Arial;color:var(--sub);animation:btqp 2.4s ease-in-out infinite}@keyframes btqp{50%{border-color:rgb(255 255 255/.6);transform:scale(1.04)}}
+.btvsm{flex:1;text-align:center}.btvsm span{display:block;font:900 40px DM Sans,Arial;letter-spacing:.04em;background:linear-gradient(180deg,#fff,#9aa1a9);-webkit-background-clip:text;background-clip:text;color:transparent;animation:btvsin .6s cubic-bezier(.2,.8,.2,1) both}.btvsm small{color:var(--sub);font-size:12px}
+@keyframes btvsin{from{opacity:0;transform:scale(1.6)}to{opacity:1;transform:none}}
+#bt .btseg button{background:rgb(255 255 255/.05);border-color:rgb(255 255 255/.14)}#bt .btseg button.on{background:linear-gradient(135deg,#5a6068,#c9ced4 50%,#5a6068);color:#1d1f23;border-color:transparent}#bt .btseg button.on small{color:#1d1f23;opacity:.8}
+.btrnd{width:100%;display:flex;align-items:center;gap:10px;margin:8px 0 4px;padding:13px 16px;border:0;border-radius:16px;background:var(--rkm,linear-gradient(135deg,#6e4c00,#a87700 35%,#f0c23b 50%,#a87700 65%,#6e4c00));color:var(--rkt,#2e2104);font:inherit;cursor:pointer;box-shadow:0 8px 22px rgb(0 0 0/.3),inset 0 1px 0 rgb(255 255 255/.35)}.btrnd b{flex:1;text-align:left;font-size:16px}.btrnd small{font-weight:800;font-size:13px}.btrnd svg{flex:none}
+.btrnd:active{transform:scale(.98)}
+#bt .btgrid{background:none;padding:0;gap:8px}
+#bt .btg{background:rgb(255 255 255/.045);border:1px solid rgb(255 255 255/.11);color:var(--ink);box-shadow:none;flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
+#bt .btg::after{display:none}#bt .btg b{color:var(--ink)}#bt .btg small{color:var(--sub)}
+#bt .btg:hover{border-color:rgb(255 255 255/.32);box-shadow:0 8px 22px rgb(0 0 0/.35);transform:translateY(-2px)}
+#bt .btg .btgi,#bt .btgi{background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 55%,#000) 0%,var(--gc) 38%,color-mix(in srgb,var(--gc) 45%,#fff) 52%,var(--gc) 66%,color-mix(in srgb,var(--gc) 55%,#000) 100%)!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.4)!important;border-radius:12px}
+#bt #btinbox:not(:empty){margin:8px 0}#bt .btin{border-color:color-mix(in srgb,#f0c23b 45%,transparent);background:rgb(240 194 59/.07)}
+
+@media(prefers-reduced-motion:reduce){.btq,.btvsm span{animation:none}}
+.btvsm small{display:block;white-space:nowrap;font-style:normal;font-size:11px}
+#bt .btgrid{grid-template-columns:repeat(2,1fr)}#bt .btg{padding:11px}#bt .btg small{font-size:12px;line-height:1.3}
+@media(max-width:400px){.btpl{width:84px}.btpl img,.btpl .btav,.btpl .btq{width:56px;height:56px}.btvsm span{font-size:34px}}
+@media(min-width:700px){#bt .btgrid{grid-template-columns:repeat(3,1fr)}}
+
+#bt .btrnd{background:linear-gradient(180deg,#2c2f36,#1f2127);color:#f4f4f2;border:1.5px solid #c9ced4;box-shadow:0 0 0 1px rgb(201 206 212/.2),0 8px 20px rgb(0 0 0/.35)}#bt .btrnd:hover{border-color:#fff}
+
+#bt .btg.btpick{border-color:#f0c23b!important;box-shadow:0 0 0 2px #f0c23b,0 10px 26px rgb(240 194 59/.35)!important}
 /* Handy-Startseite «Dein Tag» (13.12.) */
 #st2{display:none}
 html.st2on #ox-start>*:not(#st2){display:none!important}html.st2on #st2{display:block;padding:6px 2px 18px;text-align:left}
@@ -4504,16 +4534,16 @@ function btSteps(v,d,r,st){const o=[v];for(const k of axShuf([-3,-2,-1,1,2,3],r)
 function btRel(v,d,r,tol){const o=[v],m=Math.max(tol||0,Math.pow(10,-d));for(const k of axShuf([-.3,-.2,-.12,-.07,.07,.12,.2,.3],r)){if(o.length>=4)break;const x=+(v*(1+k)).toFixed(d);if(x>0&&o.every(y=>Math.abs(y-x)>=m*1.5))o.push(x)}let s=1;while(o.length<4&&s<20){const x=+(v+s*m*3).toFixed(d);if(x>0&&!o.includes(x))o.push(x);s=s>0?-s:-s+1}return o}
 const BTCALC=[
  r=>{const h6=btRN(r,118,168),h5=h6-btRN(r,1,4);return{h:'Åstrand',q:`HF Minute 5: ${h5}/min, Minute 6: ${h6}/min. Wie hoch ist die Steady-State-HF?`,hint:'(HF Min 5 + HF Min 6) ÷ 2',v:(h5+h6)/2,d:1,u:'/min',tol:.5}},
- r=>{const a=btRN(r,18,72);return{h:'HFmax',q:`Person, ${a} Jahre. Wie hoch ist die geschätzte HFmax?`,hint:'208 − 0,7 × Alter',v:Math.round(208-.7*a),d:0,u:'/min',tol:1}},
- r=>{const a=btRN(r,20,65),p=btRN(r,60,85,5);return{h:'Trainings-HF',q:`Person, ${a} Jahre. Trainings-HF bei ${p} % der HFmax?`,hint:`HFmax = 208 − 0,7 × Alter, davon ${p} %`,v:Math.round((208-.7*a)*p/100),d:0,u:'/min',tol:2}},
- r=>{const m=btRN(r,1800,3400,10);return{h:'Cooper',q:`Cooper-Test: ${m} m in 12 Minuten. Wie hoch ist die VO₂max?`,hint:'(Distanz − 504,9) ÷ 44,73',v:(m-504.9)/44.73,d:1,u:'ml/kg/min',tol:.5}},
- r=>{const L=btRN(r,200,450,5)/100,kg=btRN(r,52,98);return{h:'VO₂max relativ',q:`VO₂max ${f(L,2)} L/min, Gewicht ${kg} kg. Wie hoch ist die relative VO₂max?`,hint:'L/min × 1000 ÷ kg',v:L*1000/kg,d:1,u:'ml/kg/min',tol:.5}},
- r=>{const A=[[35,.87],[40,.83],[45,.78],[50,.75]][btRN(r,0,3)],L=btRN(r,220,420,5)/100,kg=btRN(r,55,95);return{h:'Åstrand',q:`Nomogramm ${f(L,2)} L/min, ${A[0]} Jahre (Faktor ${f(A[1],2)}), ${kg} kg. Relative VO₂max?`,hint:'L/min × Faktor × 1000 ÷ kg',v:L*A[1]*1000/kg,d:1,u:'ml/kg/min',tol:.5}},
- r=>{const rm=btRN(r,40,160,5),p=btRN(r,60,90,5);return{h:'Intensität',q:`1RM ${rm} kg. Wie viel Gewicht sind ${p} % 1RM?`,hint:`1RM × ${p} ÷ 100`,v:rm*p/100,d:1,u:'kg',tol:.5}},
- r=>{const s=btRN(r,3,5),w=btRN(r,8,15),kg=btRN(r,20,100,5);return{h:'Volumen',q:`${s} Sätze × ${w} Wiederholungen mit ${kg} kg. Wie gross ist die Gesamtlast?`,hint:'Sätze × Wiederholungen × Last',v:s*w*kg,d:0,u:'kg',tol:1}},
- r=>{const w=btRN(r,110,280,5),kg=btRN(r,50,100);return{h:'PWC',q:`PWC170 ${w} W, Gewicht ${kg} kg. Wie hoch ist die relative PWC?`,hint:'Watt ÷ kg',v:w/kg,d:2,u:'W/kg',tol:.03}},
- r=>{const so=btRN(r,480,720,5),m=btRN(r,Math.round(so*.6/5)*5,Math.round(so*1.1/5)*5,5);return{h:'6-Min-Gehtest',q:`Gemessen ${m} m, Sollwert ${so} m. Wie viel Prozent vom Sollwert?`,hint:'Gemessen ÷ Sollwert × 100',v:m/so*100,d:0,u:'%',tol:1}},
- r=>{const b=btRN(r,20,60,5),p=btRN(r,10,60,5),n=btRN(r,6,12);return{h:'Dichte',q:`${n} Intervalle: je ${b} s Belastung und ${p} s Pause. Wie lange dauert die Serie inkl. Pausen?`,hint:'Intervalle × (Belastung + Pause) − letzte Pause',v:(n*(b+p)-p)/60,d:1,u:'min',tol:.1}}];
+ r=>{const a=btRN(r,4,13)*5;return{h:'HFmax',q:`Person, ${a} Jahre. Wie hoch ist die geschätzte HFmax?`,hint:'208 − 0,7 × Alter',v:Math.round(208-.7*a),d:0,u:'/min',tol:1}},
+ r=>{const a=btRN(r,2,6)*10,P=[60,70,75,80,90],p=P[btRN(r,0,P.length-1)],hm=Math.round(208-.7*a);return{h:'Trainings-HF',q:`HFmax ${hm}/min. Trainings-HF bei ${p} % der HFmax?`,hint:`HFmax × ${p} ÷ 100`,v:Math.round(hm*p/100),d:0,u:'/min',tol:2}},
+ r=>{const v=btRN(r,30,58),m=Math.round((505+45*v)/10)*10;return{h:'Cooper',q:`Cooper-Test: ${m} m in 12 Minuten. Wie hoch ist die VO₂max ungefähr?`,hint:'(Distanz − 505) ÷ 45 – gerundet',v:Math.round((m-504.9)/44.73),d:0,u:'ml/kg/min',tol:1}},
+ r=>{const K=[50,60,70,75,80],kg=K[btRN(r,0,K.length-1)],v=btRN(r,32,60),L=v*kg/1000;return{h:'VO₂max relativ',q:`VO₂max ${f(L,2)} L/min, Gewicht ${kg} kg. Wie hoch ist die relative VO₂max?`,hint:'L/min × 1000 ÷ kg',v,d:0,u:'ml/kg/min',tol:1}},
+ r=>{const A=[[35,.87],[40,.83],[45,.78],[50,.75]][btRN(r,0,3)],L=btRN(r,4,8)/2;return{h:'Åstrand',q:`Nomogramm ${f(L,2)} L/min, ${A[0]} Jahre (Alters-Faktor ${f(A[1],2)}). Korrigierte VO₂max?`,hint:'L/min × Faktor',v:L*A[1],d:2,u:'L/min',tol:.03}},
+ r=>{const rm=btRN(r,4,16)*10,P=[50,60,70,75,80,90],p=P[btRN(r,0,P.length-1)];return{h:'Intensität',q:`1RM ${rm} kg. Wie viel Gewicht sind ${p} % 1RM?`,hint:`1RM × ${p} ÷ 100`,v:rm*p/100,d:1,u:'kg',tol:.5}},
+ r=>{const s=btRN(r,3,5),W=[8,10,12,15],w=W[btRN(r,0,3)],kg=btRN(r,2,10)*10;return{h:'Volumen',q:`${s} Sätze × ${w} Wiederholungen mit ${kg} kg. Wie gross ist die Gesamtlast?`,hint:'Sätze × Wiederholungen × Last',v:s*w*kg,d:0,u:'kg',tol:1}},
+ r=>{const K=[50,60,70,80],kg=K[btRN(r,0,3)],v=btRN(r,15,35)/10,w=Math.round(v*kg);return{h:'PWC',q:`PWC170 ${w} W, Gewicht ${kg} kg. Wie hoch ist die relative PWC?`,hint:'Watt ÷ kg',v:w/kg,d:1,u:'W/kg',tol:.1}},
+ r=>{const so=btRN(r,5,7)*100,p=btRN(r,12,22)*5,m=so*p/100;return{h:'6-Min-Gehtest',q:`Gemessen ${m} m, Sollwert ${so} m. Wie viel Prozent vom Sollwert?`,hint:'Gemessen ÷ Sollwert × 100',v:p,d:0,u:'%',tol:1}},
+ r=>{const b=btRN(r,2,6)*10,p=btRN(r,1,4)*15,n=btRN(r,6,12);return{h:'Dichte',q:`${n} Intervalle: je ${b} s Belastung und ${p} s Pause. Wie lange dauert die Serie inkl. Pausen?`,hint:'Intervalle × (Belastung + Pause) − letzte Pause',v:(n*(b+p)-p)/60,d:1,u:'min',tol:.1}}];
 function btStrip(svg,id){const w=document.createElement('div');w.innerHTML=svg;const s=w.querySelector('svg');if(!s)return '';const cn=id==='conconi';s.removeAttribute('id');s.querySelectorAll('*').forEach(x=>x.style.animation='none');
  s.querySelectorAll('text').forEach(t=>{if(/L\/min|PWC|km\/h|HF\s*\d|\d\s*W\b|Knick/.test(t.textContent)&&(t.closest('.fd')||t.classList.contains('fd'))){const g=t.closest('g.fd');(g||t).remove()}});
  s.querySelectorAll('path').forEach(pa=>{if(!pa.classList.contains('fd')&&!/^M\s*[\d.]+\s+[\d.]+\s*L\s*[\d.]+\s+[\d.]+\s*$/.test(pa.getAttribute('d')||''))return;const d=pa.getAttribute('d')||'',m=d.match(/M\s*([\d.]+)\s+([\d.]+)\s*L\s*([\d.]+)\s+([\d.]+)/);if(cn||(m&&Math.abs(+m[1]-+m[3])<1))pa.remove()});
@@ -4552,11 +4582,14 @@ function btAw(){try{return JSON.parse(localStorage.getItem('oxivo-btaw')||'{}')}
 function btAward(id,win){const A=btAw();let e=0;if(!A[id]){A[id]='p';e+=5}if(win&&A[id]!=='w'){A[id]='w';e+=15;try{bdAdd('duel')}catch(x){}}if(e){try{const k=Object.keys(A);if(k.length>200)k.slice(0,k.length-200).forEach(x=>delete A[x]);localStorage.setItem('oxivo-btaw',JSON.stringify(A))}catch(x){}rkAdd(e);rkFlush()}return e}
 function btHotOk(){const d=new Date().toISOString().slice(0,10);let o={};try{o=JSON.parse(localStorage.getItem('oxivo-bthot')||'{}')}catch(e){}if(o.d!==d)o={d,n:0};o.n++;try{localStorage.setItem('oxivo-bthot',JSON.stringify(o))}catch(e){}return o.n<=5}
 /* Start */
+function btVs(M){let nm='',t=-1;try{nm=String(rkName()||'').trim().split(/\s+/)[0]||'';t=window.__rkTier==null?-1:+window.__rkTier}catch(e){}const ini=(nm[0]||'?').toUpperCase(),me=t>=0&&!rkHide()?`<img src="media/rank/r${t}.webp" alt="">`:`<span class="btav">${esc(ini)}</span>`,tn=t>=0&&window.OXR?window.OXR.T[t].n:'';
+ return `<div class="btvs"><div class="btpl">${me}<b>${esc(nm||'Du')}</b><small>${esc(tn)}</small></div><div class="btvsm"><span>VS</span><small>Sieg +15 · Teilnahme +5</small></div><div class="btpl"><span class="btq">?</span><b>Gegner</b><small>${M==='hot'?'neben dir':'wählen'}</small></div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-btrnd]');if(!b)return;const L=[...document.querySelectorAll('#bt [data-btg]')];if(!L.length)return;const x=L[Math.floor(Math.random()*L.length)];x.scrollIntoView({block:'center',behavior:'smooth'});x.classList.add('btpick');setTimeout(()=>x.click(),450)});
 function btHome(){rkLib().catch(()=>{});btPre();const ov=lkOv('bt'),db=btDB(),M=BTH.mode;BTX=BTX&&BTX.keep?BTX:null;
  const seg=[['hot','Zu zweit','an einem Handy'],['duel','Duell','spielt nacheinander'],['live','Live','gleichzeitig']].map(([k,n,s])=>`<button class="${M===k?'on':''}" data-btm="${k}"${k!=='hot'&&!db?' disabled':''}><b>${n}</b><small>${s}</small></button>`).join('');
  ov.innerHTML=`<div class="lvbox btbox">${btTop('Battle')}
- <div class="bthero"><div class="btvsl"><span>VS</span></div><div><b>Tritt gegen andere an</b><small>Wähle Spielart und Spiel. Sieg +15 Punkte, Teilnahme +5.</small></div></div>
- <div class="btseg">${seg}</div>${!db?`<div class="btneed"><b>Gegen deine Klasse spielen</b><p>Für Duell und Live braucht Oxivo deinen Namen – sonst findet dich niemand. «Zu zweit» an einem Handy geht immer.</p><button class="main" data-btprof>Namen eintragen</button></div>`:''}
+ ${btVs(M)}
+ <div class="btseg">${seg}</div><button class="btrnd" data-btrnd><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><b>Zufallsspiel starten</b><small>Sieg +15</small></button>${!db?`<div class="btneed"><b>Gegen deine Klasse spielen</b><p>Für Duell und Live braucht Oxivo deinen Namen – sonst findet dich niemand. «Zu zweit» an einem Handy geht immer.</p><button class="main" data-btprof>Namen eintragen</button></div>`:''}
  ${btT()&&db?`<div class="btteach"><div class="btth"><b>Für Dozierende</b><select id="btcls"><option value="">Klasse wählen …</option></select></div><div class="btta"><button data-btov>${btI('chart')}Klassen-Übersicht</button><button data-bttour>${btI('beamer')}Turnier am Beamer</button><button data-bttask>${btI('task')}Battle-Auftrag</button></div><p class="btnote">Duell und Live: Spiel wählen, dann Klasse und Lernende/n herausfordern.</p></div>`:''}
  <div id="bttasks"></div><div id="btinbox"></div>
  <h4 class="lkh">Spiel wählen</h4><div class="btgrid">${BTG.filter(btOk).map((x,i)=>`<button class="btg" data-btg="${x.id}" style="--d:${i*.03}s;--gc:${x.c}">${btIco(x.id)}<span><b>${esc(x.n)}</b><small>${esc(x.d)}</small></span></button>`).join('')}</div></div>`;
