@@ -7951,7 +7951,7 @@ var LIVE={xrm:'reps',  '1rm':'att', hand:'hand', chair:'count30', sts:'stop', cm
 
 /* ---------- Render ---------- */
 var STEPS=[['ue','Aperçu et déroulement'],['risk','Contrôle des risques'],['mess','Valeurs mesurées et résultat'],['calc','Calculer soi-même'],['graf','Lire le graphique'],['train','Interprétation et entraînement'],['quiz','Quiz'],['live','Test avec une personne'],['pdf','Protocole (PDF)']];
-function vidHTML(k){var l=pdfL(),b='media/kraft/kv_'+l+'_'+k;return '<figure class="krvid"><figcaption>Vidéo d’apprentissage</figcaption><video controls playsinline preload="none" poster="'+b+'.jpg"><source src="'+b+'.mp4" type="video/mp4"><track kind="subtitles" srclang="'+l+'" src="'+b+'.vtt" default></video></figure>'}
+function vidHTML(k){var l=pdfL(),b='media/kraft/kv_'+l+'_'+k;return '<figure class="krvid"><figcaption>Vidéo d’apprentissage</figcaption><video controls playsinline preload="none" poster="'+b+'.jpg"><source src="'+b+'.mp4" type="video/mp4"><track kind="subtitles" srclang="'+l+'" src="'+b+'.vtt"></video></figure>'}
 function pdfL(){var l=(document.documentElement.lang||'de').slice(0,2);return l==='fr'||l==='en'?l:'de'}
 function pdfUrl(k){var l=pdfL(),F={en:PDFE,fr:PDFF}[l];if(!k)return 'media/kraft/'+(l==='en'?'Protocols_Strength_all_tests_EN.pdf':l==='fr'?'Protocoles_Force_tous_les_tests_FR.pdf':'Protokolle_Kraft_alle_Tests.pdf');return 'media/kraft/'+(l==='en'?'Protocol_Strength_'+F[k]+'_EN.pdf':l==='fr'?'Protocole_Force_'+F[k]+'_FR.pdf':'Protokoll_Kraft_'+PDFN[k]+'.pdf')}
 var PDFE={xrm:'xRM','1rm':'1RM',hand:'Handgrip',chair:'30s-Chair-Stand',sts:'5x-Sit-to-Stand',cmj:'CMJ',weit:'Standing-Long-Jump',sor:'Biering-Sorensen',mcg:'McGill',push:'Push-ups',situp:'Sit-ups'};
