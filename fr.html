@@ -374,6 +374,16 @@ html.oxpg body{padding-left:0!important}html.oxpg #oxtop{left:0!important}html.o
 html.oxpg #mdrawer .mdh{display:flex!important;align-items:center;border:0;padding:18px 0 8px;position:static;background:none}html.oxpg #mdrawer .mdh .mdx{display:none!important}html.oxpg #mdt{font-size:30px;font-weight:700;letter-spacing:-.01em}
 html.oxpg #mdrawer[data-mf] .mdp>section>h4{display:none}html.oxpg #mdrawer .mdh{box-shadow:none!important;border:0!important}html.oxpg .mdp .mdl>*{border:1px solid var(--line)!important;border-radius:16px!important;background:var(--card)!important;margin:0!important}html.oxpg #mdrawer[data-mf=kun] .mdp .mdl>*{border:0!important;background:none!important}html.oxpg #mdrawer[data-mf=kun] #cubox>summary{display:none}html.oxtop .stepper{top:66px;padding-top:14px}html.oxtop .aubar{top:78px;box-shadow:0 -14px 0 var(--bg)}html.oxtop .tour{top:80px}.oxtic{padding:0}html.oxtop #lockbar{top:72px}
 html.oxtop.mddock.mdcol .mdr{visibility:hidden}
+/* Menü am PC rechts (Andrin 13.12. 20:15) – Seitenmodus (oxpg) bleibt ganze Breite */
+html.oxtop:not(.oxpg) .mdr{left:auto!important;right:0!important}
+html.oxtop:not(.oxpg) .mdp{left:auto!important;right:0!important;border-right:0!important;border-left:1px solid var(--line)!important}
+html.oxtop.mdcol .mdp{transform:translateX(100%)!important}
+html.oxtop.mddock:not(.mdcol):not(.oxpg) body{padding-left:0!important;padding-right:var(--mdw)!important}
+html.oxtop.mddock:not(.mdcol):not(.oxpg) #oxtop{left:0!important;right:var(--mdw)}
+html.oxtop:not(.oxpg) #mdtog{left:auto!important;right:var(--mdw)!important;border-left:1px solid var(--line)!important;border-right:0!important;border-radius:14px 0 0 14px!important;box-shadow:-8px 0 18px rgb(0 0 0/.08)!important}
+html.oxtop:not(.oxpg) #mdtog .ic{transform:none!important}
+html.oxtop.mddock:not(.mdcol):not(.oxpg) #helpbtn{right:calc(var(--mdw) + 16px)!important}
+
 html.oxpg .mdp .mdl{align-items:start}html.oxpg .mdp .mdl>details[open]{grid-column:1/-1;order:-1}
 #mdrawer[data-mf=kun] .mdp>section.md-mein{display:block}#mdrawer[data-mf=kun] .md-mein>*:not(.mdl){display:none}#mdrawer[data-mf=kun] .md-mein .mdl>*:not(#cubox):not(#msbox){display:none!important}html.oxpg #mdrawer[data-mf=kun] .mdp .mdl{display:block}html.oxpg #mdrawer[data-mf=kun] .dlcat{margin-bottom:14px}
 html.oxpg .mdp .mdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;border:0;background:none}
