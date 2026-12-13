@@ -3253,13 +3253,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>const MV=(()=>{try{return matchMedia('(max-width:760px)').matches||(navigator.connection&&navigator.connection.saveData)?'_m':''}catch(e){return ''}})();
 {
 /* ================= Inhalte ================= */
-const PDFS={astrand:{u:'media/Protokoll_Astrand.pdf',f:'Protokoll_Astrand.pdf',p:7,n:'Åstrand-Ryhming-Test',c:'velo'},pwc:{u:'media/Protokoll_PWC.pdf',f:'Protokoll_PWC.pdf',p:5,n:'PWC-Test',c:'velo'},conconi:{u:'media/Protokoll_Conconi.pdf',f:'Protokoll_Conconi.pdf',p:6,n:'Conconi-Test',c:'feld'},gehtest:{u:'media/Protokoll_6-Minuten-Gehtest.pdf',f:'Protokoll_6-Minuten-Gehtest.pdf',p:5,n:'6-Minuten-Gehtest',c:'feld'},cooper:{u:'media/Protokoll_Cooper-Test.pdf',f:'Protokoll_Cooper-Test.pdf',p:5,n:'Cooper-Test',c:'feld'},ukk:{u:'media/Protokoll_UKK-Walkingtest.pdf',f:'Protokoll_UKK-Walkingtest.pdf',p:5,n:'UKK-Walkingtest',c:'feld'},laktat:{u:'media/Protokoll_Laktatstufentest.pdf',f:'Protokoll_Laktatstufentest.pdf',p:5,n:'Laktatstufentest',c:'lak'}};
+const PDFS={astrand:{u:'media/Protokoll_Astrand.pdf',f:'Protokoll_Astrand.pdf',p:7,n:'Åstrand-Ryhming-Test',c:'velo'},pwc:{u:'media/Protokoll_PWC.pdf',f:'Protokoll_PWC.pdf',p:5,n:'PWC-Test',c:'velo'},conconi:{u:'media/Protokoll_Conconi.pdf',f:'Protokoll_Conconi.pdf',p:6,n:'Conconi-Test',c:'feld'},gehtest:{u:'media/Protokoll_6-Minuten-Gehtest.pdf',f:'Protokoll_6-Minuten-Gehtest.pdf',p:5,n:'6-Minuten-Gehtest',c:'feld'},cooper:{u:'media/Protokoll_Cooper-Test.pdf',f:'Protokoll_Cooper-Test.pdf',p:5,n:'Cooper-Test',c:'feld'},ukk:{u:'media/Protokoll_UKK-Walkingtest.pdf',f:'Protokoll_UKK-Walkingtest.pdf',p:6,n:'UKK-Walkingtest',c:'feld'},laktat:{u:'media/Protokoll_Laktatstufentest.pdf',f:'Protokoll_Laktatstufentest.pdf',p:5,n:'Laktatstufentest',c:'lak'}};
 async function dl(id,btn){const P=PDFS[id];const old=btn.innerHTML;btn.textContent='Wird vorbereitet …';
  const save=(blob)=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=P.f;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)};
  const done=()=>{btn.textContent='✓ Heruntergeladen';setTimeout(()=>btn.innerHTML=old,2500)};
  let blob=null;
- if(!blob){try{const r=await fetch(P.u);if(r.ok)blob=await r.blob()}catch(e){}}
- if(!blob){btn.innerHTML=old;return}
+ let why='';if(!blob){try{const r=await fetch(P.u);if(r.ok)blob=await r.blob();else why='HTTP '+r.status}catch(e){why=String(e&&e.message||e).slice(0,80)}}
+ if(!blob){try{const A=window.oxAcc&&window.oxAcc();window.oxDB&&window.oxDB('error_log',{p:A?A.c:null,msg:`dl-fail | ${id} | ${why}`,src:P.u,ua:navigator.userAgent.slice(0,200),url:(location.hash||'/').slice(0,80)}).catch(()=>{})}catch(e){}btn.innerHTML=old;try{oxToast(navigator.onLine===false?'Keine Internetverbindung. Das Protokoll kann gerade nicht geladen werden.':'Das Protokoll konnte nicht geladen werden. Bitte nochmals versuchen.','Fehler')}catch(e){}return}
  blob=await brPDF(id,blob);
  let d=null;try{d=window.claude&&claude.use?await Promise.race([claude.use('downloads'),new Promise(res=>setTimeout(()=>res(null),1500))]):null}catch(e){d=null}
  if(d){try{await d.save({filename:P.f,data:blob});btn.innerHTML=old;return}catch(e){}}
