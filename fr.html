@@ -3253,13 +3253,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>const MV=(()=>{try{return matchMedia('(max-width:760px)').matches||(navigator.connection&&navigator.connection.saveData)?'_m':''}catch(e){return ''}})();
 {
 /* ================= Inhalte ================= */
-const PDFS={astrand:{u:'media/Protocole_Astrand_FR.pdf',f:'Protocole_Astrand_FR.pdf',p:7,n:'Test d’Åstrand-Ryhming',c:'velo'},pwc:{u:'media/Protocole_PWC_FR.pdf',f:'Protocole_PWC_FR.pdf',p:5,n:'Test PWC',c:'velo'},conconi:{u:'media/Protocole_Conconi_FR.pdf',f:'Protocole_Conconi_FR.pdf',p:6,n:'Test de Conconi',c:'feld'},gehtest:{u:'media/Protocole_TM6_FR.pdf',f:'Protocole_TM6_FR.pdf',p:5,n:'Test de marche de 6 minutes',c:'feld'},cooper:{u:'media/Protocole_Cooper_FR.pdf',f:'Protocole_Cooper_FR.pdf',p:5,n:'Test de Cooper',c:'feld'},ukk:{u:'media/Protocole_UKK_FR.pdf',f:'Protocole_UKK_FR.pdf',p:5,n:'UKK-Walkingtest',c:'feld'},laktat:{u:'media/Protocole_Lactate_FR.pdf',f:'Protocole_Lactate_FR.pdf',p:5,n:'Test lactate par paliers',c:'lak'}};
+const PDFS={astrand:{u:'media/Protocole_Astrand_FR.pdf',f:'Protocole_Astrand_FR.pdf',p:7,n:'Test d’Åstrand-Ryhming',c:'velo'},pwc:{u:'media/Protocole_PWC_FR.pdf',f:'Protocole_PWC_FR.pdf',p:5,n:'Test PWC',c:'velo'},conconi:{u:'media/Protocole_Conconi_FR.pdf',f:'Protocole_Conconi_FR.pdf',p:6,n:'Test de Conconi',c:'feld'},gehtest:{u:'media/Protocole_TM6_FR.pdf',f:'Protocole_TM6_FR.pdf',p:5,n:'Test de marche de 6 minutes',c:'feld'},cooper:{u:'media/Protocole_Cooper_FR.pdf',f:'Protocole_Cooper_FR.pdf',p:5,n:'Test de Cooper',c:'feld'},ukk:{u:'media/Protocole_UKK_FR.pdf',f:'Protocole_UKK_FR.pdf',p:6,n:'UKK-Walkingtest',c:'feld'},laktat:{u:'media/Protocole_Lactate_FR.pdf',f:'Protocole_Lactate_FR.pdf',p:5,n:'Test lactate par paliers',c:'lak'}};
 async function dl(id,btn){const P=PDFS[id];const old=btn.innerHTML;btn.textContent='Préparation en cours …';
  const save=(blob)=>{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=P.f;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)};
  const done=()=>{btn.textContent='✓ Téléchargé';setTimeout(()=>btn.innerHTML=old,2500)};
  let blob=null;
- if(!blob){try{const r=await fetch(P.u);if(r.ok)blob=await r.blob()}catch(e){}}
- if(!blob){btn.innerHTML=old;return}
+ let why='';if(!blob){try{const r=await fetch(P.u);if(r.ok)blob=await r.blob();else why='HTTP '+r.status}catch(e){why=String(e&&e.message||e).slice(0,80)}}
+ if(!blob){try{const A=window.oxAcc&&window.oxAcc();window.oxDB&&window.oxDB('error_log',{p:A?A.c:null,msg:`dl-fail | ${id} | ${why}`,src:P.u,ua:navigator.userAgent.slice(0,200),url:(location.hash||'/').slice(0,80)}).catch(()=>{})}catch(e){}btn.innerHTML=old;try{oxToast(navigator.onLine===false?'Pas de connexion Internet. Le protocole ne peut pas être chargé pour le moment.':'Le protocole n’a pas pu être chargé. Merci de réessayer.','Erreur')}catch(e){}return}
  blob=await brPDF(id,blob);
  let d=null;try{d=window.claude&&claude.use?await Promise.race([claude.use('downloads'),new Promise(res=>setTimeout(()=>res(null),1500))]):null}catch(e){d=null}
  if(d){try{await d.save({filename:P.f,data:blob});btn.innerHTML=old;return}catch(e){}}
