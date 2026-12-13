@@ -323,6 +323,70 @@ html[data-role=coach] [data-bt]{display:none!important}
 .ntcbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:8000;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:0 10px 30px rgba(0,0,0,.25)}.ntcbar>div{flex:1;min-width:0}.ntcbar b{display:block;font-size:15px}.ntcbar span{display:block;font-size:13.5px;opacity:.85;margin-top:2px}
 .ntcgo{min-height:36px;padding:0 12px;border-radius:10px;border:0;background:var(--bg);color:var(--ink);font:700 13px DM Sans,Arial;cursor:pointer}.ntcx{width:36px;height:36px;min-height:36px;border-radius:50%;border:0;background:transparent;color:var(--bg);cursor:pointer;display:grid;place-items:center}.ntcx .ic{background:currentColor}
 html.mddock .ntcbar{bottom:24px}body:has(#oxtour) .ntcbar,html.asview .ntcbar{display:none}
+/* Kunden-Zugang (13.12.) */
+html.oxkz body>*:not(#kzapp):not(.kzrep):not(script){display:none!important}
+html.oxkz,html.oxkz body{overflow:auto!important;background:var(--bg)}
+#kzapp{--kA:#a8eee6;--kB:#1fa598;--kC:#0b5a53;--kT:#fff;--kX:light-dark(#16897e,#4fd1c2);min-height:100vh;color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+#kzapp[data-kzc=perl]{--kA:#ffffff;--kB:#cfc6e0;--kC:#8f86a6;--kT:#26212f}
+#kzapp[data-kzc=rose]{--kA:#f7d2c4;--kB:#c07a63;--kC:#7a4232;--kT:#fff}
+#kzapp[data-kzc=perl]{--kX:light-dark(#7a6a9e,#bfb2dc)}#kzapp[data-kzc=rose]{--kX:light-dark(#a85f48,#e3a18a)}
+#kzapp{--kM:linear-gradient(135deg,var(--kC) 0%,var(--kB) 35%,color-mix(in srgb,var(--kA) 55%,var(--kB)) 50%,var(--kB) 65%,var(--kC) 100%)}
+.kzmain{max-width:720px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom))}
+.kzhd{display:flex;align-items:center;gap:9px;margin:4px 0 14px}.kzhd b{font-size:21px;flex:1;letter-spacing:-.01em}
+.kzlm{width:30px;height:30px;border-radius:9px;padding:3px;background:var(--kM);flex:none;display:inline-block}.kzlm i{display:block;width:100%;height:100%;border-radius:7px;background:var(--bg)}
+.kzav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--kM);color:var(--kT);font:700 13px Arial;flex:none}.kzav.sm{width:34px;height:34px;font-size:12px}
+.kzband{background:var(--kM);color:var(--kT);border-radius:22px;padding:16px 18px;display:flex;align-items:center;gap:12px;box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 10px 24px color-mix(in srgb,var(--kC) 28%,transparent);margin-bottom:14px;text-shadow:0 1px 1px rgb(0 0 0/.12)}
+.kzband>div:first-child{flex:1;min-width:0}.kzband small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}.kzband h2{margin:2px 0;font-size:27px;line-height:1.15}.kzband p{margin:0;font-size:13.5px;opacity:.92}
+.kzkp{display:none;text-align:center;background:rgb(255 255 255/.16);border-radius:14px;padding:8px 12px;min-width:92px}.kzkp b{display:block;font-size:24px}.kzkp small{font-size:10.5px;letter-spacing:0;text-transform:none;display:block;max-width:120px}
+.kzcard{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 12px;color:var(--ink);font:inherit}
+.kzcard small,.kzsm{display:block;color:var(--sub);font-size:12.5px;margin-bottom:3px}.kzcard b{font-size:16px}.kzcard span{font-size:13.5px}
+.kzsub{color:var(--sub);font-size:14px;line-height:1.45;margin:4px 0 10px}.kzh{font-size:26px;margin:6px 0 4px}.kzh3{font-size:17px;margin:18px 0 8px}
+.kzrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.kzrow em{font-style:normal;font-weight:800;color:var(--kX);font-size:15px;white-space:nowrap}
+.kzhi{display:flex;align-items:center;justify-content:space-between;gap:12px;border-color:color-mix(in srgb,var(--kB) 50%,var(--line))}.kzhi b{display:block}.kzhi span{color:var(--sub)}
+.kzbtn{min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px "DM Sans",Arial;cursor:pointer;flex:none}.kzbtn.sm{min-height:38px;padding:0 12px;font-size:13.5px}.kzbtn.dk{background:var(--ink);color:var(--bg);border-color:var(--ink)}.kzbtn.wide{width:100%;min-height:48px}
+.kzlink{background:none;border:0;color:var(--kX);font:700 14px "DM Sans",Arial;padding:8px 0 0;cursor:pointer}
+.kzwk{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.kzck{width:100%;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "DM Sans",Arial;cursor:pointer}
+.kzck i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}.kzck.on{border-color:color-mix(in srgb,var(--kX) 60%,var(--line))}.kzck.on i{background:var(--kX);border-color:var(--kX)}
+.kzck.on i::after{content:"";width:9px;height:5px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.kzspk{display:block;width:100%;height:auto;max-height:140px;margin:6px 0 2px}.kzbig{font-size:26px;font-weight:800;margin:2px 0}
+.kzchip{display:inline-block;font-size:12.5px!important;font-weight:700;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--kX) 14%,var(--card));color:var(--kX)}
+.kzhist{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}.kzhist li{display:grid;grid-template-columns:96px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.kzhist .kzlink{padding:0}
+.kzintro{display:flex;gap:10px;align-items:flex-start;border-color:color-mix(in srgb,var(--kB) 45%,var(--line))}.kzintro p{margin:4px 0 0}
+.kzx{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.kzempty{text-align:center;color:var(--sub);padding:40px 0}
+.kzform{display:grid;gap:14px}.kzform label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--sub)}.kzform input,.kzform textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.kzq b{display:block;font-size:15px;margin-bottom:6px}.kzsc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.kzsc button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "DM Sans",Arial;cursor:pointer}.kzsc button.on{background:var(--kX);border-color:var(--kX);color:#fff}
+.kzscl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-top:4px}.kzerr{color:var(--bad);font-size:13.5px;margin:0;min-height:1em}
+.kzok{border-color:color-mix(in srgb,var(--kX) 45%,var(--line))}.kzcin span{display:block}.kzcin p{margin:4px 0 0;font-size:14px}
+.kzmore{cursor:pointer}.kzmore .ic{opacity:.6}
+.kzcols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kzcol{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px "DM Sans",Arial;cursor:pointer}
+.kzcol i{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--c3),var(--c2) 40%,var(--c1) 55%,var(--c2) 70%,var(--c3))}.kzcol[data-kzc=turk]{--c1:#a8eee6;--c2:#1fa598;--c3:#0b5a53}.kzcol[data-kzc=perl]{--c1:#fff;--c2:#cfc6e0;--c3:#8f86a6}.kzcol[data-kzc=rose]{--c1:#f7d2c4;--c2:#c07a63;--c3:#7a4232}.kzcol.on{border-color:var(--ink)}
+.kzlang{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.kzlang a{padding:8px 12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.kzplan{overflow-x:auto}.kzplan table{width:100%;border-collapse:collapse;font-size:13.5px}.kzplan th,.kzplan td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}.kzplan h3,.kzplan h4{margin:14px 0 6px}
+.kzdock{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.kzdock button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:var(--sub);font:600 11.5px "DM Sans",Arial;min-height:50px;cursor:pointer}.kzdock button.on{color:var(--ink);font-weight:800}.kzdock button.on .ic{background:var(--kX)}
+.kzdock .ic,.kznav .ic{width:22px;height:22px}
+.kztop{display:none}.kzg3>div{display:contents}.kzquick{display:none}
+@media(min-width:900px){.kzdock,.kzhd,.kzcta{display:none}.kzquick{display:grid}
+ .kztop{display:flex;align-items:center;gap:22px;position:sticky;top:0;z-index:40;padding:14px 32px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+ .kzlogo{display:flex;align-items:center;gap:9px;font-size:22px}.kzbr{max-width:140px;max-height:40px;object-fit:contain}
+ .kztabs{display:flex;gap:4px;flex:1}.kztabs button{min-height:42px;padding:0 16px;border-radius:999px;border:0;background:none;color:var(--ink);font:600 15px "DM Sans",Arial;cursor:pointer}.kztabs button:hover{background:var(--tl)}.kztabs button.on{background:var(--ink);color:var(--bg)}
+ .kzme{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);cursor:pointer;padding:4px 4px 4px 12px;border-radius:999px;text-align:right}.kzme:hover,.kzme.on{background:var(--tl)}.kzme b{display:block;font-size:14px}.kzme small{color:var(--sub);font-size:12px}
+ .kzmain{max-width:1280px;width:100%;margin:0 auto;padding:24px 32px 40px}.kzkp{display:block}.kzband{padding:22px 28px}.kzband h2{font-size:34px}
+ .kzg3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;align-items:start}.kzg3>div{display:grid;gap:14px}.kzg3 .kzcard{margin:0}
+ .kzquick{gap:6px}.kzquick .kzsc{margin-bottom:6px}.kzquick .kzerr{min-height:0}}
+.kzm{position:fixed;inset:0;z-index:10060;background:rgb(0 0 0/.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.kzmb{width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:20px;padding:16px 18px 18px;box-shadow:0 20px 50px rgb(0 0 0/.3)}
+.kzmh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.kzmh small{color:#16897e;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.kzmh h3{margin:2px 0 8px;font-size:22px}
+.kzmli{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.5}
+.kzmcode{display:flex;gap:14px;align-items:center;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}.kzmcode b{display:block;font-size:26px;letter-spacing:.06em;font-family:ui-monospace,Menlo,monospace}.kzmcode small{color:var(--sub);font-size:12px}.kzmcode.off{opacity:.6}
+.kzmqr{width:112px;flex:none;background:#fff;border-radius:10px;padding:4px}.kzmqr:empty{display:none}.kzmqr svg{width:100%;height:auto;display:block}
+.kzmbtn{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.kzmbtn.foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.kzmst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.kzmst div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.kzmst b{display:block;font-size:22px}.kzmst small{font-size:11.5px;color:var(--sub)}
+#kzm h4{margin:12px 0 6px;font-size:14px}#kzm .kzcin{padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}#kzm .kzcin small{color:var(--sub);font-size:12px}
+.kzrep{position:fixed;inset:0;z-index:10070;background:var(--bg);display:flex;flex-direction:column}.kzrepb{display:flex;gap:8px;justify-content:flex-end;padding:max(10px,env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid var(--line)}.kzrep iframe{flex:1;border:0;width:100%;background:#fff}
+
 .asvbar{position:fixed;left:0;right:0;top:0;z-index:9500;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px calc(8px);padding-top:max(8px,env(safe-area-inset-top));background:#b45309;color:#fff;font-size:13.5px}.asvbar button{flex:none;min-height:30px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:700 13px DM Sans,Arial;cursor:pointer}
 html.asview body{padding-top:42px}
 
@@ -2870,6 +2934,7 @@ document.addEventListener('click',function(e){var t=e.target;
  document.addEventListener('click',function(e){if(!document.documentElement.classList.contains('oxfree'))return;var b=e.target.closest&&e.target.closest('.brset>summary');if(b){e.preventDefault();e.stopPropagation();FWT=0;window.oxFreeWall('logo')}},true);
 
  try{if(localStorage.getItem('oxivo-shared')==='1'&&localStorage.getItem(K)){var la0=+localStorage.getItem('oxivo-act')||0;if(la0&&Date.now()-la0>18e5){window.oxLock();localStorage.removeItem(K);try{sessionStorage.setItem('oxivo-autoout','1')}catch(e){}}}}catch(e){}
+ try{var kzs=JSON.parse(localStorage.getItem('oxivo-kunde')||'null');if(kzs&&kzs.c){document.documentElement.classList.remove('oxs');document.documentElement.classList.add('oxkz');(function kw(n){if(window.kzStart)window.kzStart();else if(n<100)setTimeout(function(){kw(n+1)},50)})(0);return}}catch(e){}
  var s=null;try{s=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
  if(s&&ok(s.c)){setTimeout(window.oxCheck,0);var sr=ok(s.c),seen=null;try{seen=localStorage.getItem('oxivo-wel1')}catch(e){}if(!seen&&GN[sr[3]]){document.documentElement.classList.remove('oxs');setTimeout(function(){window.oxWelcome(flow)},300)}else oxSplash(function(){setTimeout(flow,200)});return}
  var g=document.createElement('div');g.id='oxgate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
@@ -2898,7 +2963,7 @@ document.addEventListener('click',function(e){var t=e.target;
   if(!c.trim()){er.textContent='Bitte den Zugangscode eingeben.';return}
   if(!document.getElementById('oxnb').checked){er.textContent='Bitte die Nutzungsbedingungen akzeptieren.';return}
   try{var au=new Audio('media/oxivo_intro.mp3');au.volume=0;var pp=au.play();if(pp&&pp.then)pp.then(function(){au.pause();au.currentTime=0}).catch(function(){});window.__wAu=au}catch(e){}
-  if(isB(c)){er.textContent='';var cb=c.trim().toUpperCase();if(cb==='GRATIS'){cb=newB();try{localStorage.setItem('oxivo-bnew',cb)}catch(x){}go2(cb,ok(cb));return}
+  if(/^K-[A-Z0-9]{6}$/i.test(c.trim())&&window.kzLogin){er.textContent='';window.kzLogin(c,er,gb);return}   if(isB(c)){er.textContent='';var cb=c.trim().toUpperCase();if(cb==='GRATIS'){cb=newB();try{localStorage.setItem('oxivo-bnew',cb)}catch(x){}go2(cb,ok(cb));return}
    var hid='c'+h(cb),loc=false;try{loc=localStorage.getItem('oxivo-owner')===hid||Object.keys(localStorage).some(function(k){return k.indexOf('oxivo-vault:'+hid+':')===0})}catch(x){}
    if(loc){go2(cb,ok(cb));return}gb.disabled=true;window.oxDB('basis_has',{p:cb}).then(function(y){gb.disabled=false;if(y===true)bPin(cb);else go2(cb,ok(cb))}).catch(function(){gb.disabled=false;go2(cb,ok(cb))});return}
   er.textContent='';gb.disabled=true;var gt=gb.textContent;gb.textContent='Prüfe Code …';
@@ -7273,7 +7338,7 @@ function profOpen(name,edit){const nk=String(name).trim().toLowerCase(),L=msAll(
  ${edit?`<div class="prsd"><div class="grid"><label class="w">Name<input id="pe-n" value="${esc(name)}"></label><label>Geschlecht<select id="pe-sex"><option value="">–</option><option value="m"${sex==='m'?' selected':''}>Mann</option><option value="w"${sex==='w'?' selected':''}>Frau</option></select></label><label>Alter (Jahre)<input id="pe-age" inputmode="numeric" value="${esc(age)}"></label><label>Grösse (cm)<input id="pe-cm" inputmode="numeric" value="${esc(cm)}"></label><label>Gewicht (kg)<input id="pe-kg" inputmode="decimal" value="${esc(kg)}"></label><label>Ruhepuls (/min)<input id="pe-rhf" inputmode="numeric" value="${esc(rhf)}"></label><label>Telefon<input id="pe-tel" type="tel" value="${esc(tel)}"></label><label class="w">E-Mail<input id="pe-mail" type="email" value="${esc(mail)}"></label><label class="w">Notizen (Ziele, Medikamente, Beschwerden)<textarea id="pe-note" rows="3">${esc(note)}</textarea></label><div class="w kdcbox"><label class="kdcons"><input type="checkbox" id="pe-cons"${C&&C.cons?' checked':''}><span><b>Ausdrückliche Einwilligung liegt vor</b><small>Für Gesundheitsdaten erforderlich. Mündlich oder schriftlich möglich – schriftlich ist sie belegbar. Erst dann werden die Daten zwischen deinen Geräten abgeglichen.</small></span></label><div class="kdhow" id="pe-how"${C&&C.cons?'':' hidden'}><span>Erteilt</span><label><input type="radio" name="pe-how" value="oral"${C&&C.cons&&C.cons.how==='oral'?' checked':''}>mündlich</label><label><input type="radio" name="pe-how" value="form"${!(C&&C.cons)||C.cons.how==='form'||C.cons.how==='app'||C.cons.how==='live'?' checked':''}>schriftlich</label>${C&&C.cons&&C.cons.sig?'<label><input type="radio" name="pe-how" value="sign" checked>digital unterschrieben</label>':''}</div><div class="kdcbtn"><button type="button" class="kdconsf main" data-kdsign><i class="ic ic-pen"></i>Jetzt unterschreiben lassen</button><button type="button" class="kdconsf" data-kdconsf><i class="ic ic-print"></i>Formular drucken</button></div></div></div><div class="btns"><button class="main" data-profsave>Speichern</button><button ${isNew?'data-profx':'data-profedit="0"'}>Abbrechen</button></div><p class="fb" id="pe-fb"></p></div>`
  :`<div class="prmeta"><span class="prav">${esc(String(name).trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span><div class="prmt"><span>${[sex==='m'?'Mann':sex==='w'?'Frau':'',age?age+' J.':'',cm?cm+' cm':'',kg?kg+' kg':'',rhf?'Ruhepuls '+rhf:''].filter(Boolean).map(x=>String(x).replace(/ /g,'\u00a0')).join(' · ')||'Noch keine Angaben'}</span><small>${L.length?L.length+(L.length===1?' Test':' Tests')+' seit '+msDate(L[0].d):'Noch kein Test'}</small></div><span class="prcc ${C&&C.cons?'ok':'no'}">${C&&C.cons?'Einwilligung':'Ohne Einwilligung'}</span></div>`}
 ${!edit&&last?(()=>{const S=last.snap,tr=aTrend(last),pl=aPlain(last),td=new Date().toISOString().slice(0,10);return `<div class="prhero"><div class="prhl"><small>Letztes Ergebnis · ${esc(S.title)} · ${msDate(last.d)}</small><div class="prbig"><b${catCol(S)?` style="color:${catCol(S)}"`:''}>${esc(S.big)}</b>${S.cat?`<span class="lrf" style="border-color:${aTxt(S)};color:${aTxt(S)}">${esc(S.cat)}</span>`:''}</div>${pl?`<p>${esc(pl)}</p>`:''}${rt?`<p class="prrt${rt<=td?' due':''}"><i class="ic ic-bell"></i>${rt<=td?'Retest fällig seit':'Nächster Retest'} <b>${msDate(rt)}</b></p>`:''}</div>${tr?`<div class="prhr">${tr}</div>`:''}</div>`})():''}
-${edit||isNew?'':`<div class="practs"><div class="prgo"><select id="prof-t" aria-label="Test wählen">${opts}</select><button class="main" data-profnew><i class="ic ic-play"></i>Test starten</button></div><div class="prsec">${L.length?`<button data-profrep><i class="ic ic-doc"></i>Bericht aufs Handy</button><button data-profprint><i class="ic ic-print"></i>Verlauf drucken</button><button data-proftalk><i class="ic ic-stat"></i>Gesprächsansicht</button>`:''}${rt?`<button data-profics><i class="ic ic-bell"></i>Retest in Kalender</button><button data-remind="${esc(name)}"><i class="ic ic-chat"></i>Retest-Erinnerung</button>`:''}</div></div>`}
+${edit||isNew?'':`<div class="practs"><div class="prgo"><select id="prof-t" aria-label="Test wählen">${opts}</select><button class="main" data-profnew><i class="ic ic-play"></i>Test starten</button></div><div class="prsec">${L.length?`<button data-profrep><i class="ic ic-doc"></i>Bericht aufs Handy</button><button data-profprint><i class="ic ic-print"></i>Verlauf drucken</button><button data-proftalk><i class="ic ic-stat"></i>Gesprächsansicht</button>`:''}${C&&C.id&&window.oxAcc&&(window.oxAcc()||{}).s==='admin'?`<button data-kzopen><i class="ic ic-lock"></i>Kunden-Zugang</button>`:''}${rt?`<button data-profics><i class="ic ic-bell"></i>Retest in Kalender</button><button data-remind="${esc(name)}"><i class="ic ic-chat"></i>Retest-Erinnerung</button>`:''}</div></div>`}
 ${edit?'':`${C&&C.cons?`<div class="kdcs ok"><span class="kdci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Einwilligung erteilt</b><small>${msDate(C.cons.d)}${C.cons.edu?' · Ausbildung':''}${C.cons.how==='sign'?' · digital unterschrieben':C.cons.how==='form'?' · schriftlich':C.cons.how==='oral'?' · mündlich':''} · auf allen deinen Geräten verfügbar</small></div><div class="kdcsb">${C.cons.sig?'<button data-kdconsf><i class="ic ic-doc"></i>Blatt</button>':''}<button data-profedit="1">Ändern</button><button class="kdrev" data-kdrevoke>Widerrufen</button></div></div>`:`<div class="kdcs no"><span class="kdci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M12 8v4M12 15.5h.01"/></svg></span><div><b>Keine Einwilligung erfasst</b><small>Die Daten bleiben nur auf diesem Gerät. Einwilligung mündlich oder schriftlich einholen.</small></div><div class="kdcsb"><button class="main" data-kdsign><i class="ic ic-pen"></i>Unterschreiben</button><button data-profedit="1">Erfassen</button><button data-kdconsf><i class="ic ic-print"></i>Formular</button></div></div>`}<div class="prsd prdata"><div class="prdh"><b>Angaben</b><button class="linkb" data-profedit="1"><i class="ic ic-pen"></i>Bearbeiten</button></div>${(()=>{const miss=[['Geschlecht',sex],['Alter',age],['Grösse',cm],['Gewicht',kg],['Ruhepuls',rhf],['Kontakt',tel||mail]].filter(r=>!r[1]).map(r=>r[0]);return miss.length?`<p class="prmiss"><b>Noch offen:</b> ${miss.join(', ')}. <button class="linkb" data-profedit="1">Jetzt ergänzen</button></p>`:''})()}<dl>${[['Geschlecht',sex==='m'?'Mann':sex==='w'?'Frau':''],['Alter',age?age+' Jahre':''],['Grösse',cm?cm+' cm':''],['Gewicht',kg?kg+' kg':''],['Ruhepuls',rhf?rhf+' /min':''],['Telefon',tel],['E-Mail',mail],['Notizen',note],].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><div class="btns"></div></div>`}
  ${prog?`<h4 class="prgh">Fortschritt</h4><div class="prg">${prog}</div>`:''}${blocks}<p class="note">Werte nur mit Tests derselben Variante vergleichen (z. B. Bahn mit Bahn). ${C&&C.cons?'Mit Einwilligung werden die Daten zwischen deinen Geräten abgeglichen.':'Ohne Einwilligung bleiben die Daten auf diesem Gerät.'}</p>${edit||isNew?'':'<div class="prfoot"><button class="prdel" data-profdel>Kunde löschen</button></div>'}</div>`;ov.scrollTop=0}
 function profReport(name){const L=msAll().filter(m=>(m.p||'–').trim()===name).sort((a,b)=>(a.d||'').localeCompare(b.d||'')||a.c-b.c);if(!L.length)return '';const last=L[L.length-1],E=lvE,byT={};L.forEach(m=>(byT[m.t]=byT[m.t]||[]).push(m));
@@ -7700,6 +7765,177 @@ document.addEventListener('click',e=>{const t=e.target;let b;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ckv')&&!$('ckv').hidden)ckClose()});
 /* Ansicht als: Hinweisleiste */
 if(window.__asView)setTimeout(()=>{const b=document.createElement('div');b.className='asvbar';b.innerHTML=`<span><b>Ansicht als</b> ${esc(window.__asViewL||window.__asView)} · nur lesen, nichts wird gespeichert</span><button data-asvx>Beenden</button>`;document.body.appendChild(b);b.querySelector('[data-asvx]').onclick=()=>{try{sessionStorage.removeItem('oxivo-asview');sessionStorage.removeItem('oxivo-asd')}catch(e){}window.close();setTimeout(()=>{location.href=location.pathname},300)}},400);
+
+
+/* ==== Kunden-Zugang (13.12.2026) – Kunde sieht nur seine eigenen Daten; Trainer vergibt Code K-XXXXXX im Kundenprofil ==== */
+var KZ={c:null,d:null,tab:'home'};
+var KZK='oxivo-kunde',KZD='oxivo-kzd',KZC='oxivo-kzcol',KZI='oxivo-kzintro';
+var KZCOL={turk:'Türkis',perl:'Perlmutt',rose:'Roségold'};
+function kzE(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function kzLS(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function kzToday(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function kzDate(d){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d||'');return m?m[3]+'.'+m[2]+'.'+m[1]:(d||'')}
+function kzWeek(dt){var d=dt?new Date(dt):new Date();d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));var n=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-n);var y=new Date(Date.UTC(d.getUTCFullYear(),0,1));var w=Math.ceil(((d-y)/864e5+1)/7);return d.getUTCFullYear()+'-W'+String(w).padStart(2,'0')}
+function kzDays(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5)}
+function kzNum(t){var m=String(t==null?'':t).replace(/’|'/g,'').replace(',','.').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN}
+function kzFirst(n){return String(n||'').trim().split(/\s+/)[0]||''}
+function kzIni(n){var p=String(n||'').trim().split(/\s+/);return ((p[0]||'')[0]||'').toUpperCase()+((p[1]||'')[0]||'').toUpperCase()}
+
+/* ---------- Login ---------- */
+window.kzLogin=function(code,er,gb){var c=String(code||'').trim().toUpperCase();if(gb)gb.disabled=true;
+ window.oxDB('kz_get',{c:c}).then(function(d){if(gb)gb.disabled=false;
+  if(!d||!d.ok){if(er)er.textContent=d&&d.err==='gone'?'Dieser Zugang ist nicht mehr aktiv. Bitte melde dich bei deinem Coach.':'Code ungültig oder abgelaufen.';return}
+  kzLS(KZK,JSON.stringify({c:c,t:Date.now()}));kzLS(KZD,JSON.stringify(d));var g=document.getElementById('oxgate');if(g)g.remove();
+  document.documentElement.classList.remove('oxs');document.documentElement.classList.add('oxkz');KZ.c=c;KZ.d=d;kzBoot()})
+ .catch(function(){if(gb)gb.disabled=false;if(er)er.textContent='Keine Verbindung – bitte Internet prüfen.'})};
+window.kzStart=function(){var s=null;try{s=JSON.parse(kzLS(KZK)||'null')}catch(e){}if(!s||!s.c)return;KZ.c=s.c;try{KZ.d=JSON.parse(kzLS(KZD)||'null')}catch(e){}
+ document.documentElement.classList.add('oxkz');kzBoot();kzPull()};
+function kzPull(){if(!window.oxDB)return setTimeout(kzPull,200);kzFlush().then(function(){return window.oxDB('kz_get',{c:KZ.c})}).then(function(d){
+  if(d&&d.ok){KZ.d=d;kzLS(KZD,JSON.stringify(d));kzGo(KZ.tab)}
+  else if(d===null||(d&&d.err==='gone')){kzLS(KZD,null);KZ.d=null;kzGo('off')}}).catch(function(){})}
+function kzOut(){kzLS(KZK,null);kzLS(KZD,null);kzLS('oxivo-kzq',null);location.replace(location.pathname)}
+
+/* ---------- Daten ---------- */
+function kzMs(){return ((KZ.d&&KZ.d.ms)||[]).filter(function(m){return m&&m.snap}).sort(function(a,b){return (a.d||'').localeCompare(b.d||'')||(a.c||0)-(b.c||0)})}
+function kzLast(){var L=kzMs();return L[L.length-1]||null}
+function kzPlanM(){var L=kzMs().filter(function(m){return m.tp&&m.tp.inp});return L[L.length-1]||null}
+function kzRetest(){var m=kzPlanM()||kzLast();if(!m||!m.d)return null;var w=(m.tp&&m.tp.inp&&m.tp.inp.weeks)||8;var x=new Date(m.d+'T12:00:00');x.setDate(x.getDate()+w*7);return {m:m,d:x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}}
+function kzLog(){return (KZ.d&&KZ.d.log)||[]}
+function kzDone(){var S={};kzLog().forEach(function(l){if(l.kind==='done')S[l.k]=1;else if(l.kind==='undone')delete S[l.k]});return S}
+function kzChecks(){return kzLog().filter(function(l){return l.kind==='checkin'}).sort(function(a,b){return (b.at||'').localeCompare(a.at||'')})}
+function kzSeries(){var G={};kzMs().forEach(function(m){var k=m.t||m.snap.title;(G[k]=G[k]||[]).push(m)});return Object.keys(G).map(function(k){return G[k]}).sort(function(a,b){return (b[b.length-1].d||'').localeCompare(a[a.length-1].d||'')})}
+function kzPlanWeek(){var m=kzPlanM();if(!m)return null;var I=m.tp.inp,w=I.weeks||8,n=Math.floor(kzDays(m.d,kzToday())/7)+1;return {m:m,f:Math.max(1,Math.min(7,I.f||3)),wk:Math.max(1,Math.min(w,n)),of:w,over:n>w}}
+function kzSpark(vals,big){var v=vals.filter(isFinite);if(v.length<2)return '';var W=big?600:150,H=big?120:40,mn=Math.min.apply(0,v),mx=Math.max.apply(0,v),r=mx-mn||1;var P=v.map(function(x,i){return [6+i*(W-12)/(v.length-1),H-6-(x-mn)/r*(H-12)]});
+ return '<svg class="kzspk" viewBox="0 0 '+W+' '+H+'"  aria-hidden="true"><polyline points="'+P.map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="var(--kX)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+P.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.6" fill="var(--kX)"/>'}).join('')+'</svg>'}
+
+/* ---------- Shell ---------- */
+var KZT=[['home','Start','ic-heart','Übersicht'],['plan','Plan','ic-list','Trainingsplan'],['prog','Fortschritt','ic-stat','Tests und Berichte'],['chk','Check-in','ic-pen','Check-in'],['more','Mehr','ic-chev','Mehr']];
+function kzBoot(){try{window.msAll=function(){return kzMs()};window.kdAll=function(){return KZ.d&&KZ.d.kd?[KZ.d.kd]:[]};window.BR=function(){return (KZ.d&&KZ.d.brand)||{}};window.msPut=window.kdPut=function(){return true}}catch(e){}var a=document.getElementById('kzapp');if(!a){a=document.createElement('div');a.id='kzapp';document.body.appendChild(a)}
+ var col=kzLS(KZC)||'turk';if(!KZCOL[col])col='turk';a.dataset.kzc=col;document.documentElement.dataset.kzc=col;
+ var kd=(KZ.d&&KZ.d.kd)||{},br=(KZ.d&&KZ.d.brand)||{},nm=kd.n||'';
+ a.innerHTML='<header class="kztop"><div class="kzlogo"><span class="kzlm"><i></i></span><b>oxivo</b></div>'+(br.logo?'<img class="kzbr" alt="" src="'+kzE(br.logo)+'">':'')+
+  '<div class="kztabs" role="navigation" aria-label="Kundenbereich">'+KZT.filter(function(t){return t[0]!=='more'}).map(function(t){return '<button data-kzt="'+t[0]+'">'+t[3]+'</button>'}).join('')+'</div>'+
+  '<button class="kzme" data-kzt="more" aria-label="Mehr"><span><b>'+kzE(nm)+'</b><small>Kundenbereich</small></span><span class="kzav">'+kzE(kzIni(nm))+'</span></button></header>'+
+  '<main class="kzmain"><header class="kzhd"><span class="kzlm"><i></i></span><b>oxivo</b><span class="kzav sm">'+kzE(kzIni(nm))+'</span></header><div id="kzv"></div></main>'+
+  '<div class="kzdock" role="navigation" aria-label="Kundenbereich">'+KZT.filter(function(t){return t[0]!=='chk'}).map(function(t){return '<button data-kzt="'+t[0]+'"><i class="ic '+t[2]+'"></i><span>'+t[1]+'</span></button>'}).join('')+'</div>';
+ kzGo(KZ.d?KZ.tab:'load')}
+function kzGo(t){KZ.tab=(t==='load'||t==='off')?KZ.tab:t;var v=document.getElementById('kzv');if(!v)return;
+ document.querySelectorAll('#kzapp [data-kzt]').forEach(function(b){b.classList.toggle('on',b.dataset.kzt===t||(t==='chk'&&b.dataset.kzt==='more'&&!!b.closest('.kzdock')))});
+ if(t==='load'){v.innerHTML='<p class="kzempty">Daten werden geladen …</p>';return}
+ if(t==='off'){v.innerHTML='<div class="kzcard"><h3>Zugang nicht mehr aktiv</h3><p class="kzsub">Dein Coach hat diesen Zugang beendet oder erneuert. Bitte melde dich bei ihm für einen neuen Code.</p><button class="kzbtn" data-kzout>Abmelden</button></div>';return}
+ v.innerHTML=({home:kzHome,plan:kzPlan,prog:kzProg,chk:kzChk,more:kzMore}[t]||kzHome)();v.scrollTop=0;try{window.scrollTo(0,0)}catch(e){}}
+
+/* ---------- Ansichten ---------- */
+function kzBand(){var kd=KZ.d.kd||{},br=KZ.d.brand||{},L=kzLast(),R=kzRetest(),td=kzToday();
+ var k1=L?'<div class="kzkp"><b>'+kzE(kzNum(L.snap.big)||L.snap.big)+'</b><small>'+kzE(L.snap.title)+'</small></div>':'';
+ var k2=R?'<div class="kzkp"><b>'+Math.max(0,kzDays(td,R.d))+'</b><small>Tage bis Retest</small></div>':'';
+ return '<div class="kzband"><div><small>Dein Bereich</small><h2>Hallo '+kzE(kzFirst(kd.n))+'</h2><p>Coach: '+kzE(br.name||KZ.d.coach||'')+'</p></div>'+k1+k2+'</div>'}
+function kzWeekCard(full){var P=kzPlanWeek();if(!P)return full?'':'';var S=kzDone(),wk=kzWeek(),n=0,li='';
+ for(var i=1;i<=P.f;i++){var k=wk+'-'+i,on=!!S[k];if(on)n++;li+='<li><button class="kzck'+(on?' on':'')+'" data-kzdone="'+k+'" aria-pressed="'+on+'"><i></i><span>Einheit '+i+'</span></button></li>'}
+ return '<div class="kzcard"><div class="kzrow"><small>'+(P.over?'Plan abgeschlossen · Retest fällig':'Training diese Woche · Woche '+P.wk+' von '+P.of)+'</small><em>'+n+' / '+P.f+'</em></div><ul class="kzwk">'+li+'</ul>'+(full?'':'<button class="kzlink" data-kzt="plan">Ganzer Plan</button>')+'</div>'}
+function kzHome(){var R=kzRetest(),td=kzToday(),S=kzSeries(),C=kzChecks(),cw=C.some(function(c){return kzWeek(c.at)===kzWeek()});var h=kzBand();
+ if(!kzLS(KZI))h+='<div class="kzcard kzintro"><div><b>Willkommen in deinem Bereich</b><p class="kzsub">Hier siehst du deinen Trainingsplan, alle Tests mit Verlauf und deinen nächsten Retest. Hake erledigte Einheiten ab und mach einmal pro Woche einen kurzen Check-in – dein Coach sieht beides.</p></div><button class="kzx" data-kzintro aria-label="Schliessen"><i class="ic ic-close"></i></button></div>';
+ var r1='',r2='',r3='';if(R)r2+='<div class="kzcard kzhi"><div><small>Nächster Retest</small><b>'+kzE(R.m.snap.title)+' · '+(R.d<td?'fällig seit '+kzDays(R.d,td)+' Tagen':R.d===td?'heute':'in '+kzDays(td,R.d)+' Tagen')+'</b><span>ab '+kzDate(R.d)+' · Termin mit deinem Coach abmachen</span></div><button class="kzbtn sm" data-kzics>Kalender</button></div>';
+ r1+=kzWeekCard(false);
+ if(S.length){var s=S[0],m=s[s.length-1],v=s.map(function(x){return kzNum(x.snap.big)}),d=v.length>1&&isFinite(v[0])&&isFinite(v[v.length-1])?v[v.length-1]-v[0]:null;
+  r2+='<div class="kzcard"><div class="kzrow"><small>Dein Fortschritt · '+kzE(m.snap.title)+'</small>'+(d!=null&&d!==0?'<em>'+(d>0?'+':'')+(Math.round(d*10)/10)+'</em>':'')+'</div>'+(kzSpark(v,true)||'<p class="kzbig">'+kzE(m.snap.big)+'</p><span class="kzsub">Nach dem nächsten Test siehst du hier deinen Verlauf.</span>')+'<button class="kzlink" data-kzt="prog">Alle Tests</button></div>'}
+ else r2+='<div class="kzcard"><small class="kzsm">Noch keine Tests</small><p class="kzsub">Sobald dein Coach den ersten Test erfasst hat, erscheint er hier.</p></div>';
+ r3+='<div class="kzcard kzrow kzcta"><div><small>Check-in diese Woche</small><b>'+(cw?'Erledigt – danke!':'Wie fühlst du dich?')+'</b></div><button class="kzbtn'+(cw?' sm':' dk')+'" data-kzt="chk">'+(cw?'Ansehen':'Eintragen')+'</button></div>';
+ r3+=cw?'':kzQuick();h+='<div class="kzg3"><div class="kzc1">'+r1+'</div><div class="kzc2">'+r2+'</div><div class="kzc3">'+r3+'</div></div>';
+ return h}
+function kzClean(html){try{var d=new DOMParser().parseFromString('<div>'+html+'</div>','text/html');d.querySelectorAll('script,style,iframe,object,embed,form,input,select,textarea,button,link,meta').forEach(function(x){x.remove()});
+ d.querySelectorAll('*').forEach(function(el){[].slice.call(el.attributes).forEach(function(a){if(/^on/i.test(a.name)||a.name==='contenteditable'||(/^(href|src)$/i.test(a.name)&&/^\s*javascript:/i.test(a.value)))el.removeAttribute(a.name)})});return d.body.firstChild.innerHTML}catch(e){return ''}}
+function kzPlan(){var m=kzPlanM();if(!m)return '<h2 class="kzh">Trainingsplan</h2><div class="kzcard"><p class="kzsub">Dein Coach hat dir noch keinen Trainingsplan freigegeben. Er erscheint hier, sobald er erstellt ist.</p></div>';
+ var I=m.tp.inp||{},T={},M={};try{T=TPZ;M=TPM}catch(e){}
+ return '<h2 class="kzh">Trainingsplan</h2><p class="kzsub">'+[T[I.ziel],M[I.mode],(I.weeks||8)+' Wochen',(I.f||3)+'× pro Woche'].filter(Boolean).map(kzE).join(' · ')+' · erstellt am '+kzDate(m.d)+'</p>'+kzWeekCard(true)+'<div class="kzcard kzplan">'+kzClean(m.tp.html||'')+'</div>'}
+function kzProg(){var S=kzSeries();if(!S.length)return '<h2 class="kzh">Fortschritt</h2><div class="kzcard"><p class="kzsub">Noch keine Tests erfasst.</p></div>';
+ return '<h2 class="kzh">Fortschritt</h2>'+S.map(function(s){var m=s[s.length-1],v=s.map(function(x){return kzNum(x.snap.big)}),d=v.length>1&&isFinite(v[0])&&isFinite(v[v.length-1])?Math.round((v[v.length-1]-v[0])*10)/10:null;
+  return '<div class="kzcard"><div class="kzrow"><div><small>'+kzE(m.snap.title)+'</small><p class="kzbig">'+kzE(m.snap.big)+'</p>'+(m.snap.cat?'<span class="kzchip">'+kzE(m.snap.cat)+'</span>':'')+'</div>'+(d?'<em>'+(d>0?'+':'')+d+' seit '+kzDate(s[0].d)+'</em>':'')+'</div>'+kzSpark(v,true)+
+   '<ul class="kzhist">'+s.slice().reverse().map(function(x){return '<li><span>'+kzDate(x.d)+'</span><b>'+kzE(x.snap.big)+'</b><button class="kzlink" data-kzrep="'+kzE(x.id)+'">Bericht</button></li>'}).join('')+'</ul></div>'}).join('')}
+var KZF=['sehr schlecht','eher schlecht','okay','gut','sehr gut'];
+function kzChk(){var C=kzChecks(),cw=C.filter(function(c){return kzWeek(c.at)===kzWeek()})[0];
+ var sc=function(n,lab){return '<div class="kzq"><b>'+lab+'</b><div class="kzsc" role="radiogroup" aria-label="'+lab+'">'+[1,2,3,4,5].map(function(i){return '<button type="button" role="radio" aria-checked="false" data-kzsc="'+n+'" data-v="'+i+'">'+i+'</button>'}).join('')+'</div><div class="kzscl"><span>'+KZF[0]+'</span><span>'+KZF[4]+'</span></div></div>'};
+ return '<h2 class="kzh">Check-in</h2><p class="kzsub">Einmal pro Woche, dauert 20 Sekunden. Dein Coach sieht deine Angaben und kann das Training anpassen.</p>'+
+  (cw?'<div class="kzcard kzok"><b>Diese Woche schon erledigt</b><span class="kzsub">Du kannst trotzdem einen weiteren Eintrag machen.</span></div>':'')+
+  '<form class="kzcard kzform" id="kzchk">'+sc('f','Befinden')+sc('s','Schlaf und Erholung')+sc('e','Energie im Training')+
+  '<label>Gewicht (kg, freiwillig)<input id="kz-kg" type="number" inputmode="decimal" min="30" max="300" step="0.1"></label><label>Bemerkung (freiwillig)<textarea id="kz-n" rows="2" maxlength="300" placeholder="z. B. Knie zwickt seit Dienstag"></textarea></label><p class="kzerr" id="kzerr" aria-live="polite"></p><button class="kzbtn dk" type="submit">Check-in senden</button></form>'+
+  (C.length?'<h3 class="kzh3">Bisherige Check-ins</h3>'+C.slice(0,12).map(function(c){var d=c.d||{};return '<div class="kzcard kzcin"><small>'+kzDate((c.at||'').slice(0,10))+'</small><span>Befinden '+(d.f||'–')+' · Schlaf '+(d.s||'–')+' · Energie '+(d.e||'–')+(d.kg?' · '+kzE(d.kg)+' kg':'')+'</span>'+(d.n?'<p>'+kzE(d.n)+'</p>':'')+'</div>'}).join(''):'')}
+function kzQuick(){var sc=function(n,lab){return '<small>'+lab+'</small><div class="kzsc" role="radiogroup" aria-label="'+lab+'">'+[1,2,3,4,5].map(function(i){return '<button type="button" role="radio" aria-checked="false" data-kzsc="'+n+'" data-v="'+i+'">'+i+'</button>'}).join('')+'</div>'};
+ return '<form class="kzcard kzform kzquick" id="kzchk"><div><small>Check-in diese Woche</small><b>Wie fühlst du dich?</b></div>'+sc('f','Befinden')+sc('s','Schlaf und Erholung')+sc('e','Energie im Training')+'<p class="kzerr" id="kzerr" aria-live="polite"></p><div class="kzrow"><button class="kzbtn dk" type="submit">Senden</button><button class="kzlink" type="button" data-kzt="chk">Mit Gewicht und Bemerkung</button></div></form>'}
+function kzMore(){var col=kzLS(KZC)||'turk',br=KZ.d.brand||{};
+ return '<h2 class="kzh">Mehr</h2><button class="kzcard kzrow kzmore" data-kzt="chk"><div><b>Check-in</b><small>Befinden, Schlaf, Energie</small></div><i class="ic ic-chev"></i></button>'+
+  '<div class="kzcard"><b>Farbe</b><p class="kzsub">Wähle die Farbe für deinen Bereich.</p><div class="kzcols">'+Object.keys(KZCOL).map(function(k){return '<button class="kzcol'+(k===col?' on':'')+'" data-kzcol="'+k+'" data-kzc="'+k+'" aria-pressed="'+(k===col)+'"><i></i><span>'+KZCOL[k]+'</span></button>'}).join('')+'</div></div>'+
+  '<div class="kzcard"><b>Dein Coach</b><p class="kzsub">'+kzE(br.name||KZ.d.coach||'')+(br.line?'<br>'+kzE(br.line):'')+'</p><p class="kzsub">Fragen zum Training stellst du am besten direkt deinem Coach.</p></div>'+
+  '<div class="kzcard"><b>Sprache</b><div class="kzlang"><a href="index.html">Deutsch</a><a href="en.html">English</a><a href="fr.html">Français</a></div></div>'+
+  '<div class="kzcard"><b>Datenschutz</b><p class="kzsub">Du siehst nur deine eigenen Daten. Gespeichert sind sie bei deinem Coach; er kann den Zugang jederzeit beenden. Auf diesem Gerät liegt nur eine Kopie für den Offline-Betrieb – beim Abmelden wird sie gelöscht.</p></div>'+
+  '<button class="kzbtn wide" data-kzout>Abmelden</button>'}
+
+/* ---------- Aktionen ---------- */
+function kzRep(id){var m=kzMs().filter(function(x){return x.id===id})[0];if(!m)return;var h='';try{h=lvReport(m)}catch(e){h=''}
+ if(!h){alert('Bericht kann nicht angezeigt werden.');return}
+ var o=document.createElement('div');o.className='kzrep';o.innerHTML='<div class="kzrepb"><button class="kzbtn sm" data-kzprint>Drucken / PDF</button><button class="kzbtn sm" data-kzrepx>Schliessen</button></div><iframe title="Testbericht"></iframe>';document.body.appendChild(o);o.querySelector('iframe').srcdoc=h}
+function kzIcs(){var R=kzRetest();if(!R)return;var d=R.d.replace(/-/g,''),t='Retest: '+R.m.snap.title;
+ var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//oxivo//kunde//DE\r\nBEGIN:VEVENT\r\nUID:kz-'+d+'-'+(R.m.id||'x')+'@oxivo.app\r\nDTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z\r\nDTSTART;VALUE=DATE:'+d+'\r\nSUMMARY:'+t.replace(/[,;]/g,' ')+'\r\nDESCRIPTION:Termin mit deinem Coach abmachen.\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='Retest.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
+function kzQ(){try{return JSON.parse(kzLS('oxivo-kzq')||'[]')}catch(e){return []}}
+function kzAdd(kind,k,data){var L=KZ.d.log=KZ.d.log||[],e={kind:kind,k:k,d:data||null,at:new Date().toISOString()};L.push(e);kzLS(KZD,JSON.stringify(KZ.d));
+ return window.oxDB('kz_log_add',{c:KZ.c,kind:kind,k:k,data:data||null}).then(function(r){if(r!==true)throw 0;return true}).catch(function(){var q=kzQ();q.push(e);kzLS('oxivo-kzq',JSON.stringify(q.slice(-50)));return false})}
+function kzFlush(){var q=kzQ();if(!q.length)return Promise.resolve();var rest=[];return q.reduce(function(P,e){return P.then(function(){return window.oxDB('kz_log_add',{c:KZ.c,kind:e.kind,k:e.k,data:e.d}).then(function(r){if(r!==true)rest.push(e)}).catch(function(){rest.push(e)})})},Promise.resolve()).then(function(){kzLS('oxivo-kzq',rest.length?JSON.stringify(rest):null)})}
+
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kzt],[data-kzdone],[data-kzout],[data-kzintro],[data-kzics],[data-kzrep],[data-kzrepx],[data-kzprint],[data-kzcol],[data-kzsc]');if(!b||!document.getElementById('kzapp')&&!b.closest('.kzrep'))return;
+ if(b.dataset.kzt){kzGo(b.dataset.kzt);return}
+ if(b.dataset.kzdone){var on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);kzAdd(on?'done':'undone',b.dataset.kzdone);var c=b.closest('.kzcard'),em=c&&c.querySelector('.kzrow em');if(em){var n=c.querySelectorAll('.kzck.on').length,t=c.querySelectorAll('.kzck').length;em.textContent=n+' / '+t}return}
+ if(b.hasAttribute('data-kzout')){kzOut();return}
+ if(b.hasAttribute('data-kzintro')){kzLS(KZI,'1');var x=b.closest('.kzintro');if(x)x.remove();return}
+ if(b.hasAttribute('data-kzics')){kzIcs();return}
+ if(b.dataset.kzrep){kzRep(b.dataset.kzrep);return}
+ if(b.hasAttribute('data-kzrepx')){var r=b.closest('.kzrep');if(r)r.remove();return}
+ if(b.hasAttribute('data-kzprint')){var f=b.closest('.kzrep').querySelector('iframe');try{f.contentWindow.focus();f.contentWindow.print()}catch(x){}return}
+ if(b.dataset.kzcol){kzLS(KZC,b.dataset.kzcol);var a=document.getElementById('kzapp');a.dataset.kzc=b.dataset.kzcol;document.documentElement.dataset.kzc=b.dataset.kzcol;document.querySelectorAll('[data-kzcol]').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});return}
+ if(b.dataset.kzsc){b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});return}});
+document.addEventListener('submit',function(e){if(e.target.id!=='kzchk')return;e.preventDefault();var f=e.target,d={};
+ ['f','s','e'].forEach(function(k){var o=f.querySelector('[data-kzsc="'+k+'"].on');if(o)d[k]=+o.dataset.v});var er=f.querySelector('#kzerr');
+ if(!d.f){er.textContent='Bitte mindestens das Befinden wählen.';return}
+ var ki=f.querySelector('#kz-kg'),ni=f.querySelector('#kz-n');var kg=ki?parseFloat(String(ki.value).replace(',','.')):NaN;if(isFinite(kg)&&kg>=30&&kg<=300)d.kg=Math.round(kg*10)/10;var n=ni?ni.value.trim():'';if(n)d.n=n.slice(0,300);
+ var bt=f.querySelector('button[type=submit]');bt.disabled=true;kzAdd('checkin',kzWeek(),d).then(function(ok){bt.disabled=false;if(!ok){}kzGo(KZ.tab)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var r=document.querySelector('.kzrep');if(r)r.remove()}});
+
+/* Kunden-Link #kz=K-XXXXXX: Code im Anmeldefeld vorbereiten */
+(function(){var m=/[#&]kz=(K-[A-Z0-9]{6})/i.exec(location.hash||'');if(!m)return;var c=m[1].toUpperCase();
+ if(kzLS(KZK)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return}
+ var n=0;(function fill(){var i=document.getElementById('oxcode');if(i){i.value=c;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}var cb=document.getElementById('oxnb');if(cb)try{cb.focus()}catch(e){};return}if(++n<60)setTimeout(fill,100)})()})();
+
+/* ==== Trainer-Seite: Kunden-Zugang im Kundenprofil ==== */
+function kzmAcc(){var A=window.oxAcc&&window.oxAcc();return A&&A.s==='admin'?A:null}/* vorerst nur Admin (13.12.) – später coach/doz/admin */
+function kzmKd(){var pv=document.getElementById('prof'),nk=pv&&String(pv.dataset.name||'').trim().toLowerCase();if(!nk)return null;try{return kdAll().filter(function(x){return String(x.n||'').trim().toLowerCase()===nk})[0]||null}catch(e){return null}}
+function kzmClose(){var o=document.getElementById('kzm');if(o)o.remove()}
+function kzmOpen(){var A=kzmAcc(),C=kzmKd();if(!A||!C)return;kzmClose();var o=document.createElement('div');o.id='kzm';o.className='kzm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+ o.innerHTML='<div class="kzmb"><div class="kzmh"><div><small>Kunden-Zugang</small><h3>'+kzE(C.n)+'</h3></div><button class="kzx" data-kzmx aria-label="Schliessen"><i class="ic ic-close"></i></button></div><div id="kzmc"><p class="kzsub">Lade …</p></div></div>';document.body.appendChild(o);
+ if(!C.cons){document.getElementById('kzmc').innerHTML='<p class="kzsub">Für einen Kunden-Zugang braucht es zuerst die Einwilligung der Person. Erfasse sie im Profil unter «Einwilligung» – danach kannst du hier den Code erstellen.</p>';return}
+ kzmLoad()}
+function kzmLoad(){var A=kzmAcc(),C=kzmKd(),el=document.getElementById('kzmc');if(!A||!C||!el)return;
+ window.oxDB('kz_info',{p:A.c,kd_id:C.id}).then(function(r){if(!r||!r.ok){el.innerHTML='<p class="kzsub">Konnte nicht geladen werden. Bitte später nochmals versuchen.</p>';return}
+  if(r.none){el.innerHTML='<p class="kzsub">'+kzE(kzFirst(C.n))+' bekommt einen eigenen Code und sieht damit in der App nur die eigenen Daten: Trainingsplan, Tests mit Verlauf, nächsten Retest und Berichte. Erledigte Einheiten und wöchentliche Check-ins siehst du hier.</p><ul class="kzmli"><li>Nur lesend – Tests und Plan bearbeitest weiterhin du.</li><li>Notizen und medizinische Angaben bleiben bei dir.</li><li>Du kannst den Zugang jederzeit sperren oder erneuern.</li></ul><p class="kzerr" id="kzmerr"></p><button class="kzbtn dk wide" data-kzmnew>Zugang erstellen</button>';return}
+  var u=APPURL+'#kz='+r.code,ch=(r.log||[]).filter(function(l){return l.kind==='checkin'}),S={};(r.log||[]).slice().reverse().forEach(function(l){if(l.kind==='done')S[l.k]=1;else if(l.kind==='undone')delete S[l.k]});var wk=kzWeek(),dn=Object.keys(S).filter(function(k){return k.indexOf(wk)===0}).length,tot=Object.keys(S).length;
+  el.innerHTML='<div class="kzmcode'+(r.active?'':' off')+'"><div class="kzmqr">'+(r.active?qrSVG(u):'')+'</div><div><small>'+(r.active?'Code':'Gesperrt')+'</small><b>'+kzE(r.code)+'</b><span class="kzsub">'+(r.last_seen?'Zuletzt geöffnet: '+kzDate(String(r.last_seen).slice(0,10)):'Noch nicht geöffnet')+'</span></div></div>'+
+   (r.active?'<p class="kzsub">So geht’s: QR-Code mit der Handykamera scannen oder den Link schicken. In der App den Code eingeben, fertig.</p><div class="kzmbtn"><button class="kzbtn sm" data-kzmcopy="'+kzE(u)+'">Link kopieren</button>'+(navigator.share?'<button class="kzbtn sm" data-kzmshare="'+kzE(u)+'">Teilen</button>':'')+'</div>':'')+
+   '<div class="kzmst"><div><b>'+dn+'</b><small>Einheiten diese Woche</small></div><div><b>'+tot+'</b><small>Einheiten total</small></div><div><b>'+ch.length+'</b><small>Check-ins</small></div></div>'+
+   (ch.length?'<h4>Letzte Check-ins</h4>'+ch.slice(0,6).map(function(c){var d=c.d||{};return '<div class="kzcin"><small>'+kzDate(String(c.at).slice(0,10))+'</small><span>Befinden '+(d.f||'–')+' · Schlaf '+(d.s||'–')+' · Energie '+(d.e||'–')+(d.kg?' · '+kzE(d.kg)+' kg':'')+'</span>'+(d.n?'<p>'+kzE(d.n)+'</p>':'')+'</div>'}).join(''):'')+
+   '<div class="kzmbtn foot"><button class="kzbtn sm" data-kzmset="'+(r.active?0:1)+'">'+(r.active?'Zugang sperren':'Wieder aktivieren')+'</button><button class="kzbtn sm" data-kzmrenew>Neuer Code</button></div>'})
+ .catch(function(){el.innerHTML='<p class="kzsub">Keine Verbindung.</p>'})}
+function kzmCreate(renew){var A=kzmAcc(),C=kzmKd(),er=document.getElementById('kzmerr');if(!A||!C)return;
+ var go=function(t){return window.oxDB('kz_create',{p:A.c,kd_id:C.id,renew:!!renew}).then(function(r){if(r&&r.ok){kzmLoad();return}
+  if(r&&r.err==='sync'&&!t){if(er)er.textContent='Kundendaten werden abgeglichen …';try{if(typeof synRun==='function'){window.SYT=0;synRun()}}catch(x){}setTimeout(function(){go(1)},2500);return}
+  if(er)er.textContent=r&&r.err==='cons'?'Zuerst die Einwilligung erfassen.':r&&r.err==='role'?'Kunden-Zugänge gibt es mit Oxivo Pro.':r&&r.err==='sync'?'Die Kundendaten sind noch nicht in der Cloud. Bitte kurz warten und nochmals versuchen.':'Hat nicht geklappt. Bitte nochmals versuchen.'})};go(0)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kzopen],[data-kzmx],[data-kzmnew],[data-kzmrenew],[data-kzmset],[data-kzmcopy],[data-kzmshare]');if(!b)return;
+ if(b.hasAttribute('data-kzopen')){kzmOpen();return}
+ if(b.hasAttribute('data-kzmx')){kzmClose();return}
+ if(b.hasAttribute('data-kzmnew')){b.disabled=true;kzmCreate(false);return}
+ if(b.hasAttribute('data-kzmrenew')){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Alter Code wird ungültig – sicher?';return}kzmCreate(true);return}
+ if(b.dataset.kzmset!=null){var A=kzmAcc(),C=kzmKd();if(!A||!C)return;window.oxDB('kz_set',{p:A.c,kd_id:C.id,active:b.dataset.kzmset==='1'}).then(kzmLoad);return}
+ if(b.dataset.kzmcopy){try{navigator.clipboard.writeText(b.dataset.kzmcopy).then(function(){b.textContent='Kopiert'})}catch(x){}return}
+ if(b.dataset.kzmshare){try{navigator.share({title:'Oxivo',text:'Dein persönlicher Bereich bei Oxivo',url:b.dataset.kzmshare})}catch(x){}return}});
+document.addEventListener('click',function(e){var o=document.getElementById('kzm');if(o&&e.target===o)kzmClose()});
 
 }
 
