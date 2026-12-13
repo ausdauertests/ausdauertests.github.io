@@ -6,7 +6,7 @@
    BLV/SGE Lebensmittelpyramide, Watson et al. 2015 (Schlaf), Kristensen et al. 2005 (CBI, Wertung 0–100; Schwelle 50
    wie in der PUMA-Studie, Borritz 2006), EKSN 2026 (Alkohol: «weniger ist besser»), BAG (Rauschtrinken 4/5 Gläser).
    Alles mit «Praxisregel» markiert ist eine Einteilung von Oxivo, kein Normwert.
-   Daten nur auf diesem Gerät: localStorage oxivo-ls-v1 (kommt in die Cloud-Sicherung), Fotos in IndexedDB oxivo-ls (nicht). */
+   Daten nur auf diesem Gerät: localStorage oxivo-ls-v1 (kommt in die Cloud-Sicherung), Fotos in IndexedDB oxivo-ls:<Besitzer> (pro Code getrennt, nicht in der Cloud-Sicherung). */
 (function(){
 if(window.oxLs)return;
 const K='oxivo-ls-v1';
@@ -24,7 +24,7 @@ function toast(t){try{window.oxToast?window.oxToast(t):alert(t)}catch(e){}}
 
 /* ---------- Fotos (IndexedDB) ---------- */
 let DBP=null;
-function idb(){if(DBP)return DBP;DBP=new Promise((res,rej)=>{try{const q=indexedDB.open('oxivo-ls',1);q.onupgradeneeded=()=>q.result.createObjectStore('img');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}});return DBP}
+function idb(){if(DBP)return DBP;DBP=new Promise((res,rej)=>{try{const q=indexedDB.open('oxivo-ls:'+(localStorage.getItem('oxivo-owner')||'x'),1);q.onupgradeneeded=()=>q.result.createObjectStore('img');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}});return DBP}
 async function imgPut(id,v){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('img','readwrite');t.objectStore('img').put(v,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
 async function imgGet(id){const db=await idb();return new Promise(res=>{const q=db.transaction('img').objectStore('img').get(id);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}
 async function imgDel(id){try{const db=await idb();db.transaction('img','readwrite').objectStore('img').delete(id)}catch(e){}}
