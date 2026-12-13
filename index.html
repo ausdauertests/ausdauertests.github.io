@@ -323,6 +323,45 @@ html[data-role=coach] [data-bt]{display:none!important}
 .ntcbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:8000;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-radius:16px;background:var(--ink);color:var(--bg);box-shadow:0 10px 30px rgba(0,0,0,.25)}.ntcbar>div{flex:1;min-width:0}.ntcbar b{display:block;font-size:15px}.ntcbar span{display:block;font-size:13.5px;opacity:.85;margin-top:2px}
 .ntcgo{min-height:36px;padding:0 12px;border-radius:10px;border:0;background:var(--bg);color:var(--ink);font:700 13px DM Sans,Arial;cursor:pointer}.ntcx{width:36px;height:36px;min-height:36px;border-radius:50%;border:0;background:transparent;color:var(--bg);cursor:pointer;display:grid;place-items:center}.ntcx .ic{background:currentColor}
 html.mddock .ntcbar{bottom:24px}body:has(#oxtour) .ntcbar,html.asview .ntcbar{display:none}
+/* PC-Kopfleiste (13.12.) */
+#oxtop{display:none}
+html.oxtop body{padding-top:72px}
+html.oxtop #oxtop{display:flex;align-items:center;gap:6px;position:fixed;top:0;left:0;right:0;height:64px;z-index:45;padding:0 24px;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+html.oxtop.mddock:not(.mdcol) #oxtop{left:var(--mdw)}
+html.oxtop.lvon #oxtop{z-index:4}
+.oxtb{display:flex;align-items:center;gap:9px;margin-right:18px;color:var(--ink);text-decoration:none}.oxtb svg{width:34px;height:34px}.oxtb b{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.oxtt{display:flex;gap:2px;min-width:0;overflow:hidden}
+.oxtab{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 15px;border:0;border-radius:99px;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;opacity:.82;transition:background .15s,opacity .15s}
+.oxtab:hover{opacity:1;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.oxtab[aria-current=page]{opacity:1;background:var(--ink);color:var(--bg)}.oxtab svg{width:15px;height:15px}
+.oxtsp{flex:1}
+.oxtic{width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.oxtlg{display:flex}.oxtlg .langdd{margin:0 4px}
+.oxtme{display:flex;align-items:center;gap:10px;margin-left:6px;padding:4px 4px 4px 12px;border:1px solid transparent;border-radius:99px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-align:right}
+.oxtme:hover{border-color:var(--line);background:var(--card)}
+.oxtnm{display:grid;line-height:1.2}.oxtnm b{font-size:14px;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.oxtnm small{font-size:12px;color:var(--sub)}
+.oxtme img{width:40px;height:40px;object-fit:contain}
+.oxtav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--mT,#fff);background:linear-gradient(135deg,var(--mC,#5a6068),var(--mA,#c9ced4) 50%,var(--mC,#5a6068))}
+html.oxtop header .brand,html.oxtop header .srbtn,html.oxtop header .rkhd,html.oxtop #menubtn,html.oxtop #oxrails,html.oxtop.mdcol #mdtog{display:none!important}
+#oxtdd{position:fixed;z-index:60;min-width:240px;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 18px 40px rgb(0 0 0/.16);display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;animation:oxtdin .16s ease-out}
+@keyframes oxtdin{from{opacity:0;transform:translateY(-4px)}}
+.oxtdg{display:grid;align-content:start;gap:1px}.oxtdg small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);padding:4px 10px}
+.oxtdg a,.oxtdg button{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font:inherit;font-size:14.5px;border:0;background:none;cursor:pointer;text-align:left}
+.oxtdg a:hover,.oxtdg button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}.oxtdg em{font-style:normal;font-size:10.5px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:1px 7px;color:var(--sub)}
+html.oxnat .oxtk{display:none}html.oxnat #oxtdd{grid-template-columns:1fr}
+@media(max-width:1180px){.oxtab{padding:0 11px;font-size:14px}.oxtnm{display:none}}
+@media print{#oxtop,#oxtdd{display:none!important}html.oxtop body{padding-top:0}}
+html.oxtop header{min-height:0!important}
+.oxtab{flex:none}.oxtt{overflow-x:auto;scrollbar-width:none}.oxtt::-webkit-scrollbar{display:none}
+html.oxtop.mddock:not(.mdcol) .oxtab{padding:0 10px;font-size:14px}html.oxtop.mddock:not(.mdcol) .oxtnm{display:none}html.oxtop.mddock:not(.mdcol) .oxtb{margin-right:8px}
+html.oxtop #oxtop{border-bottom:0}
+.oxtekg{position:absolute;left:0;right:0;bottom:-11px;width:100%;height:22px;pointer-events:none;overflow:visible}
+.oxtekg path{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.oxtek0{stroke:var(--line);stroke-width:1}
+.oxtek1{stroke:var(--mC,var(--acc,#888));stroke-width:2;stroke-dasharray:90 1000;stroke-dashoffset:90;animation:oxtek 7s linear infinite;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--mC,var(--acc,#888)) 60%,transparent))}
+@keyframes oxtek{0%{stroke-dashoffset:90}70%,100%{stroke-dashoffset:-1000}}
+@media(prefers-reduced-motion:reduce){.oxtek1{animation:none;stroke-dasharray:none;opacity:.35}}
+
 /* Battle «Arena Graphit» (13.12.) */
 #bt .btbox{--bg:#17181c;--card:#1f2127;--ink:#f4f4f2;--sub:#a9acb2;--line:#34373f;--tl:#2a2d34;background:radial-gradient(120% 55% at 50% 0%,#33363d 0%,#1b1c21 55%,#141518 100%);color:var(--ink);border-color:#2c2f36}
 #bt .btbox .lvtop,#bt .btbox .lkh,#bt .btbox h3,#bt .btbox h4{color:var(--ink)}#bt .btbox .lvx,#bt .btbox .lkback{color:var(--ink);border-color:rgb(255 255 255/.25);background:rgb(255 255 255/.06)}
@@ -8531,6 +8570,45 @@ const mq=matchMedia('(max-width:999px)');function chk(){let on=false;try{on=mq.m
 chk();setInterval(chk,800);try{mq.addEventListener('change',chk)}catch(e){}
 })();</script>
 
+<script>/* oxtop */
+(function(){const H=document.documentElement,$=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const sv=p=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const AUS=['wahl','astrand','pwc','conconi','cooper','gehtest','ukk','laktat'];
+function role(){const A=window.oxAcc&&window.oxAcc();if(!A)return'';if(A.s==='admin')return'admin';return H.dataset.role||''}
+function tabs(r){const T={home:['Übersicht'],tests:['Tests',1],lern:['Lernen'],auf:['Aufträge'],unt:['Unterricht'],kun:['Kunden'],team:['Team'],chat:['Chat'],ern:['Lebensstil'],adm:['Verwaltung']};
+ const L=r==='stud'?['home','tests','lern','auf','chat']:r==='doz'||r==='all'?['home','unt','tests','lern','chat']:r==='coach'?['home','kun','tests','team','chat']:r==='admin'?['home','tests','lern','unt','kun','ern','adm']:['home','tests','lern'];
+ return L.map(k=>({k,t:T[k][0],dd:T[k][1]}))}
+function cur(){const t=H.dataset.tab||'start';return t==='start'?'home':AUS.includes(t)?'tests':t==='auftrag'?'auf':''}
+function who(){const A=window.oxAcc&&window.oxAcc()||{},r=role();let n='',s='',img='';
+ if(r==='stud'){try{n=rkName()||(typeof spName==='function'&&spName())||''}catch(e){}let t=-1;try{t=window.__rkTier==null?-1:+window.__rkTier}catch(e){}
+  if(t>=0&&window.OXR){s=window.OXR.T[t].n;try{if(!rkHide())img=`media/rank/r${t}.webp`}catch(e){}}else s='Lernende'}
+ else{n=A.l||'';s=r==='admin'?'Admin':r==='coach'?'Trainer/in':r==='doz'||r==='all'?'Dozierende':''}
+ if(!n)n=A.l||'oxivo';const ini=n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();return{n,s,img,ini}}
+let bar=null,dd=null,R0='';
+function build(){const r=role();R0=r;if(!bar){bar=document.createElement('div');bar.id='oxtop';bar.setAttribute('role','navigation');bar.setAttribute('aria-label','Hauptbereiche');document.body.prepend(bar)}
+ const lg=document.querySelector('header .brand svg'),W=who();
+ bar.innerHTML=`<svg class="oxtekg" viewBox="0 0 1440 15" preserveAspectRatio="none" aria-hidden="true"><path class="oxtek0" d="M0 11 L90 11 L100 8 L108 11 L116 11 L122 13 L130 1 L138 14 L144 11 L160 11 L172 7 L186 11 L330 11 L340 8 L348 11 L356 11 L362 13 L370 1 L378 14 L384 11 L400 11 L412 7 L426 11 L570 11 L580 8 L588 11 L596 11 L602 13 L610 1 L618 14 L624 11 L640 11 L652 7 L666 11 L810 11 L820 8 L828 11 L836 11 L842 13 L850 1 L858 14 L864 11 L880 11 L892 7 L906 11 L1050 11 L1060 8 L1068 11 L1076 11 L1082 13 L1090 1 L1098 14 L1104 11 L1120 11 L1132 7 L1146 11 L1290 11 L1300 8 L1308 11 L1316 11 L1322 13 L1330 1 L1338 14 L1344 11 L1360 11 L1372 7 L1386 11 L1440 11"/><path class="oxtek1" pathLength="1000" d="M0 11 L90 11 L100 8 L108 11 L116 11 L122 13 L130 1 L138 14 L144 11 L160 11 L172 7 L186 11 L330 11 L340 8 L348 11 L356 11 L362 13 L370 1 L378 14 L384 11 L400 11 L412 7 L426 11 L570 11 L580 8 L588 11 L596 11 L602 13 L610 1 L618 14 L624 11 L640 11 L652 7 L666 11 L810 11 L820 8 L828 11 L836 11 L842 13 L850 1 L858 14 L864 11 L880 11 L892 7 L906 11 L1050 11 L1060 8 L1068 11 L1076 11 L1082 13 L1090 1 L1098 14 L1104 11 L1120 11 L1132 7 L1146 11 L1290 11 L1300 8 L1308 11 L1316 11 L1322 13 L1330 1 L1338 14 L1344 11 L1360 11 L1372 7 L1386 11 L1440 11"/></svg><a class="oxtb" href="#" aria-label="Start">${lg?lg.outerHTML:''}<b>oxivo</b></a><div class="oxtt">${tabs(r).map(x=>`<button type="button" class="oxtab" data-oxt="${x.k}"${x.dd?' aria-haspopup="true" aria-expanded="false"':''}>${x.t}${x.dd?sv('<path d="m6 9 6 6 6-6"/>'):''}</button>`).join('')}</div><span class="oxtsp"></span><button type="button" class="oxtic" data-srch aria-label="Suchen">${sv('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')}</button><span class="oxtlg"></span><button type="button" class="oxtme" data-oxt="me" aria-label="Menü öffnen"><span class="oxtnm"><b>${esc(W.n)}</b><small>${esc(W.s)}</small></span>${W.img?`<img src="${W.img}" alt="">`:`<span class="oxtav">${esc(W.ini)}</span>`}</button>`;
+ const lgd=document.querySelector('details.hlang');if(lgd)bar.querySelector('.oxtlg').appendChild(lgd);mark()}
+function mark(){if(!bar)return;const c=cur();bar.querySelectorAll('[data-oxt]').forEach(b=>b.dataset.oxt===c?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+function ddClose(){if(dd){dd.remove();dd=null;const b=bar&&bar.querySelector('[aria-expanded="true"]');if(b)b.setAttribute('aria-expanded','false')}}
+function ddTests(b){if(dd){ddClose();return}const nav=$('nav'),L=nav?[...nav.querySelectorAll('a[href^="#"]')].filter(a=>AUS.includes(a.getAttribute('href').slice(1))):[];
+ dd=document.createElement('div');dd.id='oxtdd';dd.innerHTML=`<div class="oxtdg"><small>Ausdauer</small>${L.map(a=>`<a href="${a.getAttribute('href')}">${esc(a.textContent.trim())}</a>`).join('')}</div><div class="oxtdg oxtk"><small>Kraft</small><button type="button" data-oxsoon>Krafttests<em>bald</em></button></div>`;
+ const r=b.getBoundingClientRect();dd.style.left=Math.max(12,r.left)+'px';dd.style.top=(r.bottom+8)+'px';document.body.appendChild(dd);b.setAttribute('aria-expanded','true')}
+function go(k,b){ddClose();const dk=s=>{const x=document.querySelector('#oxdock [data-dk="'+s+'"]');if(x)x.click()};
+ if(k==='home'||k==='auf'){try{mdCol(true)}catch(e){}}if(k==='home'){location.hash='';try{window.scrollTo(0,0)}catch(e){}}else if(k==='tests')ddTests(b);else if(k==='lern')dk('lern');else if(k==='unt')dk('unt');else if(k==='kun')dk('kun');else if(k==='auf')location.hash='#auftrag';
+ else if(k==='chat'&&typeof chOpen==='function')chOpen();else if(k==='team'&&typeof tmOpen==='function')tmOpen();else if(k==='ern'&&typeof ern==='function')ern();else if(k==='adm'&&typeof ckOpen==='function')ckOpen();else if(k==='me'){const H2=document.documentElement;if(H2.classList.contains('mddock')&&!H2.classList.contains('mdcol')&&!$('mdrawer').dataset.mf){try{mdCol(true)}catch(e){}}else dk('mehr')}}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-oxsoon]');if(s){ddClose();const x=document.querySelector('.md-nav [data-soon]:not([data-soon="ern"])');if(x)x.click();return}
+ if(dd&&e.target.closest('#oxtdd a')){ddClose();return}const b=e.target.closest('#oxtop [data-oxt]');if(b){e.preventDefault();go(b.dataset.oxt,b);return}if(e.target.closest('#oxtop .oxtb')){e.preventDefault();go('home');return}if(dd&&!e.target.closest('#oxtdd'))ddClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ddClose()});addEventListener('resize',ddClose);
+const mq=matchMedia('(min-width:1000px)');let forced=0;
+function chk(){let on=false;try{on=mq.matches&&!!(window.oxAcc&&window.oxAcc())&&!(document.getElementById('oxgate')||{}).offsetParent&&!H.classList.contains('oxkz')}catch(e){}
+ const was=H.classList.contains('oxtop');H.classList.toggle('oxtop',on);
+ if(on){if(!bar||role()!==R0)build();else{const W=who(),n=bar.querySelector('.oxtnm');if(n&&n.textContent!==W.n+W.s)build()}if(!forced&&H.classList.contains('mddock')&&!H.classList.contains('mdcol')){forced=1;try{mdCol(true)}catch(e){}}}
+ else if(was){ddClose();const lgd=bar&&bar.querySelector('details.hlang'),hd=document.querySelector('header .rkhd');if(lgd&&hd)hd.after(lgd)}}
+new MutationObserver(()=>{mark();if(H.classList.contains('oxtop')&&role()!==R0)build()}).observe(H,{attributes:true,attributeFilter:['data-tab','data-role']});addEventListener('hashchange',()=>setTimeout(mark,30));
+chk();setInterval(chk,900);try{mq.addEventListener('change',chk)}catch(e){}
+})();
+</script>
 <script>/* Einführung: geführte Tour, zeigt pro Rolle, wo was ist (Handy-Leiste / PC-Seitenleiste) */
 (function(){const H=document.documentElement,$=i=>document.getElementById(i);
 const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&getComputedStyle(e).visibility!=='hidden'};
