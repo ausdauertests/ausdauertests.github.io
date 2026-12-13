@@ -434,6 +434,29 @@ html.bdlook .md-nav .on,html.bdlook #oxdock .on,html.bdlook .tabs a[aria-current
 @media(min-width:761px){#bdpill{bottom:20px}}
 .bdlab{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--sub);margin-bottom:10px}.bdlab input{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){#bdrain{display:none}html.bdlook body::before{animation:none}}
+/* Dein Tag A: Puls-Karte (13.12.) */
+.st2pk{border:1px solid var(--line);border-radius:20px;padding:14px;margin:4px 0 6px;background:linear-gradient(180deg,var(--card,#fff),color-mix(in srgb,var(--mC,var(--acc,#888)) 5%,var(--card,#fff)));text-align:left}
+.st2pt{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}div.st2pt{cursor:default}
+.st2pt img{width:50px;height:50px;object-fit:contain;flex:none}
+.st2av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:16px;color:var(--mT,#fff);background:linear-gradient(135deg,var(--mC,#5a6068),var(--mA,#c9ced4) 50%,var(--mC,#5a6068))}
+.st2pn{flex:1;display:grid;min-width:0}.st2pn b{font-size:16.5px}.st2pn small{color:var(--sub);font-size:13px}
+.st2pt em{font-style:normal;font-weight:700;font-size:13px;background:color-mix(in srgb,var(--ink) 6%,transparent);padding:5px 10px;border-radius:99px;white-space:nowrap}
+.st2ek{display:block;width:100%;height:50px;margin:4px 0 2px;overflow:visible}
+.st2ek path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.st2ek .e0{stroke:color-mix(in srgb,var(--mC,var(--acc,#888)) 22%,transparent);stroke-width:1.6}
+.st2ek .e1{stroke:var(--mC,var(--acc,#888));stroke-width:2.4;stroke-dasharray:160 1000;stroke-dashoffset:160;animation:st2ek 3.4s linear infinite;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--mC,var(--acc,#888)) 55%,transparent))}
+html[data-rkon] .st2ek .e1{stroke:var(--rkB,var(--mC))}html[data-rkon] .st2ek .e0{stroke:color-mix(in srgb,var(--rkB,var(--mC)) 22%,transparent)}
+@keyframes st2ek{to{stroke-dashoffset:-1000}}
+.st2pb{height:7px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden;margin:2px 0 12px}.st2pb i{display:block;height:100%;border-radius:9px}
+.st2ks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.st2ks span{background:color-mix(in srgb,var(--ink) 4.5%,transparent);border-radius:12px;padding:8px 10px;display:grid;min-width:0}.st2ks b{font-size:19px}.st2ks small{font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st2q{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st2qt{border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:3px;justify-items:start;background:var(--card,transparent);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.st2qt svg{color:var(--mC,var(--acc));margin-bottom:4px}.st2qt b{font-size:15px}.st2qt small{color:var(--sub);font-size:12.5px}
+.st2qt:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){.st2ek .e1{animation:none;stroke-dasharray:none;opacity:.5}}
+@media(min-width:761px){#st2 .st2pk{grid-column:1;grid-row:3;margin:0}#st2 .st2m{grid-column:2;grid-row:3;min-width:0}#st2 .st2m .st2sec{display:block;margin:0 0 8px}#st2 .st2m .st2sec~.st2sec{margin-top:18px}#st2 .st2q{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){html.st2on #ox-start{padding-top:10px!important}}
+
 /* Beamer-Quiz Layout B (13.12.) */
 .bq2 .bqhd{justify-content:flex-start;gap:14px;font-weight:600}.bq2 .bqhd small{flex:1;opacity:.7;font-size:15px}.bqlogo{display:flex;align-items:center;gap:8px;font:800 20px DM Sans,Arial}.bqlogo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#8d939b,#f1f3f5,#8d939b);display:inline-block;padding:3px;box-sizing:border-box}.bqlogo i::after{content:"";display:block;width:100%;height:100%;border-radius:6px;background:#0d1117}
 .bqpill{border:1px solid rgb(255 255 255/.22);border-radius:99px;padding:5px 12px;font-size:14px;opacity:.85}
@@ -463,70 +486,6 @@ html.bdlook .md-nav .on,html.bdlook #oxdock .on,html.bdlook .tabs a[aria-current
 .bqinvh{display:flex;align-items:center;gap:12px;justify-content:space-between}.bqinvh b{display:block;font-size:16px}.bqinvh small{color:color-mix(in srgb,currentColor 62%,transparent);font-size:13px}.bqinvh .main{min-height:44px;display:inline-flex;align-items:center;gap:8px}
 .bqinvm{margin:10px 0 0;font-weight:600;font-size:14px}.bqinvn{margin:10px 0 0;color:color-mix(in srgb,currentColor 62%,transparent);font-size:12.5px}
 .bqinvl{list-style:none;margin:10px 0 0;padding:0;max-height:240px;overflow:auto;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}.bqinvl li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent);font-size:14px}.bqinvl li span{flex:1;min-width:0}.bqinvl em{font-style:normal;font-size:12.5px;color:color-mix(in srgb,currentColor 62%,transparent)}.bqinvl li.in em{color:#5cc38a;font-weight:700}.bqinvl button{min-height:34px;padding:0 10px;font-size:13px}
-
-/* Kunden-Zugang (13.12.) */
-html.oxkz body>*:not(#kzapp):not(.kzrep):not(script){display:none!important}
-html.oxkz,html.oxkz body{overflow:auto!important;background:var(--bg)}
-#kzapp{--kA:#a8eee6;--kB:#1fa598;--kC:#0b5a53;--kT:#fff;--kX:light-dark(#16897e,#4fd1c2);min-height:100vh;color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
-#kzapp[data-kzc=perl]{--kA:#ffffff;--kB:#cfc6e0;--kC:#8f86a6;--kT:#26212f}
-#kzapp[data-kzc=rose]{--kA:#f7d2c4;--kB:#c07a63;--kC:#7a4232;--kT:#fff}
-#kzapp[data-kzc=perl]{--kX:light-dark(#7a6a9e,#bfb2dc)}#kzapp[data-kzc=rose]{--kX:light-dark(#a85f48,#e3a18a)}
-#kzapp{--kM:linear-gradient(135deg,var(--kC) 0%,var(--kB) 35%,color-mix(in srgb,var(--kA) 55%,var(--kB)) 50%,var(--kB) 65%,var(--kC) 100%)}
-.kzmain{max-width:720px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom))}
-.kzhd{display:flex;align-items:center;gap:9px;margin:4px 0 14px}.kzhd b{font-size:21px;flex:1;letter-spacing:-.01em}
-.kzlm{width:30px;height:30px;border-radius:9px;padding:3px;background:var(--kM);flex:none;display:inline-block}.kzlm i{display:block;width:100%;height:100%;border-radius:7px;background:var(--bg)}
-.kzav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--kM);color:var(--kT);font:700 13px Arial;flex:none}.kzav.sm{width:34px;height:34px;font-size:12px}
-.kzband{background:var(--kM);color:var(--kT);border-radius:22px;padding:16px 18px;display:flex;align-items:center;gap:12px;box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 10px 24px color-mix(in srgb,var(--kC) 28%,transparent);margin-bottom:14px;text-shadow:0 1px 1px rgb(0 0 0/.12)}
-.kzband>div:first-child{flex:1;min-width:0}.kzband small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}.kzband h2{margin:2px 0;font-size:27px;line-height:1.15}.kzband p{margin:0;font-size:13.5px;opacity:.92}
-.kzkp{display:none;text-align:center;background:rgb(255 255 255/.16);border-radius:14px;padding:8px 12px;min-width:92px}.kzkp b{display:block;font-size:24px}.kzkp small{font-size:10.5px;letter-spacing:0;text-transform:none;display:block;max-width:120px}
-.kzcard{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 12px;color:var(--ink);font:inherit}
-.kzcard small,.kzsm{display:block;color:var(--sub);font-size:12.5px;margin-bottom:3px}.kzcard b{font-size:16px}.kzcard span{font-size:13.5px}
-.kzsub{color:var(--sub);font-size:14px;line-height:1.45;margin:4px 0 10px}.kzh{font-size:26px;margin:6px 0 4px}.kzh3{font-size:17px;margin:18px 0 8px}
-.kzrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.kzrow em{font-style:normal;font-weight:800;color:var(--kX);font-size:15px;white-space:nowrap}
-.kzhi{display:flex;align-items:center;justify-content:space-between;gap:12px;border-color:color-mix(in srgb,var(--kB) 50%,var(--line))}.kzhi b{display:block}.kzhi span{color:var(--sub)}
-.kzbtn{min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px "DM Sans",Arial;cursor:pointer;flex:none}.kzbtn.sm{min-height:38px;padding:0 12px;font-size:13.5px}.kzbtn.dk{background:var(--ink);color:var(--bg);border-color:var(--ink)}.kzbtn.wide{width:100%;min-height:48px}
-.kzlink{background:none;border:0;color:var(--kX);font:700 14px "DM Sans",Arial;padding:8px 0 0;cursor:pointer}
-.kzwk{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-.kzck{width:100%;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "DM Sans",Arial;cursor:pointer}
-.kzck i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}.kzck.on{border-color:color-mix(in srgb,var(--kX) 60%,var(--line))}.kzck.on i{background:var(--kX);border-color:var(--kX)}
-.kzck.on i::after{content:"";width:9px;height:5px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
-.kzspk{display:block;width:100%;height:auto;max-height:140px;margin:6px 0 2px}.kzbig{font-size:26px;font-weight:800;margin:2px 0}
-.kzchip{display:inline-block;font-size:12.5px!important;font-weight:700;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--kX) 14%,var(--card));color:var(--kX)}
-.kzhist{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}.kzhist li{display:grid;grid-template-columns:96px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.kzhist .kzlink{padding:0}
-.kzintro{display:flex;gap:10px;align-items:flex-start;border-color:color-mix(in srgb,var(--kB) 45%,var(--line))}.kzintro p{margin:4px 0 0}
-.kzx{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
-.kzempty{text-align:center;color:var(--sub);padding:40px 0}
-.kzform{display:grid;gap:14px}.kzform label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--sub)}.kzform input,.kzform textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.kzq b{display:block;font-size:15px;margin-bottom:6px}.kzsc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.kzsc button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "DM Sans",Arial;cursor:pointer}.kzsc button.on{background:var(--kX);border-color:var(--kX);color:#fff}
-.kzscl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-top:4px}.kzerr{color:var(--bad);font-size:13.5px;margin:0;min-height:1em}
-.kzok{border-color:color-mix(in srgb,var(--kX) 45%,var(--line))}.kzcin span{display:block}.kzcin p{margin:4px 0 0;font-size:14px}
-.kzmore{cursor:pointer}.kzmore .ic{opacity:.6}
-.kzcols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kzcol{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 13px "DM Sans",Arial;cursor:pointer}
-.kzcol i{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--c3),var(--c2) 40%,var(--c1) 55%,var(--c2) 70%,var(--c3))}.kzcol[data-kzc=turk]{--c1:#a8eee6;--c2:#1fa598;--c3:#0b5a53}.kzcol[data-kzc=perl]{--c1:#fff;--c2:#cfc6e0;--c3:#8f86a6}.kzcol[data-kzc=rose]{--c1:#f7d2c4;--c2:#c07a63;--c3:#7a4232}.kzcol.on{border-color:var(--ink)}
-.kzlang{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.kzlang a{padding:8px 12px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
-.kzplan{overflow-x:auto}.kzplan table{width:100%;border-collapse:collapse;font-size:13.5px}.kzplan th,.kzplan td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}.kzplan h3,.kzplan h4{margin:14px 0 6px}
-.kzdock{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-.kzdock button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:var(--sub);font:600 11.5px "DM Sans",Arial;min-height:50px;cursor:pointer}.kzdock button.on{color:var(--ink);font-weight:800}.kzdock button.on .ic{background:var(--kX)}
-.kzdock .ic,.kznav .ic{width:22px;height:22px}
-.kztop{display:none}.kzg3>div{display:contents}.kzquick{display:none}
-@media(min-width:900px){.kzdock,.kzhd,.kzcta{display:none}.kzquick{display:grid}
- .kztop{display:flex;align-items:center;gap:22px;position:sticky;top:0;z-index:40;padding:14px 32px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
- .kzlogo{display:flex;align-items:center;gap:9px;font-size:22px}.kzbr{max-width:140px;max-height:40px;object-fit:contain}
- .kztabs{display:flex;gap:4px;flex:1}.kztabs button{min-height:42px;padding:0 16px;border-radius:999px;border:0;background:none;color:var(--ink);font:600 15px "DM Sans",Arial;cursor:pointer}.kztabs button:hover{background:var(--tl)}.kztabs button.on{background:var(--ink);color:var(--bg)}
- .kzme{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);cursor:pointer;padding:4px 4px 4px 12px;border-radius:999px;text-align:right}.kzme:hover,.kzme.on{background:var(--tl)}.kzme b{display:block;font-size:14px}.kzme small{color:var(--sub);font-size:12px}
- .kzmain{max-width:1280px;width:100%;margin:0 auto;padding:24px 32px 40px}.kzkp{display:block}.kzband{padding:22px 28px}.kzband h2{font-size:34px}
- .kzg3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;align-items:start}.kzg3>div{display:grid;gap:14px}.kzg3 .kzcard{margin:0}
- .kzquick{gap:6px}.kzquick .kzsc{margin-bottom:6px}.kzquick .kzerr{min-height:0}}
-.kzm{position:fixed;inset:0;z-index:10060;background:rgb(0 0 0/.45);display:flex;align-items:center;justify-content:center;padding:16px}
-.kzmb{width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:20px;padding:16px 18px 18px;box-shadow:0 20px 50px rgb(0 0 0/.3)}
-.kzmh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.kzmh small{color:#16897e;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.kzmh h3{margin:2px 0 8px;font-size:22px}
-.kzmli{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.5}
-.kzmcode{display:flex;gap:14px;align-items:center;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}.kzmcode b{display:block;font-size:26px;letter-spacing:.06em;font-family:ui-monospace,Menlo,monospace}.kzmcode small{color:var(--sub);font-size:12px}.kzmcode.off{opacity:.6}
-.kzmqr{width:112px;flex:none;background:#fff;border-radius:10px;padding:4px}.kzmqr:empty{display:none}.kzmqr svg{width:100%;height:auto;display:block}
-.kzmbtn{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.kzmbtn.foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.kzmst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.kzmst div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.kzmst b{display:block;font-size:22px}.kzmst small{font-size:11.5px;color:var(--sub)}
-#kzm h4{margin:12px 0 6px;font-size:14px}#kzm .kzcin{padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}#kzm .kzcin small{color:var(--sub);font-size:12px}
-.kzrep{position:fixed;inset:0;z-index:10070;background:var(--bg);display:flex;flex-direction:column}.kzrepb{display:flex;gap:8px;justify-content:flex-end;padding:max(10px,env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid var(--line)}.kzrep iframe{flex:1;border:0;width:100%;background:#fff}
 
 /* Kunden-Zugang (13.12.) */
 html.oxkz body>*:not(#kzapp):not(.kzrep):not(script){display:none!important}
@@ -3140,7 +3099,6 @@ document.addEventListener('click',function(e){var t=e.target;
 
  try{if(localStorage.getItem('oxivo-shared')==='1'&&localStorage.getItem(K)){var la0=+localStorage.getItem('oxivo-act')||0;if(la0&&Date.now()-la0>18e5){window.oxLock();localStorage.removeItem(K);try{sessionStorage.setItem('oxivo-autoout','1')}catch(e){}}}}catch(e){}
  try{var kzs=JSON.parse(localStorage.getItem('oxivo-kunde')||'null');if(kzs&&kzs.c){document.documentElement.classList.remove('oxs');document.documentElement.classList.add('oxkz');(function kw(n){if(window.kzStart)window.kzStart();else if(n<100)setTimeout(function(){kw(n+1)},50)})(0);return}}catch(e){}
- try{var kzs=JSON.parse(localStorage.getItem('oxivo-kunde')||'null');if(kzs&&kzs.c){document.documentElement.classList.remove('oxs');document.documentElement.classList.add('oxkz');(function kw(n){if(window.kzStart)window.kzStart();else if(n<100)setTimeout(function(){kw(n+1)},50)})(0);return}}catch(e){}
  var s=null;try{s=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
  if(s&&ok(s.c)){setTimeout(window.oxCheck,0);var sr=ok(s.c),seen=null;try{seen=localStorage.getItem('oxivo-wel1')}catch(e){}if(!seen&&GN[sr[3]]){document.documentElement.classList.remove('oxs');setTimeout(function(){window.oxWelcome(flow)},300)}else oxSplash(function(){setTimeout(flow,200)});return}
  var g=document.createElement('div');g.id='oxgate';g.setAttribute('role','dialog');g.setAttribute('aria-modal','true');
@@ -3169,7 +3127,7 @@ document.addEventListener('click',function(e){var t=e.target;
   if(!c.trim()){er.textContent='Please enter the access code.';return}
   if(!document.getElementById('oxnb').checked){er.textContent='Please accept the terms of use.';return}
   try{var au=new Audio('media/oxivo_intro.mp3');au.muted=true;au.volume=0;var pp=au.play();if(pp&&pp.then)pp.then(function(){au.pause();au.currentTime=0}).catch(function(){});window.__wAu=au}catch(e){}
-  if(/^K-[A-Z0-9]{6}$/i.test(c.trim())&&window.kzLogin){er.textContent='';window.kzLogin(c,er,gb);return}   if(/^K-[A-Z0-9]{6}$/i.test(c.trim())&&window.kzLogin){er.textContent='';window.kzLogin(c,er,gb);return}   if(isB(c)){er.textContent='';var cb=c.trim().toUpperCase();if(cb==='GRATIS'){cb=newB();try{localStorage.setItem('oxivo-bnew',cb)}catch(x){}go2(cb,ok(cb));return}
+  if(/^K-[A-Z0-9]{6}$/i.test(c.trim())&&window.kzLogin){er.textContent='';window.kzLogin(c,er,gb);return}   if(isB(c)){er.textContent='';var cb=c.trim().toUpperCase();if(cb==='GRATIS'){cb=newB();try{localStorage.setItem('oxivo-bnew',cb)}catch(x){}go2(cb,ok(cb));return}
    var hid='c'+h(cb),loc=false;try{loc=localStorage.getItem('oxivo-owner')===hid||Object.keys(localStorage).some(function(k){return k.indexOf('oxivo-vault:'+hid+':')===0})}catch(x){}
    if(loc){go2(cb,ok(cb));return}gb.disabled=true;window.oxDB('basis_has',{p:cb}).then(function(y){gb.disabled=false;if(y===true)bPin(cb);else go2(cb,ok(cb))}).catch(function(){gb.disabled=false;go2(cb,ok(cb))});return}
   er.textContent='';gb.disabled=true;var gt=gb.textContent;gb.textContent='Checking code …';
@@ -5038,7 +4996,7 @@ document.addEventListener('click',e=>{if(e.target.id==='tmqr')tmQRx()});addEvent
 function tmURL(code){return 'https://oxivo.app/#team='+code}
 function tmQR(code,name){const url=tmURL(code);let q='';try{const Q=qrcode(0,'M');Q.addData(url);Q.make();q=Q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){}let o=$('tmqr');if(!o){o=document.createElement('div');o.id='tmqr';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}o.hidden=false;
  o.innerHTML=`<div class="tmqrb"><button class="lvx tmqrx" data-tmqrx aria-label="Close"><i class="ic ic-close"></i></button><small>Invite to the team</small><h3>${esc(name||'Team')}</h3>${q}<b>${esc(code)}</b><p>Scan or send the link. Anyone who already has their own Oxivo code joins with one tap.</p><div class="tmqrbt"><button class="main" data-tmshl="${esc(code)}" data-tmn="${esc(name||'')}"><i class="ic ic-ext"></i>Share link</button><button data-tmcpl="${esc(code)}">Copy link</button><button data-tmcopy="${esc(code)}">Copy code</button></div><p class="tmqrfb" aria-live="polite"></p></div>`}
-function tmShare(code,name,b){const url=tmURL(code),text=`Join my Oxivo team${name?' «'+name+'»':''}: open the link and join (code ${code}).`;
+function tmShareLink(code,name,b){const url=tmURL(code),text=`Join my Oxivo team${name?' «'+name+'»':''}: open the link and join (code ${code}).`;
  if(navigator.share){navigator.share({title:'Oxivo team',text,url}).catch(()=>{});return}tmCopyL(code,b)}
 function tmCopyL(code,b){const url=tmURL(code),done=()=>{const f=document.querySelector('#tmqr .tmqrfb');if(f)f.textContent='Link copied – paste it e.g. into WhatsApp.';if(b){const t=b.innerHTML;b.textContent='Copied ✓';setTimeout(()=>{if(document.body.contains(b))b.innerHTML=t},1500)}};
  (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(done).catch(()=>{prompt('Link:',url)})}
@@ -5068,7 +5026,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-team],[dat
  const fb=$('tmfb');
  if(d.tmnew!=null){const n=($('tm-n').value||'').trim();if(n.length<2){fb.className='fb no';fb.textContent='Please enter a team name.';return}tmCall('team_create',{name:n}).then(R=>{if(R&&R.ok)tmRender();else{fb.className='fb no';fb.textContent=tmErr(R&&R.err)}});return}
  if(d.tmjoin!=null){const c=($('tm-c').value||'').trim().toUpperCase();if(!/^T-[A-Z0-9]{6}$/.test(c)){fb.className='fb no';fb.textContent='Enter a code like T-XXXXXX.';return}tmCall('team_join',{join_code:c}).then(R=>{if(R&&R.ok)tmRender();else{fb.className='fb no';fb.textContent=tmErr(R&&R.err)}});return}
- if(d.tmcopy){try{navigator.clipboard.writeText(d.tmcopy);b.textContent='Copied'}catch(x){}return}if(d.tmqr){tmQR(d.tmqr,d.tmn);return}if(d.tmshl){tmShare(d.tmshl,d.tmn,b);return}if(d.tmcpl){tmCopyL(d.tmcpl,b);return}if(d.tmqrx!=null){tmQRx();return}
+ if(d.tmcopy){try{navigator.clipboard.writeText(d.tmcopy);b.textContent='Copied'}catch(x){}return}if(d.tmqr){tmQR(d.tmqr,d.tmn);return}if(d.tmshl){tmShareLink(d.tmshl,d.tmn,b);return}if(d.tmcpl){tmCopyL(d.tmcpl,b);return}if(d.tmqrx!=null){tmQRx();return}
  if(d.tmchat){const o=$('team');if(o){o.hidden=true;o.innerHTML=''}chOpen();setTimeout(()=>chThread('g:'+d.tmchat,'Team '+(d.tmn||'')),200);return}
  if(d.tmleave){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Really leave?';return}tmCall('team_leave',{id:d.tmleave}).then(tmRender);return}
  if(d.tmshare!=null){const ov=$('prof'),n=ov&&ov.dataset.name;if(n)tmShare(n);return}
@@ -5686,7 +5644,7 @@ function rkLib(){if(window.OXR)return Promise.resolve();if(RKP)return RKP;RKP=ne
 function spDisp(){const P=spGet()||{};const m=P.nm||(P.nick?'nick':'full');return m==='full'?((P.vn||'')+' '+(P.nn||'')).trim():(m==='nick'||m==='own')?(P.nick||''):rnVal(m,P)||((P.vn||'')+' '+(P.nn||'')).trim()}
 function spGet(){try{return JSON.parse(localStorage.getItem('oxivo-sprof')||'null')}catch(e){return null}}
 function spName(){const P=spGet();return P?(P.vn+' '+P.nn).trim():''}
-function rkName(){let n=spName();try{n=n||localStorage.getItem('oxivo-rkname')||(AU&&AU.name)||''}catch(e){}if(!n){const i=$('au-name');n=i?i.value:''}return String(n||'').trim()}
+function rkName(){let n=spName();try{n=n||localStorage.getItem('oxivo-rkname')||(AU&&AU.name)||''}catch(e){}if(!n){const i=$('au-name');n=i?i.value:''}if(!n){try{const A=window.oxAcc&&window.oxAcc();if(A&&(A.s==='admin'||A.s==='doz')&&A.l)n=String(A.l).replace(/\s*\(.*?\)\s*/g,' ').trim()}catch(e){}}return String(n||'').trim()}
 function rkHide(){try{return localStorage.getItem('oxivo-rkhide')==='1'}catch(e){return false}}
 function rkOn(){const A=window.oxAcc&&window.oxAcc(),r=document.documentElement.dataset.role||'';return !!(A&&window.oxDB&&(r==='stud'||(A.s==='admin'&&r!=='coach')||(A.s==='doz'&&r==='doz')))}
 function rkTeach(){const A=window.oxAcc&&window.oxAcc(),r=document.documentElement.dataset.role||'';return !!(A&&(A.s==='admin'||A.s==='doz')&&r!=='stud')}
@@ -5697,7 +5655,7 @@ function rkAdm(o){const A=window.oxAcc();o.hidden=false;if(!o.querySelector('.rk
    o._L=RKS?L:L.slice(0,8);o._sh=false;o._me='';o.innerHTML=`<div class="oxr rkadm"><div class="rkh" style="margin-top:0"><h4>Class ranking</h4>${L.length>8?`<button data-rkall>${RKS?'Show less':'Show all'}</button>`:''}</div><label class="rkcls"><span>Class</span><select data-rkcls>${C.map(x=>`<option${x.name===k?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label><div class="rkseg"><button data-rkw="0" class="${RKW?'':'on'}">All time</button><button data-rkw="1" class="${RKW?'on':''}">This week</button></div><p class="rknote rkkpi"><b>${L.length}</b> ${L.length===1?'Person':'people'} · <b>${tot.toLocaleString('en-GB')}</b> points${L.length?' · Ø '+Math.round(tot/L.length):''}</p>${L.length?O.ladder(RKS?L:L.slice(0,8),'',false):`<p class="rknote">${RKW?'No points in this class this week yet.':'No points in this class yet.'}</p>`}</div>`;O.start(o)})}).catch(()=>{o.innerHTML='<div class="oxr rkadm"><p class="rknote">Leaderboard could not be loaded.</p></div>'})}
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('[data-rkcls]')){RKCK=t.value;try{localStorage.setItem('oxivo-rkcls',RKCK)}catch(x){}const o=t.closest('#oxr-me,#rkout');if(o)rkAdm(o)}});
 function vWatched(v){try{const d=v.duration;if(!d||!isFinite(d))return true;let t=0;for(let i=0;i<v.played.length;i++)t+=v.played.end(i)-v.played.start(i);return t>=d*.8}catch(e){return true}}
-function rkAdd(n){try{const q=+(localStorage.getItem('oxivo-rkq')||0)+n;localStorage.setItem('oxivo-rkq',String(Math.min(q,1500)))}catch(e){}RKC=null}
+function rkAdd(n){try{const q=+(localStorage.getItem('oxivo-rkq')||0)+n;localStorage.setItem('oxivo-rkq',String(Math.min(q,1500)))}catch(e){}RKC=null;clearTimeout(window.__hdT);window.__hdT=setTimeout(()=>{try{hdRank()}catch(e){}},900)}
 function spTok(){const P=spGet();return P&&P.tok||''}
 let SPLOST=0;function spPinLost(){if(SPLOST++)return;const P=spGet();if(P){delete P.pinok;delete P.tok;try{localStorage.setItem('oxivo-sprof',JSON.stringify(P))}catch(e){}}setTimeout(()=>{spOpen();const fb=$('sp-fb');if(fb){fb.className='fb no';fb.textContent='Please confirm your PIN so your points are saved.'}},300)}
 setInterval(()=>{const o=window.oxDB;if(!o||o.__w)return;const w=(fn,b)=>{try{const t=spTok();if(t&&b){if(fn==='submit_case')b.payload=Object.assign({},b.payload||{},{tok:t});if(fn==='rename_student')b.tok=t}}catch(e){}return o(fn,b).catch(er=>{if(fn==='submit_case'&&/\bpin\b/.test(String(er&&er.message||'')))spPinLost();throw er})};w.__w=1;window.oxDB=w},700);
@@ -6430,7 +6388,7 @@ function rkPopGo(d,a,b){const O=window.OXR,T=O.T;if(!d||!d.isConnected||a===b)re
  const fin=()=>{setTimeout(hdRank,50);try{const dr=$('mdrawer');if(dr&&!dr.hidden&&typeof mdFill==='function')mdFill()}catch(e){}};
  if(kb<k){rkSeg(d,kb,T[kb+1].p,b,fin);return}
  const to=kb>k?T[k+1].p:b;rkSeg(d,k,a,to,()=>{if(kb<=k){fin();return}if(kb>k){rkUpFx(k,kb,a,b).then(()=>{if(!d.isConnected)return;rkPopSet(d,kb,T[kb].p,1);setTimeout(()=>rkSeg(d,kb,T[kb].p,b,fin),500)})}})}
-function rkUpFx(i0,i,p0,p){try{bdAdd('rankup',Math.max(1,i-i0))}catch(e){}const O=window.OXR,nm=rkName();try{localStorage.setItem('oxivo-rk:'+nm.toLowerCase(),JSON.stringify({t:i,p}))}catch(e){}return O&&O.up?Promise.resolve(O.up(i0,i,p0,p,'')).catch(()=>{}):Promise.resolve()}
+function rkUpFx(i0,i,p0,p){clearTimeout(window.__hdT2);window.__hdT2=setTimeout(()=>{try{RKC=null;hdRank()}catch(e){}},1500);try{bdAdd('rankup',Math.max(1,i-i0))}catch(e){}const O=window.OXR,nm=rkName();try{localStorage.setItem('oxivo-rk:'+nm.toLowerCase(),JSON.stringify({t:i,p}))}catch(e){}return O&&O.up?Promise.resolve(O.up(i0,i,p0,p,'')).catch(()=>{}):Promise.resolve()}
 function rkSeg(d,k,a,b,cb){const O=window.OXR,bx=d.querySelector('.rkpb');if(!bx)return;rkPopSet(d,k,b);const br=bx.querySelector('.rkbar'),bi=br&&br.querySelector('i'),tp=br&&br.querySelector('.tip'),w0=rkPct(k,a)+'%',w1=rkPct(k,b)+'%';
  if(bi){bi.style.transition='none';bi.style.width=w0;if(tp){tp.style.transition='none';tp.style.left=w0}void bi.offsetWidth;bi.style.transition='';if(tp)tp.style.transition='';br.classList.add('glow');requestAnimationFrame(()=>{bi.style.width=w1;if(tp)tp.style.left=w1})}
  const ms=bx.querySelector('.rkmiss');if(ms)ms.style.opacity='0';const pe=bx.querySelector('.rkpp b'),t1=performance.now();const tk=t=>{const q=Math.min(1,(t-t1)/1300);if(pe&&pe.isConnected)pe.textContent=O.fmt(Math.round(a+(b-a)*(1-Math.pow(1-q,3))));if(q<1&&d.isConnected)requestAnimationFrame(tk)};requestAnimationFrame(tk);
@@ -6978,7 +6936,6 @@ ${S.res?`<p>Result: ${S.res.ok} of ${S.res.n} correct · errors: ${E(derrTxt(S.r
  if(pr){pvOpen(html,'Simulation · '+T[id].title);return}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 
-function buildSim(){Object.entries(T).forEach(([id,t])=>{const g=$(t.k+'-gate');if(g)g.insertAdjacentHTML('afterend',simHTML(t.k))})}
 
 /* ================= Meine Messungen: speichern, Protokoll-PDF, Retest, Teilen ================= */
 const MSK='ausdauer-messungen-v1',MTID=k=>Object.keys(T).find(t=>T[t].k===k);
@@ -7570,7 +7527,7 @@ function profOpen(name,edit){const nk=String(name).trim().toLowerCase(),L=msAll(
  ${edit?`<div class="prsd"><div class="grid"><label class="w">Name<input id="pe-n" value="${esc(name)}"></label><label>Sex<select id="pe-sex"><option value="">–</option><option value="m"${sex==='m'?' selected':''}>Man</option><option value="w"${sex==='w'?' selected':''}>Woman</option></select></label><label>Age (years)<input id="pe-age" inputmode="numeric" value="${esc(age)}"></label><label>Height (cm)<input id="pe-cm" inputmode="numeric" value="${esc(cm)}"></label><label>Weight (kg)<input id="pe-kg" inputmode="decimal" value="${esc(kg)}"></label><label>Ruhepuls (/min)<input id="pe-rhf" inputmode="numeric" value="${esc(rhf)}"></label><label>Phone<input id="pe-tel" type="tel" value="${esc(tel)}"></label><label class="w">E-Mail<input id="pe-mail" type="email" value="${esc(mail)}"></label><label class="w">Notes (goals, medication, complaints)<textarea id="pe-note" rows="3">${esc(note)}</textarea></label><div class="w kdcbox"><label class="kdcons"><input type="checkbox" id="pe-cons"${C&&C.cons?' checked':''}><span><b>Explicit consent given</b><small>Required for health data. Verbal or written – written consent can be proven. Only then is the data synced between your devices.</small></span></label><div class="kdhow" id="pe-how"${C&&C.cons?'':' hidden'}><span>Given</span><label><input type="radio" name="pe-how" value="oral"${C&&C.cons&&C.cons.how==='oral'?' checked':''}>verbal</label><label><input type="radio" name="pe-how" value="form"${!(C&&C.cons)||C.cons.how==='form'||C.cons.how==='app'||C.cons.how==='live'?' checked':''}>written</label>${C&&C.cons&&C.cons.sig?'<label><input type="radio" name="pe-how" value="sign" checked>signed digitally</label>':''}</div><div class="kdcbtn"><button type="button" class="kdconsf main" data-kdsign><i class="ic ic-pen"></i>Have it signed now</button><button type="button" class="kdconsf" data-kdconsf><i class="ic ic-print"></i>Print form</button></div></div></div><div class="btns"><button class="main" data-profsave>Save</button><button ${isNew?'data-profx':'data-profedit="0"'}>Cancel</button></div><p class="fb" id="pe-fb"></p></div>`
  :`<div class="prmeta"><span class="prav">${esc(String(name).trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase())}</span><div class="prmt"><span>${[sex==='m'?'Man':sex==='w'?'Woman':'',age?age+' J.':'',cm?cm+' cm':'',kg?kg+' kg':'',rhf?'Resting heart rate '+rhf:''].filter(Boolean).map(x=>String(x).replace(/ /g,'\u00a0')).join(' · ')||'No details yet'}</span><small>${L.length?L.length+(L.length===1?' Test':' Tests')+' since '+msDate(L[0].d):'No test yet'}</small></div><span class="prcc ${C&&C.cons?'ok':'no'}">${C&&C.cons?'Consent':'Without consent'}</span></div>`}
 ${!edit&&last?(()=>{const S=last.snap,tr=aTrend(last),pl=aPlain(last),td=new Date().toISOString().slice(0,10);return `<div class="prhero"><div class="prhl"><small>Latest result · ${esc(S.title)} · ${msDate(last.d)}</small><div class="prbig"><b${catCol(S)?` style="color:${catCol(S)}"`:''}>${esc(S.big)}</b>${S.cat?`<span class="lrf" style="border-color:${aTxt(S)};color:${aTxt(S)}">${esc(S.cat)}</span>`:''}</div>${pl?`<p>${esc(pl)}</p>`:''}${rt?`<p class="prrt${rt<=td?' due':''}"><i class="ic ic-bell"></i>${rt<=td?'Retest due since':'Next retest'} <b>${msDate(rt)}</b></p>`:''}</div>${tr?`<div class="prhr">${tr}</div>`:''}</div>`})():''}
-${edit||isNew?'':`<div class="practs"><div class="prgo"><select id="prof-t" aria-label="Choose test">${opts}</select><button class="main" data-profnew><i class="ic ic-play"></i>Start test</button></div><div class="prsec">${L.length?`<button data-profrep><i class="ic ic-doc"></i>Report to phone</button><button data-profprint><i class="ic ic-print"></i>Print progress</button><button data-proftalk><i class="ic ic-stat"></i>Client view</button>`:''}${C&&C.id&&window.oxAcc&&(window.oxAcc()||{}).s==='admin'?`<button data-kzopen><i class="ic ic-lock"></i>Client access</button>`:''}${C&&C.id&&window.oxAcc&&(window.oxAcc()||{}).s==='admin'?`<button data-kzopen><i class="ic ic-lock"></i>Client access</button>`:''}${rt?`<button data-profics><i class="ic ic-bell"></i>Retest to calendar</button><button data-remind="${esc(name)}"><i class="ic ic-chat"></i>Retest reminder</button>`:''}</div></div>`}
+${edit||isNew?'':`<div class="practs"><div class="prgo"><select id="prof-t" aria-label="Choose test">${opts}</select><button class="main" data-profnew><i class="ic ic-play"></i>Start test</button></div><div class="prsec">${L.length?`<button data-profrep><i class="ic ic-doc"></i>Report to phone</button><button data-profprint><i class="ic ic-print"></i>Print progress</button><button data-proftalk><i class="ic ic-stat"></i>Client view</button>`:''}${C&&C.id&&window.oxAcc&&(window.oxAcc()||{}).s==='admin'?`<button data-kzopen><i class="ic ic-lock"></i>Client access</button>`:''}${rt?`<button data-profics><i class="ic ic-bell"></i>Retest to calendar</button><button data-remind="${esc(name)}"><i class="ic ic-chat"></i>Retest reminder</button>`:''}</div></div>`}
 ${edit?'':`${C&&C.cons?`<div class="kdcs ok"><span class="kdci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Consent given</b><small>${msDate(C.cons.d)}${C.cons.edu?' · training':''}${C.cons.how==='sign'?' · signed digitally':C.cons.how==='form'?' · written':C.cons.how==='oral'?' · verbal':''} · available on all your devices</small></div><div class="kdcsb">${C.cons.sig?'<button data-kdconsf><i class="ic ic-doc"></i>Sheet</button>':''}<button data-profedit="1">Change</button><button class="kdrev" data-kdrevoke>Withdraw</button></div></div>`:`<div class="kdcs no"><span class="kdci"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M12 8v4M12 15.5h.01"/></svg></span><div><b>No consent recorded</b><small>The data stays on this device only. Obtain consent verbally or in writing.</small></div><div class="kdcsb"><button class="main" data-kdsign><i class="ic ic-pen"></i>Sign</button><button data-profedit="1">Record</button><button data-kdconsf><i class="ic ic-print"></i>Form</button></div></div>`}<div class="prsd prdata"><div class="prdh"><b>Details</b><button class="linkb" data-profedit="1"><i class="ic ic-pen"></i>Edit</button></div>${(()=>{const miss=[['Sex',sex],['Age',age],['Height',cm],['Weight',kg],['Resting heart rate',rhf],['Contact',tel||mail]].filter(r=>!r[1]).map(r=>r[0]);return miss.length?`<p class="prmiss"><b>Still missing:</b> ${miss.join(', ')}. <button class="linkb" data-profedit="1">Add now</button></p>`:''})()}<dl>${[['Sex',sex==='m'?'Man':sex==='w'?'Woman':''],['Age',age?age+' years':''],['Height',cm?cm+' cm':''],['Weight',kg?kg+' kg':''],['Resting heart rate',rhf?rhf+' /min':''],['Phone',tel],['E-Mail',mail],['Notes',note],].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><div class="btns"></div></div>`}
  ${prog?`<h4 class="prgh">Progress</h4><div class="prg">${prog}</div>`:''}${blocks}<p class="note">Only compare values with tests of the same variant (e.g. track with track). ${C&&C.cons?'With consent, the data is synced between your devices.':'Without consent, the data stays on this device.'}</p>${edit||isNew?'':'<div class="prfoot"><button class="prdel" data-profdel>Delete client</button></div>'}</div>`;ov.scrollTop=0;if(!edit&&!isNew){try{const A0=window.oxAcc&&window.oxAcc();if(A0&&A0.s==='admin'){const go=()=>{try{window.oxLsProf&&window.oxLsProf(ov,name)}catch(x){}};if(window.oxLsProf)go();else{const s0=document.createElement('script');s0.src='ls.js?v=2';s0.onload=go;document.head.appendChild(s0)}}}catch(x){}}}
 function profReport(name){const L=msAll().filter(m=>(m.p||'–').trim()===name).sort((a,b)=>(a.d||'').localeCompare(b.d||'')||a.c-b.c);if(!L.length)return '';const last=L[L.length-1],E=lvE,byT={};L.forEach(m=>(byT[m.t]=byT[m.t]||[]).push(m));
@@ -8172,177 +8129,6 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 document.addEventListener('click',function(e){var o=document.getElementById('kzm');if(o&&e.target===o)kzmClose()});
 
 
-/* ==== Kunden-Zugang (13.12.2026) – Kunde sieht nur seine eigenen Daten; Trainer vergibt Code K-XXXXXX im Kundenprofil ==== */
-var KZ={c:null,d:null,tab:'home'};
-var KZK='oxivo-kunde',KZD='oxivo-kzd',KZC='oxivo-kzcol',KZI='oxivo-kzintro';
-var KZCOL={turk:'Turquoise',perl:'Pearl',rose:'Roségold'};
-function kzE(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function kzLS(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
-function kzToday(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function kzDate(d){var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(d||'');return m?m[3]+'.'+m[2]+'.'+m[1]:(d||'')}
-function kzWeek(dt){var d=dt?new Date(dt):new Date();d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));var n=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-n);var y=new Date(Date.UTC(d.getUTCFullYear(),0,1));var w=Math.ceil(((d-y)/864e5+1)/7);return d.getUTCFullYear()+'-W'+String(w).padStart(2,'0')}
-function kzDays(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5)}
-function kzNum(t){var m=String(t==null?'':t).replace(/’|'/g,'').replace(',','.').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN}
-function kzFirst(n){return String(n||'').trim().split(/\s+/)[0]||''}
-function kzIni(n){var p=String(n||'').trim().split(/\s+/);return ((p[0]||'')[0]||'').toUpperCase()+((p[1]||'')[0]||'').toUpperCase()}
-
-/* ---------- Login ---------- */
-window.kzLogin=function(code,er,gb){var c=String(code||'').trim().toUpperCase();if(gb)gb.disabled=true;
- window.oxDB('kz_get',{c:c}).then(function(d){if(gb)gb.disabled=false;
-  if(!d||!d.ok){if(er)er.textContent=d&&d.err==='gone'?'This access is no longer active. Please contact your coach.':'Code invalid or expired.';return}
-  kzLS(KZK,JSON.stringify({c:c,t:Date.now()}));kzLS(KZD,JSON.stringify(d));var g=document.getElementById('oxgate');if(g)g.remove();
-  document.documentElement.classList.remove('oxs');document.documentElement.classList.add('oxkz');KZ.c=c;KZ.d=d;kzBoot()})
- .catch(function(){if(gb)gb.disabled=false;if(er)er.textContent='No connection – please check the internet.'})};
-window.kzStart=function(){var s=null;try{s=JSON.parse(kzLS(KZK)||'null')}catch(e){}if(!s||!s.c)return;KZ.c=s.c;try{KZ.d=JSON.parse(kzLS(KZD)||'null')}catch(e){}
- document.documentElement.classList.add('oxkz');kzBoot();kzPull()};
-function kzPull(){if(!window.oxDB)return setTimeout(kzPull,200);kzFlush().then(function(){return window.oxDB('kz_get',{c:KZ.c})}).then(function(d){
-  if(d&&d.ok){KZ.d=d;kzLS(KZD,JSON.stringify(d));kzGo(KZ.tab)}
-  else if(d===null||(d&&d.err==='gone')){kzLS(KZD,null);KZ.d=null;kzGo('off')}}).catch(function(){})}
-function kzOut(){kzLS(KZK,null);kzLS(KZD,null);kzLS('oxivo-kzq',null);location.replace(location.pathname)}
-
-/* ---------- Daten ---------- */
-function kzMs(){return ((KZ.d&&KZ.d.ms)||[]).filter(function(m){return m&&m.snap}).sort(function(a,b){return (a.d||'').localeCompare(b.d||'')||(a.c||0)-(b.c||0)})}
-function kzLast(){var L=kzMs();return L[L.length-1]||null}
-function kzPlanM(){var L=kzMs().filter(function(m){return m.tp&&m.tp.inp});return L[L.length-1]||null}
-function kzRetest(){var m=kzPlanM()||kzLast();if(!m||!m.d)return null;var w=(m.tp&&m.tp.inp&&m.tp.inp.weeks)||8;var x=new Date(m.d+'T12:00:00');x.setDate(x.getDate()+w*7);return {m:m,d:x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}}
-function kzLog(){return (KZ.d&&KZ.d.log)||[]}
-function kzDone(){var S={};kzLog().forEach(function(l){if(l.kind==='done')S[l.k]=1;else if(l.kind==='undone')delete S[l.k]});return S}
-function kzChecks(){return kzLog().filter(function(l){return l.kind==='checkin'}).sort(function(a,b){return (b.at||'').localeCompare(a.at||'')})}
-function kzSeries(){var G={};kzMs().forEach(function(m){var k=m.t||m.snap.title;(G[k]=G[k]||[]).push(m)});return Object.keys(G).map(function(k){return G[k]}).sort(function(a,b){return (b[b.length-1].d||'').localeCompare(a[a.length-1].d||'')})}
-function kzPlanWeek(){var m=kzPlanM();if(!m)return null;var I=m.tp.inp,w=I.weeks||8,n=Math.floor(kzDays(m.d,kzToday())/7)+1;return {m:m,f:Math.max(1,Math.min(7,I.f||3)),wk:Math.max(1,Math.min(w,n)),of:w,over:n>w}}
-function kzSpark(vals,big){var v=vals.filter(isFinite);if(v.length<2)return '';var W=big?600:150,H=big?120:40,mn=Math.min.apply(0,v),mx=Math.max.apply(0,v),r=mx-mn||1;var P=v.map(function(x,i){return [6+i*(W-12)/(v.length-1),H-6-(x-mn)/r*(H-12)]});
- return '<svg class="kzspk" viewBox="0 0 '+W+' '+H+'"  aria-hidden="true"><polyline points="'+P.map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="var(--kX)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+P.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.6" fill="var(--kX)"/>'}).join('')+'</svg>'}
-
-/* ---------- Shell ---------- */
-var KZT=[['home','Start','ic-heart','Overview'],['plan','Plan','ic-list','Training plan'],['prog','Progress','ic-stat','Tests and reports'],['chk','Check-in','ic-pen','Check-in'],['more','More','ic-chev','More']];
-function kzBoot(){try{window.msAll=function(){return kzMs()};window.kdAll=function(){return KZ.d&&KZ.d.kd?[KZ.d.kd]:[]};window.BR=function(){return (KZ.d&&KZ.d.brand)||{}};window.msPut=window.kdPut=function(){return true}}catch(e){}var a=document.getElementById('kzapp');if(!a){a=document.createElement('div');a.id='kzapp';document.body.appendChild(a)}
- var col=kzLS(KZC)||'turk';if(!KZCOL[col])col='turk';a.dataset.kzc=col;document.documentElement.dataset.kzc=col;
- var kd=(KZ.d&&KZ.d.kd)||{},br=(KZ.d&&KZ.d.brand)||{},nm=kd.n||'';
- a.innerHTML='<header class="kztop"><div class="kzlogo"><span class="kzlm"><i></i></span><b>oxivo</b></div>'+(br.logo?'<img class="kzbr" alt="" src="'+kzE(br.logo)+'">':'')+
-  '<div class="kztabs" role="navigation" aria-label="Client area">'+KZT.filter(function(t){return t[0]!=='more'}).map(function(t){return '<button data-kzt="'+t[0]+'">'+t[3]+'</button>'}).join('')+'</div>'+
-  '<button class="kzme" data-kzt="more" aria-label="More"><span><b>'+kzE(nm)+'</b><small>Client area</small></span><span class="kzav">'+kzE(kzIni(nm))+'</span></button></header>'+
-  '<main class="kzmain"><header class="kzhd"><span class="kzlm"><i></i></span><b>oxivo</b><span class="kzav sm">'+kzE(kzIni(nm))+'</span></header><div id="kzv"></div></main>'+
-  '<div class="kzdock" role="navigation" aria-label="Client area">'+KZT.filter(function(t){return t[0]!=='chk'}).map(function(t){return '<button data-kzt="'+t[0]+'"><i class="ic '+t[2]+'"></i><span>'+t[1]+'</span></button>'}).join('')+'</div>';
- kzGo(KZ.d?KZ.tab:'load')}
-function kzGo(t){KZ.tab=(t==='load'||t==='off')?KZ.tab:t;var v=document.getElementById('kzv');if(!v)return;
- document.querySelectorAll('#kzapp [data-kzt]').forEach(function(b){b.classList.toggle('on',b.dataset.kzt===t||(t==='chk'&&b.dataset.kzt==='more'&&!!b.closest('.kzdock')))});
- if(t==='load'){v.innerHTML='<p class="kzempty">Loading data …</p>';return}
- if(t==='off'){v.innerHTML='<div class="kzcard"><h3>Access no longer active</h3><p class="kzsub">Your coach has ended or renewed this access. Please ask your coach for a new code.</p><button class="kzbtn" data-kzout>Sign out</button></div>';return}
- v.innerHTML=({home:kzHome,plan:kzPlan,prog:kzProg,chk:kzChk,more:kzMore}[t]||kzHome)();v.scrollTop=0;try{window.scrollTo(0,0)}catch(e){}}
-
-/* ---------- Ansichten ---------- */
-function kzBand(){var kd=KZ.d.kd||{},br=KZ.d.brand||{},L=kzLast(),R=kzRetest(),td=kzToday();
- var k1=L?'<div class="kzkp"><b>'+kzE(kzNum(L.snap.big)||L.snap.big)+'</b><small>'+kzE(L.snap.title)+'</small></div>':'';
- var k2=R?'<div class="kzkp"><b>'+Math.max(0,kzDays(td,R.d))+'</b><small>Days to retest</small></div>':'';
- return '<div class="kzband"><div><small>Your area</small><h2>Hi '+kzE(kzFirst(kd.n))+'</h2><p>Coach: '+kzE(br.name||KZ.d.coach||'')+'</p></div>'+k1+k2+'</div>'}
-function kzWeekCard(full){var P=kzPlanWeek();if(!P)return full?'':'';var S=kzDone(),wk=kzWeek(),n=0,li='';
- for(var i=1;i<=P.f;i++){var k=wk+'-'+i,on=!!S[k];if(on)n++;li+='<li><button class="kzck'+(on?' on':'')+'" data-kzdone="'+k+'" aria-pressed="'+on+'"><i></i><span>Session '+i+'</span></button></li>'}
- return '<div class="kzcard"><div class="kzrow"><small>'+(P.over?'Plan completed · retest due':'Training this week · week '+P.wk+' of '+P.of)+'</small><em>'+n+' / '+P.f+'</em></div><ul class="kzwk">'+li+'</ul>'+(full?'':'<button class="kzlink" data-kzt="plan">Full plan</button>')+'</div>'}
-function kzHome(){var R=kzRetest(),td=kzToday(),S=kzSeries(),C=kzChecks(),cw=C.some(function(c){return kzWeek(c.at)===kzWeek()});var h=kzBand();
- if(!kzLS(KZI))h+='<div class="kzcard kzintro"><div><b>Welcome to your area</b><p class="kzsub">Here you see your training plan, all tests with their progress and your next retest. Tick off completed sessions and do a short check-in once a week – your coach sees both.</p></div><button class="kzx" data-kzintro aria-label="Close"><i class="ic ic-close"></i></button></div>';
- var r1='',r2='',r3='';if(R)r2+='<div class="kzcard kzhi"><div><small>Next retest</small><b>'+kzE(R.m.snap.title)+' · '+(R.d<td?'due for '+kzDays(R.d,td)+' days':R.d===td?'today':'in '+kzDays(td,R.d)+' days')+'</b><span>ab '+kzDate(R.d)+' · arrange an appointment with your coach</span></div><button class="kzbtn sm" data-kzics>Calendar</button></div>';
- r1+=kzWeekCard(false);
- if(S.length){var s=S[0],m=s[s.length-1],v=s.map(function(x){return kzNum(x.snap.big)}),d=v.length>1&&isFinite(v[0])&&isFinite(v[v.length-1])?v[v.length-1]-v[0]:null;
-  r2+='<div class="kzcard"><div class="kzrow"><small>Your progress · '+kzE(m.snap.title)+'</small>'+(d!=null&&d!==0?'<em>'+(d>0?'+':'')+(Math.round(d*10)/10)+'</em>':'')+'</div>'+(kzSpark(v,true)||'<p class="kzbig">'+kzE(m.snap.big)+'</p><span class="kzsub">After your next test you will see your progress here.</span>')+'<button class="kzlink" data-kzt="prog">All tests</button></div>'}
- else r2+='<div class="kzcard"><small class="kzsm">No tests yet</small><p class="kzsub">As soon as your coach records your first test, it will appear here.</p></div>';
- r3+='<div class="kzcard kzrow kzcta"><div><small>Check-in this week</small><b>'+(cw?'Done – thank you!':'How are you feeling?')+'</b></div><button class="kzbtn'+(cw?' sm':' dk')+'" data-kzt="chk">'+(cw?'View':'Fill in')+'</button></div>';
- r3+=cw?'':kzQuick();h+='<div class="kzg3"><div class="kzc1">'+r1+'</div><div class="kzc2">'+r2+'</div><div class="kzc3">'+r3+'</div></div>';
- return h}
-function kzClean(html){try{var d=new DOMParser().parseFromString('<div>'+html+'</div>','text/html');d.querySelectorAll('script,style,iframe,object,embed,form,input,select,textarea,button,link,meta').forEach(function(x){x.remove()});
- d.querySelectorAll('*').forEach(function(el){[].slice.call(el.attributes).forEach(function(a){if(/^on/i.test(a.name)||a.name==='contenteditable'||(/^(href|src)$/i.test(a.name)&&/^\s*javascript:/i.test(a.value)))el.removeAttribute(a.name)})});return d.body.firstChild.innerHTML}catch(e){return ''}}
-function kzPlan(){var m=kzPlanM();if(!m)return '<h2 class="kzh">Training plan</h2><div class="kzcard"><p class="kzsub">Your coach has not shared a training plan yet. It will appear here as soon as it is ready.</p></div>';
- var I=m.tp.inp||{},T={},M={};try{T=TPZ;M=TPM}catch(e){}
- return '<h2 class="kzh">Training plan</h2><p class="kzsub">'+[T[I.ziel],M[I.mode],(I.weeks||8)+' weeks',(I.f||3)+'× per week'].filter(Boolean).map(kzE).join(' · ')+' · created on '+kzDate(m.d)+'</p>'+kzWeekCard(true)+'<div class="kzcard kzplan">'+kzClean(m.tp.html||'')+'</div>'}
-function kzProg(){var S=kzSeries();if(!S.length)return '<h2 class="kzh">Progress</h2><div class="kzcard"><p class="kzsub">No tests recorded yet.</p></div>';
- return '<h2 class="kzh">Progress</h2>'+S.map(function(s){var m=s[s.length-1],v=s.map(function(x){return kzNum(x.snap.big)}),d=v.length>1&&isFinite(v[0])&&isFinite(v[v.length-1])?Math.round((v[v.length-1]-v[0])*10)/10:null;
-  return '<div class="kzcard"><div class="kzrow"><div><small>'+kzE(m.snap.title)+'</small><p class="kzbig">'+kzE(m.snap.big)+'</p>'+(m.snap.cat?'<span class="kzchip">'+kzE(m.snap.cat)+'</span>':'')+'</div>'+(d?'<em>'+(d>0?'+':'')+d+' since '+kzDate(s[0].d)+'</em>':'')+'</div>'+kzSpark(v,true)+
-   '<ul class="kzhist">'+s.slice().reverse().map(function(x){return '<li><span>'+kzDate(x.d)+'</span><b>'+kzE(x.snap.big)+'</b><button class="kzlink" data-kzrep="'+kzE(x.id)+'">Report</button></li>'}).join('')+'</ul></div>'}).join('')}
-var KZF=['very bad','rather bad','okay','good','very good'];
-function kzChk(){var C=kzChecks(),cw=C.filter(function(c){return kzWeek(c.at)===kzWeek()})[0];
- var sc=function(n,lab){return '<div class="kzq"><b>'+lab+'</b><div class="kzsc" role="radiogroup" aria-label="'+lab+'">'+[1,2,3,4,5].map(function(i){return '<button type="button" role="radio" aria-checked="false" data-kzsc="'+n+'" data-v="'+i+'">'+i+'</button>'}).join('')+'</div><div class="kzscl"><span>'+KZF[0]+'</span><span>'+KZF[4]+'</span></div></div>'};
- return '<h2 class="kzh">Check-in</h2><p class="kzsub">Once a week, takes 20 seconds. Your coach sees your answers and can adjust your training.</p>'+
-  (cw?'<div class="kzcard kzok"><b>Already done this week</b><span class="kzsub">You can still add another entry.</span></div>':'')+
-  '<form class="kzcard kzform" id="kzchk">'+sc('f','Well-being')+sc('s','Sleep and recovery')+sc('e','Energy during training')+
-  '<label>Weight (kg, optional)<input id="kz-kg" type="number" inputmode="decimal" min="30" max="300" step="0.1"></label><label>Comment (optional)<textarea id="kz-n" rows="2" maxlength="300" placeholder="e.g. knee has been twinging since Tuesday"></textarea></label><p class="kzerr" id="kzerr" aria-live="polite"></p><button class="kzbtn dk" type="submit">Send check-in</button></form>'+
-  (C.length?'<h3 class="kzh3">Previous check-ins</h3>'+C.slice(0,12).map(function(c){var d=c.d||{};return '<div class="kzcard kzcin"><small>'+kzDate((c.at||'').slice(0,10))+'</small><span>Well-being '+(d.f||'–')+' · Sleep '+(d.s||'–')+' · Energy '+(d.e||'–')+(d.kg?' · '+kzE(d.kg)+' kg':'')+'</span>'+(d.n?'<p>'+kzE(d.n)+'</p>':'')+'</div>'}).join(''):'')}
-function kzQuick(){var sc=function(n,lab){return '<small>'+lab+'</small><div class="kzsc" role="radiogroup" aria-label="'+lab+'">'+[1,2,3,4,5].map(function(i){return '<button type="button" role="radio" aria-checked="false" data-kzsc="'+n+'" data-v="'+i+'">'+i+'</button>'}).join('')+'</div>'};
- return '<form class="kzcard kzform kzquick" id="kzchk"><div><small>Check-in this week</small><b>How are you feeling?</b></div>'+sc('f','Well-being')+sc('s','Sleep and recovery')+sc('e','Energy during training')+'<p class="kzerr" id="kzerr" aria-live="polite"></p><div class="kzrow"><button class="kzbtn dk" type="submit">Send</button><button class="kzlink" type="button" data-kzt="chk">With weight and comment</button></div></form>'}
-function kzMore(){var col=kzLS(KZC)||'turk',br=KZ.d.brand||{};
- return '<h2 class="kzh">More</h2><button class="kzcard kzrow kzmore" data-kzt="chk"><div><b>Check-in</b><small>Well-being, sleep, energy</small></div><i class="ic ic-chev"></i></button>'+
-  '<div class="kzcard"><b>Colour</b><p class="kzsub">Choose the colour for your area.</p><div class="kzcols">'+Object.keys(KZCOL).map(function(k){return '<button class="kzcol'+(k===col?' on':'')+'" data-kzcol="'+k+'" data-kzc="'+k+'" aria-pressed="'+(k===col)+'"><i></i><span>'+KZCOL[k]+'</span></button>'}).join('')+'</div></div>'+
-  '<div class="kzcard"><b>Your coach</b><p class="kzsub">'+kzE(br.name||KZ.d.coach||'')+(br.line?'<br>'+kzE(br.line):'')+'</p><p class="kzsub">Questions about your training are best asked directly to your coach.</p></div>'+
-  '<div class="kzcard"><b>Language</b><div class="kzlang"><a href="index.html">Deutsch</a><a href="en.html">English</a><a href="fr.html">Français</a></div></div>'+
-  '<div class="kzcard"><b>Privacy</b><p class="kzsub">You only see your own data. It is stored by your coach, who can end the access at any time. This device only keeps a copy for offline use – it is deleted when you log out.</p></div>'+
-  '<button class="kzbtn wide" data-kzout>Sign out</button>'}
-
-/* ---------- Aktionen ---------- */
-function kzRep(id){var m=kzMs().filter(function(x){return x.id===id})[0];if(!m)return;var h='';try{h=lvReport(m)}catch(e){h=''}
- if(!h){alert('The report cannot be displayed.');return}
- var o=document.createElement('div');o.className='kzrep';o.innerHTML='<div class="kzrepb"><button class="kzbtn sm" data-kzprint>Print / PDF</button><button class="kzbtn sm" data-kzrepx>Close</button></div><iframe title="Test report"></iframe>';document.body.appendChild(o);o.querySelector('iframe').srcdoc=h}
-function kzIcs(){var R=kzRetest();if(!R)return;var d=R.d.replace(/-/g,''),t='Retest: '+R.m.snap.title;
- var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//oxivo//kunde//DE\r\nBEGIN:VEVENT\r\nUID:kz-'+d+'-'+(R.m.id||'x')+'@oxivo.app\r\nDTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z\r\nDTSTART;VALUE=DATE:'+d+'\r\nSUMMARY:'+t.replace(/[,;]/g,' ')+'\r\nDESCRIPTION:Termin mit deinem Coach abmachen.\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';
- var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='Retest.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
-function kzQ(){try{return JSON.parse(kzLS('oxivo-kzq')||'[]')}catch(e){return []}}
-function kzAdd(kind,k,data){var L=KZ.d.log=KZ.d.log||[],e={kind:kind,k:k,d:data||null,at:new Date().toISOString()};L.push(e);kzLS(KZD,JSON.stringify(KZ.d));
- return window.oxDB('kz_log_add',{c:KZ.c,kind:kind,k:k,data:data||null}).then(function(r){if(r!==true)throw 0;return true}).catch(function(){var q=kzQ();q.push(e);kzLS('oxivo-kzq',JSON.stringify(q.slice(-50)));return false})}
-function kzFlush(){var q=kzQ();if(!q.length)return Promise.resolve();var rest=[];return q.reduce(function(P,e){return P.then(function(){return window.oxDB('kz_log_add',{c:KZ.c,kind:e.kind,k:e.k,data:e.d}).then(function(r){if(r!==true)rest.push(e)}).catch(function(){rest.push(e)})})},Promise.resolve()).then(function(){kzLS('oxivo-kzq',rest.length?JSON.stringify(rest):null)})}
-
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kzt],[data-kzdone],[data-kzout],[data-kzintro],[data-kzics],[data-kzrep],[data-kzrepx],[data-kzprint],[data-kzcol],[data-kzsc]');if(!b||!document.getElementById('kzapp')&&!b.closest('.kzrep'))return;
- if(b.dataset.kzt){kzGo(b.dataset.kzt);return}
- if(b.dataset.kzdone){var on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);kzAdd(on?'done':'undone',b.dataset.kzdone);var c=b.closest('.kzcard'),em=c&&c.querySelector('.kzrow em');if(em){var n=c.querySelectorAll('.kzck.on').length,t=c.querySelectorAll('.kzck').length;em.textContent=n+' / '+t}return}
- if(b.hasAttribute('data-kzout')){kzOut();return}
- if(b.hasAttribute('data-kzintro')){kzLS(KZI,'1');var x=b.closest('.kzintro');if(x)x.remove();return}
- if(b.hasAttribute('data-kzics')){kzIcs();return}
- if(b.dataset.kzrep){kzRep(b.dataset.kzrep);return}
- if(b.hasAttribute('data-kzrepx')){var r=b.closest('.kzrep');if(r)r.remove();return}
- if(b.hasAttribute('data-kzprint')){var f=b.closest('.kzrep').querySelector('iframe');try{f.contentWindow.focus();f.contentWindow.print()}catch(x){}return}
- if(b.dataset.kzcol){kzLS(KZC,b.dataset.kzcol);var a=document.getElementById('kzapp');a.dataset.kzc=b.dataset.kzcol;document.documentElement.dataset.kzc=b.dataset.kzcol;document.querySelectorAll('[data-kzcol]').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});return}
- if(b.dataset.kzsc){b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});return}});
-document.addEventListener('submit',function(e){if(e.target.id!=='kzchk')return;e.preventDefault();var f=e.target,d={};
- ['f','s','e'].forEach(function(k){var o=f.querySelector('[data-kzsc="'+k+'"].on');if(o)d[k]=+o.dataset.v});var er=f.querySelector('#kzerr');
- if(!d.f){er.textContent='Please choose at least your well-being.';return}
- var ki=f.querySelector('#kz-kg'),ni=f.querySelector('#kz-n');var kg=ki?parseFloat(String(ki.value).replace(',','.')):NaN;if(isFinite(kg)&&kg>=30&&kg<=300)d.kg=Math.round(kg*10)/10;var n=ni?ni.value.trim():'';if(n)d.n=n.slice(0,300);
- var bt=f.querySelector('button[type=submit]');bt.disabled=true;kzAdd('checkin',kzWeek(),d).then(function(ok){bt.disabled=false;if(!ok){}kzGo(KZ.tab)})});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){var r=document.querySelector('.kzrep');if(r)r.remove()}});
-
-/* Kunden-Link #kz=K-XXXXXX: Code im Anmeldefeld vorbereiten */
-(function(){var m=/[#&]kz=(K-[A-Z0-9]{6})/i.exec(location.hash||'');if(!m)return;var c=m[1].toUpperCase();
- if(kzLS(KZK)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return}
- var n=0;(function fill(){var i=document.getElementById('oxcode');if(i){i.value=c;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}var cb=document.getElementById('oxnb');if(cb)try{cb.focus()}catch(e){};return}if(++n<60)setTimeout(fill,100)})()})();
-
-/* ==== Trainer-Seite: Kunden-Zugang im Kundenprofil ==== */
-function kzmAcc(){var A=window.oxAcc&&window.oxAcc();return A&&A.s==='admin'?A:null}/* vorerst nur Admin (13.12.) – später coach/doz/admin */
-function kzmKd(){var pv=document.getElementById('prof'),nk=pv&&String(pv.dataset.name||'').trim().toLowerCase();if(!nk)return null;try{return kdAll().filter(function(x){return String(x.n||'').trim().toLowerCase()===nk})[0]||null}catch(e){return null}}
-function kzmClose(){var o=document.getElementById('kzm');if(o)o.remove()}
-function kzmOpen(){var A=kzmAcc(),C=kzmKd();if(!A||!C)return;kzmClose();var o=document.createElement('div');o.id='kzm';o.className='kzm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
- o.innerHTML='<div class="kzmb"><div class="kzmh"><div><small>Client access</small><h3>'+kzE(C.n)+'</h3></div><button class="kzx" data-kzmx aria-label="Close"><i class="ic ic-close"></i></button></div><div id="kzmc"><p class="kzsub">Loading …</p></div></div>';document.body.appendChild(o);
- if(!C.cons){document.getElementById('kzmc').innerHTML='<p class="kzsub">A client access first needs the person’s consent. Record it in the profile under “Consent” – then you can create the code here.</p>';return}
- kzmLoad()}
-function kzmLoad(){var A=kzmAcc(),C=kzmKd(),el=document.getElementById('kzmc');if(!A||!C||!el)return;
- window.oxDB('kz_info',{p:A.c,kd_id:C.id}).then(function(r){if(!r||!r.ok){el.innerHTML='<p class="kzsub">Could not be loaded. Please try again later.</p>';return}
-  if(r.none){el.innerHTML='<p class="kzsub">'+kzE(kzFirst(C.n))+' gets a personal code and sees only their own data in the app: training plan, tests with progress, next retest and reports. You see completed sessions and weekly check-ins here.</p><ul class="kzmli"><li>Read only – you still edit tests and the plan.</li><li>Notes and medical details stay with you.</li><li>You can block or renew the access at any time.</li></ul><p class="kzerr" id="kzmerr"></p><button class="kzbtn dk wide" data-kzmnew>Create access</button>';return}
-  var u=APPURL+'#kz='+r.code,ch=(r.log||[]).filter(function(l){return l.kind==='checkin'}),S={};(r.log||[]).slice().reverse().forEach(function(l){if(l.kind==='done')S[l.k]=1;else if(l.kind==='undone')delete S[l.k]});var wk=kzWeek(),dn=Object.keys(S).filter(function(k){return k.indexOf(wk)===0}).length,tot=Object.keys(S).length;
-  el.innerHTML='<div class="kzmcode'+(r.active?'':' off')+'"><div class="kzmqr">'+(r.active?qrSVG(u):'')+'</div><div><small>'+(r.active?'Code':'Blocked')+'</small><b>'+kzE(r.code)+'</b><span class="kzsub">'+(r.last_seen?'Last opened: '+kzDate(String(r.last_seen).slice(0,10)):'Not opened yet')+'</span></div></div>'+
-   (r.active?'<p class="kzsub">How it works: scan the QR code with the phone camera or send the link. Enter the code in the app – done.</p><div class="kzmbtn"><button class="kzbtn sm" data-kzmcopy="'+kzE(u)+'">Copy link</button>'+(navigator.share?'<button class="kzbtn sm" data-kzmshare="'+kzE(u)+'">Share</button>':'')+'</div>':'')+
-   '<div class="kzmst"><div><b>'+dn+'</b><small>Sessions this week</small></div><div><b>'+tot+'</b><small>Sessions in total</small></div><div><b>'+ch.length+'</b><small>Check-ins</small></div></div>'+
-   (ch.length?'<h4>Latest check-ins</h4>'+ch.slice(0,6).map(function(c){var d=c.d||{};return '<div class="kzcin"><small>'+kzDate(String(c.at).slice(0,10))+'</small><span>Well-being '+(d.f||'–')+' · Sleep '+(d.s||'–')+' · Energy '+(d.e||'–')+(d.kg?' · '+kzE(d.kg)+' kg':'')+'</span>'+(d.n?'<p>'+kzE(d.n)+'</p>':'')+'</div>'}).join(''):'')+
-   '<div class="kzmbtn foot"><button class="kzbtn sm" data-kzmset="'+(r.active?0:1)+'">'+(r.active?'Block access':'Reactivate')+'</button><button class="kzbtn sm" data-kzmrenew>New code</button></div>'})
- .catch(function(){el.innerHTML='<p class="kzsub">No connection.</p>'})}
-function kzmCreate(renew){var A=kzmAcc(),C=kzmKd(),er=document.getElementById('kzmerr');if(!A||!C)return;
- var go=function(t){return window.oxDB('kz_create',{p:A.c,kd_id:C.id,renew:!!renew}).then(function(r){if(r&&r.ok){kzmLoad();return}
-  if(r&&r.err==='sync'&&!t){if(er)er.textContent='Syncing client data …';try{if(typeof synRun==='function'){window.SYT=0;synRun()}}catch(x){}setTimeout(function(){go(1)},2500);return}
-  if(er)er.textContent=r&&r.err==='cons'?'Record the consent first.':r&&r.err==='role'?'Client access is included with Oxivo Pro.':r&&r.err==='sync'?'The client data is not in the cloud yet. Please wait a moment and try again.':'That did not work. Please try again.'})};go(0)}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kzopen],[data-kzmx],[data-kzmnew],[data-kzmrenew],[data-kzmset],[data-kzmcopy],[data-kzmshare]');if(!b)return;
- if(b.hasAttribute('data-kzopen')){kzmOpen();return}
- if(b.hasAttribute('data-kzmx')){kzmClose();return}
- if(b.hasAttribute('data-kzmnew')){b.disabled=true;kzmCreate(false);return}
- if(b.hasAttribute('data-kzmrenew')){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Old code becomes invalid – sure?';return}kzmCreate(true);return}
- if(b.dataset.kzmset!=null){var A=kzmAcc(),C=kzmKd();if(!A||!C)return;window.oxDB('kz_set',{p:A.c,kd_id:C.id,active:b.dataset.kzmset==='1'}).then(kzmLoad);return}
- if(b.dataset.kzmcopy){try{navigator.clipboard.writeText(b.dataset.kzmcopy).then(function(){b.textContent='Copied'})}catch(x){}return}
- if(b.dataset.kzmshare){try{navigator.share({title:'Oxivo',text:'Your personal area on Oxivo',url:b.dataset.kzmshare})}catch(x){}return}});
-document.addEventListener('click',function(e){var o=document.getElementById('kzm');if(o&&e.target===o)kzmClose()});
-
-
 /* ==== Handy-Startseite «Dein Tag» (Konzept 2, 13.12.) – nur ≤760px, ersetzt Band und Kacheln in #ox-start ==== */
 var ST2={t:0,busy:0,d:{}};
 function st2Role(){const A=window.oxAcc&&window.oxAcc(),r=document.documentElement.dataset.role||'';if(!A)return '';if(A.s==='admin'&&!localStorage.getItem('oxivo-view'))return 'admin';return r==='stud'||r==='doz'||r==='coach'?r:(A.s==='admin'?'admin':'')}
@@ -8373,48 +8159,62 @@ function st2Title(D){const n=st2First(),c=n?', '+n:'',d=new Date(),wd=d.getDay()
  if(wd===5&&h>=11)return 'Almost weekend'+c;
  return (h<11?'Good morning':h<17?'Hello':'Good evening')+c}
 /* Einträge «Heute zu tun»: {ic,t,s,b,go} – erster Eintrag wird hervorgehoben */
-var ST2I={task:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/>',bt:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/>',test:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',cls:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/>',stat:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',rank:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'};
+var ST2I={play:'<path d="M7 4v16l13-8z"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',heart:'<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.8c0 5.8-7.5 10.4-7.5 10.4z"/><path d="M11.6 15.8c-.1-3 1.8-5 4.9-5.4-.1 3-2 5.1-4.9 5.4z"/><path d="M11.6 15.8 9.4 13.6"/>',task:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/>',bt:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/>',test:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',cls:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/>',stat:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',rank:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'};
 function st2Svg(k){return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ST2I[k]||ST2I.task)+'</svg>'}
 function st2Items(D){const r=st2Role(),L=[];
  if(r==='stud'){(D.asg||[]).slice(0,2).forEach(a=>L.push({ic:'task',t:a.t,s:a.due?'Task · '+st2Due(a.due):'Task · open',b:'Open',go:'#auftrag',k:a.due?st2Days(a.due):4}));
-  L.push({ic:'card',t:D.lkDone?'Flashcards':'Flashcard round',s:D.lkDone?'Daily round done – keep practising':'Daily round open · +10 points',b:'Start',go:'#lernkarten',k:D.lkDone?50:5});
-  if(D.quiz)L.push({ic:'quiz',t:'Weekly quiz',s:'running · one question',b:'Join',go:'#quiz',k:3});
+  L.push({ic:'card',t:D.lkDone?'Flashcards':'Flashcard round',s:D.lkDone?'Daily round done – keep practising':'Daily round open · +10 points',b:'Start',go:'fn:cardsHome',k:D.lkDone?50:5});
+  if(D.quiz)L.push({ic:'quiz',t:'Weekly quiz',s:'running · one question',b:'Join',go:'fn:sqTick',k:3});
   L.push({ic:'bt',t:'Battle',s:'against your class',b:'Play',go:'#battle',k:60})}
  if(r==='doz'){if(D.subs)L.push({ic:'task',t:D.subs+(D.subs===1?' new submission':' new submissions'),s:'since yesterday',b:'Check',go:'#kontrolle',k:0});
-  L.push({ic:'cls',t:'Class live',s:'Projector quiz, ranking, battle',b:'Start',go:'#klasselive',k:5});
-  L.push({ic:'task',t:'Assign a task',s:'Practice case for the class',b:'Open',go:'#auftraege',k:6});
+  L.push({ic:'cls',t:'Class live',s:'Projector quiz, ranking, battle',b:'Start',go:'fn:clsOpen',k:5});
+  L.push({ic:'task',t:'Assign a task',s:'Practice case for the class',b:'Open',go:'dk:unt',k:6});
   L.push({ic:'test',t:'Demonstrate a test',s:'Show and calculate cases',b:'Open',go:'#wahl',k:7})}
  if(r==='coach'){(D.rt||[]).slice(0,3).forEach(x=>L.push({ic:'user',t:x.n,s:x.t+' · '+(x.d<0?'overdue':x.d===0?'Retest today':'Retest in '+x.d+' days'),b:'Profile',go:'prof:'+x.n,k:x.d}));
   L.push({ic:'test',t:'Start test',s:'Choose person and test',b:'Go',go:'#wahl',k:20});
-  L.push({ic:'user',t:'Clients',s:(D.kd||0)+' in your client list',b:'Open',go:'#kunden',k:30})}
+  L.push({ic:'user',t:'Clients',s:(D.kd||0)+' in your client list',b:'Open',go:'stms',k:30})}
  if(r==='admin'){if(D.fb)L.push({ic:'bell',t:D.fb+(D.fb===1?' Feedback':' Feedback'),s:'open',b:'View',go:'ck:fb',k:0});
   if(D.err)L.push({ic:'task',t:D.err+(D.err===1?' Errors':' Errors'),s:'open',b:'View',go:'ck:err',k:1});
   L.push({ic:'stat',t:'Admin cockpit',s:(D.act!=null?D.act+' active today':'Usage, codes, announcements'),b:'Open',go:'ck:home',k:5});
   L.push({ic:'test',t:'Choose a test',s:'Add a person, find a test',b:'Open',go:'#wahl',k:9})}
  return L.sort((a,b)=>a.k-b.k)}
-function st2Strip(D){const r=st2Role();
- if(r==='stud'&&D.tier!=null&&window.OXR){const O=window.OXR,T=O.T[D.tier],N=O.T[D.tier+1],pct=N?Math.max(4,Math.min(100,Math.round((D.pts-T.p)/(N.p-T.p)*100))):100;
-  return `<button class="st2pr" data-rkopen><img src="media/rank/r${D.tier}.webp" alt="" width="58" height="58"><div><div class="st2row"><b>${esc(T.n)} · ${O.fmt?O.fmt(D.pts):D.pts}</b><span>${N?(N.p-D.pts)+' to '+esc(N.n):'Highest rank'}</span></div><div class="st2bar"><i style="width:${pct}%"></i></div><div class="st2row s"><span>${D.place?'Rank '+D.place+' of '+D.of:'Class '+esc((window.oxAcc()||{}).l||'')}</span><span>${D.placeUp>0?'↑ '+D.placeUp:''}</span></div></div></button>`}
- const K=r==='doz'?[[D.cls||'–','Classes'],[D.subs||0,'new submissions']]:r==='coach'?[[D.kd||0,'Clients'],[(D.rtToday||0)+(D.rtOver||0),'retests due']]:r==='admin'?[[D.act!=null?D.act:'–','active today'],[D.open||0,'open']]:null;
- return K?`<div class="st2kp">${K.map(x=>`<div><b>${esc(String(x[0]))}</b><span>${x[1]}</span></div>`).join('')}</div>`:''}
+function st2Ini(n){return String(n||'?').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()}
+function st2Ekg(){const d='M0 30 L40 30 L48 24 L56 30 L64 30 L70 36 L78 4 L86 50 L92 30 L110 30 L122 21 L136 30 L200 30 L208 24 L216 30 L224 30 L230 36 L238 4 L246 50 L252 30 L270 30 L282 21 L296 30 L360 30';return `<svg class="st2ek" viewBox="0 0 360 60" preserveAspectRatio="none" aria-hidden="true"><path class="e0" d="${d}"/><path class="e1" pathLength="1000" d="${d}"/></svg>`}
+function st2Strip(D){const r=st2Role(),A=(window.oxAcc&&window.oxAcc())||{};let top='',bar='',K=null;
+ if(r==='stud'&&D.tier!=null&&window.OXR){const O=window.OXR,T=O.T[D.tier],N=O.T[D.tier+1],pct=N?Math.max(4,Math.min(100,Math.round((D.pts-T.p)/(N.p-T.p)*100))):100,img=typeof rkHide==='function'&&rkHide()?'':`<img src="media/rank/r${D.tier}.webp" alt="" width="50" height="50">`;
+  top=`<button class="st2pt" data-rkopen>${img}<span class="st2pn"><b>${esc(T.n)} · ${O.fmt?O.fmt(D.pts):D.pts}</b><small>${N?(N.p-D.pts)+' to '+esc(N.n):'Highest rank'}</small></span>${D.place?`<em>#${D.place} / ${D.of}</em>`:''}</button>`;
+  bar=`<div class="st2pb"><i style="width:${pct}%;background:linear-gradient(90deg,${T.c[0]},${T.c[2]},${T.c[1]})"></i></div>`;
+  K=[[D.wk!=null?'+'+D.wk:'–','this week'],[D.lkp!=null?D.lkp+'%':'–','cards confident'],[(D.asg||[]).length,'open tasks']]}
+ else{const nm=r==='stud'?st2First():String(A.l||'').replace(/\s*\(.*?\)\s*/g,' ').trim(),ini=st2Ini(nm),rl=r==='admin'?'Admin':r==='coach'?'Coach':r==='doz'?'Lecturers':'Students';
+  top=`<div class="st2pt"><span class="st2av">${esc(ini)}</span><span class="st2pn"><b>${esc(nm||rl)}</b><small>${rl}</small></span></div>`;
+  K=r==='doz'?[[D.cls!=null?D.cls:'–','Classes'],[D.subs||0,'new submissions'],[D.subs7!=null?D.subs7:'–','in 7 days']]:r==='coach'?[[D.kd||0,'Clients'],[(D.rtToday||0)+(D.rtOver||0),'retests due'],[D.ms!=null?D.ms:'–','Measurements']]:r==='admin'?[[D.act!=null?D.act:'–','active today'],[D.fb||0,'Feedback'],[D.err||0,'open errors']]:[[(D.asg||[]).length,'open tasks'],[D.lkp!=null?D.lkp+'%':'–','cards confident'],['–','Rank']]}
+ return `<div class="st2pk">${top}${st2Ekg()}${bar}${K?`<div class="st2ks">${K.map(x=>`<span><b>${esc(String(x[0]))}</b><small>${x[1]}</small></span>`).join('')}</div>`:''}</div>`}
+function st2Quick(){const r=st2Role(),Q=r==='stud'?[['test','Practise tests','8 Ausdauertests','#wahl'],['card','Flashcards','Practise by topic','fn:cardsHome'],['play','Learning videos','briefly explained','fn:sciOpen'],['trophy','Leaderboard','your class','fn:rkPop']]:r==='doz'?[['cls','Class live','Projector quiz, ranking','fn:clsOpen'],['test','Demonstrate a test','Show cases','#wahl'],['card','Flashcards','own and all','fn:cardsHome'],['task','Check','Check submissions','#kontrolle']]:r==='coach'?[['test','Start test','Choose person','#wahl'],['user','Clients','Records and history','stms'],['team','Team','with colleagues','fn:tmOpen'],['chat','Chat','Messages','fn:chOpen']]:r==='admin'?[['stat','Cockpit','Usage and codes','ck:home'],['test','Test','Record the person','#wahl'],['user','Clients','Records','stms'],['heart','Lifestyle','Questionnaire','fn:ern']]:[];
+ return Q.length?`<p class="st2sec">Quick start</p><div class="st2q">${Q.map(x=>`<button class="st2qt" data-st2go="${x[3]}">${st2Svg(x[0])}<b>${esc(x[1])}</b><small>${esc(x[2])}</small></button>`).join('')}</div>`:''}
 function st2Render(){const el=$('st2');if(!el)return;const D=ST2.d,L=st2Items(D);
- el.innerHTML=`<p class="st2d">${st2Date()}</p><h2 class="st2h">${esc(st2Title(D))}</h2>${st2Strip(D)}<p class="st2sec">To do today</p><div class="st2l">${L.map((x,i)=>`<button class="st2i${i===0?' top':''}" data-st2go="${esc(x.go)}"><span class="st2ic">${st2Svg(x.ic)}</span><span class="st2tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="st2b">${esc(x.b)}</span></button>`).join('')}</div>`}
+ el.innerHTML=`<p class="st2d">${st2Date()}</p><h2 class="st2h">${esc(st2Title(D))}</h2>${st2Strip(D)}<div class="st2m"><p class="st2sec">To do today</p><div class="st2l">${L.map((x,i)=>`<button class="st2i${i===0?' top':''}" data-st2go="${esc(x.go)}"><span class="st2ic">${st2Svg(x.ic)}</span><span class="st2tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="st2b">${esc(x.b)}</span></button>`).join('')}</div>${st2Quick()}</div>`}
 function st2Load(){const r=st2Role(),A=window.oxAcc&&window.oxAcc();if(!r||!A||!window.oxDB||ST2.busy)return;ST2.busy=1;const D={},P=[];
  if(r==='stud'){try{D.lkDone=localStorage.getItem('oxivo-lkday')===new Date().toISOString().slice(0,10)}catch(e){}
   const nm=(typeof rkName==='function'&&rkName())||'';
   P.push(window.oxDB('get_assignments',{p:A.c,student:nm||null}).then(L=>{D.asg=(Array.isArray(L)?L:[]).filter(x=>!(typeof asgDone==='function'&&asgDone(x))).map(x=>({t:(typeof asgName==='function'?asgName(x):'Assignment'),due:x.due_at||''})).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'))}).catch(()=>{}));
   P.push(window.oxDB('quiz_current',{p:A.c}).then(q=>{D.quiz=!!(q&&q.id&&q.open)}).catch(()=>{}));
+  try{const S=JSON.parse(localStorage.getItem('oxivo-lks')||'{}'),V=Object.values(S);if(V.length>=5)D.lkp=Math.round(V.filter(o=>o.l).length/V.length*100)}catch(e){}
+  if(nm.length>=2)P.push(window.oxDB('class_ranking_week',{p:A.c,me:nm,days:7}).then(W=>{W=Array.isArray(W)?W:[];const k=nm.toLowerCase(),me=W.find(x=>x.me||String(x.name||'').trim().toLowerCase()===k);D.wk=me?me.pts:0}).catch(()=>{}));
   if(nm.length>=2&&typeof rkGet==='function')P.push(rkGet().then(R=>{R=Array.isArray(R)?R:[];const k=nm.toLowerCase(),i=R.findIndex(x=>x.me||String(x.name||'').trim().toLowerCase()===k);const me=R[i];D.pts=(me?me.pts:0)+(typeof rkPend==='function'?rkPend():0);D.of=R.length;D.place=i>=0?i+1:0;
    if(window.OXR){D.tier=window.OXR.tierOf(D.pts);const N=window.OXR.T[D.tier+1];if(N){D.next=N.n;D.toNext=N.p-D.pts}}
    try{const o=JSON.parse(localStorage.getItem('oxivo-st2rk')||'{}');if(o.place&&D.place&&o.place>D.place)D.placeUp=o.place-D.place;if(o.tier!=null&&D.tier>o.tier)D.up=window.OXR.T[D.tier].n;localStorage.setItem('oxivo-st2rk',JSON.stringify({place:D.place,tier:D.tier}))}catch(e){}}).catch(()=>{}))}
- if(r==='doz'){P.push(window.oxDB('list_submissions',{p:A.c,days:2}).then(L=>{D.subs=(Array.isArray(L)?L:[]).length}).catch(()=>{}));P.push(window.oxDB('list_classes',{p:A.c}).then(L=>{D.cls=(Array.isArray(L)?L:[]).length}).catch(()=>{}))}
- if(r==='coach'){try{const td=msNow(),Pm={};msAll().forEach(m=>{const k=(m.p||'').trim().toLowerCase();if(k&&(!Pm[k]||(m.d||'')>(Pm[k].d||'')))Pm[k]=m});D.rt=Object.values(Pm).map(m=>({n:m.p,t:(m.snap&&m.snap.title)||'',d:retestOf(m)?st2Days(retestOf(m)):999})).filter(x=>x.d<=7).sort((a,b)=>a.d-b.d);D.rtToday=D.rt.filter(x=>x.d>=0&&x.d<=0).length;D.rtOver=D.rt.filter(x=>x.d<0).length;D.kd=kdAll().length}catch(e){}}
+ if(r==='doz'){P.push(window.oxDB('list_submissions',{p:A.c,days:2}).then(L=>{D.subs=(Array.isArray(L)?L:[]).length}).catch(()=>{}));P.push(window.oxDB('list_classes',{p:A.c}).then(L=>{D.cls=(Array.isArray(L)?L:[]).length}).catch(()=>{}));P.push(window.oxDB('list_submissions',{p:A.c,days:7}).then(L=>{D.subs7=(Array.isArray(L)?L:[]).length}).catch(()=>{}))}
+ if(r==='coach'){try{const td=msNow(),Pm={};msAll().forEach(m=>{const k=(m.p||'').trim().toLowerCase();if(k&&(!Pm[k]||(m.d||'')>(Pm[k].d||'')))Pm[k]=m});D.rt=Object.values(Pm).map(m=>({n:m.p,t:(m.snap&&m.snap.title)||'',d:retestOf(m)?st2Days(retestOf(m)):999})).filter(x=>x.d<=7).sort((a,b)=>a.d-b.d);D.rtToday=D.rt.filter(x=>x.d>=0&&x.d<=0).length;D.rtOver=D.rt.filter(x=>x.d<0).length;D.kd=kdAll().length;D.ms=msAll().length}catch(e){}}
  if(r==='admin'){P.push(window.oxDB('admin_stats',{p:A.c}).then(s=>{D.act=s&&s.active?s.active.reduce((a,x)=>a+(+x.today||0),0):null}).catch(()=>{}));P.push(window.oxDB('admin_errors',{p:A.c}).then(L=>{L=Array.isArray(L)?L:[];const o=L.filter(x=>!x.done);D.fb=o.filter(x=>/^feedback/.test(x.src||'')).length;D.err=o.length-D.fb;D.open=o.length}).catch(()=>{}))}
  Promise.all(P).then(()=>{if(r==='stud')D.allDone=D.lkDone&&!(D.asg||[]).length&&!D.quiz;ST2.d=D;ST2.busy=0;ST2.t=Date.now();st2Render();try{localStorage.setItem('oxivo-st2last',String(Date.now()))}catch(e){}})}
 function st2Mount(){const s=$('ox-start');if(!s||!st2Role())return;let el=$('st2');if(!el){el=document.createElement('div');el.id='st2';s.prepend(el);document.documentElement.classList.add('st2on')}if(!el.innerHTML)st2Render();if(Date.now()-ST2.t>60000)st2Load()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-st2go]');if(!b)return;const g=b.dataset.st2go;
  if(g.indexOf('prof:')===0){try{profOpen(g.slice(5))}catch(x){}return}
  if(g.indexOf('ck:')===0){try{ckOpen(g.slice(3))}catch(x){}return}
+ if(g.indexOf('fn:')===0){const f=window[g.slice(3)];if(typeof f==='function')try{f()}catch(x){}return}
+ if(g.indexOf('dk:')===0){const x=document.querySelector('#oxdock [data-dk="'+g.slice(3)+'"]');if(x)x.click();return}
+ if(g==='stms'){const x=document.querySelector('[data-stms]');if(x)x.click();return}
+ if(g==='rk'){const x=document.querySelector('[data-rkopen]');if(x)x.click();return}
  const t=document.querySelector(`a[href="${g}"],[data-dk][href="${g}"]`);if(t){t.click();return}location.hash=g});
 window.addEventListener('hashchange',()=>setTimeout(st2Mount,50));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(st2Mount,300)});
 (function st2Boot(n){if(n>60)return;setTimeout(()=>{if(window.oxAcc&&window.oxAcc()&&$('ox-start'))st2Mount();else st2Boot(n+1)},500)})(0);
@@ -8531,7 +8331,7 @@ window.addEventListener('hashchange',()=>{if(TR)stop()});
 (function(){const H=document.documentElement,$=i=>document.getElementById(i),nav=$('nav'),dr=$('mdrawer');if(!nav||!dr)return;
 const AUS=['wahl','astrand','pwc','conconi','cooper','gehtest','ukk','laktat'];
 const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const P={home:'<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',pulse:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',kraft:'<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>',ern:'<path d="M12 21c-4.5 0-7-3.4-7-7.2C5 9.6 8 7 12 7s7 2.6 7 6.8C19 17.6 16.5 21 12 21z"/><path d="M12 7c0-2 1-3.6 3-4.5"/>',learn:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/>',task:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',cls:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',more:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'};
+const P={home:'<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',pulse:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',kraft:'<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>',ern:'<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.8c0 5.8-7.5 10.4-7.5 10.4z"/><path d="M11.6 15.8c-.1-3 1.8-5 4.9-5.4-.1 3-2 5.1-4.9 5.4z"/><path d="M11.6 15.8 9.4 13.6"/>',learn:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/>',task:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',cls:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',more:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'};
 const hm=nav.querySelector('.navhome span'),stT=hm?hm.textContent:'Start',auT=(nav.querySelector('a[href="#auftrag"]')||{}).textContent||'Assignment';
 const d=document.createElement('div');d.id='oxdock';d.setAttribute('role','navigation');d.setAttribute('aria-label','Main sections');
 d.innerHTML=`<a href="#" data-dk="start">${sv(P.home)}<span>${stT}</span></a><button type="button" data-dk="tests">${sv(P.pulse)}<span>Tests</span></button><button type="button" data-dk="ern" class="dk-ern">${sv(P.ern)}<span>Lifestyle</span></button><button type="button" data-dk="lern" class="dk-lern">${sv(P.learn)}<span>Learning</span></button><a href="#auftrag" data-dk="auf" class="dk-stud">${sv(P.task)}<span>${auT.trim()}</span></a><button type="button" data-dk="unt" class="dk-doz">${sv(P.cls)}<span>Teaching</span></button><button type="button" data-dk="kun" class="dk-coach" data-stms>${sv(P.users)}<span>Clients</span></button><button type="button" data-dk="mehr">${sv(P.more)}<span>More</span></button>`;
@@ -8612,7 +8412,7 @@ chk();setInterval(chk,900);try{mq.addEventListener('change',chk)}catch(e){}
 <script>/* Einführung: geführte Tour, zeigt pro Rolle, wo was ist (Handy-Leiste / PC-Seitenleiste) */
 (function(){const H=document.documentElement,$=i=>document.getElementById(i);
 const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&getComputedStyle(e).visibility!=='hidden'};
-function steps(R){const ph=H.classList.contains('oxdk'),pc=H.classList.contains('mddock'),st=R==='stud',dz=R==='doz'||R==='all',co=R==='coach',ad=R==='all';
+function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains('oxdk'),pc=H.classList.contains('mddock'),st=R==='stud',dz=R==='doz'||R==='all',co=R==='coach',ad=R==='all';
  const T={
   start:['Start','Your overview with the most important next steps. You can come back here at any time.'],
   aus:['Endurance','The 7 endurance tests with calculator, chart, quiz, explainer video and live test with a person. «Test selection» helps you find the right test.'+(ph?' Then pick the test in the bar at the top.':'')],
@@ -8630,15 +8430,24 @@ function steps(R){const ph=H.classList.contains('oxdk'),pc=H.classList.contains(
   search:['Search','Find a test, person, learning video or feature.'+(pc?' Quick with Ctrl + K.':'')],
   rank:['Your rank','You earn points with quizzes, flashcards and tasks. Tap to see the leaderboard and badges.'],
   tog:['Collapse and expand the menu','Collapse it for more space. The «Menu» button then appears at the top right.'],
-  help:['Help','Explains the page you are on.']};
+  help:['Help','Explains the page you are on.'],
+  day:['Your day','The title changes with what’s on today. The pulse card shows where you stand, below are “To do today” and “Quick start”.'],
+  ov:['Overview','Come back to “Your day” here at any time.'],
+  tsel:['Tests','One click opens the selection with all endurance tests.'+(document.documentElement.classList.contains('oxnat')?'':' Strength tests are coming soon.')],
+  chat:['Chat','Messages with your class, your teacher or your team.'],
+  team:['Team','Share clients and work together with colleagues.'],
+  adm:['Administration','The admin cockpit: usage, codes, announcements, feedback and errors.'],
+  me:['Your profile','Click your name to open the menu with profile, code, settings and sign out.'+(st?' Your crest shows your rank.':'')]};
  const S=(k,sel,box)=>({t:T[k][0],x:T[k][1],sel,box});let L=[];
- if(ph){L=[S('start','#oxdock [data-dk=start]'),S('tests','#oxdock [data-dk=tests]')].concat(document.documentElement.classList.contains('oxnat')?[]:[S('ern','#oxdock [data-dk=ern]')]);if(!co)L.push(S('lern','#oxdock [data-dk=lern]'));if(st)L.push(S('auf','#oxdock [data-dk=auf]'));if(dz)L.push(S('unt','#oxdock [data-dk=unt]'));if(co)L.push(S('kun','#oxdock [data-dk=kun]'));L.push(S('mehr','#oxdock [data-dk=mehr]'))}
+ if(tp){const q=k=>'#oxtop [data-oxt='+k+']';L=[S('ov',q('home')),S('day','#st2 .st2pk'),S('tsel',q('tests'))];[['lern','lern'],['auf','auf'],['unt','unt'],['kun','kun'],['ern','ern'],['team','team'],['chat','chat'],['adm','adm']].forEach(([k,t])=>{if(document.querySelector(q(k)))L.push(S(t,q(k)))});L.push(S('search','#oxtop [data-srch]'),S('me','#oxtop .oxtme'),S('help','#helpbtn'));return L}
+ if(ph){L=[S('start','#oxdock [data-dk=start]'),S('day','#st2 .st2pk'),S('tests','#oxdock [data-dk=tests]')].concat(document.documentElement.classList.contains('oxnat')?[]:[S('ern','#oxdock [data-dk=ern]')]);if(!co)L.push(S('lern','#oxdock [data-dk=lern]'));if(st)L.push(S('auf','#oxdock [data-dk=auf]'));if(dz)L.push(S('unt','#oxdock [data-dk=unt]'));if(co)L.push(S('kun','#oxdock [data-dk=kun]'));L.push(S('mehr','#oxdock [data-dk=mehr]'))}
  else if(pc){L=[S('prof','#mdacc .mdacc',1)];if(ad)L.push(S('role','#mdacc .mdrole',1));L.push(S('start','.md-nav [data-nt=start]',1),S('aus','.md-nav [data-ng=aus]',1));if(!document.documentElement.classList.contains('oxnat'))L.push(S('kraft','.md-nav [data-ng=kraft]',1),S('ern','.md-nav [data-ng=ern]',1));if(!co)L.push(S('lern','.mdp .md-lern',1));if(dz)L.push(S('unt','.mdp .md-unt',1));if(co)L.push(S('mein','.mdp .md-mein',1));L.push(S('tog','#mdtog'))}
  else{L=[{t:'Tests',x:'In the bar at the top you choose Start, the test selection and the 7 endurance tests.',sel:'#nav'},{t:'Menu',x:'Profile, learning, teaching, clients, settings and help.',sel:'#menubtn'}]}
  L.push(S('search','.srbtn'));if(st)L.push(S('rank','#rkhd'));try{const A=window.oxAcc&&window.oxAcc();if(A&&A.s==='admin'&&!window.__asView)L.push({t:'Admin cockpit',x:(ph?'Under More':'In the menu')+' › Administration › “Admin cockpit”: usage, announcements to everyone, extend or block codes, feedback, errors and content fixes – and “View as …” to see the app exactly as a specific person does.',c:1,box:1})}catch(e){}L.push(S('help','#helpbtn'));
  return L}
 function tour(o){o=o||{};const R=H.dataset.role||'all';try{if(window.oxVeil)window.oxVeil(0)}catch(e){}
- if(H.classList.contains('mddock')&&H.classList.contains('mdcol')){try{mdCol(false)}catch(e){}}
+ if(H.classList.contains('mddock')&&H.classList.contains('mdcol')&&!H.classList.contains('oxtop')){try{mdCol(false)}catch(e){}}
+ if(H.classList.contains('oxtop')&&!H.classList.contains('mdcol')){try{mdCol(true)}catch(e){}}
  try{mdOpen(false)}catch(e){}if(location.hash&&location.hash!=='#')location.hash='';scrollTo(0,0);
  setTimeout(()=>{const W=({stud:'Students',doz:'Lecturers',coach:'Trainers',all:'Admin'})[R]||'';
   const L=[{t:'Finding your way around',x:'In one minute we’ll show you where to find everything'+(W?' – for '+W:'')+'.',c:1}].concat(steps(R).filter(s=>vis(document.querySelector(s.sel))||s.box)).concat([{t:'All set!',x:H.classList.contains('oxdk')?'You can open this introduction any time under More › Help › «Watch introduction».':'You can open this introduction any time in the menu under Help › «Watch introduction».',c:1,end:1}]);
