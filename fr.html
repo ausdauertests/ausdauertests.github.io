@@ -7741,7 +7741,7 @@ sec.innerHTML=`<a class="mdn" href="#" data-nt="start">${sv(P.home)}${stT}</a><d
 sec.addEventListener('click',e=>{const so=e.target.closest('[data-soon]');if(so){if(so.dataset.soon==='ern')ern();else soon();return}const h=e.target.closest('.mdnh');if(!h)return;const g=h.parentNode,c=!g.classList.contains('cl');g.classList.toggle('cl',c);h.setAttribute('aria-expanded',!c)});
 const mp=dr.querySelector('.mdp'),mt=mp&&(mp.querySelector('.md-top')||mp.querySelector('.mdh'));if(mt)mt.after(sec);
 /* Ernährung: Admin-Vorschau (ern.js), alle anderen «bald» */
-function ern(){const A=window.oxAcc&&window.oxAcc();if(!(A&&A.s==='admin')){soon('ern');return}if(window.oxErn){window.oxErn.open();return}const s=document.createElement('script');s.src='ern.js?v=1';s.onload=()=>{try{mdOpen(false)}catch(e){}window.oxErn&&window.oxErn.open()};document.head.appendChild(s)}
+function ern(){const A=window.oxAcc&&window.oxAcc();if(!(A&&A.s==='admin')){soon('ern');return}try{mdOpen(false)}catch(e){}if(window.oxLs){window.oxLs.open();return}const s=document.createElement('script');s.src='ls.js?v=1';s.onload=()=>{window.oxLs&&window.oxLs.open()};document.head.appendChild(s)}
 window.oxErnGo=ern;
 /* Handy: Blatt «Tests» = Ausdauer + Kraft + Ernährung */
 {const ts=document.createElement('section');ts.className='md-tests';ts.setAttribute('aria-label','Tests');
