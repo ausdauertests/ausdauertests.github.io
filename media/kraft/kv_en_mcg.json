@@ -1,0 +1,42 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Intro"
+  },
+  {
+   "t": 6.72,
+   "name": "The tests"
+  },
+  {
+   "t": 21.84,
+   "name": "Procedure"
+  },
+  {
+   "t": 29.2,
+   "name": "Ratios"
+  },
+  {
+   "t": 44.48,
+   "name": "Example"
+  },
+  {
+   "t": 56.16,
+   "name": "Question"
+  },
+  {
+   "t": 79.4,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 65.44,
+  "q": "Your question: Flexion 130, extension 120, side plank right 80 and left 78 seconds. What stands out?",
+  "a": [
+   "Sides uneven",
+   "Back too weak",
+   "All balanced"
+  ],
+  "ok": 1
+ }
+}

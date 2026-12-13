@@ -1,0 +1,46 @@
+{
+ "chapters": [
+  {
+   "t": 0.08,
+   "name": "Einstieg"
+  },
+  {
+   "t": 11.28,
+   "name": "Material"
+  },
+  {
+   "t": 19.68,
+   "name": "Aufwärmen"
+  },
+  {
+   "t": 32.16,
+   "name": "Testsatz"
+  },
+  {
+   "t": 50.2,
+   "name": "Rechnen"
+  },
+  {
+   "t": 70.32,
+   "name": "Grenzen"
+  },
+  {
+   "t": 80.64,
+   "name": "Frage"
+  },
+  {
+   "t": 101.56,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 86.48,
+  "q": "Deine Frage: Ein Kunde schafft mit 80 Kilo sieben Wiederholungen. Was ergibt Brzycki?",
+  "a": [
+   "≈ 88 kg",
+   "≈ 96 kg",
+   "≈ 107 kg"
+  ],
+  "ok": 1
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "chapters": [
+  {
+   "t": 0.08,
+   "name": "Introduction"
+  },
+  {
+   "t": 6.8,
+   "name": "Les tests"
+  },
+  {
+   "t": 22.52,
+   "name": "Déroulement"
+  },
+  {
+   "t": 29.76,
+   "name": "Rapports"
+  },
+  {
+   "t": 46.6,
+   "name": "Exemple"
+  },
+  {
+   "t": 56.8,
+   "name": "Question"
+  },
+  {
+   "t": 79.24,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 65.44,
+  "q": "Ta question : flexion 130, extension 120, gainage latéral droit 80 et gauche 78 secondes. Qu’est-ce qui ressort ?",
+  "a": [
+   "Côtés inégaux",
+   "Dos trop faible",
+   "Tout équilibré"
+  ],
+  "ok": 1
+ }
+}

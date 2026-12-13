@@ -1,0 +1,46 @@
+{
+ "chapters": [
+  {
+   "t": 0.08,
+   "name": "Einstieg"
+  },
+  {
+   "t": 9.28,
+   "name": "Material"
+  },
+  {
+   "t": 16.24,
+   "name": "Ablauf"
+  },
+  {
+   "t": 34.16,
+   "name": "Fehler"
+  },
+  {
+   "t": 40.88,
+   "name": "Auswertung"
+  },
+  {
+   "t": 57.44,
+   "name": "Grenzwert"
+  },
+  {
+   "t": 67.36,
+   "name": "Frage"
+  },
+  {
+   "t": 88.88,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 73.76,
+  "q": "Deine Frage: Eine 74-jährige Frau braucht 13,1 Sekunden. Wie ordnest du das ein?",
+  "a": [
+   "Unauffällig",
+   "Sturzrisiko prüfen",
+   "Hinweis auf Sarkopenie"
+  ],
+  "ok": 1
+ }
+}

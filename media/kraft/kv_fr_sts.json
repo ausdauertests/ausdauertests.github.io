@@ -1,0 +1,46 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Introduction"
+  },
+  {
+   "t": 8.08,
+   "name": "Matériel"
+  },
+  {
+   "t": 14.16,
+   "name": "Déroulement"
+  },
+  {
+   "t": 32.2,
+   "name": "Erreurs"
+  },
+  {
+   "t": 38.64,
+   "name": "Évaluation"
+  },
+  {
+   "t": 54.24,
+   "name": "Seuil"
+  },
+  {
+   "t": 63.64,
+   "name": "Question"
+  },
+  {
+   "t": 83.48,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 69.2,
+  "q": "Ta question : une femme de 74 ans met 13,1 secondes. Comment l’interprètes-tu ?",
+  "a": [
+   "Rien d’anormal",
+   "Vérifier le risque de chute",
+   "Signe de sarcopénie"
+  ],
+  "ok": 1
+ }
+}

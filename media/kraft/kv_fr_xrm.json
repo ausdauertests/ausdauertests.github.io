@@ -1,0 +1,46 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Introduction"
+  },
+  {
+   "t": 11.28,
+   "name": "Matériel"
+  },
+  {
+   "t": 18.56,
+   "name": "Échauffement"
+  },
+  {
+   "t": 30.84,
+   "name": "Série test"
+  },
+  {
+   "t": 48.96,
+   "name": "Calcul"
+  },
+  {
+   "t": 70.36,
+   "name": "Limites"
+  },
+  {
+   "t": 81.6,
+   "name": "Question"
+  },
+  {
+   "t": 102.28,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 87.04,
+  "q": "Ta question : un client réussit sept répétitions avec 80 kilos. Que donne Brzycki ?",
+  "a": [
+   "≈ 88 kg",
+   "≈ 96 kg",
+   "≈ 107 kg"
+  ],
+  "ok": 1
+ }
+}

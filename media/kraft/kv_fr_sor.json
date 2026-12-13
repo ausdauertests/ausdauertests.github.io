@@ -1,0 +1,46 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Introduction"
+  },
+  {
+   "t": 7.68,
+   "name": "Matériel"
+  },
+  {
+   "t": 15.92,
+   "name": "Position"
+  },
+  {
+   "t": 25.04,
+   "name": "Déroulement"
+  },
+  {
+   "t": 38.24,
+   "name": "Évaluation"
+  },
+  {
+   "t": 52.48,
+   "name": "Sécurité"
+  },
+  {
+   "t": 59.52,
+   "name": "Question"
+  },
+  {
+   "t": 77.4,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 63.84,
+  "q": "Ta question : une femme tient 160 secondes. Comment l’interprètes-tu ?",
+  "a": [
+   "Risque accru",
+   "Risque faible",
+   "Suivi seulement"
+  ],
+  "ok": 2
+ }
+}

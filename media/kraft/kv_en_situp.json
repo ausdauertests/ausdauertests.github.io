@@ -1,0 +1,42 @@
+{
+ "chapters": [
+  {
+   "t": 0.08,
+   "name": "Intro"
+  },
+  {
+   "t": 7.6,
+   "name": "Requirements"
+  },
+  {
+   "t": 19.04,
+   "name": "Procedure"
+  },
+  {
+   "t": 27.12,
+   "name": "Evaluation"
+  },
+  {
+   "t": 34.6,
+   "name": "Note"
+  },
+  {
+   "t": 44.32,
+   "name": "Question"
+  },
+  {
+   "t": 63.96,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 51.56,
+  "q": "Your question: A 40-year-old client with no test battery wants to test her abdominal muscles for health. What do you recommend?",
+  "a": [
+   "Full sit-up, 60 s",
+   "Cadenced curl-up",
+   "Police norm"
+  ],
+  "ok": 1
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Einstieg"
+  },
+  {
+   "t": 9.92,
+   "name": "Material"
+  },
+  {
+   "t": 17.44,
+   "name": "Position"
+  },
+  {
+   "t": 23.92,
+   "name": "Ablauf"
+  },
+  {
+   "t": 42.28,
+   "name": "Fehler"
+  },
+  {
+   "t": 49.96,
+   "name": "Auswertung"
+  },
+  {
+   "t": 61.6,
+   "name": "Grenzwert"
+  },
+  {
+   "t": 68.4,
+   "name": "Frage"
+  },
+  {
+   "t": 90.04,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 78.84,
+  "q": "Deine Frage: Ein 70-jähriger Mann steht elfmal auf und ist beim Stopp mehr als halb oben. Zweimal hat er sich mit den Händen auf den Knien abgestossen. Was gilt?",
+  "a": [
+   "11",
+   "12",
+   "Ungültig"
+  ],
+  "ok": 2
+ }
+}

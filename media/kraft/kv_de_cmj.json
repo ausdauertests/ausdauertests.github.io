@@ -1,0 +1,46 @@
+{
+ "chapters": [
+  {
+   "t": 0.08,
+   "name": "Einstieg"
+  },
+  {
+   "t": 7.96,
+   "name": "Material"
+  },
+  {
+   "t": 19.0,
+   "name": "Ablauf"
+  },
+  {
+   "t": 34.4,
+   "name": "Rechnen"
+  },
+  {
+   "t": 47.52,
+   "name": "Fehler"
+  },
+  {
+   "t": 57.04,
+   "name": "Auswertung"
+  },
+  {
+   "t": 66.4,
+   "name": "Frage"
+  },
+  {
+   "t": 84.32,
+   "name": "Merke"
+  }
+ ],
+ "quiz": {
+  "t": 74.32,
+  "q": "Deine Frage: Die Flugzeit beträgt 0,4 Sekunden. Wie hoch ist der Sprung etwa? Rechne mit g gleich 10.",
+  "a": [
+   "≈ 20 cm",
+   "≈ 30 cm",
+   "≈ 40 cm"
+  ],
+  "ok": 0
+ }
+}

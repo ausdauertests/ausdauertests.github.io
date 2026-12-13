@@ -3,3 +3,4 @@ Allow: /
 Disallow: /plan.html
 
 Sitemap: https://oxivo.app/sitemap.xml
+Disallow: /media/kraft/

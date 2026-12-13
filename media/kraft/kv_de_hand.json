@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "t": 0.08,
+   "name": "Einstieg"
+  },
+  {
+   "t": 11.44,
+   "name": "Material"
+  },
+  {
+   "t": 21.52,
+   "name": "Position"
+  },
+  {
+   "t": 32.64,
+   "name": "Ablauf"
+  },
+  {
+   "t": 47.6,
+   "name": "Fehler"
+  },
+  {
+   "t": 58.48,
+   "name": "Auswertung"
+  },
+  {
+   "t": 73.64,
+   "name": "Grenzwert"
+  },
+  {
+   "t": 85.52,
+   "name": "Frage"
+  },
+  {
+   "t": 108.36,
+   "name": "Zusammenfassung"
+  }
+ ],
+ "quiz": {
+  "t": 96.4,
+  "q": "Deine Frage: Eine Frau, 75 Jahre, drückt rechts 15, 17 und 16 Kilo, links 14, 15 und 15. Was gilt?",
+  "a": [
+   "Hinweis auf Sarkopenie",
+   "Unauffällig, 17 kg zählt",
+   "Mittelwert zählt"
+  ],
+  "ok": 1
+ }
+}

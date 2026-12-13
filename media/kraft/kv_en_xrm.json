@@ -1,0 +1,46 @@
+{
+ "chapters": [
+  {
+   "t": 0.08,
+   "name": "Intro"
+  },
+  {
+   "t": 10.72,
+   "name": "Equipment"
+  },
+  {
+   "t": 17.28,
+   "name": "Warm-up"
+  },
+  {
+   "t": 28.32,
+   "name": "Test set"
+  },
+  {
+   "t": 45.92,
+   "name": "Calculation"
+  },
+  {
+   "t": 66.56,
+   "name": "Limits"
+  },
+  {
+   "t": 78.0,
+   "name": "Question"
+  },
+  {
+   "t": 99.08,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 83.52,
+  "q": "Your question: A client manages seven reps with 80 kilos. What does Brzycki give?",
+  "a": [
+   "≈ 88 kg",
+   "≈ 96 kg",
+   "≈ 107 kg"
+  ],
+  "ok": 1
+ }
+}

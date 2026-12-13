@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "t": 0.08,
+   "name": "Intro"
+  },
+  {
+   "t": 9.6,
+   "name": "Equipment"
+  },
+  {
+   "t": 18.96,
+   "name": "Position"
+  },
+  {
+   "t": 30.64,
+   "name": "Procedure"
+  },
+  {
+   "t": 45.92,
+   "name": "Mistakes"
+  },
+  {
+   "t": 57.28,
+   "name": "Evaluation"
+  },
+  {
+   "t": 72.0,
+   "name": "Cut-off"
+  },
+  {
+   "t": 82.56,
+   "name": "Question"
+  },
+  {
+   "t": 106.04,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 93.84,
+  "q": "Your question: A woman, 75, squeezes 15, 17 and 16 kilos on the right and 14, 15 and 15 on the left. What applies?",
+  "a": [
+   "Sign of sarcopenia",
+   "Fine, 17 kg counts",
+   "Average counts"
+  ],
+  "ok": 1
+ }
+}
