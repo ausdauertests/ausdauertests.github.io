@@ -1,9 +1,9 @@
-const C='oxivo-2612132009',M='ausdauer-m-lvq261213b',F=['manifest.webmanifest','icon-192-v2.png','icon-512-v2.png','apple-touch-icon-v2.png','favicon-v2.png','dmsans-latin.woff2','dmsans-latin-ext.woff2'];
+const C='oxivo-2612132202',M='ausdauer-m-lvq261213b',F=['manifest.webmanifest','icon-192-v2.png','icon-512-v2.png','apple-touch-icon-v2.png','favicon-v2.png','dmsans-latin.woff2','dmsans-latin-ext.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 /* Seiten: nur die gerade offene Sprache vorladen (Rest beim ersten Aufruf), spart rund 1 MB beim ersten Installieren */
-async function pageCache(){try{const c=await caches.open(C),L=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(const w of L){const u=new URL(w.url);if(u.origin!==self.location.origin)continue;u.hash='';if(await c.match(u.href))continue;const x=await fetch(u.href,{cache:'no-cache',credentials:'same-origin'});if(x.status===200)await c.put(u.href,x)}}catch(err){}}
+async function pageCache(){try{const to=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j('timeout'),ms))]);const c=await caches.open(C),L=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(const w of L){const u=new URL(w.url);if(u.origin!==self.location.origin)continue;u.hash='';if(await c.match(u.href))continue;const x=await to(fetch(u.href,{cache:'no-cache',credentials:'same-origin'}),20000);if(x.status===200)await c.put(u.href,x)}}catch(err){}}
 const anyPage=async()=>(await caches.match('index.html'))||(await caches.match('./'))||(await caches.match('en.html'))||(await caches.match('fr.html'));
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==M).map(x=>caches.delete(x)))).then(()=>self.clients.claim()).then(pageCache))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==M).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));setTimeout(pageCache,1500)});/* Seite NICHT in waitUntil laden: solange activate wartet, haengen alle Seitenaufrufe (weisse Seite) */
 const isMedia=u=>/\/media\//.test(new URL(u).pathname);
 async function fromMedia(req){const c=await caches.open(M);const hit=await c.match(req.url);if(!hit)return null;const rg=req.headers.get('range');if(!rg)return hit;
  const b=await hit.blob(),m=/bytes=(\d*)-(\d*)/.exec(rg)||[],s=m[1]?+m[1]:0,e=m[2]?Math.min(+m[2],b.size-1):b.size-1;
