@@ -2656,6 +2656,13 @@ button.lnk{border:0;background:none;padding:0;min-height:0;text-decoration:under
 .rnx [data-rnr] .ic{margin:0!important}.rnx [data-rnr]{flex:none;width:44px;height:44px;padding:0;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .rnprev{margin-top:14px}.rnprev small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:700}
 .rnrow{display:flex;align-items:center;gap:12px;margin-top:6px;padding:10px 14px;border-radius:14px;background:var(--ink);color:var(--bg);animation:lkpop .35s ease}.rnrow .p{font-weight:800;opacity:.7}.rnrow b{display:block;font-size:16px}.rnrow small{display:block;font-size:12px;opacity:.7}
+/* Lesbarkeit Dunkelmodus (Master-Kontrastprüfung 14.12.2026) */
+.rnprev .rnrow small{color:inherit;letter-spacing:0;text-transform:none;font-weight:500;font-size:12px}
+html[data-theme=dark] .kowb{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}html[data-theme=dark] .kowb:hover{background:#fff;color:#141414}
+html[data-theme=dark] .kosc.g{color:#6fdc98}html[data-theme=dark] .kosc.m{color:#f5b860}html[data-theme=dark] .kosc.b{color:#ff8a8a}
+html[data-role=all] .prav,html:not([data-role]) .prav{background:#4b5563}
+html[data-theme=dark] .asgst.nw{color:#8db4ff}html[data-theme=dark] .asgst.go{color:#f2c75c}html[data-theme=dark] .asgst.dn{color:#6fdc98}html[data-theme=dark] .asgst.due{color:#ff8a8a}
+html[data-theme=dark] .sdl em.ov{color:#ff8a8a}
 .rkchg{display:block;margin:8px 0 0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:13px;text-decoration:underline;opacity:.85;cursor:pointer}.rkpname{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px auto 0;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:inherit;font:inherit;font-size:13px;cursor:pointer}.rkpname span{text-decoration:underline;opacity:.85}
 
 html.mddock{--mdw:clamp(300px,27vw,380px)}html.mddock .mdr{left:auto;width:var(--mdw);z-index:800}
