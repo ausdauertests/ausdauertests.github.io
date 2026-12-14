@@ -2790,7 +2790,45 @@ html.oxtop #oxtop.lyt3 .oxtt button{padding-left:7px!important;padding-right:7px
 #lymdd{position:fixed;z-index:9999;min-width:200px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
 #lymdd button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;font-weight:600;padding:10px 12px;border-radius:10px;cursor:pointer}
 #lymdd button:hover,#lymdd button:focus-visible{background:var(--card)}
-html.lyon #st2 .lyc>header{padding:0 4px!important;margin:0 0 8px!important;background:none!important;border:0!important;box-shadow:none!important;position:static!important;min-height:0!important}/*<LAY*/</style>
+html.lyon #st2 .lyc>header{padding:0 4px!important;margin:0 0 8px!important;background:none!important;border:0!important;box-shadow:none!important;position:static!important;min-height:0!important}
+.ic-menu{--m:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.2%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M4 7h16M4 12h16M4 17h16%22/%3E%3C/svg%3E")}
+#kzapp .kzlm{background:none!important;padding:0!important;width:30px;height:30px}
+#kzapp .kzlm svg,#kzapp .kzbl svg{width:100%;height:100%;display:block}
+#kzapp .kzband.ly{position:relative;overflow:hidden;display:block;text-align:center;padding:16px 16px 14px;border-radius:22px;background:var(--kM);color:var(--kT)}
+#kzapp .kzband.ly .kzek{position:absolute;left:0;right:0;top:18px;width:100%;height:60px;pointer-events:none}
+#kzapp .kzband.ly .kzek path{fill:none;stroke:color-mix(in srgb,var(--kT,#fff) 35%,transparent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#kzapp .kzband.ly .kzbl{position:relative;display:block;width:64px;height:64px;margin:0 auto 8px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.3))}
+#kzapp .kzband.ly .kzdt{position:relative;margin:0;font-size:13.5px;opacity:.85;text-transform:none;letter-spacing:0}
+#kzapp .kzband.ly h2{position:relative;margin:2px 0 2px;font-size:26px}
+#kzapp .kzband.ly>p:not(.kzdt){position:relative;font-size:13.5px;opacity:.9}
+#kzapp .kzband.ly .kzkps{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-top:12px;background:rgba(0,0,0,.16);border-radius:16px;padding:8px}
+#kzapp .kzband.ly .kzkp{background:rgba(0,0,0,.14);border-radius:12px;padding:8px 10px;text-align:left;margin:0;min-width:0;box-shadow:none;border:0}
+#kzapp .kzband.ly .kzkp b{display:block;font-size:19px}
+#kzapp .kzband.ly .kzkp small{display:block;font-size:11px;letter-spacing:0;text-transform:none;opacity:.9;line-height:1.2}
+
+#kzapp .kzdock [data-kzt=home]{order:1}#kzapp .kzdock [data-kzt=plan]{order:2}#kzapp .kzdock [data-kzt=more]{order:3}#kzapp .kzdock [data-kzt=prog]{order:4}#kzapp .kzdock [data-kzt=chk]{order:5}
+#kzapp .kzdock{background:var(--bg)!important}
+#kzapp .kzdock [data-kzt=more] .ic{width:56px;height:56px;margin-top:-26px;border-radius:50%;background:var(--kM)!important;box-shadow:0 8px 20px rgba(0,0,0,.3);border:3px solid var(--bg);-webkit-mask:none;mask:none;position:relative}
+#kzapp .kzdock [data-kzt=more] .ic::after{content:"";position:absolute;inset:15px;background:var(--kT,#fff);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+
+#kzapp:has(.kzmh) #kzv{color-scheme:light;--bg:#fff;--card:#f4f4f3;--ink:#141414;--sub:#6a6864;--line:#d8d8d6;--tl:#efefed;position:fixed;inset:0;z-index:60;overflow-y:auto;background:#fff;color:#141414;padding:14px 16px 40px}
+.kzmh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-14px;background:#fff;padding:8px 0;z-index:2;margin-bottom:6px}
+.kzmh .kzh{margin:0}
+.kzmx{width:44px;height:44px;border-radius:50%;border:1.5px solid #141414;background:#fff;color:#141414;font-size:24px;line-height:1;cursor:pointer}
+@media(min-width:761px){#kzapp:has(.kzmh) #kzv{left:auto;width:min(440px,100vw);box-shadow:-20px 0 50px rgba(0,0,0,.35)}}
+
+#kzapp .kztabs{flex:0 1 auto;background:color-mix(in srgb,var(--ink) 6%,transparent);border:1px solid var(--line);border-radius:16px;padding:4px;margin-right:auto}
+#kzapp .kzme .lymn{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:8px 12px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px}
+#kzapp .kzme .lymn svg{width:16px;height:16px}
+@media(min-width:761px){#kzapp .kzband.ly{padding:22px 24px 20px}#kzapp .kzband.ly .kzbl{width:76px;height:76px}#kzapp .kzband.ly h2{font-size:32px}#kzapp .kzband.ly .kzkps{max-width:620px;margin:12px auto 0}}
+#kzapp .kzband.ly .kzkps .kzkp{display:block!important}
+#kzapp .kzdock button span{white-space:nowrap;font-size:11px}
+#kzapp .kzplan thead th,#kzapp .tpt thead th{background:var(--tl)!important;color:var(--ink)!important}
+.lybell{position:relative}
+.lybell svg{width:18px;height:18px}
+#oxtop .lybell svg{width:18px;height:18px}
+.lybd{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#c8102e;color:#fff;font:800 11px/18px "DM Sans",Arial;text-align:center;border:2px solid var(--bg);pointer-events:none}
+.lybell{overflow:visible!important}/*<LAY*/</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -5032,9 +5070,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 /* ---------- Was ist neu ---------- */
 const NEWS=[
+ {id:'n261214l1',d:'2026-12-14',r:['stud','doz','coach','admin','all'],go:'tour',ic:'play',t:['New look and bell','New look and bell'],x:['Your start page now shows a colour band with the date and your progress. On your phone the big button in the middle opens the menu (with search); on a computer use “Menu” at the top right. The bell shows what’s new. The app now starts in dark mode – you can switch to light in the menu.','Your start page now shows a colour band with the date and your progress. On your phone the big button in the middle opens the menu (with search); on a computer use “Menu” at the top right. The bell shows what’s new. The app now starts in dark mode – you can switch to light in the menu.']},
  {id:'n261213b1',f:1,d:'2026-12-13',r:['coach'],go:'bk',ic:'lock',t:['Your personal basic code','Your personal basic code'],x:['Jede Person hat jetzt einen eigenen Basis-Code (B-…). Kunden und Messungen gehören damit nur dir – auch wenn andere dasselbe Gerät nutzen. Deinen Code findest du im Menü unter «Daten sichern und laden».','Everyone now has their own basic code (B-…). Your clients and measurements belong only to you – even if others use the same device. You find your code in the menu under «Back up and load data».']},
  {id:'n261213g1',d:'2026-12-13',r:['stud','doz','coach','admin','all'],go:'shared',ic:'lock',t:['Shared device','Shared device'],x:['Nutzt ihr ein Tablet oder einen PC zu mehreren? Im Menü «Gemeinsames Gerät» einschalten: Nach 30 Minuten ohne Aktivität wirst du automatisch abgemeldet. Beim Abmelden sind deine Daten sofort weggeräumt – die nächste Person sieht nichts davon.','Do several people use one tablet or computer? Switch on «Shared device» in the menu: after 30 minutes without activity you are logged out automatically. When you log out, your data is put away at once – the next person sees none of it.']},
- {id:'n261212n1',d:'2026-12-12',r:['stud','doz','coach','admin','all'],go:'tour',ic:'play',t:['New navigation – quick tour','New navigation – quick tour'],x:['On your phone everything is in the bar at the bottom (Start, Tests, Lifestyle, Learning and More); on a computer it is in the sidebar on the left. The new tour shows you in one minute where to find everything.','On your phone everything is in the bar at the bottom (Start, Tests, Lifestyle, Learning and More); on a computer it is in the sidebar on the left. The new tour shows you in one minute where to find everything.']},
+ {id:'n261212n1',d:'2026-12-12',r:['stud','doz','coach','admin','all'],go:'tour',ic:'play',t:['New navigation – quick tour','New navigation – quick tour'],x:['On your phone everything is in the bar at the bottom (Start, Tests, Learning and the menu in the middle); on a computer it is in the top bar with the menu on the right. The new tour shows you in one minute where to find everything.','On your phone everything is in the bar at the bottom (Start, Tests, Learning and the menu in the middle); on a computer it is in the top bar with the menu on the right. The new tour shows you in one minute where to find everything.']},
  {id:'n261212n2',d:'2026-12-12',r:['stud'],go:'skin',ic:'contrast',t:['Choose your colour','Choose your colour'],x:['Every rank unlocks a new metal colour. In the menu → Profile → «Colour» you choose the colour of your start page and menu.','Every rank unlocks a new metal colour. In the menu → Profile → «Colour» you choose the colour of your start page and menu.']},
  {id:'n261212k1',d:'2026-12-12',r:['doz','admin','all'],go:'kd',ic:'doc',t:['Eigene Lernkarten aus deinen Unterlagen','Your own flashcards from your documents'],x:['PDF, PowerPoint oder Word hochladen – Oxivo erstellt daraus Lernkarten mit Erklärung und Fundstelle. Prüfen, anpassen und für deine Klassen freigeben. Menü → Unterricht → «Eigene Lernkarten».','Upload a PDF, PowerPoint or Word file – Oxivo turns it into flashcards with explanations and sources. Review, edit and share them with your classes. Menu → Teaching → «Own flashcards».']},
  {id:'n261212k2',d:'2026-12-12',r:['stud'],go:'',ic:'list',t:['Lernkarten aus dem Unterricht','Flashcards from class'],x:['Deine Lehrperson kann jetzt eigene Lernkarten für deine Klasse freigeben. Du findest sie unter Lernkarten → «Aus dem Unterricht» und im Battle.','Your lecturer can now share their own flashcards with your class. You find them under Flashcards → «From class» and in Battle.']},
@@ -5073,7 +5112,7 @@ const NWI={lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 1
 function nwEN(){return (document.documentElement.lang||'').startsWith('en')}
 function nwRole(){const A=window.oxAcc&&window.oxAcc();if(!A)return null;return A.s==='all'?'doz':A.s}
 function nwFree(){return document.documentElement.classList.contains('oxfree')}
-function nwFor(all){const r=nwRole();if(!r)return[];const nat=document.documentElement.classList.contains('oxnat');return NEWS.filter(n=>r==='admin'?true:n.r.includes(r)).filter(n=>!(n.p&&nwFree()&&nat)).filter(n=>!(n.f&&!nwFree())).filter(n=>all||!nwSeen().includes(n.id))}
+window.nwCount=function(){try{return nwFor(false).length}catch(e){return 0}};function nwFor(all){const r=nwRole();if(!r)return[];const nat=document.documentElement.classList.contains('oxnat');return NEWS.filter(n=>r==='admin'?true:n.r.includes(r)).filter(n=>!(n.p&&nwFree()&&nat)).filter(n=>!(n.f&&!nwFree())).filter(n=>all||!nwSeen().includes(n.id))}
 function nwSeen(){try{return JSON.parse(localStorage.getItem('oxivo-news')||'[]')}catch(e){return[]}}
 function nwHead(){const r=nwRole(),en=nwEN();return r==='stud'?(en?'New for learners':'Neu für Lernende'):r==='coach'?(en?'New for trainers':'Neu für Trainer/innen'):r==='admin'?(en?'New in Oxivo':'Neu in Oxivo'):(en?'New for teachers':'Neu für Dozierende')}
 function nwShow(all){const L=nwFor(all);if(!L.length){if(all){const o=lkOv('nwov');o.innerHTML=`<div class="lvbox nwbox"><div class="lvtop"><div><b>${nwEN()?'What’s new':'What’s new'}</b></div><button class="lvx" data-nwx aria-label="${nwEN()?'Close':'Close'}"><i class="ic ic-close"></i></button></div><p class="btnote">${nwEN()?'Nothing new right now.':'Im Moment nichts Neues.'}</p></div>`}return}
@@ -5086,7 +5125,7 @@ function nwWho(n,en,ad){const nat=document.documentElement.classList.contains('o
  const all=['stud','doz','coach'].every(x=>n.r.includes(x));let o=`<span class="nwfor">${all?(en?'For everyone':'For everyone'):(en?'For':'For')}</span>`;if(!all)o+=R.map(x=>`<em>${esc(L[x])}</em>`).join('');
  if(n.p&&!nat&&(r==='coach'||r==='admin'))o+=`<em>${nwFree()?(en?'Pro only':'Pro only'):'Pro'}</em>`;return o}
 function nwClose(){const o=$('nwov');if(o){o.hidden=true;o.innerHTML=''}if(![...document.querySelectorAll('.lvov')].some(x=>!x.hidden))document.documentElement.classList.remove('lvon')}
-function nwAuto(){if(!nwRole()||document.documentElement.classList.contains('oxfree'))return;if((document.getElementById('oxrev')||document.getElementById('oxveil')||document.getElementById('oxintro')||document.getElementById('oxgate')||[...document.querySelectorAll('.lvov,#spov,#rkpop,#stin,#oxguide')].some(x=>!x.hidden&&x.offsetParent!==null)))return setTimeout(nwAuto,4000);if(nwRole()==='stud'&&(typeof spGet==='function')&&!spGet())return;
+function nwAuto(){if(!nwRole()||document.documentElement.classList.contains('oxfree'))return;if((document.getElementById('oxtour')||document.getElementById('oxrev')||document.getElementById('oxveil')||document.getElementById('oxintro')||document.getElementById('oxgate')||[...document.querySelectorAll('.lvov,#spov,#rkpop,#stin,#oxguide')].some(x=>!x.hidden&&x.offsetParent!==null)))return setTimeout(nwAuto,4000);if(nwRole()==='stud'&&(typeof spGet==='function')&&!spGet())return;
  let f=0;try{f=localStorage.getItem('oxivo-news-init')?0:1;localStorage.setItem('oxivo-news-init','1')}catch(e){}if(f){try{localStorage.setItem('oxivo-news',JSON.stringify(Array.from(new Set(nwSeen().concat(nwFor(true).map(n=>n.id)))).slice(-200)))}catch(e){}return}nwShow(false)}
 setTimeout(nwAuto,3500);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nwx],[data-nwgo],[data-news]');if(!b)return;const d=b.dataset;
@@ -8128,15 +8167,15 @@ function kzSpark(vals,big){var v=vals.filter(isFinite);if(v.length<2)return '';v
  return '<svg class="kzspk" viewBox="0 0 '+W+' '+H+'"  aria-hidden="true"><polyline points="'+P.map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="var(--kX)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+P.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.6" fill="var(--kX)"/>'}).join('')+'</svg>'}
 
 /* ---------- Shell ---------- */
-var KZT=[['home','Start','ic-heart','Overview'],['plan','Plan','ic-list','Training plan'],['prog','Progress','ic-stat','Tests and reports'],['chk','Check-in','ic-pen','Check-in'],['more','More','ic-chev','More']];
+var KZT=[['home','Start','ic-heart','Overview'],['plan','Plan','ic-list','Training plan'],['prog','Progress','ic-stat','Tests and reports'],['chk','Check-in','ic-pen','Check-in'],['more','Menu','ic-menu','Menu']];
 function kzBoot(){try{window.msAll=function(){return kzMs()};window.kdAll=function(){return KZ.d&&KZ.d.kd?[KZ.d.kd]:[]};window.BR=function(){return (KZ.d&&KZ.d.brand)||{}};window.msPut=window.kdPut=function(){return true}}catch(e){}var a=document.getElementById('kzapp');if(!a){a=document.createElement('div');a.id='kzapp';document.body.appendChild(a)}
  var col=kzLS(KZC)||'turk';if(!KZCOL[col])col='turk';a.dataset.kzc=col;document.documentElement.dataset.kzc=col;
  var kd=(KZ.d&&KZ.d.kd)||{},br=(KZ.d&&KZ.d.brand)||{},nm=kd.n||'';
- a.innerHTML='<header class="kztop"><div class="kzlogo"><span class="kzlm"><i></i></span><b>oxivo</b></div>'+(br.logo?'<img class="kzbr" alt="" src="'+kzE(br.logo)+'">':'')+
+ a.innerHTML='<header class="kztop"><div class="kzlogo"><span class="kzlm"><svg class="kzlg" viewBox="0 0 512 512" aria-hidden="true"><rect x="7" y="7" width="498" height="498" rx="100" fill="#fff" stroke="#141414" stroke-width="14"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>oxivo</b></div>'+(br.logo?'<img class="kzbr" alt="" src="'+kzE(br.logo)+'">':'')+
   '<div class="kztabs" role="navigation" aria-label="Client area">'+KZT.filter(function(t){return t[0]!=='more'}).map(function(t){return '<button data-kzt="'+t[0]+'">'+t[3]+'</button>'}).join('')+'</div>'+
-  '<button class="kzme" data-kzt="more" aria-label="More"><span><b>'+kzE(nm)+'</b><small>Client area</small></span><span class="kzav">'+kzE(kzIni(nm))+'</span></button></header>'+
-  '<main class="kzmain"><header class="kzhd"><span class="kzlm"><i></i></span><b>oxivo</b><span class="kzav sm">'+kzE(kzIni(nm))+'</span></header><div id="kzv"></div></main>'+
-  '<div class="kzdock" role="navigation" aria-label="Client area">'+KZT.filter(function(t){return t[0]!=='chk'}).map(function(t){return '<button data-kzt="'+t[0]+'"><i class="ic '+t[2]+'"></i><span>'+t[1]+'</span></button>'}).join('')+'</div>';
+  '<button class="kzme" data-kzt="more" aria-label="Open menu"><span><b>'+kzE(nm)+'</b><small>Client area</small></span><span class="kzav">'+kzE(kzIni(nm))+'</span><span class="lymn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</span></button></header>'+
+  '<main class="kzmain"><header class="kzhd"><span class="kzlm"><svg class="kzlg" viewBox="0 0 512 512" aria-hidden="true"><rect x="7" y="7" width="498" height="498" rx="100" fill="#fff" stroke="#141414" stroke-width="14"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>oxivo</b><span class="kzav sm">'+kzE(kzIni(nm))+'</span></header><div id="kzv"></div></main>'+
+  '<div class="kzdock" role="navigation" aria-label="Client area">'+KZT.filter(function(t){return true}).map(function(t){return '<button data-kzt="'+t[0]+'"><i class="ic '+t[2]+'"></i><span>'+t[1]+'</span></button>'}).join('')+'</div>';
  kzGo(KZ.d?KZ.tab:'load')}
 function kzGo(t){KZ.tab=(t==='load'||t==='off')?KZ.tab:t;var v=document.getElementById('kzv');if(!v)return;
  document.querySelectorAll('#kzapp [data-kzt]').forEach(function(b){b.classList.toggle('on',b.dataset.kzt===t||(t==='chk'&&b.dataset.kzt==='more'&&!!b.closest('.kzdock')))});
@@ -8148,7 +8187,8 @@ function kzGo(t){KZ.tab=(t==='load'||t==='off')?KZ.tab:t;var v=document.getEleme
 function kzBand(){var kd=KZ.d.kd||{},br=KZ.d.brand||{},L=kzLast(),R=kzRetest(),td=kzToday();
  var k1=L?'<div class="kzkp"><b>'+kzE(kzNum(L.snap.big)||L.snap.big)+'</b><small>'+kzE(L.snap.title)+'</small></div>':'';
  var k2=R?'<div class="kzkp"><b>'+Math.max(0,kzDays(td,R.d))+'</b><small>Days to retest</small></div>':'';
- return '<div class="kzband"><div><small>Your area</small><h2>Hi '+kzE(kzFirst(kd.n))+'</h2><p>Coach: '+kzE(br.name||KZ.d.coach||'')+'</p></div>'+k1+k2+'</div>'}
+ var P=kzPlanWeek(),k0=P&&!P.over?'<div class="kzkp"><b>'+P.wk+' / '+P.of+'</b><small>Week in plan</small></div>':'',dt='';try{dt=new Date().toLocaleDateString(document.documentElement.lang==='en'?'en-GB':document.documentElement.lang==='fr'?'fr-CH':'de-CH',{weekday:'long',day:'numeric',month:'long'})}catch(e){}
+ return '<div class="kzband ly"><svg class=\"kzek\" viewBox=\"0 0 360 60\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0 34 H110 L120 26 L130 34 H142 L150 42 L162 6 L176 56 L186 34 H208 L222 24 L236 34 H360\"/></svg><span class="kzbl"><svg class=\"kzlg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\"><rect x=\"7\" y=\"7\" width=\"498\" height=\"498\" rx=\"100\" fill=\"#fff\" stroke=\"#141414\" stroke-width=\"14\"/><circle cx=\"256\" cy=\"256\" r=\"159\" fill=\"#141414\"/><polyline points=\"97,266 184,266 215,210 251,333 292,159 323,266 415,266\" fill=\"none\" stroke=\"#fff\" stroke-width=\"33\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></svg></span><p class="kzdt">'+kzE(dt)+'</p><h2>Hi '+kzE(kzFirst(kd.n))+'</h2><p>Coach: '+kzE(br.name||KZ.d.coach||'')+'</p>'+((k0||k1||k2)?'<div class="kzkps">'+k0+k1+k2+'</div>':'')+'</div>'}
 function kzWeekCard(full){var P=kzPlanWeek();if(!P)return full?'':'';var S=kzDone(),wk=kzWeek(),n=0,li='';
  for(var i=1;i<=P.f;i++){var k=wk+'-'+i,on=!!S[k];if(on)n++;li+='<li><button class="kzck'+(on?' on':'')+'" data-kzdone="'+k+'" aria-pressed="'+on+'"><i></i><span>Session '+i+'</span></button></li>'}
  return '<div class="kzcard"><div class="kzrow"><small>'+(P.over?'Plan completed · retest due':'Training this week · week '+P.wk+' of '+P.of)+'</small><em>'+n+' / '+P.f+'</em></div><ul class="kzwk">'+li+'</ul>'+(full?'':'<button class="kzlink" data-kzt="plan">Full plan</button>')+'</div>'}
@@ -8182,7 +8222,7 @@ function kzChk(){var C=kzChecks(),cw=C.filter(function(c){return kzWeek(c.at)===
 function kzQuick(){var sc=function(n,lab){return '<small>'+lab+'</small><div class="kzsc" role="radiogroup" aria-label="'+lab+'">'+[1,2,3,4,5].map(function(i){return '<button type="button" role="radio" aria-checked="false" data-kzsc="'+n+'" data-v="'+i+'">'+i+'</button>'}).join('')+'</div>'};
  return '<form class="kzcard kzform kzquick" id="kzchk"><div><small>Check-in this week</small><b>How are you feeling?</b></div>'+sc('f','Well-being')+sc('s','Sleep and recovery')+sc('e','Energy during training')+'<p class="kzerr" id="kzerr" aria-live="polite"></p><div class="kzrow"><button class="kzbtn dk" type="submit">Send</button><button class="kzlink" type="button" data-kzt="chk">With weight and comment</button></div></form>'}
 function kzMore(){var col=kzLS(KZC)||'turk',br=KZ.d.brand||{};
- return '<h2 class="kzh">More</h2><button class="kzcard kzrow kzmore" data-kzt="chk"><div><b>Check-in</b><small>Well-being, sleep, energy</small></div><i class="ic ic-chev"></i></button>'+
+ return '<div class="kzmh"><h2 class="kzh">Menu</h2><button class="kzmx" data-kzt="home" aria-label="Close menu">×</button></div><button class="kzcard kzrow kzmore" data-kzt="chk"><div><b>Check-in</b><small>Well-being, sleep, energy</small></div><i class="ic ic-chev"></i></button>'+
   '<div class="kzcard"><b>Colour</b><p class="kzsub">Choose the colour for your area.</p><div class="kzcols">'+Object.keys(KZCOL).map(function(k){return '<button class="kzcol'+(k===col?' on':'')+'" data-kzcol="'+k+'" data-kzc="'+k+'" aria-pressed="'+(k===col)+'"><i></i><span>'+KZCOL[k]+'</span></button>'}).join('')+'</div></div>'+
   '<div class="kzcard"><b>Your coach</b><p class="kzsub">'+kzE(br.name||KZ.d.coach||'')+(br.line?'<br>'+kzE(br.line):'')+'</p><p class="kzsub">Questions about your training are best asked directly to your coach.</p></div>'+
   '<div class="kzcard"><b>Language</b><div class="kzlang"><a href="index.html">Deutsch</a><a href="en.html">English</a><a href="fr.html">Français</a></div></div>'+
@@ -8561,6 +8601,7 @@ function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains
   search:['Search','Find a test, person, learning video or feature.'+(pc?' Quick with Ctrl + K.':'')],
   rank:['Your rank','You earn points with quizzes, flashcards and tasks. Tap to see the leaderboard and badges.'],
   tog:['Collapse and expand the menu','Collapse it for more space. The «Menu» button then appears at the top right.'],
+  bell:['Notifications','The bell shows what’s new. The red number tells you how many updates you haven’t seen yet.'],
   help:['Help','Explains the page you are on.'],
   day:['Your day','The colour band shows the date, a title and your progress. Below are “To do today” and “Quick start”. “All ›” shows more.'],
   ov:['Overview','Come back to “Your day” here at any time.'],
@@ -8570,11 +8611,11 @@ function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains
   adm:['Administration','The admin cockpit: usage, codes, announcements, feedback and errors.'],
   me:['Profile and menu','Click your name or “Menu” to open the menu on the right: profile, search, code, settings, help and sign out.'+(st?' Your crest shows your rank.':'')]};
  const S=(k,sel,box)=>({t:T[k][0],x:T[k][1],sel,box});let L=[];
- if(tp){const q=k=>'#oxtop [data-oxt='+k+']';L=[S('ov',q('home')),S('day','#st2 .lyband'),S('tsel',q('tests'))];[['lern','lern'],['auf','auf'],['unt','unt'],['kun','kun'],['ern','ern'],['team','team'],['chat','chat'],['adm','adm']].forEach(([k,t])=>{if(document.querySelector(q(k)))L.push(S(t,q(k)))});L.push(S('search','#oxtop [data-srch]'),S('me','#oxtop .oxtme'));return L}
+ if(tp){const q=k=>'#oxtop [data-oxt='+k+']';L=[S('ov',q('home')),S('day','#st2 .lyband'),S('tsel',q('tests'))];[['lern','lern'],['auf','auf'],['unt','unt'],['kun','kun'],['ern','ern'],['team','team'],['chat','chat'],['adm','adm']].forEach(([k,t])=>{if(document.querySelector(q(k)))L.push(S(t,q(k)))});L.push(S('search','#oxtop [data-srch]'),S('bell','#lybellp'),S('me','#oxtop .oxtme'));return L}
  if(ph){L=[S('start','#oxdock [data-dk=start]'),S('day','#st2 .lyband'),S('tests','#oxdock [data-dk=tests]')];if(!co)L.push(S('lern','#oxdock [data-dk=lern]'));if(st)L.push(S('auf','#oxdock [data-dk=auf]'));if(dz)L.push(S('unt','#oxdock [data-dk=unt]'));if(co)L.push(S('kun','#oxdock [data-dk=kun]'));L.push(S('mehr','#oxdock [data-dk=mehr]'))}
  else if(pc){L=[S('prof','#mdacc .mdacc',1)];if(ad)L.push(S('role','#mdacc .mdrole',1));L.push(S('start','.md-nav [data-nt=start]',1),S('aus','.md-nav [data-ng=aus]',1));if(!document.documentElement.classList.contains('oxnat'))L.push(S('kraft','.md-nav [data-ng=kraft]',1),S('ern','.md-nav [data-ng=ern]',1));if(!co)L.push(S('lern','.mdp .md-lern',1));if(dz)L.push(S('unt','.mdp .md-unt',1));if(co)L.push(S('mein','.mdp .md-mein',1));L.push(S('tog','#mdtog'))}
  else{L=[{t:'Tests',x:'In the bar at the top you choose Start, the test selection and the 7 endurance tests.',sel:'#nav'},{t:'Menu',x:'Profile, learning, teaching, clients, settings and help.',sel:'#menubtn'}]}
- L.push(S('search','.srbtn'));if(st)L.push(S('rank','#rkhd'));try{const A=window.oxAcc&&window.oxAcc();if(A&&A.s==='admin'&&!window.__asView)L.push({t:'Admin cockpit',x:'In the menu'+' › Administration › “Admin cockpit”: usage, announcements to everyone, extend or block codes, feedback, errors and content fixes – and “View as …” to see the app exactly as a specific person does.',c:1,box:1})}catch(e){}
+ L.push(S('search','.srbtn'));{const bh=document.getElementById('lybellh');if(bh&&bh.offsetParent)L.push(S('bell','#lybellh'))}if(st)L.push(S('rank','#rkhd'));try{const A=window.oxAcc&&window.oxAcc();if(A&&A.s==='admin'&&!window.__asView)L.push({t:'Admin cockpit',x:'In the menu'+' › Administration › “Admin cockpit”: usage, announcements to everyone, extend or block codes, feedback, errors and content fixes – and “View as …” to see the app exactly as a specific person does.',c:1,box:1})}catch(e){}
  return L}
 function tour(o){o=o||{};const R=H.dataset.role||'all';try{if(window.oxVeil)window.oxVeil(0)}catch(e){}
  if(H.classList.contains('mddock')&&H.classList.contains('mdcol')&&!H.classList.contains('oxtop')){try{mdCol(false)}catch(e){}}
@@ -9342,6 +9383,15 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
    const r=mo.getBoundingClientRect();d.style.left=Math.max(12,Math.min(r.left,innerWidth-240))+'px';d.style.top=(r.bottom+8)+'px';document.body.appendChild(d);setTimeout(()=>document.addEventListener('click',()=>d.remove(),{once:true}),0)})}
   mo.hidden=false;for(let i=B.length-1;i>0&&ov();i--){if(B[i].getAttribute('aria-current')==='page')continue;B[i].classList.add('lyhid')}}
  (function ft(n){if(n>80)return;setTimeout(()=>{const t=document.getElementById('oxtop');if(!t)return ft(n+1);fitTop();new ResizeObserver(fitTop).observe(t);new MutationObserver(()=>setTimeout(fitTop,50)).observe(document.documentElement,{attributes:true,attributeFilter:['class']})},300)})(0);
+ 
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const x=document.querySelector('#kzapp .kzmx');if(x)x.click()}});
+ 
+ const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+ function bellN(){let n=0;try{n=window.nwCount?window.nwCount():0}catch(e){}document.querySelectorAll('.lybell').forEach(b=>{let e=b.querySelector('.lybd');if(n>0){if(!e){e=document.createElement('span');e.className='lybd';b.appendChild(e)}e.textContent=n>9?'9+':n;b.setAttribute('aria-label','Notifications')}else{if(e)e.remove();b.setAttribute('aria-label','Notifications')}})}
+ function bells(){if(!(window.oxAcc&&window.oxAcc()))return;const s=document.querySelector('header .srbtn');if(s&&!document.getElementById('lybellh')){s.insertAdjacentHTML('beforebegin','<button type="button" class="lybell srbtn" id="lybellh" data-news aria-label="Notifications">'+BELL+'</button>')}
+  const p=document.querySelector('#oxtop [data-srch]');if(p&&!document.getElementById('lybellp')){p.insertAdjacentHTML('afterend','<button type="button" class="lybell oxtic" id="lybellp" data-news aria-label="Notifications">'+BELL+'</button>')}bellN()}
+ (function bl(n){if(n>120)return;setTimeout(()=>{bells();if(!document.getElementById('lybellh')&&!document.getElementById('lybellp'))return bl(n+1);const t=document.getElementById('oxtop');if(t)new MutationObserver(()=>{if(!document.getElementById('lybellp'))bells()}).observe(t,{childList:true,subtree:true});setInterval(bellN,20000)},500)})(0);
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-news],[data-nwx]'))setTimeout(bellN,400)});
  
  function dock(){const d=$('oxdock');if(!d||d.dataset.ly)return;d.dataset.ly=1;const m=d.querySelector('[data-dk="mehr"]');if(m){m.classList.add('lyfab');const s=m.querySelector('span');if(s)s.textContent='Menu';const g=m.querySelector('svg');if(g)g.innerHTML='<path d="M4 7h16M4 12h16M4 17h16"/>';m.setAttribute('aria-label','Open menu')}}
  (function boot(n){if(n>80)return;setTimeout(()=>{if($('oxdock'))dock();else boot(n+1)},300)})(0);
