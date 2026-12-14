@@ -2843,7 +2843,65 @@ html.lyon #st2 .lyband.lyadm .st2pk.lyin .st2ks .lyk.lyhot{background:rgba(255,2
 .lykc{position:absolute;right:8px;top:7px;font-style:normal;font-weight:700;font-size:15px;opacity:.6;transition:transform .2s}
 .lyk:hover .lykc{transform:translateX(2px);opacity:.9}
 .lykd{position:absolute;right:9px;top:30px;width:7px;height:7px;border-radius:50%;background:var(--bad,#b8473a)}
-.lyrtf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:13.5px;font-weight:600}/*<LAY*/</style>
+.lyrtf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:13.5px;font-weight:600}/*<LAY*//*REM>*/#remsh{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+#remsh .remdim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .28s;pointer-events:auto}
+#remsh.on .remdim{opacity:1}
+.rembox{position:relative;width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#f6f6f4;color:#141414;color-scheme:light;border-radius:24px 24px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));font-size:14px;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+#remsh .rembox{pointer-events:auto;transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+#remsh.on .rembox{transform:none}
+@media (min-width:760px){#remsh{align-items:center}.rembox{border-radius:22px}#remsh .rembox{transform:translateY(30px);opacity:0;transition:transform .3s,opacity .3s}#remsh.on .rembox{transform:none;opacity:1}}
+.remgrab{width:38px;height:5px;border-radius:3px;background:#cfcfcf;margin:0 auto 12px}
+.remh{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.remh>span:nth-child(2){flex:1;min-width:0}
+.remh b{display:block;font-size:18px}.remh small{display:block;color:#555;font-size:13px}
+.remb{width:40px;height:40px;border-radius:12px;background:#141414;color:#fff;display:grid;place-items:center;flex:none}
+.remb svg{width:20px;height:20px}
+.remclose{border:0;background:#e7e7e3;color:#141414;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;flex:none}
+.remwhat{background:#fff;border:1px solid #e4e4e0;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.remwhat b{display:block;font-size:14.5px}
+.remrow{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;margin:4px 0 8px;cursor:pointer}
+.remtg{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:16px;background:#cfcfcf;position:relative;cursor:pointer;transition:background .2s;margin:0;flex:none}
+.remtg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+.remtg:checked{background:#141414}.remtg:checked::after{left:23px}
+.remlbl{font-size:12px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 6px}
+.remch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.remch button{font:inherit;font-size:13.5px;font-weight:600;padding:8px 12px;border-radius:99px;border:1.5px solid #d8d8d4;background:#fff;color:#141414;cursor:pointer}
+.remch button.on{background:#141414;color:#fff;border-color:#141414}
+.remown{display:flex;gap:8px;margin-bottom:10px}
+.remown label{flex:1;background:#fff;border:1px solid #e4e4e0;border-radius:12px;padding:6px 10px}
+.remown small{display:block;font-size:11.5px;color:#777}
+.remown input{font:inherit;font-size:16px;font-weight:700;border:0;background:none;color:#141414;width:100%;padding:2px 0}
+.remsum{display:flex;gap:8px;align-items:center;background:#ebebe7;border-radius:12px;padding:10px 12px;font-weight:600;margin:0 0 10px}
+.remsum svg{width:16px;height:16px;flex:none}
+.remoff{opacity:.35;pointer-events:none}
+.remnote{background:#fff4e5;color:#6b4200;border-radius:12px;padding:9px 12px;margin:0 0 10px;font-size:13px}
+.remnote .linkb{color:inherit;font-weight:800}
+.remalw{display:flex;gap:9px;align-items:center;margin:2px 0 14px;color:#333;font-size:13.5px;cursor:pointer}
+.remalw input{width:20px;height:20px;accent-color:#141414;margin:0}
+.remact{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.remact button{font:inherit;font-weight:800;padding:13px;border-radius:14px;border:1.5px solid #d8d8d4;background:#fff;color:#141414;cursor:pointer}
+.remact button.main{background:#141414;color:#fff;border-color:#141414}
+.remtag{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:11.5px;font-weight:700;opacity:.85}
+.remtag svg{width:12px;height:12px;flex:none}
+.remmenu{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:1px solid var(--line,#e4e4e0);border-radius:14px;padding:10px 12px;margin:8px 0 0;cursor:pointer}
+.remmenu>span:nth-child(2){flex:1}.remmenu b{display:block;font-size:14.5px}.remmenu small{display:block;font-size:12.5px;color:var(--sub,#666)}
+.remmenu .remb{width:34px;height:34px;border-radius:10px}.remmenu .remb svg{width:17px;height:17px}
+.remmenu i{font-style:normal;font-weight:700;opacity:.6}
+#remlist{position:fixed;inset:0;z-index:2147482990;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:760px){#remlist{align-items:center}}
+.remlistbox{min-height:50vh}
+.remli{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #e4e4e0;border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.remli>span{flex:1;min-width:0}.remli b{display:block;font-size:14.5px}.remli small{display:block;color:#666;font-size:12.5px}
+.remli .remwhen{display:flex;align-items:center;gap:4px;color:#141414;font-weight:700;margin-top:2px}.remli .remwhen svg{width:12px;height:12px}
+.remlx{border:0;background:#efefeb;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;color:#141414;flex:none}
+.remnone,.remhint{color:#666;font-size:13px;margin:10px 2px}
+#remsh label.remrow,#remsh label.remalw{display:flex!important;flex-direction:row!important;text-align:left!important;width:auto!important;padding:0!important;background:none!important;border:0!important}
+#remsh label.remrow{justify-content:space-between!important;align-items:center!important}
+#remsh label.remalw{justify-content:flex-start!important;align-items:center!important}
+#remsh label.remrow>span,#remsh label.remalw>span{margin:0!important;font-size:inherit!important}
+#remsh input.remtg{width:50px!important;height:30px!important;min-height:0!important;padding:0!important;border:0!important;flex:none!important}
+#remsh label.remalw input{width:20px!important;height:20px!important;min-height:0!important;flex:none!important}
+#remsh .remown input{min-height:0!important;padding:2px 0!important;border:0!important;box-shadow:none!important}/*<REM*/</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -5085,6 +5143,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 /* ---------- Was ist neu ---------- */
 const NEWS=[
+{id:'n261214r1',d:'2026-12-14',r:['stud','doz','coach','admin','all'],go:'',ic:'chat',t:['Reminders with lead time','Reminders with lead time'],x:['When an assignment with a due date arrives or you save a test, Oxivo asks: “Shall I remind you?” Choose 1 day before, 3 hours before, in the morning or a custom time. You’ll find everything in the menu under “My reminders”.','When an assignment with a due date arrives or you save a test, Oxivo asks: “Shall I remind you?” Choose 1 day before, 3 hours before, in the morning or a custom time. You’ll find everything in the menu under “My reminders”.']},
  {id:'n261214l1',d:'2026-12-14',r:['stud','doz','coach','admin','all'],go:'tour',ic:'play',t:['New look and bell','New look and bell'],x:['Your start page now shows a colour band with the date and your progress. On your phone the big button in the middle opens the menu (with search); on a computer use “Menu” at the top right. The bell shows what’s new. The app now starts in dark mode – you can switch to light in the menu.','Your start page now shows a colour band with the date and your progress. On your phone the big button in the middle opens the menu (with search); on a computer use “Menu” at the top right. The bell shows what’s new. The app now starts in dark mode – you can switch to light in the menu.']},
  {id:'n261213b1',f:1,d:'2026-12-13',r:['coach'],go:'bk',ic:'lock',t:['Your personal basic code','Your personal basic code'],x:['Jede Person hat jetzt einen eigenen Basis-Code (B-…). Kunden und Messungen gehören damit nur dir – auch wenn andere dasselbe Gerät nutzen. Deinen Code findest du im Menü unter «Daten sichern und laden».','Everyone now has their own basic code (B-…). Your clients and measurements belong only to you – even if others use the same device. You find your code in the menu under «Back up and load data».']},
  {id:'n261213g1',d:'2026-12-13',r:['stud','doz','coach','admin','all'],go:'shared',ic:'lock',t:['Shared device','Shared device'],x:['Nutzt ihr ein Tablet oder einen PC zu mehreren? Im Menü «Gemeinsames Gerät» einschalten: Nach 30 Minuten ohne Aktivität wirst du automatisch abgemeldet. Beim Abmelden sind deine Daten sofort weggeräumt – die nächste Person sieht nichts davon.','Do several people use one tablet or computer? Switch on «Shared device» in the menu: after 30 minutes without activity you are logged out automatically. When you log out, your data is put away at once – the next person sees none of it.']},
@@ -9436,7 +9495,140 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
  
  function dock(){const d=$('oxdock');if(!d||d.dataset.ly)return;d.dataset.ly=1;const m=d.querySelector('[data-dk="mehr"]');if(m){m.classList.add('lyfab');const s=m.querySelector('span');if(s)s.textContent='Menu';const g=m.querySelector('svg');if(g)g.innerHTML='<path d="M4 7h16M4 12h16M4 17h16"/>';m.setAttribute('aria-label','Open menu')}}
  (function boot(n){if(n>80)return;setTimeout(()=>{if($('oxdock'))dock();else boot(n+1)},300)})(0);
-})();/*<LAYJS*/</script><div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
+})();/*<LAYJS*/</script><script>/*REMJS>*/(function(){
+ const $=i=>document.getElementById(i),esc=window.esc||(t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]));
+ const RK='oxivo-rem-v1';
+ const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+ function get(){try{const o=JSON.parse(localStorage.getItem(RK)||'{}');o.it=o.it||{};o.auto=o.auto||{};o.asked=o.asked||{};return o}catch(e){return{it:{},auto:{},asked:{}}}}
+ function put(o){try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}}
+ const lang=()=>{const l=document.documentElement.lang||'de';return /^en/.test(l)?'en':/^fr/.test(l)?'fr':'de'};
+ const loc=()=>({de:'de-CH',en:'en-GB',fr:'fr-CH'})[lang()];
+ const pad=n=>String(n).padStart(2,'0');
+ const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+ const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+ function fmt(d,long){try{return d.toLocaleDateString(loc(),long?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'numeric'})+', '+hm(d)}catch(e){return iso(d)+' '+hm(d)}}
+ function fmtDay(d){try{return d.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'})}catch(e){return iso(d)}}
+ function at(dt,h,m){const d=new Date(dt);d.setHours(h,m||0,0,0);return d}
+ function quiet(d){const x=new Date(d);if(x.getHours()>=21){x.setHours(20,0,0,0)}else if(x.getHours()<7){x.setDate(x.getDate()-1);x.setHours(20,0,0,0)}return x}
+ function dueDate(s){if(!s)return null;const d=/T\d/.test(s)?new Date(s):new Date(s+'T23:59:00');return isNaN(d)?null:d}
+ 
+ const CH={
+  asg:[['d1','1 day before'],['h3','3 hours before'],['on','In the morning (08:00)'],['own','Custom time']],
+  rt:[['w1','1 week before'],['d1','1 day before'],['own','Custom time']],
+  end:[['end','When it ends'],['d1a','The day after (08:00)'],['own','Custom time']],
+  bt:[['d1','1 day before'],['on','In the morning (08:00)'],['own','Custom time']]};
+ const DEF={asg:['d1'],rt:['w1'],end:['end'],bt:['d1']};
+ function when(kind,c,due){
+  if(kind==='end'){if(c==='end')return new Date(due);if(c==='d1a'){const d=new Date(due);d.setDate(d.getDate()+1);return at(d,8,0)}}
+  if(kind==='bt'){if(c==='d1'){const d=new Date(due);d.setDate(d.getDate()-1);return at(d,18,0)}if(c==='on')return at(due,8,0)}
+  if(kind==='asg'){if(c==='d1'){const d=new Date(due);d.setDate(d.getDate()-1);return at(d,18,0)}if(c==='h3')return quiet(new Date(due.getTime()-3*3600e3));if(c==='on')return at(due,8,0)}
+  if(kind==='rt'){if(c==='w1'){const d=new Date(due);d.setDate(d.getDate()-7);return at(d,8,30)}if(c==='d1'){const d=new Date(due);d.setDate(d.getDate()-1);return at(d,18,0)}}
+  return null}
+ function times(x){const due=new Date(x.due),T=[];(x.ch||[]).forEach(c=>{const d=c==='own'?(x.own?new Date(x.own):null):when(x.kind,c,due);if(d&&!isNaN(d)&&d>new Date())T.push(d)});return T.sort((a,b)=>a-b)}
+ 
+ const native=()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){return false}};
+ const LN=()=>{try{return Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications}catch(e){return null}};
+ const nid=(id,i)=>{let h=2166136261;const s=id+'#'+i;for(let k=0;k<s.length;k++){h^=s.charCodeAt(k);h=Math.imul(h,16777619)>>>0}return h%2000000000};
+ function pushReady(){try{const st=pushSt();return !!st.on&&'Notification' in window&&Notification.permission==='granted'}catch(e){return false}}
+ function canDeliver(){return native()?!!LN():pushReady()}
+ function msg(x){if(x.kind==='end')return{t:'Submission closed: '+x.t,b:(x.s?x.s+' · ':'')+'check them now under Check',u:'/#kontrolle'};if(x.kind==='bt')return{t:'Battle task: '+x.t,b:'to '+fmt(new Date(x.due),true),u:'/#battle'};if(x.kind==='asg')return{t:'Assignment: '+x.t,b:'submission '+fmt(new Date(x.due),true),u:'/#auftrag'};return{t:'Retest: '+x.t,b:(x.s?x.s+' · ':'')+fmtDay(new Date(x.due))+' – arrange an appointment',u:'/'}}
+ async function unsched(x){if(native()){const L=LN();if(L)try{await L.cancel({notifications:[0,1,2,3].map(i=>({id:nid(x.id,i)}))})}catch(e){}return}
+  if(!window.oxDB)return;try{const sub=await pushSub();if(sub)for(let i=0;i<4;i++)window.oxDB('push_plan',{endpoint:sub.endpoint,tag:'rem-'+x.id+'-'+i,at:null,title:'x'}).catch(()=>{})}catch(e){}}
+ async function sched(x){await unsched(x);if(!x.on)return;const T=times(x).slice(0,4),M=msg(x);if(!T.length)return;
+  if(native()){const L=LN();if(!L)return;try{const p=await L.requestPermissions();if(p&&p.display&&p.display!=='granted')return;await L.schedule({notifications:T.map((d,i)=>({id:nid(x.id,i),title:M.t,body:M.b,schedule:{at:d.toISOString(),allowWhileIdle:true}}))})}catch(e){}return}
+  if(!pushReady()||!window.oxDB)return;try{const sub=await pushSub();if(!sub)return;T.forEach((d,i)=>window.oxDB('push_plan',{endpoint:sub.endpoint,tag:'rem-'+x.id+'-'+i,at:d.toISOString(),title:M.t.slice(0,80),body:M.b.slice(0,200),url:M.u}).catch(()=>{}))}catch(e){}}
+ function syncAll(){const R=get();Object.values(R.it).forEach(x=>{sched(x).catch(()=>{})})}
+ window.remSyncAll=syncAll;
+ (function wp(n){if(n>80)return;setTimeout(()=>{if(typeof window.pushOn!=='function')return wp(n+1);const o=window.pushOn;window.pushOn=async function(){const r=await o.apply(this,arguments);try{if(pushReady())syncAll()}catch(e){}try{remSheetNote()}catch(e){}return r}},400)})(0);
+ 
+ let SH=null,Q=[];
+ function busy(){const H=document.documentElement;return !!($('oxtour')||$('nwov')||$('oxintro')||$('oxrev')||$('oxveil')||H.classList.contains('lvon')||$('remsh'))}
+ function ask(x){if(Q.some(y=>y.id===x.id)||(SH&&SH.x.id===x.id))return;Q.push(x);next()}
+ function next(){if(SH||!Q.length)return;if(busy()){setTimeout(next,1500);return}const x=Q.shift();const R=get();if(R.it[x.id]||R.asked[x.id]){next();return}show(x)}
+ function sumTxt(x){const T=times(x);if(!x.on)return 'No reminder';if(!T.length)return 'This time has already passed – please choose another.';return (T.length===1?'Notification on ':'Notifications on ')+T.map(d=>fmt(d,T.length===1)).join(' and ')}
+ function show(x,edit){SH={x:JSON.parse(JSON.stringify(x)),edit:!!edit,alw:false};render();requestAnimationFrame(()=>{const s=$('remsh');if(s)s.classList.add('on')})}
+ function ownVal(x){const d=x.own?new Date(x.own):(()=>{const d=new Date(x.due);if(x.kind==='rt'){d.setDate(d.getDate()-1)}else{d.setHours(d.getHours()-3)}return quiet(d)})();return [iso(d),hm(d)]}
+ function render(){let o=$('remsh');if(!o){o=document.createElement('div');o.id='remsh';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}
+  const x=SH.x,C=CH[x.kind],own=(x.ch||[]).includes('own'),ov=ownVal(x),dd=new Date(x.due);
+  const head=x.kind==='end'?['Shall I remind you?',x.src||'Assignment for the class',x.t+(x.s?' · '+x.s:''),'Submission closes: '+fmt(dd,true)]:x.kind==='bt'?['Shall I remind you?',x.src||'Battle task',x.t,'Until: '+fmt(dd,true)]:x.kind==='asg'?['Shall I remind you?',x.src||'New assignment',x.t,'Due: '+fmt(dd,true)]:['Plan a retest?',x.src||'Test saved','Retest '+(x.s||''),x.t+' · '+fmtDay(dd)];
+  const note=canDeliver()?'':(native()?'<p class="remnote">Notifications are turned off for Oxivo. Allow them in your iPhone settings.</p>':`<p class="remnote">Notifications are still off on this device. <button type="button" class="linkb" data-remon>Turn on</button></p>`);
+  o.innerHTML=`<div class="remdim" data-remx></div><div class="rembox"><div class="remgrab"></div>
+  <div class="remh"><span class="remb">${BELL}</span><span><b>${esc(head[0])}</b><small>${esc(head[1])}</small></span><button type="button" class="remclose" data-remx aria-label="Close">×</button></div>
+  <div class="remwhat"><b>${esc(head[2])}</b>${esc(head[3])}</div>
+  <label class="remrow"><span>Reminder</span><input type="checkbox" class="remtg" data-remtg${x.on?' checked':''}></label>
+  <div class="${x.on?'':'remoff'}"><p class="remlbl">When?</p><div class="remch">${C.map(c=>`<button type="button" data-remc="${c[0]}" class="${(x.ch||[]).includes(c[0])?'on':''}">${esc(c[1])}</button>`).join('')}</div>
+  ${own?`<div class="remown"><label><small>Date</small><input type="date" data-remd value="${ov[0]}"></label><label><small>Time</small><input type="time" data-remt value="${ov[1]}"></label></div>`:''}
+  <p class="remsum">${BELL}<span>${esc(sumTxt(x))}</span></p></div>${note}
+  ${SH.edit?'':`<label class="remalw"><input type="checkbox" data-remalw${SH.alw?' checked':''}><span>${x.kind==='asg'||x.kind==='bt'?'Always remind me like this for assignments':x.kind==='end'?'Always like this for my assignments':'Suggest this after every test'}</span></label>`}
+  <div class="remact">${SH.edit?`<button type="button" data-remdel>Delete</button>`:`<button type="button" data-remno>Not needed</button>`}<button type="button" class="main" data-remok>${x.on?(SH.edit?'Save':'Remind me'):'Done'}</button></div></div>`}
+ function remSheetNote(){if(SH)render()}
+ function close(){const o=$('remsh');if(o){o.classList.remove('on');setTimeout(()=>o.remove(),280)}SH=null;setTimeout(next,600)}
+ function save(x,alw){const R=get();R.it[x.id]=x;R.asked[x.id]=1;if(alw)R.auto[x.kind]=x.ch.filter(c=>c!=='own');put(R);sched(x).catch(()=>{});
+  const T=times(x);if(x.on&&T.length)try{oxToast(T.map(d=>fmt(d)).join(' · '),canDeliver()?'Reminder set':'Reminder saved')}catch(e){}
+  try{if(typeof st2Render==='function'&&$('st2'))st2Render()}catch(e){}}
+ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('[data-remopen]')){openList();return}
+  const it=t.closest('[data-remedit]');if(it&&!t.closest('[data-remlt]')&&!t.closest('[data-remlx]')){const R=get(),x=R.it[it.dataset.remedit];if(x){show(x,true)}return}
+  const lt=t.closest('[data-remlx]');if(lt){const R=get(),x=R.it[lt.dataset.remlx];if(x){unsched(x);delete R.it[x.id];put(R);listRender()}return}
+  if(t.closest('[data-remlistx]')){const o=$('remlist');if(o)o.remove();return}
+  if(t.closest('[data-remautox]')){const R=get();delete R.auto[t.closest('[data-remautox]').dataset.remautox];put(R);listRender();return}
+  if(!SH||!t.closest('#remsh'))return;const x=SH.x;
+  if(t.closest('[data-remx]')){if(!SH.edit){const R=get();R.asked[x.id]=1;put(R)}close();return}
+  if(t.closest('[data-remon]')){try{window.pushOn()}catch(e){}return}
+  const c=t.closest('[data-remc]');if(c){const k=c.dataset.remc;let a=x.ch||[];a=a.includes(k)?a.filter(y=>y!==k):[...a,k];if(!a.length)a=[k];x.ch=a;if(k==='own'&&a.includes('own')&&!x.own){const v=ownVal(x);x.own=v[0]+'T'+v[1]}render();return}
+  if(t.closest('[data-remno]')){const R=get();R.asked[x.id]=1;put(R);close();return}
+  if(t.closest('[data-remdel]')){const R=get();unsched(x);delete R.it[x.id];put(R);close();listRender();try{st2Render()}catch(e){}return}
+  if(t.closest('[data-remok]')){save(x,SH.alw);close();listRender();return}});
+ document.addEventListener('change',e=>{const t=e.target;if(!SH||!t.closest||!t.closest('#remsh'))return;const x=SH.x;
+  if(t.matches('[data-remtg]')){x.on=t.checked;render();return}
+  if(t.matches('[data-remalw]')){SH.alw=t.checked;return}
+  if(t.matches('[data-remd],[data-remt]')){const o=$('remsh'),d=o.querySelector('[data-remd]').value,h=o.querySelector('[data-remt]').value||'08:00';if(d)x.own=d+'T'+h;render()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SH){close()}});
+ 
+ function offer(x){const R=get();if(R.it[x.id]||R.asked[x.id])return;if(new Date(x.due)<=new Date())return;
+  const a=R.auto[x.kind];if(a&&a.length){x.ch=a.slice();x.on=true;if(times(x).length){R.it[x.id]=x;R.asked[x.id]=1;put(R);sched(x).catch(()=>{})}return}
+  x.ch=DEF[x.kind].slice();x.on=true;ask(x)}
+ const hid=s=>{let h=2166136261;for(let k=0;k<s.length;k++){h^=s.charCodeAt(k);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
+ 
+ function fromStart(){try{if(typeof st2Role!=='function'||typeof ST2==='undefined'||!ST2.d)return;const r=st2Role();
+   if(r==='stud'){const L=(ST2.d.asg||[]).filter(a=>a.due);const open=new Set();L.forEach(a=>{const d=dueDate(a.due);if(!d)return;const id='a'+hid(a.t+'|'+a.due);open.add(id);offer({id,kind:'asg',t:a.t,due:d.toISOString(),src:'Assignment'})});
+    const R=get();let ch=0;Object.values(R.it).forEach(x=>{if(x.kind==='asg'&&!open.has(x.id)&&ST2.d.asg){unsched(x);delete R.it[x.id];ch=1}});if(ch)put(R)}
+   cleanRt();btStart()}catch(e){}}
+ 
+ function lastBy(){const P={};try{msAll().forEach(m=>{const k=(m.p||'').trim().toLowerCase();if(!k)return;if(!P[k]||(m.d||'')>(P[k].d||''))P[k]=m})}catch(e){}return P}
+ function rtItem(m){const r=retestOf(m);if(!r)return null;const d=new Date(r+'T08:30:00');return{id:'r'+hid((m.p||'').trim().toLowerCase()+'|'+r),kind:'rt',t:(m.snap&&m.snap.title)||'',s:(m.p||'').trim(),due:d.toISOString(),src:(m.snap&&m.snap.title?m.snap.title+' · '+(m.p||'').trim():'Test saved')}}
+ function cleanRt(){const R=get(),P=lastBy(),ok=new Set(Object.values(P).map(m=>{const x=rtItem(m);return x&&x.id}).filter(Boolean));let ch=0;Object.values(R.it).forEach(x=>{if(x.kind==='rt'&&!ok.has(x.id)){unsched(x);delete R.it[x.id];ch=1}});if(ch)put(R)}
+ (function wm(n){if(n>80)return;setTimeout(()=>{if(typeof window.msPut!=='function')return wm(n+1);const o=window.msPut;window.msPut=function(L){let before=new Set();try{before=new Set(msAll().map(m=>m.id))}catch(e){}const r=o.apply(this,arguments);
+  try{const nw=(L||[]).filter(m=>m&&!before.has(m.id)&&(m.p||'').trim()&&m.d);if(nw.length){const P=lastBy();nw.forEach(m=>{const k=(m.p||'').trim().toLowerCase();if(P[k]&&P[k].id===m.id){const x=rtItem(m);if(x)setTimeout(()=>offer(x),1800)}})}setTimeout(cleanRt,400)}catch(e){}return r}},400)})(0);
+ (function ws(n){if(n>120)return;setTimeout(()=>{if(typeof window.st2Render!=='function')return ws(n+1);const o=window.st2Render;window.st2Render=function(){const r=o.apply(this,arguments);try{badges()}catch(e){}clearTimeout(window.__remT);window.__remT=setTimeout(fromStart,900);return r}},500)})(0);
+ 
+ function endOffer(L,k){try{L=Array.isArray(L)?L:(L&&L.id?[L]:[]);const R=get(),live=new Set();
+   L.forEach(x=>{if(!x||!x.id||x.ended_at||!x.due_at)return;const id='e'+hid(String(x.id));live.add(id);const d=dueDate(x.due_at);if(!d)return;offer({id,kind:'end',t:(typeof asgName==='function'?asgName(x):'Assignment'),s:k||'',cls:k||'',due:d.toISOString(),src:'Assignment for the class'})});
+   let ch=0;Object.values(R.it).forEach(x=>{if(x.kind==='end'&&x.cls===(k||'')&&!live.has(x.id)){unsched(x);delete R.it[x.id];ch=1}});if(ch)put(R)}catch(e){}}
+ function wrapDB(){const o=window.oxDB;if(typeof o!=='function'||o.__rem)return;const w=function(fn,b){const r=o.apply(this,arguments);try{if(fn==='live_assignments'||fn==='live_assignment')Promise.resolve(r).then(L=>endOffer(L,b&&b.class_name)).catch(()=>{});else if(fn==='bt_task_get')Promise.resolve(r).then(btOffer).catch(()=>{})}catch(e){}return r};w.__rem=1;window.oxDB=w}
+ setInterval(wrapDB,1500);setTimeout(wrapDB,300);
+ 
+ function btOffer(L){try{const R=get(),live=new Set();(Array.isArray(L)?L:[]).forEach(t=>{if(!t||!t.id||!t.due_at)return;const id='b'+hid(String(t.id));if(Math.min(t.done||0,t.n||0)>=(t.n||0))return;live.add(id);const d=dueDate(t.due_at);if(!d)return;offer({id,kind:'bt',t:(t.n||'')+'× '+(typeof btGN==='function'?btGN(t.game):t.game),due:d.toISOString(),src:'Battle task'})});
+  let ch=0;Object.values(R.it).forEach(x=>{if(x.kind==='bt'&&!live.has(x.id)){unsched(x);delete R.it[x.id];ch=1}});if(ch)put(R)}catch(e){}}
+ let btOnce=0;function btStart(){if(btOnce)return;try{if(typeof st2Role==='function'&&st2Role()==='stud'&&typeof btDB==='function'&&btDB()&&typeof rkName==='function'){btOnce=1;window.btCall('bt_task_get',{me:rkName()})}}catch(e){}}
+ 
+ function badges(){const R=get(),el=$('st2');if(!el)return;const A=Object.values(R.it).filter(x=>x.kind==='asg'&&x.on);if(!A.length)return;
+  el.querySelectorAll('.st2i').forEach(b=>{if(b.querySelector('.remtag'))return;const tt=(b.querySelector('.st2tx b')||{}).textContent||'';const x=A.find(y=>y.t===tt);if(!x)return;const T=times(x);if(!T.length)return;const s=b.querySelector('.st2tx');if(s)s.insertAdjacentHTML('beforeend','<span class="remtag">'+BELL+esc(T.map(d=>fmt(d)).join(' · '))+'</span>')})}
+ 
+ function menuRow(){const p=$('mdpush');if(!p||$('remmenu'))return;p.insertAdjacentHTML('afterend','<button type="button" class="remmenu" id="remmenu" data-remopen><span class="remb">'+BELL+'</span><span><b>My reminders</b><small id="remcnt"></small></span><i aria-hidden="true">›</i></button>');cnt()}
+ function cnt(){const c=$('remcnt');if(!c)return;const n=Object.values(get().it).filter(x=>x.on&&times(x).length).length;c.textContent=n?(n===1?'1 active':n+' active'):'Assignments, submissions, retests'}
+ (function mm(n){if(n>120)return;setTimeout(()=>{if(!$('mdpush'))return mm(n+1);menuRow();new MutationObserver(()=>{menuRow();cnt()}).observe($('mdpush').parentNode,{childList:true})},500)})(0);
+ function openList(){let o=$('remlist');if(!o){o=document.createElement('div');o.id='remlist';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}listRender()}
+ function listRender(){cnt();const o=$('remlist');if(!o)return;const R=get(),L=Object.values(R.it).sort((a,b)=>a.due.localeCompare(b.due));
+  const auto=Object.entries(R.auto).filter(([k,v])=>v&&v.length);
+  o.innerHTML=`<div class="rembox remlistbox"><div class="remh"><span class="remb">${BELL}</span><span><b>My reminders</b><small>Tap an entry to change the time or lead time.</small></span><button type="button" class="remclose" data-remlistx aria-label="Close">×</button></div>
+  ${L.length?L.map(x=>{const T=times(x),d=new Date(x.due);return `<div class="remli" data-remedit="${x.id}" role="button" tabindex="0"><span><b>${esc(x.kind==='rt'?'Retest '+x.s:x.t)}</b><small>${esc(x.kind==='asg'?'Assignment · due '+fmt(d):x.kind==='end'?(x.s?x.s+' · ':'')+'Submission closes '+fmt(d):x.kind==='bt'?'Battle task · until '+fmt(d):x.t+' · '+fmtDay(d))}</small><small class="remwhen">${x.on&&T.length?BELL+esc(T.map(y=>fmt(y)).join(' · ')):esc('Off')}</small></span><button type="button" class="remlx" data-remlx="${x.id}" aria-label="Delete">×</button></div>`}).join(''):'<p class="remnone">No reminders yet. As soon as an assignment with a due date arrives or you save a test, Oxivo will ask you.</p>'}
+  ${auto.length?`<p class="remlbl">Automatic</p>${auto.map(([k,v])=>`<div class="remli"><span><b>${k==='asg'?'Assignments':k==='end'?'My assignments (end)':k==='bt'?'Battle tasks':'Retests'}</b><small>${esc(v.map(c=>(CH[k].find(y=>y[0]===c)||[0,c])[1]).join(' + '))}</small></span><button type="button" class="linkb" data-remautox="${k}">Ask again</button></div>`).join('')}`:''}
+  <p class="remhint">Quiet hours 21:00–07:00: reminders with lead time arrive before or after. Completed assignments and retests: the reminder is removed automatically.</p>
+  ${canDeliver()?'':(native()?'<p class="remnote">Notifications are turned off for Oxivo. Allow them in your iPhone settings.</p>':'<p class="remnote">Notifications are still off on this device. <button type="button" class="linkb" data-remon2>Turn on</button></p>')}</div>`;
+  const b=o.querySelector('[data-remon2]');if(b)b.addEventListener('click',()=>{try{window.pushOn()}catch(e){}setTimeout(listRender,1500)})}
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!SH){const o=$('remlist');if(o)o.remove()}if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-remedit]'))e.target.click()});
+})();/*<REMJS*/</script><div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:9px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Install</button>
 <button id="instx" aria-label="Close" style="background:none;border:0;color:#141414;font-size:22px;min-height:40px;padding:0 6px">×</button></div>
