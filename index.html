@@ -2975,6 +2975,12 @@ html.lyon #st2 .lyband.lyadm .st2pk.lyin .st2ks .lyk.lyhot{background:rgba(255,2
   var oc=HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click=function(){if(this.hasAttribute('download')&&grab(this))return;return oc.apply(this,arguments)};
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[download]');if(a&&grab(a)){e.preventDefault();e.stopPropagation()}},true)}
+ /* Ränder oben/unten in der iOS-App (14.12.2026): Farbe von Kopf und Leiste übernehmen, Statusleiste hell/dunkel passend */
+ if(has('OxBar')){var hx=function(c){var m=String(c||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);if(!m||(m[4]!==undefined&&+m[4]<.05))return null;return '#'+[m[1],m[2],m[3]].map(function(v){return ('0'+(+v).toString(16)).slice(-2)}).join('')};
+  var bgAt=function(x,y){var e=document.elementFromPoint(x,y);while(e){var c=hx(getComputedStyle(e).backgroundColor);if(c)return c;e=e.parentElement}return hx(getComputedStyle(document.body).backgroundColor)||hx(getComputedStyle(document.documentElement).backgroundColor)||'#000000'};
+  var lum=function(h){var v=parseInt(h.slice(1),16);return (0.299*(v>>16)+0.587*((v>>8)&255)+0.114*(v&255))/255};
+  var last='',sync=function(){try{var w=innerWidth,h=innerHeight,t=bgAt(w/2,1),b=bgAt(w/2,h-1),k=t+b;if(k===last)return;last=k;call('OxBar','set',{top:t,bottom:b,light:lum(t)<.55}).catch(function(){})}catch(e){}};
+  addEventListener('load',sync);document.addEventListener('visibilitychange',sync);addEventListener('resize',sync);setInterval(sync,700);setTimeout(sync,50)}
  /* Bewertungsfrage im App Store (14.12.2026): Apple-Dialog nach positiven Momenten, höchstens alle 120 Tage, ab dem 3. Moment und frühestens 2 Tage nach dem ersten; Apple begrenzt zusätzlich auf 3×/Jahr */
  if(has('OxReview')){window.oxRateHint=function(){try{var k='oxivo-rv',o=JSON.parse(localStorage.getItem(k)||'{}'),now=Date.now();o.n=(o.n||0)+1;if(!o.f)o.f=now;var ok=o.n>=3&&now-o.f>2*864e5&&(!o.t||now-o.t>120*864e5);if(ok)o.t=now;localStorage.setItem(k,JSON.stringify(o));if(ok)setTimeout(function(){call('OxReview','request').catch(function(){})},1800)}catch(e){}}}
  if(has('OxPrint')){
