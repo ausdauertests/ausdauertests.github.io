@@ -9787,8 +9787,18 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
  async function unsched(x){if(native()){const L=LN();if(L)try{await L.cancel({notifications:[0,1,2,3].map(i=>({id:nid(x.id,i)}))})}catch(e){}return}
   if(!window.oxDB)return;try{const sub=await pushSub();if(sub)for(let i=0;i<4;i++)window.oxDB('push_plan',{endpoint:sub.endpoint,tag:'rem-'+x.id+'-'+i,at:null,title:'x'}).catch(()=>{})}catch(e){}}
  async function sched(x){await unsched(x);if(!x.on)return;const T=times(x).slice(0,4);if(!T.length)return;
-  if(native()){const L=LN();if(!L)return;try{const p=await L.requestPermissions();if(p&&p.display&&p.display!=='granted')return;await L.schedule({notifications:T.map((d,i)=>{const M=msg(x,d);return{id:nid(x.id,i),title:M.t,body:M.b,schedule:{at:d.toISOString(),allowWhileIdle:true}}})})}catch(e){}return}
+  if(native()){const L=LN();if(!L)return;try{const p=await L.requestPermissions();if(p&&p.display&&p.display!=='granted')return;await L.schedule({notifications:T.map((d,i)=>{const M=msg(x,d);return{id:nid(x.id,i),title:M.t,body:M.b,schedule:{at:d.toISOString(),allowWhileIdle:true},extra:{rem:1,o:own()}}})})}catch(e){}return}
   if(!pushReady()||!window.oxDB)return;try{const sub=await pushSub();if(!sub)return;T.forEach((d,i)=>{const M=msg(x,d);window.oxDB('push_plan',{endpoint:sub.endpoint,tag:'rem-'+x.id+'-'+i,at:d.toISOString(),title:M.t.slice(0,80),body:M.b.slice(0,200),url:M.u}).catch(()=>{})})}catch(e){}}
+ 
+ const own=()=>{try{return localStorage.getItem('oxivo-owner')||''}catch(e){return ''}};
+ async function lnClearAll(){const L=LN();if(!native()||!L)return;try{const p=await L.getPending();const N=(p&&p.notifications)||[];if(N.length)await L.cancel({notifications:N.map(x=>({id:x.id}))})}catch(e){}}
+ async function reconcile(){const L=LN();if(!native()||!L)return;try{const p=await L.getPending(),N=(p&&p.notifications)||[],me=own();
+   if(N.some(x=>x.extra&&x.extra.rem&&x.extra.o!==me))await lnClearAll()}catch(e){}syncAll()}
+ window.remReconcile=reconcile;
+ (function wl(n){if(n>80)return;setTimeout(()=>{if(typeof window.oxLock!=='function')return wl(n+1);if(window.oxLock.__rem)return;const o=window.oxLock;const w=function(){try{lnClearAll()}catch(e){}return o.apply(this,arguments)};w.__rem=1;window.oxLock=w},400)})(0);
+ (function wo(n){if(n>80)return;setTimeout(()=>{if(typeof window.oxOwner!=='function')return wo(n+1);if(window.oxOwner.__rem)return;const o=window.oxOwner;const w=function(){const a=own();const r=o.apply(this,arguments);try{if(own()!==a)lnClearAll().then(()=>syncAll())}catch(e){}return r};w.__rem=1;window.oxOwner=w},400)})(0);
+ setTimeout(()=>{reconcile().catch(()=>{})},1500);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reconcile().catch(()=>{})});
  function syncAll(){const R=get();Object.values(R.it).forEach(x=>{sched(x).catch(()=>{})})}
  window.remSyncAll=syncAll;
  (function wp(n){if(n>80)return;setTimeout(()=>{if(typeof window.pushOn!=='function')return wp(n+1);const o=window.pushOn;window.pushOn=async function(){const r=await o.apply(this,arguments);try{if(pushReady())syncAll()}catch(e){}try{remSheetNote()}catch(e){}return r}},400)})(0);
