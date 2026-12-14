@@ -2828,7 +2828,22 @@ html.lyon #st2 .lyc>header{padding:0 4px!important;margin:0 0 8px!important;back
 .lybell svg{width:18px;height:18px}
 #oxtop .lybell svg{width:18px;height:18px}
 .lybd{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#c8102e;color:#fff;font:800 11px/18px "DM Sans",Arial;text-align:center;border:2px solid var(--bg);pointer-events:none}
-.lybell{overflow:visible!important}/*<LAY*/</style>
+.lybell{overflow:visible!important}
+
+html.lyon #st2 .st2pk.lyin .st2ks .lyk{position:relative;display:grid;min-width:0;text-align:left;font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;padding:8px 22px 8px 10px;background:rgba(0,0,0,.16);transition:transform .12s,background .2s;-webkit-tap-highlight-color:transparent}
+html.lyon #st2 .lyband.lyadm .st2pk.lyin .st2ks .lyk{background:rgba(255,255,255,.32)}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk b{font-size:19px}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk small{white-space:normal;overflow:visible;line-height:1.2;font-size:11px;opacity:.85}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk:hover{background:rgba(0,0,0,.24)}
+html.lyon #st2 .lyband.lyadm .st2pk.lyin .st2ks .lyk:hover{background:rgba(255,255,255,.45)}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk:active{transform:scale(.95)}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk.lyhot{background:rgba(255,255,255,.14)}
+html.lyon #st2 .lyband.lyadm .st2pk.lyin .st2ks .lyk.lyhot{background:rgba(255,255,255,.42)}
+.lykc{position:absolute;right:8px;top:7px;font-style:normal;font-weight:700;font-size:15px;opacity:.6;transition:transform .2s}
+.lyk:hover .lykc{transform:translateX(2px);opacity:.9}
+.lykd{position:absolute;right:9px;top:30px;width:7px;height:7px;border-radius:50%;background:var(--bad,#b8473a)}
+.lyrtf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:13.5px;font-weight:600}/*<LAY*/</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -7994,7 +8009,7 @@ const CK={tab:'home',D:{},days:30};
 function ckA(){const A=window.oxAcc&&window.oxAcc();return A&&A.s==='admin'?A:null}
 function ckDB(fn,b){const A=ckA();return window.oxDB(fn,Object.assign({p:A&&A.c},b||{}))}
 function ckMiss(e){return /function|not find|does not exist|404|PGRST202/i.test(String(e&&e.message||e))}
-const CKT=[['home','Übersicht'],['use','Nutzung'],['ntc','Ankündigungen'],['codes','Codes'],['fb','Rückmeldungen'],['err','Fehler'],['txt','Inhalte']];
+const CKT=[['home','Übersicht'],['use','Nutzung'],['ntc','Ankündigungen'],['codes','Codes'],['fb','Feedback'],['err','Fehler'],['txt','Inhalte']];
 const CKRN={stud:'Lernende',doz:'Dozierende',coach:'Trainer/in',all:'Testzugang',admin:'Admin'};
 function ckD(d){return d?opsDate(d):'–'}
 var CKBIS='gültig bis',CKABS={active:'aktiv',trialing:'Testphase',past_due:'Zahlung offen',canceled:'beendet',unpaid:'unbezahlt',incomplete:'unvollständig'};
@@ -8011,7 +8026,7 @@ function ckHome(){const o=$('ckbody');Promise.allSettled([ckLoad('st','admin_sta
   const S=CK.D.st||{active:[],daily:[],expiring:[],errors:0},E=Array.isArray(CK.D.er)?CK.D.er:[],ab=(CK.D.ab&&CK.D.ab.rows)||[],rp=Array.isArray(CK.D.rp)?CK.D.rp:[],rn=Array.isArray(CK.D.rn)?CK.D.rn:[];
   const sum=k=>(S.active||[]).reduce((a,x)=>a+(x[k]||0),0),abo=ab.filter(x=>/active|trialing/.test(x.status||'')).length,fbo=E.filter(x=>ckFb(x)&&!x.done).length,ero=E.filter(x=>!ckFb(x)&&!x.done).length;
   const k=(n,l,s,t,w)=>`<button class="ckk${w?' warn':''}" ${t?`data-ckt="${t}"`:'disabled'}><b>${n}</b><span>${l}</span><small>${s}</small></button>`,mx=Math.max(1,...(S.daily||[]).map(x=>x.n));
-  o.innerHTML=`<div class="ckgrid">${k(sum('today'),'Aktiv heute','7 Tage: '+sum('week')+' · 30 Tage: '+sum('month'),'use')}${k(abo,'Laufende Abos',ab.length+' insgesamt','codes')}${k(fbo,'Offene Rückmeldungen','aus «Etwas entdeckt?»','fb',fbo>0)}${k(ero,'Offene Fehler',(S.errors||0)+' in 24 Stunden','err',ero>0)}${k(rp.filter(x=>!x.done).length,'Gemeldete Nachrichten','im Chat gemeldet',null,rp.some(x=>!x.done))}${k(rn.length,'Verlängerungs-Anfragen','offen',null,rn.length>0)}${k((S.expiring||[]).length,'Codes laufen ab','in den nächsten 30 Tagen','codes')}</div>
+  o.innerHTML=`<div class="ckgrid">${k(sum('today'),'Aktiv heute','7 Tage: '+sum('week')+' · 30 Tage: '+sum('month'),'use')}${k(abo,'Laufende Abos',ab.length+' insgesamt','codes')}${k(fbo,'Offenes Feedback','aus «Etwas entdeckt?»','fb',fbo>0)}${k(ero,'Offene Fehler',(S.errors||0)+' in 24 Stunden','err',ero>0)}${k(rp.filter(x=>!x.done).length,'Gemeldete Nachrichten','im Chat gemeldet',null,rp.some(x=>!x.done))}${k(rn.length,'Verlängerungs-Anfragen','offen',null,rn.length>0)}${k((S.expiring||[]).length,'Codes laufen ab','in den nächsten 30 Tagen','codes')}</div>
   <h4 class="lkh">Aktive Personen, letzte 14 Tage</h4><div class="opsbar">${(S.daily||[]).map(x=>`<i style="--h:${Math.round(x.n/mx*100)}%" title="${ckD(x.day)}: ${x.n}"><em>${x.n}</em></i>`).join('')}</div>
   <h4 class="lkh">Aktiv nach Rolle (7 Tage)</h4><div class="opsk4">${(S.active||[]).map(a=>`<div><small>${CKRN[a.role]||a.role}</small><b>${a.week}</b><span>heute ${a.today} · 30 Tage ${a.month}</span></div>`).join('')||'<p class="adnote">Noch keine Aktivität.</p>'}</div>
   ${rp.some(x=>!x.done)||rn.length?'<p class="adnote">Gemeldete Nachrichten und Verlängerungs-Anfragen bearbeitest du im Menü unter Verwaltung.</p>':''}${R.some(x=>x.status==='rejected')?'<p class="adnote">Ein Teil der Daten konnte nicht geladen werden.</p>':''}`})}
@@ -8341,7 +8356,7 @@ function st2Items(D){const r=st2Role(),L=[];
  if(r==='coach'){(D.rt||[]).slice(0,3).forEach(x=>L.push({ic:'user',t:x.n,s:x.t+' · '+(x.d<0?'überfällig':x.d===0?'Retest heute':'Retest in '+x.d+' Tagen'),b:'Profil',go:'prof:'+x.n,k:x.d}));
   L.push({ic:'test',t:'Test starten',s:'Person wählen, Test wählen',b:'Los',go:'#wahl',k:20});
   L.push({ic:'user',t:'Kunden',s:(D.kd||0)+' in deiner Kartei',b:'Öffnen',go:'stms',k:30})}
- if(r==='admin'){if(D.fb)L.push({ic:'bell',t:D.fb+(D.fb===1?' Rückmeldung':' Rückmeldungen'),s:'offen',b:'Ansehen',go:'ck:fb',k:0});
+ if(r==='admin'){if(D.fb)L.push({ic:'bell',t:D.fb+' Feedback',s:'offen',b:'Ansehen',go:'ck:fb',k:0});
   if(D.err)L.push({ic:'task',t:D.err+(D.err===1?' Fehler':' Fehler'),s:'offen',b:'Ansehen',go:'ck:err',k:1});
   L.push({ic:'stat',t:'Admin-Cockpit',s:(D.act!=null?D.act+' aktiv heute':'Nutzung, Codes, Ankündigungen'),b:'Öffnen',go:'ck:home',k:5});
   L.push({ic:'test',t:'Test auswählen',s:'Person erfassen, Test finden',b:'Öffnen',go:'#wahl',k:9})}
@@ -8355,7 +8370,7 @@ function st2Strip(D){const r=st2Role(),A=(window.oxAcc&&window.oxAcc())||{};let 
   K=[[D.wk!=null?'+'+D.wk:'–','diese Woche'],[D.lkp!=null?D.lkp+'%':'–','Karten sicher'],[(D.asg||[]).length,'Aufträge offen']]}
  else{const nm=r==='stud'?st2First():String(A.l||'').replace(/\s*\(.*?\)\s*/g,' ').trim(),ini=st2Ini(nm),rl=r==='admin'?'Admin':r==='coach'?'Trainer/in':r==='doz'?'Dozierende':'Lernende';
   top=`<div class="st2pt"><span class="st2av">${esc(ini)}</span><span class="st2pn"><b>${esc(nm||rl)}</b><small>${rl}</small></span></div>`;
-  K=r==='doz'?[[D.cls!=null?D.cls:'–','Klassen'],[D.subs||0,'neue Abgaben'],[D.subs7!=null?D.subs7:'–','in 7 Tagen']]:r==='coach'?[[D.kd||0,'Kunden'],[(D.rtToday||0)+(D.rtOver||0),'Retests fällig'],[D.ms!=null?D.ms:'–','Messungen']]:r==='admin'?[[D.act!=null?D.act:'–','aktiv heute'],[D.fb||0,'Rückmeldungen'],[D.err||0,'Fehler offen']]:[[(D.asg||[]).length,'Aufträge offen'],[D.lkp!=null?D.lkp+'%':'–','Karten sicher'],['–','Rang']]}
+  K=r==='doz'?[[D.cls!=null?D.cls:'–','Klassen'],[D.subs||0,'neue Abgaben'],[D.subs7!=null?D.subs7:'–','in 7 Tagen']]:r==='coach'?[[D.kd||0,'Kunden'],[(D.rtToday||0)+(D.rtOver||0),'Retests fällig'],[D.ms!=null?D.ms:'–','Messungen']]:r==='admin'?[[D.act!=null?D.act:'–','aktiv heute'],[D.fb||0,'Feedback'],[D.err||0,'Fehler offen']]:[[(D.asg||[]).length,'Aufträge offen'],[D.lkp!=null?D.lkp+'%':'–','Karten sicher'],['–','Rang']]}
  return `<div class="st2pk">${top}${st2Ekg()}${bar}${K?`<div class="st2ks">${K.map(x=>`<span><b>${esc(String(x[0]))}</b><small>${x[1]}</small></span>`).join('')}</div>`:''}</div>`}
 function st2Quick(){const r=st2Role(),Q=r==='stud'?[['test','Test üben','8 Ausdauertests','#wahl'],['card','Lernkarten','nach Themen üben','fn:cardsHome'],['play','Lernvideos','kurz erklärt','fn:sciOpen'],['trophy','Rangliste','deine Klasse','fn:rkPop']]:r==='doz'?[['cls','Klasse live','Beamer-Quiz, Rangliste','fn:clsOpen'],['test','Test vorführen','Fälle zeigen','#wahl'],['card','Lernkarten','eigene und alle','fn:cardsHome'],['task','Kontrolle','Abgaben prüfen','#kontrolle']]:r==='coach'?[['test','Test starten','Person wählen','#wahl'],['user','Kunden','Kartei und Verlauf','stms'],['team','Team','mit Kolleg/innen','fn:tmOpen'],['chat','Chat','Nachrichten','fn:chOpen']]:r==='admin'?[['stat','Cockpit','Nutzung und Codes','ck:home'],['test','Test','Person erfassen','#wahl'],['user','Kunden','Kartei','stms'],['heart','Lebensstil','Fragebogen','dk:ern']]:[];
  return Q.length?`<p class="st2sec">Schnell starten</p><div class="st2q">${Q.map(x=>`<button class="st2qt" data-st2go="${x[3]}">${st2Svg(x[0])}<b>${esc(x[1])}</b><small>${esc(x[2])}</small></button>`).join('')}</div>`:''}
@@ -8603,7 +8618,7 @@ function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains
   tog:['Menü ein- und ausklappen','Für mehr Platz einklappen. Oben rechts erscheint dann der Knopf «Menü».'],
   bell:['Mitteilungen','Die Glocke zeigt, was neu ist. Die rote Zahl sagt, wie viele Neuigkeiten du noch nicht gesehen hast.'],
   help:['Hilfe','Erklärt die Seite, auf der du gerade bist.'],
-  day:['Dein Tag','Das Farbband zeigt Datum, Titel und deinen Stand. Darunter «Heute zu tun» und «Schnell starten». «Alle ›» zeigt mehr.'],
+  day:['Dein Tag','Das Farbband zeigt Datum, Titel und deinen Stand. Tippe auf eine Zahl, und du bist direkt dort. Darunter «Heute zu tun» und «Schnell starten». «Alle ›» zeigt mehr.'],
   ov:['Übersicht','Hier kommst du jederzeit zurück zu «Dein Tag».'],
   tsel:['Tests','Ein Klick öffnet die Auswahl mit allen Ausdauertests.'+(document.documentElement.classList.contains('oxnat')?'':' Die Krafttests kommen bald dazu.')],
   chat:['Chat','Nachrichten mit deiner Klasse, deiner Lehrperson oder deinem Team.'],
@@ -9351,6 +9366,7 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
   const todo=card('Heute zu tun',`<div class="st2l">${rows}</div>`,L.length>3&&!pc?(lyAll?'less':'todo'):'todo'),quick=q?card('Schnell starten',q,'menu'):'';
   el.innerHTML=band+`<div class="lygrid"><div class="lycol">${todo}</div><div class="lycol">${quick}</div></div>`;
   el.querySelectorAll('[data-lyall="less"]').forEach(b=>b.textContent='Weniger ›');
+  try{lyKs(el,D)}catch(x){}
   document.documentElement.classList.add('lyon');document.documentElement.classList.toggle('lyadmin',st2Role()==='admin')};
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lyall]');if(!b)return;const k=b.dataset.lyall;
   if(k==='menu'){try{mdOpen(true)}catch(x){}return}
@@ -9392,6 +9408,31 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
   const p=document.querySelector('#oxtop [data-srch]');if(p&&!document.getElementById('lybellp')){p.insertAdjacentHTML('afterend','<button type="button" class="lybell oxtic" id="lybellp" data-news aria-label="Mitteilungen">'+BELL+'</button>')}bellN()}
  (function bl(n){if(n>120)return;setTimeout(()=>{bells();if(!document.getElementById('lybellh')&&!document.getElementById('lybellp'))return bl(n+1);const t=document.getElementById('oxtop');if(t)new MutationObserver(()=>{if(!document.getElementById('lybellp'))bells()}).observe(t,{childList:true,subtree:true});setInterval(bellN,20000)},500)})(0);
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-news],[data-nwx]'))setTimeout(bellN,400)});
+ 
+ function lyKs(el,D){D=D||{};const r=st2Role(),ks=el.querySelectorAll('.lyband .st2ks>span');if(ks.length!==3)return;
+  const n=v=>+v>0;let G;
+  if(r==='admin')G=[['ck:use',0],['ck:fb',n(D.fb)],['ck:err',n(D.err)]];
+  else if(r==='doz')G=[['fn:clsOpen',0],['#kontrolle',n(D.subs)],['#kontrolle',0]];
+  else if(r==='coach')G=[['lyku',0],['lyrt',n((D.rtToday||0)+(D.rtOver||0))],['lyms',0]];
+  else if(r==='stud')G=D.tier!=null&&window.OXR?[['fn:rkPop',0],['fn:cardsHome',0],['#auftrag',n((D.asg||[]).length)]]:[['#auftrag',n((D.asg||[]).length)],['fn:cardsHome',0],null];
+  if(!G)return;
+  ks.forEach((s,i)=>{const g=G[i];if(!g)return;const b=document.createElement('button');b.type='button';b.className='lyk'+(g[1]?' lyhot':'');
+   if(/^ly/.test(g[0]))b.dataset.lygo=g[0];else b.dataset.st2go=g[0];
+   b.innerHTML=s.innerHTML+'<i class="lykc" aria-hidden="true">›</i>'+(g[1]?'<i class="lykd" aria-hidden="true"></i>':'');
+   b.setAttribute('aria-label',s.textContent.replace(/\s+/g,' ').trim());s.replaceWith(b)})}
+ 
+ window.LYRT=false;
+ function lyRtSet(){const d=new Date(),td=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),P={};msAll().forEach(m=>{const k=(m.p||'').trim().toLowerCase();if(!k)return;if(!P[k]||(m.d||'')>(P[k].d||''))P[k]=m});
+  return new Set(Object.values(P).filter(m=>{const t=retestOf(m);return t&&t<=td}).map(m=>(m.p||'').trim().toLowerCase()))}
+ function lyRtApply(){const o=$('cuout');if(!o)return;const old=o.querySelector('.lyrtf');if(old)old.remove();if(!window.LYRT)return;
+  const S=lyRtSet();let c=0;o.querySelectorAll('.cul>.cur').forEach(x=>{const ok=S.has(String(x.dataset.prof||'').trim().toLowerCase());x.hidden=!ok;if(ok)c++});
+  const l=o.querySelector('.cul');if(l)l.insertAdjacentHTML('beforebegin','<p class="lyrtf"><span>'+'Nur fällige Retests'+' ('+c+')</span><button type="button" class="linkb" data-lyrtx>'+'Alle zeigen'+'</button></p>')}
+ (function wr(n){if(n>80)return;setTimeout(()=>{if(typeof window.cuList!=='function')return wr(n+1);const cl=window.cuList;window.cuList=function(){const x=cl.apply(this,arguments);try{lyRtApply()}catch(e){}return x}},300)})(0);
+ function lyBox(id){const m=document.getElementById('menubtn');if(m)m.click();setTimeout(()=>{const x=$(id);if(x){x.open=true;try{window.cuList()}catch(e){}const f=window.LYRT&&x.querySelector('.lyrtf');(f||x).scrollIntoView({block:f?'center':'start'})}},250)}
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-lyrtx]');if(t){window.LYRT=false;try{window.cuList()}catch(x){}return}
+  if(e.target.closest&&e.target.closest('[data-stms]'))window.LYRT=false;
+  const b=e.target.closest&&e.target.closest('[data-lygo]');if(!b)return;const g=b.dataset.lygo;
+  if(g==='lyku'){window.LYRT=false;lyBox('cubox')}else if(g==='lyrt'){window.LYRT=true;lyBox('cubox')}else if(g==='lyms'){window.LYRT=false;lyBox('msbox')}},true);
  
  function dock(){const d=$('oxdock');if(!d||d.dataset.ly)return;d.dataset.ly=1;const m=d.querySelector('[data-dk="mehr"]');if(m){m.classList.add('lyfab');const s=m.querySelector('span');if(s)s.textContent='Menü';const g=m.querySelector('svg');if(g)g.innerHTML='<path d="M4 7h16M4 12h16M4 17h16"/>';m.setAttribute('aria-label','Menü öffnen')}}
  (function boot(n){if(n>80)return;setTimeout(()=>{if($('oxdock'))dock();else boot(n+1)},300)})(0);

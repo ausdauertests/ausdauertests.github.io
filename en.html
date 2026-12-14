@@ -2828,7 +2828,22 @@ html.lyon #st2 .lyc>header{padding:0 4px!important;margin:0 0 8px!important;back
 .lybell svg{width:18px;height:18px}
 #oxtop .lybell svg{width:18px;height:18px}
 .lybd{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#c8102e;color:#fff;font:800 11px/18px "DM Sans",Arial;text-align:center;border:2px solid var(--bg);pointer-events:none}
-.lybell{overflow:visible!important}/*<LAY*/</style>
+.lybell{overflow:visible!important}
+
+html.lyon #st2 .st2pk.lyin .st2ks .lyk{position:relative;display:grid;min-width:0;text-align:left;font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;padding:8px 22px 8px 10px;background:rgba(0,0,0,.16);transition:transform .12s,background .2s;-webkit-tap-highlight-color:transparent}
+html.lyon #st2 .lyband.lyadm .st2pk.lyin .st2ks .lyk{background:rgba(255,255,255,.32)}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk b{font-size:19px}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk small{white-space:normal;overflow:visible;line-height:1.2;font-size:11px;opacity:.85}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk:hover{background:rgba(0,0,0,.24)}
+html.lyon #st2 .lyband.lyadm .st2pk.lyin .st2ks .lyk:hover{background:rgba(255,255,255,.45)}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk:active{transform:scale(.95)}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk.lyhot{background:rgba(255,255,255,.14)}
+html.lyon #st2 .lyband.lyadm .st2pk.lyin .st2ks .lyk.lyhot{background:rgba(255,255,255,.42)}
+.lykc{position:absolute;right:8px;top:7px;font-style:normal;font-weight:700;font-size:15px;opacity:.6;transition:transform .2s}
+.lyk:hover .lykc{transform:translateX(2px);opacity:.9}
+.lykd{position:absolute;right:9px;top:30px;width:7px;height:7px;border-radius:50%;background:var(--bad,#b8473a)}
+.lyrtf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:13.5px;font-weight:600}/*<LAY*/</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -8341,7 +8356,7 @@ function st2Items(D){const r=st2Role(),L=[];
  if(r==='coach'){(D.rt||[]).slice(0,3).forEach(x=>L.push({ic:'user',t:x.n,s:x.t+' · '+(x.d<0?'overdue':x.d===0?'Retest today':'Retest in '+x.d+' days'),b:'Profile',go:'prof:'+x.n,k:x.d}));
   L.push({ic:'test',t:'Start test',s:'Choose person and test',b:'Go',go:'#wahl',k:20});
   L.push({ic:'user',t:'Clients',s:(D.kd||0)+' in your client list',b:'Open',go:'stms',k:30})}
- if(r==='admin'){if(D.fb)L.push({ic:'bell',t:D.fb+(D.fb===1?' Feedback':' Feedback'),s:'open',b:'View',go:'ck:fb',k:0});
+ if(r==='admin'){if(D.fb)L.push({ic:'bell',t:D.fb+' Feedback',s:'open',b:'View',go:'ck:fb',k:0});
   if(D.err)L.push({ic:'task',t:D.err+(D.err===1?' Errors':' Errors'),s:'open',b:'View',go:'ck:err',k:1});
   L.push({ic:'stat',t:'Admin cockpit',s:(D.act!=null?D.act+' active today':'Usage, codes, announcements'),b:'Open',go:'ck:home',k:5});
   L.push({ic:'test',t:'Choose a test',s:'Add a person, find a test',b:'Open',go:'#wahl',k:9})}
@@ -8603,7 +8618,7 @@ function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains
   tog:['Collapse and expand the menu','Collapse it for more space. The «Menu» button then appears at the top right.'],
   bell:['Notifications','The bell shows what’s new. The red number tells you how many updates you haven’t seen yet.'],
   help:['Help','Explains the page you are on.'],
-  day:['Your day','The colour band shows the date, a title and your progress. Below are “To do today” and “Quick start”. “All ›” shows more.'],
+  day:['Your day','The colour band shows the date, a title and your progress. Tap a number to go straight there. Below are “To do today” and “Quick start”. “All ›” shows more.'],
   ov:['Overview','Come back to “Your day” here at any time.'],
   tsel:['Tests','One click opens the selection with all endurance tests.'+(document.documentElement.classList.contains('oxnat')?'':' Strength tests are coming soon.')],
   chat:['Chat','Messages with your class, your teacher or your team.'],
@@ -9351,6 +9366,7 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
   const todo=card('To do today',`<div class="st2l">${rows}</div>`,L.length>3&&!pc?(lyAll?'less':'todo'):'todo'),quick=q?card('Quick start',q,'menu'):'';
   el.innerHTML=band+`<div class="lygrid"><div class="lycol">${todo}</div><div class="lycol">${quick}</div></div>`;
   el.querySelectorAll('[data-lyall="less"]').forEach(b=>b.textContent='Less ›');
+  try{lyKs(el,D)}catch(x){}
   document.documentElement.classList.add('lyon');document.documentElement.classList.toggle('lyadmin',st2Role()==='admin')};
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lyall]');if(!b)return;const k=b.dataset.lyall;
   if(k==='menu'){try{mdOpen(true)}catch(x){}return}
@@ -9392,6 +9408,31 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
   const p=document.querySelector('#oxtop [data-srch]');if(p&&!document.getElementById('lybellp')){p.insertAdjacentHTML('afterend','<button type="button" class="lybell oxtic" id="lybellp" data-news aria-label="Notifications">'+BELL+'</button>')}bellN()}
  (function bl(n){if(n>120)return;setTimeout(()=>{bells();if(!document.getElementById('lybellh')&&!document.getElementById('lybellp'))return bl(n+1);const t=document.getElementById('oxtop');if(t)new MutationObserver(()=>{if(!document.getElementById('lybellp'))bells()}).observe(t,{childList:true,subtree:true});setInterval(bellN,20000)},500)})(0);
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-news],[data-nwx]'))setTimeout(bellN,400)});
+ 
+ function lyKs(el,D){D=D||{};const r=st2Role(),ks=el.querySelectorAll('.lyband .st2ks>span');if(ks.length!==3)return;
+  const n=v=>+v>0;let G;
+  if(r==='admin')G=[['ck:use',0],['ck:fb',n(D.fb)],['ck:err',n(D.err)]];
+  else if(r==='doz')G=[['fn:clsOpen',0],['#kontrolle',n(D.subs)],['#kontrolle',0]];
+  else if(r==='coach')G=[['lyku',0],['lyrt',n((D.rtToday||0)+(D.rtOver||0))],['lyms',0]];
+  else if(r==='stud')G=D.tier!=null&&window.OXR?[['fn:rkPop',0],['fn:cardsHome',0],['#auftrag',n((D.asg||[]).length)]]:[['#auftrag',n((D.asg||[]).length)],['fn:cardsHome',0],null];
+  if(!G)return;
+  ks.forEach((s,i)=>{const g=G[i];if(!g)return;const b=document.createElement('button');b.type='button';b.className='lyk'+(g[1]?' lyhot':'');
+   if(/^ly/.test(g[0]))b.dataset.lygo=g[0];else b.dataset.st2go=g[0];
+   b.innerHTML=s.innerHTML+'<i class="lykc" aria-hidden="true">›</i>'+(g[1]?'<i class="lykd" aria-hidden="true"></i>':'');
+   b.setAttribute('aria-label',s.textContent.replace(/\s+/g,' ').trim());s.replaceWith(b)})}
+ 
+ window.LYRT=false;
+ function lyRtSet(){const d=new Date(),td=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),P={};msAll().forEach(m=>{const k=(m.p||'').trim().toLowerCase();if(!k)return;if(!P[k]||(m.d||'')>(P[k].d||''))P[k]=m});
+  return new Set(Object.values(P).filter(m=>{const t=retestOf(m);return t&&t<=td}).map(m=>(m.p||'').trim().toLowerCase()))}
+ function lyRtApply(){const o=$('cuout');if(!o)return;const old=o.querySelector('.lyrtf');if(old)old.remove();if(!window.LYRT)return;
+  const S=lyRtSet();let c=0;o.querySelectorAll('.cul>.cur').forEach(x=>{const ok=S.has(String(x.dataset.prof||'').trim().toLowerCase());x.hidden=!ok;if(ok)c++});
+  const l=o.querySelector('.cul');if(l)l.insertAdjacentHTML('beforebegin','<p class="lyrtf"><span>'+'Only due retests'+' ('+c+')</span><button type="button" class="linkb" data-lyrtx>'+'Show all'+'</button></p>')}
+ (function wr(n){if(n>80)return;setTimeout(()=>{if(typeof window.cuList!=='function')return wr(n+1);const cl=window.cuList;window.cuList=function(){const x=cl.apply(this,arguments);try{lyRtApply()}catch(e){}return x}},300)})(0);
+ function lyBox(id){const m=document.getElementById('menubtn');if(m)m.click();setTimeout(()=>{const x=$(id);if(x){x.open=true;try{window.cuList()}catch(e){}const f=window.LYRT&&x.querySelector('.lyrtf');(f||x).scrollIntoView({block:f?'center':'start'})}},250)}
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-lyrtx]');if(t){window.LYRT=false;try{window.cuList()}catch(x){}return}
+  if(e.target.closest&&e.target.closest('[data-stms]'))window.LYRT=false;
+  const b=e.target.closest&&e.target.closest('[data-lygo]');if(!b)return;const g=b.dataset.lygo;
+  if(g==='lyku'){window.LYRT=false;lyBox('cubox')}else if(g==='lyrt'){window.LYRT=true;lyBox('cubox')}else if(g==='lyms'){window.LYRT=false;lyBox('msbox')}},true);
  
  function dock(){const d=$('oxdock');if(!d||d.dataset.ly)return;d.dataset.ly=1;const m=d.querySelector('[data-dk="mehr"]');if(m){m.classList.add('lyfab');const s=m.querySelector('span');if(s)s.textContent='Menu';const g=m.querySelector('svg');if(g)g.innerHTML='<path d="M4 7h16M4 12h16M4 17h16"/>';m.setAttribute('aria-label','Open menu')}}
  (function boot(n){if(n>80)return;setTimeout(()=>{if($('oxdock'))dock();else boot(n+1)},300)})(0);

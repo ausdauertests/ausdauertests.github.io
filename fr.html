@@ -2828,7 +2828,22 @@ html.lyon #st2 .lyc>header{padding:0 4px!important;margin:0 0 8px!important;back
 .lybell svg{width:18px;height:18px}
 #oxtop .lybell svg{width:18px;height:18px}
 .lybd{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#c8102e;color:#fff;font:800 11px/18px "DM Sans",Arial;text-align:center;border:2px solid var(--bg);pointer-events:none}
-.lybell{overflow:visible!important}/*<LAY*/</style>
+.lybell{overflow:visible!important}
+
+html.lyon #st2 .st2pk.lyin .st2ks .lyk{position:relative;display:grid;min-width:0;text-align:left;font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;padding:8px 22px 8px 10px;background:rgba(0,0,0,.16);transition:transform .12s,background .2s;-webkit-tap-highlight-color:transparent}
+html.lyon #st2 .lyband.lyadm .st2pk.lyin .st2ks .lyk{background:rgba(255,255,255,.32)}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk b{font-size:19px}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk small{white-space:normal;overflow:visible;line-height:1.2;font-size:11px;opacity:.85}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk:hover{background:rgba(0,0,0,.24)}
+html.lyon #st2 .lyband.lyadm .st2pk.lyin .st2ks .lyk:hover{background:rgba(255,255,255,.45)}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk:active{transform:scale(.95)}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html.lyon #st2 .st2pk.lyin .st2ks .lyk.lyhot{background:rgba(255,255,255,.14)}
+html.lyon #st2 .lyband.lyadm .st2pk.lyin .st2ks .lyk.lyhot{background:rgba(255,255,255,.42)}
+.lykc{position:absolute;right:8px;top:7px;font-style:normal;font-weight:700;font-size:15px;opacity:.6;transition:transform .2s}
+.lyk:hover .lykc{transform:translateX(2px);opacity:.9}
+.lykd{position:absolute;right:9px;top:30px;width:7px;height:7px;border-radius:50%;background:var(--bad,#b8473a)}
+.lyrtf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:13.5px;font-weight:600}/*<LAY*/</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -7994,7 +8009,7 @@ const CK={tab:'home',D:{},days:30};
 function ckA(){const A=window.oxAcc&&window.oxAcc();return A&&A.s==='admin'?A:null}
 function ckDB(fn,b){const A=ckA();return window.oxDB(fn,Object.assign({p:A&&A.c},b||{}))}
 function ckMiss(e){return /function|not find|does not exist|404|PGRST202/i.test(String(e&&e.message||e))}
-const CKT=[['home','Vue d’ensemble'],['use','Utilisation'],['ntc','Annonces'],['codes','Codes'],['fb','Retours'],['err','Erreur'],['txt','Contenus']];
+const CKT=[['home','Vue d’ensemble'],['use','Utilisation'],['ntc','Annonces'],['codes','Codes'],['fb','Feedback'],['err','Erreur'],['txt','Contenus']];
 const CKRN={stud:'Apprenant·e·s',doz:'Enseignant·e·s',coach:'Coach',all:'Accès test',admin:'Admin'};
 function ckD(d){return d?opsDate(d):'–'}
 var CKBIS='valable jusqu’au',CKABS={active:'actif',trialing:'période d’essai',past_due:'Paiement en attente',canceled:'terminé',unpaid:'impayé',incomplete:'incomplètes'};
@@ -8011,7 +8026,7 @@ function ckHome(){const o=$('ckbody');Promise.allSettled([ckLoad('st','admin_sta
   const S=CK.D.st||{active:[],daily:[],expiring:[],errors:0},E=Array.isArray(CK.D.er)?CK.D.er:[],ab=(CK.D.ab&&CK.D.ab.rows)||[],rp=Array.isArray(CK.D.rp)?CK.D.rp:[],rn=Array.isArray(CK.D.rn)?CK.D.rn:[];
   const sum=k=>(S.active||[]).reduce((a,x)=>a+(x[k]||0),0),abo=ab.filter(x=>/active|trialing/.test(x.status||'')).length,fbo=E.filter(x=>ckFb(x)&&!x.done).length,ero=E.filter(x=>!ckFb(x)&&!x.done).length;
   const k=(n,l,s,t,w)=>`<button class="ckk${w?' warn':''}" ${t?`data-ckt="${t}"`:'disabled'}><b>${n}</b><span>${l}</span><small>${s}</small></button>`,mx=Math.max(1,...(S.daily||[]).map(x=>x.n));
-  o.innerHTML=`<div class="ckgrid">${k(sum('today'),'Actifs aujourd’hui','7 jours : '+sum('week')+' · 30 jours : '+sum('month'),'use')}${k(abo,'Abonnements actifs',ab.length+' au total','codes')}${k(fbo,'Retours ouverts','depuis « Tu as remarqué quelque chose ? »','fb',fbo>0)}${k(ero,'Erreurs ouvertes',(S.errors||0)+' en 24 heures','err',ero>0)}${k(rp.filter(x=>!x.done).length,'Messages signalés','signalés dans le chat',null,rp.some(x=>!x.done))}${k(rn.length,'Demandes de prolongation','ouvert',null,rn.length>0)}${k((S.expiring||[]).length,'Codes qui expirent','dans les 30 prochains jours','codes')}</div>
+  o.innerHTML=`<div class="ckgrid">${k(sum('today'),'Actifs aujourd’hui','7 jours : '+sum('week')+' · 30 jours : '+sum('month'),'use')}${k(abo,'Abonnements actifs',ab.length+' au total','codes')}${k(fbo,'Feedback ouvert','depuis « Tu as remarqué quelque chose ? »','fb',fbo>0)}${k(ero,'Erreurs ouvertes',(S.errors||0)+' en 24 heures','err',ero>0)}${k(rp.filter(x=>!x.done).length,'Messages signalés','signalés dans le chat',null,rp.some(x=>!x.done))}${k(rn.length,'Demandes de prolongation','ouvert',null,rn.length>0)}${k((S.expiring||[]).length,'Codes qui expirent','dans les 30 prochains jours','codes')}</div>
   <h4 class="lkh">Personnes actives, 14 derniers jours</h4><div class="opsbar">${(S.daily||[]).map(x=>`<i style="--h:${Math.round(x.n/mx*100)}%" title="${ckD(x.day)}: ${x.n}"><em>${x.n}</em></i>`).join('')}</div>
   <h4 class="lkh">Actifs par rôle (7 jours)</h4><div class="opsk4">${(S.active||[]).map(a=>`<div><small>${CKRN[a.role]||a.role}</small><b>${a.week}</b><span>aujourd’hui ${a.today} · 30 jours ${a.month}</span></div>`).join('')||'<p class="adnote">Pas encore d’activité.</p>'}</div>
   ${rp.some(x=>!x.done)||rn.length?'<p class="adnote">Traite les messages signalés et les demandes de prolongation dans le menu, sous Administration.</p>':''}${R.some(x=>x.status==='rejected')?'<p class="adnote">Une partie des données n’a pas pu être chargée.</p>':''}`})}
@@ -8341,7 +8356,7 @@ function st2Items(D){const r=st2Role(),L=[];
  if(r==='coach'){(D.rt||[]).slice(0,3).forEach(x=>L.push({ic:'user',t:x.n,s:x.t+' · '+(x.d<0?'en retard':x.d===0?'Retest aujourd’hui':'Retest dans '+x.d+' jours'),b:'Profil',go:'prof:'+x.n,k:x.d}));
   L.push({ic:'test',t:'Lancer le test',s:'Choisir la personne et le test',b:'Go',go:'#wahl',k:20});
   L.push({ic:'user',t:'Client·e·s',s:(D.kd||0)+' dans ton fichier',b:'Ouvrir',go:'stms',k:30})}
- if(r==='admin'){if(D.fb)L.push({ic:'bell',t:D.fb+(D.fb===1?' Retour':' Retours'),s:'ouvert',b:'Voir',go:'ck:fb',k:0});
+ if(r==='admin'){if(D.fb)L.push({ic:'bell',t:D.fb+' Feedback',s:'ouvert',b:'Voir',go:'ck:fb',k:0});
   if(D.err)L.push({ic:'task',t:D.err+(D.err===1?' Erreur':' Erreur'),s:'ouvert',b:'Voir',go:'ck:err',k:1});
   L.push({ic:'stat',t:'Cockpit admin',s:(D.act!=null?D.act+' actifs aujourd’hui':'Utilisation, codes, annonces'),b:'Ouvrir',go:'ck:home',k:5});
   L.push({ic:'test',t:'Choisir un test',s:'Saisir une personne, trouver un test',b:'Ouvrir',go:'#wahl',k:9})}
@@ -8355,7 +8370,7 @@ function st2Strip(D){const r=st2Role(),A=(window.oxAcc&&window.oxAcc())||{};let 
   K=[[D.wk!=null?'+'+D.wk:'–','cette semaine'],[D.lkp!=null?D.lkp+'%':'–','cartes maîtrisées'],[(D.asg||[]).length,'tâches ouvertes']]}
  else{const nm=r==='stud'?st2First():String(A.l||'').replace(/\s*\(.*?\)\s*/g,' ').trim(),ini=st2Ini(nm),rl=r==='admin'?'Admin':r==='coach'?'Coach':r==='doz'?'Enseignant·e·s':'Apprenant·e·s';
   top=`<div class="st2pt"><span class="st2av">${esc(ini)}</span><span class="st2pn"><b>${esc(nm||rl)}</b><small>${rl}</small></span></div>`;
-  K=r==='doz'?[[D.cls!=null?D.cls:'–','Classes'],[D.subs||0,'nouveaux rendus'],[D.subs7!=null?D.subs7:'–','en 7 jours']]:r==='coach'?[[D.kd||0,'Client·e·s'],[(D.rtToday||0)+(D.rtOver||0),'retests dus'],[D.ms!=null?D.ms:'–','Mesures']]:r==='admin'?[[D.act!=null?D.act:'–','actifs aujourd’hui'],[D.fb||0,'Retours'],[D.err||0,'erreurs ouvertes']]:[[(D.asg||[]).length,'tâches ouvertes'],[D.lkp!=null?D.lkp+'%':'–','cartes maîtrisées'],['–','Rang']]}
+  K=r==='doz'?[[D.cls!=null?D.cls:'–','Classes'],[D.subs||0,'nouveaux rendus'],[D.subs7!=null?D.subs7:'–','en 7 jours']]:r==='coach'?[[D.kd||0,'Client·e·s'],[(D.rtToday||0)+(D.rtOver||0),'retests dus'],[D.ms!=null?D.ms:'–','Mesures']]:r==='admin'?[[D.act!=null?D.act:'–','actifs aujourd’hui'],[D.fb||0,'Feedback'],[D.err||0,'erreurs ouvertes']]:[[(D.asg||[]).length,'tâches ouvertes'],[D.lkp!=null?D.lkp+'%':'–','cartes maîtrisées'],['–','Rang']]}
  return `<div class="st2pk">${top}${st2Ekg()}${bar}${K?`<div class="st2ks">${K.map(x=>`<span><b>${esc(String(x[0]))}</b><small>${x[1]}</small></span>`).join('')}</div>`:''}</div>`}
 function st2Quick(){const r=st2Role(),Q=r==='stud'?[['test','Exercer les tests','8 Ausdauertests','#wahl'],['card','Fiches','Exercer par thème','fn:cardsHome'],['play','Vidéos d’apprentissage','expliqué en bref','fn:sciOpen'],['trophy','Classement','ta classe','fn:rkPop']]:r==='doz'?[['cls','Classe en direct','Quiz projecteur, classement','fn:clsOpen'],['test','Présenter un test','Montrer des cas','#wahl'],['card','Fiches','les tiennes et toutes','fn:cardsHome'],['task','Contrôle','Vérifier les remises','#kontrolle']]:r==='coach'?[['test','Lancer le test','Choisir la personne','#wahl'],['user','Client·e·s','Fichier et historique','stms'],['team','Team','avec des collègues','fn:tmOpen'],['chat','Chat','Messages','fn:chOpen']]:r==='admin'?[['stat','Cockpit','Utilisation et codes','ck:home'],['test','Test','Saisir la personne','#wahl'],['user','Client·e·s','Fichier','stms'],['heart','Mode de vie','Questionnaire','dk:ern']]:[];
  return Q.length?`<p class="st2sec">Démarrage rapide</p><div class="st2q">${Q.map(x=>`<button class="st2qt" data-st2go="${x[3]}">${st2Svg(x[0])}<b>${esc(x[1])}</b><small>${esc(x[2])}</small></button>`).join('')}</div>`:''}
@@ -8603,7 +8618,7 @@ function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains
   tog:['Replier et déplier le menu','Replie-le pour avoir plus de place. Le bouton «Menu» apparaît alors en haut à droite.'],
   bell:['Notifications','La cloche montre les nouveautés. Le chiffre rouge indique combien de nouveautés tu n’as pas encore vues.'],
   help:['Aide','Explique la page sur laquelle tu te trouves.'],
-  day:['Ta journée','Le bandeau de couleur affiche la date, un titre et ta progression. En dessous : « À faire aujourd’hui » et « Démarrage rapide ». « Tout › » en affiche plus.'],
+  day:['Ta journée','Le bandeau de couleur affiche la date, un titre et ta progression. Touche un chiffre pour y aller directement. En dessous : « À faire aujourd’hui » et « Démarrage rapide ». « Tout › » en affiche plus.'],
   ov:['Vue d’ensemble','Reviens ici à « Ta journée » à tout moment.'],
   tsel:['Tests','Un clic ouvre la sélection avec tous les tests d’endurance.'+(document.documentElement.classList.contains('oxnat')?'':' Les tests de force arrivent bientôt.')],
   chat:['Chat','Messages avec ta classe, ton enseignant·e ou ton équipe.'],
@@ -9351,6 +9366,7 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
   const todo=card('À faire aujourd’hui',`<div class="st2l">${rows}</div>`,L.length>3&&!pc?(lyAll?'less':'todo'):'todo'),quick=q?card('Démarrage rapide',q,'menu'):'';
   el.innerHTML=band+`<div class="lygrid"><div class="lycol">${todo}</div><div class="lycol">${quick}</div></div>`;
   el.querySelectorAll('[data-lyall="less"]').forEach(b=>b.textContent='Moins ›');
+  try{lyKs(el,D)}catch(x){}
   document.documentElement.classList.add('lyon');document.documentElement.classList.toggle('lyadmin',st2Role()==='admin')};
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lyall]');if(!b)return;const k=b.dataset.lyall;
   if(k==='menu'){try{mdOpen(true)}catch(x){}return}
@@ -9392,6 +9408,31 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
   const p=document.querySelector('#oxtop [data-srch]');if(p&&!document.getElementById('lybellp')){p.insertAdjacentHTML('afterend','<button type="button" class="lybell oxtic" id="lybellp" data-news aria-label="Notifications">'+BELL+'</button>')}bellN()}
  (function bl(n){if(n>120)return;setTimeout(()=>{bells();if(!document.getElementById('lybellh')&&!document.getElementById('lybellp'))return bl(n+1);const t=document.getElementById('oxtop');if(t)new MutationObserver(()=>{if(!document.getElementById('lybellp'))bells()}).observe(t,{childList:true,subtree:true});setInterval(bellN,20000)},500)})(0);
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-news],[data-nwx]'))setTimeout(bellN,400)});
+ 
+ function lyKs(el,D){D=D||{};const r=st2Role(),ks=el.querySelectorAll('.lyband .st2ks>span');if(ks.length!==3)return;
+  const n=v=>+v>0;let G;
+  if(r==='admin')G=[['ck:use',0],['ck:fb',n(D.fb)],['ck:err',n(D.err)]];
+  else if(r==='doz')G=[['fn:clsOpen',0],['#kontrolle',n(D.subs)],['#kontrolle',0]];
+  else if(r==='coach')G=[['lyku',0],['lyrt',n((D.rtToday||0)+(D.rtOver||0))],['lyms',0]];
+  else if(r==='stud')G=D.tier!=null&&window.OXR?[['fn:rkPop',0],['fn:cardsHome',0],['#auftrag',n((D.asg||[]).length)]]:[['#auftrag',n((D.asg||[]).length)],['fn:cardsHome',0],null];
+  if(!G)return;
+  ks.forEach((s,i)=>{const g=G[i];if(!g)return;const b=document.createElement('button');b.type='button';b.className='lyk'+(g[1]?' lyhot':'');
+   if(/^ly/.test(g[0]))b.dataset.lygo=g[0];else b.dataset.st2go=g[0];
+   b.innerHTML=s.innerHTML+'<i class="lykc" aria-hidden="true">›</i>'+(g[1]?'<i class="lykd" aria-hidden="true"></i>':'');
+   b.setAttribute('aria-label',s.textContent.replace(/\s+/g,' ').trim());s.replaceWith(b)})}
+ 
+ window.LYRT=false;
+ function lyRtSet(){const d=new Date(),td=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),P={};msAll().forEach(m=>{const k=(m.p||'').trim().toLowerCase();if(!k)return;if(!P[k]||(m.d||'')>(P[k].d||''))P[k]=m});
+  return new Set(Object.values(P).filter(m=>{const t=retestOf(m);return t&&t<=td}).map(m=>(m.p||'').trim().toLowerCase()))}
+ function lyRtApply(){const o=$('cuout');if(!o)return;const old=o.querySelector('.lyrtf');if(old)old.remove();if(!window.LYRT)return;
+  const S=lyRtSet();let c=0;o.querySelectorAll('.cul>.cur').forEach(x=>{const ok=S.has(String(x.dataset.prof||'').trim().toLowerCase());x.hidden=!ok;if(ok)c++});
+  const l=o.querySelector('.cul');if(l)l.insertAdjacentHTML('beforebegin','<p class="lyrtf"><span>'+'Seulement les retests dus'+' ('+c+')</span><button type="button" class="linkb" data-lyrtx>'+'Tout afficher'+'</button></p>')}
+ (function wr(n){if(n>80)return;setTimeout(()=>{if(typeof window.cuList!=='function')return wr(n+1);const cl=window.cuList;window.cuList=function(){const x=cl.apply(this,arguments);try{lyRtApply()}catch(e){}return x}},300)})(0);
+ function lyBox(id){const m=document.getElementById('menubtn');if(m)m.click();setTimeout(()=>{const x=$(id);if(x){x.open=true;try{window.cuList()}catch(e){}const f=window.LYRT&&x.querySelector('.lyrtf');(f||x).scrollIntoView({block:f?'center':'start'})}},250)}
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-lyrtx]');if(t){window.LYRT=false;try{window.cuList()}catch(x){}return}
+  if(e.target.closest&&e.target.closest('[data-stms]'))window.LYRT=false;
+  const b=e.target.closest&&e.target.closest('[data-lygo]');if(!b)return;const g=b.dataset.lygo;
+  if(g==='lyku'){window.LYRT=false;lyBox('cubox')}else if(g==='lyrt'){window.LYRT=true;lyBox('cubox')}else if(g==='lyms'){window.LYRT=false;lyBox('msbox')}},true);
  
  function dock(){const d=$('oxdock');if(!d||d.dataset.ly)return;d.dataset.ly=1;const m=d.querySelector('[data-dk="mehr"]');if(m){m.classList.add('lyfab');const s=m.querySelector('span');if(s)s.textContent='Menu';const g=m.querySelector('svg');if(g)g.innerHTML='<path d="M4 7h16M4 12h16M4 17h16"/>';m.setAttribute('aria-label','Ouvrir le menu')}}
  (function boot(n){if(n>80)return;setTimeout(()=>{if($('oxdock'))dock();else boot(n+1)},300)})(0);
