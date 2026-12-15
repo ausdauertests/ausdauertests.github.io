@@ -363,7 +363,7 @@ html.oxtop #oxtop{border-bottom:0}
 @media(prefers-reduced-motion:reduce){.oxtek1{animation:none;stroke-dasharray:none;opacity:.35}}
 /* PC-Layout (13.12. 18:30, Andrin): grosses Logo-Band auf der Startseite, mehr Breite, Bereiche als ganze Seite statt schmaler Seitenleiste */
 @media(min-width:1000px){
-html.oxtop.st2on[data-tab=start] #ox-start{display:flex!important;flex-direction:column;padding-top:14px!important}/* Master-Test 15.12.: nur auf der Startseite, sonst stand «Dein Tag» am PC über jedem Test/Auftrag */
+html.oxtop.st2on #ox-start{display:flex!important;flex-direction:column;padding-top:14px!important}
 html.oxtop.st2on #ox-start>.stband:not(#st2){display:block!important;order:-1;width:100%;box-sizing:border-box;max-width:1440px;margin:6px auto 26px}
 html.oxtop.st2on #st2{width:100%;box-sizing:border-box;max-width:1440px;grid-template-columns:minmax(340px,.85fr) 1.6fr;gap:0 36px;padding-top:0}
 html.oxtop #st2 .st2d{margin-top:0}
@@ -1351,7 +1351,7 @@ html.oxnat .gabo,html.oxtwa .gabo{display:none!important}
 html.aboon .gabo .gfree{background:transparent!important;color:#fff!important;border:1.5px solid rgb(255 255 255/.35)!important;min-height:44px;font-size:14px;font-weight:700}
 .frbar{display:none}
 html.oxfree [data-team],html.oxfree [data-chat]{display:none!important}
-html.oxnat .frbar,html.oxtwa .frbar{display:none!important}
+html.oxnat:not(.oxiap) .frbar,html.oxtwa .frbar{display:none!important}
 
 .aboplans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 14px}
 .aboplans label{display:block;cursor:pointer;position:relative;margin:0}
@@ -1398,8 +1398,8 @@ html.oxnat .frbar,html.oxtwa .frbar{display:none!important}
 .gfreen{display:none}
 html.oxnat .gfreen,html.oxtwa .gfreen{display:block;width:100%;min-height:50px;margin:12px 0 4px;border-radius:14px;background:#fff!important;color:#141414!important;border:1.5px solid #141414!important;font-size:15px;font-weight:800}
 html.oxnat .gstud,html.oxtwa .gstud{display:none}
-html.oxnat #frwall [data-abo],html.oxtwa #frwall [data-abo]{display:none!important}
-html.oxnat [data-myabo],html.oxtwa [data-myabo]{display:none!important}
+html.oxnat:not(.oxiap) #frwall [data-abo],html.oxtwa #frwall [data-abo]{display:none!important}
+html.oxnat:not(.oxiap) [data-myabo],html.oxtwa [data-myabo]{display:none!important}
 .opsit.opsst{cursor:default}.opsit.opsst:hover,.opsit.opsst:active{transform:none!important}
 /* iOS: Datum/Uhrzeit-Felder nicht über den Rand */
 input[type=datetime-local],input[type=date],input[type=time]{display:block;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;-webkit-appearance:none;appearance:none;text-align:left}
@@ -1430,7 +1430,7 @@ input[type=datetime-local]::-webkit-date-and-time-value,input[type=date]::-webki
 #frwall .abobox h2{padding-right:46px}
 .frbar .frak[hidden]{display:none}
 #frwall .frak{background:#fff4d6;color:#6b4a00;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;margin:12px 0 4px;line-height:1.35}
-html.oxnat .frak,html.oxtwa .frak{display:none!important}
+html.oxnat:not(.oxiap) .frak,html.oxtwa .frak{display:none!important}
 html.oxfree .frbar{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 16px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#161616,#262626);color:#fff;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.14)}
 .frbar .frl{display:flex;flex-direction:column;gap:3px}
 .frbar .frey{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9ad3a8}
@@ -2694,7 +2694,7 @@ html.mddock #mdtog{display:grid;place-items:center;position:fixed;top:50%;right:
 html.mddock.mdcol #mdtog{right:0}
 #mdtog .ic{width:16px;height:16px;margin:0;transition:transform .35s}html.mddock.mdcol #mdtog .ic{transform:rotate(180deg)}
 #mdtog:hover{background:var(--card)}
-.adst{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.adpill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}.adpill.on{background:#e3f3e9;border-color:#2f9e5a;color:#155e32}.adpill.off{background:#fbe8e8;border-color:#d64545;color:#9b1c1c}.adpill.in{background:var(--ink);color:var(--bg);border-color:var(--ink)}.adpill.never{color:var(--sub)}
+.adst{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.adpill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}.adpill.on{background:#2f9e5a1f;border-color:#2f9e5a;color:#155e32}.adpill.off{background:#d645451a;border-color:#d64545;color:#9b1c1c}.adpill.in{background:var(--ink);color:var(--bg);border-color:var(--ink)}.adpill.never{color:var(--sub)}
 
 .tq .tbtn button[data-dl]{border:1.5px solid var(--ink)!important;background:var(--bg)!important;border-radius:12px;min-height:50px;padding:10px 18px!important;font-size:15px;font-weight:700;text-decoration:none!important;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%!important;align-self:stretch}
 .tq .tbtn button[data-dl]:hover{background:var(--card)!important}
@@ -3272,7 +3272,8 @@ html.uepause #st2 *,html.ucon #st2 *{animation-play-state:paused!important}
 
 #oxtop .oxtic.uesf{display:inline-flex;align-items:center;gap:8px;width:220px;justify-content:flex-start;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--sub);font:inherit;font-size:13.5px}
 #oxtop .oxtic.uesf span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:1180px){#oxtop .oxtic.uesf{width:auto}#oxtop .oxtic.uesf span{display:none}}/*<UE*/</style>
+@media(max-width:1180px){#oxtop .oxtic.uesf{width:auto}#oxtop .oxtic.uesf span{display:none}}/*<UE*/#aboov .iaplk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 0;font-size:12.5px;color:var(--sub)}#aboov .iaplk button{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;width:auto;min-height:0}#aboov .iaplk a{color:inherit}
+</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -3678,6 +3679,42 @@ document.addEventListener('click',function(e){var t=e.target;
    if(!o.querySelector('#abonb').checked){er.textContent='Bitte die Nutzungsbedingungen akzeptieren.';return}
    er.textContent='';b.disabled=true;b.textContent='Weiter zur Zahlung …';
    window.oxAboFn('checkout',{plan:pl,email:em,name:nm,lang:oxLang()}).then(function(r){location.href=r.url}).catch(function(e){b.disabled=false;upd();er.textContent=String(e.message||e)})}};
+ /* IAP iOS 2026-12-15: StoreKit 2, server check abo ?a=apple */
+ var IAPC=function(m,o){var C=window.Capacitor,x=C&&C.Plugins&&C.Plugins.OxStore;if(x&&typeof x[m]==='function')return x[m](o||{});if(C&&C.nativePromise)return C.nativePromise('OxStore',m,o||{});return Promise.reject(new Error('OxStore'))};
+ window.oxIap=function(){try{var C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform()&&(C.isPluginAvailable?C.isPluginAvailable('OxStore'):C.Plugins&&C.Plugins.OxStore))}catch(e){return false}};
+ var iapLogin=function(r,box){return window.oxDB('check_code',{p:r.code,count_use:true}).then(function(d){if(d)dbcSet(r.code,d);localStorage.setItem(K,JSON.stringify({c:r.code,t:Date.now()}));localStorage.setItem('oxivo-abo',r.code);localStorage.setItem('oxivo-abo-apple','1');
+  var lf=/^life/.test(r.plan||''),dd=String(r.valid_until||'').split('-').reverse().join('.');
+  box.innerHTML='<h2>Willkommen bei Oxivo Pro</h2><p class="abosub">'+(lf?'Deine Lifetime-Lizenz ist aktiv. Dein persönlicher Zugangscode – für weitere Geräte notieren:':'Dein Abo ist aktiv. Dein persönlicher Zugangscode – für weitere Geräte notieren:')+'</p><p class="abocode">'+r.code+'</p><p class="abofine">'+(lf?'Unbefristet freigeschaltet.':'Freigeschaltet bis '+dd+'. '+'Verlängert sich automatisch über deine Apple-ID.')+'</p><button id="aboGo" class="main">Los geht\'s</button>';
+  box.querySelector('#aboGo').onclick=function(){location.reload()}})};
+ var iapSend=function(list,nm){return window.oxAboFn('apple',{jws:list,name:nm||''})};
+ window.oxIapForm=function(){var o=document.getElementById('aboov');if(o)o.remove();o=document.createElement('div');o.id='aboov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  var PX='app.oxivo.',M=PX+'pro.monthly',Y=PX+'pro.yearly',L=PX+'lifetime',LF=PX+'lifetime.founder',PF={};try{PF=window.oxProf()||{}}catch(x){}
+  var PER={'3d':'3 Tage','1w':'7 Tage','2w':'14 Tage','1m':'1 Monat','2m':'2 Monate','3m':'3 Monate'};
+  o.innerHTML='<div class="abobox"><button class="abox" aria-label="Schliessen" data-abox>×</button><p class="aboey">Oxivo für Trainer/innen</p><h2 id="aboh">Oxivo Pro</h2><p class="abosub" id="abosub">Alle Tests, Kunden, Berichte und Trainingspläne.</p><ul class="abopro"><li><b>Unbegrenzt Kund/innen</b> mit Verlauf, Vergleich und Retest-Terminen</li><li><b>Deine Marke:</b> eigenes Logo und Studioname auf allen Berichten</li><li><b>Ohne Oxivo-Wasserzeichen</b> auf PDF und Trainingsplan</li><li><b>Auf allen Geräten</b> mit deinem persönlichen Code</li></ul>'+
+   '<div class="aboplans" id="iapl"><p class="abofine">Preise werden geladen …</p></div><p class="abofine" id="abofine"></p><button id="abogo" class="main" disabled>Einen Moment …</button><p class="gerr" id="aboerr" role="alert"></p>'+
+   '<p class="iaplk"><button type="button" id="iaprest">Käufe wiederherstellen</button><span>·</span><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Nutzungsbedingungen (EULA)</a><span>·</span><a href="legal.html#datenschutz" target="_blank" rel="noopener">Datenschutz</a></p></div>';
+  document.body.appendChild(o);var bx=o.querySelector('.abobox'),go=o.querySelector('#abogo'),er=o.querySelector('#aboerr'),P={},tr='';
+  o.addEventListener('click',function(e){if(e.target===o||e.target.closest('[data-abox]'))o.remove()});
+  var sel=function(){return (o.querySelector('input[name=abopl]:checked')||{}).value||M};
+  var upd=function(){var id=sel(),lf=/lifetime/.test(id);go.disabled=!P[id];go.textContent=lf?'Jetzt kaufen':tr?'Gratis testen':'Abonnieren';
+   o.querySelector('#abofine').textContent=lf?'Einmalige Zahlung über deine Apple-ID, kein Abo. Gilt unbefristet für die Ausdauertests in Oxivo inklusive aller Updates. Grössere neue Module (z. B. Krafttests) können separat angeboten werden.':(tr?'Nach der Gratiszeit verlängert sich das Abo automatisch zum angezeigten Preis. ':'')+'Zahlung über deine Apple-ID. Das Abo verlängert sich automatisch, wenn du es nicht mindestens 24 Stunden vor Ablauf kündigst. Kündigen jederzeit in den Einstellungen deiner Apple-ID.'};
+  var busy=function(t){go.disabled=true;go.textContent=t;er.textContent=''};
+  var fail=function(e){upd();er.textContent=String((e&&e.message)||e||'Fehler')};
+  var finish=function(list){busy('Freischalten …');return iapSend(list,PF.n).then(function(r){return iapLogin(r,bx)})};
+  Promise.all([IAPC('products',{ids:[M,Y,L,LF]}),window.oxAboFn('info',{}).catch(function(){return {}})]).then(function(a){(a[0].items||[]).forEach(function(x){P[x.id]=x});
+   var fo=OXF&&P[LF]&&(+a[1].founder_left>0),lid=fo?LF:L,m=P[M],y=P[Y],l=P[lid];if(!fo)delete P[LF];
+   if(m&&m.intro&&m.introFree)tr=PER[m.introPeriod]||'';
+   
+   var h='';if(m)h+='<label><input type="radio" name="abopl" value="'+M+'" checked><span class="pl">'+(tr?'<i class="plb">'+tr+' · Gratis</i>':'')+'<b class="plt">Monatlich</b><span class="plp"><strong>'+m.price+'</strong><small>/ Monat</small></span><em class="pld">monatlich kündbar</em></span></label>';
+   if(y)h+='<label><input type="radio" name="abopl" value="'+Y+'"'+(m?'':' checked')+'><span class="pl"><i class="plb plg">−25 %</i><b class="plt">Jährlich</b><span class="plp"><strong>'+y.price+'</strong><small>/ Jahr</small></span><em class="pld">'+(tr?'Gratiszeit, dann jährlich':'jährlich kündbar')+'</em></span></label>';
+   if(l)h+='<label class="pllife"><input type="radio" name="abopl" value="'+lid+'"><span class="pl"><i class="plb plgold">'+(fo?(+a[1].founder_left<=20?a[1].founder_left+' Plätze frei':'Nur 50 Plätze'):'Einmal zahlen')+'</i><b class="plt">'+(fo?'Gründer-Lifetime':'Lifetime')+'</b><span class="plp">'+(fo&&P[L]?'<s>'+P[L].price+'</s>':'')+'<strong>'+l.price+'</strong><small>einmalig</small></span><em class="pld">'+(fo?'Für immer nutzen · nur bis 31.07.2027':'Einmal zahlen, immer nutzen')+'</em></span></label>';
+   o.querySelector('#iapl').innerHTML=h||'<p class="gerr">Die Angebote sind gerade nicht verfügbar. Bitte später nochmals versuchen.</p>';
+   o.querySelectorAll('input[name=abopl]').forEach(function(x){x.onchange=upd});upd()}).catch(function(e){o.querySelector('#iapl').innerHTML='';fail(e)});
+  go.onclick=function(){var id=sel();busy('Einen Moment …');IAPC('buy',{id:id}).then(function(r){if(r&&r.jws)return finish([r.jws]);upd();if(r&&r.pending)er.textContent='Der Kauf wartet noch auf eine Bestätigung (z. B. Familienfreigabe). Danach hier «Käufe wiederherstellen».'}).catch(fail)};
+  o.querySelector('#iaprest').onclick=function(){busy('Suche Käufe …');IAPC('restore',{}).then(function(r){var it=(r&&r.items)||[];if(!it.length){upd();er.textContent='Zu deiner Apple-ID wurden keine Käufe gefunden.';return}return finish(it)}).catch(fail)}};
+ if(window.oxIap()){document.documentElement.classList.add('oxiap');window.oxAboForm=window.oxIapForm;
+  try{if(localStorage.getItem('oxivo-abo-apple')==='1')IAPC('current',{}).then(function(r){if(r&&r.items&&r.items.length)iapSend(r.items).catch(function(){})}).catch(function(){})}catch(x){}
+  try{var SX=window.Capacitor.Plugins.OxStore;if(SX&&SX.addListener)SX.addListener('update',function(e){if(e&&e.jws&&localStorage.getItem('oxivo-abo-apple')==='1')iapSend([e.jws]).catch(function(){})})}catch(x){}}
  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-abo]')){e.preventDefault();var w=document.getElementById('frwall');if(w)w.remove();window.oxAboForm()}});
  window.oxProf=function(){try{return JSON.parse(localStorage.getItem('oxivo-prof')||'null')||{}}catch(e){return {}}};
  function pe(v){return String(v||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -4254,7 +4291,7 @@ const CAT=['sehr tief','tief','mässig','durchschnittlich','gut','sehr gut','aus
 const SR={m:[[24,[32,38,44,51,57,63]],[29,[31,36,43,49,54,60]],[34,[29,35,41,46,52,57]],[39,[28,33,39,44,49,55]],[44,[26,32,36,42,47,52]],[49,[25,30,35,40,44,49]],[54,[24,28,33,37,42,47]],[59,[22,27,31,35,40,44]],[999,[21,25,29,33,37,41]]],
  w:[[24,[27,32,37,42,47,52]],[29,[26,31,36,41,45,50]],[34,[25,30,34,38,43,47]],[39,[24,28,32,36,41,45]],[44,[22,26,30,34,38,42]],[49,[21,24,28,32,36,39]],[54,[19,23,26,30,33,37]],[59,[18,21,24,28,31,34]],[999,[16,19,22,25,28,31]]]};
 const SRL=['20–24','25–29','30–34','35–39','40–44','45–49','50–54','55–59','60–65'];
-const srRow=(sex,age)=>{const L=SR[sex]||SR.m;return L.find(q=>age<=q[0])||L[L.length-1]};const catIdx=(sex,age,rel)=>{const r=srRow(sex,age),v=Math.round(rel);return r[1].filter(t=>v>=t).length};
+const catIdx=(sex,age,rel)=>{const r=SR[sex].find(q=>age<=q[0]),v=Math.round(rel);return r[1].filter(t=>v>=t).length};
 const PWCREF={'170':{m:2.5,w:2.0},'150':{m:2.0,w:1.6},'130':{m:1.5,w:1.2}},PWCL=['unter dem Richtwert','im Bereich des Richtwerts','über dem Richtwert'];
 const pwcIdx=(sex,wkg,vr='170')=>{const r=PWCREF[vr][sex];return wkg<r*0.9?0:wkg>r*1.1?2:1};
 const GEHL=['unter der Untergrenze – ärztlich abklären','im Normbereich, aber unter dem Sollwert','Sollwert erreicht oder übertroffen'];
@@ -4372,13 +4409,13 @@ function astrand(){
  if(Number.isFinite(rel)&&inv){PV.a=null;PVL.a=null;$('a-res').insertAdjacentHTML('beforeend','<div class="invbox"><b>Messung ungültig – keine Einstufung</b><p>Der Wert ist nur eine grobe Schätzung. Für eine gültige Einstufung den Test wiederholen: Herzfrequenz im Steady State (Minute 5 und 6 höchstens 5 Schläge auseinander) zwischen 125 und 170 /min.</p></div>')}
  else if(Number.isFinite(rel)){const goal=val('a','ziel'),hm=208-0.7*age,ci=catIdx(sex,age,rel);
   $('a-res').insertAdjacentHTML('beforeend',(PV.a=i=>planHF(goal,hm,true,val('a','med'),i<=2?0:i<=4?1:2,{l:CAT[i],t:(FINE[goal]||FINE.ges)[i]}),PVL.a={labels:CAT,idx:ci},0)||evalBox('',scaleHTML(CAT,ci,'a'),`${f(rel,0)} ml/kg/min ist für ${sex==='m'?'einen Mann':'eine Frau'} mit ${f(age,0)} Jahren <b>${CAT[ci]}</b> (Richtwerte nach Shvartz & Reibold 1990).${age<20||age>65?' <b>Achtung:</b> Die Normtabelle gilt für 20–65 Jahre – ausserhalb ist die Einstufung nur grob.':''}`,goal,PV.a(ci),'a'));
-  more('a',[{q:'Einstufung VO₂max',hint:'Tabelle Richtwerte: Zeile mit Alter und Geschlecht, Wert auf ganze Zahl runden',opts:CAT,v:ci,tip:'In der Zeile der Altersgruppe nachschauen, in welchem Bereich der gerundete Wert liegt.'},{q:'Trainings-HF moderat: von',hint:'65 % der HFmax (HFmax = 208 − 0,7 × Alter)',unit:'/min',v:hm*.65,tol:2,d:0,tip:'Zuerst HFmax schätzen, dann × 0,65.'},{q:'Trainings-HF moderat: bis',hint:'75 % der HFmax',unit:'/min',v:hm*.75,tol:2,d:0,tip:'HFmax × 0,75.'}],[`${f(rel,1)} → gerundet ${Math.round(rel)} → Altersgruppe ${SRL[SR[sex].indexOf(srRow(sex,age))]}: ${CAT[ci]}`,`(208 − 0,7 × ${nf(age)}) × 0,65 = ${f(hm,1)} × 0,65 = ${f(hm*.65,0)} /min`,`${f(hm,1)} × 0,75 = ${f(hm*.75,0)} /min`])}
+  more('a',[{q:'Einstufung VO₂max',hint:'Tabelle Richtwerte: Zeile mit Alter und Geschlecht, Wert auf ganze Zahl runden',opts:CAT,v:ci,tip:'In der Zeile der Altersgruppe nachschauen, in welchem Bereich der gerundete Wert liegt.'},{q:'Trainings-HF moderat: von',hint:'65 % der HFmax (HFmax = 208 − 0,7 × Alter)',unit:'/min',v:hm*.65,tol:2,d:0,tip:'Zuerst HFmax schätzen, dann × 0,65.'},{q:'Trainings-HF moderat: bis',hint:'75 % der HFmax',unit:'/min',v:hm*.75,tol:2,d:0,tip:'HFmax × 0,75.'}],[`${f(rel,1)} → gerundet ${Math.round(rel)} → Altersgruppe ${SRL[SR[sex].findIndex(q=>age<=q[0])]}: ${CAT[ci]}`,`(208 − 0,7 × ${nf(age)}) × 0,65 = ${f(hm,1)} × 0,65 = ${f(hm*.65,0)} /min`,`${f(hm,1)} × 0,75 = ${f(hm*.75,0)} /min`])}
 }
 
 
 /* ================= UKK und Cooper ================= */
 const CATS=['sehr tief','tief','mässig','Ø','gut','sehr gut','ausgez.'];
-function voBar(sex,age,rel,x0,x1,y,dl,show){if(!SR[sex])return '';const r=srRow(sex,age)[1],lo=r[0]-8,hi=r[5]+8,X=v=>x0+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(x1-x0),b=[lo,...r,hi],nar=(x1-x0)<480;let o=`<text x="${x0}" y="${y-58}" font-size="13" font-weight="700" fill="var(--ink)">VO₂max ml/kg/min · Richtwerte ${sex==='m'?'Männer':'Frauen'}, ${SRL[SR[sex].indexOf(srRow(sex,age))]} J.</text>`;
+function voBar(sex,age,rel,x0,x1,y,dl,show){const r=SR[sex].find(q=>age<=q[0])[1],lo=r[0]-8,hi=r[5]+8,X=v=>x0+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(x1-x0),b=[lo,...r,hi],nar=(x1-x0)<480;let o=`<text x="${x0}" y="${y-58}" font-size="13" font-weight="700" fill="var(--ink)">VO₂max ml/kg/min · Richtwerte ${sex==='m'?'Männer':'Frauen'}, ${SRL[SR[sex].findIndex(q=>age<=q[0])]} J.</text>`;
  for(let i=0;i<7;i++){const a=X(b[i]),c=X(b[i+1]);o+=`<rect class="gr" style="animation-delay:${(dl+i*.06).toFixed(2)}s" x="${(a+1).toFixed(1)}" y="${y}" width="${Math.max(0,c-a-2).toFixed(1)}" height="26" rx="5" fill="var(--t)" fill-opacity="${(.1+i*.13).toFixed(2)}"/><text x="${((a+c)/2).toFixed(1)}" y="${y+44}" text-anchor="middle" font-size="${nar?10:12}" fill="var(--sub)">${nar?CATS[i]:CAT[i]}</text>`;if(i<6)o+=`<text x="${c.toFixed(1)}" y="${y+60}" text-anchor="middle" font-size="11" fill="var(--sub)">${r[i]}</text>`}
  if(show&&Number.isFinite(rel)){const x=X(rel),tx=f(rel,1)+' ml/kg/min',w=tx.length*7.4+20,lx=Math.max(x0,Math.min(x1-w,x-w/2));o+=`<g class="fd" style="animation-delay:${dl+.8}s"><path d="M${x.toFixed(1)} ${y-2} l-8 -12 h16z" fill="var(--ink)"/><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${y}" y2="${y+26}" stroke="var(--ink)" stroke-width="3"/><rect x="${lx.toFixed(1)}" y="${y-46}" width="${w}" height="26" rx="13" fill="var(--ink)"/><text x="${(lx+w/2).toFixed(1)}" y="${y-28}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg)">${tx}</text></g>`}
  return o}
@@ -4478,7 +4515,7 @@ function geh(){
  const s=$('g-svg'),W=s.clientWidth,H=s.clientHeight,mx=Math.max(D||0,S||0)*1.15||600,X=v=>40+v/mx*(W-80);
  const y1=Math.round(H*.24),y2=y1+Math.max(100,Math.round(H*.24)),bh=46,laps=val('g','laps'),rest=val('g','rest');
  const pw=(tx,x,y,dl,inv)=>{const w=tx.length*7.4+22;return `<g class="fd" style="animation-delay:${dl}s"><rect x="${x}" y="${y-14}" width="${w}" height="28" rx="14" fill="${inv?'var(--bg)':'var(--ink)'}" stroke="var(--ink)" stroke-width="${inv?2:0}"/><text x="${x+w/2}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${inv?'var(--ink)':'var(--bg)'}">${esc(tx)}</text></g>`};
- let o='';for(let m=0,st=Math.max(100,Math.ceil(mx/5000)*100);m<=mx;m+=st)o+=`<line x1="${X(m)}" x2="${X(m)}" y1="30" y2="${H-40}" stroke="var(--line)"/><text x="${X(m)}" y="${H-20}" text-anchor="middle" font-size="12" fill="var(--sub)">${m}</text>`;
+ let o='';for(let m=0;m<=mx;m+=100)o+=`<line x1="${X(m)}" x2="${X(m)}" y1="30" y2="${H-40}" stroke="var(--line)"/><text x="${X(m)}" y="${H-20}" text-anchor="middle" font-size="12" fill="var(--sub)">${m}</text>`;
  o+=`<text x="${W-40}" y="${H-4}" text-anchor="end" font-size="12" font-weight="700" fill="var(--sub)">Meter</text>`;
  if(SOL('g')&&Number.isFinite(S)&&Number.isFinite(L))o+=`<rect class="fd" style="animation-delay:2.4s" x="${X(L)}" y="${y1-22}" width="${Math.max(0,X(S)-X(L))}" height="${y2-y1+bh+30}" rx="8" fill="var(--ink)" fill-opacity=".06"/><text class="fd" style="animation-delay:2.6s" x="${(X(L)+X(S))/2}" y="${y2+bh+26}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sub)">Normbereich</text>`;
  if(Number.isFinite(D)){o+=`<text class="fd" style="animation-delay:.1s" x="40" y="${y1-12}" font-size="15" font-weight="700" fill="var(--ink)">Gemessen: ${f(D,0)} m</text><text class="fd" style="animation-delay:.1s" x="${W-40}" y="${y1-12}" text-anchor="end" font-size="13" fill="var(--sub)">${Number.isFinite(laps)?f(laps,0)+' Runden à 60 m'+(rest?' + '+f(rest,0)+' m':''):''}</text>`;
@@ -4779,6 +4816,7 @@ function aboOpen(){const A=window.oxAcc&&window.oxAcc();if(!A)return;let o=$('ab
  document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-abox]'))o.remove();const c=e.target.closest('[data-abocp]');if(c){try{navigator.clipboard.writeText(A.c);c.textContent='Kopiert'}catch(x){}}});
  if(nat){o.querySelector('#aboport').hidden=true;o.querySelector('.abofine').textContent=''}
  window.oxDB('abo_status',{p:A.c}).then(r=>{const st=$('abost');if(!st)return;if(!r){st.innerHTML=`<span class="abopill k-none">Kein Abo hinterlegt</span><p class="abotx">Dieser Code läuft nicht über ein Abo – zum Beispiel ein Code von deiner Schule, deinem Studio oder eine Test-Freischaltung.</p>`;const b=o.querySelector('#aboport');if(b){b.hidden=true;o.querySelector('.abofine').textContent=''}return}
+  if(r.provider==='apple'){const b=o.querySelector('#aboport'),f=o.querySelector('.abofine');if(window.oxIap&&window.oxIap()&&r.status!=='lifetime'){b.hidden=false;b.textContent='Abo im App Store verwalten';f.textContent='Kündigen oder Plan wechseln über deine Apple-ID.';b.onclick=()=>{try{Capacitor.Plugins.OxStore.manage()}catch(x){}}}else{b.hidden=true;f.textContent=r.status==='lifetime'?'':'Dieses Abo läuft über deine Apple-ID. Verwalten: iPhone › Einstellungen › dein Name › Abonnements.'}}
   const S={lifetime:['Lifetime','ok'],trialing:['Gratiszeit läuft','trial'],active:['Aktiv','ok'],past_due:['Zahlung offen','bad'],canceled:['Gekündigt','off'],unpaid:['Zahlung offen','bad']},k=S[r.status]||[aboE(r.status||''),'off'];
   const plan=r.plan==='life_f'?'Gründer-Lifetime':r.plan==='life'?'Lifetime':r.plan==='year'?'Jahresabo':'Monatsabo',price=r.plan==='life_f'||r.plan==='life'?'einmalig bezahlt':r.plan==='year'?'CHF 89.– / Jahr':'CHF 9.90 / Monat';
   const when=r.status==='lifetime'?['Laufzeit','unbefristet – keine weiteren Kosten']:r.status==='trialing'?['Gratis bis',dt(r.trial_end)]:[(r.cancel_at_end||r.status==='canceled')?'Läuft aus am':'Nächste Verlängerung',dt(r.period_end)];
@@ -7591,7 +7629,7 @@ ${S.res?`<p>Ergebnis: ${S.res.ok} von ${S.res.n} korrekt · Fehler: ${E(derrTxt(
 /* ================= Meine Messungen: speichern, Protokoll-PDF, Retest, Teilen ================= */
 const MSK='ausdauer-messungen-v1',MTID=k=>Object.keys(T).find(t=>T[t].k===k);
 let MCOL=null,MON=false,MSEL=new Set(),MSQ='';
-function msAll(){try{const a=JSON.parse(localStorage.getItem(MSK)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object'):[]}catch(e){return[]}}/* Master-Test 15.12. kaputte Eintraege */
+function msAll(){try{return JSON.parse(localStorage.getItem(MSK)||'[]')}catch(e){return[]}}
 function msPut(L){try{localStorage.setItem(MSK,JSON.stringify(L));return true}catch(e){return false}}
 const msTxt=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('button.ti,.sr,small').forEach(x=>x.remove());return c.innerText.replace(/\s+\n/g,'\n').replace(/[ \t]+/g,' ').trim()};
 const msNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -7784,7 +7822,7 @@ document.addEventListener('input',e=>{if(e.target.id==='kd-q'){KDQ=e.target.valu
 document.addEventListener('change',e=>{if(e.target.id!=='kd-imp')return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let n=0;try{const j=JSON.parse(r.result);const K=Array.isArray(j)?j:j.kunden;if(!Array.isArray(K))throw 0;const L=kdAll();K.forEach(x=>{if(!x||!x.n)return;const c=L.find(y=>y.n.toLowerCase()===String(x.n).toLowerCase());if(!c){L.push(Object.assign({id:Date.now().toString(36)+n},x));n++}else if((x.u||'')>(c.u||'')){Object.assign(c,x);n++}});kdPut(L);kdList();$('kd-msg').textContent=n+' Personen importiert bzw. aktualisiert.';$('kd-msg').className='fb ok'}catch(err){kdList();$('kd-msg').textContent='Datei nicht lesbar – bitte eine oxivo-Kundenkartei (.json) wählen.';$('kd-msg').className='fb no'}};r.readAsText(f)});
 
 const KDK='oxivo-kunden-v1';
-function kdAll(){try{const a=JSON.parse(localStorage.getItem(KDK)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object'):[]}catch(e){return[]}}
+function kdAll(){try{return JSON.parse(localStorage.getItem(KDK)||'[]')}catch(e){return[]}}
 function kdPut(L){try{localStorage.setItem(KDK,JSON.stringify(L));return true}catch(e){return false}}
 /* Geburtsdatum (14.12.2026): zentral oxBdNorm/oxBdIso/oxBdDe/oxAgeAt, Datumswähler oxBdHTML (Handy: Auswahlräder, PC: Tag · Monat · Jahr) */
 const OXMON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -8749,10 +8787,7 @@ function kzPull(){if(!window.oxDB)return setTimeout(kzPull,200);kzFlush().then(f
 function kzOut(){kzLS(KZK,null);kzLS(KZD,null);kzLS('oxivo-kzq',null);location.replace(location.pathname)}
 
 /* ---------- Daten ---------- */
-/* Master-Test 15.12.: Kunde sieht nie Notizen, Red Flags, Einwilligung oder medizinische Angaben (Situation/Medikamente) – auch wenn der Server sie liefert */
-function kzSafe(m){try{var x=JSON.parse(JSON.stringify(m));delete x.n;delete x.R;delete x.cons;delete x.abort;if(x.v)Object.keys(x.v).forEach(function(k){if(/-med$/.test(k))delete x.v[k]});if(x.snap&&x.snap.ins)x.snap.ins=x.snap.ins.filter(function(r){return !/^(Situation|Medikament|Medication|M\u00e9dicament|Traitement)/i.test(String(r&&r[0]||''))});return x}catch(e){return null}}
-function kzKd(){var k=(KZ.d&&KZ.d.kd)||null;if(!k)return null;var x={};Object.keys(k).forEach(function(a){if(['note','med','cons','R','rf'].indexOf(a)<0)x[a]=k[a]});return x}
-function kzMs(){return ((KZ.d&&KZ.d.ms)||[]).filter(function(m){return m&&m.snap}).map(kzSafe).filter(Boolean).sort(function(a,b){return (a.d||'').localeCompare(b.d||'')||(a.c||0)-(b.c||0)})}
+function kzMs(){return ((KZ.d&&KZ.d.ms)||[]).filter(function(m){return m&&m.snap}).sort(function(a,b){return (a.d||'').localeCompare(b.d||'')||(a.c||0)-(b.c||0)})}
 function kzLast(){var L=kzMs();return L[L.length-1]||null}
 function kzPlanM(){var L=kzMs().filter(function(m){return m.tp&&m.tp.inp});return L[L.length-1]||null}
 function kzRetest(){var m=kzPlanM()||kzLast();if(!m||!m.d)return null;var w=(m.tp&&m.tp.inp&&m.tp.inp.weeks)||8;var x=new Date(m.d+'T12:00:00');x.setDate(x.getDate()+w*7);return {m:m,d:x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}}
@@ -8766,7 +8801,7 @@ function kzSpark(vals,big){var v=vals.filter(isFinite);if(v.length<2)return '';v
 
 /* ---------- Shell ---------- */
 var KZT=[['home','Start','ic-heart','Übersicht'],['plan','Plan','ic-list','Trainingsplan'],['prog','Fortschritt','ic-stat','Tests und Berichte'],['chk','Check-in','ic-pen','Check-in'],['more','Menü','ic-menu','Menü']];
-function kzBoot(){try{window.msAll=function(){return kzMs()};window.kdAll=function(){var k=kzKd();return k?[k]:[]};window.BR=function(){return (KZ.d&&KZ.d.brand)||{}};window.msPut=window.kdPut=function(){return true}}catch(e){}var a=document.getElementById('kzapp');if(!a){a=document.createElement('div');a.id='kzapp';document.body.appendChild(a)}
+function kzBoot(){try{window.msAll=function(){return kzMs()};window.kdAll=function(){return KZ.d&&KZ.d.kd?[KZ.d.kd]:[]};window.BR=function(){return (KZ.d&&KZ.d.brand)||{}};window.msPut=window.kdPut=function(){return true}}catch(e){}var a=document.getElementById('kzapp');if(!a){a=document.createElement('div');a.id='kzapp';document.body.appendChild(a)}
  var col=kzLS(KZC)||'turk';if(!KZCOL[col])col='turk';a.dataset.kzc=col;document.documentElement.dataset.kzc=col;
  var kd=(KZ.d&&KZ.d.kd)||{},br=(KZ.d&&KZ.d.brand)||{},nm=kd.n||'';
  a.innerHTML='<header class="kztop"><div class="kzlogo"><span class="kzlm"><svg class="kzlg" viewBox="0 0 512 512" aria-hidden="true"><rect x="7" y="7" width="498" height="498" rx="100" fill="#fff" stroke="#141414" stroke-width="14"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>oxivo</b></div>'+(br.logo?'<img class="kzbr" alt="" src="'+kzE(br.logo)+'">':'')+
