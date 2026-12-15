@@ -3320,7 +3320,7 @@ html.uepause #st2 *,html.ucon #st2 *{animation-play-state:paused!important}
 #ucform .ucft{font-size:18px}#ucform label{display:grid;gap:5px;font-size:13.5px;font-weight:700;color:var(--sub)}
 #ucform input:not([type=checkbox]),#ucform select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
 #ucform .ucf2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#ucform .ucfc{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600}#ucform .ucfc input{width:22px;height:22px}
+#ucform .ucfc{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:10px;color:var(--ink);font-weight:600}#ucform .ucfc input{width:22px;height:22px}
 #ucform .ucfb{display:flex;gap:10px}#ucform .ucfb button{flex:1;min-height:48px;border-radius:14px;font:inherit;font-weight:800;cursor:pointer}
 #ucform .ucfok{border:0;background:var(--t);color:var(--on-t)}#ucform .ucfno{border:1px solid var(--line);background:none;color:var(--ink)}
 #uectoast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:420;background:var(--t);color:var(--on-t);padding:11px 16px;border-radius:12px;font-size:14px;font-weight:600;max-width:min(92vw,420px);text-align:center;transition:opacity .2s,transform .2s}
@@ -3329,6 +3329,9 @@ html.uepause #st2 *,html.ucon #st2 *{animation-play-state:paused!important}
 #oxtop .oxtic.uesf{display:inline-flex;align-items:center;gap:8px;width:220px;justify-content:flex-start;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--sub);font:inherit;font-size:13.5px}
 #oxtop .oxtic.uesf span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1180px){#oxtop .oxtic.uesf{width:auto}#oxtop .oxtic.uesf span{display:none}}
+#uecal .uck-cls{background:#8e6cf0}#uecal .ucev.uck-cls{border-left-color:#8e6cf0;background:var(--card)}
+
+#oxgate .ueasb{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 4px;flex-wrap:wrap}#oxgate .ueasb img{display:block;height:44px;width:auto}#oxgate .ueasb small{font-size:12.5px;color:var(--sub)}
 
 html[data-theme=dark] #st2 .ueqt i,html[data-theme=dark] #st2 .ue-b .uecta>i,html[data-theme=dark] #st2 .st2ic,html[data-theme=dark] #st2 .st2i.top .st2ic{background:color-mix(in srgb,var(--mB,#888) 55%,#141414);color:#fff}
 html[data-theme=dark] #st2 .ueav{color:#fff}html[data-theme=dark] #st2 .uedt b{color:#fff}
@@ -3351,14 +3354,88 @@ html[data-theme=dark] #st2 .lyall,html[data-theme=dark] #st2 .uec header .lyall{
 #uecal .uch{margin:20px 0 8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
 #uecal .ucq{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #uecal .ucqb{border-radius:14px;text-align:left;padding:10px 12px;line-height:1.25;min-height:54px}#uecal .ucqb small{display:block;font-weight:600;color:var(--sub);margin-top:2px}
-#uecal .ucqb:last-child{border-style:dashed;background:none}
+#uecal .ucside>.ucq>.ucqb:last-child{border-style:dashed;background:none}
 #uecal .ucev{background:var(--card)}
 html:not([data-theme=dark]) #st2 .lyall{color:color-mix(in srgb,var(--mB,#333) 62%,#000)}
 html:not([data-theme=dark]) #st2 .ueqt i,html:not([data-theme=dark]) #st2 .ue-b .uecta>i{color:color-mix(in srgb,var(--mB,#333) 70%,#000)}
 
 html.oxtop #st2 .ueband .st2pk.lyin,html.oxtop #st2 .ueband .uecta{margin-top:12px!important;margin-bottom:0!important}
 
-#v-auftrag .austu .box>.grid>label:first-child{grid-column:1/-1}#v-auftrag .austu #au-name{width:100%;min-width:0}/*<UE*/</style>
+#v-auftrag .austu .box>.grid>label:first-child{grid-column:1/-1}#v-auftrag .austu #au-name{width:100%;min-width:0}
+#uecal .ucic i{width:16px;height:16px;margin:0}
+
+#uecal .ucbox:focus{outline:none}
+#uecal .ucng .ucar{font-size:24px;line-height:1;padding:0 0 3px}
+#uecal .ucabo .ucqb.ucab{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:14px;background:var(--t);color:var(--on-t);font-weight:800;font-size:15px}
+#uecal .ucabo .ucq .ucqb,#uecal .ucabo .ucqb.ucoff{border-style:solid}
+#uecal .ucfile{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+#uecal .ucfile .ucall{margin-top:0;background:none;color:var(--ink);border:1px solid var(--line);font-weight:700}
+#uecal .ucabo.on~.ucfile,#uecal .ucabo~.ucfile{margin-top:16px}
+#uecal .uck-own{background:#4a8cff}#uecal .ucev.uck-own{border-left-color:#4a8cff}
+
+#uecal .ucbody{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"main side" "qw side" "out side";grid-template-rows:auto auto 1fr;align-content:start;column-gap:24px;row-gap:16px}
+#uecal .ucmain{grid-area:main}#uecal .ucqw{grid-area:qw}#uecal .ucside{grid-area:side;min-width:0}#uecal .ucout{grid-area:out;align-self:start}
+#uecal .ucqw .uch{margin-top:2px}
+#uecal .ucqb.ucqe{border-style:dashed;background:none}
+
+#uecal .uck-own{background:var(--ink)}#uecal .ucev.uck-own{border-left-color:var(--ink)}#uecal .ucev.uck-own,#uecal .ucev.uck-asg,#uecal .ucev.uck-rt{background:var(--card)}
+
+#uecal .ucp:not(.ucs) b{opacity:.42}#uecal .ucp:not(.ucs) u{opacity:.55}
+#uecal .ucs.uct{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--mB,var(--ink))}
+
+#uecal .ucev{padding:2px 4px 2px 0;gap:2px}
+#uecal .ucgo{display:flex;align-items:center;gap:12px;padding:9px 8px 9px 12px}
+#uecal .uctm{flex:none;width:68px;display:flex;flex-direction:column;gap:1px;padding-right:10px;border-right:1px solid var(--line)}
+#uecal .uctm em{font-style:normal;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}#uecal .uctm small{font-size:12px;color:var(--sub)}
+#uecal .uctx{flex:1;min-width:0}#uecal .uctx b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#uecal .uctx small{display:block;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#uecal .ucgo[data-ucedit]{cursor:pointer}
+#uecal .ucov .uctx small{color:var(--bad)}
+#uecal .ucdh{margin:12px 2px 6px;font-size:13px;font-weight:700;color:var(--ink)}#uecal .ucside>.uch+.ucdh{margin-top:0}
+#uecal .ucempty{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px dashed var(--line);border-radius:14px;padding:6px 6px 6px 14px}#uecal .ucempty .ucnone{margin:0}
+#uecal .ucnew,#uecal .ucmore{border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:14px;min-height:42px;padding:0 12px;border-radius:10px;cursor:pointer}#uecal .ucnew:hover,#uecal .ucmore:hover{background:var(--tl)}
+#uecal .ucmore{width:100%;margin-top:4px;border:1px solid var(--line)}
+
+#uecal .ucout{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:14px}
+#uecal .ucout .ucabo{margin:0;padding:0;border:0}#uecal .ucout .ucabo .uch{margin-top:0}
+#uecal .ucabo.on .ucq{grid-template-columns:1fr}#uecal .ucabo.on .ucqb{min-height:46px;justify-content:center;text-align:center}
+#ucform .ucfn{margin:0;font-size:13.5px;color:var(--sub)}
+#ucform .ucfdel{border:0;background:none;color:var(--bad);font:inherit;font-weight:700;min-height:44px;border-radius:12px;cursor:pointer}#ucform .ucfdel.ucarm{background:var(--bad);color:#fff}
+@media(max-width:760px){#uecal .ucbody{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "qw" "side" "out";grid-template-rows:none;row-gap:6px}
+ #uecal .ucmain{padding:12px 10px}#uecal .ucqw{margin-top:8px}#uecal .ucqw .uch{margin:6px 0 8px}
+ #uecal .ucqw .ucq{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:0 0 4px;scroll-snap-type:x proximity;scrollbar-width:none}#uecal .ucqw .ucq::-webkit-scrollbar{display:none}
+ #uecal .ucqw .ucqb{flex:none;min-height:48px;padding:8px 14px;scroll-snap-align:start;white-space:nowrap}
+ #uecal .ucout{margin-top:18px}#uecal .ucgrid{touch-action:pan-y}}
+#uecal .uctm.ucad em{font-size:12.5px;font-weight:700;color:var(--sub)}
+#uecal .ucs u.uck-own{background:var(--on-t)}
+@media(min-width:761px){#uecal .ucd{aspect-ratio:auto;height:50px}}
+
+#uecal .ucbox{position:relative}
+#uecal .ucti{display:flex;flex-direction:column;gap:1px}#uecal .ucti small{font-size:13px;color:var(--sub);font-weight:600}#uecal .ucti small:first-letter{text-transform:uppercase}
+#uecal .ucday{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;margin-bottom:6px}
+#uecal .ucday .ucev{position:relative;margin:0;border:0;border-radius:0;background:none!important;padding:2px 6px 2px 0}
+#uecal .ucday .ucev+.ucev{border-top:1px solid var(--line)}
+#uecal .ucday .ucev::before{content:"";position:absolute;left:10px;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--ink)}
+#uecal .ucday .ucev.uck-asg::before{background:#e0a21a}#uecal .ucday .ucev.uck-rt::before{background:#2bb3a9}#uecal .ucday .ucev.uck-cls::before{background:#8e6cf0}
+#uecal .ucday .ucgo{padding:12px 6px 12px 24px}
+#uecal .ucday .uctm{border-right:0;width:58px;padding-right:0}
+#uecal .ucday .ucic{color:var(--sub);width:38px;height:38px}#uecal .ucday .ucic:hover{color:var(--ink)}
+#uecal .ucday .ucgo[data-ucedit]:hover,#uecal .ucday .ucgo[data-st2go]:hover{background:var(--tl)}
+#uecal .ucnx{flex:none;align-self:center;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--tl);color:var(--ink);white-space:nowrap}
+#uecal .ucnx.ucnow{background:var(--t);color:var(--on-t)}
+#uecal .ucn{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--tl);color:var(--ink);font-size:11.5px;letter-spacing:0;vertical-align:1px}
+#uecal .ucdh{margin:14px 2px 6px;font-size:13.5px}
+
+#uecal .ucq .ucqb{display:flex;align-items:center;gap:10px;text-align:left}
+#uecal .ucqi{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--tl)}#uecal .ucqi .ic{width:18px;height:18px;margin:0}
+#uecal .ucq .ucqb>span:last-child{min-width:0}#uecal .ucq .ucqb>span small{display:block}
+#uecal .ucqe .ucqi{background:none;border:1px dashed var(--line)}
+
+#uecal .ucfab{display:none}
+@media(max-width:760px){#uecal .ucfab{display:grid;place-items:center;position:absolute;right:18px;bottom:max(18px,calc(env(safe-area-inset-bottom) + 10px));width:58px;height:58px;border-radius:50%;border:0;background:var(--t);color:var(--on-t);box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer;z-index:2}
+ #uecal .ucfab svg{width:26px;height:26px}#uecal .ucbody{padding-bottom:96px}
+ #uecal .ucqw .ucqb{min-height:56px;padding:8px 14px 8px 8px}}
+#uecal .ucday .ucgo{padding-left:28px}#uecal .ucday .ucev::before{left:12px}
+#uecal .ucday .uctx b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}/*<UE*/</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -4037,7 +4114,7 @@ ukk:{k:'u',title:'UKK-Walkingtest (2 km)',chips:['submaximal','2 km sur le plat 
  read:'Comment lire : en haut, la FC à l’arrivée par rapport à la FCmax – à partir de 80 %, le test est valide. Dessous, le temps de marche et l’allure. En bas, la VO₂max estimée sur l’échelle selon l’âge et le sexe.',
  terms:[['BMI','Indice de masse corporelle : poids (kg) ÷ taille (m)². Entre dans la formule UKK.'],['Temps de marche en décimal','Diviser les secondes par 60 : 17:30 min = 17,5 min.'],['80 % FCmax','Effort minimal : qui marche trop lentement ne l’atteint pas – la VO₂max est alors sous-estimée.'],['Variante tapis de course','La formule a été développée en extérieur sur un parcours plat. Sur tapis de course (0–1 % de pente), le test est bien réalisable, mais le résultat ne doit être comparé qu’avec des retests sur tapis.'],['Indice de condition physique','Évaluation originale de l’Institut UKK : VO₂max comparée à la moyenne du même âge et du même sexe (100 = moyenne). Ici, le classement se fait selon les valeurs de référence de Shvartz & Reibold.']],
  src:'Oja et al. 1991 ; Laukkanen et al. 1992 ; Institut UKK Tampere ; classement selon Shvartz & Reibold 1990.'},
-cooper:{k:'k',title:'Cooper-Test (12 min)',chips:['maximal','Terrain : piste de 400 m','Résultat : mètres et VO₂max'],
+cooper:{k:'k',title:'Test de Cooper (12 min)',chips:['maximal','Terrain : piste de 400 m','Résultat : mètres et VO₂max'],
  what:'La personne court 12 minutes aussi loin que possible, le plus souvent sur une piste de 400 m. On mesure la distance en mètres. On en estime la VO₂max (formule de Cooper) et on la classe selon l’âge et le sexe. Le test est simple et convient bien aux groupes. Il exige cependant une bonne gestion de l’allure et va jusqu’à l’épuisement – donc uniquement pour des personnes en bonne santé qui courent régulièrement.',
  how:['10–15 min de course d’échauffement, avec quelques accélérations progressives.','Départ au signal : courir 12 minutes aussi loin que possible. Marcher est permis, répartir l’allure régulièrement.','Compter les tours (1 tour = 400 m) et annoncer le temps, p. ex. après 6, 9, 10 et 11 minutes.','Après 12:00, «Stop» : la personne s’arrête sur place. Mesurer les mètres restants depuis la dernière ligne de départ (un marquage tous les 50 m aide).','Relever immédiatement la FC (FC la plus élevée du test ≈ FCmax) et demander la valeur de Borg, puis récupérer en trottinant.','Distance = tours × 400 m + mètres restants, en déduire la VO₂max.'],
  inputs:[['sex','Sexe','sel',[['m','Homme'],['w','Femme']]],['age','Âge','ans'],['laps','Tours de 400 m',''],['rest','Mètres restants','m'],['hf','FC à la fin (facultatif)','/min'],['ziel','Objectif de la personne','sel',[['ges','Santé / débutant'],['fit','Améliorer l’endurance'],['leist','Performance / compétition']]]],
@@ -5653,6 +5730,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 /* ---------- Was ist neu ---------- */
 const NEWS=[
+ {id:'n261215c1',d:'2026-12-15',r:['stud','doz','coach','admin','all'],go:'cal',ic:'doc',t:['Nouveau : calendrier et nouvel aperçu','New: calendar and new overview'],x:['Le calendrier affiche les remises, les retests, les devoirs Battle, les rendez-vous de classe et tes propres rendez-vous – avec des raccourcis comme « + Temps d’étude 30 min » et des rappels. Avec « Connecter au calendrier du téléphone », les nouveaux rendez-vous apparaissent d’eux-mêmes dans le calendrier de ton téléphone ou PC. L’aperçu commence maintenant par « Démarrer un test » et ton profil se trouve en haut à droite. Choisis Carte ou Scène dans le menu sous « Affichage de l’aperçu ».','Le calendrier affiche les remises, les retests, les devoirs Battle, les rendez-vous de classe et tes propres rendez-vous – avec des raccourcis comme « + Temps d’étude 30 min » et des rappels. Avec « Connecter au calendrier du téléphone », les nouveaux rendez-vous apparaissent d’eux-mêmes dans le calendrier de ton téléphone ou PC. L’aperçu commence maintenant par « Démarrer un test » et ton profil se trouve en haut à droite. Choisis Carte ou Scène dans le menu sous « Affichage de l’aperçu ».']},
  {id:'n261214k1',d:'2026-12-14',r:['coach','admin'],go:'cust',ic:'lock',t:['Accès client pour tes clientes et clients','Accès client pour tes clientes et clients'],x:['Le profil client comporte désormais le bouton « Accès client ». Après le consentement, tu crées un code personnel avec un code QR. Ta cliente ou ton client voit ainsi son plan d’entraînement, ses résultats de test, son évolution et le prochain retest. Tu peux bloquer l’accès à tout moment. Uniquement avec Pro.','Le profil client comporte désormais le bouton « Accès client ». Après le consentement, tu crées un code personnel avec un code QR. Ta cliente ou ton client voit ainsi son plan d’entraînement, ses résultats de test, son évolution et le prochain retest. Tu peux bloquer l’accès à tout moment. Uniquement avec Pro.']},
  {id:'n261214g1',d:'2026-12-14',r:['stud','doz','coach','admin','all'],go:'bd',ic:'person',b:[['Date de naissance avec l’année – roues de sélection sur le téléphone, jour, mois et année sur le PC','Facultatif et enregistré uniquement sur ton appareil','Coachs : l’âge des clients est calculé à partir de la date de naissance, dans le test en direct au jour du test','Export Excel avec une colonne date de naissance'],['Date of birth now with year – picker wheels on the phone, day, month and year on the PC','Facultatif et enregistré uniquement sur ton appareil','Coachs : l’âge des clients est calculé à partir de la date de naissance, dans le test en direct au jour du test','Export Excel avec une colonne date de naissance']],t:['Date de naissance au lieu de l’anniversaire','Date de naissance au lieu de l’anniversaire'],x:['Dans ton profil, tu indiques désormais la date de naissance complète. Pour les clients, Oxivo calcule l’âge automatiquement – dans le test en direct pour le jour du test.','Dans ton profil, tu indiques désormais la date de naissance complète. Pour les clients, Oxivo calcule l’âge automatiquement – dans le test en direct pour le jour du test.']},
  {id:'n261214c1',d:'2026-12-14',r:['coach','admin','all'],go:'cul',ic:'person',b:[['Chiffres clés en haut : clients, retests à faire et consentement – touche pour filtrer','Trier par « À faire d’abord », « A–Z » ou « Test le plus récent »','Chaque carte affiche le dernier test avec résultat, classement et évolution','Supprimer un client uniquement en bas du profil – plus sûr','Téléphone : barre avec « Équipe », « Menu » au centre'],['Key figures at the top: clients, retests due and consent – tap to filter','Sort by “Due first”, “A–Z” or “Latest test”','Each card shows the latest test with result, rating and change','Delete a client only at the bottom of the profile – safer','Téléphone : barre avec « Équipe », « Menu » au centre']],t:['Nouvel aperçu des clients','Nouvel aperçu des clients'],x:['La liste des clients montre plus d’un coup d’œil : chiffres clés pour filtrer, tri et, pour chaque client, le dernier test avec son évolution. La suppression se fait uniquement dans le profil.','La liste des clients montre plus d’un coup d’œil : chiffres clés pour filtrer, tri et, pour chaque client, le dernier test avec son évolution. La suppression se fait uniquement dans le profil.']},
@@ -5736,7 +5814,7 @@ setTimeout(nwAuto,3500);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nwx],[data-nwgo],[data-news]');if(!b)return;const d=b.dataset;
  if(d.news!=null){const x=document.querySelector('[data-mclose]');if(x)x.click();nwShow(true);return}
  if(d.nwx!=null){nwClose();return}
- if(d.nwgo){nwClose();if(d.nwgo==='tour'){if(window.oxTour)setTimeout(()=>window.oxTour({}),300)}else if(d.nwgo==='skin'){if(typeof skinOpen==='function')skinOpen()}else if(d.nwgo==='kd'&&typeof ukOpen==='function')ukOpen();else if(d.nwgo==='auftrag')location.hash='#auftrag';else if(d.nwgo==='bt')btHome();else if(d.nwgo==='chat')chOpen();else if(d.nwgo==='rk'&&typeof rkPop==='function')rkPop();else if(d.nwgo==='team')tmOpen();else if(d.nwgo==='sci'&&typeof sciOpen==='function')sciOpen();else if(d.nwgo==='menu'){try{mdOpen(true)}catch(e){}}else if(d.nwgo==='bk'||d.nwgo==='shared'){const g=d.nwgo;try{mdOpen(true)}catch(x){}setTimeout(()=>{const k=g==='bk'?$('bkbox'):document.querySelector('[data-mshared]');if(!k)return;if(g==='bk'){k.open=true;k.dispatchEvent(new Event('toggle'))}k.scrollIntoView({block:'center',behavior:'smooth'})},450)}else if(d.nwgo==='srch'&&typeof srOpen==='function')srOpen();else if(d.nwgo==='cls'&&typeof clsOpen==='function')clsOpen();else if(d.nwgo==='bd'){setTimeout(()=>{const z=document.createElement('button');z.type='button';z.hidden=true;z.setAttribute('data-bdset','');document.body.appendChild(z);z.click();z.remove()},300)}else if(d.nwgo==='cul'){try{mdOpen(true)}catch(x){}setTimeout(()=>{const k=$('cubox');if(k){k.open=true;try{cuList()}catch(x){}k.scrollIntoView({block:'start',behavior:'smooth'})}},450)}else if(d.nwgo==='cust'&&typeof cuStats==='function')cuStats();return}});
+ if(d.nwgo){nwClose();if(d.nwgo==='tour'){if(window.oxTour)setTimeout(()=>window.oxTour({}),300)}else if(d.nwgo==='cal'){if(window.ueCal)setTimeout(()=>window.ueCal(),300)}else if(d.nwgo==='skin'){if(typeof skinOpen==='function')skinOpen()}else if(d.nwgo==='kd'&&typeof ukOpen==='function')ukOpen();else if(d.nwgo==='auftrag')location.hash='#auftrag';else if(d.nwgo==='bt')btHome();else if(d.nwgo==='chat')chOpen();else if(d.nwgo==='rk'&&typeof rkPop==='function')rkPop();else if(d.nwgo==='team')tmOpen();else if(d.nwgo==='sci'&&typeof sciOpen==='function')sciOpen();else if(d.nwgo==='menu'){try{mdOpen(true)}catch(e){}}else if(d.nwgo==='bk'||d.nwgo==='shared'){const g=d.nwgo;try{mdOpen(true)}catch(x){}setTimeout(()=>{const k=g==='bk'?$('bkbox'):document.querySelector('[data-mshared]');if(!k)return;if(g==='bk'){k.open=true;k.dispatchEvent(new Event('toggle'))}k.scrollIntoView({block:'center',behavior:'smooth'})},450)}else if(d.nwgo==='srch'&&typeof srOpen==='function')srOpen();else if(d.nwgo==='cls'&&typeof clsOpen==='function')clsOpen();else if(d.nwgo==='bd'){setTimeout(()=>{const z=document.createElement('button');z.type='button';z.hidden=true;z.setAttribute('data-bdset','');document.body.appendChild(z);z.click();z.remove()},300)}else if(d.nwgo==='cul'){try{mdOpen(true)}catch(x){}setTimeout(()=>{const k=$('cubox');if(k){k.open=true;try{cuList()}catch(x){}k.scrollIntoView({block:'start',behavior:'smooth'})}},450)}else if(d.nwgo==='cust'&&typeof cuStats==='function')cuStats();return}});
 /* Admin: alles sehen */
 function admFlag(){const A=window.oxAcc&&window.oxAcc();document.documentElement.classList.toggle('adm',!!(A&&A.s==='admin'));oxKraftApply()}
 admFlag();setInterval(admFlag,3000);addEventListener('hashchange',admFlag);
@@ -8096,7 +8174,7 @@ function lvStTab(st){return `<table class="cmp lvst"><thead><tr><th></th>${st.h.
 function lvStHTML(m){const st=m&&m.st;if(!st||!st.r||st.r.length<2)return '';const hi=st.h.findIndex(h=>/^(HF|HR|FC)/.test(h)),bi=st.h.findIndex(h=>/^Borg/.test(h));
  let svg='';const H=st.r.map(r=>lvNum(r[hi+1])),B=bi>=0?st.r.map(r=>lvNum(r[bi+1])):[];if(hi>=0&&H.filter(Number.isFinite).length>=2){const W=320,Ht=120,px=i=>16+i*(W-32)/Math.max(1,st.r.length-1),hv=H.filter(Number.isFinite),mn=Math.min(...hv)-5,mx=Math.max(...hv)+5,py=v=>Ht-14-(v-mn)/(mx-mn)*(Ht-34),pb=v=>Ht-14-(v-6)/14*(Ht-34);
   const ln=H.map((v,i)=>Number.isFinite(v)?[px(i),py(v)]:null).filter(Boolean);svg=`<svg class="lvstg" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Évolution FC et Borg"><polyline fill="none" stroke="currentColor" stroke-width="2.2" points="${ln.map(p=>p.join(',')).join(' ')}"/>${ln.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="currentColor"/>`).join('')}${B.map((v,i)=>Number.isFinite(v)?`<rect x="${px(i)-4}" y="${pb(v)-4}" width="8" height="8" rx="2" fill="#d97706"/>`:'').join('')}<text x="16" y="12" class="t">HF ${Math.round(Math.min(...hv))}–${Math.round(Math.max(...hv))} /min</text>${B.some(Number.isFinite)?`<text x="${W-16}" y="12" text-anchor="end" class="t b">■ Borg</text>`:''}</svg>`}
- return `<details class="lvmore lvstd"${bi>=0&&B.some(Number.isFinite)?' open':''}><summary>Stufenverlauf${bi>=0&&B.some(Number.isFinite)?' avec Borg':''}</summary>${svg}<div class="scr">${lvStTab(st)}</div></details>`}
+ return `<details class="lvmore lvstd"${bi>=0&&B.some(Number.isFinite)?' open':''}><summary>Progression des paliers${bi>=0&&B.some(Number.isFinite)?' avec Borg':''}</summary>${svg}<div class="scr">${lvStTab(st)}</div></details>`}
 document.addEventListener('keydown',e=>{const o=$('lv');if(!o||o.hidden||LV.step!==2||e.ctrlKey||e.metaKey||e.altKey)return;if($('lvabs')||($('lvbg')&&!$('lvbg').hidden))return;const t=e.target,inF=t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName);
  if(e.key==='Enter'&&inF&&t.tagName==='INPUT'){const L=[...o.querySelectorAll('.lvtab input,#lv-end input,.lvrec input')].filter(x=>x.offsetParent);const i=L.indexOf(t);if(i>=0&&L[i+1]){e.preventDefault();L[i+1].focus()}return}
  if(inF)return;const k=e.key.toLowerCase(),q=s=>o.querySelector(s);
@@ -9355,20 +9433,23 @@ function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains
   rank:['Ton rang','Tu gagnes des points avec les quiz, les fiches et les missions. Touche pour voir le classement et les badges.'],
   tog:['Replier et déplier le menu','Replie-le pour avoir plus de place. Le bouton «Menu» apparaît alors en haut à droite.'],
   bell:['Notifications','La cloche montre les nouveautés. Le chiffre rouge indique combien de nouveautés tu n’as pas encore vues.'],
+  cta:['Lancer le test','Le bouton principal : choisis un test et c’est parti.'],
+  cal:['Calendrier','Remises, retests, rendez-vous de classe et rendez-vous personnels. Avec « Connecter au calendrier du téléphone », ils apparaissent d’eux-mêmes dans le calendrier de ton téléphone ou PC.'],
+  meh:['Ton profil','Ta photo ou ton blason ouvre le menu avec ton profil. Tu y choisis aussi l’« Affichage de l’aperçu » : Carte ou Scène.'],
   help:['Aide','Explique la page sur laquelle tu te trouves.'],
-  day:['Ta journée','Le bandeau de couleur affiche la date, un titre et ta progression. Touche un chiffre pour y aller directement. En dessous : « À faire aujourd’hui » et « Démarrage rapide ». « Tout › » en affiche plus.'],
-  ov:['Vue d’ensemble','Reviens ici à « Ta journée » à tout moment.'],
+  day:['Ton aperçu','En haut, ton état avec trois chiffres – touche un chiffre pour y aller directement. En dessous : « À faire aujourd’hui » et « Prochains rendez-vous ». « Tout › » en montre plus.'],
+  ov:['Vue d’ensemble','Reviens ici à ton aperçu à tout moment.'],
   tsel:['Tests','Un clic ouvre la sélection avec tous les tests d’endurance.'+(document.documentElement.classList.contains('oxnat')?'':' Les tests de force arrivent bientôt.')],
   chat:['Chat','Messages avec ta classe, ton enseignant·e ou ton équipe.'],
   team:['Team','Partager des clients et collaborer avec tes collègues.'],
   adm:['Administration','Le cockpit admin : utilisation, codes, annonces, retours et erreurs.'],
   me:['Profil et menu','Un clic sur ton nom ou sur « Menu » ouvre le menu à droite : profil, recherche, code, réglages, aide et déconnexion.'+(st?' Ton blason montre ton rang.':'')]};
  const S=(k,sel,box)=>({t:T[k][0],x:T[k][1],sel,box});let L=[];
- if(tp){const q=k=>'#oxtop [data-oxt='+k+']';L=[S('ov',q('home')),S('day','#st2 .lyband'),S('tsel',q('tests'))];[['lern','lern'],['auf','auf'],['unt','unt'],['kun','kun'],['ern','ern'],['team','team'],['chat','chat'],['adm','adm']].forEach(([k,t])=>{if(document.querySelector(q(k)))L.push(S(t,q(k)))});L.push(S('search','#oxtop [data-srch]'),S('bell','#lybellp'),S('me','#oxtop .oxtme'));return L}
- if(ph){L=[S('start','#oxdock [data-dk=start]'),S('day','#st2 .lyband'),S('tests','#oxdock [data-dk=tests]')];if(!co)L.push(S('lern','#oxdock [data-dk=lern]'));if(st)L.push(S('auf','#oxdock [data-dk=auf]'));if(dz)L.push(S('unt','#oxdock [data-dk=unt]'));if(co)L.push(S('kun','#oxdock [data-dk=kun]'));if(co&&!document.documentElement.classList.contains('oxfree'))L.push(S('team','#oxdock [data-dk=team]'));L.push(S('mehr','#oxdock [data-dk=mehr]'))}
+ if(tp){const q=k=>'#oxtop [data-oxt='+k+']';L=[S('ov',q('home')),S('day','#st2 .lyband'),S('cta','#st2 .uecta'),S('tsel',q('tests'))];[['lern','lern'],['auf','auf'],['unt','unt'],['kun','kun'],['ern','ern'],['team','team'],['chat','chat'],['adm','adm']].forEach(([k,t])=>{if(document.querySelector(q(k)))L.push(S(t,q(k)))});L.push(S('cal','#oxtop [data-uecal]'),S('search','#oxtop [data-srch]'),S('bell','#lybellp'),S('me','#oxtop .oxtme'));return L}
+ if(ph){L=[S('start','#oxdock [data-dk=start]'),S('day','#st2 .lyband'),S('cta','#st2 .uecta'),S('cal','#st2 .ueqt[data-st2go="fn:ueCal"]'),S('tests','#oxdock [data-dk=tests]')];if(!co)L.push(S('lern','#oxdock [data-dk=lern]'));if(st)L.push(S('auf','#oxdock [data-dk=auf]'));if(dz)L.push(S('unt','#oxdock [data-dk=unt]'));if(co)L.push(S('kun','#oxdock [data-dk=kun]'));if(co&&!document.documentElement.classList.contains('oxfree'))L.push(S('team','#oxdock [data-dk=team]'));L.push(S('mehr','#oxdock [data-dk=mehr]'))}
  else if(pc){L=[S('prof','#mdacc .mdacc',1)];if(ad)L.push(S('role','#mdacc .mdrole',1));L.push(S('start','.md-nav [data-nt=start]',1),S('aus','.md-nav [data-ng=aus]',1));if(!document.documentElement.classList.contains('oxnat'))L.push(S('kraft','.md-nav [data-ng=kraft]',1),S('ern','.md-nav [data-ng=ern]',1));if(!co)L.push(S('lern','.mdp .md-lern',1));if(dz)L.push(S('unt','.mdp .md-unt',1));if(co)L.push(S('mein','.mdp .md-mein',1));L.push(S('tog','#mdtog'))}
  else{L=[{t:'Tests',x:'Dans la barre en haut, tu choisis Accueil, le choix du test et les 7 tests d’endurance.',sel:'#nav'},{t:'Menu',x:'Profil, apprendre, enseignement, clients, réglages et aide.',sel:'#menubtn'}]}
- L.push(S('search','.srbtn[data-srch]'));{const bh=document.getElementById('lybellh');if(bh&&bh.offsetParent)L.push(S('bell','#lybellh'))}if(st)L.push(S('rank','#rkhd'));try{const A=window.oxAcc&&window.oxAcc();if(A&&A.s==='admin'&&!window.__asView)L.push({t:'Cockpit admin',x:'Dans le menu'+' › Administration › « Cockpit admin » : utilisation, annonces à tous, prolonger ou bloquer des codes, retours, erreurs et corrections de contenu – et « Voir en tant que … » pour voir l’app comme une personne précise.',c:1,box:1})}catch(e){}
+ L.push(S('search','.srbtn[data-srch]'));{const bh=document.getElementById('lybellh');if(bh&&bh.offsetParent)L.push(S('bell','#lybellh'))}L.push(S('meh','#uemeh'));try{const A=window.oxAcc&&window.oxAcc();if(A&&A.s==='admin'&&!window.__asView)L.push({t:'Cockpit admin',x:'Dans le menu'+' › Administration › « Cockpit admin » : utilisation, annonces à tous, prolonger ou bloquer des codes, retours, erreurs et corrections de contenu – et « Voir en tant que … » pour voir l’app comme une personne précise.',c:1,box:1})}catch(e){}
  return L}
 function tour(o){o=o||{};const R=H.dataset.role||'all';try{if(window.oxVeil)window.oxVeil(0)}catch(e){}
  if(H.classList.contains('mddock')&&H.classList.contains('mdcol')&&!H.classList.contains('oxtop')){try{mdCol(false)}catch(e){}}
@@ -10484,15 +10565,21 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
  function ownPut(L){try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}}
  let EXT=[],EXTT=0;
  
- function quick(r){return r==='stud'?[['Temps d’étude',30],['Tour de cartes',15],['Exercer les tests',45]]:r==='doz'||r==='all'?[['Enseignement',90],['Vérifier les remises',30],['Classe en direct',45]]:[['Rendez-vous de test',60],['Retest',60],['Entretien client',30]]}
+ function quick(r){return r==='stud'?[['Temps d’étude',30],['Tour de cartes',15],['Exercer les tests',45]]:r==='doz'||r==='all'?[['Rendez-vous de classe',60,1],['Enseignement',90],['Vérifier les remises',30],['Classe en direct',45]]:[['Rendez-vous de test',60],['Retest',60],['Entretien client',30]]}
  
  function sys(){const E=[],td=today();
   try{if(typeof cuRetests==='function')cuRetests().forEach(({m,rt})=>{if(!rt)return;E.push({id:'rt:'+m.p,t:'Retest '+m.p,s:(m.snap&&m.snap.title)||'',d:rt<td?td:rt,k:'rt',go:'prof:'+m.p,over:rt<td})})}catch(e){}
   try{const D=(typeof ST2!=='undefined'&&ST2.d)||{};(D.asg||[]).forEach((a,i)=>{if(!a.due)return;const x=new Date(a.due);if(isNaN(x))return;const dd=iso(x),ov=dd<td;E.push({id:'asg:'+i,t:'Remise : '+a.t,s:'Devoir',d:ov?td:dd,tm:ov?'':p2(x.getHours())+':'+p2(x.getMinutes()),k:'asg',go:'#auftrag',over:ov})})}catch(e){}
   EXT.forEach(x=>E.push(x));return E}
- function loadExt(){const r=role(),A=window.oxAcc&&window.oxAcc();if(!A||!window.oxDB||Date.now()-EXTT<60000)return Promise.resolve();EXTT=Date.now();
-  if(r!=='doz'&&r!=='all'&&r!=='admin')return Promise.resolve();
-  return Promise.resolve(window.oxDB('live_assignments',{p:A.c})).then(L=>{L=Array.isArray(L)?L:(L&&L.id?[L]:[]);EXT=L.filter(x=>x&&x.due_at).map(x=>{const d=new Date(x.due_at);return{id:'la:'+x.id,t:'Échéance : '+(x.title||'Devoir'),s:x.class_name||'Devoir',d:iso(d),tm:p2(d.getHours())+':'+p2(d.getMinutes()),k:'asg',go:'#kontrolle'}}).filter(x=>x.d)}).catch(()=>{})}
+ function loadExt(force){const r=role(),A=window.oxAcc&&window.oxAcc();if(!A||!window.oxDB||(!force&&Date.now()-EXTT<60000))return Promise.resolve();EXTT=Date.now();const X=[],P=[];
+  const dt=v=>{const d=new Date(v);return isNaN(d)?null:{d:iso(d),tm:p2(d.getHours())+':'+p2(d.getMinutes())}};
+  P.push(Promise.resolve(window.oxDB('cal_class_list',{p:A.c})).then(L=>{(Array.isArray(L)?L:[]).forEach(x=>{if(!x||!x.d)return;X.push({id:'cls:'+x.id,cid:x.id,t:x.title,s:(r==='stud'?'Classe':'Classe '+(x.class_name||'')),d:String(x.d).slice(0,10),tm:x.tm||'',min:x.min||60,k:'cls',mine:!!x.mine})})}).catch(()=>{}));
+  
+  if(force&&(r==='doz'||r==='all'||r==='admin'))P.push(Promise.resolve(window.oxDB('list_classes',{p:A.c})).then(K=>Promise.all((Array.isArray(K)?K:[]).slice(0,6).map(k=>Promise.resolve(window.oxDB('live_assignments',{p:A.c,class_name:k.name})).then(L=>{L=Array.isArray(L)?L:(L&&L.id?[L]:[]);L.forEach(x=>{const w=x&&!x.ended_at&&x.due_at&&dt(x.due_at);if(w)X.push({id:'la:'+x.id,t:'Échéance : '+((x.opts&&x.opts.title)||x.title||'Devoir'),s:k.name,d:w.d,tm:w.tm,k:'asg',go:'#kontrolle'})})}).catch(()=>{})))).catch(()=>{}));
+  if(r==='stud'){let me='';try{me=rkName()||''}catch(e){}P.push(Promise.resolve(window.oxDB('bt_task_get',{p:A.c,me})).then(L=>{(Array.isArray(L)?L:[]).forEach(t=>{if(!t||!t.due_at||Math.min(t.done||0,t.n||0)>=(t.n||0))return;const w=dt(t.due_at);if(w)X.push({id:'bt:'+t.id,t:'Battle: '+(t.n||'')+'× '+(typeof btGN==='function'?btGN(t.game):t.game),s:'Devoir battle',d:w.d,tm:w.tm,k:'asg',go:'fn:btHome'})})}).catch(()=>{}))}
+  return Promise.all(P).then(()=>{EXT=X;try{if(window.ueRender&&document.querySelector('#st2 .ueband'))window.ueRender()}catch(e){}})}
+ window.ueCalLoad=loadExt;
+ setTimeout(()=>loadExt(),6000);
  function all(){return sys().concat(own().map(x=>Object.assign({k:'own'},x))).sort((a,b)=>(a.d+(a.tm||'00:00')).localeCompare(b.d+(b.tm||'00:00')))}
  window.ueMon=d=>MS[+d.slice(5,7)-1]||'';
  window.ueWhen=e=>{const td=today(),tm=new Date();tm.setDate(tm.getDate()+1);const d=e.d===td?'Aujourd’hui':e.d===iso(tm)?'Demain':WD[(new Date(e.d+'T12:00').getDay()+6)%7]+', '+(+e.d.slice(8,10))+'. '+MS[+e.d.slice(5,7)-1];return d+(e.tm?' · '+e.tm:'')+(e.over?' · en retard':'')};
@@ -10509,20 +10596,29 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
   const u=URL.createObjectURL(new Blob([t],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Prêt pour le calendrier du téléphone – ouvre le fichier et ajoute-le.')}
  function toast(t){let o=$('uectoast');if(!o){o=document.createElement('div');o.id='uectoast';o.setAttribute('role','status');document.body.appendChild(o)}o.textContent=t;o.classList.add('on');clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove('on'),3200)}
  
- let M=null,SEL=today();
+ let M=null,SEL=today(),MORE=0;
+ const QI={'Rendez-vous de test':'timer','Retest':'refresh','Entretien client':'chat','Rendez-vous de classe':'list','Enseignement':'beamer','Vérifier les remises':'task','Classe en direct':'play','Temps d’étude':'doc','Tour de cartes':'shuffle','Exercer les tests':'timer'};
+ const LG=()=>lang()==='en'?'en-GB':lang()==='fr'?'fr-CH':'fr-CH';
+ function soon(e){if(!e.tm)return '';const a=new Date(e.d+'T'+e.tm+':00'),n=Date.now(),mi=Math.round((a-n)/60000),en=a.getTime()+(e.min||30)*60000;if(n>=a&&n<en)return 'now';if(mi<0||mi>720)return '';try{const R=new Intl.RelativeTimeFormat(LG(),{numeric:'auto',style:'short'});return mi<60?R.format(mi,'minute'):R.format(Math.round(mi/60),'hour')}catch(x){return ''}}
+ 
+ function li(e){const ed=e.k==='own'&&e.id,tm=e.tm||'',dur=e.min&&tm?e.min+' min':'';
+  const sub=(e.over?'en retard':'')+(e.over&&e.s?' · ':'')+(e.s||'');
+  return `<div class="ucev uck-${e.k}${e.over?' ucov':''}"><button type="button" class="ucgo" ${ed?`data-ucedit="${esc(e.id)}"`:e.go?`data-st2go="${esc(e.go)}" data-ucclose`:''}><span class="uctm${tm?'':' ucad'}"><em>${tm||'Toute la journée'}</em>${dur?`<small>${dur}</small>`:''}</span><span class="uctx"><b>${esc(e.t)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${e._nx?`<span class="ucnx${e._nx==='now'?' ucnow':''}">${e._nx==='now'?'Maintenant':esc(e._nx)}</span>`:''}</button><button type="button" class="ucic" data-ucics="${esc(e.id||'')}" aria-label="Dans le calendrier du téléphone">${CALI}</button>${e.k==='cls'&&e.mine?`<button type="button" class="ucic" data-ucdelc="${esc(e.cid)}" aria-label="Supprimer"><i class="ic ic-close"></i></button>`:''}</div>`}
  function view(){const o=$('uecal');if(!o)return;const r=role(),td=today(),E=all(),by={};E.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
   const y=M.getFullYear(),m=M.getMonth(),f=new Date(y,m,1),off=(f.getDay()+6)%7,n=new Date(y,m+1,0).getDate();let cells='';
   for(let i=0;i<off;i++)cells+='<span class="ucx"></span>';
-  for(let d=1;d<=n;d++){const k=y+'-'+p2(m+1)+'-'+p2(d),L=by[k]||[];cells+=`<button type="button" class="ucd${k===td?' uct':''}${k===SEL?' ucs':''}" data-ucday="${k}" aria-label="${d}. ${MON[m]}${L.length?', '+L.length+' Rendez-vous'+(L.length>1?'e':''):''}"><b>${d}</b>${L.length?`<i>${L.slice(0,3).map(e=>`<u class="uck-${e.k}"></u>`).join('')}</i>`:''}</button>`}
-  const day=by[SEL]||[],next=E.filter(e=>e.d>SEL).slice(0,6);
-  const li=e=>`<div class="ucev uck-${e.k}"><button type="button" class="ucgo" ${e.go?`data-st2go="${esc(e.go)}" data-ucclose`:''}><b>${esc(e.t)}</b><small>${esc(window.ueWhen(e))}${e.s?' · '+esc(e.s):''}</small></button><button type="button" class="ucic" data-ucics="${esc(e.id||'')}" aria-label="Dans le calendrier du téléphone">${CALI}</button>${e.k==='own'?`<button type="button" class="ucic" data-ucdel="${esc(e.id)}" aria-label="Supprimer">×</button>`:''}</div>`;
+  for(let d=1;d<=n;d++){const k=y+'-'+p2(m+1)+'-'+p2(d),L=by[k]||[];cells+=`<button type="button" class="ucd${k===td?' uct':''}${k===SEL?' ucs':''}${k<td?' ucp':''}" data-ucday="${k}" aria-label="${d}. ${MON[m]}${L.length?', '+L.length+' Rendez-vous'+(L.length>1?'e':''):''}"><b>${d}</b>${L.length?`<i>${L.slice(0,3).map(e=>`<u class="uck-${e.k}"></u>`).join('')}</i>`:''}</button>`}
+  const day=by[SEL]||[],nx=E.filter(e=>e.d>SEL),lim=MORE?40:8,next=nx.slice(0,lim);let grp='',last='';
+  const card=L=>`<div class="ucday">${L.map(li).join('')}</div>`;
+  {let cur=[];const flush=()=>{if(cur.length){grp+=card(cur);cur=[]}};next.forEach(e=>{if(e.d!==last){flush();grp+=`<p class="ucdh">${esc(window.ueWhen({d:e.d}))}</p>`;last=e.d}cur.push(e)});flush()}
+  const fd=feed();if(SEL===td){const nx0=day.find(e=>e.tm&&soon(e));day.forEach(e=>delete e._nx);if(nx0)nx0._nx=soon(nx0)}
   o.querySelector('.ucbody').innerHTML=`<div class="ucmain"><div class="ucnav"><b>${MON[m]} ${y}</b><span class="ucng"><button type="button" class="ucar" data-ucm="-1" aria-label="Mois précédent">‹</button><button type="button" class="uctd" data-ucday="${td}">Aujourd’hui</button><button type="button" class="ucar" data-ucm="1" aria-label="Mois suivant">›</button></span></div>
    <div class="ucgrid">${WD.map(w=>`<span class="ucw">${w}</span>`).join('')}${cells}</div>
-   <div class="ucleg"><span><u class="uck-own"></u>Personnels</span><span><u class="uck-asg"></u>Devoirs</span><span><u class="uck-rt"></u>Retests</span></div></div>
-   <div class="ucside"><p class="uch">Raccourcis</p><div class="ucq">${quick(r).map(q=>`<button type="button" class="ucqb" data-ucq="${esc(q[0])}" data-ucmin="${q[1]}">+ ${esc(q[0])} <small>${q[1]} min</small></button>`).join('')}<button type="button" class="ucqb" data-ucq="" data-ucmin="30">+ Rendez-vous personnel</button></div>
-   <p class="uch">${SEL===td?'Aujourd’hui':esc(window.ueWhen({d:SEL}))}</p>${day.length?day.map(li).join(''):'<p class="ucnone">Aucun rendez-vous.</p>'}
-   <p class="uch">Prochainement</p>${next.length?next.map(li).join(''):'<p class="ucnone">Rien de prévu.</p>'}
-   <button type="button" class="ucall" data-ucall>${CALI}Tous les rendez-vous dans le calendrier du téléphone</button><p class="ucnote">Ouvre le fichier : le calendrier du téléphone ou du PC ajoute les rendez-vous avec rappel.</p>${aboHTML()}</div>`}
+   <div class="ucleg"><span><u class="uck-own"></u>Personnels</span><span><u class="uck-asg"></u>Devoirs</span><span><u class="uck-rt"></u>Retests</span><span><u class="uck-cls"></u>Classe</span></div></div>
+   <div class="ucqw"><p class="uch">Nouveau rendez-vous</p><div class="ucq">${quick(r).map(q=>`<button type="button" class="ucqb" data-ucq="${esc(q[0])}" data-ucmin="${q[1]}"${q[2]?' data-uccls="1"':''}><span class="ucqi"><i class="ic ic-${QI[q[0]]||'pen'}"></i></span><span>${esc(q[0])} <small>${q[1]} min</small></span></button>`).join('')}<button type="button" class="ucqb ucqe" data-ucq="" data-ucmin="30"><span class="ucqi"><i class="ic ic-pen"></i></span><span>Rendez-vous personnel</span></button></div></div>
+   <div class="ucside"><p class="uch">${SEL===td?'Aujourd’hui':esc(window.ueWhen({d:SEL}))}${day.length?` <span class="ucn">${day.length}</span>`:''}</p>${day.length?card(day):`<div class="ucempty"><p class="ucnone">Aucun rendez-vous.</p><button type="button" class="ucnew" data-ucnew>+ Rendez-vous ce jour-là</button></div>`}
+   <p class="uch">Prochainement</p>${next.length?grp:'<p class="ucnone">Rien de prévu.</p>'}${nx.length>lim?`<button type="button" class="ucmore" data-ucmore>Afficher plus de rendez-vous</button>`:''}</div>
+   <div class="ucout">${aboHTML()}<div class="ucfile"><button type="button" class="ucall${fd?'':' ucall2'}" data-ucall>${CALI}Tous les rendez-vous en fichier</button><p class="ucnote">Ouvre le fichier : le calendrier du téléphone ou du PC ajoute les rendez-vous avec rappel.</p></div></div>`}
  const CALI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
  
  const FK='oxivo-calfeed',FURL='https://yjjuzhejwlxwkmsxrmav.supabase.co/functions/v1/cal?t=';
@@ -10541,7 +10637,7 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
  function aboHTML(){const o=feed();if(!o)return `<div class="ucabo"><p class="uch">Connexion au calendrier du téléphone</p><p class="ucnote">Connecte-toi une fois : les nouveaux rendez-vous Oxivo apparaissent ensuite d’eux-mêmes dans le calendrier de ton téléphone ou PC.</p><button type="button" class="ucqb ucab" data-ucabo>Connecter au calendrier du téléphone</button></div>`;
   const u=furl(o),w=u.replace(/^https:/,'webcal:');
   return `<div class="ucabo on"><p class="uch">Calendrier du téléphone connecté</p><p class="ucnote">Ton calendrier récupère lui-même les nouveaux rendez-vous, toutes les quelques minutes à quelques heures selon l’application. Le lien est personnel – ne le partage pas.</p>
-   <div class="ucq"><a class="ucqb" href="${esc(w)}" data-uchook>Connecter cet appareil</a><a class="ucqb" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(w)}" target="_blank" rel="noopener">Google Agenda</a><button type="button" class="ucqb" data-uccopy>Copier le lien</button></div>
+   <div class="ucq">${/Android/i.test(navigator.userAgent)?'':`<a class="ucqb" href="${esc(w)}" data-uchook>Connecter cet appareil</a>`}<a class="ucqb" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(w)}" target="_blank" rel="noopener">Google Agenda</a><button type="button" class="ucqb" data-uccopy>Copier le lien</button></div>
    ${(role()==='coach'||role()==='admin'||role()==='all'||role()==='doz')?`<label class="ucfc ucnm"><input type="checkbox" data-ucnm${o.nm?' checked':''}> Afficher le nom des clients dans le calendrier du téléphone</label>`:''}
    <button type="button" class="ucqb ucoff" data-ucaboff>Déconnecter</button></div>`}
  document.addEventListener('click',e=>{const T=e.target;if(!T.closest)return;
@@ -10550,29 +10646,50 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
   if(T.closest('#uecal [data-ucaboff]')){const o=feed(),A=window.oxAcc&&window.oxAcc();if(o&&A&&window.oxDB)Promise.resolve(window.oxDB('cal_del',{p:A.c,tok:o.tok})).catch(()=>{});feedPut(null);FSIG='';toast('Connexion coupée. L’ancien lien n’affiche plus de rendez-vous.');view();return}
   const nm=T.closest('#uecal [data-ucnm]');if(nm){const o=feed();if(o){o.nm=nm.checked;feedPut(o);sync(true)}}});
  setTimeout(()=>sync(),8000);setInterval(()=>sync(),10*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>sync(),1500)});
+ 
+ const fnv=x=>{let h=2166136261;for(let k=0;k<x.length;k++){h^=x.charCodeAt(k);h=Math.imul(h,16777619)>>>0}return h%2000000000};
+ function remAt(e){if(!e.r||e.r==='0')return null;const a=new Date(e.d+'T'+(e.tm||'08:00')+':00');if(isNaN(a))return null;let w;if(e.r==='d1'){w=new Date(a);w.setDate(w.getDate()-1);w.setHours(18,0,0,0)}else w=new Date(a.getTime()-(+e.r||15)*60000);return w>new Date()?w:null}
+ function LNp(){try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.LocalNotifications}catch(e){return null}}
+ function owner(){try{return localStorage.getItem('oxivo-owner')||''}catch(e){return''}}
+ async function pushSubOf(){try{if(!('serviceWorker' in navigator)||!('PushManager' in window))return null;const g=await navigator.serviceWorker.getRegistration();return g?await g.pushManager.getSubscription():null}catch(e){return null}}
+ async function remPlan(e){const w=remAt(e);if(!w)return;const t='Rendez-vous : '+e.t,b=window.ueWhen(e);const L=LNp();
+  if(L){try{const pr=await L.requestPermissions();if(pr&&pr.display&&pr.display!=='granted')return;await L.schedule({notifications:[{id:fnv('cal'+e.id),title:t,body:b,schedule:{at:w.toISOString(),allowWhileIdle:true},extra:{rem:1,o:owner()}}]})}catch(x){}return}
+  const sub=await pushSubOf();if(sub&&window.oxDB)Promise.resolve(window.oxDB('push_plan',{endpoint:sub.endpoint,tag:'cal-'+e.id,at:w.toISOString(),title:t.slice(0,80),body:b.slice(0,200),url:'/'})).catch(()=>{})}
+ async function remCancel(e){const L=LNp();if(L){try{await L.cancel({notifications:[{id:fnv('cal'+e.id)}]})}catch(x){}return}const sub=await pushSubOf();if(sub&&window.oxDB)Promise.resolve(window.oxDB('push_plan',{endpoint:sub.endpoint,tag:'cal-'+e.id,at:null,title:'',body:null,url:null})).catch(()=>{})}
  window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div');o.id='uecal';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Calendrier');document.body.appendChild(o)}
-  if(typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d))SEL=d;else SEL=today();const s=new Date(SEL+'T12:00');M=new Date(s.getFullYear(),s.getMonth(),1);
-  o.innerHTML=`<div class="ucbox"><div class="uctop"><b>Calendrier</b><button type="button" class="ucx0" data-ucclose aria-label="Fermer"><i class="ic ic-close"></i></button></div><div class="ucbody"></div></div>`;o.hidden=false;H.classList.add('ucon');view();
-  loadExt().then(()=>{if(!o.hidden)view()});setTimeout(()=>{const b=o.querySelector('.ucx0');if(b)b.focus()},30)};
+  MORE=0;if(typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d))SEL=d;else SEL=today();const s=new Date(SEL+'T12:00');M=new Date(s.getFullYear(),s.getMonth(),1);
+  let dl='';try{dl=new Date().toLocaleDateString(LG(),{weekday:'long',day:'numeric',month:'long'})}catch(x){}
+  o.innerHTML=`<div class="ucbox"><div class="uctop"><span class="ucti"><b>Calendrier</b><small>${esc(dl)}</small></span><button type="button" class="ucx0" data-ucclose aria-label="Fermer"><i class="ic ic-close"></i></button></div><div class="ucbody"></div><button type="button" class="ucfab" data-ucnew aria-label="Nouveau rendez-vous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>`;o.hidden=false;H.classList.add('ucon');view();
+  loadExt(true).then(()=>{if(!o.hidden)view()});setTimeout(()=>{const b=o.querySelector('.ucbox');if(b){b.tabIndex=-1;b.focus({preventScroll:true})}},30)};
  function close(){const o=$('uecal');if(o)o.hidden=true;H.classList.remove('ucon');const f=$('ucform');if(f)f.remove();try{if(window.ueRender&&document.querySelector('#st2 .ueband'))window.ueRender()}catch(e){}}
  window.ueCalClose=close;
- function form(t,min){const f0=$('ucform');if(f0)f0.remove();const f=document.createElement('div');f.id='ucform';f.setAttribute('role','dialog');f.setAttribute('aria-modal','true');f.setAttribute('aria-label','Ajouter un rendez-vous');
-  f.innerHTML=`<div class="ucfbox"><b class="ucft">Ajouter un rendez-vous</b><label>Titre<input id="ucf-t" maxlength="80" autocomplete="off" value="${esc(t)}"></label><div class="ucf2"><label>Date<input id="ucf-d" type="date" value="${SEL}"></label><label>Temps<input id="ucf-h" type="time" value="18:00"></label></div>
-   <label>Durée<select id="ucf-m">${[15,30,45,60,90,120].map(x=>`<option value="${x}"${x===+min?' selected':''}>${x} min</option>`).join('')}</select></label>
-   <label class="ucfc"><input id="ucf-x" type="checkbox" checked> Ajouter aussi au calendrier du téléphone</label><div class="ucfb"><button type="button" class="ucfok" data-ucsave>Enregistrer</button><button type="button" class="ucfno" data-ucfx>Annuler</button></div></div>`;
-  document.body.appendChild(f);setTimeout(()=>{const i=$('ucf-t');if(i){i.focus();if(!t)i.select()}},30)}
+ function form(t,min,cls,ev){const f0=$('ucform');if(f0)f0.remove();const f=document.createElement('div');f.id='ucform';f.setAttribute('role','dialog');f.setAttribute('aria-modal','true');f.setAttribute('aria-label',ev?'Modifier le rendez-vous':'Ajouter un rendez-vous');
+  const fd=feed(),d0=ev?ev.d:SEL,h0=ev?(ev.tm||''):'18:00',m0=ev?(+ev.min||30):+min,r0=ev?String(ev.r||'15'):'15';
+  f.innerHTML=`<div class="ucfbox"${ev?` data-ucid="${esc(ev.id)}"`:''}><b class="ucft">${ev?'Modifier le rendez-vous':'Ajouter un rendez-vous'}</b><label>Titre<input id="ucf-t" maxlength="80" autocomplete="off" value="${esc(ev?ev.t:t)}"></label><div class="ucf2"><label>Date<input id="ucf-d" type="date" value="${d0}"></label><label>Temps<input id="ucf-h" type="time" value="${h0}"></label></div>
+   <label>Durée<select id="ucf-m">${[15,30,45,60,90,120].map(x=>`<option value="${x}"${x===m0?' selected':''}>${x} min</option>`).join('')}</select></label>
+   ${cls?`<label>Classe<select id="ucf-k"><option value="">Choisir la classe …</option></select></label><p class="ucnote">Le rendez-vous apparaît dans le calendrier de tous les élèves de la classe.</p>`:`<label>Rappel<select id="ucf-r">${[['15','15 min avant'],['60','1 h avant'],['d1','La veille à 18 h'],['0','Aucun']].map(o=>`<option value="${o[0]}"${o[0]===r0?' selected':''}>${o[1]}</option>`).join('')}</select></label>${fd?'<p class="ucfn">Apparaît automatiquement dans le calendrier du téléphone connecté.</p><input id="ucf-x" type="checkbox" hidden>':`<label class="ucfc"><input id="ucf-x" type="checkbox"${ev?'':' checked'}> Ajouter aussi au calendrier du téléphone</label>`}`}<div class="ucfb"><button type="button" class="ucfok" data-ucsave>Enregistrer</button><button type="button" class="ucfno" data-ucfx>Annuler</button></div>${ev?`<button type="button" class="ucfdel" data-ucdel="${esc(ev.id)}">Supprimer le rendez-vous</button>`:''}</div>`;
+  document.body.appendChild(f);if(cls){const A=window.oxAcc&&window.oxAcc();if(A&&window.oxDB)Promise.resolve(window.oxDB('list_classes',{p:A.c})).then(L=>{const k=$('ucf-k');if(!k)return;(Array.isArray(L)?L:[]).forEach((x,i)=>{const o=document.createElement('option');o.value=x.name;o.textContent=x.name;if(i===0)o.selected=true;k.appendChild(o)})}).catch(()=>{})}f.dataset.cls=cls?'1':'';setTimeout(()=>{const i=$('ucf-t');if(i){i.focus();if(!t&&!ev)i.select()}},30)}
  document.addEventListener('click',e=>{const T=e.target;if(!T.closest)return;
   if(T.closest('#uecal [data-ucclose]')){close();return}
   const md=T.closest('#uecal [data-ucm]');if(md){M=new Date(M.getFullYear(),M.getMonth()+(+md.dataset.ucm),1);view();return}
   const dy=T.closest('#uecal [data-ucday]');if(dy){SEL=dy.dataset.ucday;const s=new Date(SEL+'T12:00');M=new Date(s.getFullYear(),s.getMonth(),1);view();return}
-  const q=T.closest('#uecal [data-ucq]');if(q){form(q.dataset.ucq,q.dataset.ucmin);return}
+  const q=T.closest('#uecal [data-ucq]');if(q){form(q.dataset.ucq,q.dataset.ucmin,q.dataset.uccls==='1');return}
   const x=T.closest('#uecal [data-ucics]');if(x){const ev=all().find(e=>String(e.id)===x.dataset.ucics);if(ev)exp([ev],'Oxivo_Rendez-vous.ics');return}
-  const dl=T.closest('#uecal [data-ucdel]');if(dl){ownPut(own().filter(e=>e.id!==dl.dataset.ucdel));view();sync();return}
+  const ed=T.closest('#uecal [data-ucedit]');if(ed){const ev=own().find(x=>x.id===ed.dataset.ucedit);if(ev)form('',ev.min,false,ev);return}
+  if(T.closest('#uecal [data-ucnew]')){form('',30);return}
+  if(T.closest('#uecal [data-ucmore]')){MORE=1;view();return}
+  const arm=b=>{if(b.classList.contains('ucarm'))return true;b.classList.add('ucarm');const t0=b.innerHTML;b.textContent='Touchez encore pour supprimer';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ucarm');b.innerHTML=t0},4000);return false};
+  const dl=T.closest('#ucform [data-ucdel]');if(dl){if(!arm(dl))return;const ev=own().find(e=>e.id===dl.dataset.ucdel);if(ev)remCancel(ev);ownPut(own().filter(e=>e.id!==dl.dataset.ucdel));$('ucform').remove();view();sync();toast('Rendez-vous supprimé.');return}
+  const dc=T.closest('#uecal [data-ucdelc]');if(dc){if(!arm(dc))return;const A=window.oxAcc&&window.oxAcc();if(A&&window.oxDB)Promise.resolve(window.oxDB('cal_class_del',{p:A.c,id:dc.dataset.ucdelc})).then(()=>loadExt(true)).then(()=>{view();sync()}).catch(()=>{});return}
   if(T.closest('#uecal [data-ucall]')){const td=today(),E=all().filter(e=>e.d>=td);if(!E.length){toast('Aucun rendez-vous à venir.');return}exp(E,'Oxivo_Calendrier.ics');return}
   if(T.closest('#ucform [data-ucfx]')||T.id==='ucform'){const f=$('ucform');if(f)f.remove();return}
-  if(T.closest('#ucform [data-ucsave]')){const t=($('ucf-t').value||'').trim(),d=$('ucf-d').value,h=$('ucf-h').value,m=+$('ucf-m').value||30;if(!t||!/^\d{4}-\d\d-\d\d$/.test(d)){$('ucf-t').focus();return}
-   const ev={id:'o'+Date.now().toString(36),t,d,tm:h||'',min:m,s:''};const L=own();L.push(ev);ownPut(L);SEL=d;const s=new Date(d+'T12:00');M=new Date(s.getFullYear(),s.getMonth(),1);const ex=$('ucf-x').checked;$('ucform').remove();view();sync();if(ex)exp([ev],'Oxivo_Rendez-vous.ics');else toast('Rendez-vous enregistré.');return}
+  if(T.closest('#ucform [data-ucsave]')){const f=$('ucform'),t=($('ucf-t').value||'').trim(),d=$('ucf-d').value,h=$('ucf-h').value,m=+$('ucf-m').value||30;if(!t||!/^\d{4}-\d\d-\d\d$/.test(d)){$('ucf-t').focus();return}
+   if(f.dataset.cls){const k=$('ucf-k').value,A=window.oxAcc&&window.oxAcc();if(!k){$('ucf-k').focus();return}if(!A||!window.oxDB)return;Promise.resolve(window.oxDB('cal_class_put',{p:A.c,class_name:k,title:t,d,tm:h||null,min:m})).then(r=>{if(r&&r.id){f.remove();SEL=d;loadExt(true).then(()=>{view();sync()});toast('Rendez-vous de classe enregistré – la classe le voit dans le calendrier.')}else toast('Le rendez-vous de classe n’a pas pu être enregistré.')}).catch(()=>toast('Le rendez-vous de classe n’a pas pu être enregistré.'));return}
+   const id0=(f.querySelector('[data-ucid]')||{dataset:{}}).dataset.ucid,old0=id0&&own().find(x=>x.id===id0);if(old0)remCancel(old0);
+   const rr=$('ucf-r')?$('ucf-r').value:'15',ev={id:id0||'o'+Date.now().toString(36),t,d,tm:h||'',min:m,s:'',r:rr};const L=own().filter(x=>x.id!==id0);L.push(ev);ownPut(L);SEL=d;const s0=new Date(d+'T12:00');M=new Date(s0.getFullYear(),s0.getMonth(),1);const ex=$('ucf-x').checked;f.remove();view();sync();remPlan(ev);if(ex)exp([ev],'Oxivo_Rendez-vous.ics');else toast(id0?'Rendez-vous modifié.':'Rendez-vous enregistré.');return}
   if(T.closest('#uecal [data-ucclose]')||T.closest('#uecal .ucgo[data-st2go]'))setTimeout(close,0)});
+ let SX=null;document.addEventListener('touchstart',e=>{SX=e.target.closest&&e.target.closest('#uecal .ucgrid')&&e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+ document.addEventListener('touchend',e=>{if(!SX||!M)return;const t=e.changedTouches[0],dx=t.clientX-SX[0],dy=t.clientY-SX[1];SX=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){M=new Date(M.getFullYear(),M.getMonth()+(dx<0?1:-1),1);view()}},{passive:true});
  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const f=$('ucform');if(f){f.remove();e.stopPropagation();return}const o=$('uecal');if(o&&!o.hidden){close();e.stopPropagation()}},true);
  addEventListener('hashchange',()=>{const o=$('uecal');if(o&&!o.hidden)close()});
 })();
@@ -10667,6 +10784,11 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
  (function w(n){const t=$('oxtop');if(t){new MutationObserver(top).observe(t,{childList:true});top();return}if(n<200)setTimeout(()=>w(n+1),500)})(0);
  setInterval(top,2000);
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#oxtop [data-uecal]')){e.preventDefault();if(window.ueCal)window.ueCal()}});
+
+ 
+ function storeBadge(){if(H.classList.contains('oxnat')||H.classList.contains('oxtwa'))return;const g=document.querySelector('#oxgate .gbox');if(!g||g.querySelector('.ueasb'))return;const L=/en\.html$/.test(location.pathname)?'en':/fr\.html$/.test(location.pathname)?'fr':'de';
+  const d=document.createElement('div');d.className='ueasb';d.innerHTML=`<a href="https://apps.apple.com/app/id6846186784" target="_blank" rel="noopener" aria-label="Télécharger Oxivo dans l’App Store"><img src="media/appstore-${L}.svg" alt="App Store" width="150" height="50"></a><small>Google Play : bientôt</small>`;g.appendChild(d)}
+ (function w(n){storeBadge();if(n<40)setTimeout(()=>w(n+1),500)})(0);
 })();/*<UEJS*/</script><div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:9px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Installer</button>
