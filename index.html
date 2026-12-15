@@ -3344,7 +3344,19 @@ html[data-theme=dark] #aboov .ab2up{background:#232323;border:1px solid #333}
 #aboov .ab2how li{display:flex;flex-direction:column;gap:3px;padding:10px 11px;border-radius:12px;background:color-mix(in srgb,currentColor 6%,transparent)}
 #aboov .ab2how li i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--ink,#141414);color:var(--bg,#fff);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:2px}
 #aboov .ab2how li b{font-size:13.5px;line-height:1.25}
-#aboov .ab2how li small{font-size:12px;line-height:1.3;color:var(--sub,#6b6a66)}/*<AB2*//*TH>*/::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:ease}
+#aboov .ab2how li small{font-size:12px;line-height:1.3;color:var(--sub,#6b6a66)}
+
+#st2 .ab2why{margin:0 0 12px;padding:12px 6px 12px 12px;border-radius:16px;border:1px solid #e0ded9;background:#f3f2ef;color:#3a3a38;font-size:14px;line-height:1.3;text-align:left}
+#st2 .ab2wh{display:flex;align-items:flex-start;gap:10px}#st2 .ab2wh .ab2ht{flex:1;display:flex;flex-direction:column;gap:2px}#st2 .ab2wh small{opacity:.8}
+#st2 .ab2wc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 6px 0 0}
+#st2 .ab2wo{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #cfccc5;background:#fff;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#st2 .ab2wo[aria-pressed=true]{background:#141414;border-color:#141414;color:#fff}
+#st2 .ab2wm{display:flex;gap:8px;align-items:flex-end;margin:10px 6px 0 0}#st2 .ab2wm[hidden]{display:none}
+#st2 .ab2wm textarea{flex:1;min-height:40px;resize:vertical;padding:8px 10px;border-radius:12px;border:1px solid #cfccc5;background:#fff;color:inherit;font:inherit;font-size:14px}
+html[data-theme=dark] #st2 .ab2why{background:#161616;border-color:#2e2e2e;color:#e8e8e8}
+html[data-theme=dark] #st2 .ab2wo,html[data-theme=dark] #st2 .ab2wm textarea{background:#222;border-color:#3a3a3a}
+html[data-theme=dark] #st2 .ab2wo[aria-pressed=true]{background:#fff;border-color:#fff;color:#141414}
+html[data-theme=dark] #st2 .ab2why .ab2hb{background:#fff;color:#141414}/*<AB2*//*TH>*/::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:ease}
 html.thfade,html.thfade body,html.thfade body *{transition:background-color .25s ease,color .25s ease,border-color .25s ease,fill .25s ease!important}
 
 
@@ -11079,12 +11091,33 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*AB2JS>*/(function(){
   const html=`<div class="ab2hint k-${d.k}" role="status"><span class="ab2hi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC}</svg></span><span class="ab2ht"><b>${esc(d.t)}</b><small>${esc(d.s)}</small></span><button type="button" class="ab2hb" ${d.k==='bad'?'data-ab2port':'data-myabo'}>${esc(d.b)}</button>${d.x?`<button type="button" class="ab2hx" data-ab2x="${esc(d.id)}" aria-label="Hinweis ausblenden">×</button>`:''}</div>`;
   if(h){if(h.outerHTML===html)return;h.remove()}
   el.insertAdjacentHTML('afterbegin',html)}
- function hintSync(){if(!isAbo()){hint();return}abGet().then(hint)}
+ function hintSync(){if(!isAbo()){hint();why();return}abGet().then(()=>{hint();why()})}
+ 
+ const WK='oxivo-ab2w',WS={id:'',r:'',t:''};
+ const WHY=[['too_expensive','Zu teuer'],['missing_features','Mir fehlt eine Funktion'],['unused','Nutze es zu selten'],['switched_service','Anderes Programm'],['too_complex','Zu kompliziert'],['other','Anderer Grund']];
+ function whyDone(id){try{const x=JSON.parse(localStorage.getItem(WK)||'null');return !!(x&&x.id===id)}catch(e){return false}}
+ function why(){const el=$('st2');if(!el)return;const w=el.querySelector('.ab2why');
+  const r=isAbo()&&MEM&&MEM.c===(acc()||{}).c?MEM.r:null,id=r&&r.canceled_at?String(r.canceled_at):'';
+  if(!r||!r.ask_why||!id||whyDone(id)){if(w&&!w.dataset.sent)w.remove();return}
+  if(w)return;
+  if(WS.id!==id){WS.id=id;WS.r='';WS.t=''}
+  const html=`<div class="ab2why" data-id="${esc(id)}" role="group" aria-label="Warum kündigst du?"><div class="ab2wh"><span class="ab2ht"><b>Schade, dass du gehst</b><small>Was war der Hauptgrund? Deine Antwort hilft uns, Oxivo besser zu machen.</small></span><button type="button" class="ab2hx" data-ab2wx aria-label="Frage ausblenden">×</button></div><div class="ab2wc">${WHY.map(w=>`<button type="button" class="ab2wo" data-ab2why="${w[0]}" aria-pressed="${WS.r===w[0]}">${w[1]}</button>`).join('')}</div><div class="ab2wm"${WS.r?'':' hidden'}><textarea maxlength="500" rows="2" placeholder="Möchtest du noch etwas sagen? (freiwillig)" aria-label="Kommentar (freiwillig)">${esc(WS.t)}</textarea><button type="button" class="ab2hb" data-ab2ws>Senden</button></div></div>`;
+  const h=el.querySelector('.ab2hint');if(h)h.insertAdjacentHTML('afterend',html);else el.insertAdjacentHTML('afterbegin',html)}
+ function whySend(b){const box=b.closest('.ab2why'),A=acc();if(!box||!A||!window.oxDB)return;const o=box.querySelector('[data-ab2why][aria-pressed="true"]');if(!o)return;
+  const id=box.dataset.id,t=box.querySelector('textarea');b.disabled=true;
+  window.oxDB('abo_cancel_why',{p:A.c,reason:o.dataset.ab2why,comment:t&&t.value.trim()||null}).then(()=>{
+   try{localStorage.setItem(WK,JSON.stringify({id}))}catch(e){}if(MEM&&MEM.r)MEM.r.ask_why=false;
+   box.dataset.sent='1';box.innerHTML='<div class="ab2wh"><span class="ab2ht"><b>Danke für deine Antwort!</b><small>Deine Daten bleiben erhalten. Du kannst Pro jederzeit wieder aktivieren.</small></span></div>';
+   setTimeout(()=>box.remove(),6e3)}).catch(()=>{b.disabled=false;if(typeof oxToast==='function')oxToast('Senden hat nicht geklappt. Bitte nochmals versuchen.')})}
  function portal(btn){const A=acc();if(!A||!window.oxAboFn)return;if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent='Öffne Stripe …'}
   window.oxAboFn('portal',{code:A.c,lang:typeof oxLang==='function'?oxLang():L()}).then(r=>{location.href=r.url}).catch(e=>{if(btn){btn.disabled=false;btn.textContent=btn.dataset.t||''}if(typeof oxToast==='function')oxToast(String(e.message||e))})}
+ document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('.ab2why textarea'))WS.t=e.target.value});
  document.addEventListener('click',e=>{
   const x=e.target.closest('[data-ab2x]');if(x){try{localStorage.setItem(XK,JSON.stringify({id:x.dataset.ab2x,u:Date.now()+864e5}))}catch(z){}const h=x.closest('.ab2hint');if(h)h.remove();return}
-  const p=e.target.closest('[data-ab2port]');if(p){e.preventDefault();portal(p)}});
+  const p=e.target.closest('[data-ab2port]');if(p){e.preventDefault();portal(p);return}
+  const wo=e.target.closest('[data-ab2why]');if(wo){const box=wo.closest('.ab2why');box.querySelectorAll('[data-ab2why]').forEach(b=>b.setAttribute('aria-pressed',b===wo?'true':'false'));WS.r=wo.dataset.ab2why;const m=box.querySelector('.ab2wm');if(m.hidden){m.hidden=false}return}
+  const ws=e.target.closest('[data-ab2ws]');if(ws){whySend(ws);return}
+  const wx=e.target.closest('[data-ab2wx]');if(wx){const box=wx.closest('.ab2why');try{localStorage.setItem(WK,JSON.stringify({id:box.dataset.id}))}catch(z){}box.remove()}});
  
  const FAQ=[['Wird automatisch abgebucht?','Ja. Nach der Gratiszeit und bei jeder Verlängerung wird vom hinterlegten Zahlungsmittel abgebucht, du musst nichts tun. 7 Tage vor Ende der Gratiszeit kommt eine Erinnerung per E-Mail. Klappt eine Zahlung nicht, siehst du hier und auf der Übersicht einen Hinweis.'],
   ['Wie kündige ich?','Mit «Abo verwalten oder kündigen». Die Kündigung gilt auf Ende der bezahlten Zeit, bis dahin bleibt Pro aktiv. Kündigst du während der Gratiszeit, wird nichts belastet.'],
@@ -11104,12 +11137,12 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*AB2JS>*/(function(){
   const S=[['Plan wählen','Monat, Jahr oder einmal zahlen'],['Sicher bezahlen','bei Stripe'],['Sofort loslegen','automatisch angemeldet'],['Überall nutzen','mit deinem Code auf allen Geräten']];
   ul.insertAdjacentHTML('afterend',`<div class="ab2how"><p class="aboin">So funktioniert’s</p><ol>${S.map((s,i)=>`<li><i>${i+1}</i><b>${s[0]}</b><small>${s[1]}</small></li>`).join('')}</ol></div>`)}
  
- function scan(){const o=$('aboov');if(o){if(o.querySelector('.abo2'))myAbo(o);else proForm(o)}cardRow();hint()}
+ function scan(){const o=$('aboov');if(o){if(o.querySelector('.abo2'))myAbo(o);else proForm(o)}cardRow();hint();why()}
  const mo=new MutationObserver(ms=>{for(const m of ms){for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.id==='aboov'||n.id==='st2'||n.id==='mdacc'||n.classList&&(n.classList.contains('mdacc')||n.classList.contains('ueband'))||n.querySelector&&n.querySelector('#aboov,.mdacc,.ueband')){scan();return}}}});
  function boot(){if(!document.body){setTimeout(boot,200);return}mo.observe(document.body,{childList:true,subtree:true});cardSync();hintSync()}
  boot();
- setInterval(()=>{if(isAbo())abGet().then(()=>{cardRow();hint()});else{cardRow();hint()}},6e4);
- addEventListener('focus',()=>{if(isAbo())abGet().then(()=>{cardRow();hint()})});
+ setInterval(()=>{if(isAbo())abGet().then(()=>{cardRow();hint();why()});else{cardRow();hint();why()}},6e4);
+ addEventListener('focus',()=>{if(isAbo())abGet().then(()=>{cardRow();hint();why()})});
 })();/*<AB2JS*/</script><script>/*THJS>*/(function(){
  const R=document.documentElement,K='oxivo-th';
  let mq=null;try{mq=matchMedia('(prefers-color-scheme: dark)')}catch(e){}
