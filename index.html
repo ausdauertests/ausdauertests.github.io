@@ -7348,9 +7348,9 @@ function spOpen(first){const dr=$('mdrawer');if(dr&&!dr.hidden){const x=dr.query
  <div class="grid"><label>Vorname<input id="sp-vn" autocomplete="off" value="${esc(vn)}"></label><label>Nachname<input id="sp-nn" autocomplete="off" value="${esc(nn)}"></label></div>
  <label>Klasse<input id="sp-kl" autocomplete="off" value="${esc(P.kl||(A&&window.oxBase==='stud'?A.l:'')||'')}"></label>
  ${!first&&spGet()&&(document.documentElement.dataset.role||'')==='stud'?`<button type="button" class="sprn" data-rnopen><span><small>Name in Rangliste und Battles</small><b>${esc(spDisp())}</b></span><em>Ändern ›</em></button>`:''}
- <label>Geburtsdatum <span class="sub">(freiwillig, bleibt auf diesem Gerät)</span>${oxBdHTML('sp-bd',P.bd||'',{minAge:5})}</label>
+ <label>Geburtsdatum${oxBdHTML('sp-bd',P.bd||'',{minAge:5})}</label>
  <label>Titel der Abzeichen<select id="sp-bsx"><option value=""${!P.bsx?' selected':''}>neutral (z. B. Kartenkönig/in)</option><option value="w"${P.bsx==='w'?' selected':''}>weiblich (Kartenkönigin)</option><option value="m"${P.bsx==='m'?' selected':''}>männlich (Kartenkönig)</option></select></label>
- <label>Schul-E-Mail <span class="sub">(für Erinnerungen)</span><input id="sp-ml" type="email" autocomplete="email" inputmode="email" placeholder="vorname.nachname@schule.ch" value="${esc(P.mail||'')}"></label>
+ <label>Schul-E-Mail<input id="sp-ml" type="email" autocomplete="email" inputmode="email" placeholder="vorname.nachname@schule.ch" value="${esc(P.mail||'')}"></label>
  ${spPinNeed()?`<label>PIN <span class="sub">(4 Ziffern, schützt dein Profil)</span><input id="sp-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" placeholder="••••"></label><p class="spnp" id="sp-pinh">${P.pinok?'Neuer Name: gib deine PIN ein.':'Neu hier: wähle eine PIN und merk sie dir. Schon eingerichtet (z. B. am anderen Gerät): schreib deinen Namen genau gleich wie beim ersten Mal und gib deine PIN ein.'}</p><p class="spnp sub">Fremdes oder gemeinsames Gerät? Schalte im Menü «Gemeinsames Gerät» ein. Dann wirst du nach 30 Minuten ohne Aktivität abgemeldet.</p>`:''}
  <p class="fb" id="sp-fb" aria-live="polite"></p>
  <div class="btns"><button class="main" data-spsave>Speichern</button>${first?'<button data-spx>Später</button>':''}</div>${first?'':`<h4 class="axbh">Abzeichen</h4>${bdHTML()}`}</div>`;
