@@ -3143,7 +3143,58 @@ html.gv2 #oxgate#oxgate .gv2c #oxgo{background:#f2f2f2!important;color:#141414!i
 html.gv2 #oxgate .gv2opt{margin:12px 0 0;text-align:left}
 html.gv2 #oxgate .gv2opt>summary{cursor:pointer;font-size:14px;font-weight:700;color:#b3243f;min-height:40px!important;display:flex;align-items:center}
 @media (prefers-color-scheme:dark){html.gv2 #oxgate .gv2opt>summary{color:#f5a3b4}}/*<GV2*/#aboov .iaplk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 0;font-size:12.5px;color:var(--sub)}#aboov .iaplk button{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;width:auto;min-height:0}#aboov .iaplk a{color:inherit}
-/*UE>*/html.ueon #st2 .ueband{padding:22px 16px 16px;margin:4px 0 12px;border-radius:26px;text-align:center}
+/*LT>*/#lv .lvph.ltph{display:block;position:relative;padding:14px 14px 14px;margin:0 0 12px;border-radius:18px;background:var(--card);border:1px solid var(--line);border-left:5px solid #1f9d55;color:var(--ink)}
+#lv .lvph.ltph.lvcd{border-left-color:#3a7bd5}
+#lv .ltph .ltflow{margin:0 0 12px}
+#lv .ltph .ltrow{display:flex;align-items:flex-start;gap:14px}
+#lv .ltph .lvpht{flex:1 1 auto;min-width:0;cursor:default}
+#lv .ltph .lvpht small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1f9d55}
+#lv .ltph.lvcd .lvpht small{color:#3a7bd5}
+#lv .ltph .lvpht p{margin:4px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink);white-space:normal;overflow:visible}
+#lv .ltph .ltclk{flex:none;display:flex;flex-direction:column;align-items:flex-end;min-width:84px}
+#lv .ltph .ltclk b{font-size:30px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#lv .ltph .ltclk span{font-size:12px;color:var(--sub);margin-top:4px}
+#lv .ltph.ltrun .ltclk b{font-size:40px;color:#1f9d55}#lv .ltph.ltrun.lvcd .ltclk b{color:#3a7bd5}
+#lv .ltph.ltdone .ltclk b{color:#1f9d55}
+#lv .ltph .lvphp{position:static;display:block;height:8px;margin:12px 0 0;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+#lv .ltph .lvphp span{background:#1f9d55;border-radius:9px}#lv .ltph.lvcd .lvphp span{background:#3a7bd5}
+#lv .ltph .ltmark{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,#3a7bd5 14%,var(--card));font-size:13.5px;font-weight:700}
+#lv .ltph .ltmark[hidden]{display:none}
+#lv .ltph .lvphb{display:flex;width:100%!important;justify-content:center;margin:12px 0 0;min-height:48px;font-size:15px;border-radius:13px;background:var(--t,#141414);color:var(--on-t,#fff)}
+#lv .ltph .lvphb.run{background:#1f9d55;color:#fff}#lv .ltph.lvcd .lvphb.run{background:#3a7bd5}
+#lv .ltph .lvphb.done{background:color-mix(in srgb,#1f9d55 16%,var(--card));color:var(--ink)}
+#lv .ltph .lvphgo{display:flex;width:100%;margin:10px 0 0;min-height:50px;justify-content:center}
+#lv .ltph .lvrec{margin:12px 0 0}
+#lv .ltph .lvrec label{color:var(--sub)}
+@media(max-width:560px){#lv .ltph .ltclk{min-width:70px}#lv .ltph .ltclk b{font-size:26px}#lv .ltph.ltrun .ltclk b{font-size:34px}}
+.ltflow{display:flex;align-items:center;gap:6px;margin:0;padding:0;list-style:none;font-size:12.5px;font-weight:700;color:var(--sub)}
+.ltflow li{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0}
+.ltflow li+li::before{content:"";flex:0 0 14px;height:2px;border-radius:2px;background:var(--line);margin-right:2px}
+.ltflow li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ltflow i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);font-style:normal;font-size:11.5px}
+.ltflow li.on{color:var(--ink)}.ltflow li.on i{background:var(--t,#141414);border-color:var(--t,#141414);color:var(--on-t,#fff)}
+.ltflow li.done{color:var(--ink)}.ltflow li.done i{background:#1f9d55;border-color:#1f9d55;color:#fff}
+#lv .lvclock .ltflow.ltmini{margin:0 0 10px;font-size:11.5px}#lv .lvclock .ltmini i{width:19px;height:19px;font-size:10.5px}
+
+.lteval{margin:12px 0 4px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:left}
+.lteval.lt-ok{border-color:color-mix(in srgb,#1f9d55 45%,var(--line))}.lteval.lt-warn{border-color:color-mix(in srgb,#d08a00 55%,var(--line))}.lteval.lt-bad{border-color:color-mix(in srgb,#c8382b 55%,var(--line))}
+.lteval .lteh{display:flex;align-items:center;gap:12px}
+.lteval .lteh>i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-style:normal;font-weight:900;font-size:17px;color:#fff}
+.lteval.lt-ok .lteh>i{background:#1f9d55}.lteval.lt-warn .lteh>i{background:#d08a00}.lteval.lt-bad .lteh>i{background:#c8382b}
+.lteval .lteh small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.lteval .lteh b{display:block;font-size:16px;line-height:1.25}
+.lteval ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.lteval li{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.4}
+.lteval li>i{flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:50%;font-style:normal;font-size:11px;font-weight:900;color:#fff}
+.lteval li.lt-ok>i{background:#1f9d55}.lteval li.lt-warn>i{background:#d08a00}.lteval li.lt-bad>i{background:#c8382b}
+.lteval .ltnext,.lteval .ltedu{margin:12px 0 0;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.45;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.lteval .ltedu{background:color-mix(in srgb,#3a7bd5 12%,transparent)}
+.ltflow[hidden]{display:none!important}
+.ltbdg{display:inline-flex;align-items:center;margin-left:auto;flex:none;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;border:1.5px solid}
+.ltbdg.lt-ok{color:#1f9d55;border-color:#1f9d55}.ltbdg.lt-warn{color:#b87700;border-color:#d08a00}.ltbdg.lt-bad{color:#c8382b;border-color:#c8382b}
+#lv .ltsug{display:flex;gap:8px;align-items:center;margin:6px 0 10px;padding:8px 10px;border-radius:10px;font-size:13.5px;background:color-mix(in srgb,#3a7bd5 12%,var(--card));color:var(--ink)}
+#kod .lteval{margin:14px 0}
+.sigbox .sgmeta{display:block;margin-top:3px;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--sub)}/*<LT*//*UE>*/html.ueon #st2 .ueband{padding:22px 16px 16px;margin:4px 0 12px;border-radius:26px;text-align:center}
 #st2 .ueband .uebk{position:absolute;left:0;right:0;pointer-events:none;z-index:0}
 #st2 .ueband .ueekg{display:block;overflow:visible}
 #st2 .ueekg .uebl{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
@@ -4779,7 +4830,8 @@ function axPlaus(m){const S=m.snap||{},F=[],num=v=>{const x=parseFloat(String(v)
  const th=S.th||[],hc=th.map((h,i)=>/hf|puls/i.test(String(h))?i:-1).filter(i=>i>=0);if(hc.length&&Array.isArray(S.tr)){const hv=[];S.tr.forEach(r=>hc.forEach(i=>{const x=num(r[i]);if(x!=null){hv.push(x);if(x<35||x>220)F.push('HF '+x+' in der Tabelle unrealistisch')}}));
   if(m.t==='astrand'&&hv.length>=2){const a=hv[hv.length-2],b=hv[hv.length-1];if(Math.abs(b-a)>5)F.push('Kein Steady State: HF letzte Minuten '+a+' → '+b);if(b<125||b>170)F.push('End-HF '+b+' ausserhalb 125–170 – Ergebnis ungenau')}}
  (Array.isArray(S.grenz)?S.grenz:[]).slice(0,2).forEach(g=>{if(g)F.push(String(g).replace(/<[^>]+>/g,''))});
- return [...new Set(F)].slice(0,4)}
+ try{if(window.ltEval)ltEval(m).filter(f=>f.l!=='ok').forEach(f=>F.unshift(f.t))}catch(e){}
+ return [...new Set(F)].slice(0,5)}
 function axLiveCheck(m){const k=kdByName(m.p),con=k&&k.cons,v=m.v||{},S=m.snap||{},R=m.R||{},rest=R.rhf||v.rhf||(LV&&LV.R&&LV.R.rhf),bp=R.sys||R.bp||v.sys;
  return [{q:'Einwilligung',a:con?(con.how==='sign'?'digital unterschrieben':con.how==='oral'?'mündlich erteilt':'schriftlich')+(con.edu?' · Ausbildungszweck':''):'fehlt – mündlich oder schriftlich einholen',ok:!!con,c:'erfasst'},
   {q:'Ruhewerte',a:rest||bp?[rest?'HF '+rest:'',bp?'BD '+bp:''].filter(Boolean).join(' · '):'fehlen',ok:!!(rest||bp),c:'eingetragen'},
@@ -6882,7 +6934,7 @@ let KOLQ='',KOLN=10;
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='ko-olq'){KOLQ=e.target.value;KOLN=10;koList();const i=$('ko-olq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-kolmore]')){KOLN=1e9;koList()}});
 function koList(){const b=$('ko-ol');if(!b)return;const AL=KOL.filter(x=>x.n>0);if(!AL.length){b.innerHTML='';return}const q=KOLQ.trim().toLowerCase(),FL=AL.filter(x=>!q||String(x.student).toLowerCase().includes(q)||caseLbl(x.case_no,x.payload).toLowerCase().includes(q)),SL=FL.slice(0,KOLN);
- b.innerHTML=`<div class="kolh"><h4 class="lvoh">Abgaben (${AL.length}) · antippen zum Ansehen</h4><button class="kocsv" data-kocsv><i class="ic ic-doc"></i>Excel/CSV</button></div>${AL.length>8?`<input id="ko-olq" type="search" autocomplete="off" placeholder="Name oder Test suchen" aria-label="Abgaben durchsuchen" value="${esc(KOLQ)}">`:''}<div class="tgrp lvlist kol">${SL.map(x=>{const c=CASES.find(y=>y.n===x.case_no),pc=x.n?Math.round(x.ok/x.n*100):0;return `<button data-kos="${esc(x.id)}"><span class="kosc ${pc>=80?'g':pc>=50?'m':'b'}">${x.ok}/${x.n}</span><span class="koi"><b>${esc(x.student)}</b><small>${esc(x.class||'')} · ${caseLbl(x.case_no,x.payload)} · ${msDate(String(x.created_at||'').slice(0,10))}${x.payload&&x.payload.note?' · Notiz':''}</small></span></button>`}).join('')}</div>${FL.length>SL.length?`<button class="kolmore" data-kolmore>Alle ${FL.length} anzeigen</button>`:''}${q&&!FL.length?'<p class="read">Keine Abgabe gefunden.</p>':''}`}
+ b.innerHTML=`<div class="kolh"><h4 class="lvoh">Abgaben (${AL.length}) · antippen zum Ansehen</h4><button class="kocsv" data-kocsv><i class="ic ic-doc"></i>Excel/CSV</button></div>${AL.length>8?`<input id="ko-olq" type="search" autocomplete="off" placeholder="Name oder Test suchen" aria-label="Abgaben durchsuchen" value="${esc(KOLQ)}">`:''}<div class="tgrp lvlist kol">${SL.map(x=>{const c=CASES.find(y=>y.n===x.case_no),pc=x.n?Math.round(x.ok/x.n*100):0;return `<button data-kos="${esc(x.id)}"><span class="kosc ${pc>=80?'g':pc>=50?'m':'b'}">${x.ok}/${x.n}</span><span class="koi"><b>${esc(x.student)}</b><small>${esc(x.class||'')} · ${caseLbl(x.case_no,x.payload)} · ${msDate(String(x.created_at||'').slice(0,10))}${x.payload&&x.payload.note?' · Notiz':''}</small></span>${x.payload&&x.payload.kind==='live'&&x.payload.m&&window.ltBadge?ltBadge(x.payload.m):''}</button>`}).join('')}</div>${FL.length>SL.length?`<button class="kolmore" data-kolmore>Alle ${FL.length} anzeigen</button>`:''}${q&&!FL.length?'<p class="read">Keine Abgabe gefunden.</p>':''}`}
 document.addEventListener('click',e=>{if(!e.target.closest('[data-kolvrep]'))return;const ov=$('kod'),x=ov&&KOL.find(y=>String(y.id)===String(ov.dataset.id));if(x&&x.payload&&x.payload.m)try{lvPrint(x.payload.m)}catch(er){}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kodv]');if(!b)return;const t=$('kod-note');if(!t)return;const rest=t.value.replace(/^(Bestanden|Bitte überarbeiten|Passed|Please revise|Réussi|À retravailler)[\s:–-]*/,'');t.value=b.dataset.kodv+(rest?' – '+rest:'');document.querySelectorAll('[data-kodv]').forEach(x=>x.classList.toggle('on',x===b));t.focus()});
 function koDetail(id){const x=KOL.find(y=>String(y.id)===String(id));if(!x)return;const c=CASES.find(y=>y.n===x.case_no),P=x.payload||{},V=P.vals||[];let A=[];try{A=c?answers(c):[]}catch(e){}
@@ -6893,7 +6945,7 @@ function koDetail(id){const x=KOL.find(y=>String(y.id)===String(id));if(!x)retur
  ov.hidden=false;document.documentElement.classList.add('lvon');ov.dataset.id=x.id;
  ov.innerHTML=`<div class="lvbox"><div class="lvtop"><div><small>Abgabe · ${esc(x.class||'')} · ${msDate(String(x.created_at||'').slice(0,10))}</small><b>${esc(x.student)}</b></div><button class="lvx" data-kodx aria-label="Schliessen"><i class="ic ic-close"></i></button></div>
  <div class="prhero"><div><small>${caseLbl(x.case_no,P)}</small><div class="prbig"><b>${x.ok} / ${x.n}</b><span class="lrf">${x.n?Math.round(x.ok/x.n*100):0} %</span></div>${P.edited_at?`<p class="note">Bearbeitet am ${msDate(String(P.edited_at).slice(0,10))}</p>`:''}</div></div>
- ${P.kind==='live'&&P.m?`<div class="btns"><button class="main" data-kolvrep><i class="ic ic-doc"></i>Bericht und Trainingsplan ansehen</button></div>`:''}${koPerson(x.student)}<h4 class="lvoh">${P.kind==='live'?'Checkliste':'Antworten'}</h4>${rows||'<p class="read">Für diese Abgabe sind keine Einzelwerte gespeichert.</p>'}${extra}
+ ${P.kind==='live'&&P.m?`<div class="btns"><button class="main" data-kolvrep><i class="ic ic-doc"></i>Bericht und Trainingsplan ansehen</button></div>`:''}${P.kind==='live'&&P.m&&window.ltEvalHTML?ltEvalHTML(P.m,1):''}${koPerson(x.student)}<h4 class="lvoh">${P.kind==='live'?'Checkliste':'Antworten'}</h4>${rows||'<p class="read">Für diese Abgabe sind keine Einzelwerte gespeichert.</p>'}${extra}
  ${P.plan?`<h4 class="lvoh">Trainingsempfehlung</h4><p class="kopl">${esc(P.plan).replace(/\n/g,'<br>')}</p>`:''}
  ${P.kind==='live'?`<h4 class="lvoh">Rückmeldung</h4><div class="kodv"><button type="button" data-kodv="${KODV()[0]}" class="ok">${KODV()[0]}</button><button type="button" data-kodv="${KODV()[1]}" class="rev">${KODV()[1]}</button></div><p class="note">Ergänze unten bei Bedarf einen Kommentar und tippe «Speichern». Die Lernenden sehen die Rückmeldung im Tab «Auftrag».</p>`:''}<h4 class="lvoh">Bearbeiten</h4><div class="box"><div class="grid"><label>Name<input id="kod-name" autocomplete="off" value="${esc(x.student)}" maxlength="80"></label><label>Punkte (von ${x.n})<input id="kod-ok" type="number" min="0" max="${x.n}" step="1" value="${x.ok}"></label></div><label>Notiz der Lehrperson<textarea id="kod-note" class="klass" style="min-height:70px" placeholder="z. B. Punkt für Rechenweg gegeben">${esc(P.note||'')}</textarea></label>
  <div class="btns"><button class="main" data-kodsave>Speichern</button><button class="kodel" data-koddel><i class="ic ic-close"></i>Abgabe löschen</button><button data-kodpin><i class="ic ic-lock"></i>PIN zurücksetzen</button></div><p class="fb" id="kod-fb" aria-live="polite"></p></div></div>`;ov.scrollTop=0}
@@ -7937,6 +7989,8 @@ function lvCheck(R){const out=[];const hf=lvNum(R.rhf),sy=lvNum(R.sys),di=lvNum(
  if(R.rf.length)out.push(['stop','Red Flag: '+R.rf.map(i=>LVRF[i]).join(', ')+' – nicht testen, zuerst ärztlich abklären.']);
  if(hf>120)out.push(['stop','Ruhe-HF über 120 /min – nicht testen, ärztlich abklären.']);
  if((g&&(sy>180||di>100))||sy>200||di>110)out.push(['stop',`Blutdruck ${R.sys}/${R.dia} mmHg zu hoch – nicht testen, ärztlich abklären.`]);
+ else if(sy>=160||di>=100)out.push(['vor',`Blutdruck ${R.sys}/${R.dia||'–'} mmHg erhöht – nach 5 min Ruhe nochmals messen. Nur testen, wenn sich die Person gut fühlt; bei Schwindel, Brustdruck oder starker Atemnot sofort abbrechen.`]);
+ if(hf>100&&hf<=120)out.push(['vor',`Ruhe-HF ${R.rhf} /min erhöht – nach 5 min Ruhe nochmals messen (Nervosität, Kaffee, Infekt?). Bleibt sie über 100, lieber an einem anderen Tag testen.`]);
  const S=SIT[R.med];if(S&&R.med!=='none'){const d=S.d&&S.d[LV.k];if(d===3)out.push(['stop',(S.w&&S.w[LV.k])||S.l]);else if(d===2)out.push(['alt',(S.w&&S.w[LV.k])||S.l]);else if(d===1)out.push(['vor',(S.w&&S.w[LV.k])||S.l])}
  return out}
 /* ---- Schritt 3: Durchführung ---- */
@@ -7955,8 +8009,8 @@ const LVPH={astrand:[[180,'2–3 min ohne Last einfahren, Kadenz 50 U/min üben.
  laktat:[[300,'3–5 min locker auf Startniveau einlaufen bzw. einfahren.'],[600,'Laktat nach 1 und 3 min (optional), danach 10 min locker auslaufen bzw. ausfahren. Kreislauf beobachten.']],
  ukk:[[420,'5–10 min locker gehen, Puls ruhig ansteigen lassen.'],[300,'5 min locker weitergehen. Danach Befinden erfragen.']],
  gehtest:[[600,'Kein Aufwärmen: mindestens 10 min ruhig sitzen, dann starten.','Ruhephase'],[180,'Sofort hinsetzen lassen. HF, SpO₂ und Borg erfassen. Bei Beschwerden beobachten, bis sich die Werte normalisieren.','Erholung']]};
-function lvPh(i){const d=(LVPH[LV.id]||[])[i];if(!d)return '';const key=LV.id+i,on=LV.ph&&LV.ph.k===key,lb=d[2]||(i?'Cool-down':'Warm-up');
- return `<div class="lvph${i?' lvcd':''}" id="lvph${i}"><div class="lvpht"><small><span class="lvphpre">${i?'Nach dem Test':'Vor dem Start'} · </span>${lb}</small><p>${d[1]}</p></div><button type="button" class="lvphb" data-lvph="${i}">${on?'':'<i class="ic ic-timer"></i>'+lb+' '+durMS(d[0])+' starten'}</button><div class="lvphp" id="lvphp${i}" hidden><span></span></div>${i&&LV.id!=='gehtest'?`<div class="lvrec"><label>HF nach 1 min<input id="lv-rh1" type="number" inputmode="numeric" value="${lvE(LV.rh1||'')}"></label><label>HF nach 3 min<input id="lv-rh3" type="number" inputmode="numeric" value="${lvE(LV.rh3||'')}"></label></div>`:''}${i?'':`<button type="button" class="main lvphgo" data-lvphgo hidden><i class="ic ic-play"></i>Test jetzt starten</button>`}</div>`}
+function lvPh(i){const d=(LVPH[LV.id]||[])[i];if(!d)return '';const key=LV.id+i,on=LV.ph&&LV.ph.k===key,lb=d[2]||(i?'Cool-down':'Warm-up'),left=on?Math.max(0,(LV.ph.end-Date.now())/1000):d[0];
+ return `<div class="lvph ltph${i?' lvcd':''}${on?' ltrun':''}" id="lvph${i}" data-len="${d[0]}">${window.ltFlow?ltFlow(i?2:0):''}<div class="ltrow"><div class="lvpht"><small><span class="lvphpre">${i?'Nach dem Test':'Vor dem Start'} · </span>${lb}</small><p>${d[1]}</p></div><div class="ltclk"><b>${durMS(left)}</b><span class="ltst">${on?'noch':'Dauer'}</span></div></div><div class="lvphp" id="lvphp${i}"${on?'':' hidden'}><span></span></div><p class="ltmark" hidden></p><button type="button" class="lvphb" data-lvph="${i}">${on?'':'<i class="ic ic-timer"></i>'+lb+' '+durMS(d[0])+' starten'}</button>${i&&LV.id!=='gehtest'?`<div class="lvrec"><label>HF nach 1 min<input id="lv-rh1" type="number" inputmode="numeric" value="${lvE(LV.rh1||'')}"></label><label>HF nach 3 min<input id="lv-rh3" type="number" inputmode="numeric" value="${lvE(LV.rh3||'')}"></label></div>`:''}${i?'':`<button type="button" class="main lvphgo" data-lvphgo hidden><i class="ic ic-play"></i>Test jetzt starten</button>`}</div>`}
 function durMS(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 let LVPT=0;function lvPhTick(){clearInterval(LVPT);LVPT=setInterval(()=>{if(!LV.ph){clearInterval(LVPT);return}const b=document.querySelector(`[data-lvph="${LV.ph.i}"]`);const left=(LV.ph.end-Date.now())/1000;
  const pp=$('lvphp'+LV.ph.i);if(pp){pp.hidden=false;pp.firstChild.style.width=Math.min(100,100-left/LV.ph.len*100)+'%'}
@@ -8090,7 +8144,7 @@ function lvNotes(){const R=LV.R||{},o=[];if(R.rhf)o.push('Ruhe-HF '+R.rhf+' /min
  if(LV.endr&&!LV.abort)o.push('Ende: '+LV.endr);if(LV.rh1||LV.rh3){const e=lvNum(LV.ghf),a=lvNum(LV.rh1),b=lvNum(LV.rh3);o.push('Erholungs-HF'+(LV.rh1?' nach 1 min '+LV.rh1+(Number.isFinite(e)&&Number.isFinite(a)?' (−'+Math.round(e-a)+')':''):'')+(LV.rh3?' nach 3 min '+LV.rh3+(Number.isFinite(e)&&Number.isFinite(b)?' (−'+Math.round(e-b)+')':''):'')+' /min')}if(LV.abort)o.push('Abbruch: '+LV.abort);if(LV.note)o.push(LV.note);return o.join(' · ')}
 function lvP4(){lvApply();const k=LV.k,P=LV.P||{};const c=msCap(k);
  if((!c||!c.snap.big||c.snap.big==='–')&&LV.abort){if(LV.ph)setTimeout(lvPhTick,0);return `<div class="flag stop lvabr"><b>Test abgebrochen</b> ${lvE(LV.abort)}.</div>${LV.note?`<p class="read lvabnote"><b>Notizen:</b> ${lvE(LV.note).replace(/\n/g,'<br>')}</p>`:''}<p class="note">Ohne verwertbare Messwerte wird keine Messung gespeichert. ${LV.abk?'Abbruch und Notizen sind im Kundenprofil vermerkt.':''}</p>${LV.abmed?'<div class="lvsafe"><b>Sicherheit zuerst</b> Person hinsetzen oder hinlegen, Puls und Befinden beobachten, nicht allein lassen. Bei anhaltendem Brustschmerz, starker Atemnot oder Bewusstseinsstörung: Notruf 144.</div>':lvPh(1)}<div class="btns lvnav"><button data-lvgo="2">Zurück zur Durchführung</button><button class="main" data-lvx>Schliessen</button></div>`}
- if(!c||!c.snap.big||c.snap.big==='–')return `<div class="flag stop"><b>Noch kein Ergebnis.</b> Die Messwerte reichen nicht für eine Auswertung – zurück und ergänzen.</div><div class="btns lvnav"><button data-lvgo="2">Zurück zur Durchführung</button></div>`;
+ if(!c||!c.snap.big||c.snap.big==='–')return `<div class="flag stop"><b>Noch kein Ergebnis.</b> Die Messwerte reichen nicht für eine Auswertung – zurück und ergänzen.</div>${window.ltNoRes?ltNoRes():''}<div class="btns lvnav"><button data-lvgo="2">Zurück zur Durchführung</button></div>`;
  if(!LV.m){LV.m={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),c:Date.now(),p:P.p||'Person',d:P.d||msNow(),tl:P.tl||'',n:lvNotes(),live:1,R:LV.R||null,...c};lvStSet(LV.m);try{localStorage.setItem('ms-tl',P.tl||'')}catch(e){}msSave(LV.m,false)}
  else{Object.assign(LV.m,c,{n:lvNotes(),R:LV.R||LV.m.R||null});lvStSet(LV.m);msSave(LV.m,false)}
  const S=LV.m.snap;
@@ -8416,7 +8470,7 @@ function kdByName(n){const k=String(n||'').trim().toLowerCase();return k?kdAll()
 /* ---- Digitale Unterschrift (11.12.) ---- */
 let SGN='';
 function kdSign(name){name=String(name||'').trim();if(name.length<2){try{oxToast('Bitte zuerst den Namen eintragen.','Unterschrift')}catch(e){}return}SGN=name;const b=BR(),o=lkOv('sigov');
- o.innerHTML=`<div class="lvbox sigbox"><div class="lvtop"><div><small class="sgk">Einwilligung Datenbearbeitung</small><b>${esc(name)}</b></div><button class="lvx" data-sigx aria-label="Schliessen"><i class="ic ic-close"></i></button></div>
+ o.innerHTML=`<div class="lvbox sigbox"><div class="lvtop"><div><small class="sgk">Einwilligung Datenbearbeitung</small><b>${esc(name)}</b>${(()=>{const bd=consBd(name),st=eduCtx()?consStu():'';const L=[bd&&typeof oxBdDe==='function'?'geb. '+oxBdDe(bd):'',st?'Durchgeführt von '+st:''].filter(Boolean);return L.length?`<small class="sgmeta">${esc(L.join(' · '))}</small>`:''})()}</div><button class="lvx" data-sigx aria-label="Schliessen"><i class="ic ic-close"></i></button></div>
  ${eduCtx()?`<p class="sgedu">Zu Ausbildungszwecken</p><p class="sgt">Ich willige ausdrücklich ein, dass meine Personen- und Gesundheitsdaten im Rahmen einer Ausbildung für einen Ausdauertest bearbeitet und online sicher gespeichert werden. Das Ergebnis geht zur Bewertung an die Lehrperson – nur mit meinen Initialen.</p>`:`<p class="sgt">Ich willige ausdrücklich ein, dass meine Personen- und Gesundheitsdaten für Ausdauertests, Trainingsplanung und Verlaufskontrolle bearbeitet und online sicher gespeichert werden${b.name?' – verantwortlich: '+esc(b.name):''}.</p>`}
  <details class="sgd"><summary>Details zur Datenbearbeitung</summary><ul><li><b>Daten:</b> Personalien, Kontakt, Körpermasse, Herzfrequenz, Testergebnisse, gesundheitsrelevante Angaben, Trainingspläne.</li><li><b>Speicherung:</b> verschlüsselt, Speicherort Schweiz, Zugriff nur durch die verantwortliche Person.</li><li><b>Vertraulichkeit:</b> keine Weitergabe an Dritte, keine Werbung.</li><li><b>Ihre Rechte:</b> freiwillig, jederzeit widerrufbar; die Daten werden dann gelöscht.</li></ul></details>
  <div class="sgpad"><canvas id="sigc" aria-label="Unterschriftsfeld"></canvas><span class="sgph">Hier unterschreiben</span><span class="sgln"></span><button type="button" class="linkb sgclr" data-sigclr>Löschen</button></div>
@@ -8431,7 +8485,7 @@ function kdSign(name){name=String(name||'').trim();if(name.length<2){try{oxToast
  o._clr=()=>{x.clearRect(0,0,c.width,c.height);drawn=false;pad.classList.remove('on');o.querySelector('[data-sigok]').disabled=true}}
 function kdSignSave(){const c=$('sigc');if(!c)return;const w=Math.min(600,c.width),h=Math.round(c.height*w/c.width),t=document.createElement('canvas');t.width=w;t.height=h;const g=t.getContext('2d');g.drawImage(c,0,0,w,h);
  const sig=t.toDataURL('image/png'),ort=($('sig-ort').value||'').trim().slice(0,40);try{localStorage.setItem('oxivo-sigort',JSON.stringify(ort))}catch(e){}
- const K=kdAll();let k=K.find(x=>String(x.n||'').trim().toLowerCase()===SGN.toLowerCase());if(!k){k={n:SGN,id:Date.now().toString(36)};K.push(k)}k.cons={d:msNow(),how:'sign',sig,ort};if(eduCtx())k.cons.edu=1;k.u=msNow();kdPut(K);try{synSoon()}catch(e){}
+ const K=kdAll();let k=K.find(x=>String(x.n||'').trim().toLowerCase()===SGN.toLowerCase());if(!k){k={n:SGN,id:Date.now().toString(36)};K.push(k)}k.cons={d:msNow(),how:'sign',sig,ort};if(eduCtx()){k.cons.edu=1;const st=consStu();if(st)k.cons.stu=st}if(!k.bd){const bd=consBd(SGN);if(bd)k.bd=bd}k.u=msNow();kdPut(K);try{synSoon()}catch(e){}
  const o=$('sigov');o.hidden=true;o.innerHTML='';if(![...document.querySelectorAll('.lvov')].some(x=>!x.hidden))document.documentElement.classList.remove('lvon');
  const lc=$('lv-cons');if(lc)lc.checked=true;const pc=$('pe-cons');if(pc){pc.checked=true;const h=$('pe-how');if(h)h.hidden=false}
  try{if($('prof')&&!$('prof').hidden&&!$('pe-n'))profOpen(SGN)}catch(e){}try{oxToast('Beim Kunden gespeichert','Unterschrift')}catch(e){}}
@@ -8440,7 +8494,9 @@ document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('[data-sigclr]')){const o=$('sigov');if(o&&o._clr)o._clr();return}
  if(t.closest('[data-sigok]')){kdSignSave();return}
  if(t.closest('[data-sigx]')){const o=$('sigov');if(o){o.hidden=true;o.innerHTML=''}if(![...document.querySelectorAll('.lvov')].some(x=>!x.hidden))document.documentElement.classList.remove('lvon')}});
-function kdConsForm(name){const b=BR(),d=new Date().toLocaleDateString('de-CH');const E=lvE,who=E(b.name||'');const KC=kdByName(name),SG=KC&&KC.cons&&KC.cons.sig?KC.cons:null;const EDU=eduCtx()||!!(SG&&SG.edu);const BD=(()=>{try{const v=(KC&&KC.bd)||(($('lv-p')&&name&&String($('lv-p').value).trim().toLowerCase()===String(name).trim().toLowerCase()&&$('lv-bd'))||{}).value||'';return v&&typeof oxBdDe==='function'?oxBdDe(v):''}catch(e){return ''}})();const STU=(()=>{try{const A=window.oxAcc&&window.oxAcc();if(A&&A.s==='admin')return String(A.l||'').trim();const P=(typeof spGet==='function'&&spGet())||{};return [P.vn,P.nn].filter(Boolean).join(' ').trim()}catch(e){return ''}})();const R=EDU?[['Durchgeführt von',STU?`Lernende / Lernender: ${E(STU)} (im Rahmen der Ausbildung)`:'Lernende / Lernender: ______________________________ (im Rahmen der Ausbildung)'],['Zweck','Ausbildung: Durchführung und Auswertung eines Ausdauertests als Übungsauftrag, inklusive Trainingsempfehlung.'],['Daten','Personalien, Körpermasse, Herzfrequenz, Blutdruck, Testergebnisse, gesundheitsrelevante Angaben.'],['Speicherung','Sicher und verschlüsselt in der App Oxivo, Speicherort Schweiz.'],['Weitergabe','Das Ergebnis geht zur Bewertung an die zuständige Lehrperson – nur mit Initialen, ohne Kontaktangaben. Keine Weitergabe an weitere Dritte, keine Werbung.'],['Ihre Rechte','Die Einwilligung ist freiwillig und jederzeit widerrufbar; Ihre Daten werden dann gelöscht. Sie haben jederzeit Anspruch auf Auskunft und Berichtigung.']]:[['Verantwortlich',who?`${who}${b.line?' · '+E(b.line):''}`:'Trainerin / Trainer: ______________________________'],['Zweck','Durchführung und Auswertung von Ausdauertests, Trainingsplanung und Verlaufskontrolle.'],['Daten','Personalien, Kontaktangaben, Körpermasse, Herzfrequenz, Testergebnisse, gesundheitsrelevante Angaben und Trainingspläne.'],['Speicherung','Sicher und verschlüsselt in der App Oxivo, Speicherort Schweiz. Zugriff ausschliesslich durch die verantwortliche Person.'],['Vertraulichkeit','Keine Weitergabe an Dritte, keine Nutzung für Werbung.'],['Ihre Rechte','Die Einwilligung ist freiwillig und jederzeit widerrufbar; Ihre Daten werden dann gelöscht. Sie haben jederzeit Anspruch auf Auskunft und Berichtigung.']];
+function consStu(){try{const A=window.oxAcc&&window.oxAcc();if(A&&A.s==='admin')return String(A.l||'').trim();const P=(typeof spGet==='function'&&spGet())||{};return [P.vn,P.nn].filter(Boolean).join(' ').trim()}catch(e){return ''}}
+function consBd(name){try{const K=kdByName(name),lp=$('lv-p'),lb=$('lv-bd');const v=(K&&K.bd)||(lp&&lb&&String(lp.value).trim().toLowerCase()===String(name).trim().toLowerCase()?lb.value:'')||'';return v}catch(e){return ''}}
+function kdConsForm(name){const b=BR(),d=new Date().toLocaleDateString('de-CH');const E=lvE,who=E(b.name||'');const KC=kdByName(name),SG=KC&&KC.cons&&KC.cons.sig?KC.cons:null;const EDU=eduCtx()||!!(SG&&SG.edu);const BD=(()=>{const v=consBd(name);return v&&typeof oxBdDe==='function'?oxBdDe(v):''})();const STU=(SG&&SG.stu)||consStu();const R=EDU?[['Durchgeführt von',STU?`Lernende / Lernender: ${E(STU)} (im Rahmen der Ausbildung)`:'Lernende / Lernender: ______________________________ (im Rahmen der Ausbildung)'],['Zweck','Ausbildung: Durchführung und Auswertung eines Ausdauertests als Übungsauftrag, inklusive Trainingsempfehlung.'],['Daten','Personalien, Körpermasse, Herzfrequenz, Blutdruck, Testergebnisse, gesundheitsrelevante Angaben.'],['Speicherung','Sicher und verschlüsselt in der App Oxivo, Speicherort Schweiz.'],['Weitergabe','Das Ergebnis geht zur Bewertung an die zuständige Lehrperson – nur mit Initialen, ohne Kontaktangaben. Keine Weitergabe an weitere Dritte, keine Werbung.'],['Ihre Rechte','Die Einwilligung ist freiwillig und jederzeit widerrufbar; Ihre Daten werden dann gelöscht. Sie haben jederzeit Anspruch auf Auskunft und Berichtigung.']]:[['Verantwortlich',who?`${who}${b.line?' · '+E(b.line):''}`:'Trainerin / Trainer: ______________________________'],['Zweck','Durchführung und Auswertung von Ausdauertests, Trainingsplanung und Verlaufskontrolle.'],['Daten','Personalien, Kontaktangaben, Körpermasse, Herzfrequenz, Testergebnisse, gesundheitsrelevante Angaben und Trainingspläne.'],['Speicherung','Sicher und verschlüsselt in der App Oxivo, Speicherort Schweiz. Zugriff ausschliesslich durch die verantwortliche Person.'],['Vertraulichkeit','Keine Weitergabe an Dritte, keine Nutzung für Werbung.'],['Ihre Rechte','Die Einwilligung ist freiwillig und jederzeit widerrufbar; Ihre Daten werden dann gelöscht. Sie haben jederzeit Anspruch auf Auskunft und Berichtigung.']];
 pvOpen(`<!doctype html><html><head><meta charset="utf-8"><title>Einwilligung</title><style>@page{size:A4;margin:0}body{font-family:Arial,Helvetica,sans-serif;font-size:10pt;line-height:1.45;margin:16mm 18mm;color:#141414}h1{font-size:16pt;margin:0 0 1mm;letter-spacing:-.01em}.sub{color:#555;margin:0 0 6mm;font-size:9.5pt}.per{display:flex;gap:8mm;margin:0 0 6mm}.per>div{flex:1}.per .l{border-bottom:1px solid #141414;height:8mm}table{width:100%;border-collapse:collapse;margin:0 0 6mm}td{padding:2.4mm 0;border-top:.6pt solid #cfcfcf;vertical-align:top;font-size:10pt;line-height:1.45}td:first-child{width:32mm;font-weight:700;padding-right:4mm}tr:last-child td{border-bottom:.6pt solid #cfcfcf}.ck{display:flex;gap:3mm;margin:0 0 3mm;align-items:flex-start}.ck i{flex:none;width:4mm;height:4mm;border:1pt solid #141414;border-radius:.6mm;margin-top:.4mm}.ok{margin:0 0 2mm}.sig{display:flex;gap:10mm;margin-top:12mm}.sig>div{flex:1}.sig .l{border-bottom:1px solid #141414;height:10mm}small{color:#666;font-size:8.5pt}.ft{margin-top:10mm;color:#888;font-size:8pt}${BRCSS}</style></head><body>${brHead(1)}<h1>Einwilligung zur Bearbeitung von Personen- und Gesundheitsdaten</h1><p class="sub">${EDU?'Zu Ausbildungszwecken · ':''}Nach Art. 6 Abs. 7 des Schweizer Datenschutzgesetzes (DSG)</p>
 <div class="per"><div><div class="l">${name?`<b style="display:block;padding-top:2mm">${E(name)}</b>`:''}</div><small>Vorname, Name</small></div><div style="flex:.6"><div class="l">${BD?`<b style="display:block;padding-top:2mm">${E(BD)}</b>`:''}</div><small>Geburtsdatum</small></div></div>
 <table>${R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
@@ -8649,7 +8705,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-live
  if(d.lvnew!=null){const id=LV.id;LV.P=null;LV.R=null;LV.rows=null;LV.keep=0;['aw','pw0','pwd','cv0','lx0','lxd','rest','ghf','cr1','fa1','note','umin','usec','bo1'].forEach(n=>delete LV[n]);lvOpen(id);return}});
 document.addEventListener('input',e=>{if(e.target.id==='lv-kdq')kdSug(e.target.value)});document.addEventListener('focusin',e=>{if(e.target.id==='lv-kdq')kdSug(e.target.value)});document.addEventListener('click',e=>{const b=e.target.closest('[data-kd]');if(b&&$('lv')&&!$('lv').hidden&&b.closest('#lv-kdl')){kdLoad(b.dataset.kd);return}const kx=e.target.closest('[data-kdx]');if(kx){const L=kdAll().filter(c=>c.id!==kx.dataset.kdx);kdPut(L);kdList();try{cuList()}catch(x){}return}const ke=e.target.closest('[data-kdexp]');if(ke){kdExp(ke.dataset.kdexp);return}});
 document.addEventListener('change',e=>{const t=e.target;if(!$('lv')||$('lv').hidden)return;
- if(t.id==='lv-cons'){const n=(($('lv-p')||{}).value||'').trim();if(n.length<2){t.checked=false;const f=$('lv').querySelector('.fb');if(f){f.className='fb no';f.textContent='Bitte zuerst den Namen eintragen.'}return}const K=kdAll(),k=n.toLowerCase();let c=K.find(x=>x.n.trim().toLowerCase()===k);if(!c){c={n,id:Date.now().toString(36)};K.push(c)}if(t.checked){if(!c.cons)c.cons={d:msNow(),how:'live'}}else delete c.cons;c.u=msNow();kdPut(K);synSoon();return}
+ if(t.id==='lv-cons'){const n=(($('lv-p')||{}).value||'').trim();if(n.length<2){t.checked=false;const f=$('lv').querySelector('.fb');if(f){f.className='fb no';f.textContent='Bitte zuerst den Namen eintragen.'}return}const K=kdAll(),k=n.toLowerCase();let c=K.find(x=>x.n.trim().toLowerCase()===k);if(!c){c={n,id:Date.now().toString(36)};K.push(c)}if(t.checked){if(!c.cons){c.cons={d:msNow(),how:'live'};if(eduCtx()){c.cons.edu=1;const st=consStu();if(st)c.cons.stu=st}}if(!c.bd){const bd=consBd(n);if(bd)c.bd=bd}}else delete c.cons;c.u=msNow();kdPut(K);synSoon();return}
  if(t.id==='lv-prev'&&t.value){const L=msAll().filter(m=>m.p===t.value).sort((a,b)=>(b.d||'').localeCompare(a.d||''));const P=lvGrab1();P.p=t.value;const m=L.find(x=>x.t===LV.id)||L[0];if(m){Object.entries(m.v||{}).forEach(([id,v])=>{const n=id.replace(/^[a-z]-/,'');if(v!==''&&!['w','h5','h6','laps','rest'].includes(n))P[n]=v});if(m.tl)P.tl=m.tl}lvRender();return}
  if(['lv-pw0','lv-pwd','lv-cv0','lv-lx0','lv-lxd'].includes(t.id)){lvGrab3();LV.rows=null;lvRender();return}
  if(t.id==='lv-ort'||t.id==='lv-unit'||t.id==='lv-var'){LV.rows=null}});
@@ -10314,7 +10370,108 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.ge
 function run(){try{build()}catch(e){}}
 run();[300,1000,2500].forEach(function(t){setTimeout(run,t)});
 try{new MutationObserver(function(){if(document.getElementById('oxgate')&&!document.querySelector('#oxgate .gv2box'))run()}).observe(document.body,{childList:true})}catch(e){}
-})();/*<GV2JS*/</script><script>/*UEJS>*/(function(){
+})();/*<GV2JS*/</script><style>html.oxlock,html.oxlock body{overflow:hidden!important;overscroll-behavior:none}#aboov,#aboov *,#frwall,#frwall *{overscroll-behavior:contain}</style><script>
+/* lock page scroll while a full-screen overlay is open */
+(function(){var on=false,q=0;
+ var big=function(){var w=innerWidth,h=innerHeight,L=document.elementsFromPoint(w/2,h/2);for(var n=0;n<L.length;n++){var e=L[n];while(e&&e!==document.body&&e!==document.documentElement){var cs=getComputedStyle(e);if(cs.position==='fixed'){var r=e.getBoundingClientRect();if(r.width>=w*.9&&r.height>=h*.9&&cs.visibility!=='hidden'&&+cs.opacity>.05)return true}e=e.parentElement}}return false};
+ var chk=function(){q=0;var b=false;try{b=big()}catch(x){}if(b!==on){on=b;document.documentElement.classList.toggle('oxlock',b)}};
+ var kick=function(){if(!q)q=requestAnimationFrame(chk)};
+ try{new MutationObserver(kick).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open','style']})}catch(x){}
+ addEventListener('resize',kick);addEventListener('load',kick);document.addEventListener('transitionend',kick,true);setInterval(kick,1000);kick()})();
+</script><script>/*LTJS>*/(function(){
+if(typeof window.oxLV!=='function')return;const LVx=()=>window.oxLV()||{};
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N=x=>{const v=parseFloat(String(x==null?'':x).replace(',','.').replace(/[^0-9.\-]/g,''));return Number.isFinite(v)?v:NaN};
+const MS=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const WD={};
+function flow(cur,mini){const LV=LVx();const L=LV.id==='gehtest'?['Ruhephase','Test','Erholung']:['Warm-up','Test','Cool-down'];return `<ol class="ltflow${mini?' ltmini':''}" aria-label="Ablauf">${L.map((l,k)=>{const st=k<cur?(k===0&&mini&&!WD[LV.id]?'skip':'done'):k===cur?'on':'';return `<li class="${st}"><i>${st==='done'?'✓':st==='skip'?'–':k+1}</i><span>${l}</span></li>`}).join('')}</ol>`}
+
+
+setInterval(()=>{document.querySelectorAll('#lv .ltph').forEach(el=>{const LV=LVx(),i=+el.id.slice(4),d=[+el.dataset.len||0];if(!d[0])return;const on=LV.ph&&LV.ph.i===i,b=el.querySelector('.ltclk b'),s=el.querySelector('.ltst'),mk=el.querySelector('.ltmark'),btn=el.querySelector('.lvphb');
+ el.classList.toggle('ltrun',!!on);
+ if(on){const left=Math.max(0,(LV.ph.end-Date.now())/1000),el2=LV.ph.len-left;if(b)b.textContent=MS(left);if(s)s.textContent='noch';
+  if(i===0)WD[LV.id]=WD[LV.id]||(left<=1?1:0);
+  if(mk){if(i===1&&LV.id!=='gehtest'){const nx=[60,180].find(x=>x>el2-1);mk.hidden=false;mk.textContent=nx?`HF nach ${nx/60} min messen – in ${MS(nx-el2)}`:'HF nach 1 und 3 min notiert? Dann ist der Test fertig.'}else mk.hidden=true}}
+ else{const done=btn&&btn.classList.contains('done');if(done&&i===0){WD[LV.id]=1;const f=el.querySelector('.ltflow'),t=document.createElement('div');t.innerHTML=flow(1);if(f&&t.firstElementChild&&f.innerHTML!==t.firstElementChild.innerHTML)f.innerHTML=t.firstElementChild.innerHTML}if(b)b.textContent=done?'✓':MS(d[0]);if(s)s.textContent=done?'fertig':'Dauer';el.classList.toggle('ltdone',!!done);if(mk)mk.hidden=true}});
+ const LV=LVx(),w=document.getElementById('lvph0');document.querySelectorAll('#lv .lvclock .ltmini').forEach(f=>{const hide=!!(w&&!w.hidden);f.hidden=hide;if(!hide){const t=document.createElement('div');t.innerHTML=flow(1,1);const n=t.firstElementChild;if(n&&n.innerHTML!==f.innerHTML)f.innerHTML=n.innerHTML}})},300);
+
+
+function mini(){const LV=LVx(),c=document.querySelector('#lv .lvclock');if(!c||c.querySelector('.ltflow')||!document.getElementById('lvph0'))return;c.insertAdjacentHTML('afterbegin',flow(1,1))}
+
+
+function rowsOf(m){return ((m.st&&m.st.r)||[]).map(r=>r.slice(1).map(N))}
+function snapRow(m,re){const r=((m.snap&&m.snap.rows)||[]).find(x=>re.test(String(x[0])));return r?r[1]:''}
+function ageOf(m){const v=m.v||{};const k=Object.keys(v).find(x=>/-age$/.test(x));let a=k?N(v[k]):NaN;if(!Number.isFinite(a)){const r=((m.snap&&m.snap.ins)||[]).find(x=>/^Alter/.test(x[0]));if(r)a=N(r[1])}if(!Number.isFinite(a)&&typeof kdByName==='function'){try{const K=kdByName(m.p);if(K&&K.bd&&typeof oxAgeAt==='function')a=N(oxAgeAt(K.bd,m.d))}catch(e){}}return a}
+window.ltEval=function(m){if(!m)return [];const F=[],v=m.v||{},S=m.snap||{},big=String(S.big||''),a=ageOf(m),hm=Number.isFinite(a)?Math.round(208-.7*a):NaN,add=(l,t,n)=>F.push({l,t,n:n||''});
+ if(m.t==='astrand'){const h5=N(v['a-h5']),h6=N(v['a-h6']),h7=N(v['a-h7']),w=N(v['a-w']);const x=Number.isFinite(h7)?h6:h5,y=Number.isFinite(h7)?h7:h6,mA=Number.isFinite(h7)?6:5;
+  if(Number.isFinite(x)&&Number.isFinite(y)){const d=Math.abs(y-x),hf=Math.round((x+y)/2);
+   if(d>5)add('bad',`Kein Steady State: Minute ${mA} und ${mA+1} liegen ${d} Schläge auseinander (erlaubt sind höchstens 5).`,'Test um eine Minute verlängern, bis die HF stabil ist.');else add('ok',d===1?`Steady State: Minute ${mA} und ${mA+1} liegen 1 Schlag auseinander.`:`Steady State: Minute ${mA} und ${mA+1} liegen ${d} Schläge auseinander.`);
+   if(hf<125)add('bad',`Steady-State-HF ${hf} /min liegt unter 125 – die Last war zu tief.`,Number.isFinite(w)?`Neu testen mit ${w+25}–${w+50} W.`:'Neu testen mit 25–50 W mehr.');
+   else if(hf>170)add('bad',`Steady-State-HF ${hf} /min liegt über 170 – die Last war zu hoch.`,Number.isFinite(w)?`Neu testen mit ${Math.max(25,w-50)}–${Math.max(25,w-25)} W.`:'Neu testen mit 25–50 W weniger.');
+   else add('ok',`Steady-State-HF ${hf} /min liegt im gültigen Bereich 125–170.`)}}
+ if(m.t==='pwc'){const R=rowsOf(m),hs=R.map(r=>r[1]).filter(Number.isFinite),vr=String(v['p-var']||'170'),tg=vr==='75'&&Number.isFinite(hm)?Math.round(.75*hm):N(vr);
+  if(hs.length<2)add('bad','Weniger als 2 Stufen mit HF – die PWC lässt sich nicht berechnen.','Mindestens 2 Stufen fahren.');
+  else{const k=hs.findIndex(h=>h>=tg);if(k<0)add('warn',`Ziel-HF ${tg} /min nicht erreicht (höchste HF ${Math.max(...hs)} /min) – die PWC ist hochgerechnet und ungenauer.`,'Eine Stufe mehr fahren, bis die Ziel-HF erreicht ist.');else add('ok',`Ziel-HF ${tg} /min in Stufe ${k+1} erreicht.`);
+   if(hs.some((h,i)=>i&&h<hs[i-1]))add('warn','Die HF ist nicht von Stufe zu Stufe gestiegen – Messung und Kadenz prüfen.');
+   if(vr==='170'&&Number.isFinite(hm)&&170>.9*hm)add('warn',`Ziel-HF 170 liegt nahe der geschätzten HFmax (${hm} /min) – bei ${a} Jahren besser PWC150 oder PWC130.`)}}
+ if(m.t==='conconi'){const R=rowsOf(m),hs=R.map(r=>r[1]).filter(Number.isFinite),bo=R.map(r=>r[2]).filter(Number.isFinite),s1=N(snapRow(m,/Anstieg unten/)),s2=N(snapRow(m,/Anstieg oben/));
+  if(R.length&&R.length<8)add('warn',`Nur ${R.length} Abschnitte – für einen sicheren Knick braucht es mindestens 8–10.`,'Tiefer beginnen und bis zur Ausbelastung steigern.');
+  if(Number.isFinite(s1)&&Number.isFinite(s2)){if(s2>=s1*.8)add('bad','Kein deutlicher Knick in der HF-Kurve – die Schwelle ist nicht sicher bestimmbar.','Gleichmässiger steigern und Tempo genau kontrollieren; sonst Laktatstufentest.');else add('ok',`Knick erkennbar: Anstieg ${String(s1).replace('.',',')} → ${String(s2).replace('.',',')} Schläge pro Abschnitt.`)}
+  if(bo.length&&bo[bo.length-1]<17)add('warn',`Borg am Ende ${bo[bo.length-1]} – vermutlich nicht ausbelastet.`,'Bis zur Ausbelastung laufen (Borg 17 oder höher).');
+  if(hs.length&&Number.isFinite(hm)&&Math.max(...hs)<.9*hm)add('warn',`Höchste HF ${Math.max(...hs)} /min liegt unter 90 % der geschätzten HFmax (${hm} /min) – vermutlich nicht ausbelastet.`)}
+ if(m.t==='cooper'){const d=N((big.match(/([\d']+)\s*m\b/)||[])[1]),hf=N(v['k-hf']);
+  if(Number.isFinite(d)&&(d<1000||d>4600))add('bad',`Distanz ${d} m in 12 Minuten ist unrealistisch – Runden und Zeit prüfen.`);else if(Number.isFinite(d))add('ok',`Distanz ${d} m ist plausibel.`);
+  if(Number.isFinite(hf)&&Number.isFinite(hm)){if(hf<.9*hm)add('warn',`HF am Ende ${hf} /min liegt unter 90 % der geschätzten HFmax (${hm} /min) – vermutlich nicht ausbelastet, das Ergebnis ist eher zu tief.`,'Tempo gleichmässig hoch halten, am Schluss alles geben.');else add('ok',`HF am Ende ${hf} /min – Ausbelastung plausibel.`)}}
+ if(m.t==='gehtest'){const d=N((big.match(/([\d']+)\s*m\b/)||[])[1]);if(Number.isFinite(d)&&(d<80||d>1100))add('bad',`Gehstrecke ${d} m in 6 Minuten ist unrealistisch – Runden prüfen.`);else if(Number.isFinite(d))add('ok',`Gehstrecke ${d} m ist plausibel.`)}
+ if(m.t==='ukk'){const t=N(v['u-min'])*60+N(v['u-sec']),hf=N(v['u-hf']);
+  if(Number.isFinite(t)){if(t<900)add('bad',`Gehzeit ${MS(t)} für 2 km ist für Gehen unrealistisch schnell – Zeit prüfen.`);else if(t>2700)add('warn',`Gehzeit ${MS(t)} ist sehr langsam – die Schätzung wird ungenau.`);else add('ok',`Gehzeit ${MS(t)} für 2 km ist plausibel.`)}
+  if(Number.isFinite(hf)&&Number.isFinite(hm)){const p=Math.round(hf/hm*100);if(p<80)add('bad',`HF im Ziel ${hf} /min = ${p} % der HFmax – unter 80 %, damit ist der Test ungültig.`,'Zügiger gehen, gleichmässiges Tempo bis ins Ziel.');else add('ok',`HF im Ziel ${hf} /min = ${p} % der HFmax (mindestens 80 % nötig).`)}}
+ if(m.t==='laktat'){const R=rowsOf(m),x=R.map(r=>r[0]).filter(Number.isFinite),la=R.map(r=>r[2]).filter(Number.isFinite),u=String(v['l-unit']||'');
+  if(R.length&&R.length<4)add('warn',`Nur ${R.length} Stufen – für eine aussagekräftige Kurve braucht es mindestens 4.`);
+  if(la.length&&la[0]>2)add('warn','Schon die erste Stufe liegt über 2 mmol/L – die 2-mmol-Schwelle ist unsicher.','Nächstes Mal tiefer beginnen.');
+  if(la.length&&Math.max(...la)<4)add('warn','4 mmol/L wurde nicht erreicht – die Schwelle ist hochgerechnet.','Eine Stufe mehr fahren bzw. laufen.');
+  if(x.length&&u==='W'&&Math.max(...x)<40)add('bad',`Höchste Stufe ${Math.max(...x)} W – das sieht nach km/h aus. Einheit prüfen.`);
+  if(x.length&&u!=='W'&&Math.max(...x)>30)add('bad',`Höchste Stufe ${Math.max(...x)} km/h – das sieht nach Watt aus. Einheit prüfen.`);
+  if(!F.length&&la.length)add('ok',`Kurve mit ${R.length} Stufen – beide Schwellen bestimmbar.`)}
+ if(m.t==='conconi'&&!Number.isFinite(N(snapRow(m,/Anstieg unten/)))){const hs=rowsOf(m).map(r=>r[1]).filter(Number.isFinite);if(hs.length>=4){const k=Math.floor(hs.length/2),a1=(hs[k]-hs[0])/k,a2=(hs[hs.length-1]-hs[k])/(hs.length-1-k);if(a2>=a1*.8)add('bad','Die HF steigt bis zum Schluss fast gleichmässig – kein Knick erkennbar, die Schwelle ist nicht bestimmbar.','Gleichmässiger steigern und Tempo genau kontrollieren; sonst Laktatstufentest.')}else add('bad',`Nur ${hs.length} HF-Werte – für eine Auswertung braucht es mindestens 8 Abschnitte.`,'Tiefer beginnen und bis zur Ausbelastung steigern.')}
+ if((m.t==='cooper'||m.t==='ukk')&&Array.isArray(m.lapT)&&m.lapT.length>=4){const T=m.lapT,dt=T.map((t,i)=>t-(i?T[i-1]:0)).filter(x=>x>0),sr=dt.slice(1,4).sort((a,b)=>a-b),med=sr[Math.floor(sr.length/2)],k=Math.ceil(dt.length*2/3),A=dt.slice(1,k),B=dt.slice(k),av=x=>x.reduce((a,b)=>a+b,0)/x.length;
+  if(A.length&&B.length&&av(B)>av(A)*1.1)add('warn',`Tempo am Schluss eingebrochen: zuletzt ${MS(av(B))} statt ${MS(av(A))} pro Runde.`,'Tempo von Beginn an so wählen, dass es bis zum Schluss hält.');
+  if(dt[0]<med*.9)add('warn',`Zu schnell gestartet: 1. Runde ${MS(dt[0])}, danach meist ${MS(med)} pro Runde.`,'Ruhiger starten und das Tempo gleichmässig halten.');
+  if(!(A.length&&B.length&&av(B)>av(A)*1.1)&&!(dt[0]<med*.9))add('ok',`Gleichmässiges Tempo: Runden zwischen ${MS(Math.min(...dt))} und ${MS(Math.max(...dt))}.`)}
+ const rc=m.rec;if(rc&&Number.isFinite(rc.d1)){if(rc.d1>=25)add('ok',`Erholung: HF sinkt in 1 min um ${rc.d1} Schläge – sehr gute Erholung.`);else if(rc.d1>=12)add('ok',`Erholung: HF sinkt in 1 min um ${rc.d1} Schläge – normale Erholung.`);else add('warn',`Erholung: HF sinkt in 1 min nur um ${rc.d1} Schläge (unter 12) – langsame Erholung. Befinden beobachten; bleibt das so, ärztlich abklären.`)}
+ else if(rc&&Number.isFinite(rc.d3))add(rc.d3>=22?'ok':'warn',`Erholung: HF sinkt in 3 min um ${rc.d3} Schläge${rc.d3>=22?'.':' – eher langsame Erholung.'}`);
+ const vo=N((big.match(/([\d,.]+)\s*ml\/kg\/min/)||[])[1]);if(Number.isFinite(vo)&&(vo>90||vo<10))add('bad',`VO₂max ${String(vo).replace('.',',')} ml/kg/min ist unrealistisch – Eingaben prüfen.`);
+ if(/ungültig/i.test(big)&&!F.some(f=>f.l==='bad'))add('bad','Das Ergebnis ist als ungültig markiert.');
+ return F};
+function evalHTML(m,tch){const F=ltEval(m);if(!F.length)return '';const lv=F.some(f=>f.l==='bad')?'bad':F.some(f=>f.l==='warn')?'warn':'ok';
+ const H={ok:'Test gültig – Ergebnis verwertbar',warn:'Ergebnis mit Vorsicht verwenden',bad:'Test ungültig – Ergebnis nicht einstufen'}[lv],ic={ok:'✓',warn:'!',bad:'✕'};
+ const nx=[...new Set(F.filter(f=>f.n&&f.l!=='ok').map(f=>f.n))];const edu=!tch&&typeof eduCtx==='function'&&eduCtx();
+ return `<div class="lteval lt-${lv}" role="note"><div class="lteh"><i aria-hidden="true">${ic[lv]}</i><div><small>Kurzbeurteilung</small><b>${H}</b></div></div><ul>${F.map(f=>`<li class="lt-${f.l}"><i aria-hidden="true">${ic[f.l]}</i><span>${E(f.t)}</span></li>`).join('')}</ul>${nx.length?`<p class="ltnext"><b>Nächstes Mal:</b> ${nx.map(E).join(' ')}</p>`:''}${edu&&lv!=='ok'?`<p class="ltedu"><b>Für deinen Auftrag:</b> Du kannst die Messung trotzdem abgeben. Die Punkte oben erscheinen bei der Abgabe unter «Werte plausibel» – schreib dazu, was du beim nächsten Mal änderst.</p>`:''}</div>`}
+function evalIns(force){const LV=LVx(),r=document.querySelector('#lv .lvres');if(!r||!LV.m)return;const old=r.querySelector('.lteval');if(old&&!force)return;if(old)old.remove();if(!LV.m.rec&&(LV.rh1||LV.rh3)&&Array.isArray(LV.rows)){const hs=LV.rows.map(x=>N(x&&x.hf)).filter(Number.isFinite),e=Number.isFinite(N(LV.ghf))?N(LV.ghf):hs[hs.length-1],a=N(LV.rh1),b=N(LV.rh3);if(Number.isFinite(e)){LV.m.rec={e,d1:Number.isFinite(a)?Math.round(e-a):null,d3:Number.isFinite(b)?Math.round(e-b):null};try{msSave(LV.m,false)}catch(x){}}}else if(LV.m.rec&&(LV.rh1||LV.rh3)){const e=LV.m.rec.e,a=N(LV.rh1),b=N(LV.rh3);LV.m.rec={e,d1:Number.isFinite(a)?Math.round(e-a):null,d3:Number.isFinite(b)?Math.round(e-b):null}}if(Array.isArray(LV.lapT)&&LV.lapT.length&&!LV.m.lapT){LV.m.lapT=LV.lapT.slice();try{msSave(LV.m,false)}catch(e){}}const h=evalHTML(LV.m);if(!h)return;const b=r.querySelector('.lrb');(b||r.firstChild).insertAdjacentHTML(b?'afterend':'beforebegin',h)}
+
+window.ltEvalHTML=(m,tch)=>{try{return evalHTML(m,tch)}catch(e){return ''}};
+window.ltBadge=m=>{let F=[];try{F=ltEval(m)}catch(e){}if(!F.length)return '';const lv=F.some(f=>f.l==='bad')?'bad':F.some(f=>f.l==='warn')?'warn':'ok';return `<span class="ltbdg lt-${lv}">${{ok:'✓ gültig',warn:'! mit Vorsicht',bad:'✕ ungültig'}[lv]}</span>`};
+
+document.addEventListener('input',e=>{const t=e.target;if(t&&(t.id==='lv-rh1'||t.id==='lv-rh3'))setTimeout(()=>{try{evalIns(1)}catch(x){}},120)});
+
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lvlap]');if(!b)return;const LV=LVx();if(LV.id!=='cooper'&&LV.id!=='ukk')return;setTimeout(()=>{if(!Array.isArray(LV.lapT)||LV.laps<=1)LV.lapT=[];const n=+b.dataset.lvlap;if(n>0&&LV.laps>LV.lapT.length)LV.lapT.push(Math.round(LV.t*10)/10);else if(n<0)LV.lapT=LV.lapT.slice(0,LV.laps)},0)});
+
+window.ltNoRes=function(){const LV=LVx();
+ const R=Array.isArray(LV.rows)?LV.rows:[];const keys=LV.id==='conconi'?['v','hf','bo']:LV.id==='pwc'?['w','hf','bo']:LV.id==='laktat'?['x','hf','la','bo']:['hf','bo'];
+ const r=R.filter(x=>x&&x.hf!==''&&x.hf!=null).map(x=>['',...keys.map(k=>x[k]==null?'':x[k])]);const P=LV.P||{};
+ const m={t:LV.id,v:{[LV.id[0]+'-age']:P.age||''},st:{r},snap:{rows:[],big:''},rec:null};const h=evalHTML(m,0);return h||''};
+
+function sug(){const LV=LVx();if(LV.id!=='astrand'&&LV.id!=='pwc')return;const nm=String((LV.P&&LV.P.p)||'').trim().toLowerCase();if(!nm||typeof msAll!=='function')return;
+ const prev=msAll().filter(x=>x.t===LV.id&&String(x.p||'').trim().toLowerCase()===nm&&(!LV.m||x.id!==LV.m.id)).sort((a,b)=>String(b.d||'').localeCompare(String(a.d||''))||(b.c||0)-(a.c||0))[0];if(!prev)return;
+ const dt=String(prev.d||'').slice(0,10).split('-').reverse().join('.');
+ if(LV.id==='astrand'){const i=document.getElementById('lv-aw'),w=N((prev.v||{})['a-w']);if(!i||i.dataset.ltsug||!Number.isFinite(w))return;i.dataset.ltsug=1;if(!i.value){i.value=w;i.dispatchEvent(new Event('input',{bubbles:true}))}const lab=i.closest('label')||i;lab.insertAdjacentHTML('afterend',`<p class="ltsug">Letzter Test am ${E(dt)}: ${w} W – mit gleicher Last ist der Vergleich genau.</p>`)}
+ if(LV.id==='pwc'){const ins=[...document.querySelectorAll('#lv [data-lc="w"]')];if(!ins.length||ins[0].dataset.ltsug)return;const W=((prev.st&&prev.st.r)||[]).map(r=>N(r[1])).filter(Number.isFinite);if(W.length<2)return;ins[0].dataset.ltsug=1;const empty=ins.every(x=>!x.value);if(empty)ins.forEach((x,k)=>{if(k<W.length){x.value=W[k];x.dispatchEvent(new Event('input',{bubbles:true}))}});const t=ins[0].closest('table')||ins[0].closest('.lvtab')||ins[0];t.insertAdjacentHTML('beforebegin',`<p class="ltsug">Stufen wie beim letzten Test am ${E(dt)}: ${W.join(' / ')} W${empty?' – schon eingetragen':''}.</p>`)}}
+
+
+document.addEventListener('change',e=>{const t=e.target;if(!t||t.id!=='lv-p')return;const LV=LVx(),n=String(t.value||'').trim();if(n.length<2||LV.step||typeof kdByName!=='function'||typeof kdLoad!=='function')return;const K=kdByName(n);if(!K||LV._ltkd===K.n.toLowerCase())return;LV._ltkd=K.n.toLowerCase();try{kdLoad(K.n)}catch(x){}});
+
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;try{mini()}catch(e){}try{evalIns()}catch(e){}try{sug()}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
+window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
  const H=document.documentElement,$=i=>document.getElementById(i),esc=window.esc||(t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]));
  const K='oxivo-cal-v1',MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],MS=['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'],WD=['Mo','Di','Mi','Do','Fr','Sa','So'];
  const role=()=>typeof st2Role==='function'?st2Role():(H.dataset.role||'');
@@ -10506,15 +10663,7 @@ try{new MutationObserver(function(){if(document.getElementById('oxgate')&&!docum
  (function w(n){const t=$('oxtop');if(t){new MutationObserver(top).observe(t,{childList:true});top();return}if(n<200)setTimeout(()=>w(n+1),500)})(0);
  setInterval(top,2000);
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#oxtop [data-uecal]')){e.preventDefault();if(window.ueCal)window.ueCal()}});
-})();/*<UEJS*/</script><style>html.oxlock,html.oxlock body{overflow:hidden!important;overscroll-behavior:none}#aboov,#aboov *,#frwall,#frwall *{overscroll-behavior:contain}</style><script>
-/* lock page scroll while a full-screen overlay is open */
-(function(){var on=false,q=0;
- var big=function(){var w=innerWidth,h=innerHeight,L=document.elementsFromPoint(w/2,h/2);for(var n=0;n<L.length;n++){var e=L[n];while(e&&e!==document.body&&e!==document.documentElement){var cs=getComputedStyle(e);if(cs.position==='fixed'){var r=e.getBoundingClientRect();if(r.width>=w*.9&&r.height>=h*.9&&cs.visibility!=='hidden'&&+cs.opacity>.05)return true}e=e.parentElement}}return false};
- var chk=function(){q=0;var b=false;try{b=big()}catch(x){}if(b!==on){on=b;document.documentElement.classList.toggle('oxlock',b)}};
- var kick=function(){if(!q)q=requestAnimationFrame(chk)};
- try{new MutationObserver(kick).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open','style']})}catch(x){}
- addEventListener('resize',kick);addEventListener('load',kick);document.addEventListener('transitionend',kick,true);setInterval(kick,1000);kick()})();
-</script><div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
+})();/*<UEJS*/</script><div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:9px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Installieren</button>
 <button id="instx" aria-label="Schliessen" style="background:none;border:0;color:#141414;font-size:22px;min-height:40px;padding:0 6px">×</button></div>
