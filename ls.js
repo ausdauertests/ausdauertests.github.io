@@ -44,6 +44,8 @@ const L10={
 '1–2 Liter':['1–2 litres','1–2 litres'],
 '1 · Gesundheit und Medizinisches':['1 · Health and medical','1 · Santé et aspects médicaux'],
 'Geschlecht':['Sex','Sexe'],'Frau':['Woman','Femme'],'Mann':['Man','Homme'],'divers':['diverse','divers'],
+'Bitte prüfen: {0} liegt ausserhalb des möglichen Bereichs.':['Please check: {0} is outside the possible range.','Veuillez vérifier : {0} est hors de la plage possible.'],
+'Bitte prüfen: Qualität 0–10, Einschlafdauer bis 300 min, Wachphasen bis 30.':['Please check: quality 0–10, time to fall asleep up to 300 min, wake-ups up to 30.','Veuillez vérifier : qualité 0–10, endormissement jusqu’à 300 min, réveils jusqu’à 30.'],
 'Jahrgang':['Year of birth','Année de naissance'],
 'Hat Ihnen ein Arzt Bluthochdruck oder eine Herzkrankheit festgestellt?':['Has a doctor diagnosed you with high blood pressure or a heart condition?','Un médecin vous a-t-il diagnostiqué une hypertension ou une maladie cardiaque ?'],
 'Diabetes, Lungen- oder Gelenkerkrankung?':['Diabetes, lung or joint disease?','Diabète, maladie pulmonaire ou articulaire ?'],
@@ -616,6 +618,9 @@ function newRec(kind,src){const r={id:uid(),d:today(),src,img:[],A:{},isnew:1};c
 function edit(kind,rec){ST.kind=kind;ST.ed=JSON.parse(JSON.stringify(rec));ST.tab='ed';render()}
 function saveEd(){const D=load(),P=D.c[ST.pid];if(!P)return;const r=ST.ed;delete r.isnew;
  if(ST.kind==='ls'&&r.A.cons!=='j'&&r.src==='app'){toast(T('Bitte die Einwilligung bestätigen (Abschnitt 9).'));return}
+ /* 15.12.: unmögliche Werte nicht auswerten (vorher nur rot markiert, z. B. Jahrgang 2 → 2024 Jahre, BMI 4444) */
+ if(ST.kind==='ls'){const B=LS1.filter(it=>it.min!=null&&bad(it,r.A[it.k]));if(B.length){toast(T('Bitte prüfen: {0} liegt ausserhalb des möglichen Bereichs.',B.map(it=>T(it.l)).join(', ')));const el=$('#lsov [data-k="'+B[0].k+'"]');if(el){el.classList.add('bad');el.scrollIntoView({block:'center'});el.focus()}return}}
+ if(ST.kind==='sp'){const bn=(r.nights||[]).find(x=>{const q=num(x.q),l=num(x.lat),w=num(x.wake);return (ok(q)&&(q<0||q>10))||(ok(l)&&(l<0||l>300))||(ok(w)&&(w<0||w>30))});if(bn){toast(T('Bitte prüfen: Qualität 0–10, Einschlafdauer bis 300 min, Wachphasen bis 30.'));return}}
  const L=P[ST.kind],i=L.findIndex(x=>x.id===r.id);if(i>=0)L[i]=r;else L.push(r);P.u=today();if(!save(D))return;toast(T('Gespeichert (nur auf diesem Gerät)'));ST.show=[ST.kind,r.id];ST.tab='show';render()}
 function render(){const ov=$('#lsov');if(!ov)return;const b=$('.lbody',ov);let h='';
  if(ST.tab==='kunde')h=vKunde();else if(ST.tab==='ber')h=vBer();else if(ST.tab==='vorl')h=vVorl();
