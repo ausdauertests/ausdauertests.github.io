@@ -363,7 +363,7 @@ html.oxtop #oxtop{border-bottom:0}
 @media(prefers-reduced-motion:reduce){.oxtek1{animation:none;stroke-dasharray:none;opacity:.35}}
 /* PC-Layout (13.12. 18:30, Andrin): grosses Logo-Band auf der Startseite, mehr Breite, Bereiche als ganze Seite statt schmaler Seitenleiste */
 @media(min-width:1000px){
-html.oxtop.st2on #ox-start{display:flex!important;flex-direction:column;padding-top:14px!important}
+html.oxtop.st2on[data-tab=start] #ox-start{display:flex!important;flex-direction:column;padding-top:14px!important}/* Master-Test 15.12.: nur auf der Startseite, sonst stand «Dein Tag» am PC über jedem Test/Auftrag */
 html.oxtop.st2on #ox-start>.stband:not(#st2){display:block!important;order:-1;width:100%;box-sizing:border-box;max-width:1440px;margin:6px auto 26px}
 html.oxtop.st2on #st2{width:100%;box-sizing:border-box;max-width:1440px;grid-template-columns:minmax(340px,.85fr) 1.6fr;gap:0 36px;padding-top:0}
 html.oxtop #st2 .st2d{margin-top:0}
@@ -2694,7 +2694,7 @@ html.mddock #mdtog{display:grid;place-items:center;position:fixed;top:50%;right:
 html.mddock.mdcol #mdtog{right:0}
 #mdtog .ic{width:16px;height:16px;margin:0;transition:transform .35s}html.mddock.mdcol #mdtog .ic{transform:rotate(180deg)}
 #mdtog:hover{background:var(--card)}
-.adst{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.adpill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}.adpill.on{background:#2f9e5a1f;border-color:#2f9e5a;color:#155e32}.adpill.off{background:#d645451a;border-color:#d64545;color:#9b1c1c}.adpill.in{background:var(--ink);color:var(--bg);border-color:var(--ink)}.adpill.never{color:var(--sub)}
+.adst{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.adpill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--line)}.adpill.on{background:#e3f3e9;border-color:#2f9e5a;color:#155e32}.adpill.off{background:#fbe8e8;border-color:#d64545;color:#9b1c1c}.adpill.in{background:var(--ink);color:var(--bg);border-color:var(--ink)}.adpill.never{color:var(--sub)}
 
 .tq .tbtn button[data-dl]{border:1.5px solid var(--ink)!important;background:var(--bg)!important;border-radius:12px;min-height:50px;padding:10px 18px!important;font-size:15px;font-weight:700;text-decoration:none!important;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%!important;align-self:stretch}
 .tq .tbtn button[data-dl]:hover{background:var(--card)!important}
@@ -4291,7 +4291,7 @@ const CAT=['très faible','faible','modéré','moyen','bon','très bon','excelle
 const SR={m:[[24,[32,38,44,51,57,63]],[29,[31,36,43,49,54,60]],[34,[29,35,41,46,52,57]],[39,[28,33,39,44,49,55]],[44,[26,32,36,42,47,52]],[49,[25,30,35,40,44,49]],[54,[24,28,33,37,42,47]],[59,[22,27,31,35,40,44]],[999,[21,25,29,33,37,41]]],
  w:[[24,[27,32,37,42,47,52]],[29,[26,31,36,41,45,50]],[34,[25,30,34,38,43,47]],[39,[24,28,32,36,41,45]],[44,[22,26,30,34,38,42]],[49,[21,24,28,32,36,39]],[54,[19,23,26,30,33,37]],[59,[18,21,24,28,31,34]],[999,[16,19,22,25,28,31]]]};
 const SRL=['20–24','25–29','30–34','35–39','40–44','45–49','50–54','55–59','60–65'];
-const catIdx=(sex,age,rel)=>{const r=SR[sex].find(q=>age<=q[0]),v=Math.round(rel);return r[1].filter(t=>v>=t).length};
+const srRow=(sex,age)=>{const L=SR[sex]||SR.m;return L.find(q=>age<=q[0])||L[L.length-1]};const catIdx=(sex,age,rel)=>{const r=srRow(sex,age),v=Math.round(rel);return r[1].filter(t=>v>=t).length};
 const PWCREF={'170':{m:2.5,w:2.0},'150':{m:2.0,w:1.6},'130':{m:1.5,w:1.2}},PWCL=['sous la valeur de référence','dans la plage de la valeur de référence','au-dessus de la valeur de référence'];
 const pwcIdx=(sex,wkg,vr='170')=>{const r=PWCREF[vr][sex];return wkg<r*0.9?0:wkg>r*1.1?2:1};
 const GEHL=['sous la limite inférieure – faire un bilan médical','dans la norme, mais sous la valeur théorique','valeur théorique atteinte ou dépassée'];
@@ -4409,13 +4409,13 @@ function astrand(){
  if(Number.isFinite(rel)&&inv){PV.a=null;PVL.a=null;$('a-res').insertAdjacentHTML('beforeend','<div class="invbox"><b>Mesure non valide – pas de classement</b><p>La valeur n’est qu’une estimation grossière. Pour un classement valable, refaire le test : fréquence cardiaque en état stable (minutes 5 et 6 au maximum 5 battements d’écart) entre 125 et 170 /min.</p></div>')}
  else if(Number.isFinite(rel)){const goal=val('a','ziel'),hm=208-0.7*age,ci=catIdx(sex,age,rel);
   $('a-res').insertAdjacentHTML('beforeend',(PV.a=i=>planHF(goal,hm,true,val('a','med'),i<=2?0:i<=4?1:2,{l:CAT[i],t:(FINE[goal]||FINE.ges)[i]}),PVL.a={labels:CAT,idx:ci},0)||evalBox('',scaleHTML(CAT,ci,'a'),`${f(rel,0)} ml/kg/min est pour ${sex==='m'?'un homme':'une femme'} de ${f(age,0)} ans <b>${CAT[ci]}</b> (valeurs de référence selon Shvartz & Reibold 1990).${age<20||age>65?' <b>Attention :</b> Le tableau de normes vaut pour 20–65 ans – en dehors, le classement n’est qu’approximatif.':''}`,goal,PV.a(ci),'a'));
-  more('a',[{q:'Classement VO₂max',hint:'Tableau des valeurs de référence : ligne selon l’âge et le sexe, arrondir la valeur à un nombre entier',opts:CAT,v:ci,tip:'Dans la ligne de la classe d’âge, chercher dans quelle plage se situe la valeur arrondie.'},{q:'FC d’entraînement modérée : de',hint:'65 % de la FCmax (FCmax = 208 − 0,7 × âge)',unit:'/min',v:hm*.65,tol:2,d:0,tip:'D’abord estimer la FCmax, puis × 0,65.'},{q:'FC d’entraînement modérée : jusqu’à',hint:'75 % de la FCmax',unit:'/min',v:hm*.75,tol:2,d:0,tip:'FCmax × 0,75.'}],[`${f(rel,1)} → arrondi ${Math.round(rel)} → classe d’âge ${SRL[SR[sex].findIndex(q=>age<=q[0])]}: ${CAT[ci]}`,`(208 − 0,7 × ${nf(age)}) × 0,65 = ${f(hm,1)} × 0,65 = ${f(hm*.65,0)} /min`,`${f(hm,1)} × 0,75 = ${f(hm*.75,0)} /min`])}
+  more('a',[{q:'Classement VO₂max',hint:'Tableau des valeurs de référence : ligne selon l’âge et le sexe, arrondir la valeur à un nombre entier',opts:CAT,v:ci,tip:'Dans la ligne de la classe d’âge, chercher dans quelle plage se situe la valeur arrondie.'},{q:'FC d’entraînement modérée : de',hint:'65 % de la FCmax (FCmax = 208 − 0,7 × âge)',unit:'/min',v:hm*.65,tol:2,d:0,tip:'D’abord estimer la FCmax, puis × 0,65.'},{q:'FC d’entraînement modérée : jusqu’à',hint:'75 % de la FCmax',unit:'/min',v:hm*.75,tol:2,d:0,tip:'FCmax × 0,75.'}],[`${f(rel,1)} → arrondi ${Math.round(rel)} → classe d’âge ${SRL[SR[sex].indexOf(srRow(sex,age))]}: ${CAT[ci]}`,`(208 − 0,7 × ${nf(age)}) × 0,65 = ${f(hm,1)} × 0,65 = ${f(hm*.65,0)} /min`,`${f(hm,1)} × 0,75 = ${f(hm*.75,0)} /min`])}
 }
 
 
 /* ================= UKK und Cooper ================= */
 const CATS=['très faible','faible','modéré','Ø','bon','très bon','excell.'];
-function voBar(sex,age,rel,x0,x1,y,dl,show){const r=SR[sex].find(q=>age<=q[0])[1],lo=r[0]-8,hi=r[5]+8,X=v=>x0+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(x1-x0),b=[lo,...r,hi],nar=(x1-x0)<480;let o=`<text x="${x0}" y="${y-58}" font-size="13" font-weight="700" fill="var(--ink)">VO₂max ml/kg/min · valeurs de référence ${sex==='m'?'Hommes':'Femmes'}, ${SRL[SR[sex].findIndex(q=>age<=q[0])]} ans</text>`;
+function voBar(sex,age,rel,x0,x1,y,dl,show){if(!SR[sex])return '';const r=srRow(sex,age)[1],lo=r[0]-8,hi=r[5]+8,X=v=>x0+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(x1-x0),b=[lo,...r,hi],nar=(x1-x0)<480;let o=`<text x="${x0}" y="${y-58}" font-size="13" font-weight="700" fill="var(--ink)">VO₂max ml/kg/min · valeurs de référence ${sex==='m'?'Hommes':'Femmes'}, ${SRL[SR[sex].indexOf(srRow(sex,age))]} J.</text>`;
  for(let i=0;i<7;i++){const a=X(b[i]),c=X(b[i+1]);o+=`<rect class="gr" style="animation-delay:${(dl+i*.06).toFixed(2)}s" x="${(a+1).toFixed(1)}" y="${y}" width="${Math.max(0,c-a-2).toFixed(1)}" height="26" rx="5" fill="var(--t)" fill-opacity="${(.1+i*.13).toFixed(2)}"/><text x="${((a+c)/2).toFixed(1)}" y="${y+44}" text-anchor="middle" font-size="${nar?10:12}" fill="var(--sub)">${nar?CATS[i]:CAT[i]}</text>`;if(i<6)o+=`<text x="${c.toFixed(1)}" y="${y+60}" text-anchor="middle" font-size="11" fill="var(--sub)">${r[i]}</text>`}
  if(show&&Number.isFinite(rel)){const x=X(rel),tx=f(rel,1)+' ml/kg/min',w=tx.length*7.4+20,lx=Math.max(x0,Math.min(x1-w,x-w/2));o+=`<g class="fd" style="animation-delay:${dl+.8}s"><path d="M${x.toFixed(1)} ${y-2} l-8 -12 h16z" fill="var(--ink)"/><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${y}" y2="${y+26}" stroke="var(--ink)" stroke-width="3"/><rect x="${lx.toFixed(1)}" y="${y-46}" width="${w}" height="26" rx="13" fill="var(--ink)"/><text x="${(lx+w/2).toFixed(1)}" y="${y-28}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg)">${tx}</text></g>`}
  return o}
@@ -4515,7 +4515,7 @@ function geh(){
  const s=$('g-svg'),W=s.clientWidth,H=s.clientHeight,mx=Math.max(D||0,S||0)*1.15||600,X=v=>40+v/mx*(W-80);
  const y1=Math.round(H*.24),y2=y1+Math.max(100,Math.round(H*.24)),bh=46,laps=val('g','laps'),rest=val('g','rest');
  const pw=(tx,x,y,dl,inv)=>{const w=tx.length*7.4+22;return `<g class="fd" style="animation-delay:${dl}s"><rect x="${x}" y="${y-14}" width="${w}" height="28" rx="14" fill="${inv?'var(--bg)':'var(--ink)'}" stroke="var(--ink)" stroke-width="${inv?2:0}"/><text x="${x+w/2}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${inv?'var(--ink)':'var(--bg)'}">${esc(tx)}</text></g>`};
- let o='';for(let m=0;m<=mx;m+=100)o+=`<line x1="${X(m)}" x2="${X(m)}" y1="30" y2="${H-40}" stroke="var(--line)"/><text x="${X(m)}" y="${H-20}" text-anchor="middle" font-size="12" fill="var(--sub)">${m}</text>`;
+ let o='';for(let m=0,st=Math.max(100,Math.ceil(mx/5000)*100);m<=mx;m+=st)o+=`<line x1="${X(m)}" x2="${X(m)}" y1="30" y2="${H-40}" stroke="var(--line)"/><text x="${X(m)}" y="${H-20}" text-anchor="middle" font-size="12" fill="var(--sub)">${m}</text>`;
  o+=`<text x="${W-40}" y="${H-4}" text-anchor="end" font-size="12" font-weight="700" fill="var(--sub)">Mètres</text>`;
  if(SOL('g')&&Number.isFinite(S)&&Number.isFinite(L))o+=`<rect class="fd" style="animation-delay:2.4s" x="${X(L)}" y="${y1-22}" width="${Math.max(0,X(S)-X(L))}" height="${y2-y1+bh+30}" rx="8" fill="var(--ink)" fill-opacity=".06"/><text class="fd" style="animation-delay:2.6s" x="${(X(L)+X(S))/2}" y="${y2+bh+26}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sub)">Norme</text>`;
  if(Number.isFinite(D)){o+=`<text class="fd" style="animation-delay:.1s" x="40" y="${y1-12}" font-size="15" font-weight="700" fill="var(--ink)">Mesuré : ${f(D,0)} m</text><text class="fd" style="animation-delay:.1s" x="${W-40}" y="${y1-12}" text-anchor="end" font-size="13" fill="var(--sub)">${Number.isFinite(laps)?f(laps,0)+' tours de 60 m'+(rest?' + '+f(rest,0)+' m':''):''}</text>`;
@@ -7629,7 +7629,7 @@ ${S.res?`<p>Résultat : ${S.res.ok} sur ${S.res.n} correct · erreurs : ${E(derr
 /* ================= Meine Messungen: speichern, Protokoll-PDF, Retest, Teilen ================= */
 const MSK='ausdauer-messungen-v1',MTID=k=>Object.keys(T).find(t=>T[t].k===k);
 let MCOL=null,MON=false,MSEL=new Set(),MSQ='';
-function msAll(){try{return JSON.parse(localStorage.getItem(MSK)||'[]')}catch(e){return[]}}
+function msAll(){try{const a=JSON.parse(localStorage.getItem(MSK)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object'):[]}catch(e){return[]}}/* Master-Test 15.12. kaputte Eintraege */
 function msPut(L){try{localStorage.setItem(MSK,JSON.stringify(L));return true}catch(e){return false}}
 const msTxt=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('button.ti,.sr,small').forEach(x=>x.remove());return c.innerText.replace(/\s+\n/g,'\n').replace(/[ \t]+/g,' ').trim()};
 const msNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -7822,7 +7822,7 @@ document.addEventListener('input',e=>{if(e.target.id==='kd-q'){KDQ=e.target.valu
 document.addEventListener('change',e=>{if(e.target.id!=='kd-imp')return;const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let n=0;try{const j=JSON.parse(r.result);const K=Array.isArray(j)?j:j.kunden;if(!Array.isArray(K))throw 0;const L=kdAll();K.forEach(x=>{if(!x||!x.n)return;const c=L.find(y=>y.n.toLowerCase()===String(x.n).toLowerCase());if(!c){L.push(Object.assign({id:Date.now().toString(36)+n},x));n++}else if((x.u||'')>(c.u||'')){Object.assign(c,x);n++}});kdPut(L);kdList();$('kd-msg').textContent=n+' Personnes importées ou mises à jour.';$('kd-msg').className='fb ok'}catch(err){kdList();$('kd-msg').textContent='Fichier illisible – choisis un fichier client·e·s oxivo (.json).';$('kd-msg').className='fb no'}};r.readAsText(f)});
 
 const KDK='oxivo-kunden-v1';
-function kdAll(){try{return JSON.parse(localStorage.getItem(KDK)||'[]')}catch(e){return[]}}
+function kdAll(){try{const a=JSON.parse(localStorage.getItem(KDK)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object'):[]}catch(e){return[]}}
 function kdPut(L){try{localStorage.setItem(KDK,JSON.stringify(L));return true}catch(e){return false}}
 /* Geburtsdatum (14.12.2026): zentral oxBdNorm/oxBdIso/oxBdDe/oxAgeAt, Datumswähler oxBdHTML (Handy: Auswahlräder, PC: Tag · Monat · Jahr) */
 const OXMON=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -8787,7 +8787,10 @@ function kzPull(){if(!window.oxDB)return setTimeout(kzPull,200);kzFlush().then(f
 function kzOut(){kzLS(KZK,null);kzLS(KZD,null);kzLS('oxivo-kzq',null);location.replace(location.pathname)}
 
 /* ---------- Daten ---------- */
-function kzMs(){return ((KZ.d&&KZ.d.ms)||[]).filter(function(m){return m&&m.snap}).sort(function(a,b){return (a.d||'').localeCompare(b.d||'')||(a.c||0)-(b.c||0)})}
+/* Master-Test 15.12.: Kunde sieht nie Notizen, Red Flags, Einwilligung oder medizinische Angaben (Situation/Medikamente) – auch wenn der Server sie liefert */
+function kzSafe(m){try{var x=JSON.parse(JSON.stringify(m));delete x.n;delete x.R;delete x.cons;delete x.abort;if(x.v)Object.keys(x.v).forEach(function(k){if(/-med$/.test(k))delete x.v[k]});if(x.snap&&x.snap.ins)x.snap.ins=x.snap.ins.filter(function(r){return !/^(Situation|Medikament|Medication|M\u00e9dicament|Traitement)/i.test(String(r&&r[0]||''))});return x}catch(e){return null}}
+function kzKd(){var k=(KZ.d&&KZ.d.kd)||null;if(!k)return null;var x={};Object.keys(k).forEach(function(a){if(['note','med','cons','R','rf'].indexOf(a)<0)x[a]=k[a]});return x}
+function kzMs(){return ((KZ.d&&KZ.d.ms)||[]).filter(function(m){return m&&m.snap}).map(kzSafe).filter(Boolean).sort(function(a,b){return (a.d||'').localeCompare(b.d||'')||(a.c||0)-(b.c||0)})}
 function kzLast(){var L=kzMs();return L[L.length-1]||null}
 function kzPlanM(){var L=kzMs().filter(function(m){return m.tp&&m.tp.inp});return L[L.length-1]||null}
 function kzRetest(){var m=kzPlanM()||kzLast();if(!m||!m.d)return null;var w=(m.tp&&m.tp.inp&&m.tp.inp.weeks)||8;var x=new Date(m.d+'T12:00:00');x.setDate(x.getDate()+w*7);return {m:m,d:x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}}
@@ -8801,7 +8804,7 @@ function kzSpark(vals,big){var v=vals.filter(isFinite);if(v.length<2)return '';v
 
 /* ---------- Shell ---------- */
 var KZT=[['home','Start','ic-heart','Vue d’ensemble'],['plan','Plan','ic-list','Plan d’entraînement'],['prog','Progrès','ic-stat','Tests et rapports'],['chk','Check-in','ic-pen','Check-in'],['more','Menu','ic-menu','Menu']];
-function kzBoot(){try{window.msAll=function(){return kzMs()};window.kdAll=function(){return KZ.d&&KZ.d.kd?[KZ.d.kd]:[]};window.BR=function(){return (KZ.d&&KZ.d.brand)||{}};window.msPut=window.kdPut=function(){return true}}catch(e){}var a=document.getElementById('kzapp');if(!a){a=document.createElement('div');a.id='kzapp';document.body.appendChild(a)}
+function kzBoot(){try{window.msAll=function(){return kzMs()};window.kdAll=function(){var k=kzKd();return k?[k]:[]};window.BR=function(){return (KZ.d&&KZ.d.brand)||{}};window.msPut=window.kdPut=function(){return true}}catch(e){}var a=document.getElementById('kzapp');if(!a){a=document.createElement('div');a.id='kzapp';document.body.appendChild(a)}
  var col=kzLS(KZC)||'turk';if(!KZCOL[col])col='turk';a.dataset.kzc=col;document.documentElement.dataset.kzc=col;
  var kd=(KZ.d&&KZ.d.kd)||{},br=(KZ.d&&KZ.d.brand)||{},nm=kd.n||'';
  a.innerHTML='<header class="kztop"><div class="kzlogo"><span class="kzlm"><svg class="kzlg" viewBox="0 0 512 512" aria-hidden="true"><rect x="7" y="7" width="498" height="498" rx="100" fill="#fff" stroke="#141414" stroke-width="14"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/></svg></span><b>oxivo</b></div>'+(br.logo?'<img class="kzbr" alt="" src="'+kzE(br.logo)+'">':'')+
