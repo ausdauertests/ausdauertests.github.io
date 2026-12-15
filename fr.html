@@ -3297,10 +3297,17 @@ html.uepause #st2 *,html.ucon #st2 *{animation-play-state:paused!important}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[download]');if(a&&grab(a)){e.preventDefault();e.stopPropagation()}},true)}
  /* Ränder oben/unten in der iOS-App (14.12.2026): Farbe von Kopf und Leiste übernehmen, Statusleiste hell/dunkel passend */
  if(has('OxBar')){var hx=function(c){var m=String(c||'').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);if(!m||(m[4]!==undefined&&+m[4]<.05))return null;return '#'+[m[1],m[2],m[3]].map(function(v){return ('0'+(+v).toString(16)).slice(-2)}).join('')};
-  var bgAt=function(x,y){var e=document.elementFromPoint(x,y);while(e){var c=hx(getComputedStyle(e).backgroundColor);if(c)return c;e=e.parentElement}return hx(getComputedStyle(document.body).backgroundColor)||hx(getComputedStyle(document.documentElement).backgroundColor)||'#000000'};
+  var base=function(){return hx(getComputedStyle(document.body).backgroundColor)||hx(getComputedStyle(document.documentElement).backgroundColor)||'#000000'};
+  var fading=function(e){while(e&&e!==document.body){if(+getComputedStyle(e).opacity<.95)return true;e=e.parentElement}return false};
+  /* bars: fixed full-width layers, skip fading ones */
+  var bgAt=function(x,y){var L=document.elementsFromPoint(x,y),e=null;for(var n=0;n<L.length;n++){if(L[n]===document.body||L[n]===document.documentElement)break;if(!fading(L[n])){e=L[n];break}}if(!e)return base();var W=innerWidth*.9,f=null,q=e;while(q&&q!==document.body){var cs=getComputedStyle(q);if((cs.position==='fixed'||cs.position==='sticky')&&q.getBoundingClientRect().width>=W){f=q;break}q=q.parentElement}
+   if(!f)return base();while(e&&e!==document.body){var c=hx(getComputedStyle(e).backgroundColor);if(c)return c;if(e===f)break;e=e.parentElement}return base()};
   var lum=function(h){var v=parseInt(h.slice(1),16);return (0.299*(v>>16)+0.587*((v>>8)&255)+0.114*(v&255))/255};
-  var last='',sync=function(){try{var w=innerWidth,h=innerHeight,t=bgAt(w/2,1),b=bgAt(w/2,h-1),k=t+b;if(k===last)return;last=k;call('OxBar','set',{top:t,bottom:b,light:lum(t)<.55}).catch(function(){})}catch(e){}};
-  addEventListener('load',sync);document.addEventListener('visibilitychange',sync);addEventListener('resize',sync);setInterval(sync,700);setTimeout(sync,50)}
+  var last='',cand='',sync=function(now){try{var w=innerWidth,h=innerHeight,t=bgAt(w/2,1),b=bgAt(w/2,h-1);var k=t+b;if(k===last){cand='';return}if(!now&&k!==cand){cand=k;return}cand='';last=k;call('OxBar','set',{top:t,bottom:b,light:lum(t)<.55}).catch(function(){})}catch(e){}};
+  var qt=0,kick=function(){clearTimeout(qt);qt=setTimeout(function(){requestAnimationFrame(function(){sync(1)})},40)};
+  addEventListener('load',kick);document.addEventListener('visibilitychange',kick);addEventListener('resize',kick);document.addEventListener('transitionend',kick,true);document.addEventListener('animationend',kick,true);document.addEventListener('click',function(){kick();setTimeout(kick,260)},true);
+  try{var MO=new MutationObserver(kick);MO.observe(document.body,{childList:true,attributes:true,attributeFilter:['class','style','hidden','open']});MO.observe(document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+  setInterval(function(){sync()},350);setTimeout(kick,50)}
  /* Bewertungsfrage im App Store (14.12.2026): Apple-Dialog nach positiven Momenten, höchstens alle 120 Tage, ab dem 3. Moment und frühestens 2 Tage nach dem ersten; Apple begrenzt zusätzlich auf 3×/Jahr */
  if(has('OxReview')){window.oxRateHint=function(){try{var k='oxivo-rv',o=JSON.parse(localStorage.getItem(k)||'{}'),now=Date.now();o.n=(o.n||0)+1;if(!o.f)o.f=now;var ok=o.n>=3&&now-o.f>2*864e5&&(!o.t||now-o.t>120*864e5);if(ok)o.t=now;localStorage.setItem(k,JSON.stringify(o));if(ok)setTimeout(function(){call('OxReview','request').catch(function(){})},1800)}catch(e){}}}
  if(has('OxPrint')){
