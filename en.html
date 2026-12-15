@@ -3254,6 +3254,7 @@ html.uepause #st2 *,html.ucon #st2 *{animation-play-state:paused!important}
 #uecal .ucic{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:10px;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer}#uecal .ucic:hover{background:var(--tl)}#uecal .ucic svg,#uecal .ucall svg{width:20px;height:20px}
 #uecal .ucnone{color:var(--sub);font-size:14px;margin:0 0 6px}
 #uecal .ucall{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;border:0;border-radius:14px;padding:12px 14px;min-height:46px;background:var(--t);color:var(--on-t);font:inherit;font-weight:800;cursor:pointer}
+#uecal .ucabo{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}#uecal .ucabo .ucq{margin:8px 0}#uecal a.ucqb{display:inline-flex;align-items:center;text-decoration:none}#uecal .ucab{background:var(--t);color:var(--on-t);border-color:var(--t)}#uecal .ucoff{margin-top:6px;color:var(--bad)}#uecal .ucnm{display:flex;align-items:center;gap:10px;font-size:14px;margin:6px 0}#uecal .ucnm{justify-content:flex-start;text-align:left;color:var(--ink)}#uecal .ucnm input{width:22px;height:22px;flex:none;appearance:auto;-webkit-appearance:checkbox;accent-color:var(--mB,#888);opacity:1;position:static}
 #uecal .ucnote{font-size:12.5px;color:var(--sub);margin:8px 2px 0}
 @media(max-width:760px){#uecal{place-items:stretch}#uecal .ucbox{border-radius:0;height:100%}#uecal .uctop{padding-top:max(14px,env(safe-area-inset-top))}#uecal .ucbody{grid-template-columns:minmax(0,1fr);padding-bottom:max(22px,env(safe-area-inset-bottom))}}
 #ucform{position:fixed;inset:0;z-index:410;background:rgba(0,0,0,.5);display:grid;place-items:end center}
@@ -10282,8 +10283,34 @@ try{new MutationObserver(function(){if(document.getElementById('oxgate')&&!docum
    <div class="ucside"><p class="uch">Shortcuts</p><div class="ucq">${quick(r).map(q=>`<button type="button" class="ucqb" data-ucq="${esc(q[0])}" data-ucmin="${q[1]}">+ ${esc(q[0])} <small>${q[1]} min</small></button>`).join('')}<button type="button" class="ucqb" data-ucq="" data-ucmin="30">+ Own date</button></div>
    <p class="uch">${SEL===td?'Today':esc(window.ueWhen({d:SEL}))}</p>${day.length?day.map(li).join(''):'<p class="ucnone">No dates.</p>'}
    <p class="uch">Coming up</p>${next.length?next.map(li).join(''):'<p class="ucnone">Nothing planned.</p>'}
-   <button type="button" class="ucall" data-ucall>${CALI}Add all dates to your phone calendar</button><p class="ucnote">Open the file and your phone or computer calendar adds the dates with reminders.</p></div>`}
+   <button type="button" class="ucall" data-ucall>${CALI}Add all dates to your phone calendar</button><p class="ucnote">Open the file and your phone or computer calendar adds the dates with reminders.</p>${aboHTML()}</div>`}
  const CALI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
+ 
+ const FK='oxivo-calfeed',FURL='https://yjjuzhejwlxwkmsxrmav.supabase.co/functions/v1/cal?t=';
+ function feed(){try{const o=JSON.parse(localStorage.getItem(FK)||'null');return o&&o.tok?o:null}catch(e){return null}}
+ function feedPut(o){try{o?localStorage.setItem(FK,JSON.stringify(o)):localStorage.removeItem(FK)}catch(e){}}
+ const lang=()=>/en\.html$/.test(location.pathname)?'en':/fr\.html$/.test(location.pathname)?'fr':'';
+ const furl=o=>FURL+o.tok+(lang()?'&n='+lang():'');
+ function ini(n){return String(n||'').split(/\s+/).filter(Boolean).map(w=>w[0].toUpperCase()+'.').join(' ')}
+ function feedEv(o){const td=today(),a=new Date();a.setDate(a.getDate()-7);const lo=iso(a),b=new Date();b.setDate(b.getDate()+180);const hi=iso(b);
+  return all().filter(e=>e.d>=lo&&e.d<=hi).slice(0,400).map(e=>{let t=e.t;if(e.k==='rt'&&!o.nm)t='Retest '+ini(String(e.id||'').replace(/^rt:/,''));return {id:String(e.id||''),t,s:e.s||'',d:e.d,tm:e.tm||'',min:e.min||30}})}
+ let FSIG='',FBUSY=0;
+ function sync(force){const o=feed(),A=window.oxAcc&&window.oxAcc();if(!o||!A||!window.oxDB||FBUSY)return Promise.resolve(null);const ev=feedEv(o),sig=JSON.stringify(ev)+'|'+(o.nm?1:0);if(!force&&sig===FSIG)return Promise.resolve(true);FBUSY=1;
+  return Promise.resolve(window.oxDB('cal_put',{p:A.c,tok:o.tok,ev})).then(r=>{FBUSY=0;if(r===true){FSIG=sig;o.at=Date.now();feedPut(o);return true}return false}).catch(()=>{FBUSY=0;return false})}
+ window.ueCalSync=sync;
+ function tokNew(){const b=new Uint8Array(24);crypto.getRandomValues(b);return btoa(String.fromCharCode.apply(null,b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+ function aboHTML(){const o=feed();if(!o)return `<div class="ucabo"><p class="uch">Calendar subscription</p><p class="ucnote">Connect once: new Oxivo dates then appear in your phone or computer calendar by themselves.</p><button type="button" class="ucqb ucab" data-ucabo>Subscribe to calendar</button></div>`;
+  const u=furl(o),w=u.replace(/^https:/,'webcal:');
+  return `<div class="ucabo on"><p class="uch">Calendar subscription active</p><p class="ucnote">Your calendar fetches new dates by itself, every few minutes to hours depending on the app. The link is personal – do not share it.</p>
+   <div class="ucq"><a class="ucqb" href="${esc(w)}" data-uchook>Subscribe on this device</a><a class="ucqb" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(w)}" target="_blank" rel="noopener">Google Calendar</a><button type="button" class="ucqb" data-uccopy>Copy link</button></div>
+   ${(role()==='coach'||role()==='admin'||role()==='all'||role()==='doz')?`<label class="ucfc ucnm"><input type="checkbox" data-ucnm${o.nm?' checked':''}> Show client names in the subscription</label>`:''}
+   <button type="button" class="ucqb ucoff" data-ucaboff>End subscription</button></div>`}
+ document.addEventListener('click',e=>{const T=e.target;if(!T.closest)return;
+  if(T.closest('#uecal [data-ucabo]')){const o={tok:tokNew(),nm:false};feedPut(o);sync(true).then(ok=>{if(ok){toast('Calendar subscription set up.');view()}else{feedPut(null);toast('Calendar subscription is not available with this access. The “All dates” file always works.');view()}});return}
+  if(T.closest('#uecal [data-uccopy]')){const o=feed();if(!o)return;const u=furl(o);try{navigator.clipboard.writeText(u).then(()=>toast('Link copied.'),()=>toast(u))}catch(x){toast(u)}return}
+  if(T.closest('#uecal [data-ucaboff]')){const o=feed(),A=window.oxAcc&&window.oxAcc();if(o&&A&&window.oxDB)Promise.resolve(window.oxDB('cal_del',{p:A.c,tok:o.tok})).catch(()=>{});feedPut(null);FSIG='';toast('Calendar subscription ended. The old link no longer shows any dates.');view();return}
+  const nm=T.closest('#uecal [data-ucnm]');if(nm){const o=feed();if(o){o.nm=nm.checked;feedPut(o);sync(true)}}});
+ setTimeout(()=>sync(),8000);setInterval(()=>sync(),10*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>sync(),1500)});
  window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div');o.id='uecal';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Calendar');document.body.appendChild(o)}
   if(typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d))SEL=d;else SEL=today();const s=new Date(SEL+'T12:00');M=new Date(s.getFullYear(),s.getMonth(),1);
   o.innerHTML=`<div class="ucbox"><div class="uctop"><b>Calendar</b><button type="button" class="ucx0" data-ucclose aria-label="Close">×</button></div><div class="ucbody"></div></div>`;o.hidden=false;H.classList.add('ucon');view();
@@ -10301,11 +10328,11 @@ try{new MutationObserver(function(){if(document.getElementById('oxgate')&&!docum
   const dy=T.closest('#uecal [data-ucday]');if(dy){SEL=dy.dataset.ucday;const s=new Date(SEL+'T12:00');M=new Date(s.getFullYear(),s.getMonth(),1);view();return}
   const q=T.closest('#uecal [data-ucq]');if(q){form(q.dataset.ucq,q.dataset.ucmin);return}
   const x=T.closest('#uecal [data-ucics]');if(x){const ev=all().find(e=>String(e.id)===x.dataset.ucics);if(ev)exp([ev],'Oxivo_Date.ics');return}
-  const dl=T.closest('#uecal [data-ucdel]');if(dl){ownPut(own().filter(e=>e.id!==dl.dataset.ucdel));view();return}
+  const dl=T.closest('#uecal [data-ucdel]');if(dl){ownPut(own().filter(e=>e.id!==dl.dataset.ucdel));view();sync();return}
   if(T.closest('#uecal [data-ucall]')){const td=today(),E=all().filter(e=>e.d>=td);if(!E.length){toast('No upcoming dates.');return}exp(E,'Oxivo_Calendar.ics');return}
   if(T.closest('#ucform [data-ucfx]')||T.id==='ucform'){const f=$('ucform');if(f)f.remove();return}
   if(T.closest('#ucform [data-ucsave]')){const t=($('ucf-t').value||'').trim(),d=$('ucf-d').value,h=$('ucf-h').value,m=+$('ucf-m').value||30;if(!t||!/^\d{4}-\d\d-\d\d$/.test(d)){$('ucf-t').focus();return}
-   const ev={id:'o'+Date.now().toString(36),t,d,tm:h||'',min:m,s:''};const L=own();L.push(ev);ownPut(L);SEL=d;const s=new Date(d+'T12:00');M=new Date(s.getFullYear(),s.getMonth(),1);const ex=$('ucf-x').checked;$('ucform').remove();view();if(ex)exp([ev],'Oxivo_Date.ics');else toast('Date saved.');return}
+   const ev={id:'o'+Date.now().toString(36),t,d,tm:h||'',min:m,s:''};const L=own();L.push(ev);ownPut(L);SEL=d;const s=new Date(d+'T12:00');M=new Date(s.getFullYear(),s.getMonth(),1);const ex=$('ucf-x').checked;$('ucform').remove();view();sync();if(ex)exp([ev],'Oxivo_Date.ics');else toast('Date saved.');return}
   if(T.closest('#uecal [data-ucclose]')||T.closest('#uecal .ucgo[data-st2go]'))setTimeout(close,0)});
  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const f=$('ucform');if(f){f.remove();e.stopPropagation();return}const o=$('uecal');if(o&&!o.hidden){close();e.stopPropagation()}},true);
  addEventListener('hashchange',()=>{const o=$('uecal');if(o&&!o.hidden)close()});
