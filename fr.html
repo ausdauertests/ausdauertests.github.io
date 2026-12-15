@@ -3483,7 +3483,27 @@ html.oxtop #st2 .ueband .st2pk.lyin,html.oxtop #st2 .ueband .uecta{margin-top:12
  #uecal .ucfab svg{width:26px;height:26px}#uecal .ucbody{padding-bottom:96px}
  #uecal .ucqw .ucqb{min-height:56px;padding:8px 14px 8px 8px}}
 #uecal .ucday .ucgo{padding-left:28px}#uecal .ucday .ucev::before{left:12px}
-#uecal .ucday .uctx b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}/*<UE*/</style>
+#uecal .ucday .uctx b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+
+#uecal .ucng{align-items:center;gap:2px}#uecal .ucng .ucar{border:0;background:none;min-width:40px;height:40px;font-size:26px;color:var(--ink)}#uecal .ucng .ucar:hover{background:var(--tl)}
+#uecal .ucng .uctd{height:34px;border-radius:999px;font-size:13px;padding:0 12px;margin-right:4px;background:var(--tl);border:0}
+#uecal .ucwk{display:flex;align-items:center;justify-content:center;gap:4px;margin:6px auto 0;border:0;background:none;color:var(--sub);font:inherit;font-size:12.5px;font-weight:700;min-height:34px;padding:0 12px;border-radius:999px;cursor:pointer}#uecal .ucwk svg{width:16px;height:16px}
+#uecal .ucday .ucgo{padding:10px 6px 10px 12px;gap:12px}#uecal .ucday .ucev::before{display:none}
+#uecal .ucico,#uecal .ucav{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--tl);color:var(--ink)}#uecal .ucico .ic{width:19px;height:19px;margin:0}
+#uecal .ucav{border-radius:50%;font-size:13px;font-weight:800;letter-spacing:.02em;background:color-mix(in srgb,var(--mB,#888) 22%,var(--card));color:var(--ink)}
+#uecal .uck-rt .ucav,#uecal .uck-rt .ucico{background:color-mix(in srgb,#2bb3a9 22%,var(--card))}#uecal .uck-asg .ucico{background:color-mix(in srgb,#e0a21a 22%,var(--card));color:#e0a21a}#uecal .uck-cls .ucico{background:color-mix(in srgb,#8e6cf0 22%,var(--card));color:#8e6cf0}
+#uecal .ucday .uctx small{white-space:nowrap}
+#uecal .ucnx{background:var(--met,var(--t));color:var(--mT,var(--on-t))}#uecal .ucnx.ucnow{background:var(--met,var(--t));color:var(--mT,var(--on-t));box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--mB,var(--ink))}
+#uecal .ucempty{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:18px 14px;border-style:dashed}#uecal .ucempty .ucnone{margin:0}#uecal .ucico.ucbig{width:46px;height:46px;border-radius:14px;color:var(--sub)}#uecal .ucempty .ucnew{border:1px solid var(--line)}
+#uecal details.ucabo.on{border:0;padding:0;margin:0}
+#uecal .ucabs{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;min-height:44px;font-size:14.5px}#uecal .ucabs::-webkit-details-marker{display:none}#uecal .ucabs b{flex:1}
+#uecal .ucok{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,#2bb3a9 22%,var(--card));color:#2bb3a9}#uecal .ucok svg{width:17px;height:17px}
+#uecal .ucchev{width:18px;height:18px;color:var(--sub);transition:transform .2s}#uecal details[open] .ucchev{transform:rotate(90deg)}
+#uecal details.ucabo.on[open]>.ucnote{margin-top:6px}
+@keyframes ucin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes ucnx1{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}@keyframes ucpv1{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}@keyframes ucfd{from{opacity:0}to{opacity:1}}
+#uecal .ucin{animation:ucin .28s ease}#uecal .ucgrid.ucnx1{animation:ucnx1 .26s ease}#uecal .ucgrid.ucpv1{animation:ucpv1 .26s ease}#uecal .ucgrid.ucfd{animation:ucfd .25s ease}
+@media(prefers-reduced-motion:reduce){#uecal .ucin,#uecal .ucgrid{animation:none!important}}
+@media(max-width:760px){#uecal .ucmain{padding:10px 8px 4px}#uecal .ucd{aspect-ratio:auto;height:46px}}/*<UE*/</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -10784,27 +10804,39 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
   const u=URL.createObjectURL(new Blob([t],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Prêt pour le calendrier du téléphone – ouvre le fichier et ajoute-le.')}
  function toast(t){let o=$('uectoast');if(!o){o=document.createElement('div');o.id='uectoast';o.setAttribute('role','status');document.body.appendChild(o)}o.textContent=t;o.classList.add('on');clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove('on'),3200)}
  
- let M=null,SEL=today(),MORE=0;
+ let M=null,SEL=today(),MORE=0,WK=null,ANI='',ABOOPEN=0;
+ const isPh=()=>{try{return matchMedia('(max-width:760px)').matches}catch(e){return false}};
+ const wkOn=()=>isPh()&&WK!==false;
+ const addD=(k,n)=>{const d=new Date(k+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+ const monOf=k=>{const d=new Date(k+'T12:00');return addD(k,-((d.getDay()+6)%7))};
  const QI={'Rendez-vous de test':'timer','Retest':'refresh','Entretien client':'chat','Rendez-vous de classe':'list','Enseignement':'beamer','Vérifier les remises':'task','Classe en direct':'play','Temps d’étude':'doc','Tour de cartes':'shuffle','Exercer les tests':'timer'};
  const LG=()=>lang()==='en'?'en-GB':lang()==='fr'?'fr-CH':'fr-CH';
  function soon(e){if(!e.tm)return '';const a=new Date(e.d+'T'+e.tm+':00'),n=Date.now(),mi=Math.round((a-n)/60000),en=a.getTime()+(e.min||30)*60000;if(n>=a&&n<en)return 'now';if(mi<0||mi>720)return '';try{const R=new Intl.RelativeTimeFormat(LG(),{numeric:'auto',style:'short'});return mi<60?R.format(mi,'minute'):R.format(Math.round(mi/60),'hour')}catch(x){return ''}}
  
- function li(e){const ed=e.k==='own'&&e.id,tm=e.tm||'',dur=e.min&&tm?e.min+' min':'';
-  const sub=(e.over?'en retard':'')+(e.over&&e.s?' · ':'')+(e.s||'');
-  return `<div class="ucev uck-${e.k}${e.over?' ucov':''}"><button type="button" class="ucgo" ${ed?`data-ucedit="${esc(e.id)}"`:e.go?`data-st2go="${esc(e.go)}" data-ucclose`:''}><span class="uctm${tm?'':' ucad'}"><em>${tm||'Toute la journée'}</em>${dur?`<small>${dur}</small>`:''}</span><span class="uctx"><b>${esc(e.t)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${e._nx?`<span class="ucnx${e._nx==='now'?' ucnow':''}">${e._nx==='now'?'Maintenant':esc(e._nx)}</span>`:''}</button><button type="button" class="ucic" data-ucics="${esc(e.id||'')}" aria-label="Dans le calendrier du téléphone">${CALI}</button>${e.k==='cls'&&e.mine?`<button type="button" class="ucic" data-ucdelc="${esc(e.cid)}" aria-label="Supprimer"><i class="ic ic-close"></i></button>`:''}</div>`}
+ const QX=[['Rendez-vous de test','timer'],['Retest','refresh'],['Entretien client','chat'],['Rendez-vous de classe','list'],['Enseignement','beamer'],['Vérifier les remises','task'],['Classe en direct','play'],['Temps d’étude','doc'],['Tour de cartes','shuffle'],['Exercer les tests','timer']];
+ function lead(e){if(e.k==='rt'){const n=String(e.id||'').replace(/^rt:/,'');return {av:ini(n).replace(/\./g,'').replace(/ /g,'').slice(0,2)}}
+  if(e.k==='cls')return {ic:'list'};if(e.k==='asg')return {ic:String(e.go||'').indexOf('bt')>=0?'bt':'task'};
+  const q=QX.find(x=>e.t===x[0]||e.t.indexOf(x[0]+' ')===0);if(q){const rest=e.t.slice(q[0].length).trim();if(rest&&(q[0]==='Rendez-vous de test'||q[0]==='Retest'||q[0]==='Entretien client')&&/^[A-ZÄÖÜÉÈ]/.test(rest))return {av:ini(rest).replace(/\./g,'').replace(/ /g,'').slice(0,2)};return {ic:q[1]}}
+  return {ic:'pen'}}
+ function li(e){const ed=e.k==='own'&&e.id,tm=e.tm||'',L=lead(e);
+  const meta=(tm?tm+(e.min?' · '+e.min+' min':''):'Toute la journée')+(e.over?' · en retard':'')+(e.s?' · '+e.s:'');
+  return `<div class="ucev uck-${e.k}${e.over?' ucov':''}"><button type="button" class="ucgo" ${ed?`data-ucedit="${esc(e.id)}"`:e.go?`data-st2go="${esc(e.go)}" data-ucclose`:''}>${L.av?`<span class="ucav">${esc(L.av)}</span>`:`<span class="ucico"><i class="ic ic-${L.ic}"></i></span>`}<span class="uctx"><b>${esc(e.t)}</b><small>${esc(meta)}</small></span>${e._nx?`<span class="ucnx${e._nx==='now'?' ucnow':''}">${e._nx==='now'?'Maintenant':esc(e._nx)}</span>`:''}</button><button type="button" class="ucic" data-ucics="${esc(e.id||'')}" aria-label="Dans le calendrier du téléphone">${CALI}</button>${e.k==='cls'&&e.mine?`<button type="button" class="ucic" data-ucdelc="${esc(e.cid)}" aria-label="Supprimer"><i class="ic ic-close"></i></button>`:''}</div>`}
+ function step(n){ANI=n>0?' ucnx1':' ucpv1';if(wkOn())SEL=addD(SEL,7*n);else M=new Date(M.getFullYear(),M.getMonth()+n,1);view()}
  function view(){const o=$('uecal');if(!o)return;const r=role(),td=today(),E=all(),by={};E.forEach(e=>(by[e.d]=by[e.d]||[]).push(e));
-  const y=M.getFullYear(),m=M.getMonth(),f=new Date(y,m,1),off=(f.getDay()+6)%7,n=new Date(y,m+1,0).getDate();let cells='';
-  for(let i=0;i<off;i++)cells+='<span class="ucx"></span>';
-  for(let d=1;d<=n;d++){const k=y+'-'+p2(m+1)+'-'+p2(d),L=by[k]||[];cells+=`<button type="button" class="ucd${k===td?' uct':''}${k===SEL?' ucs':''}${k<td?' ucp':''}" data-ucday="${k}" aria-label="${d}. ${MON[m]}${L.length?', '+L.length+' Rendez-vous'+(L.length>1?'e':''):''}"><b>${d}</b>${L.length?`<i>${L.slice(0,3).map(e=>`<u class="uck-${e.k}"></u>`).join('')}</i>`:''}</button>`}
+  const wk=wkOn(),cell=k=>{const L=by[k]||[],d=+k.slice(8,10),mm=+k.slice(5,7)-1;return `<button type="button" class="ucd${k===td?' uct':''}${k===SEL?' ucs':''}${k<td?' ucp':''}" data-ucday="${k}" aria-label="${d}. ${MON[mm]}${L.length?', '+L.length+' Rendez-vous'+(L.length>1?'e':''):''}"><b>${d}</b>${L.length?`<i>${L.slice(0,3).map(e=>`<u class="uck-${e.k}"></u>`).join('')}</i>`:''}</button>`};
+  let cells='',y,m;
+  if(wk){const w0=monOf(SEL);for(let i=0;i<7;i++)cells+=cell(addD(w0,i));const mid=new Date(addD(w0,3)+'T12:00');y=mid.getFullYear();m=mid.getMonth()}
+  else{y=M.getFullYear();m=M.getMonth();const f=new Date(y,m,1),off=(f.getDay()+6)%7,n=new Date(y,m+1,0).getDate();for(let i=0;i<off;i++)cells+='<span class="ucx"></span>';for(let d=1;d<=n;d++)cells+=cell(y+'-'+p2(m+1)+'-'+p2(d))}
+  const curM=new Date();const atToday=wk?monOf(SEL)===monOf(td):(y===curM.getFullYear()&&m===curM.getMonth());
   const day=by[SEL]||[],nx=E.filter(e=>e.d>SEL),lim=MORE?40:8,next=nx.slice(0,lim);let grp='',last='';
   const card=L=>`<div class="ucday">${L.map(li).join('')}</div>`;
   {let cur=[];const flush=()=>{if(cur.length){grp+=card(cur);cur=[]}};next.forEach(e=>{if(e.d!==last){flush();grp+=`<p class="ucdh">${esc(window.ueWhen({d:e.d}))}</p>`;last=e.d}cur.push(e)});flush()}
-  const fd=feed();if(SEL===td){const nx0=day.find(e=>e.tm&&soon(e));day.forEach(e=>delete e._nx);if(nx0)nx0._nx=soon(nx0)}
-  o.querySelector('.ucbody').innerHTML=`<div class="ucmain"><div class="ucnav"><b>${MON[m]} ${y}</b><span class="ucng"><button type="button" class="ucar" data-ucm="-1" aria-label="Mois précédent">‹</button><button type="button" class="uctd" data-ucday="${td}">Aujourd’hui</button><button type="button" class="ucar" data-ucm="1" aria-label="Mois suivant">›</button></span></div>
-   <div class="ucgrid">${WD.map(w=>`<span class="ucw">${w}</span>`).join('')}${cells}</div>
+  const ani=ANI;ANI='';const fd=feed();if(SEL===td){const nx0=day.find(e=>e.tm&&soon(e));day.forEach(e=>delete e._nx);if(nx0)nx0._nx=soon(nx0)}
+  o.querySelector('.ucbody').innerHTML=`<div class="ucmain"><div class="ucnav"><b>${MON[m]} ${y}</b><span class="ucng">${atToday&&SEL===td?'':`<button type="button" class="uctd" data-ucday="${td}">Aujourd’hui</button>`}<button type="button" class="ucar" data-ucm="-1" aria-label="${wk?'Semaine précédente':'Mois précédent'}">‹</button><button type="button" class="ucar" data-ucm="1" aria-label="${wk?'Semaine suivante':'Mois suivant'}">›</button></span></div>
+   <div class="ucgrid${ani}">${WD.map(w=>`<span class="ucw">${w}</span>`).join('')}${cells}</div>${isPh()?`<button type="button" class="ucwk" data-ucwk>${wk?'Afficher tout le mois':'Afficher la semaine'}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${wk?'M6 9l6 6 6-6':'M6 15l6-6 6 6'}"/></svg></button>`:''}
    <div class="ucleg"><span><u class="uck-own"></u>Personnels</span><span><u class="uck-asg"></u>Devoirs</span><span><u class="uck-rt"></u>Retests</span><span><u class="uck-cls"></u>Classe</span></div></div>
    <div class="ucqw"><p class="uch">Nouveau rendez-vous</p><div class="ucq">${quick(r).map(q=>`<button type="button" class="ucqb" data-ucq="${esc(q[0])}" data-ucmin="${q[1]}"${q[2]?' data-uccls="1"':''}><span class="ucqi"><i class="ic ic-${QI[q[0]]||'pen'}"></i></span><span>${esc(q[0])} <small>${q[1]} min</small></span></button>`).join('')}<button type="button" class="ucqb ucqe" data-ucq="" data-ucmin="30"><span class="ucqi"><i class="ic ic-pen"></i></span><span>Rendez-vous personnel</span></button></div></div>
-   <div class="ucside"><p class="uch">${SEL===td?'Aujourd’hui':esc(window.ueWhen({d:SEL}))}${day.length?` <span class="ucn">${day.length}</span>`:''}</p>${day.length?card(day):`<div class="ucempty"><p class="ucnone">Aucun rendez-vous.</p><button type="button" class="ucnew" data-ucnew>+ Rendez-vous ce jour-là</button></div>`}
+   <div class="ucside"><p class="uch">${SEL===td?'Aujourd’hui':esc(window.ueWhen({d:SEL}))}${day.length?` <span class="ucn">${day.length}</span>`:''}</p>${day.length?card(day).replace('class="ucday"','class="ucday ucin"'):`<div class="ucempty ucin"><span class="ucico ucbig"><i class="ic ic-list"></i></span><p class="ucnone">Libre ce jour-là</p><button type="button" class="ucnew" data-ucnew>+ Rendez-vous</button></div>`}
    <p class="uch">Prochainement</p>${next.length?grp:'<p class="ucnone">Rien de prévu.</p>'}${nx.length>lim?`<button type="button" class="ucmore" data-ucmore>Afficher plus de rendez-vous</button>`:''}</div>
    <div class="ucout">${aboHTML()}<div class="ucfile"><button type="button" class="ucall${fd?'':' ucall2'}" data-ucall>${CALI}Tous les rendez-vous en fichier</button><p class="ucnote">Ouvre le fichier : le calendrier du téléphone ou du PC ajoute les rendez-vous avec rappel.</p></div></div>`}
  const CALI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
@@ -10824,12 +10856,12 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
  function tokNew(){const b=new Uint8Array(24);crypto.getRandomValues(b);return btoa(String.fromCharCode.apply(null,b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
  function aboHTML(){const o=feed();if(!o)return `<div class="ucabo"><p class="uch">Connexion au calendrier du téléphone</p><p class="ucnote">Connecte-toi une fois : les nouveaux rendez-vous Oxivo apparaissent ensuite d’eux-mêmes dans le calendrier de ton téléphone ou PC.</p><button type="button" class="ucqb ucab" data-ucabo>Connecter au calendrier du téléphone</button></div>`;
   const u=furl(o),w=u.replace(/^https:/,'webcal:');
-  return `<div class="ucabo on"><p class="uch">Calendrier du téléphone connecté</p><p class="ucnote">Ton calendrier récupère lui-même les nouveaux rendez-vous, toutes les quelques minutes à quelques heures selon l’application. Le lien est personnel – ne le partage pas.</p>
+  return `<details class="ucabo on"${ABOOPEN?' open':''}><summary class="ucabs"><span class="ucok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Calendrier du téléphone connecté</b><svg class="ucchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><p class="ucnote">Ton calendrier récupère lui-même les nouveaux rendez-vous, toutes les quelques minutes à quelques heures selon l’application. Le lien est personnel – ne le partage pas.</p>
    <div class="ucq">${/Android/i.test(navigator.userAgent)?'':`<a class="ucqb" href="${esc(w)}" data-uchook>Connecter cet appareil</a>`}<a class="ucqb" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(w)}" target="_blank" rel="noopener">Google Agenda</a><button type="button" class="ucqb" data-uccopy>Copier le lien</button></div>
    ${(role()==='coach'||role()==='admin'||role()==='all'||role()==='doz')?`<label class="ucfc ucnm"><input type="checkbox" data-ucnm${o.nm?' checked':''}> Afficher le nom des clients dans le calendrier du téléphone</label>`:''}
-   <button type="button" class="ucqb ucoff" data-ucaboff>Déconnecter</button></div>`}
+   <button type="button" class="ucqb ucoff" data-ucaboff>Déconnecter</button></details>`}
  document.addEventListener('click',e=>{const T=e.target;if(!T.closest)return;
-  if(T.closest('#uecal [data-ucabo]')){const o={tok:tokNew(),nm:false};feedPut(o);sync(true).then(ok=>{if(ok){toast('Calendrier du téléphone connecté.');view()}else{feedPut(null);toast('La connexion n’est pas possible avec cet accès. Le fichier « Tous les rendez-vous » fonctionne toujours.');view()}});return}
+  if(T.closest('#uecal [data-ucabo]')){const o={tok:tokNew(),nm:false};feedPut(o);sync(true).then(ok=>{if(ok){ABOOPEN=1;toast('Calendrier du téléphone connecté.');view()}else{feedPut(null);toast('La connexion n’est pas possible avec cet accès. Le fichier « Tous les rendez-vous » fonctionne toujours.');view()}});return}
   if(T.closest('#uecal [data-uccopy]')){const o=feed();if(!o)return;const u=furl(o);try{navigator.clipboard.writeText(u).then(()=>toast('Lien copié.'),()=>toast(u))}catch(x){toast(u)}return}
   if(T.closest('#uecal [data-ucaboff]')){const o=feed(),A=window.oxAcc&&window.oxAcc();if(o&&A&&window.oxDB)Promise.resolve(window.oxDB('cal_del',{p:A.c,tok:o.tok})).catch(()=>{});feedPut(null);FSIG='';toast('Connexion coupée. L’ancien lien n’affiche plus de rendez-vous.');view();return}
   const nm=T.closest('#uecal [data-ucnm]');if(nm){const o=feed();if(o){o.nm=nm.checked;feedPut(o);sync(true)}}});
@@ -10845,7 +10877,7 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
   const sub=await pushSubOf();if(sub&&window.oxDB)Promise.resolve(window.oxDB('push_plan',{endpoint:sub.endpoint,tag:'cal-'+e.id,at:w.toISOString(),title:t.slice(0,80),body:b.slice(0,200),url:'/'})).catch(()=>{})}
  async function remCancel(e){const L=LNp();if(L){try{await L.cancel({notifications:[{id:fnv('cal'+e.id)}]})}catch(x){}return}const sub=await pushSubOf();if(sub&&window.oxDB)Promise.resolve(window.oxDB('push_plan',{endpoint:sub.endpoint,tag:'cal-'+e.id,at:null,title:'',body:null,url:null})).catch(()=>{})}
  window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div');o.id='uecal';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Calendrier');document.body.appendChild(o)}
-  MORE=0;if(typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d))SEL=d;else SEL=today();const s=new Date(SEL+'T12:00');M=new Date(s.getFullYear(),s.getMonth(),1);
+  MORE=0;WK=null;ABOOPEN=0;if(typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d))SEL=d;else SEL=today();const s=new Date(SEL+'T12:00');M=new Date(s.getFullYear(),s.getMonth(),1);
   let dl='';try{dl=new Date().toLocaleDateString(LG(),{weekday:'long',day:'numeric',month:'long'})}catch(x){}
   o.innerHTML=`<div class="ucbox"><div class="uctop"><span class="ucti"><b>Calendrier</b><small>${esc(dl)}</small></span><button type="button" class="ucx0" data-ucclose aria-label="Fermer"><i class="ic ic-close"></i></button></div><div class="ucbody"></div><button type="button" class="ucfab" data-ucnew aria-label="Nouveau rendez-vous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>`;o.hidden=false;H.classList.add('ucon');view();
   loadExt(true).then(()=>{if(!o.hidden)view()});setTimeout(()=>{const b=o.querySelector('.ucbox');if(b){b.tabIndex=-1;b.focus({preventScroll:true})}},30)};
@@ -10859,7 +10891,8 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
   document.body.appendChild(f);if(cls){const A=window.oxAcc&&window.oxAcc();if(A&&window.oxDB)Promise.resolve(window.oxDB('list_classes',{p:A.c})).then(L=>{const k=$('ucf-k');if(!k)return;(Array.isArray(L)?L:[]).forEach((x,i)=>{const o=document.createElement('option');o.value=x.name;o.textContent=x.name;if(i===0)o.selected=true;k.appendChild(o)})}).catch(()=>{})}f.dataset.cls=cls?'1':'';setTimeout(()=>{const i=$('ucf-t');if(i){i.focus();if(!t&&!ev)i.select()}},30)}
  document.addEventListener('click',e=>{const T=e.target;if(!T.closest)return;
   if(T.closest('#uecal [data-ucclose]')){close();return}
-  const md=T.closest('#uecal [data-ucm]');if(md){M=new Date(M.getFullYear(),M.getMonth()+(+md.dataset.ucm),1);view();return}
+  const md=T.closest('#uecal [data-ucm]');if(md){step(+md.dataset.ucm);return}
+  if(T.closest('#uecal [data-ucwk]')){WK=!wkOn();if(WK===false){const s0=new Date(SEL+'T12:00');M=new Date(s0.getFullYear(),s0.getMonth(),1)}ANI=' ucfd';view();return}
   const dy=T.closest('#uecal [data-ucday]');if(dy){SEL=dy.dataset.ucday;const s=new Date(SEL+'T12:00');M=new Date(s.getFullYear(),s.getMonth(),1);view();return}
   const q=T.closest('#uecal [data-ucq]');if(q){form(q.dataset.ucq,q.dataset.ucmin,q.dataset.uccls==='1');return}
   const x=T.closest('#uecal [data-ucics]');if(x){const ev=all().find(e=>String(e.id)===x.dataset.ucics);if(ev)exp([ev],'Oxivo_Rendez-vous.ics');return}
@@ -10877,7 +10910,7 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
    const rr=$('ucf-r')?$('ucf-r').value:'15',ev={id:id0||'o'+Date.now().toString(36),t,d,tm:h||'',min:m,s:'',r:rr};const L=own().filter(x=>x.id!==id0);L.push(ev);ownPut(L);SEL=d;const s0=new Date(d+'T12:00');M=new Date(s0.getFullYear(),s0.getMonth(),1);const ex=$('ucf-x').checked;f.remove();view();sync();remPlan(ev);if(ex)exp([ev],'Oxivo_Rendez-vous.ics');else toast(id0?'Rendez-vous modifié.':'Rendez-vous enregistré.');return}
   if(T.closest('#uecal [data-ucclose]')||T.closest('#uecal .ucgo[data-st2go]'))setTimeout(close,0)});
  let SX=null;document.addEventListener('touchstart',e=>{SX=e.target.closest&&e.target.closest('#uecal .ucgrid')&&e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
- document.addEventListener('touchend',e=>{if(!SX||!M)return;const t=e.changedTouches[0],dx=t.clientX-SX[0],dy=t.clientY-SX[1];SX=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5){M=new Date(M.getFullYear(),M.getMonth()+(dx<0?1:-1),1);view()}},{passive:true});
+ document.addEventListener('touchend',e=>{if(!SX||!M)return;const t=e.changedTouches[0],dx=t.clientX-SX[0],dy=t.clientY-SX[1];SX=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const f=$('ucform');if(f){f.remove();e.stopPropagation();return}const o=$('uecal');if(o&&!o.hidden){close();e.stopPropagation()}},true);
  addEventListener('hashchange',()=>{const o=$('uecal');if(o&&!o.hidden)close()});
 })();
