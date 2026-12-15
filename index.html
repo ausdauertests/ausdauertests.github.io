@@ -674,6 +674,54 @@ html.oxkz,html.oxkz body{overflow:auto!important;background:var(--bg)}
 
 .asvbar{position:fixed;left:0;right:0;top:0;z-index:9500;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px calc(8px);padding-top:max(8px,env(safe-area-inset-top));background:#b45309;color:#fff;font-size:13.5px}.asvbar button{flex:none;min-height:30px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:700 13px DM Sans,Arial;cursor:pointer}
 html.asview body{padding-top:42px}
+/* Admin-Cockpit Ausbau (15.12.) */
+#ckv{--ckok:#1f9d55;--ckmid:#d97706;--ckoff:#d43d2f;--cknone:color-mix(in srgb,var(--ink) 35%,transparent)}
+.ckbox{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px 10px;margin:0 0 12px;min-width:0}.ckbox>.lkh:first-child{margin-top:0}
+.ckcols{display:grid;grid-template-columns:1fr;gap:0 12px}@media(min-width:900px){.ckcols{grid-template-columns:1fr 1fr}}
+.cktr{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font:700 11.5px DM Sans,Arial;white-space:nowrap;vertical-align:1px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--sub)}.cktr.up{color:var(--ckok);background:color-mix(in srgb,var(--ckok) 14%,transparent)}.cktr.dn{color:var(--ckoff);background:color-mix(in srgb,var(--ckoff) 13%,transparent)}
+.ckatt{margin:0 0 14px}.ckat{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;margin:0 0 6px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.ckat:disabled{cursor:default}
+.ckat>i:first-child{flex:none;width:10px;height:10px;border-radius:50%;background:var(--cknone)}.ckat.a-warn>i:first-child{background:var(--ckmid)}.ckat.a-bad>i:first-child{background:var(--ckoff)}.ckat.a-info>i:first-child{background:color-mix(in srgb,var(--ink) 55%,transparent)}
+.ckat>span{flex:1;min-width:0}.ckat b{display:block;font-size:14.5px}.ckat small{display:block;color:var(--sub);font-size:12.5px;overflow-wrap:anywhere}.ckat .ic{flex:none;opacity:.5}
+.ckchart{display:block;width:100%;height:auto;color:var(--ink)}.ckax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--sub);margin-top:4px}
+.cklg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--sub)}.cklg span{display:inline-flex;align-items:center;gap:6px}.cklg i{width:10px;height:10px;border-radius:3px;background:var(--ink)}
+.ckheat{display:grid;grid-template-columns:26px repeat(24,1fr);gap:2px;align-items:center}.ckheat b{font:600 11px DM Sans,Arial;color:var(--sub)}.ckheat i{display:block;aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--ink) calc(var(--a)*100%),color-mix(in srgb,var(--ink) 5%,transparent))}.ckheat em{font:normal 10.5px DM Sans,Arial;color:var(--sub);text-align:left}
+.cktop{list-style:none;margin:0;padding:0;counter-reset:ckt}.cktop li{counter-increment:ckt}.cktop button{display:grid;grid-template-columns:22px minmax(0,1.4fr) minmax(40px,1fr) 44px;align-items:center;gap:8px;width:100%;padding:7px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cktop button::before{content:counter(ckt);font:700 12px DM Sans,Arial;color:var(--sub)}.cktop li:last-child button{border-bottom:0}.cktop i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ink) var(--w),color-mix(in srgb,var(--ink) 8%,transparent) var(--w))}.cktop em{font:700 13px DM Sans,Arial;font-style:normal;text-align:right}
+.ckpi{min-width:0;display:block}.ckpi b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ckpi small{display:block;color:var(--sub);font-size:12.5px;line-height:1.35;overflow-wrap:anywhere}
+.opsfr .cktr{margin-left:4px}
+.ckfoot{margin:6px 0 0;flex-wrap:wrap}.ckfoot button{display:inline-flex;align-items:center;gap:8px}
+.ckamp{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}.ckamp::-webkit-scrollbar{display:none}.ckamp button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px DM Sans,Arial;cursor:pointer}.ckamp button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.ckamp b{font-variant-numeric:tabular-nums}
+.ckamp i,.ckpill i{width:9px;height:9px;border-radius:50%;background:var(--cknone)}.a-ok>i:first-child,.ckamp .a-ok i,.ckpill.a-ok i{background:var(--ckok)}.ckamp .a-mid i,.ckpill.a-mid i{background:var(--ckmid)}.ckamp .a-off i,.ckpill.a-off i{background:var(--ckoff)}
+.ckp{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;margin:0 0 6px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;box-sizing:border-box}div.ckp{cursor:default}.ckp .ckpi{flex:1}.ckp>.ic{flex:none;opacity:.45}
+.ckav{flex:none;position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:color-mix(in srgb,var(--ink) 9%,var(--bg));color:var(--ink);font:800 14px DM Sans,Arial;letter-spacing:.02em}
+.ckav::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;border:2px solid var(--card);background:var(--cknone)}.ckav.a-ok::after{background:var(--ckok)}.ckav.a-mid::after{background:var(--ckmid)}.ckav.a-off::after{background:var(--ckoff)}
+.ckav.big{width:64px;height:64px;font-size:22px}.ckav.big::after{width:15px;height:15px;border-color:var(--bg)}
+.ckpn{flex:none;text-align:right}.ckpn b{display:block;font:800 18px DM Sans,Arial;font-variant-numeric:tabular-nums}.ckpn small{font-size:11px;color:var(--sub)}
+@media(max-width:520px){.ckp .cktr{display:none}.ckpn small{display:none}}
+.ckph{margin:0 0 10px}.ckph .cksm{display:inline-flex;align-items:center;gap:6px}.ckbk{transform:rotate(180deg)}
+.ckpro{display:flex;align-items:center;gap:14px;margin:0 0 12px}.ckpro>div{min-width:0}.ckpro h3{margin:0;font-size:clamp(20px,3vw,26px);overflow-wrap:anywhere}.ckpro small{display:block;color:var(--sub);font-size:13px;overflow-wrap:anywhere}.ckpro code{font-size:12.5px}
+.ckpill{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font:600 12.5px DM Sans,Arial}
+.ckacts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.ckacts .cksm{display:inline-flex;align-items:center;gap:6px}
+.ckgrid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 12px}
+.ckt{padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-width:0}.ckt b{display:block;font:800 22px DM Sans,Arial;line-height:1.15;overflow-wrap:anywhere}.ckt span{display:block;font-weight:700;font-size:13.5px}.ckt small{display:block;color:var(--sub);font-size:12px;line-height:1.35}.ckt.warn{border-color:color-mix(in srgb,var(--ckmid) 55%,var(--line));background:color-mix(in srgb,var(--ckmid) 8%,var(--card))}
+.ckcal{display:flex;gap:6px}.ckcwd{display:grid;grid-template-rows:repeat(7,1fr);gap:3px}.ckcwd b{font:600 10.5px DM Sans,Arial;color:var(--sub);line-height:1;display:flex;align-items:center}
+.ckcg{flex:1;display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}.ckcg i{display:block;aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.ckcg i[data-l="1"]{background:color-mix(in srgb,var(--ink) 25%,transparent)}.ckcg i[data-l="2"]{background:color-mix(in srgb,var(--ink) 48%,transparent)}.ckcg i[data-l="3"]{background:color-mix(in srgb,var(--ink) 72%,transparent)}.ckcg i[data-l="4"]{background:var(--ink)}.ckcg i.fut{background:none;outline:1px dashed var(--line);outline-offset:-1px}
+.ckhrs{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;align-items:end;height:90px}.ckhrs i{display:block;height:max(3px,var(--h));border-radius:3px 3px 0 0;background:var(--ink)}
+.ckrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.ckrow:last-child{border-bottom:0}.ckrow span{min-width:0;overflow-wrap:anywhere}.ckrow small{display:block;color:var(--sub);font-size:12px}.ckrow b{flex:none;font-variant-numeric:tabular-nums}.ckrow b.bad,.ckchips .bad b{color:var(--ckoff)}
+.ckcls{display:grid;grid-template-columns:1fr;gap:0 12px}@media(min-width:900px){.ckcls{grid-template-columns:1fr 1fr}}
+.ckclh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.ckclh h3{margin:0;font-size:18px;overflow-wrap:anywhere}.ckclh small{color:var(--sub);font-size:12.5px}
+.ckbig{flex:none;text-align:right;font-size:14px;color:var(--sub)}.ckbig b{font:800 26px DM Sans,Arial;color:var(--ink)}.ckbig small{display:block;font-size:11.5px}
+.ckmeter{height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 8%,transparent);margin:10px 0}.ckmeter i{display:block;height:100%;width:var(--w);border-radius:4px;background:var(--ink)}
+.ckmini{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--sub)}.ckmini b{color:var(--ink)}
+.ckchips{display:flex;flex-wrap:wrap;gap:6px}.ckchips span,.ckchips button{display:inline-flex;flex-direction:column;align-items:flex-start;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 13px DM Sans,Arial;text-align:left}.ckchips span{flex-direction:row;gap:4px}.ckchips button{cursor:pointer}.ckchips small{font-size:11px;color:var(--sub)}
+.ckt3{margin:0;padding-left:20px;font-size:14px}.ckt3 li{padding:2px 0}.ckt3 b{float:right;font-variant-numeric:tabular-nums}
+.ckwk{height:90px}
+.ckat>em{flex:none;min-width:30px;height:30px;padding:0 6px;box-sizing:border-box;border-radius:999px;display:grid;place-items:center;font:800 14px DM Sans,Arial;font-style:normal;background:color-mix(in srgb,var(--ink) 10%,transparent)}.ckat.a-warn>em{background:color-mix(in srgb,var(--ckmid) 22%,transparent)}.ckat.a-bad>em{background:color-mix(in srgb,var(--ckoff) 22%,transparent)}
+.ckfr{display:grid;grid-template-columns:minmax(80px,1fr) minmax(50px,1.2fr) 40px 62px;gap:8px;align-items:center;padding:6px 0;font-size:14px;border-bottom:1px solid var(--line)}.ckfr:last-of-type{border-bottom:0}.ckfr>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ckfr i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--ink) var(--w),color-mix(in srgb,var(--ink) 8%,transparent) var(--w))}.ckfr b{text-align:right;font-variant-numeric:tabular-nums}.ckfr .cktr{margin:0;justify-self:end}
+@media(max-width:640px){#ckv .ckgrid{grid-template-columns:1fr 1fr;gap:8px}#ckv .ckk{min-height:92px;padding:12px}#ckv .ckk b{font-size:26px}}
+.ckcal{max-width:380px}
+.cktop button{border-radius:0;min-height:0;box-shadow:none}
 
 .skrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.skrow b{display:block;font-size:15px}.skrow small{color:var(--sub);font-size:13px}
 .skwb{flex:none;width:50px;height:30px;min-height:30px;border-radius:15px;border:0;padding:0;background:color-mix(in srgb,var(--ink) 22%,var(--card));position:relative;cursor:pointer;transition:background .2s}.skwb i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}.skwb.on{background:var(--ink)}.skwb.on i{transform:translateX(20px)}
@@ -3996,12 +4044,13 @@ document.addEventListener('click',function(e){var t=e.target;
 <p><b>Oxivo – Andrin Giacomelli</b><br>Einzelunternehmen, Inhaber: Andrin Giacomelli<br>Bahnweg 14, 4415 Lausen, Schweiz<br>E-Mail: <a href="mailto:info@oxivo.app">info@oxivo.app</a><br>Web: oxivo.app</p>
 
 <h4 id="lg-ds">Datenschutzerklärung</h4>
-<p class="dsmeta">Stand: 14. Dezember 2026 · nach Schweizer Datenschutzgesetz (DSG)</p>
+<p class="dsmeta">Stand: 15. Dezember 2026 · nach Schweizer Datenschutzgesetz (DSG)</p>
 <div class="dschips"><span>Keine Cookies</span><span>Keine Werbung</span><span>Daten in der Schweiz</span><span>Kein Verkauf von Daten</span></div>
 <dl class="dsl">
 <dt>Verantwortlich</dt><dd>Andrin Giacomelli, Lausen BL, info@oxivo.app. Für Kundendaten ist die jeweilige Trainerin, der Trainer oder das Studio verantwortlich. Oxivo bearbeitet diese Daten ausschliesslich in deren Auftrag.</dd>
 <dt>Daten</dt><dd>Lernstand, Messungen, Kunden (z. B. Name, Geburtsdatum, Messwerte) und Einstellungen werden auf deinem Gerät gespeichert. Online sicher gespeichert werden nur Code-Nutzung, Abgaben für die Lehrperson, Feedback sowie Logo und Kunden mit Einwilligung für den Abgleich zwischen deinen Geräten. Nutzen mehrere Personen dasselbe Gerät, bleiben die Daten jedes Zugangs getrennt und sind nach dem Abmelden für andere nicht sichtbar.</dd>
 <dt>Basis-Version</dt><dd>Jede Person erhält einen eigenen Basis-Code. Wer den Code auf weiteren Geräten nutzen will, kann eine Online-Sicherung mit selbst gewählter PIN einrichten. Die PIN wird nur verschlüsselt (gehasht) gespeichert, nach 5 Fehlversuchen wird der Zugang vorübergehend gesperrt.</dd>
+<dt>Betrieb und Support</dt><dd>Für Betrieb, Support und Abrechnung sieht der Betreiber pro Zugang, wann er zuletzt aktiv war, Abgaben und Punkte sowie die Anzahl gespeicherter Kunden und Messungen – keine Inhalte der Kundendaten. Welche Funktionen genutzt werden, wird nur ohne Namen gezählt. Aktivitätsdaten werden nach 60 Tagen gelöscht.</dd>
 <dt>Gemeinsames Gerät</dt><dd>Auf Wunsch (Menü) wirst du nach 30 Minuten ohne Aktivität automatisch abgemeldet. Dafür wird nur der Zeitpunkt der letzten Aktivität auf dem Gerät gespeichert.</dd>
 <dt>Gesundheitsdaten</dt><dd>Werden nur mit ausdrücklicher Einwilligung der betroffenen Person und ausschliesslich für Test und Training bearbeitet. Keine Werbung, kein Verkauf, keine Weitergabe an Dritte.</dd>
 <dt>Sicherheit</dt><dd>Verschlüsselte Übertragung, Speicherort Schweiz, Zugriff nur mit persönlichem, befristetem Code.</dd>
@@ -8808,7 +8857,7 @@ const CK={tab:'home',D:{},days:30};
 function ckA(){const A=window.oxAcc&&window.oxAcc();return A&&A.s==='admin'?A:null}
 function ckDB(fn,b){const A=ckA();return window.oxDB(fn,Object.assign({p:A&&A.c},b||{}))}
 function ckMiss(e){return /function|not find|does not exist|404|PGRST202/i.test(String(e&&e.message||e))}
-const CKT=[['home','Übersicht'],['use','Nutzung'],['ntc','Ankündigungen'],['codes','Codes'],['fb','Feedback'],['err','Fehler'],['txt','Inhalte']];
+const CKT=[['home','Übersicht'],['pp','Personen'],['cls','Klassen'],['biz','Business'],['use','Nutzung'],['codes','Codes'],['fb','Feedback'],['err','Fehler'],['ntc','Ankündigungen'],['txt','Inhalte']];
 const CKRN={stud:'Lernende',doz:'Dozierende',coach:'Trainer/in',all:'Testzugang',admin:'Admin'};
 function ckD(d){return d?opsDate(d):'–'}
 var CKBIS='gültig bis',CKABS={active:'aktiv',trialing:'Testphase',past_due:'Zahlung offen',canceled:'beendet',unpaid:'unbezahlt',incomplete:'unvollständig'};
@@ -8817,18 +8866,144 @@ function ckOpen(t){if(!ckA())return;try{mdOpen(false)}catch(e){}let o=$('ckv');i
  o.innerHTML=`<div class="ckin"><div class="ckhd"><div><small>Verwaltung</small><h2>Admin-Cockpit</h2></div><button class="lvx" data-ckx aria-label="Schliessen"><i class="ic ic-close"></i></button></div><div class="cktabs" role="tablist">${CKT.map(([k,n])=>`<button role="tab" data-ckt="${k}" aria-selected="${k===CK.tab}">${n}</button>`).join('')}</div><div id="ckbody" class="ckbody"></div></div>`;ckGo(CK.tab)}
 function ckClose(){const o=$('ckv');if(o){o.hidden=true;o.innerHTML=''}if(![...document.querySelectorAll('.lvov,#clsv')].some(x=>!x.hidden))document.documentElement.classList.remove('lvon')}
 function ckGo(t){CK.tab=t;document.querySelectorAll('.cktabs [data-ckt]').forEach(b=>{const on=b.dataset.ckt===t;b.setAttribute('aria-selected',String(on));if(on)try{b.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}});const o=$('ckbody');if(!o)return;o.innerHTML='<p class="adnote">Lade …</p>';
- ({home:ckHome,use:ckUse,ntc:ckNtc,codes:ckCodes,fb:()=>ckErr(true),err:()=>ckErr(false),txt:ckTxt})[t]()}
+ ({home:ckHome,pp:ckPeople,cls:ckClasses,biz:ckBizView,use:ckUse,ntc:ckNtc,codes:ckCodes,fb:()=>ckErr(true),err:()=>ckErr(false),txt:ckTxt})[t]()}
 const ckFb=x=>/^feedback/.test(x.src||'');
 function ckLoad(k,fn,b){return ckDB(fn,b).then(r=>(CK.D[k]=r,r))}
+/* ==== Admin-Cockpit Ausbau (15.12.): Übersicht neu, Personen mit Profil, Klassen, Business, Monatsbericht ==== */
+const CKP={q:'',r:'',st:'',so:'last',key:null,back:'pp'};
+const CKAM={ok:'Aktiv',mid:'Lässt nach',off:'Seit 14 Tagen weg',none:'Nie aktiv'};
+const CKPR={month:9.9,year:89/12};
+function ckYmd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function ckLoc(){return ({en:'en-GB',fr:'fr-CH'})[oxLang()]||'de-CH'}
+function ckNum(n,d){return Number(n||0).toLocaleString(ckLoc(),{maximumFractionDigits:d||0,minimumFractionDigits:d||0})}
+function ckAgo(t){if(!t)return 'nie';const s=Math.min(0,(new Date(t)-Date.now())/1e3),R=new Intl.RelativeTimeFormat(ckLoc(),{numeric:'auto'});const a=Math.abs(s);
+ return a<3600?R.format(Math.round(s/60),'minute'):a<86400?R.format(Math.round(s/3600),'hour'):a<86400*45?R.format(Math.round(s/86400),'day'):R.format(Math.round(s/86400/30),'month')}
+function ckAmp(x){if(!x.last)return 'none';const d=(Date.now()-new Date(x.last))/864e5;if(d>14)return 'off';if(d>7||(x.prev>=4&&x.days<x.prev*.5))return 'mid';return 'ok'}
+function ckIni(n){const p=String(n||'?').trim().split(/[\s-]+/).filter(Boolean);return ((p[0]||'?')[0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase()}
+function ckTrend(a,b){if(!b&&!a)return '';if(!b)return `<span class="cktr up">neu</span>`;const v=Math.round((a-b)/b*100);return `<span class="cktr ${v>4?'up':v<-4?'dn':'eq'}">${v>0?'+':''}${v} %</span>`}
+function ckFail(o,e){o.innerHTML=ckMiss(e)?'<p class="adnote">Diese Auswertung ist bereit, sobald das Datenbank-Update ausgeführt ist.</p>':'<p class="adnote">Konnte nicht geladen werden.</p>'}
+function ckPeopleRows(){return (Array.isArray(CK.D.pp)?CK.D.pp:[]).map(x=>(x._a=ckAmp(x),x))}
+function ckPByCode(){const m={};ckPeopleRows().forEach(x=>{if(x.code)m[String(x.code).toUpperCase()]=x});return m}
+function ckCase(n){const c=(typeof CASES!=='undefined'?CASES:[]).find(y=>y.n===n);return c?`Fall ${n} · ${TNAME[c.id]||c.id}`:n>=500?`Kraft-Fall ${n-400}`:n>100?`Lernkarten-Auftrag`:`Fall ${n}`}
+function ckGame(g){const b=(typeof BTG!=='undefined'?BTG:[]).find(y=>y.id===g);return b?b.n:g}
 /* --- Übersicht --- */
-function ckHome(){const o=$('ckbody');Promise.allSettled([ckLoad('st','admin_stats'),ckLoad('ab','admin_abos'),ckLoad('er','admin_errors'),ckLoad('rp','chat_reports_list'),ckLoad('rn','admin_renews')]).then(R=>{if(CK.tab!=='home')return;
-  const S=CK.D.st||{active:[],daily:[],expiring:[],errors:0},E=Array.isArray(CK.D.er)?CK.D.er:[],ab=(CK.D.ab&&CK.D.ab.rows)||[],rp=Array.isArray(CK.D.rp)?CK.D.rp:[],rn=Array.isArray(CK.D.rn)?CK.D.rn:[];
-  const sum=k=>(S.active||[]).reduce((a,x)=>a+(x[k]||0),0),abo=ab.filter(x=>/active|trialing/.test(x.status||'')).length,fbo=E.filter(x=>ckFb(x)&&!x.done).length,ero=E.filter(x=>!ckFb(x)&&!x.done).length;
-  const k=(n,l,s,t,w)=>`<button class="ckk${w?' warn':''}" ${t?`data-ckt="${t}"`:'disabled'}><b>${n}</b><span>${l}</span><small>${s}</small></button>`,mx=Math.max(1,...(S.daily||[]).map(x=>x.n));
-  o.innerHTML=`<div class="ckgrid">${k(sum('today'),'Aktiv heute','7 Tage: '+sum('week')+' · 30 Tage: '+sum('month'),'use')}${k(abo,'Laufende Abos',ab.length+' insgesamt','codes')}${k(fbo,'Offenes Feedback','aus «Etwas entdeckt?»','fb',fbo>0)}${k(ero,'Offene Fehler',(S.errors||0)+' in 24 Stunden','err',ero>0)}${k(rp.filter(x=>!x.done).length,'Gemeldete Nachrichten','im Chat gemeldet',null,rp.some(x=>!x.done))}${k(rn.length,'Verlängerungs-Anfragen','offen',null,rn.length>0)}${k((S.expiring||[]).length,'Codes laufen ab','in den nächsten 30 Tagen','codes')}</div>
-  <h4 class="lkh">Aktive Personen, letzte 14 Tage</h4><div class="opsbar">${(S.daily||[]).map(x=>`<i style="--h:${Math.round(x.n/mx*100)}%" title="${ckD(x.day)}: ${x.n}"><em>${x.n}</em></i>`).join('')}</div>
-  <h4 class="lkh">Aktiv nach Rolle (7 Tage)</h4><div class="opsk4">${(S.active||[]).map(a=>`<div><small>${CKRN[a.role]||a.role}</small><b>${a.week}</b><span>heute ${a.today} · 30 Tage ${a.month}</span></div>`).join('')||'<p class="adnote">Noch keine Aktivität.</p>'}</div>
-  ${rp.some(x=>!x.done)||rn.length?'<p class="adnote">Gemeldete Nachrichten und Verlängerungs-Anfragen bearbeitest du im Menü unter Verwaltung.</p>':''}${R.some(x=>x.status==='rejected')?'<p class="adnote">Ein Teil der Daten konnte nicht geladen werden.</p>':''}`})}
+function ckHome(){const o=$('ckbody');Promise.allSettled([ckLoad('st','admin_stats'),ckLoad('ab','admin_abos'),ckLoad('er','admin_errors'),ckLoad('rp','chat_reports_list'),ckLoad('rn','admin_renews'),ckLoad('ds','admin_dash'),ckLoad('pp','admin_people',{days:30})]).then(R=>{if(CK.tab!=='home')return;
+ const S=CK.D.st||{active:[],daily:[],expiring:[],errors:0},E=Array.isArray(CK.D.er)?CK.D.er:[],ab=(CK.D.ab&&CK.D.ab.rows)||[],rp=Array.isArray(CK.D.rp)?CK.D.rp:[],rn=Array.isArray(CK.D.rn)?CK.D.rn:[],DS=R[5].status==='fulfilled'?CK.D.ds:null,PP=R[6].status==='fulfilled'?ckPeopleRows():null;
+ const sum=k=>(S.active||[]).reduce((a,x)=>a+(x[k]||0),0),B=ckBiz(),fbo=E.filter(x=>ckFb(x)&&!x.done).length,ero=E.filter(x=>!ckFb(x)&&!x.done).length;
+ const dl=(DS&&DS.daily)||[],pd=(a,b)=>{const t0=Date.now();return dl.filter(x=>{const d=(t0-new Date(x.day+'T12:00:00'))/864e5;return d>=a&&d<b}).reduce((s,x)=>s+x.n,0)},w1=pd(-1,7),w0=pd(7,14);
+ const k=(n,l,s,t,w,tr)=>`<button class="ckk${w?' warn':''}" ${t?`data-ckt="${t}"`:'disabled'}><b>${n}</b><span>${l}</span><small>${s}${tr||''}</small></button>`;
+ o.innerHTML=`<div class="ckgrid">${k(sum('week'),'Aktiv in 7 Tagen','heute '+sum('today')+' · 30 Tage '+sum('month')+' ',PP?'pp':'use',false,DS?ckTrend(w1,w0):'')}${k(B.pay,'Zahlende Abos','ca. CHF '+ckNum(B.mrr,2)+' pro Monat','biz')}${k(B.trial,'In der Testphase','davon enden in 7 Tagen: '+B.trialSoon.length,'biz',B.trialSoon.length>0)}${k(fbo,'Offenes Feedback','aus «Etwas entdeckt?»','fb',fbo>0)}${k(ero,'Offene Fehler',(S.errors||0)+' in 24 Stunden','err',ero>0)}</div>
+ ${ckAttn(S,B,rp,rn,PP)}
+ <div class="ckcols"><section class="ckbox"><h4 class="lkh">Aktive Personen pro Tag</h4>${DS?ckBars(dl):`<div class="opsbar">${(S.daily||[]).map(x=>`<i style="--h:${Math.round(x.n/Math.max(1,...S.daily.map(y=>y.n))*100)}%" title="${ckD(x.day)}: ${x.n}"><em>${x.n}</em></i>`).join('')}</div>`}</section>
+ <section class="ckbox"><h4 class="lkh">Wann wird Oxivo genutzt?</h4>${DS?ckHeat(DS.heat||[]):'<p class="adnote">Bereit nach dem Datenbank-Update.</p>'}</section></div>
+ <div class="ckcols"><section class="ckbox"><h4 class="lkh">Top 10 · aktivste Personen (30 Tage)</h4>${PP?ckTop(PP):'<p class="adnote">Bereit nach dem Datenbank-Update.</p>'}</section>
+ <section class="ckbox"><h4 class="lkh">Funktionen diese Woche</h4>${DS?ckFeat(DS.feat||[]):'<p class="adnote">Bereit nach dem Datenbank-Update.</p>'}<p class="adnote">Ohne Namen gezählt, Vergleich mit der Vorwoche.</p></section></div>
+ <h4 class="lkh">Aktiv nach Rolle (7 Tage)</h4><div class="opsk4">${(S.active||[]).map(a=>`<div><small>${CKRN[a.role]||a.role}</small><b>${a.week}</b><span>heute ${a.today} · 30 Tage ${a.month}</span></div>`).join('')||'<p class="adnote">Noch keine Aktivität.</p>'}</div>
+ <div class="btns ckfoot"><button class="main" data-ckreport><i class="ic ic-print"></i> Monatsbericht</button><button data-ckpcsv><i class="ic ic-doc"></i> Personen als Excel</button></div>
+ ${R.slice(0,5).some(x=>x.status==='rejected')?'<p class="adnote">Ein Teil der Daten konnte nicht geladen werden.</p>':''}`})}
+function ckAttn(S,B,rp,rn,PP){const L=[],nm=a=>a.slice(0,3).map(x=>esc(x)).join(', ')+(a.length>3?` +${a.length-3}`:''),ab=x=>x.name||x.email||'–';
+ if(B.trialSoon.length)L.push(['warn',B.trialSoon.length,'Testphase endet in 7 Tagen',nm(B.trialSoon.map(ab)),'biz']);
+ if(B.due.length)L.push(['bad',B.due.length,'Abo mit offener Zahlung',nm(B.due.map(ab)),'biz']);
+ if(B.risk.length)L.push(['warn',B.risk.length,'Abo seit 10 Tagen nicht genutzt',nm(B.risk.map(ab)),'biz']);
+ if(B.endSoon.length)L.push(['info',B.endSoon.length,'Abo gekündigt, läuft aus',nm(B.endSoon.map(ab)),'biz']);
+ const ex=(S.expiring||[]).filter(x=>x.role!=='stud');if(ex.length)L.push(['info',ex.length,'Code läuft in 30 Tagen ab',nm(ex.map(x=>x.label)),'codes']);
+ if(rn.length)L.push(['warn',rn.length,'Verlängerung angefragt',nm(rn.map(x=>String(x.label||'').replace(/\s*\(.*\)$/,''))),'codes']);
+ const rpo=rp.filter(x=>!x.done).length;if(rpo)L.push(['bad',rpo,'Gemeldete Nachricht im Chat','im Menü unter Verwaltung bearbeiten',null]);
+ if(PP){const tw=PP.filter(x=>x.role!=='stud'&&x.role!=='all'&&x._a==='off'&&x.active&&(x.abo||x.kd>0));if(tw.length)L.push(['warn',tw.length,'Trainer/in oder Dozent/in seit 14 Tagen weg',nm(tw.map(x=>x.name)),'pp:off']);
+  const sw=PP.filter(x=>x.role==='stud'&&x._a==='off');if(sw.length)L.push(['info',sw.length,'Lernende seit 14 Tagen nicht aktiv',nm(sw.map(x=>x.name)),'cls'])}
+ return `<section class="ckatt"><h4 class="lkh">Braucht Aufmerksamkeit</h4>${L.length?L.map(([c,n,t,s,go])=>`<button class="ckat a-${c}" ${go?`data-ckgo="${go}"`:'disabled'}><em>${n}</em><span><b>${t}</b><small>${s}</small></span>${go?'<i class="ic ic-chev"></i>':''}</button>`).join(''):'<p class="adnote">Alles im grünen Bereich.</p>'}</section>`}
+function ckBars(dl){if(!dl.length)return '<p class="adnote">Noch keine Daten.</p>';const M={},t0=new Date();for(let i=59;i>=0;i--){const d=ckYmd(new Date(t0-i*864e5));M[d]={day:d,stud:0,doz:0,coach:0,test:0,n:0}}dl.forEach(x=>{if(M[x.day])Object.assign(M[x.day],x)});
+ const A=Object.values(M),mx=Math.max(1,...A.map(x=>x.n)),W=600,H=150,bw=W/A.length,R=[['stud',1],['doz',.7],['coach',.45],['test',.22]];
+ const bars=A.map((x,i)=>{let y=H;return R.map(([r,op])=>{const h=(x[r]||0)/mx*(H-14);if(!h)return '';y-=h;return `<rect x="${(i*bw+1).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${h.toFixed(1)}" fill="currentColor" opacity="${op}"><title>${ckD(x.day)}: ${x.n}</title></rect>`}).join('')}).join('');
+ return `<svg class="ckchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Aktive Personen pro Tag, 60 Tage"><line x1="0" x2="${W}" y1="14" y2="14" stroke="currentColor" opacity=".15" stroke-dasharray="3 4"/>${bars}<text x="2" y="10" font-size="10" fill="currentColor" opacity=".6">${mx}</text></svg>
+ <div class="ckax"><span>${ckD(A[0].day)}</span><span>${ckD(A[29].day)}</span><span>heute</span></div><div class="cklg">${R.map(([r,op])=>`<span><i style="opacity:${op}"></i>${CKRN[r==='test'?'all':r]}</span>`).join('')}</div>`}
+function ckHeat(H){const M={};let mx=1;H.forEach(x=>{M[x.w+'-'+x.h]=x.n;mx=Math.max(mx,x.n)});const f=new Intl.DateTimeFormat(ckLoc(),{weekday:'short'}),wd=[1,2,3,4,5,6,7].map(w=>f.format(new Date(2026,10,29+w)));
+ return `<div class="ckheat" role="img" aria-label="Nutzung nach Wochentag und Uhrzeit, letzte 30 Tage">${wd.map((n,i)=>`<b>${esc(n)}</b>${Array.from({length:24},(_,h)=>{const v=M[(i+1)+'-'+h]||0;return `<i style="--a:${v?(.12+.88*v/mx).toFixed(2):0}" title="${esc(n)} ${h}:00–${h+1}:00: ${v}"></i>`}).join('')}`).join('')}<b></b>${Array.from({length:24},(_,h)=>`<em>${h%6===0?h:''}</em>`).join('')}</div>`}
+function ckTop(PP){const L=PP.filter(x=>x.days>0).sort((a,b)=>b.days-a.days||b.hits-a.hits).slice(0,10),mx=Math.max(1,...L.map(x=>x.days));
+ return L.length?`<ol class="cktop">${L.map(x=>`<li><button data-ckpp="${esc(x.key)}"><span class="ckpi"><b>${esc(x.name)}</b><small>${CKRN[x.role]||x.role}${x.class?' · '+esc(x.class):''}</small></span><i style="--w:${Math.round(x.days/mx*100)}%"></i><em>${x.days} T.</em></button></li>`).join('')}</ol>`:'<p class="adnote">Noch keine Aktivität.</p>'}
+function ckFeat(F){const L=F.slice(0,8),mx=Math.max(1,...L.map(x=>x.n7));return L.length?L.map(x=>`<div class="ckfr"><span>${esc(OPSF[x.f]||x.f)}</span><i style="--w:${Math.round(x.n7/mx*100)}%"></i><b>${x.n7}</b>${ckTrend(x.n7,x.p7)||'<span></span>'}</div>`).join(''):'<p class="adnote">Noch keine Daten.</p>'}
+/* --- Personen --- */
+function ckPeople(){const o=$('ckbody');ckLoad('pp','admin_people',{days:30}).then(()=>{if(CK.tab!=='pp')return;
+ o.innerHTML=`<div class="ckbar"><input id="ck-pq" type="search" placeholder="Name, Klasse oder Code suchen" aria-label="Personen suchen" autocomplete="off"><select id="ck-pr" aria-label="Rolle"><option value="">Alle Rollen</option>${['stud','doz','coach','all'].map(r=>`<option value="${r}">${CKRN[r]}</option>`).join('')}</select><select id="ck-po" aria-label="Sortieren"><option value="last">Zuletzt aktiv</option><option value="days">Aktivste</option><option value="trend">Grösster Rückgang</option><option value="name">Name</option></select><button data-ckpcsv>Excel (CSV)</button></div><div id="ck-amp" class="ckamp"></div><div id="ck-pl"></div>`;
+ $('ck-pq').value=CKP.q;$('ck-pr').value=CKP.r;$('ck-po').value=CKP.so;['ck-pq','ck-pr','ck-po'].forEach(i=>$(i).addEventListener('input',()=>{CKP.q=$('ck-pq').value;CKP.r=$('ck-pr').value;CKP.so=$('ck-po').value;ckPList()}));ckPList()}).catch(e=>{if(CK.tab==='pp')ckFail(o,e)})}
+function ckPFilter(noSt){const q=CKP.q.trim().toLowerCase();return ckPeopleRows().filter(x=>(!CKP.r||x.role===CKP.r)&&(noSt||!CKP.st||x._a===CKP.st)&&(!q||[x.name,x.class,x.code].some(v=>String(v||'').toLowerCase().includes(q))))}
+function ckPList(){const o=$('ck-pl'),a=$('ck-amp');if(!o)return;const B=ckPFilter(true),C={ok:0,mid:0,off:0,none:0};B.forEach(x=>C[x._a]++);
+ a.innerHTML=`<button data-ckamp="" class="${!CKP.st?'on':''}">Alle <b>${B.length}</b></button>`+Object.keys(CKAM).map(s=>`<button data-ckamp="${s}" class="a-${s}${CKP.st===s?' on':''}"><i></i>${CKAM[s]} <b>${C[s]}</b></button>`).join('');
+ const L=ckPFilter(),so=CKP.so;L.sort(so==='name'?(a,b)=>a.name.localeCompare(b.name):so==='days'?(a,b)=>b.days-a.days||b.hits-a.hits:so==='trend'?(a,b)=>(a.days-a.prev)-(b.days-b.prev):(a,b)=>new Date(b.last||0)-new Date(a.last||0));
+ o.innerHTML=L.slice(0,400).map(x=>`<button class="ckp" data-ckpp="${esc(x.key)}"><span class="ckav a-${x._a}">${esc(ckIni(x.name))}</span><span class="ckpi"><b>${esc(x.name)}</b><small>${CKRN[x.role]||x.role}${x.class?' · '+esc(x.class):''} · ${ckAgo(x.last)}${x.abo?' · Abo '+esc(CKABS[x.abo]||x.abo):''}</small></span><span class="ckpn"><b>${x.days}</b><small>Tage aktiv</small></span>${ckTrend(x.days,x.prev)}<i class="ic ic-chev"></i></button>`).join('')||'<p class="adnote">Keine Personen gefunden.</p>';
+ if(L.length>400)o.insertAdjacentHTML('beforeend',`<p class="adnote">Die ersten 400 von ${L.length} – bitte Suche verwenden.</p>`)}
+function ckPCSV(){ckLoad('pp','admin_people',{days:30}).then(()=>{const L=ckPeopleRows(),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const rows=[['Name','Rolle','Klasse','Code','Status','Zuletzt aktiv','Aktive Tage (30)','Vorperiode','Kunden','Messungen','Abo','Abgaben (30)','Ø %','Battles (30)']].concat(L.map(x=>[x.name,CKRN[x.role]||x.role,x.class||'',x.code||'',CKAM[x._a],x.last?new Date(x.last).toLocaleString(ckLoc()):'',x.days,x.prev,x.kd||'',x.ms||'',x.abo?(CKABS[x.abo]||x.abo):'',x.subs||'',x.pct==null?'':x.pct,x.bt||'']));
+ const b=new Blob(['﻿'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Oxivo_Personen_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}).catch(()=>alert('Konnte nicht geladen werden.'))}
+/* --- Profil --- */
+function ckProf(key){CKP.key=key;if(CK.tab!=='prof')CKP.back=CK.tab;CK.tab='prof';document.querySelectorAll('.cktabs [data-ckt]').forEach(b=>b.setAttribute('aria-selected','false'));const o=$('ckbody');o.innerHTML='<p class="adnote">Lade …</p>';try{$('ckv').scrollTop=0}catch(e){}
+ Promise.allSettled([ckLoad('pp','admin_people',{days:30}),ckDB('admin_person',{key}),key.startsWith('c:')&&!CK.D.ov?ckLoad('ov','admin_overview'):null]).then(([,R])=>{if(CK.tab!=='prof'||CKP.key!==key)return;
+  const x=ckPeopleRows().find(y=>y.key===key);if(R.status==='rejected'){ckFail(o,R.reason);return}const P=R.value||{};if(!x){o.innerHTML='<p class="adnote">Person nicht gefunden.</p>';return}
+  const cd=key.startsWith('c:')&&CK.D.ov?(CK.D.ov.codes||[]).find(y=>String(y.id)===key.slice(2)):null,st=x.role==='stud',act=P.act||[];
+  const tile=(n,l,s)=>`<div class="ckt"><b>${n}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`;
+  const ab=P.abo,abt=ab?`${esc(CKABS[ab.status]||(ab.status==='lifetime'?'Lifetime':ab.status||''))}${ab.plan&&ab.status!=='lifetime'?' · '+(ab.plan==='year'?'Jahr':'Monat'):''}`:'kein Abo';
+  const tiles=st?[tile(x.days,'Tage aktiv','30 Tage'+(x.prev?` · vorher ${x.prev}`:'')),tile(P.rank?ckNum(P.rank.pts):'–','Punkte',P.pos?`Platz ${P.pos} von ${P.of}`:''),tile((P.subs||[]).length,'Abgaben',x.pct!=null?`Ø ${x.pct} % richtig`:''),tile((P.bt||[]).length,'Battles',x.bt?`${x.bt} in 30 Tagen`:''),tile(P.badges?Object.keys(P.badges).length:0,'Abzeichen',''),tile(P.push?'an':'aus','Push','')]
+   :[tile(x.days,'Tage aktiv','30 Tage'+(x.prev?` · vorher ${x.prev}`:'')),tile(ckNum(P.kd),'Kunden',P.kz?`${P.kz} mit Kunden-Zugang`:''),tile(ckNum(P.ms),'Messungen',`${P.ms30||0} in 30 Tagen`),tile(abt,'Abo',ab&&ab.trial_end&&ab.status==='trialing'?'Test bis '+ckD(ab.trial_end):ab&&ab.period_end&&ab.status!=='lifetime'?(ab.cancel_at_end?'endet ':'nächste Zahlung ')+ckD(ab.period_end):''),tile(P.push?'an':'aus','Push',''),tile(P.ki||0,'KI-Lernkarten','Anfragen in 30 Tagen')];
+  o.innerHTML=`<div class="ckph"><button class="cksm" data-ckback><i class="ic ic-chev ckbk"></i> Zurück</button></div>
+  <div class="ckpro"><span class="ckav big a-${x._a}">${esc(ckIni(x.name))}</span><div><h3>${esc(x.name)}</h3><small>${CKRN[x.role]||x.role}${x.class?' · '+esc(x.class):''}${x.code?` · <code>${esc(x.code)}</code>`:''}${x.valid_until?` · ${CKBIS} ${ckD(x.valid_until)}`:''}</small><span class="ckpill a-${x._a}"><i></i>${CKAM[x._a]} · ${ckAgo(x.last)}</span></div></div>
+  <div class="ckacts">${P.th?`<button class="cksm" data-ckmsg="${esc(P.th)}" data-n="${esc(x.name)}"><i class="ic ic-chat"></i> Nachricht</button>`:''}${cd&&x.role!=='admin'?`<button class="cksm" data-ckext="${cd.id}" data-m="1">+1 Monat</button><button class="cksm" data-ckext="${cd.id}" data-m="12">+1 Jahr</button><button class="cksm" data-ckact="${cd.id}" data-v="${cd.active?0:1}">${cd.active?'Sperren':'Aktivieren'}</button>`:''}${x.code?`<button class="cksm" data-ckview="${esc(x.code)}">Ansicht als …</button><button class="cksm" data-ckcopy="${esc(x.code)}">Code kopieren</button>`:''}</div>
+  <div class="ckgrid4">${tiles.join('')}</div>
+  <div class="ckcols"><section class="ckbox"><h4 class="lkh">Aktivität, letzte 9 Wochen</h4>${ckCal(act)}</section><section class="ckbox"><h4 class="lkh">Typische Uhrzeit</h4>${ckHrs(act)}</section></div>
+  ${st?ckPSubs(P):ckPFb(P)}`}).catch(e=>ckFail(o,e))}
+function ckCal(act){const M={};act.forEach(a=>M[a.day]=a.n);const t=new Date(),dow=(t.getDay()+6)%7,start=new Date(t-(8*7+dow)*864e5),C=[];
+ for(let i=0;i<63;i++){const d=new Date(+start+i*864e5),k=ckYmd(d),n=M[k]||0,fut=d>t;C.push(`<i class="${fut?'fut':''}" data-l="${n?n<3?1:n<6?2:n<11?3:4:0}" title="${ckD(k)}: ${n}"></i>`)}
+ const f=new Intl.DateTimeFormat(ckLoc(),{weekday:'narrow'}),wd=[0,1,2,3,4,5,6].map(i=>f.format(new Date(2026,10,30+i)));const days=act.filter(a=>(Date.now()-new Date(a.day))/864e5<63).length;
+ return `<div class="ckcal"><div class="ckcwd">${wd.map(w=>`<b>${esc(w)}</b>`).join('')}</div><div class="ckcg">${C.join('')}</div></div><p class="adnote">${days} aktive Tage in 9 Wochen</p>`}
+function ckHrs(act){const H=Array(24).fill(0);act.forEach(a=>{[a.first,a.last].forEach((t,i)=>{if(!t||(i&&a.last===a.first))return;H[new Date(t).getHours()]++})});const mx=Math.max(1,...H);if(!act.length)return '<p class="adnote">Noch keine Aktivität.</p>';
+ const pk=H.indexOf(Math.max(...H));return `<div class="ckhrs">${H.map((v,h)=>`<i style="--h:${Math.round(v/mx*100)}%" title="${h}:00–${h+1}:00: ${v}"></i>`).join('')}</div><div class="ckax"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div><p class="adnote">Am häufigsten: ${pk}:00–${pk+1}:00</p>`}
+function ckPSubs(P){const S=P.subs||[],T=P.bt||[];
+ return `<div class="ckcols"><section class="ckbox"><h4 class="lkh">Abgaben</h4>${S.length?S.slice(0,20).map(s=>{const p=s.n?Math.round(s.ok/s.n*100):null;return `<div class="ckrow"><span>${esc(s.c===0?'Selbst rechnen':ckCase(s.c))}<small>${ckD(s.at)}</small></span><b class="${p!=null&&p<50?'bad':''}">${p!=null?p+' %':s.ok}</b></div>`}).join(''):'<p class="adnote">Noch keine Abgaben.</p>'}</section>
+ <section class="ckbox"><h4 class="lkh">Battles</h4>${T.length?T.map(b=>{const m=b.me&&b.me.s,op=b.op&&b.op.s,w=m!=null&&op!=null?(m>op?'won':m<op?'lost':'eq'):'';return `<div class="ckrow"><span>${esc(ckGame(b.game))} gegen ${esc(b.vs||'–')}<small>${ckD(b.at)}</small></span><b class="${w==='lost'?'bad':''}">${w?`${m} : ${op}`:'offen'}</b></div>`}).join(''):'<p class="adnote">Noch keine Battles.</p>'}</section></div>`}
+function ckPFb(P){const F=P.fb||[];return `<section class="ckbox"><h4 class="lkh">Feedback dieser Person</h4>${F.length?F.map(f=>`<div class="ckrow"><span>${esc(f.msg||'')}<small>${ckD(f.at)}${f.done?' · erledigt':''}</small></span></div>`).join(''):'<p class="adnote">Kein Feedback.</p>'}${P.err?`<p class="adnote">Technische Fehlermeldungen in 30 Tagen: ${P.err}</p>`:''}${(P.teams||[]).length?`<p class="adnote">Teams: ${P.teams.map(esc).join(', ')}</p>`:''}</section>`}
+/* --- Klassen --- */
+function ckClasses(){const o=$('ckbody');Promise.allSettled([ckLoad('cl','admin_classes'),ckLoad('pp','admin_people',{days:30})]).then(([R])=>{if(CK.tab!=='cls')return;if(R.status==='rejected'){ckFail(o,R.reason);return}
+ const L=Array.isArray(CK.D.cl)?CK.D.cl:[];if(!L.length){o.innerHTML='<p class="adnote">Noch keine Klassen.</p>';return}
+ o.innerHTML=`<div class="ckcls">${L.map(c=>{const p=c.n?Math.round(c.a7/c.n*100):0;return `<section class="ckbox ckcl"><div class="ckclh"><div><h3>${esc(c.name)}</h3><small>${c.valid_until?CKBIS+' '+ckD(c.valid_until):''}</small></div><span class="ckbig"><b>${c.a7}</b>/${c.n}<small>aktiv in 7 Tagen</small></span></div>
+  <div class="ckmeter"><i style="--w:${p}%"></i></div>
+  <div class="ckmini"><span><b>${c.a30}</b> aktiv in 30 Tagen</span><span><b>${c.subs30}</b> Abgaben in 30 Tagen</span><span><b>${c.pct!=null?c.pct+' %':'–'}</b> Ø richtig</span></div>
+  ${(c.weak||[]).length?`<h4 class="lkh">Schwächste Fälle</h4><div class="ckchips">${c.weak.map(w=>`<span class="${w.pct<50?'bad':''}">${esc(ckCase(w.c))} · <b>${w.pct} %</b></span>`).join('')}</div>`:''}
+  ${(c.top||[]).length?`<h4 class="lkh">Top 3</h4><ol class="ckt3">${c.top.map(t=>`<li>${esc(t.name)} <b>${ckNum(t.pts)}</b></li>`).join('')}</ol>`:''}
+  ${(c.away||[]).length?`<h4 class="lkh">Seit 14 Tagen nicht aktiv (${c.away.length})</h4><div class="ckchips">${c.away.slice(0,30).map(a=>`<button data-ckpp="s:${esc(c.id)}:${esc(a.k)}">${esc(a.name)}<small>${a.last?ckAgo(a.last):'nie'}</small></button>`).join('')}</div>`:c.n?'<p class="adnote">Alle waren in den letzten 14 Tagen aktiv.</p>':''}</section>`}).join('')}</div>`}).catch(e=>ckFail(o,e))}
+/* --- Business --- */
+function ckBiz(){const R=(CK.D.ab&&CK.D.ab.rows)||[],now=Date.now(),PB=ckPByCode(),pf=x=>PB[String(x.code||'').toUpperCase()];
+ const pay=R.filter(x=>/^(active|past_due)$/.test(x.status||'')),life=R.filter(x=>x.status==='lifetime'||/^life/.test(x.plan||'')&&x.plan!=='refunded'),trial=R.filter(x=>x.status==='trialing');
+ const mrr=pay.reduce((s,x)=>s+(CKPR[x.plan]||0),0),dd=t=>t?(new Date(t)-now)/864e5:1e9;
+ const ended=R.filter(x=>x.trial_end&&new Date(x.trial_end)<now&&x.status!=='trialing'),conv=ended.filter(x=>/^(active|past_due|lifetime)$/.test(x.status||'')||(x.status==='canceled'&&x.period_end&&x.trial_end&&(new Date(x.period_end)-new Date(x.trial_end))>2*864e5));
+ const risk=pay.concat(trial).filter(x=>{const p=pf(x);const l=p?p.last:x.last_day;return !l||(now-new Date(l))/864e5>10});
+ return {R,pay:pay.length,trial:trial.length,life:life.length,mrr,lifeSum:life.reduce((s,x)=>s+(x.plan==='life_f'?129:199),0),trialSoon:trial.filter(x=>dd(x.trial_end)<=7),due:R.filter(x=>x.status==='past_due'),endSoon:pay.filter(x=>x.cancel_at_end),canceled:R.filter(x=>x.status==='canceled').length,ended:ended.length,conv:conv.length,risk,pf}}
+function ckBizView(){const o=$('ckbody');Promise.allSettled([ckLoad('ab','admin_abos'),ckLoad('pp','admin_people',{days:30})]).then(([A])=>{if(CK.tab!=='biz')return;if(A.status==='rejected'){o.innerHTML='<p class="adnote">Abos konnten nicht geladen werden.</p>';return}
+ const B=ckBiz(),now=Date.now(),W=[];for(let i=7;i>=0;i--){const a=now-(i+1)*7*864e5,b=now-i*7*864e5;W.push(B.R.filter(x=>{const t=+new Date(x.created_at);return t>=a&&t<b}).length)}const mw=Math.max(1,...W);
+ const tile=(n,l,s,w)=>`<div class="ckt${w?' warn':''}"><b>${n}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`;
+ const row=x=>{const p=B.pf(x),nm=x.name||(p&&p.name)||x.email||'–',sub=[CKABS[x.status]||(x.status==='lifetime'?'Lifetime':x.status),x.plan==='year'?'Jahr':x.plan==='month'?'Monat':/^life/.test(x.plan||'')?'Lifetime':'',x.provider==='apple'?'App Store':x.provider==='google'?'Google Play':'',x.status==='trialing'&&x.trial_end?'Test bis '+ckD(x.trial_end):x.period_end&&x.status!=='lifetime'?(x.cancel_at_end?'endet ':'bis ')+ckD(x.period_end):'',p?'zuletzt aktiv '+ckAgo(p.last):''].filter(Boolean).join(' · ');
+  return p?`<button class="ckp" data-ckpp="${esc(p.key)}"><span class="ckav a-${p._a}">${esc(ckIni(nm))}</span><span class="ckpi"><b>${esc(nm)}</b><small>${esc(sub)}</small></span><i class="ic ic-chev"></i></button>`:`<div class="ckp"><span class="ckav a-none">${esc(ckIni(nm))}</span><span class="ckpi"><b>${esc(nm)}</b><small>${esc(sub)}</small></span></div>`};
+ const sec=(t,L,e)=>`<section class="ckbox"><h4 class="lkh">${t} (${L.length})</h4>${L.length?L.map(row).join(''):`<p class="adnote">${e}</p>`}</section>`;
+ o.innerHTML=`<div class="ckgrid4">${tile(B.pay,'Zahlende Abos','')}${tile('CHF '+ckNum(B.mrr,2),'pro Monat (ca.)','CHF '+ckNum(B.mrr*12)+' pro Jahr')}${tile(B.trial,'Testphase',B.trialSoon.length?'davon enden in 7 Tagen: '+B.trialSoon.length:'',B.trialSoon.length)}${tile(B.life,'Lifetime','CHF '+ckNum(B.lifeSum)+' einmalig')}${tile(B.ended?Math.round(B.conv/B.ended*100)+' %':'–','Umwandlung',`${B.conv} von ${B.ended} nach der Testphase bezahlt`)}${tile(B.canceled,'Beendet',B.endSoon.length?'gekündigt, laufen noch: '+B.endSoon.length:'')}</div>
+ <section class="ckbox"><h4 class="lkh">Neue Abos pro Woche (8 Wochen)</h4><div class="opsbar ckwk">${W.map((n,i)=>`<i style="--h:${Math.round(n/mw*100)}%" title="${n}"><em>${n}</em></i>`).join('')}</div><div class="ckax"><span>vor 8 Wochen</span><span>diese Woche</span></div></section>
+ <div class="ckcols">${sec('Kündigungsrisiko: seit 10 Tagen nicht aktiv',B.risk,'Alle Abo-Kundinnen und -Kunden sind aktiv.')}${sec('Testphase endet in 7 Tagen',B.trialSoon,'Keine.')}</div>
+ <div class="ckcols">${sec('Zahlung offen',B.due,'Keine offenen Zahlungen.')}${sec('Gekündigt, läuft noch',B.endSoon,'Keine.')}</div>
+ <details class="adnew"><summary>Alle Abos (${B.R.length})</summary>${B.R.map(row).join('')}</details>
+ <p class="adnote">Umsatz geschätzt mit CHF 9.90 pro Monat und CHF 89.– pro Jahr, ohne Rabatte und Gebühren.</p>`}).catch(()=>{o.innerHTML='<p class="adnote">Konnte nicht geladen werden.</p>'})}
+/* --- Monatsbericht --- */
+function ckReport(){const btn=document.querySelector('[data-ckreport]');if(btn)btn.disabled=true;
+ Promise.allSettled([ckLoad('st','admin_stats'),ckLoad('ab','admin_abos'),ckLoad('ds','admin_dash'),ckLoad('pp','admin_people',{days:30}),ckLoad('cl','admin_classes')]).then(()=>{if(btn)btn.disabled=false;
+  const S=CK.D.st||{active:[]},B=ckBiz(),P=ckPeopleRows(),C=Array.isArray(CK.D.cl)?CK.D.cl:[],DS=CK.D.ds,E=lvE,d=new Date().toLocaleDateString(ckLoc(),{day:'2-digit',month:'long',year:'numeric'});
+  const sum=k=>(S.active||[]).reduce((a,x)=>a+(x[k]||0),0),cnt={ok:0,mid:0,off:0,none:0};P.forEach(x=>cnt[x._a]++);
+  const top=P.filter(x=>x.days>0).sort((a,b)=>b.days-a.days).slice(0,10);
+  const html=`<!doctype html><html lang="${oxLang()}"><head><meta charset="utf-8"><title>Oxivo Monatsbericht</title><style>@page{size:A4;margin:16mm}body{font:11pt/1.45 'DM Sans',Arial,sans-serif;color:#111;margin:0}h1{font-size:22pt;margin:0}h2{font-size:13pt;margin:18px 0 6px;border-bottom:1px solid #ccc;padding-bottom:3px}.sub{color:#555}.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.k div{border:1px solid #ccc;border-radius:8px;padding:8px}.k b{display:block;font-size:18pt}.k span{font-size:9.5pt;color:#444}table{width:100%;border-collapse:collapse;font-size:10pt}td,th{text-align:left;padding:4px 6px;border-bottom:1px solid #e3e3e3}th{font-size:9pt;color:#555;text-transform:uppercase}td.r,th.r{text-align:right}svg{width:100%;height:auto;color:#111}.ft{margin-top:20px;font-size:9pt;color:#666}</style></head><body>
+  <h1>Oxivo · Monatsbericht</h1><p class="sub">Stand ${E(d)} · letzte 30 Tage</p>
+  <div class="k"><div><b>${sum('month')}</b><span>aktive Personen (30 Tage)</span></div><div><b>${sum('week')}</b><span>aktiv in 7 Tagen</span></div><div><b>${B.pay}</b><span>zahlende Abos · CHF ${ckNum(B.mrr,2)} pro Monat</span></div><div><b>${B.trial}</b><span>in der Testphase</span></div></div>
+  <div class="k"><div><b>${cnt.ok}</b><span>${CKAM.ok}</span></div><div><b>${cnt.mid}</b><span>${CKAM.mid}</span></div><div><b>${cnt.off}</b><span>${CKAM.off}</span></div><div><b>${B.ended?Math.round(B.conv/B.ended*100)+' %':'–'}</b><span>Umwandlung nach Testphase</span></div></div>
+  ${DS?`<h2>Aktive Personen pro Tag (60 Tage)</h2>${ckBars(DS.daily||[]).replace(/<div class="ck(ax|lg)">[\s\S]*?<\/div>/g,'')}`:''}
+  <h2>Top 10 · aktivste Personen</h2><table><tr><th>Name</th><th>Rolle</th><th>Klasse</th><th class="r">Tage aktiv</th></tr>${top.map(x=>`<tr><td>${E(x.name)}</td><td>${CKRN[x.role]||x.role}</td><td>${E(x.class||'')}</td><td class="r">${x.days}</td></tr>`).join('')}</table>
+  ${C.length?`<h2>Klassen</h2><table><tr><th>Klasse</th><th class="r">Lernende</th><th class="r">aktiv 7 T.</th><th class="r">Abgaben 30 T.</th><th class="r">Ø richtig</th></tr>${C.map(c=>`<tr><td>${E(c.name)}</td><td class="r">${c.n}</td><td class="r">${c.a7}</td><td class="r">${c.subs30}</td><td class="r">${c.pct!=null?c.pct+' %':'–'}</td></tr>`).join('')}</table>`:''}
+  ${DS&&(DS.feat||[]).length?`<h2>Funktionen (7 Tage, ohne Namen)</h2><table><tr><th>Funktion</th><th class="r">diese Woche</th><th class="r">Vorwoche</th></tr>${DS.feat.slice(0,12).map(f=>`<tr><td>${E(OPSF[f.f]||f.f)}</td><td class="r">${f.n7}</td><td class="r">${f.p7}</td></tr>`).join('')}</table>`:''}
+  <p class="ft">Erstellt mit Oxivo · Admin-Cockpit · nur für den internen Gebrauch</p></body></html>`;
+  pvOpen(html,'Oxivo Monatsbericht')})}
 /* --- Nutzung --- */
 function ckUse(){const o=$('ckbody');const per=`<div class="ckseg">${[7,30,90].map(d=>`<button data-ckdays="${d}" class="${CK.days===d?'on':''}">${d} Tage</button>`).join('')}</div>`;
  ckDB('admin_usage',{days:CK.days}).then(L=>{if(CK.tab!=='use')return;L=Array.isArray(L)?L:[];const mx=Math.max(1,...L.map(x=>x.tot||0));
@@ -8915,6 +9090,13 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(!t.closest('#ckv'))return;
  if(t.closest('[data-ckx]')){ckClose();return}
  if((b=t.closest('[data-ckt]'))){ckGo(b.dataset.ckt);return}
+ if((b=t.closest('[data-ckgo]'))){const g=b.dataset.ckgo.split(':');if(g[0]==='pp'){CKP.st=g[1]||'';CKP.q='';CKP.r=''}ckGo(g[0]);return}
+ if((b=t.closest('[data-ckpp]'))){ckProf(b.dataset.ckpp);return}
+ if(t.closest('[data-ckback]')){ckGo(CKP.back||'pp');return}
+ if((b=t.closest('[data-ckamp]'))){CKP.st=b.dataset.ckamp;ckPList();return}
+ if(t.closest('[data-ckpcsv]')){ckPCSV();return}
+ if(t.closest('[data-ckreport]')){ckReport();return}
+ if((b=t.closest('[data-ckmsg]'))){const th=b.dataset.ckmsg,n=b.dataset.n;ckClose();try{chOpen();chThread(th,n)}catch(x){}return}
  if((b=t.closest('[data-ckdays]'))){CK.days=+b.dataset.ckdays;ckUse();return}
  if((b=t.closest('[data-cknsend]'))){const m=$('ck-nm'),ti=$('ck-nt').value.trim();if(ti.length<3){m.textContent='Bitte einen Titel eingeben.';return}b.disabled=true;m.textContent='Veröffentliche …';
   ckDB('admin_notice_save',{title:ti,body:$('ck-nb').value.trim()||null,role:$('ck-nr').value||null,class_name:$('ck-nk').value||null,days:+$('ck-nd').value,url:$('ck-nu').value.trim()||null,push:$('ck-np').checked}).then(r=>{m.textContent='Veröffentlicht'+(r&&r.pushed?` · Push an ${r.pushed} Geräte`:'')+'.';setTimeout(ckNtc,900)}).catch(er=>{b.disabled=false;m.textContent=ckMiss(er)?'Bereit, sobald das Datenbank-Update ausgeführt ist.':'Hat nicht geklappt.'});return}
@@ -8925,7 +9107,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if((b=t.closest('[data-ckview]'))){ckView(b.dataset.ckview);return}
  if((b=t.closest('[data-ckext],[data-ckact]'))){const x=(CK.D.ov.codes||[]).find(y=>y.id===(b.dataset.ckext||b.dataset.ckact));if(!x)return;b.disabled=true;let ch;
   if(b.dataset.ckext){const t0=new Date().toISOString().slice(0,10),d=new Date((x.valid_until>t0?x.valid_until:t0)+'T12:00:00');d.setMonth(d.getMonth()+(+b.dataset.m));ch={valid_until:d.toISOString().slice(0,10)}}else ch={active:b.dataset.v==='1'};
-  ckSave(x,ch).then(ckCodeList).catch(()=>{b.disabled=false;b.textContent='Fehler'});return}
+  ckSave(x,ch).then(()=>{ckCodeList();if(CK.tab==='prof')ckProf(CKP.key)}).catch(()=>{b.disabled=false;b.textContent='Fehler'});return}
  if((b=t.closest('[data-ckdone]'))){ckDB('admin_err_set',{id:+b.dataset.ckdone,done:b.dataset.v==='1',reply:null}).then(()=>ckErr(true)).catch(()=>{});return}
  if((b=t.closest('[data-ckdoneg]'))){b.disabled=true;Promise.all(b.dataset.ckdoneg.split(',').map(id=>ckDB('admin_err_set',{id:+id,done:true,reply:null}))).then(()=>ckErr(false)).catch(()=>{b.disabled=false});return}
  if((b=t.closest('[data-ckrep]'))){const f=$('ckrep'+b.dataset.ckrep);if(f){f.hidden=!f.hidden;if(!f.hidden)f.querySelector('textarea').focus()}return}
