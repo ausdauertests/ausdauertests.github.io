@@ -3139,7 +3139,10 @@ html.gv2 #oxgate .gfreen .gv2fi{background:#2a1218;color:#f5a3b4}
 html.gv2 #oxgate .gv2what{color:#bbb!important}
 html.gv2 #oxgate#oxgate .gv2c #oxgo{background:#f2f2f2!important;color:#141414!important}
 #gv2sh .gv2shb{background:#1b1b1d;color:#f2f2f2}#gv2sh .gv2pt span,#gv2sh .gv2msg{color:#c8c8c8}#gv2sh .gv2pt i{background:#2a1218;color:#f5a3b4}
-}/*<GV2*/</style>
+}
+html.gv2 #oxgate .gv2opt{margin:12px 0 0;text-align:left}
+html.gv2 #oxgate .gv2opt>summary{cursor:pointer;font-size:14px;font-weight:700;color:#b3243f;min-height:40px!important;display:flex;align-items:center}
+@media (prefers-color-scheme:dark){html.gv2 #oxgate .gv2opt>summary{color:#f5a3b4}}/*<GV2*/</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -7492,7 +7495,7 @@ function msCmpHTML(a,b){const R=msCmpRows(a,b),w=msVarWarn(a,b);return `<div cla
  snap.docs.forEach(d=>{if(!d.exists||!d.id.startsWith('m_'))return;const r={...d.data()};on.add(r.id);const i=L.findIndex(x=>x.id===r.id);if(i<0)L.push(r);else if((r.u||0)>(L[i].u||0))L[i]=r});
  L.forEach(x=>x.on=on.has(x.id)?1:0);msPut(L);MON=true;msList();document.querySelectorAll('.msp').forEach(p=>{if(!p.hidden)msPanel(p.id.split('-')[0])})}catch(e){MCOL=null}})();
 async function msUp(m){if(!MCOL)return false;try{const o=JSON.parse(JSON.stringify(m));delete o.on;await MCOL.doc('m_'+m.id).set(o);return true}catch(e){return false}}
-async function msSave(m,online){const L=msAll(),i=L.findIndex(x=>x.id===m.id);if(i<0)try{window.oxRateHint&&oxRateHint()}catch(e){}m.u=Date.now();if(i<0)L.push(m);else L[i]=m;m.on=0;if(online)m.on=await msUp(m)?1:0;const ok=msPut(L);msList();return ok}
+async function msSave(m,online){const L=msAll(),i=L.findIndex(x=>x.id===m.id);if(i<0)try{window.oxRateHint&&oxRateHint()}catch(e){}if(i<0)try{window.oxFirstTest&&oxFirstTest()}catch(e){}m.u=Date.now();if(i<0)L.push(m);else L[i]=m;m.on=0;if(online)m.on=await msUp(m)?1:0;const ok=msPut(L);msList();return ok}
 function msAfterDel(){try{const pv=$('prof');if(pv&&!pv.hidden&&pv.dataset.name){const n=pv.dataset.name.trim().toLowerCase();if(msAll().some(m=>(m.p||'–').trim().toLowerCase()===n)||kdAll().some(x=>x.n.trim().toLowerCase()===n))profOpen(pv.dataset.name);else profClose()}}catch(x){}try{cuList()}catch(x){}try{typeof opsBkAuto==='function'&&setTimeout(opsBkAuto,500)}catch(x){}}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-lvmdel]');if(!b||!LV.m)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Really delete? Tap again';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Delete measurement'}},4000);return}const id=LV.m.id;LV.m=null;await msDel(id);msAfterDel();lvClose()});
 async function msDel(id){const L=msAll().filter(x=>x.id!==id);msPut(L);try{const T0=JSON.parse(localStorage.getItem('oxivo-msdel')||'[]');if(!T0.includes(id))T0.push(id);localStorage.setItem('oxivo-msdel',JSON.stringify(T0.slice(-1000)))}catch(e){}MSEL.delete(id);if(MCOL)try{await MCOL.doc('m_'+id).delete()}catch(e){}msList()}
@@ -10050,6 +10053,8 @@ var SV={qr:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="
  ch:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'};
 function nat(){var c=document.documentElement.classList;return c.contains('oxnat')||c.contains('oxtwa')}
 var stream=null,tm=0,busy=false;
+function ev(k,t){try{window.oxTrack&&window.oxTrack('ev/'+(nat()?'app':'web')+'/'+k,t,true)}catch(e){}}
+window.oxFirstTest=function(){try{if(localStorage.getItem('oxivo-ft1'))return;localStorage.setItem('oxivo-ft1','1');ev('erster-test','Erster gespeicherter Test')}catch(e){}};
 function shClose(){if(stream){try{stream.getTracks().forEach(function(t){t.stop()})}catch(e){}stream=null}clearInterval(tm);var o=document.getElementById('gv2sh');if(o)o.remove()}
 function sheet(html){shClose();var o=document.createElement('div');o.id='gv2sh';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.innerHTML='<div class="gv2shb">'+html+'</div>';o.addEventListener('click',function(e){if(e.target===o||e.target.closest('[data-gv2x]'))shClose()});document.body.appendChild(o);return o}
 function what(){sheet('<h3>What is Oxivo?</h3><div class="gv2pt"><i>1</i><div><b>Run endurance tests live</b><span>Åstrand, Conconi, Cooper, PWC and more, with heart rate via Bluetooth if you like.</span></div></div><div class="gv2pt"><i>2</i><div><b>Evaluate and explain</b><span>Rating, test report and training plan as PDF.</span></div></div><div class="gv2pt"><i>3</i><div><b>Learn and teach</b><span>Assignments, flashcards and battles for schools and classes.</span></div></div><button type="button" class="gv2x" data-gv2x>Close</button>')}
@@ -10059,8 +10064,11 @@ function scan(){var o=sheet('<h3>Scan code</h3><video playsinline muted autoplay
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){m.textContent='The camera isn’t available here. Please enter the code manually.';return}
  Promise.all([needQ(),navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false})]).then(function(r){if(!document.getElementById('gv2sh')){r[1].getTracks().forEach(function(t){t.stop()});return}stream=r[1];v.srcObject=stream;try{v.play()}catch(e){}var cv=document.createElement('canvas');
   tm=setInterval(function(){if(busy||!v.videoWidth)return;busy=true;try{var s=Math.min(v.videoWidth,v.videoHeight),S=Math.min(640,s);cv.width=S;cv.height=S;var c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(v,(v.videoWidth-s)/2,(v.videoHeight-s)/2,s,s,0,0,S,S);var q=window.jsQR(c.getImageData(0,0,S,S).data,S,S,{inversionAttempts:'attemptBoth'});
-   if(q&&q.data){var cd=codeFrom(q.data);if(cd){var i=document.getElementById('oxcode');if(i){i.value=cd;i.dispatchEvent(new Event('input',{bubbles:true}))}try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}shClose();var nb=document.getElementById('oxnb');if(nb&&!nb.checked){var lb=nb.closest('label');if(lb)lb.scrollIntoView({block:'center',behavior:'smooth'})}}else m.textContent='QR code found, but it’s not an Oxivo access code.'}}finally{busy=false}},250)
+   if(q&&q.data){var cd=codeFrom(q.data);if(cd){ev('qr-ok','QR-Code erkannt');var i=document.getElementById('oxcode');if(i){i.value=cd;i.dispatchEvent(new Event('input',{bubbles:true}))}try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}shClose();var nb=document.getElementById('oxnb');if(nb&&!nb.checked){var lb=nb.closest('label');if(lb)lb.scrollIntoView({block:'center',behavior:'smooth'})}}else m.textContent='QR code found, but it’s not an Oxivo access code.'}}finally{busy=false}},250)
  }).catch(function(){m.textContent='Camera access isn’t allowed. Allow it in Settings or enter the code manually.'})}
+function short(){var bx=document.querySelector('#oxgate .gbox.gv2box.gprof'),s=bx&&bx.querySelector('#gps'),e=bx&&bx.querySelector('#gpe');if(!s||!e||bx.querySelector('.gv2opt'))return;
+ var d=document.createElement('details');d.className='gv2opt';d.innerHTML='<summary>Studio and email (optional)</summary>';var ls=s.closest('label'),le=e.closest('label');ls.parentNode.insertBefore(d,ls);d.appendChild(ls);d.appendChild(le);
+ var h=bx.querySelector('h2');if(h)h.textContent='What’s your name?';var g=bx.querySelector('.gsub');if(g)g.textContent='Your name appears on the test report and training plan. Then Oxivo quickly shows you where everything is.'}
 function build(){if(!nat())return;var g=document.getElementById('oxgate'),bx=g&&g.querySelector('.gbox'),code=document.getElementById('oxcode'),nb=document.getElementById('oxnb'),go=document.getElementById('oxgo');
  if(!bx||!code||!nb||!go||bx.classList.contains('gv2box')||bx.classList.contains('gprof')||bx.classList.contains('gwin'))return;
  document.documentElement.classList.add('gv2');bx.classList.add('gv2box');
@@ -10073,10 +10081,12 @@ function build(){if(!nat())return;var g=document.getElementById('oxgate'),bx=g&&
  bx.insertBefore(c,st.nextSibling);
  var fr=bx.querySelector('.gfreen');if(fr){fr.innerHTML='<span class="gv2fi">'+SV.pl+'</span><span class="gv2ft"><b>Start without a code</b><small>Free with the basic version</small></span>'+SV.ch;bx.insertBefore(fr,c.nextSibling)}
  var w=document.createElement('button');w.type='button';w.className='gv2what';w.setAttribute('data-gv2what','');w.textContent='What is Oxivo?';bx.appendChild(w);
- bx.scrollTop=0}
+ bx.scrollTop=0;ev('start','App-Startseite gezeigt')}
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
- if(t.closest('[data-gv2qr]')){e.preventDefault();scan();return}
- if(t.closest('[data-gv2what]')){e.preventDefault();what();return}
+ if(t.closest('[data-gv2qr]')){e.preventDefault();ev('qr','QR-Scan geöffnet');scan();return}
+ if(t.closest('#oxgo')&&document.documentElement.classList.contains('gv2'))ev('anmelden','Anmelden getippt');
+ if(t.closest('.gfreen')&&document.documentElement.classList.contains('gv2')){ev('ohne-code','Start without a code');setTimeout(short,60)}
+ if(t.closest('[data-gv2what]')){e.preventDefault();ev('was-ist','Was ist Oxivo geöffnet');what();return}
  var h=t.closest('[data-gv2help]');if(h){e.preventDefault();var p=h.closest('.gv2c').querySelector('.gv2help');if(p){p.hidden=!p.hidden;h.setAttribute('aria-expanded',String(!p.hidden))}return}
  if(t.closest('[data-gv2nb]')){e.preventDefault();var d=document.querySelector('#oxgate details.gnb');if(d)d.open=!d.open;return}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('gv2sh'))shClose()});
