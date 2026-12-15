@@ -761,6 +761,11 @@ html.asview body{padding-top:42px}
 .ckdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--cknone)}.ckdot.a-ok{background:var(--ckok)}.ckdot.a-mid{background:var(--ckmid)}.ckdot.a-off{background:var(--ckoff)}
 .ckmini .bad,.ckmini .bad b{color:var(--ckoff)}
 .ckchips button span{display:inline;border:0;padding:0;background:none;font-weight:600}
+.ckasg .ckar{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(127,127,127,.18)}.ckasg .ckar:first-of-type{border-top:0}
+.ckasg .ckai{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.ckasg .ckai small{opacity:.75}
+.ckasg .ckam{flex:none;width:12px;height:12px;border-radius:50%}
+.ckasg .ckbig{text-align:right;flex:none}
+.ckasg .ckam.green{background:var(--ckok)}.ckasg .ckam.amber{background:var(--ckmid)}.ckasg .ckam.red{background:var(--ckoff)}
 /* Ende Cockpit-Ausbau */
 
 .skrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.skrow b{display:block;font-size:15px}.skrow small{color:var(--sub);font-size:13px}
@@ -3707,7 +3712,20 @@ html.oxtop #st2 .ueband .st2pk.lyin,html.oxtop #st2 .ueband .uecta{margin-top:12
  #ucform .ucfbox{width:100%;height:100%;border-radius:0;overflow-y:auto;align-content:start;padding:max(10px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
  #ucform .ucfhd{position:sticky;top:calc(-1 * max(10px,env(safe-area-inset-top)));z-index:2;background:var(--bg);padding:6px 0;margin:0}
  #ucform .ucfb{margin-top:6px}
-}/*<UE*/</style>
+}/*<UE*//*BK>*/.bkpill{position:fixed;z-index:2147482000;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);left:14px;display:inline-flex;align-items:center;gap:6px;height:38px;max-width:62vw;padding:0 16px 0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(18,18,20,.92);color:#fff;font:600 14px/1 inherit;font-family:inherit;box-shadow:0 6px 22px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent;backdrop-filter:none}
+.bkpill[hidden]{display:none}
+.bkpill svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bkpill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bkpill::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:var(--met,linear-gradient(135deg,#c9ced6,#6d737c));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.8}
+.bkpill:active{transform:scale(.96)}
+.bkpill.bkin{animation:bkin .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes bkin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (min-width:900px){
+ .bkpill{left:24px;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 80px);height:40px}
+ .bkpill:active{transform:scale(.96)}
+ @keyframes bkin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.bkpill.bkin{animation:none}}/*<BK*/</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -6013,8 +6031,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 /* ---------- Was ist neu ---------- */
 const NEWS=[
+ {id:'n261215a1',d:'2026-12-15',r:['doz','admin','all'],go:'auftrag',ic:'task',b:[['Follow up: see who has not submitted yet and send a reminder only to them','“Copy for Teams”: ready-made text with assignment, deadline, link and code','Join link and QR of the class at any time in Review','Learners can submit a paper protocol as a photo or PDF – you see it in the submission'],['Follow up: see who has not submitted yet and send a reminder only to them','“Copy for Teams”: ready-made text with assignment, deadline, link and code','Join link and QR of the class at any time in Review','Learners can submit a paper protocol as a photo or PDF – you see it in the submission']],t:['Assignments: follow-up and Teams text','Assignments: follow-up and Teams text']},
+ {id:'n261215a2',d:'2026-12-15',r:['stud'],go:'auftrag',ic:'task',t:['Test with a person: submit a paper protocol','Test with a person: submit a paper protocol'],x:['Did the test with the printed protocol? In the «Assignment» tab, take a photo of the completed protocol or upload it as a PDF – your teacher sees it right away.','Did the test with the printed protocol? In the «Assignment» tab, take a photo of the completed protocol or upload it as a PDF – your teacher sees it right away.']},
  {id:'n261215d1',d:'2026-12-15',r:['stud','doz','coach','admin','all'],go:'menu',ic:'contrast',b:[['Oxivo now follows your device automatically – light or dark, just like your phone or PC','In the menu under “Appearance”: light, dark or automatic – your choice stays','Live test: new sun button for black on white and large numbers outdoors','Beamer quiz and printouts are always light'],['Oxivo now follows your device automatically – light or dark, just like your phone or PC','In the menu under “Appearance”: light, dark or automatic – your choice stays','Live test: new sun button for black on white and large numbers outdoors','Beamer quiz and printouts are always light']],t:['Light, dark or automatic','Light, dark or automatic']},
  {id:'n261215l1',d:'2026-12-15',r:['stud','admin'],go:'cards',ic:'card',t:['Flashcards: missed cards come back','Flashcards: missed cards come back'],x:['Cards you got wrong come back after 1, 3 and 7 days – under “Review today”. Mixed rounds alternate topics, and no question appears twice.','Cards you got wrong come back after 1, 3 and 7 days – under “Review today”. Mixed rounds alternate topics, and no question appears twice.']},
+ {id:'n261215z1',d:'2026-12-15',r:['stud','doz','coach','admin','all'],go:'cal',ic:'chart',t:['Neu: Zurück-Knopf','New: back button'],x:['If you open something from the calendar, the menu, the search or the overview, a back button appears. One tap takes you right back to where you were.','If you open something from the calendar, the menu, the search or the overview, a back button appears. One tap takes you right back to where you were.']},
  {id:'n261215p1',d:'2026-12-15',r:['stud','doz','admin'],go:'shared',ic:'lock',t:['Klassencode: jedes Profil bleibt privat','Class code: every profile stays private'],x:['If several learners sign in with the same class code on the same device, nobody sees the others’ profile, points or data. On another device, sign in with your name and your PIN – the app recognises you.','If several learners sign in with the same class code on the same device, nobody sees the others’ profile, points or data. On another device, sign in with your name and your PIN – the app recognises you.']},
  {id:'n261215c1',d:'2026-12-15',r:['stud','doz','coach','admin','all'],go:'cal',ic:'doc',t:['New: calendar and new overview','New: calendar and new overview'],x:['The calendar shows submissions, retests, battle assignments, class dates and your own dates – with shortcuts like “+ Study time 30 min” and reminders. With “Connect to phone calendar”, new dates appear in your phone or computer calendar by themselves. The overview now starts with “Start test”, and your profile is at the top right. Choose Card or Stage in the menu under “Overview layout”.','The calendar shows submissions, retests, battle assignments, class dates and your own dates – with shortcuts like “+ Study time 30 min” and reminders. With “Connect to phone calendar”, new dates appear in your phone or computer calendar by themselves. The overview now starts with “Start test”, and your profile is at the top right. Choose Card or Stage in the menu under “Overview layout”.']},
  {id:'n261214k1',d:'2026-12-14',r:['coach','admin'],go:'cust',ic:'lock',t:['Client access for your clients','Client access for your clients'],x:['Client profiles now have a “Client access” button. After consent, you create a personal code with a QR code. Your client can then see their training plan, test results, progress and the next retest. You can block access at any time. Pro only.','Client profiles now have a “Client access” button. After consent, you create a personal code with a QR code. Your client can then see their training plan, test results, progress and the next retest. You can block access at any time. Pro only.']},
@@ -9218,9 +9239,9 @@ function ckPSubs(P){const S=P.subs||[],T=P.bt||[];
  <section class="ckbox"><h4 class="lkh">Battles</h4>${T.length?T.map(b=>{const m=b.me&&b.me.s,op=b.op&&b.op.s,w=m!=null&&op!=null?(m>op?'won':m<op?'lost':'eq'):'';return `<div class="ckrow"><span>${esc(ckGame(b.game))} vs ${esc(b.vs||'–')}<small>${ckD(b.at)}</small></span><b class="${w==='lost'?'bad':''}">${w?`${m} : ${op}`:'open'}</b></div>`}).join(''):'<p class="adnote">No battles yet.</p>'}</section></div>`}
 function ckPFb(P){const F=P.fb||[];return `<section class="ckbox"><h4 class="lkh">Feedback from this person</h4>${F.length?F.map(f=>`<div class="ckrow"><span>${esc(f.msg||'')}<small>${ckD(f.at)}${f.done?' · done':''}</small></span></div>`).join(''):'<p class="adnote">No feedback.</p>'}${P.err?`<p class="adnote">Technical error reports in 30 days: ${P.err}</p>`:''}${(P.teams||[]).length?`<p class="adnote">Teams: ${P.teams.map(esc).join(', ')}</p>`:''}</section>`}
 /* --- Klassen --- */
-function ckClasses(){const o=$('ckbody');Promise.allSettled([ckLoad('cl','admin_classes'),ckLoad('pp','admin_people',{days:CK.per}),ckLoad('cs','admin_content_stats')]).then(([R,,Q])=>{if(CK.tab!=='cls')return;if(R.status==='rejected'){ckFail(o,R.reason);return}const CS=Q.status==='fulfilled'?CK.D.cs:null;
+function ckClasses(){const o=$('ckbody');Promise.allSettled([ckLoad('cl','admin_classes'),ckLoad('pp','admin_people',{days:CK.per}),ckLoad('cs','admin_content_stats'),ckLoad('as','admin_asg')]).then(([R,,Q,AS])=>{if(CK.tab!=='cls')return;if(R.status==='rejected'){ckFail(o,R.reason);return}const CS=Q.status==='fulfilled'?CK.D.cs:null,ASG=AS.status==='fulfilled'&&Array.isArray(CK.D.as)?CK.D.as:null;
  const L=Array.isArray(CK.D.cl)?CK.D.cl:[];if(!L.length){o.innerHTML='<p class="adnote">No classes yet.</p>';return}
- o.innerHTML=`${ckAll(CS)}<div class="ckcls">${L.map(c=>{const p=c.n?Math.round(c.a7/c.n*100):0;return `<section class="ckbox ckcl"><div class="ckclh"><div><h3>${esc(c.name)}</h3><small>${c.valid_until?CKBIS+' '+ckD(c.valid_until):''}</small></div><span class="ckbig"><b>${c.a7}</b>/${c.n}<small>active in 7 days</small></span></div>
+ o.innerHTML=`${ckAsg(ASG)}${ckAll(CS)}<div class="ckcls">${L.map(c=>{const p=c.n?Math.round(c.a7/c.n*100):0;return `<section class="ckbox ckcl"><div class="ckclh"><div><h3>${esc(c.name)}</h3><small>${c.valid_until?CKBIS+' '+ckD(c.valid_until):''}</small></div><span class="ckbig"><b>${c.a7}</b>/${c.n}<small>active in 7 days</small></span></div>
   <div class="ckmeter"><i style="--w:${p}%"></i></div>
   <div class="ckmini"><span><b>${c.a30}</b> active in 30 days</span><span><b>${c.subs30}</b> submissions in 30 days</span><span><b>${c.pct!=null?c.pct+' %':'–'}</b> Ø correct</span></div>
   ${(c.weak||[]).length?`<h4 class="lkh">Weakest cases</h4><div class="ckchips">${c.weak.map(w=>`<span class="${w.pct<50?'bad':''}">${esc(ckCase(w.c))} · <b>${w.pct} %</b></span>`).join('')}</div>`:''}
@@ -9247,6 +9268,11 @@ function ckBizView(){const o=$('ckbody');Promise.allSettled([ckLoad('ab','admin_
  ${ckCoh(COH)}
  <details class="adnew"><summary>All subscriptions (${B.R.length})</summary>${B.R.map(row).join('')}</details>
  <p class="adnote">Revenue estimated at CHF 9.90 per month and CHF 89 per year, excluding discounts and fees.</p>`}).catch(()=>{o.innerHTML='<p class="adnote">Could not be loaded.</p>'})}
+/* --- Laufende Aufträge (Aufträge-Ausbau 15.12.) --- */
+function ckAsg(L){if(!L||!L.length)return '';const now=Date.now();
+ return `<section class="ckbox ckasg"><h4 class="lkh">Running assignments (${L.length})</h4>${L.map(a=>{const kd=a.kind||'fall',t=(a.opts&&a.opts.tests||[]).map(x=>TNAME[x]||x).join(', '),p=a.total?Math.round(a.done/a.total*100):0,du=a.due_at?Date.parse(a.due_at):null,h=du?(du-now)/36e5:null;
+  const st=!a.open?'red':p>=80?'green':h!=null&&h<24&&p<50?'red':h!=null&&h<48&&p<80?'amber':'green';
+  return `<div class="ckar"><span class="ckam ${st}" aria-hidden="true"></span><span class="ckai"><b>${esc(a.class)} · ${esc(AK[kd]?AK[kd][0]:kd)}${t?' · '+esc(t):''}</b><small>${du?(a.open?'to '+dueTxt(a.due_at)+' · '+(h<1?'less than 1 h':h<48?Math.round(h)+' h':Math.round(h/24)+' days')+' left':'expired '+dueTxt(a.due_at)):'no due date'}${a.nudged?' · reminded '+ckAgo(a.nudged):''}</small><span class="ckmeter"><i style="--w:${p}%"></i></span></span><span class="ckbig"><b>${a.done}</b>/${a.total}<small>${a.started} started</small></span></div>`}).join('')}<p class="adnote">Traffic light: green from 80 % submitted, yellow if the deadline ends within 2 days and below 80 %, red if less than 1 day is left and below 50 %. Teachers can follow up in Review.</p></section>`}
 /* --- Inhalte über alle Klassen --- */
 function ckAll(CS){if(!CS)return '';const C=CS.cases||[],Q=CS.qs||[];if(!C.length&&!Q.length)return '';
  return `<section class="ckbox"><h4 class="lkh">Across all classes: where it’s difficult</h4><div class="ckcols ckin2"><div>${C.length?`<b class="cksub">Cases with the lowest scores</b>${C.map(c=>`<div class="ckrow"><span>${esc(ckCase(c.c))}<small>${c.cnt} submissions · ${c.cls} Classes</small></span><b class="${c.pct<55?'bad':''}">${c.pct} %</b></div>`).join('')}`:''}</div><div>${Q.length?`<b class="cksub">Questions with the most errors</b>${Q.map(q=>`<div class="ckrow"><span>${esc(q.q)}<small>${q.cnt}× answered</small></span><b class="bad">${Math.round(q.bad/q.cnt*100)} % wrong</b></div>`).join('')}`:''}</div></div><div class="btns"><button class="cksm" data-ckt="txt"><i class="ic ic-pen"></i> Correct questions</button></div></section>`}
@@ -9739,6 +9765,75 @@ document.addEventListener('click',e=>{const t=e.target,o=$('bdask');if(!o)return
  if(t.closest('[data-bdasks]')){if(oxBdPart('bda-in')||!$('bda-in').value){$('bda-er').textContent='Please enter day, month and year.';return}const bd=oxBdDe($('bda-in').value);try{localStorage.setItem('oxivo-bday',bd);const P=typeof spGet==='function'&&spGet();if(P){P.bd=bd;localStorage.setItem('oxivo-sprof',JSON.stringify(P))}}catch(x){}put({no:1});o.remove();try{ST2.t=0;st2Mount();st2Bday()}catch(x){}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('bdask')){try{localStorage.setItem('oxivo-bdask',JSON.stringify({t:Date.now()+14*864e5}))}catch(x){}$('bdask').remove()}});
 setTimeout(()=>{try{st2Bday()}catch(e){}},2600);
+
+/*ASGP>*/
+(function(){
+const AP={codes:{},pan:'',panFor:'',f:null};
+const g=id=>document.getElementById(id);
+const acc=()=>window.oxAcc&&window.oxAcc();
+const APPST='https://apps.apple.com/ch/app/oxivo/id6846186784';
+const joinUrl=c=>'https://oxivo.app/#code='+encodeURIComponent(c);
+const dbErr=er=>/function|404|PGRST202|not find/i.test(String(er&&er.message||''))?'This feature is not yet enabled in the database.':'That did not work. Check the connection and try again.';
+function copy(t){try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>false)}catch(e){}return Promise.resolve(false)}
+
+function apPaper(){if(typeof AX==='undefined'||!AX||AX.kind!=='live'||AX.done)return;if(axLiveM())return;const box=g('au-work');if(!box||box.querySelector('.appaper'))return;
+ box.insertAdjacentHTML('beforeend',`<div class="box appaper"><small class="lvoh">Done with the paper protocol?</small><p class="read">Take a photo of the completed protocol or upload it as a PDF. Your teacher sees it in Review and grades it.</p><div id="ap-prev">${apPrev()}</div><p class="fb" id="ap-fb" aria-live="polite"></p></div>`)}
+function apPrev(){const f=AP.f;if(!f)return `<label class="apup"><input type="file" id="ap-file" accept="image/*,application/pdf"><span><i class="ic ic-doc"></i>Choose photo or PDF</span></label>`;
+ return `<div class="apfile">${f.mime==='application/pdf'?'<span class="appdf">PDF</span>':`<img src="data:${f.mime};base64,${f.data}" alt="">`}<span><b>${esc(f.name)}</b><small>${Math.max(1,Math.round(f.data.length*.75/1024))} KB</small></span></div><div class="btns"><button class="main" data-apsend>Submit protocol</button><button data-apre>Other file</button></div>`}
+function apRead(file){const fb=g('ap-fb'),err=t=>{if(fb){fb.className='fb no';fb.textContent=t}};if(!file)return;
+ if(file.type==='application/pdf'){if(file.size>5e6){err('The PDF file is larger than 5 MB.');return}const r=new FileReader();r.onload=()=>{AP.f={name:file.name||'Protokoll.pdf',mime:'application/pdf',data:String(r.result).split(',')[1]};apShow()};r.onerror=()=>err('The file could not be read.');r.readAsDataURL(file);return}
+ if(!/^image\//.test(file.type)){err('Photos or PDF only.');return}
+ const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const d=c.toDataURL('image/jpeg',.82).split(',')[1];if(d.length>7e6){err('The photo is too large.');return}AP.f={name:(file.name||'Protocol').replace(/\.[^.]+$/,'')+'.jpg',mime:'image/jpeg',data:d};apShow()};im.onerror=()=>{URL.revokeObjectURL(u);err('The photo could not be read.')};im.src=u}
+function apShow(){const p=g('ap-prev');if(p)p.innerHTML=apPrev();const fb=g('ap-fb');if(fb){fb.className='fb';fb.textContent=''}}
+function apSend(b){const A=acc(),f=AP.f,fb=g('ap-fb');if(!A||!f||!AX||!window.oxDB)return;b.disabled=true;fb.className='fb';fb.textContent='Uploading …';
+ let tok=null;try{tok=typeof spTok==='function'?spTok():null}catch(e){}
+ const t=(axLiveTests()[0])||'astrand',row={q:'Handwritten protocol',a:(f.mime==='application/pdf'?'PDF':'Photo')+' submitted – your teacher grades it',ok:true,c:''};
+ window.oxDB('asg_file_put',{p:A.c,student:AX.name,aid:AX.aid,file:{name:f.name,mime:f.mime,data:f.data},tok}).then(r=>{if(!r||!r.ok){const e=new Error('x');e.code=r&&r.err;throw e}
+  return window.oxDB('submit_case',{p:A.c,student:AX.name,case_no:400+Math.max(0,Object.keys(T).indexOf(t))+1,ok:0,n:1,payload:{kind:'live',aid:AX.aid,test:t,paper:1,fid:r.id,fname:r.name,fmime:r.mime,ans:[row]}})}).then(sid=>{
+  AX.done=true;AX.sent=1;AX.paper=1;AX.R=[row];try{if(sid)mySubAdd(sid)}catch(e){}axSave();AP.f=null;axDone();try{asgPoll();bdAdd('cases')}catch(e){}}).catch(er=>{b.disabled=false;fb.className='fb no';
+  fb.textContent={pin:'Your PIN does not match. Open your profile and sign in with your PIN.',size:'The file is too large.',type:'Photos or PDF only.',rate:'Many files have already been uploaded today. Try again tomorrow.',aid:'This assignment is no longer open.',code:'Your access is not valid.'}[er&&er.code]||dbErr(er)})}
+if(typeof axLive==='function'){const o=axLive;axLive=function(){const r=o.apply(this,arguments);try{apPaper()}catch(e){}return r}}
+if(typeof axDone==='function'){const o=axDone;axDone=function(){if(AX&&AX.kind==='live'&&AX.paper){const box=g('au-work');if(box){box.innerHTML=`<div class="box"><small class="lvoh">Test with a person</small><div class="audb ok" id="au-db"><b>✓ Protocol submitted</b> – your teacher sees it in Review and grades it.</div></div>`;return}}return o.apply(this,arguments)}}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='ap-file'){apRead(e.target.files&&e.target.files[0]);e.target.value=''}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-apsend],[data-apre]');if(!b)return;if(b.dataset.apre!=null){AP.f=null;apShow();return}apSend(b)});
+
+function apFile(id){const A=acc();return window.oxDB('asg_file_get',{p:A.c,id}).then(R=>{if(!R||!R.data)throw 0;const s=atob(R.data),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const bl=new Blob([u],{type:R.mime});return{bl,url:URL.createObjectURL(bl),name:R.name,mime:R.mime}})}
+if(typeof koDetail==='function'){const o=koDetail;koDetail=function(id){const r=o.apply(this,arguments);try{const x=KOL.find(y=>String(y.id)===String(id)),P=x&&x.payload||{};if(P.fid){const top=document.querySelector('#kod .lvtop');if(top){top.insertAdjacentHTML('afterend',`<div class="box apview"><small class="lvoh">Handwritten protocol · ${esc(P.fmime==='application/pdf'?'PDF':'Photo')}</small><div id="ap-view"><p class="read">Loading …</p></div><p class="note">Check it, enter 0 or 1 under «Points» below, then «Save».</p></div>`);
+  apFile(P.fid).then(F=>{const v=g('ap-view');if(!v)return;AP.cur=F;v.innerHTML=F.mime==='application/pdf'?`<div class="btns"><button class="main" data-apopenf>Open PDF</button></div>`:`<button class="apimg" data-apopenf aria-label="Show large"><img src="${F.url}" alt="Protocol"></button>`}).catch(er=>{const v=g('ap-view');if(v)v.innerHTML=`<p class="fb no">${er?dbErr(er):'The file is no longer available.'}</p>`})}}}catch(e){}return r}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-apopenf]');if(!b||!AP.cur)return;const F=AP.cur;if(window.oxNatSave){window.oxNatSave(F.bl,F.name);return}const w=window.open(F.url,'_blank','noopener');if(!w){const a=document.createElement('a');a.href=F.url;a.download=F.name||'Protocol';document.body.appendChild(a);a.click();a.remove()}});
+
+function apCode(k){if(AP.codes[k])return Promise.resolve(AP.codes[k]);const A=acc();return window.oxDB('class_join_code',{p:A.c,class_name:k}).then(r=>{if(!r||!r.code)throw new Error('nocode');AP.codes[k]=r.code;return r.code})}
+function apKo(k){const o=g('ko-run');if(!o||!k)return;const run=o.querySelector('.korun');if(!run||run.querySelector('.apbar'))return;const L=typeof KOLV!=='undefined'?KOLV:null,id=L?L.id:'k:'+k,open=L&&!L.ended_at;
+ const bar=`<div class="apbar"><button data-apjoin="${esc(k)}"><i class="ic ic-ext"></i>Join link and QR</button>${L?`<button data-apteams><i class="ic ic-doc"></i>Copy for Teams</button>`:''}${open?`<button data-apnudge><i class="ic ic-bell"></i>Follow up</button>`:''}</div><div id="ap-pan">${AP.panFor===id?AP.pan:''}</div>`;
+ const b=run.querySelector('.btns');if(b)b.insertAdjacentHTML('afterend',bar);else run.insertAdjacentHTML('beforeend',bar)}
+function apPan(h){const L=typeof KOLV!=='undefined'?KOLV:null;AP.pan=h;AP.panFor=L?L.id:'k:'+(g('ko-dbk')&&g('ko-dbk').value||'');const p=g('ap-pan');if(p)p.innerHTML=h}
+if(typeof koRun==='function'){const o=koRun;koRun=function(k){const r=o.apply(this,arguments);try{apKo(k)}catch(e){}return r}}
+function apText(L,k,code){const kd=L.kind||'fall',t=(L.opts&&L.opts.tests||[]).map(x=>TNAME[x]||x).join(', ');let s=`Assignment in Oxivo: ${AK[kd]?AK[kd][0]:'Assignment'}${t?' · '+t:''}\n\n${akDo(kd,L.opts||{})}.\n`;
+ if(L.due_at)s+=`Due ${dueTxt(L.due_at)}.\n`;
+ if(kd==='live')s+=`\nHow to do it (your choice):\n– directly in the app (easier)\n– with the printed protocol: then upload it in Oxivo with the assignment as a photo or PDF\n`;
+ s+=`\nHow it works: open Oxivo, «Assignment» tab.\nNot signed in yet? This link fills in the code for you:\n${joinUrl(code)}\nApp Store: ${APPST}\nLogin-Code: ${code}\n`;
+ if(kd==='karten'||kd==='live')s+=`\nDon’t forget the flashcards.\n`;return s}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-apjoin],[data-apteams],[data-apnudge],[data-apsendn],[data-apcopy],[data-apx]');if(!b)return;const A=acc();if(!A)return;const k=g('ko-dbk')&&g('ko-dbk').value,L=typeof KOLV!=='undefined'?KOLV:null;
+ if(b.dataset.apx!=null){apPan('');return}
+ if(b.dataset.apcopy!=null){const ta=b.closest('.appan,.adqrl').querySelector('textarea');const t=ta?ta.value:b.dataset.apcopy;copy(t).then(ok=>{if(!ok&&ta){ta.focus();ta.select()}b.textContent=ok?'✓ Copied':'Selected – copy now';setTimeout(()=>{if(b.isConnected)b.textContent=ta?'Copy text':'Copy link'},2500)});return}
+ if(b.dataset.apjoin!=null){const kk=b.dataset.apjoin;b.disabled=true;apCode(kk).then(c=>{b.disabled=false;adQR(c,kk);const l=document.querySelector('#adqr .adqrl');if(l)l.insertAdjacentHTML('beforeend',`<p class="apurl">${esc(joinUrl(c))}</p><div class="btns"><button data-apcopy="${esc(joinUrl(c))}">Copy link</button></div>`)}).catch(er=>{b.disabled=false;apPan(`<div class="box appan"><p class="fb no">${String(er&&er.message)==='nocode'?'There is no valid class code for this class. Create one in Administration.':dbErr(er)}</p><div class="btns"><button data-apx>Close</button></div></div>`)});return}
+ if(b.dataset.apteams!=null&&L){b.disabled=true;apCode(k).then(c=>{b.disabled=false;const t=apText(L,k,c);apPan(`<div class="box appan"><h4 class="lvoh">Text for Teams</h4><p class="note">Paste into Teams as a post or into the instructions of a Teams assignment. Links become clickable there.</p><textarea readonly rows="12" class="aptx">${esc(t)}</textarea><div class="btns"><button class="main" data-apcopy>Copy text</button>${navigator.share?'<button data-apshare>Share …</button>':''}<button data-apx>Close</button></div></div>`);copy(t).then(ok=>{const x=document.querySelector('#ap-pan [data-apcopy]');if(ok&&x){x.textContent='✓ Copied';setTimeout(()=>{if(x.isConnected)x.textContent='Copy text'},2500)}})}).catch(er=>{b.disabled=false;apPan(`<div class="box appan"><p class="fb no">${String(er&&er.message)==='nocode'?'There is no valid class code for this class.':dbErr(er)}</p><div class="btns"><button data-apx>Close</button></div></div>`)});return}
+ if(b.dataset.apnudge!=null&&L){b.disabled=true;window.oxDB('asg_open',{p:A.c,aid:L.id,send:false}).then(r=>{b.disabled=false;apPan(apNudge(r))}).catch(er=>{b.disabled=false;apPan(`<div class="box appan"><p class="fb no">${dbErr(er)}</p><div class="btns"><button data-apx>Close</button></div></div>`)});return}
+ if(b.dataset.apsendn!=null&&L){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to send';return}b.disabled=true;window.oxDB('asg_open',{p:A.c,aid:L.id,send:true}).then(r=>{apPan(apNudge(r,1))}).catch(er=>{b.disabled=false;const f=g('ap-nfb');if(f){f.className='fb no';f.textContent=dbErr(er)}});return}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-apshare]');if(!b)return;const ta=document.querySelector('#ap-pan textarea');if(ta&&navigator.share)navigator.share({text:ta.value}).catch(()=>{})});
+function apNudge(r,sent){if(!r)return `<div class="box appan"><p class="fb no">Assignment not found.</p><div class="btns"><button data-apx>Close</button></div></div>`;
+ const M=r.missing||[],tm=r.last?new Date(r.last).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'',recent=r.last&&Date.now()-Date.parse(r.last)<3*36e5;
+ let msg='';if(sent||r.ok===false){msg=r.ok===false?({rate:'A reminder was already sent recently (at '+tm+'). Next one possible in 3 hours.',none:'Everyone has submitted.',ended:'The assignment has ended.'}[r.err]||'That did not work.'):r.sent?`✓ Reminder sent (${r.sent}).`:'None of them have notifications turned on.'}
+ const pct=r.total?Math.round(r.done/r.total*100):0;
+ return `<div class="box appan"><h4 class="lvoh">Follow up</h4>${r.ok===false&&r.err!=='rate'?'':`<div class="approg"><b>${r.done} of ${r.total}</b> submitted<div class="apbarm"><i style="--w:${pct}%"></i></div></div>`}
+ ${M.length?`<p class="note">No submission yet (${M.length}):</p><div class="apchips">${M.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`:r.ok!==false?'<p class="fb ok">Everyone has submitted.</p>':''}
+ ${msg?`<p class="fb ${sent&&r.ok!==false&&r.sent?'ok':'no'}" id="ap-nfb">${esc(msg)}</p>`:`<p class="fb" id="ap-nfb"></p>`}
+ <div class="btns">${M.length&&!sent&&r.ok!==false?(r.push?(recent?`<button disabled>Last reminded at ${esc(tm)}</button>`:`<button class="main" data-apsendn>Send reminder (${r.push})</button>`):'<button disabled>None of them have notifications on</button>'):''}<button data-apx>Close</button></div>
+ ${M.length&&r.push<M.length?`<p class="note">Without notifications: ${M.length-r.push}. Best to remind them in person or in Teams.</p>`:''}
+ <p class="note">The reminder names the assignment and the deadline. It only goes to learners without a submission, at most every 3 hours.</p></div>`}
+window.oxAsgPlus={apText,apNudge,apPaper,apRead,apKo,_t:{ax:o=>{AX=o;axSave();axLive()},det:id=>koDetail(id),close:()=>koClose(),live:k=>koLive(k),kol:()=>(KOL||[]).length,ck:t=>ckOpen(t)}};
+})();
+/*<ASGP*/
 
 }
 
@@ -11447,7 +11542,89 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*AB2JS>*/(function(){
  function storeBadge(){if(H.classList.contains('oxnat')||H.classList.contains('oxtwa'))return;const g=document.querySelector('#oxgate .gbox');if(!g||g.querySelector('.ueasb'))return;const L=/en\.html$/.test(location.pathname)?'en':/fr\.html$/.test(location.pathname)?'fr':'de';
   const d=document.createElement('div');d.className='ueasb';d.innerHTML=`<a href="https://apps.apple.com/app/id6846186784" target="_blank" rel="noopener" aria-label="Get Oxivo on the App Store"><img src="media/appstore-${L}.svg" alt="App Store" width="150" height="50"></a><small>Google Play: coming soon</small>`;g.appendChild(d)}
  (function w(n){storeBadge();if(n<40)setTimeout(()=>w(n+1),500)})(0);
-})();/*<UEJS*/</script><div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
+})();/*<UEJS*/</script><script>/*BKJS>*/(function(){
+ const OV=[
+  ['uecal','Calendar',()=>window.ueCal&&window.ueCal()],
+  ['ckv','Cockpit',()=>window.ckOpen&&window.ckOpen(BK.ck)],
+  ['srov','Search',()=>window.srOpen&&window.srOpen()],
+  ['aboov','My subscription',()=>window.aboOpen&&window.aboOpen()],
+  ['nwov','Notifications',()=>{const b=document.querySelector('[data-news]');if(b)b.click()}],
+  ['prof','Client profile',()=>{if(BK.kd!=null&&window.profOpen)window.profOpen(BK.kd)}],
+  ['kd','Client profile',()=>{if(BK.kd!=null&&window.profOpen)window.profOpen(BK.kd)}],
+  ['chat','Messages',()=>window.chOpen&&window.chOpen()],
+  ['team','My team',()=>{const b=document.querySelector('[data-tmopen],[href="#team"]');if(b)b.click()}],
+  ['rkpop','Leaderboard',()=>window.rkPop&&window.rkPop()],
+  ['spov','Profile',()=>window.spOpen&&window.spOpen()],
+  ['mdrawer','Menu',()=>window.mdOpen&&window.mdOpen(true)]
+ ];
+ const PG={'':'Overview','#':'Overview','#wahl':'Tests','#auftrag':'Assignments','#kontrolle':'Check','#lernen':'Learning','#sci':'Learning videos','#kunden':'Clients','#team':'Team','#ms':'Measurements'};
+ const BK={st:[],ck:null,kd:null};window.oxBk=BK;
+ const vis=e=>!!e&&!e.hidden&&e.getClientRects().length>0&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden';
+ const dock=()=>document.documentElement.classList.contains('mddock');
+ function topOv(){let best=null;const C=OV.slice();document.querySelectorAll('.lvov[id]:not([hidden])').forEach(v=>{if(!C.some(o=>o[0]===v.id)){const hd=v.querySelector('h2,h3,b');C.push([v.id,((hd&&hd.textContent)||'').trim().slice(0,18)||'Back',null])}});
+  for(const o of C){const e=document.getElementById(o[0]);if(!vis(e))continue;if(o[0]==='mdrawer'&&dock())continue;if(!best||(e.compareDocumentPosition(document.getElementById(best[0]))&Node.DOCUMENT_POSITION_PRECEDING))best=o}return best}
+ function pageName(h){h=h||'';if(PG[h]!=null)return PG[h];const a=document.querySelector(`nav#nav a[href="${h}"],#oxdock [href="${h}"]`);const t=a&&(a.getAttribute('aria-label')||a.textContent||'').trim();if(t)return t.split('\n')[0].slice(0,18);const v=document.querySelector(`${h.replace(/[^#\w-]/g,'')}.view h2,${h.replace(/[^#\w-]/g,'')} h2`);return v?(v.textContent||'').trim().slice(0,18):'Back'}
+ function snap(){const o=topOv();return {h:location.hash||'',o:o?o[0]:null,l:o?o[1]:'',ck:BK.ck,kd:BK.kd}}
+ function label(s){if(s.o){const o=OV.find(x=>x[0]===s.o);if(o)return o[1];if(s.l)return s.l}return pageName(s.h)}
+ 
+ (function wrap(n){if(n>60)return;setTimeout(()=>{let ok=1;if(typeof window.profOpen==='function'&&!window.profOpen.__bk){const f=window.profOpen;window.profOpen=function(a,b){BK.kd=a;return f.apply(this,arguments)};window.profOpen.__bk=1}else if(typeof window.profOpen!=='function')ok=0;
+  if(typeof window.ckOpen==='function'&&!window.ckOpen.__bk){const f=window.ckOpen;window.ckOpen=function(t){BK.ck=t;return f.apply(this,arguments)};window.ckOpen.__bk=1}
+  if(!ok)wrap(n+1)},500)})(0);
+ const MAIN='nav#nav a,#oxdock [data-dk],#oxdock a,header .brhome,[data-mlogout],.bkpill';
+ const CLOSE='[data-ucclose],[data-spx],[data-mclose],.mdx,.lvx,[data-lvx],[aria-label="Close"],[aria-label="Close"],[aria-label="Fermer"],[data-close],[data-srx],[data-nwx]';
+ let pend=null,BUSY=0;
+ document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||BUSY)return;
+  if(t.closest('.bkpill'))return;
+  if(t.closest(MAIN)){BK.st=[];show();return}
+  if(t.closest(CLOSE)&&!t.closest('[data-st2go],a[href^="#"]'))return;
+  if(!t.closest('a[href^="#"],button,[data-st2go],[role="button"],[data-go],[data-nwgo],[data-srgo],[data-ucgo],.st2i,.ucgo,.lyc *'))return;
+  const s=snap();pend=s;const c0=Date.now();
+  const chk=n=>setTimeout(()=>{if(pend!==s)return;const now=snap();const gone=s.o&&!vis(document.getElementById(s.o)),moved=now.h!==s.h||(gone&&now.o&&now.o!==s.o);
+   if(moved){pend=null;s.d=now.o;const L=BK.st,lt=L[L.length-1];if(!(lt&&lt.h===s.h&&lt.o===s.o))L.push(s);if(L.length>6)L.shift();show();return}
+   if(n<3)chk(n+1);else pend=null},n?350:250);
+  chk(0)},true);
+ function closeAll(){for(const o of OV.slice().reverse()){const e=document.getElementById(o[0]);if(!vis(e))continue;if(o[0]==='mdrawer'){if(!dock()&&window.mdOpen)try{window.mdOpen(false)}catch(x){}continue}
+  const x=e.querySelector(CLOSE);if(x){try{x.click()}catch(y){}}if(vis(e)){e.hidden=true}}
+  document.querySelectorAll('.lvov:not([hidden])').forEach(v=>{if(!OV.some(o=>o[0]===v.id)){const x=v.querySelector(CLOSE);if(x)try{x.click()}catch(y){}}});
+  if(!document.querySelector('.lvov:not([hidden])'))document.documentElement.classList.remove('lvon')}
+ function back(){const s=BK.st.pop();if(!s){show();return}BUSY=1;closeAll();BK.ck=s.ck;BK.kd=s.kd;
+  const go=()=>{if(s.o){const o=OV.find(x=>x[0]===s.o);try{o&&o[2]&&o[2]()}catch(x){}}BUSY=0;show()};
+  if((location.hash||'')!==s.h){if(!s.h||s.h==='#'){history.pushState(null,'',location.pathname+location.search);dispatchEvent(new HashChangeEvent('hashchange'))}else location.hash=s.h;setTimeout(go,260)}else setTimeout(go,80)}
+ BK.back=back;
+ let pill=null;
+ function show(){const L=BK.st;if(!L.length){if(pill)pill.hidden=true;return}
+  if(!pill){pill=document.createElement('button');pill.type='button';pill.className='bkpill';pill.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();back()});document.body.appendChild(pill)}
+  const lb=label(L[L.length-1]);pill.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>'+lb.replace(/[<>&]/g,'')+'</span>';pill.setAttribute('aria-label','Back to '+lb);pill.hidden=false;pill.classList.remove('bkin');void pill.offsetWidth;pill.classList.add('bkin')}
+ BK.show=show;
+ 
+ setInterval(()=>{if(!pill||!BK.st.length||BUSY)return;const lt=BK.st[BK.st.length-1],o=topOv(),cur=o?o[0]:null,ok=!cur||cur===lt.d;const sub=[...document.querySelectorAll('[role="dialog"],.oxbdov,.oxbdpop')].some(e=>vis(e)&&e.id!==cur&&!(cur&&document.getElementById(cur)&&document.getElementById(cur).contains(e))&&getComputedStyle(e).position==='fixed');pill.hidden=!(ok&&!sub)},400);
+ 
+ addEventListener('hashchange',()=>setTimeout(()=>{if(BUSY)return;const L=BK.st,lt=L[L.length-1];if(lt&&!lt.o&&(location.hash||'')===lt.h){L.pop();show()}},400));
+ 
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!BK.st.length)return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;if(topOv())return;e.preventDefault();back()});
+ try{const C=window.Capacitor,A=C&&C.Plugins&&C.Plugins.App;if(A&&A.addListener)A.addListener('backButton',()=>{if(BK.st.length&&!topOv())back()})}catch(e){}
+})();/*<BKJS*/</script><!--ASGP>--><style>.appaper{border-style:dashed}
+.apup{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:12px;font-weight:600;cursor:pointer}
+.apup input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.apup:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.apfile{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
+.apfile img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line,#ddd)}
+.apfile span{display:flex;flex-direction:column;min-width:0}.apfile b{overflow-wrap:anywhere}
+.appdf{display:grid!important;place-items:center;width:72px;height:72px;border-radius:10px;background:#e5484d;color:#fff;font-weight:800}
+.apview img{display:block;max-width:100%;max-height:70vh;margin:6px auto;border-radius:10px}
+.apimg{display:block;width:100%;padding:0;border:0;background:none;min-height:0;box-shadow:none;cursor:zoom-in}
+.apbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.apbar button{min-height:44px;margin:0}
+@media (max-width:760px){.apbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.apbar button{width:100%;justify-content:center;padding-left:8px;padding-right:8px}.apbar button:first-child{grid-column:1/-1}}
+.appan{margin:8px 0}
+.aptx{width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.45;padding:10px;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--card,#fff);color:inherit;resize:vertical}
+.approg{margin:4px 0 10px}.approg b{font-size:1.1em}
+.apbarm{height:8px;border-radius:5px;background:rgba(127,127,127,.2);overflow:hidden;margin-top:6px}
+.apbarm i{display:block;height:100%;width:var(--w);background:#2fb36b;border-radius:5px}
+.apchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.apchips span{padding:4px 10px;border-radius:999px;background:rgba(127,127,127,.14);font-size:14px}
+.apurl{font-size:13px;overflow-wrap:anywhere;margin:8px 0 4px;opacity:.8}</style><!--<ASGP-->
+<div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:9px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Install</button>
 <button id="instx" aria-label="Close" style="background:none;border:0;color:#141414;font-size:22px;min-height:40px;padding:0 6px">×</button></div>
