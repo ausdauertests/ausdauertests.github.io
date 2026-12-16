@@ -2733,7 +2733,7 @@ button.lnk{border:0;background:none;padding:0;min-height:0;text-decoration:under
 #spov .sph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 #spov .sph small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sub)}
 #spov .sph h3{margin:2px 0 6px;font-size:22px}
-#spov label{display:block;margin-top:10px}
+#spov label{display:block;margin-top:10px}#spov label[hidden]{display:none}
 #spov .grid label{margin-top:0}
 #spov .sub{color:var(--sub);font-weight:400}
 #spov{align-items:center!important}
@@ -8453,18 +8453,18 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-rkopen]'))retu
 const SPA=['Turbo','Power','Cardio','Puls','Lactate','Sprint','Blitz','Strength','Gold','Eis','Berg','Ninja','Atom','Vollgas','Zen','Raketen','Watts','Speed','Sauerstoff','Endurance','Donner','Stahl','Feuer','Sturm'],SPB=['Gepard','Adler','Fuchs','Steinbock','Tiger','Falke','Wolf','Panther','Kolibri','Bär','Hase','Delfin','Luchs','Bison','Orca','Mustang','Gams','Hai','Elch','Pinguin','Kondor','Jaguar','Yak','Kobra'];
 function spOpen(first){const dr=$('mdrawer');if(dr&&!dr.hidden){const x=dr.querySelector('[data-mclose]');if(x)x.click()}const rp=$('rkpop');if(rp)rp.remove();const A=window.oxAcc&&window.oxAcc(),P=spGet()||{vn:'',nn:'',kl:'',mail:''},old=$('spov');if(old)old.remove();
  let vn=P.vn,nn=P.nn;if(!vn&&!nn){const n=rkName().split(/\s+/);vn=n[0]||'';nn=n.slice(1).join(' ')}
- const d=document.createElement('div');d.id='spov';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ const d=document.createElement('div');d.id='spov';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');const spS=(document.documentElement.dataset.role||'')==='stud'&&!document.documentElement.classList.contains('oxfree');
  d.innerHTML=`<div class="spbox"><div class="sph"><div><small>Your profile</small><h3>${first?'Quick one-time setup':'Edit profile'}</h3></div><button class="mdx" data-spx aria-label="Close">×</button></div>
  <div class="grid"><label>First name<input id="sp-vn" autocomplete="off" value="${esc(vn)}"></label><label>Last name<input id="sp-nn" autocomplete="off" value="${esc(nn)}"></label></div>
- <label>Class<input id="sp-kl" autocomplete="off" value="${esc(P.kl||(A&&window.oxBase==='stud'?A.l:'')||'')}"></label>
+ <label${spS?'':' hidden'}>Class<input id="sp-kl" autocomplete="off" value="${esc(P.kl||(A&&window.oxBase==='stud'?A.l:'')||'')}"></label>
  ${!first&&spGet()&&(document.documentElement.dataset.role||'')==='stud'?`<button type="button" class="sprn" data-rnopen><span><small>Name in ranking and battles</small><b>${esc(spDisp())}</b></span><em>Change ›</em></button>`:''}
  <label>Date of birth${oxBdHTML('sp-bd',P.bd||'',{minAge:5})}</label>
  <label>Badge titles<select id="sp-bsx"><option value=""${!P.bsx?' selected':''}>neutral (e.g. Card King/Queen)</option><option value="w"${P.bsx==='w'?' selected':''}>female (Card Queen)</option><option value="m"${P.bsx==='m'?' selected':''}>male (Card King)</option></select></label>
- <label>School e-mail<input id="sp-ml" type="email" autocomplete="email" inputmode="email" placeholder="first.last@school.ch" value="${esc(P.mail||'')}"></label>
+ <label${spS?'':' hidden'}>School e-mail<input id="sp-ml" type="email" autocomplete="email" inputmode="email" placeholder="first.last@school.ch" value="${esc(P.mail||'')}"></label>
  ${spPinNeed()?`<label>PIN <span class="sub">(4 digits, protects your profile)</span><input id="sp-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" placeholder="••••"></label><p class="spnp" id="sp-pinh">${P.pinok?'New name: enter your PIN.':'New here: choose a PIN and remember it. Already set up (e.g. on another device): write your name exactly as the first time and enter your PIN.'}</p><p class="spnp sub">Someone else’s or a shared device? Turn on «Shared device» in the menu. You will then be logged out after 30 minutes without activity.</p>`:''}
  <p class="fb" id="sp-fb" aria-live="polite"></p>
  <div class="btns"><button class="main" data-spsave>Save</button>${first?'<button data-spx>Later</button>':''}</div>${first?'':`<h4 class="axbh">Badges</h4>${bdHTML()}`}</div>`;
- document.body.appendChild(d);SPHQ='';setTimeout(()=>{const i=$(vn?'sp-ml':'sp-vn');if(i)i.focus();try{spHint()}catch(e){}},80)}
+ document.body.appendChild(d);SPHQ='';setTimeout(()=>{const i=$(vn&&spS?'sp-ml':'sp-vn');if(i)i.focus();try{spHint()}catch(e){}},80)}
 function spPinNeed(){const A=window.oxAcc&&window.oxAcc();return (document.documentElement.dataset.role||'')==='stud'&&!!A&&(A.s||'stud')==='stud'&&!!window.oxDB&&!((spGet()||{}).pinok)}
 function rnVal(m,P){P=P||spGet()||{};const v=(P.vn||'').trim(),n=(P.nn||'').trim(),I=x=>x?x[0].toUpperCase()+'.':'';return m==='init'?(v+' '+I(n)).trim():m==='ini2'?(I(v)+' '+I(n)).trim():m==='anon'?'Anonymous '+(P.an||(10+Math.floor(Math.random()*90))):''}
 const RNBAD=['arsch','fick','fuck','shit','scheiss','hure','nazi','hitler','bitch','penis','vagina','schwanz','wichs','fotze','idiot','opfer','spast'];
@@ -8518,7 +8518,7 @@ let SPHT=0,SPHQ='';function spHint(){const h=$('sp-pinh'),A=window.oxAcc&&window
  window.oxDB('pin_has',{p:A.c,student:q}).then(y=>{if(SPHQ!==q||!$('sp-pinh'))return;const b=document.querySelector('#spov [data-spsave]');if(y===true){h.innerHTML=`<b>Welcome back, ${esc(v)}.</b> Enter your PIN. Your points and submissions come with you.`;if(b)b.textContent='Sign in'}else{h.innerHTML='<b>New in the class:</b> choose a 4-digit PIN and remember it. Already signed in before? Then check that your name is spelled exactly the same.';if(b)b.textContent='Save'}}).catch(()=>{})}
 document.addEventListener('input',e=>{if(e.target&&(e.target.id==='sp-vn'||e.target.id==='sp-nn')){clearTimeout(SPHT);SPHT=setTimeout(spHint,450)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('#spov')&&e.target.tagName==='INPUT')spSave();if(e.key==='Escape'&&$('spov'))$('spov').remove()});
-(function spAuto(n){if(n>40)return;setTimeout(()=>{const R=document.documentElement.dataset.role;if(R!=='stud'||!(window.oxAcc&&window.oxAcc()))return spAuto(n+1);if((window.oxAcc().s||'')==='admin')return;/* 13.12. Admin: kein Profil-Einrichten-Fenster */if(spGet()&&!spPinNeed())return;try{if(sessionStorage.getItem('oxivo-splater'))return}catch(e){}
+(function spAuto(n){if(n>40)return;setTimeout(()=>{const R=document.documentElement.dataset.role;if(R!=='stud'||!(window.oxAcc&&window.oxAcc()))return spAuto(n+1);if((window.oxAcc().s||'')!=='stud'||document.documentElement.classList.contains('oxfree'))return;/* 13.12. Admin: kein Profil-Einrichten-Fenster */if(spGet()&&!spPinNeed())return;try{if(sessionStorage.getItem('oxivo-splater'))return}catch(e){}
  const busy=$('oxintro')||$('spov')||document.querySelector('#oxgate:not([hidden])');if(busy&&busy.offsetParent!==null)return spAuto(n+1);spOpen(!spGet())},1500)})(0);
 function rkPct(k,p){const T=window.OXR.T,nx=T[k+1];return nx?Math.max(0,Math.min(100,(p-T[k].p)/(nx.p-T[k].p)*100)):100}
 function rkPopSet(d,k,p,anim){const O=window.OXR,T=O.T,bx=d.querySelector('.rkpb');if(!bx)return;bx.style.setProperty('--g',T[k].c[1]);bx.style.setProperty('--g0',T[k].c[0]);bx.style.setProperty('--g3',T[k].c[3]);const bd=d.querySelector('.rkpbd');if(bd)bd.innerHTML=rkB(k,'big');const h=bx.querySelector('h3');if(h)h.textContent=T[k].n;
@@ -12392,7 +12392,7 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
  if(typeof window.frStamp==='function'&&!window.frStamp.ab2){const F0=window.frStamp;const F1=async function(){const r=await F0.apply(this,arguments);try{pdfHint()}catch(e){}return r};F1.ab2=1;window.frStamp=F1}
  window.oxAbPdfHint=pdfHint;
  
- function profNeed(){try{const A=acc();if(!A||(A.s||'')==='admin'||H.dataset.role!=='stud')return false;if(typeof window.spGet==='function'&&window.spGet())return false;if(sessionStorage.getItem('oxivo-splater'))return false;return typeof window.spOpen==='function'}catch(e){return false}}
+ function profNeed(){try{const A=acc();if(!A||(A.s||'')!=='stud'||H.dataset.role!=='stud'||H.classList.contains('oxfree'))return false;if(typeof window.spGet==='function'&&window.spGet())return false;if(sessionStorage.getItem('oxivo-splater'))return false;return typeof window.spOpen==='function'}catch(e){return false}}
  const tVis=t=>{try{return !!t&&t.isConnected&&!t.hidden&&getComputedStyle(t).display!=='none'&&getComputedStyle(t).visibility!=='hidden'}catch(e){return false}};
  
  (function(){if(window.__ab2ov)return;window.__ab2ov=1;const ids=['spov','oxtour'];const seen={};
@@ -12883,7 +12883,7 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
   if(typeof window.ckOpen==='function'&&!window.ckOpen.__bk){const f=window.ckOpen;window.ckOpen=function(t){BK.ck=t;return f.apply(this,arguments)};window.ckOpen.__bk=1}
   if(!ok)wrap(n+1)},500)})(0);
  const MAIN='nav#nav a,#oxdock [data-dk],#oxdock a,header .brhome,[data-mlogout],.bkpill';
- const CLOSE='[data-ucclose],[data-spx],[data-mclose],.mdx,.lvx,[data-lvx],[aria-label="Close"],[aria-label="Close"],[aria-label="Fermer"],[data-close],[data-srx],[data-nwx]';
+ const CLOSE='[data-opsinx],[data-ucclose],[data-spx],[data-mclose],.mdx,.lvx,[data-lvx],[aria-label="Close"],[aria-label="Close"],[aria-label="Fermer"],[data-close],[data-srx],[data-nwx]';
  let pend=null,BUSY=0;
  document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||BUSY)return;
   if(t.closest('.bkpill'))return;
