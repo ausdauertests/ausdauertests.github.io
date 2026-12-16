@@ -13916,23 +13916,24 @@ go();window.oxNvK=run})();/*<NVJS*/</script><script>/*GDJS>*/(function(){
  let lastTok='';function spWatch(){if(H.dataset.role!=='stud')return;const P=prof(),t=P&&P.pinok&&P.tok?P.vn+' '+P.nn+'|'+P.tok:'';if(t&&t!==lastTok){lastTok=t;spGetCloud().then(d=>{spMerge(d);spPush()})}else spPush()}
  setTimeout(spWatch,1200);setInterval(spWatch,3000);
  
- let FIRST=0;
- function wrap(){const T=window.oxTour;if(typeof T!=='function'||T.gd)return;const W=function(o){FIRST=o&&o.first?Date.now():0;return T.apply(this,arguments)};W.gd=1;W.ab2=T.ab2;window.oxTour=W}
+ let FIRST=0,MAN=0;
+ function wrap(){const T=window.oxTour;if(typeof T!=='function'||T.gd)return;const W=function(o){if(o&&o.first)FIRST=Date.now();else MAN=Date.now();return T.apply(this,arguments)};W.gd=1;W.ab2=T.ab2;window.oxTour=W}
  wrap();let wn=0;const wt=setInterval(()=>{wrap();if(++wn>40)clearInterval(wt)},250);
  const st=document.createElement('style');st.textContent='html.gdhold #oxtour{visibility:hidden!important}label.gdhid,html.iosapp body #mdrawer .mdp .mdset label.mnsw.gdhid,html.iosapp body #mdrawer .mdp label:has([data-mshared]){display:none!important}html.iosapp .spnp.sub{display:none}';document.head.appendChild(st);
  function role(){return H.dataset.role||'all'}
  function seenFor(R){return LS.g('oxivo-intro2')==='1'&&LS.g('oxivo-rintro-'+R)==='1'}
  function ask(){const A=acc();if(!A||!window.oxDB)return Promise.resolve(false);const R=role();
-  const lim=new Promise(r=>setTimeout(()=>r(false),3500));
+  const lim=new Promise(r=>setTimeout(()=>r(false),6000));
   if(H.dataset.role==='stud'&&A.s!=='admin')return Promise.race([spGetCloud().then(d=>{spMerge(d);return !!(d&&d.t)}),lim]);
   if(['coach','doz','admin'].indexOf(A.s)<0)return Promise.resolve(false);
   return Promise.race([Promise.resolve(window.oxSync&&window.oxSync()).catch(()=>{}).then(()=>{const now=seenLocal();return !!(now.i&&now.r[R])}),lim])}
  let busy=0;
- function onTour(t){if(busy||!t||t.dataset.gd)return;t.dataset.gd='1';const R=role();if(!FIRST||Date.now()-FIRST>15*60e3)return;if(seenFor(R)){const k=t.querySelector('.otk');if(k){k.click();window.__gdSkip=(window.__gdSkip||0)+1}return}busy=1;H.classList.add('gdhold');
-  ask().then(seen=>{busy=0;const x=document.getElementById('oxtour');if(seen&&x){const k=x.querySelector('.otk');if(k)k.click();else{x.remove();H.classList.remove('otOn')}window.__gdSkip=(window.__gdSkip||0)+1}H.classList.remove('gdhold');if(!seen&&x)late(x,R)}).catch(()=>{busy=0;H.classList.remove('gdhold')})}
+ function onTour(t){if(busy||!t||t.dataset.gd)return;t.dataset.gd='1';const R=role(),now=Date.now();if(MAN>FIRST&&now-MAN<2500)return;if(seenFor(R)){skipReady(t);return}busy=1;H.classList.add('gdhold');
+  ask().then(seen=>{busy=0;const x=document.getElementById('oxtour');if(seen&&x)skipReady(x,()=>H.classList.remove('gdhold'));else H.classList.remove('gdhold');if(!seen&&x)late(x,R)}).catch(()=>{busy=0;H.classList.remove('gdhold')})}
  
+ function skipReady(t,cb){let n=0;cb=cb||(()=>{});const go=()=>{const y=document.getElementById('oxtour');if(y!==t)return cb();const k=t.querySelector('.otk');if(k){k.click();window.__gdSkip=(window.__gdSkip||0)+1;return cb()}if(++n<40)setTimeout(go,50);else{t.remove();H.classList.remove('otOn');cb()}};go()}
  function late(x,R){let n=0;const t=setInterval(()=>{const y=document.getElementById('oxtour');if(y!==x||++n>40){clearInterval(t);return}if(seenFor(R)&&!x.dataset.gdmv){clearInterval(t);const k=x.querySelector('.otk');if(k)k.click();window.__gdSkip=(window.__gdSkip||0)+1}},500);x.addEventListener('click',()=>{x.dataset.gdmv='1'},true)}
- function go(){new MutationObserver(()=>{const t=document.getElementById('oxtour');if(t)onTour(t)}).observe(document.body,{childList:true})}
+ function go(){const chk=()=>{const t=document.getElementById('oxtour');if(t)onTour(t)};new MutationObserver(chk).observe(document.body,{childList:true});chk();let n=0;const iv=setInterval(()=>{chk();if(++n>75)clearInterval(iv)},400)}
  if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
  window.oxGD={seenLocal,spGetCloud,spPush,_ios:ios};
 })();/*<GDJS*/</script><script>/*FBXJS>*/(function(){
