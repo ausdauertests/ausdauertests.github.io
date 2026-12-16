@@ -11315,6 +11315,36 @@ html[data-theme=dark] .krchk.lt-bad{background:#3a1712;color:#ffd2c8;border-colo
 .krun{position:relative;display:block}
 .krun>input{width:100%;padding-right:56px!important}
 .krun>i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:600;color:var(--sub,#777);pointer-events:none}
+/* krneu 17.12.: compact layout like endurance tests */
+.krneu .krhero.krhimg{min-height:0;height:150px;border-radius:18px;margin:6px 0 0;padding:0;overflow:hidden}
+.krneu .krhero.krhimg::before{width:100%;height:100%;bottom:0;background-position:center 28%;-webkit-mask-image:none;mask-image:none}
+.krneu .krhero.krhimg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.55))}
+.krneu .krhero.krhimg .krht{position:absolute;left:16px;bottom:12px;max-width:none;padding:0;z-index:2}
+.krneu .krhero.krhimg .krht small{color:#fff;font-weight:700;letter-spacing:.08em;font-size:12px}
+.krneu .krhero.krhimg .krhi{top:12px;left:12px;width:38px;height:38px}
+.krneu .krtq{border:0;background:none;padding:12px 0 0;margin:0 0 6px;text-align:center}
+.krneu .krtq h2{margin:0 0 8px;font-size:24px;line-height:1.2}
+.krneu .krchips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 8px}
+.krneu .krwhat{margin:0 auto 12px;max-width:560px;color:inherit;opacity:.8;font-size:15px;line-height:1.45}
+.krneu .krtbtn{display:grid;gap:8px;max-width:560px;margin:0 auto}
+.krneu .krtbtn .krbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;font-size:16px;width:100%;box-sizing:border-box;text-decoration:none}
+.krneu .krtbtn .krbtn.main{background:var(--ink,#141414);color:var(--bg,#fff);border-color:var(--ink,#141414)}
+.krneu [data-klv]{max-width:560px;margin:10px auto 0;text-align:left}
+.krneu details.krfold{padding:0;overflow:hidden}
+.krneu details.krfold>summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none;min-height:56px}
+.krneu details.krfold>summary::-webkit-details-marker{display:none}
+.krneu details.krfold>summary::after{content:'›';margin-left:auto;font-size:22px;color:inherit;opacity:.6;transition:transform .2s}
+.krneu details.krfold[open]>summary::after{transform:rotate(90deg)}
+.krneu details.krfold>summary .krfi{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink,#141414);color:var(--bg,#fff);font-weight:700;font-size:15px}
+.krneu details.krgate>summary .krfi{background:#e39b22;color:#141414}
+.krneu .krft{display:flex;flex-direction:column;gap:2px;text-align:left}
+.krneu .krft b{font-size:16px}.krneu .krft small{font-size:13px;color:inherit;opacity:.78}
+.krneu .krft small[data-l]{opacity:1;font-weight:600}.krneu .krft small[data-l=bad]{color:#e03131}.krneu .krft small[data-l=mid]{color:#e8890c}.krneu .krft small[data-l=ok]{color:#2f9e44}
+.krneu details.krfold>:not(summary){margin-left:16px;margin-right:16px}
+.krneu details.krfold>:last-child{margin-bottom:16px}
+.krneu .krstep a em{font-style:normal}
+@media(max-width:720px){.krneu .krstep a:not(.cur) em{display:none}.krneu .krstep a:not(.cur){padding:6px}}
+.krneu .krall{text-align:center;margin:6px 0 24px}
 
 /* Kraft – Fälle, Dunkelmodus (Quelle bt/kraft_lern.css) */
 .krfcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:8px 0 4px}
@@ -11578,19 +11608,25 @@ function decide(sec){var c=$$('[data-rk]',sec).filter(function(e){return e.check
  if((bs&&bs<60)||(bd&&bd<30)||(hr&&(hr<30||hr>220)))d=['mid','Blutdruck oder Puls unplausibel – bitte nochmals messen.'];
  var any=c.length||m||bs||bd||hr;sec._dec=any?d[0]:'';
  var el=$('[data-dec]',sec);el.className='krdec '+d[0];el.textContent=(any?'':'Noch nichts angekreuzt oder gemessen – ')+d[1];if(sec._built)try{update(sec)}catch(e){}}
-function page(id,i){var t=T[id],k=t.k,D=KD,N=(D.NAME||{})[k]||id;
- return '<section class="view krv krpage" id="v-'+id+'" data-kr="'+id+'"><div class="krhero krhimg" style="--kimg:url(media/kraft/kt_'+k+'.jpg)"><span class="krhi"></span><div class="krht"><small>KRAFT · TEST '+(i+1)+' · '+esc(((D.NUM||{})[k]||'').toUpperCase())+'</small><h2>'+esc(N)+'</h2><p>'+esc(t.what)+'</p></div><span class="krbadge">Vorschau</span></div>'+
- '<nav class="krstep">'+STEPS.map(function(s,j){return '<a href="#" data-kgo="'+s[0]+'"><span>'+(j+1)+'</span>'+s[1]+'</a>'}).join('')+'</nav>'+
- '<div class="krsec" data-ks="ue"><h3>1 · Überblick und Ablauf</h3><p><b>Wofür?</b> '+esc(t.why)+'</p>'+vidHTML(k)+'<details class="krdet" open><summary>Ablauf</summary><ol class="krol">'+((D.HOW||{})[k]||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></details><details class="krdet"><summary>Material</summary><ul>'+((D.MAT||{})[k]||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details><details class="krdet"><summary>Standardisierung</summary><ul>'+((D.STD||{})[k]||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details><div class="krwarn"><b>Sofort abbrechen bei:</b> '+esc(D.ABB||'')+'</div><p class="krsrc">Quellen: '+((D.SRC||{})[k]||'').replace(/<br>/g,' · ')+'</p></div>'+
- '<div class="krsec" data-ks="risk"><h3>2 · Risiko-Check</h3>'+riskHTML()+'</div>'+
- '<div class="krsec" data-ks="mess"><h3>3 · Messwerte und Ergebnis</h3><div class="krin">'+inputs(id,t)+'</div><div data-kres></div><div class="krsave"><h4>Messung speichern</h4><div class="krin"><label>Person<input data-kp list="krpl" placeholder="Vor- und Nachname"></label><label>Datum<input data-kd type="date"></label></div><button type="button" class="krbtn" data-ksave>Speichern in der Kundenkartei</button><p class="krcap" data-ksm></p><div data-khist></div></div></div>'+
- '<div class="krsec" data-ks="calc"><h3>4 · Selbst rechnen</h3><div data-kex></div></div>'+
- '<div class="krsec" data-ks="graf"><h3>5 · Grafik lesen</h3><div data-kgr></div></div>'+
- '<div class="krsec" data-ks="train"><h3>6 · Einordnen und Training</h3><div data-ktr></div></div>'+
- '<div class="krsec" data-ks="quiz"><h3>7 · Quiz</h3>'+quizHTML(k)+'<p class="krcap" data-qs></p></div>'+
- '<div class="krsec" data-ks="live"><h3>8 · Test mit Person</h3><p>Stoppuhr, Zähler und Versuche direkt in der App – das Ergebnis wird oben bei den Messwerten übernommen.</p><button type="button" class="krbtn" data-klive>Test starten</button><div data-klv></div></div>'+
- '<div class="krsec" data-ks="pdf"><h3>9 · Protokoll (PDF)</h3><p>Kopiervorlage mit Risiko-Check, Ablauf, Messprotokoll, Auswertung und Ergebnisbericht.</p><a class="krbtn" target="_blank" rel="noopener" href="'+pdfUrl(k)+'">Protokoll öffnen</a> <a class="krbtn ghost" target="_blank" rel="noopener" href="'+pdfUrl('')+'">Alle Kraftprotokolle</a></div>'+
+/* krneu 17.12.: test page layout like endurance tests (see HANDOFF) */
+var STEPS2=[['ue','Test'],['risk','Risiko-Check'],['mess','Messwerte'],['graf','Grafik'],['train','Training'],['calc','Üben']];
+function lernOk(){var H=document.documentElement;return H.classList.contains('adm')||window.OXKRLERN===true}
+function page(id,i){var t=T[id],k=t.k,D=KD,N=(D.NAME||{})[k]||id,li=function(x){return '<li>'+esc(x)+'</li>'};
+ return '<section class="view krv krpage krneu" id="v-'+id+'" data-kr="'+id+'">'+
+ '<nav class="krstep">'+STEPS2.map(function(s,j){return '<a href="#" data-kgo="'+s[0]+'"><span>'+(j+1)+'</span><em>'+s[1]+'</em></a>'}).join('')+'</nav>'+
+ '<div class="krhero krhimg" style="--kimg:url(media/kraft/kt_'+k+'.jpg)"><span class="krhi"></span><div class="krht"><small>KRAFT · TEST '+(i+1)+'</small></div></div>'+
+ '<div class="krtq krsec" data-ks="ue"><h2>'+esc(N)+'</h2><div class="krchips chips">'+(((D.NUM||{})[k]||'').split('·').map(function(x){x=x.trim();return x?'<span>'+esc(x)+'</span>':''}).join(''))+'</div><p class="krwhat">'+esc(t.what)+'</p>'+
+ '<div class="krtbtn"><button type="button" class="krbtn main" data-klive><i class="ic ic-play"></i>Test mit Person durchführen</button><a class="krbtn ghost" target="_blank" rel="noopener" href="'+pdfUrl(k)+'"><i class="ic ic-doc"></i>Protokoll (PDF)</a></div><div data-klv></div></div>'+
+ '<details class="krsec krfold"><summary><span class="krfi">i</span><span class="krft"><b>Über den Test und Ablauf</b><small>Wofür, Ablauf, Material, Abbruch</small></span></summary>'+
+  '<p><b>Wofür?</b> '+esc(t.why)+'</p>'+(lernOk()?vidHTML(k):'')+'<h4>Ablauf</h4><ol class="krol">'+((D.HOW||{})[k]||[]).map(li).join('')+'</ol><details class="krdet"><summary>Material</summary><ul>'+((D.MAT||{})[k]||[]).map(li).join('')+'</ul></details><details class="krdet"><summary>Standardisierung</summary><ul>'+((D.STD||{})[k]||[]).map(li).join('')+'</ul></details><div class="krwarn"><b>Sofort abbrechen bei:</b> '+esc(D.ABB||'')+'</div><p class="krsrc">Quellen: '+((D.SRC||{})[k]||'').replace(/<br>/g,' · ')+'</p></details>'+
+ '<details class="krsec krfold krgate" data-ks="risk"><summary><span class="krfi">!</span><span class="krft"><b>Risiko-Check</b><small data-decsum>Vor dem Test kurz ausfüllen</small></span></summary>'+riskHTML()+'</details>'+
+ '<div class="krsec" data-ks="mess"><h3>Messwerte und Ergebnis</h3><div class="krin">'+inputs(id,t)+'</div><div data-kres></div><div class="krsave"><h4>Messung speichern</h4><div class="krin"><label>Person<input data-kp list="krpl" placeholder="Vor- und Nachname"></label><label>Datum<input data-kd type="date"></label></div><button type="button" class="krbtn" data-ksave>Speichern in der Kundenkartei</button><p class="krcap" data-ksm></p><div data-khist></div></div></div>'+
+ '<div class="krsec" data-ks="graf"><h3>Grafik lesen</h3><div data-kgr></div></div>'+
+ '<div class="krsec" data-ks="train"><h3>Einordnen und Training</h3><div data-ktr></div></div>'+
+ '<details class="krsec krfold" data-ks="calc"><summary><span class="krfi">✎</span><span class="krft"><b>Üben: selbst rechnen und Quiz</b><small>Zum Lernen – für die Messung nicht nötig</small></span></summary><h4>Selbst rechnen</h4><div data-kex></div><h4>Quiz</h4>'+quizHTML(k)+'<p class="krcap" data-qs></p></details>'+
+ '<p class="krall"><a class="krbtn ghost" target="_blank" rel="noopener" href="'+pdfUrl('')+'">Alle Kraftprotokolle (PDF)</a></p>'+
  '</section>'}
+
 /* 16.12. krChk */
 var AGEN={hand:[20,90,'Dodds 2014: 20–90 J.'],chair:[60,94,'Rikli & Jones: 60–94 J.'],sts:[60,80,'Bohannon: 60–80 J.'],push:[20,69,'CSEP: 20–69 J.']};
 var PLB={xrm:{w:[1,400,'kg Last'],r:[1,30,'Wiederholungen'],bw:[25,250,'kg Körpergewicht']},'1rm':{w:[1,400,'kg'],bw:[25,250,'kg Körpergewicht'],n:[1,15,'Versuche']},hand:{age:[5,105,'Jahre'],re:[2,100,'kg rechts'],li:[2,100,'kg links']},chair:{age:[5,105,'Jahre'],n:[0,40,'× in 30 s']},sts:{age:[5,105,'Jahre'],t:[3,60,'s']},cmj:{fr:[5,200,'Bilder'],fps:[24,1000,'Bilder/s'],pre:[3,90,'cm Vortest']},weit:{d:[30,380,'cm'],hgt:[90,230,'cm Körpergrösse'],pre:[30,380,'cm Vortest']},sor:{t:[1,600,'s']},mcg:{fl:[1,600,'s Flexion'],ex:[1,600,'s Extension'],sr:[1,400,'s rechts'],sl:[1,400,'s links']},push:{age:[5,105,'Jahre'],n:[0,150,'Wiederholungen']},situp:{n:[0,120,'× in 60 s'],req:[1,120,'Anforderung'],pre:[0,120,'Vortest']}};
@@ -11638,7 +11674,7 @@ function liveEnd(){var L=LS,sec=L.sec,k=T[sec.dataset.kr].k;var s=L.run?(Date.no
 document.addEventListener('input',function(e){var sec=e.target.closest&&e.target.closest('.krpage');if(sec&&e.target.dataset.kin!=null)update(sec);if(sec&&e.target.matches('[data-kp]'))$('[data-khist]',sec).innerHTML=histHTML(sec.dataset.kr,e.target.value)});
 document.addEventListener('change',function(e){var sec=e.target.closest&&e.target.closest('.krpage');if(!sec)return;if(e.target.dataset.kin!=null)update(sec);if(e.target.matches('[data-rk],[data-rm],[data-rbs],[data-rbd],[data-rhr]'))decide(sec);if(e.target.matches('[data-kgoal]')){sec._goal=e.target.value;$('[data-kplan]',sec).innerHTML=planHTML(T[sec.dataset.kr],sec._R,sec._goal)}});
 document.addEventListener('click',function(e){var x=e.target,sec=x.closest&&x.closest('.krpage');var bb=x.closest&&x.closest('[data-kbericht]');if(bb){bericht(bb.dataset.kbericht);return}if(!sec)return;
- var g=x.closest('[data-kgo]');if(g){e.preventDefault();var s=$('[data-ks="'+g.dataset.kgo+'"]',sec);if(s)s.scrollIntoView({behavior:'smooth',block:'start'});return}
+ var g=x.closest('[data-kgo]');if(g){e.preventDefault();var s=$('[data-ks="'+g.dataset.kgo+'"]',sec);if(s){if(s.tagName==='DETAILS')s.open=true;s.scrollIntoView({behavior:'smooth',block:'start'})}return}
  if(x.matches('[data-kexn]')){newEx(sec);return}
  if(x.matches('[data-kexc]')){var E=sec._ex,a=num($('[data-kexa]',sec).value),r=$('[data-kexr]',sec);if(isNaN(a)){r.textContent='Zahl eingeben.';return}var ok=Math.abs(a-E.a)<=E.tol*(E.tol<1?1:1)+(E.tol<1?0:0);r.className='krcap '+(ok?'krok':'krbad');r.textContent=(ok?'Richtig! ':'Noch nicht. ')+'Lösung: '+f(E.a,E.tol<.05?2:E.tol<1?1:0).replace(',00','')+' · '+E.h;return}
  var qa=x.closest('[data-qa]');if(qa){var qd=qa.closest('.krq');if(qd.dataset.done)return;qd.dataset.done=1;var ok=qa.dataset.qa==='0';qa.classList.add(ok?'ok':'bad');if(!ok){var c=$('[data-qa="0"]',qd);c&&c.classList.add('ok')}$('.krexp',qd).hidden=false;var all=$$('.krq',sec),dn=all.filter(function(q){return q.dataset.done}),r2=dn.filter(function(q){return $('.ok[data-qa="0"]',q)&&!$('.bad',q)}).length;if(dn.length===all.length)$('[data-qs]',sec).textContent=r2+' von '+all.length+' richtig.';return}
@@ -11659,6 +11695,7 @@ function stepSpy(){var sec=document.querySelector('.krpage.on');if(!sec)return;v
 addEventListener('scroll',stepSpy,{passive:true});
 document.addEventListener('change',function(e){var c=e.target;if(c&&c.matches&&c.matches('.krrisk input[type=checkbox]')){var l=c.closest('label');l&&l.classList.toggle('on',c.checked)}});
 var _b0=build;build=function(){_b0();$$('.krpage').forEach(deco)};
+var _decA=decide;decide=function(sec){_decA(sec);var el=$('[data-dec]',sec),sm=$('[data-decsum]',sec);if(el&&sm){sm.textContent=sec._dec?el.textContent:'Vor dem Test kurz ausfüllen';sm.dataset.l=sec._dec||''}};
 window.krModBuild=build;
 window.KRX={T:T,PCT:PCT,HGN:HGN,CHN:CHN,STSN:STSN,PUN:PUN,LV:LV,LC:LC};
 /* ---------- Kundenkartei: Kraftmessungen ---------- */
