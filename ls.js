@@ -198,7 +198,7 @@ const L10={
 'Mahlzeiten auf dem Blatt durchgehen und pro Gruppe die Portionen zählen.':['Go through the meals on the sheet and count the portions per group.','Parcourir les repas sur la feuille et compter les portions par groupe.'],
 'Pro Tag die Portionen je Gruppe eintragen.':['Enter the portions per group for each day.','Saisir les portions par groupe pour chaque jour.'],
 'Portionen nach BLV/SGE: {0}.':['Portions according to FSVO/SSN: {0}.','Portions selon OSAV/SSN : {0}.'],
-'Tag {0}':['Day {0}','Jour {0}'],'Werktag':['Weekday','Jour de semaine'],'Wochenende':['Weekend','Week-end'],'Tag entfernen':['Remove day','Supprimer le jour'],
+'Tag {0}':['Day {0}','Jour {0}'],'{0} von {1} beantwortet':['{0} of {1} answered','{0} sur {1} renseignés'],'Abschnitte':['Sections','Sections'],'Werktag':['Weekday','Jour de semaine'],'Wochenende':['Weekend','Week-end'],'Tag entfernen':['Remove day','Supprimer le jour'],
 'Notiz (z. B. auffällige Mahlzeiten)':['Note (e.g. notable meals)','Remarque (p. ex. repas particuliers)'],'Tag hinzufügen':['Add day','Ajouter un jour'],
 'Nächte':['Nights','Nuits'],
 'K = Koffein nach 14 Uhr, A = Alkohol, T = Training am Abend. Schlafdauer = Aufstehen − ins Bett − Einschlafdauer (Schätzung, Wachzeiten in der Nacht sind nicht abgezogen).':['C = caffeine after 2 pm, A = alcohol, T = evening training. Sleep time = got up − went to bed − time to fall asleep (estimate, time awake at night is not subtracted).','C = caféine après 14 h, A = alcool, E = entraînement le soir. Durée du sommeil = lever − coucher − temps d’endormissement (estimation, les réveils nocturnes ne sont pas déduits).'],
@@ -462,6 +462,66 @@ const CSS=`#lsov{position:fixed;inset:0;z-index:9050;background:var(--bg,#fff);c
 #lsov .day{border-top:2px solid var(--ink,#141414);margin-top:12px;padding-top:8px}
 #lsov .nt{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--line,#e3e3e3)}
 #lsov .chk{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}#lsov .chk label{flex-direction:row;align-items:center;gap:4px}#lsov .chk input{width:auto;min-height:0}
+#lsov fieldset.lfs{border:0;background:var(--card,#f4f4f2);border-radius:18px;padding:4px 16px 14px;margin:0 0 14px;position:relative}
+#lsov fieldset.lfs>legend{float:left;width:100%;display:flex;align-items:center;gap:10px;padding:14px 0 10px;margin:0 0 4px;border-bottom:1px solid var(--line,#e3e3e3);font-size:16px}
+#lsov fieldset.lfs>legend+*{clear:both}
+#lsov .lsn{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink,#141414);color:var(--bg,#fff);font-size:13px;font-weight:800}
+#lsov .lst{flex:1;min-width:0}
+#lsov .lsp{flex:none;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--bg,#fff);color:var(--sub,#666);font-variant-numeric:tabular-nums}
+#lsov .lsp:empty{display:none}
+#lsov .lsp.full{background:#2f855a;color:#fff}
+#lsov .lsp.full::before{content:'✓ '}
+#lsov fieldset.lfs .lq{display:block;padding:12px 0;border-bottom:1px solid var(--line,#e3e3e3)}
+#lsov fieldset.lfs .lq:last-child{border-bottom:0}
+#lsov fieldset.lfs .lq>span:first-child{display:block;font-weight:600;font-size:15px;margin:0 0 8px;padding-left:24px;position:relative}
+#lsov fieldset.lfs .lq>span:first-child::before{content:'';position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line,#ccc);box-sizing:border-box}
+#lsov fieldset.lfs .lq.done>span:first-child::before{border:0;background:#2f855a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+#lsov fieldset.lfs .lyn{display:flex;gap:0;flex-wrap:nowrap;background:var(--bg,#fff);border:1px solid var(--line,#ddd);border-radius:12px;padding:3px;max-width:420px}
+#lsov fieldset.lfs .lyn button{flex:1 1 0;min-width:0;min-height:42px;border:0;border-radius:9px;background:none;font-weight:600;font-size:14.5px;transition:background .15s,color .15s}
+#lsov fieldset.lfs .lyn button[aria-pressed=true]{background:var(--ink,#141414);color:var(--bg,#fff)}
+#lsov fieldset.lfs .lsc{max-width:520px;gap:4px}
+#lsov fieldset.lfs .lsc button{min-height:40px;border-radius:10px;background:var(--bg,#fff);font-weight:600;border-color:var(--line,#ddd)}
+#lsov fieldset.lfs .lsc button[aria-pressed=true]{background:var(--ink,#141414);color:var(--bg,#fff);border-color:var(--ink,#141414);transform:scale(1.06)}
+#lsov fieldset.lfs .lg{padding:12px 0 4px;gap:12px}
+#lsov fieldset.lfs label{font-size:13px;font-weight:600;color:var(--sub,#555)}
+#lsov fieldset.lfs input{background:var(--bg,#fff);border-color:var(--line,#ddd);min-height:46px;font-size:16px;font-weight:600;color:var(--ink,#141414)}
+#lsov fieldset.lfs input.done:not(.bad){border-color:#2f855a}
+#lsov input:focus,#lsov select:focus,#lsov textarea:focus{outline:none;border-color:var(--ink,#141414);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink,#141414) 14%,transparent)}
+#lsov .lprog{position:sticky;top:64px;z-index:2;display:flex;align-items:center;gap:12px;background:var(--bg,#fff);padding:8px 0 10px;margin:0 0 6px}
+#lsov .lprog i{flex:1;height:8px;border-radius:99px;background:var(--card,#eee);overflow:hidden}
+#lsov .lprog b{display:block;height:100%;border-radius:99px;background:var(--ink,#141414);transition:width .3s}
+#lsov .lprog.full b{background:#2f855a}
+#lsov .lpr>span{font-size:12.5px;font-weight:700;color:var(--sub,#666);white-space:nowrap;font-variant-numeric:tabular-nums}
+#lsov .lbody fieldset:not(.lfs){border:0;background:var(--card,#f4f4f2);border-radius:18px;padding:4px 16px 14px}
+#lsov .lbody fieldset:not(.lfs)>legend{float:left;width:100%;padding:14px 0 8px;font-size:16px;font-weight:700}
+#lsov .lbody fieldset:not(.lfs)>legend+*{clear:both}
+#lsov .lbody fieldset:not(.lfs) input,#lsov .lbody fieldset:not(.lfs) select,#lsov .lbody fieldset:not(.lfs) textarea{background:var(--bg,#fff)}
+#lsov .lbody .lbox{background:none;border:0;padding:4px 2px 10px;font-size:15px}
+@media(min-width:861px){#lsov fieldset.lfs .lq{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);align-items:center;gap:20px}#lsov fieldset.lfs .lq.lqs{grid-template-columns:minmax(0,1fr) minmax(320px,440px)}#lsov fieldset.lfs .lq>span:first-child{margin:0}#lsov fieldset.lfs .lyn{max-width:none}}
+#lsov .lhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 2px 6px!important}
+#lsov .lhead small{flex-basis:100%;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sub,#666)}
+#lsov .lhead b{font-size:22px}
+#lsov .lhead>span{font-size:13px;color:var(--sub,#666)}
+#lsov .lprog{flex-direction:column;align-items:stretch;gap:8px}
+#lsov .lpr{display:flex;align-items:center;gap:12px}
+#lsov .lnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#lsov .lnav::-webkit-scrollbar{display:none}
+#lsov .lnav button{flex:none;display:flex;align-items:center;gap:6px;min-height:34px;padding:0 12px 0 5px;border-radius:99px;border:1px solid var(--line,#ddd);background:var(--bg,#fff);color:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+#lsov .lnav em{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--card,#eee);font-size:12px;font-weight:800}
+#lsov .lnav button.part em{background:color-mix(in srgb,#d69e2e 30%,var(--card,#eee))}
+#lsov .lnav button.full em{background:#2f855a;color:#fff}
+#lsov .lnav button.cur{border-color:var(--ink,#141414);background:var(--ink,#141414);color:var(--bg,#fff)}
+#lsov .lnav button.cur em{background:var(--bg,#fff);color:var(--ink,#141414)}
+#lsov .lun{position:relative;display:block}
+#lsov .lun i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:600;color:var(--sub,#777);pointer-events:none}
+#lsov .lun input{padding-right:64px}
+#lsov .lscl{display:flex;justify-content:space-between;max-width:520px;margin-top:5px;font-size:12px;color:var(--sub,#777)}
+#lsov .lact{position:sticky;bottom:0;z-index:3;background:var(--bg,#fff);margin:8px -16px 0!important;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line,#e3e3e3);box-shadow:0 -6px 18px rgb(0 0 0/.06)}
+#lsov .lact .lb:first-child{flex:1 1 220px}
+@media(min-width:861px){#lsov fieldset.lfs .lg{grid-template-columns:repeat(auto-fill,minmax(200px,280px))}#lsov .lnav button span{display:inline}#lsov .lact{margin:8px 0 0!important;border-radius:16px;border:1px solid var(--line,#e3e3e3)}}
+@media(max-width:860px){#lsov .lnav button span{display:none}#lsov .lnav button{padding:0 5px}#lsov .lnav button.cur span{display:inline;padding-right:6px}}
+@media(max-width:600px){#lsov .lsrc{display:flex;width:100%}#lsov .lsrc button{flex:1;white-space:nowrap;font-size:13px;padding:0 8px}}
+@media(max-width:600px){#lsov fieldset.lfs{padding:2px 14px 12px;border-radius:16px}#lsov fieldset.lfs .lyn{max-width:none}#lsov fieldset.lfs .lsc{grid-template-columns:repeat(11,1fr);max-width:none}#lsov fieldset.lfs .lsc button{min-height:38px;font-size:13px;border-radius:8px}#lsov .lprog{top:58px}}
 #lsimg{position:fixed;inset:0;z-index:9100;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px}#lsimg img,#lsimg iframe{max-width:100%;max-height:100%;background:#fff}#lsimg iframe{width:100%;height:100%}#lsimg button{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;font-size:24px;cursor:pointer}
 @media(max-width:600px){#lsov .lhd h2{font-size:17px}#lsov .lpill{display:none}#lsov table.rt thead{display:none}#lsov table.rt tr{display:block;border:1px solid var(--line,#ddd);border-radius:12px;padding:8px 10px;margin:0 0 8px}#lsov table.rt td{display:block;border:0;padding:2px 0}}`;
 
@@ -473,21 +533,29 @@ function ynH(k,v,opts){opts=opts||[['j','Ja'],['n','Nein']];return `<span class=
 function scH(k,v){return `<span class="lsc" data-yn="${k}">${Array.from({length:11},(_,i)=>`<button type="button" data-v="${i}" aria-pressed="${String(v)===String(i)}">${i}</button>`).join('')}</span>`}
 function bad(it,v){const x=num(v);return v!==''&&v!=null&&ok(x)&&((it.min!=null&&x<it.min)||(it.max!=null&&x>it.max))}
 function fieldH(it,A){const v=A[it.k];
- if(it.t==='yn')return `<div class="lq"><span>${E(T(it.l))}</span>${ynH(it.k,v)}</div>`;
- if(it.t==='sc')return `<div class="lq"><span>${E(T(it.l))}</span>${scH(it.k,v)}</div>`;
- if(it.t==='sel')return `<div class="lq"><span>${E(T(it.l))}</span>${ynH(it.k,v,it.o)}</div>`;
+ if(it.t==='yn')return `<div class="lq" data-lq><span>${E(T(it.l))}</span>${ynH(it.k,v)}</div>`;
+ if(it.t==='sc'){const tl=T(it.l),m=/^(.*?)\s*\(0\s*=\s*([^,]+),\s*10\s*=\s*([^)]+)\)$/.exec(tl);return `<div class="lq lqs" data-lq><span>${E(m?m[1]:tl)}</span>${scH(it.k,v)}${m?`<div class="lscl"><small>0 · ${E(m[2])}</small><small>10 · ${E(m[3])}</small></div>`:''}</div>`}
+ if(it.t==='sel')return `<div class="lq" data-lq><span>${E(T(it.l))}</span>${ynH(it.k,v,it.o)}</div>`;
  if(it.t==='txt')return `<label style="margin:8px 0">${E(T(it.l))}<input data-k="${it.k}" value="${E(v||'')}"></label>`;
  if(it.t==='goal')return `<div class="lg" style="grid-template-columns:3fr 1fr;margin:6px 0"><label>${E(T(it.l))}<input data-k="${it.k}" value="${E(A[it.k]||'')}"></label><label>${T('bis')}<input type="date" data-k="${it.k}d" value="${E(A[it.k+'d']||'')}"></label></div>`;
  if(it.t==='cons')return `<div class="lq"><span>${E(T(it.l))}</span>${ynH('cons',v,[['j','Ja']])}</div>`;
- return `<label>${E(T(it.l))}<input data-k="${it.k}" type="text" inputmode="decimal" value="${E(v??'')}" class="${bad(it,v)?'bad':''}" ${it.min!=null?`data-min="${it.min}" data-max="${it.max}"`:''}></label>`}
+ const tl=T(it.l),um=/^(.*?)\s*\(([^()=]{1,16})\)$/.exec(tl);return `<label>${E(um?um[1]:tl)}<span class="lun"><input data-k="${it.k}" type="text" inputmode="decimal" value="${E(v??'')}" class="${bad(it,v)?'bad':''}" ${it.min!=null?`data-min="${it.min}" data-max="${it.max}"`:''}>${um?`<i>${E(um[2])}</i>`:''}</span></label>`}
+function lsProg(){const ov=$('#lsov');if(!ov||ST.tab!=='ed')return;const fs=$$('.lbody fieldset.lfs',ov);if(!fs.length)return;let N=0,D=0;
+ fs.forEach(f=>{let n=0,d=0;$$('[data-lq]',f).forEach(q=>{n++;const on=!!q.querySelector('[aria-pressed=true]');q.classList.toggle('done',on);if(on)d++});
+  $$('input[data-k]',f).forEach(i=>{if(i.type==='date'||i.closest('[data-lq]'))return;n++;const on=String(i.value).trim()!=='';i.classList.toggle('done',on);if(on)d++});
+  const c=f.querySelector('[data-lsp]');if(c){c.textContent=n?d+'/'+n:'';c.classList.toggle('full',n>0&&d===n)}N+=n;D+=d});
+ let b=$('.lprog',ov);if(!b){b=document.createElement('div');b.className='lprog';b.innerHTML='<div class="lpr"><i><b></b></i><span></span></div><nav class="lnav" aria-label="'+E(T('Abschnitte'))+'">'+fs.map((f,i)=>{const n=f.querySelector('.lsn'),t=f.querySelector('.lst');f.id=f.id||'lfs'+i;return '<button type="button" data-lgo="'+f.id+'">'+(n?'<em>'+n.textContent+'</em>':'')+'<span>'+E(t?t.textContent:'')+'</span></button>'}).join('')+'</nav>';fs[0].parentNode.insertBefore(b,fs[0])}
+ fs.forEach((f,i)=>{const c=f.querySelector('[data-lsp]'),g=b.querySelector('[data-lgo="'+f.id+'"]');if(g&&c){g.classList.toggle('full',c.classList.contains('full'));g.classList.toggle('part',!!c.textContent&&!c.classList.contains('full')&&!/^0\//.test(c.textContent))}});
+ if(!ov._lnav){ov._lnav=1;ov.addEventListener('scroll',()=>{const pr=$('.lprog',ov);if(!pr||ST.tab!=='ed')return;const top=pr.getBoundingClientRect().bottom+10;let cur=null;$$('.lbody fieldset.lfs',ov).forEach(f=>{if(f.getBoundingClientRect().top<=top+40)cur=f});$$('.lnav button',pr).forEach(g=>{const on=!!cur&&g.dataset.lgo===cur.id;if(on&&!g.classList.contains('cur')){g.classList.add('cur');try{g.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}else if(!on)g.classList.remove('cur')})},{passive:true})}
+ $('b',b).style.width=(N?Math.round(D/N*100):0)+'%';$('span',b).textContent=T('{0} von {1} beantwortet',D,N);b.classList.toggle('full',N>0&&D===N)}
 function formH(L,A){let o='',grid=[];const flush=()=>{if(grid.length){o+=`<div class="lg">${grid.join('')}</div>`;grid=[]}};let open=false;
- L.forEach(it=>{if(it.s){flush();if(open)o+='</fieldset>';o+=`<fieldset><legend>${E(T(it.s))}</legend>`;open=true;return}
+ L.forEach(it=>{if(it.s){flush();if(open)o+='</fieldset>';const lt=T(it.s),mm=/^(\d+)\s*·\s*(.*)$/.exec(lt);o+=`<fieldset class="lfs"><legend>${mm?`<span class="lsn">${mm[1]}</span><span class="lst">${E(mm[2])}</span>`:`<span class="lst">${E(lt)}</span>`}<span class="lsp" data-lsp></span></legend>`;open=true;return}
   if(it.t==='num')grid.push(fieldH(it,A));else{flush();o+=fieldH(it,A)}});flush();if(open)o+='</fieldset>';return o}
 
 function srcH(r){return `<fieldset><legend>${T('Erfassung')}</legend><div class="lrow"><span class="lsrc" data-src>${[['app','In der App ausgefüllt'],['pap','Papier abgetippt']].map(([k,l])=>`<button type="button" data-v="${k}" aria-pressed="${r.src===k}">${T(l)}</button>`).join('')}</span><label style="flex-direction:row;align-items:center;gap:8px">${T('Datum')}<input type="date" data-rd value="${E(r.d)}" style="width:auto"></label></div>
 ${r.src==='pap'?`<p class="lsub" style="margin:4px 0 8px">${T('Werte vom Papier Zeile für Zeile übertragen (gleiche Reihenfolge wie auf dem Blatt). Foto oder Scan als Beleg anhängen.')}</p><div class="thumbs" data-thumbs>${(r.img||[]).map(id=>`<button type="button" data-img="${id}" aria-label="${T('Foto ansehen')}">…</button>`).join('')}</div><label class="lb s sm" style="display:inline-flex;align-items:center;cursor:pointer;width:auto">${T('Foto/Scan anhängen')}<input type="file" accept="image/*,application/pdf" multiple data-file style="display:none"></label>`:''}</fieldset>`}
-function edH(kind,body){const r=ST.ed;return `<div class="lbox"><b>${E(T(PROT[kind].n))}</b> · ${E((P0()||{}).n||'')} · ${T('Kunden-Nr.')} <span class="knr">${(P0()||{}).nr||''}</span></div>${srcH(r)}${body}
-<div class="lrow"><button type="button" class="lb" data-esave>${T('Speichern und auswerten')}</button><button type="button" class="lb s" data-ecancel>${T('Abbrechen')}</button>${r.id&&!r.isnew?`<button type="button" class="lb s" data-edel>${T('Löschen')}</button>`:''}</div>`}
+function edH(kind,body){const r=ST.ed;return `<div class="lbox lhead"><small>${E(T(PROT[kind].n))}</small><b>${E((P0()||{}).n||'')}</b><span>${T('Kunden-Nr.')} <span class="knr">${(P0()||{}).nr||''}</span></span></div>${srcH(r)}${body}
+<div class="lrow lact"><button type="button" class="lb" data-esave>${T('Speichern und auswerten')}</button><button type="button" class="lb s" data-ecancel>${T('Abbrechen')}</button>${r.id&&!r.isnew?`<button type="button" class="lb s" data-edel>${T('Löschen')}</button>`:''}</div>`}
 
 function vKunde(){const D=load(),K=kunden(),P=P0();
  let o=`<fieldset><legend>${T('Person')}</legend><div class="lg"><label>${T('Aus der Kundenkartei')}<select data-pick><option value="">${T('– wählen –')}</option>${K.map(k=>`<option value="${E(k.id)}"${k.id===ST.pid?' selected':''}>${E(k.n)}</option>`).join('')}${Object.entries(D.c).filter(([id])=>id.startsWith('f:')).map(([id,p])=>`<option value="${E(id)}"${id===ST.pid?' selected':''}>${E(T('{0} (nur Lebensstil)',p.n))}</option>`).join('')}</select></label><label>${T('Oder neu (Name)')}<input data-newn placeholder="${T('z. B. M. Muster')}"></label></div><div class="lrow"><button type="button" class="lb s sm" data-newp>${T('Neu anlegen')}</button></div></fieldset>`;
@@ -627,7 +695,7 @@ function render(){const ov=$('#lsov');if(!ov)return;const b=$('.lbody',ov);let h
  else if(ST.tab==='ed')h=({ls:vLs,ep:vEp,sp:vSp,st:vSt})[ST.kind]();
  else if(ST.tab==='show'){const P=P0(),r=P&&P[ST.show[0]].find(x=>x.id===ST.show[1]);h=r?vShow(ST.show[0],r):vKunde()}
  b.innerHTML=h;$$('.ltabs button',ov).forEach(x=>x.setAttribute('aria-pressed',x.dataset.go===ST.tab||(x.dataset.go==='kunde'&&/^(ed|show)$/.test(ST.tab))));
- const P=P0();$('.lhd h2',ov).textContent=T('Lebensstil')+(P?' · '+P.n:'');ov.scrollTop=0;thumbs()}
+ const P=P0();$('.lhd h2',ov).textContent=T('Lebensstil')+(P?' · '+P.n:'');ov.scrollTop=0;thumbs();lsProg()}
 async function thumbs(){for(const b of $$('#lsov [data-img]')){const v=await imgGet(b.dataset.img);if(!v){b.textContent=T('fehlt');continue}b.innerHTML=v.t==='pdf'?'<span>PDF</span>':`<img alt="" src="${v.d}">`}}
 async function showImg(id){const v=await imgGet(id);if(!v)return;const o=document.createElement('div');o.id='lsimg';o.innerHTML=(v.t==='pdf'?`<iframe src="${v.d}" title="PDF"></iframe>`:`<img alt="${T('Beleg')}" src="${v.d}">`)+`<button type="button" aria-label="${T('Schliessen')}">×</button>`;o.addEventListener('click',e=>{if(e.target===o||e.target.closest('button'))o.remove()});document.body.appendChild(o)}
 function setByPath(t){const r=ST.ed;if(!r)return;
@@ -644,10 +712,11 @@ function open(){
   document.body.appendChild(ov);
   ov.addEventListener('click',async e=>{const t=e.target;
    if(t.closest('[data-x]')){close();return}
+   const lg=t.closest('[data-lgo]');if(lg){const f=document.getElementById(lg.dataset.lgo);if(f){const ov2=$('#lsov'),pr=$('.lprog',ov2),y=f.getBoundingClientRect().top-ov2.getBoundingClientRect().top+ov2.scrollTop-((pr&&pr.offsetHeight)||0)-70;ov2.scrollTo({top:y,behavior:'smooth'})}return}
    if(t.closest('[data-ernrech]')){loadErn();return}
    const g=t.closest('[data-go]');if(g){ST.tab=g.dataset.go;render();return}
    const y=t.closest('[data-yn] button');if(y&&ST.ed){const k=y.parentNode.dataset.yn,v=y.dataset.v,on=y.getAttribute('aria-pressed')!=='true';
-    if(/^dtyp\d+$/.test(k))ST.ed.days[+k.slice(4)].typ=on?v:'';else ST.ed.A[k]=on?v:'';$$('button',y.parentNode).forEach(x=>x.setAttribute('aria-pressed',on&&x===y));return}
+    if(/^dtyp\d+$/.test(k))ST.ed.days[+k.slice(4)].typ=on?v:'';else ST.ed.A[k]=on?v:'';$$('button',y.parentNode).forEach(x=>x.setAttribute('aria-pressed',on&&x===y));lsProg();return}
    const sr=t.closest('[data-src] button');if(sr&&ST.ed){ST.ed.src=sr.dataset.v;render();return}
    const nw=t.closest('[data-new]');if(nw){if(!P0())return;edit(nw.dataset.new,newRec(nw.dataset.new,nw.dataset.src));return}
    const op=t.closest('[data-open]');if(op){ST.show=op.dataset.open.split(':');ST.tab='show';render();return}
@@ -664,7 +733,7 @@ function open(){
    if(t.closest('[data-newp]')){const n=($('[data-newn]',ov).value||'').trim();if(!n){toast(T('Name eingeben'));return}const D=load(),id='f:'+n.toLowerCase().replace(/\s+/g,'-')+'-'+uid().slice(-4);ensure(D,id,n);save(D);ST.pid=id;render();return}
    const pr=t.closest('[data-print]');if(pr){if(pr.dataset.print==='ber'){const P=P0(),L=P.ls.slice().sort((a,b)=>a.d.localeCompare(b.d));printDoc(`<div class="page" style="height:auto;min-height:297mm"><div class="hd"><div class="t"><div class="kick">${T('LEBENSSTIL · ERGEBNISBERICHT')}</div><h1>${LOGO}${T('Lebensstil-Profil')}</h1></div></div>${berHTML(P,L[L.length-1],L)}</div>`,T('Lebensstil-Bericht {0}',P.n))}
     else{const sel={};$$('[data-vs]',ov).forEach(c=>sel[c.dataset.vs]=c.checked);if(!Object.values(sel).some(Boolean)){toast(T('Mindestens ein Protokoll wählen'));return}printDoc(paperHTML(sel,P0()),T('Oxivo Protokolle'))}return}});
-  ov.addEventListener('input',e=>setByPath(e.target));
+  ov.addEventListener('input',e=>{setByPath(e.target);lsProg()});
   ov.addEventListener('change',async e=>{const t=e.target;setByPath(t);
    if(t.matches('[data-pick]')){const id=t.value;if(!id){ST.pid='';render();return}const D=load();if(!D.c[id]){const k=kunden().find(x=>x.id===id);ensure(D,id,k?k.n:id);save(D)}ST.pid=id;render();return}
    if(t.matches('[data-file]')&&ST.ed){for(const file of [...t.files]){try{const v=await shrink(file),id='i'+uid();await imgPut(id,v);ST.ed.img=(ST.ed.img||[]).concat([id])}catch(er){toast(String(er))}}render()}});
