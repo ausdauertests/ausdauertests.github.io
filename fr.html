@@ -771,6 +771,8 @@ html.asview body{padding-top:42px}
 .ckst .ckfr{grid-template-columns:minmax(80px,1fr) minmax(40px,1fr) 66px 44px}.ckcx .ckfr{grid-template-columns:minmax(130px,1.7fr) minmax(40px,1fr) 30px 44px}.ckcx .ckfr>span:first-child{white-space:normal}
 /* Ende Cockpit-Ausbau */
 
+.ckml{margin-top:8px}.ckmlk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ckmlk span{display:flex;flex-direction:column;min-width:86px;padding:7px 10px;border:1px solid var(--line,#e4e7ec);border-radius:10px;font-size:12px;opacity:.95}.ckmlk span b{font-size:17px;line-height:1.2}.ckmlk span.bad b{color:#c0392b}
+
 .skrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.skrow b{display:block;font-size:15px}.skrow small{color:var(--sub);font-size:13px}
 .skwb{flex:none;width:50px;height:30px;min-height:30px;border-radius:15px;border:0;padding:0;background:color-mix(in srgb,var(--ink) 22%,var(--card));position:relative;cursor:pointer;transition:background .2s}.skwb i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}.skwb.on{background:var(--ink)}.skwb.on i{transform:translateX(20px)}
 .hrst{border-radius:14px;padding:12px 14px;margin:6px 0 12px;border:1px solid var(--line)}
@@ -3853,7 +3855,13 @@ html:not([data-theme=dark]) #swtop{background:rgba(255,255,255,.75)}
 }
 @media (prefers-reduced-motion:reduce){.bkpill.bkin{animation:none}}
 .bkcode b{font-size:20px;letter-spacing:.08em;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}
-#oxgate .bkcode [data-bkcopy]{width:auto;min-height:36px;margin:4px auto 0;padding:0 10px;border:0;border-radius:8px;background:none!important;color:inherit!important;box-shadow:none!important;font:inherit;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}/*<BK*//*MN>*/#mdrawer .mdp .mdacc.mncard{grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;padding:14px 14px 12px}
+#oxgate .bkcode [data-bkcopy]{width:auto;min-height:36px;margin:4px auto 0;padding:0 10px;border:0;border-radius:8px;background:none!important;color:inherit!important;box-shadow:none!important;font:inherit;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}/*<BK*//*AG>*/.kosc.ag-todo{background:color-mix(in srgb,#e8962b 16%,transparent);color:light-dark(#7a4500,#f5b860);font-size:12.5px;line-height:1.2;white-space:nowrap;min-width:0;padding:5px 9px}
+.kosc.ag-pass{background:color-mix(in srgb,#2f9e5a 16%,transparent);color:light-dark(#155e32,#6fdc98);font-size:12.5px;white-space:nowrap;min-width:0;padding:5px 9px}
+.kosc.ag-fail{background:color-mix(in srgb,#d64545 14%,transparent);color:light-dark(#8f2424,#ff8a8a);font-size:12.5px;white-space:nowrap;min-width:0;padding:5px 9px}
+.agx{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:700;background:color-mix(in srgb,currentColor 12%,transparent);vertical-align:1px}
+.agnote{font-size:12.5px;color:var(--sub);margin:6px 2px 0}
+.agcl{margin:6px 0 2px;padding:0 0 0 18px;font-size:13.5px;line-height:1.5}
+.agcl li{margin:2px 0}/*<AG*//*MN>*/#mdrawer .mdp .mdacc.mncard{grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;padding:14px 14px 12px}
 #mdrawer .mdp .mncard .mdav{width:44px;height:44px;font-size:16px}
 #mdrawer .mdp .mncard .mdav.rkav,#mdrawer .mdp .mncard .mdav.rkav .bl,#mdrawer .mdp .mncard .mdav.rkav .rkb{width:46px;height:46px}
 #mdrawer .mdp .mncard .mdai{min-width:0}
@@ -4504,7 +4512,7 @@ document.addEventListener('click',function(e){var t=e.target;
 <p><b>Oxivo – Andrin Giacomelli</b><br>Entreprise individuelle, titulaire : Andrin Giacomelli<br>Bahnweg 14, 4415 Lausen, Suisse<br>E-Mail: <a href="mailto:info@oxivo.app">info@oxivo.app</a><br>Web: oxivo.app</p>
 
 <h4 id="lg-ds">Déclaration de protection des données</h4>
-<p class="dsmeta">État : 15 décembre 2026 · selon la loi fédérale sur la protection des données (LPD)</p>
+<p class="dsmeta">État : 16 décembre 2026 · selon la loi fédérale sur la protection des données (LPD)</p>
 <div class="dschips"><span>Pas de cookies</span><span>Pas de publicité</span><span>Données en Suisse</span><span>Aucune vente de données</span></div>
 <dl class="dsl">
 <dt>Responsable</dt><dd>Andrin Giacomelli, Lausen BL, info@oxivo.app. La ou le coach ou le centre concerné est responsable des données des client·e·s. Oxivo traite ces données exclusivement sur mandat de ceux-ci.</dd>
@@ -4514,7 +4522,7 @@ document.addEventListener('click',function(e){var t=e.target;
 <dt>Appareil partagé</dt><dd>Si tu le souhaites (menu), tu es déconnecté·e automatiquement après 30 minutes d’inactivité. Pour cela, seule l’heure de ta dernière activité est enregistrée sur l’appareil.</dd>
 <dt>Données de santé</dt><dd>Elles ne sont traitées qu’avec le consentement explicite de la personne concernée et exclusivement pour le test et l’entraînement. Pas de publicité, pas de vente, aucune transmission à des tiers.</dd>
 <dt>Sécurité</dt><dd>Transmission chiffrée, hébergement en Suisse, accès uniquement avec un code personnel à durée limitée.</dd>
-<dt>Prestataires</dt><dd>Supabase (base de données en Suisse), Infomaniak (domaine, e-mail, Suisse), GitHub Pages (diffusion de l’app, États-Unis), GoatCounter (statistiques sans cookies ni adresse IP), Stripe (traitement des paiements pour l’abonnement et Lifetime : nom, e-mail, données de paiement – Oxivo ne voit aucune donnée de carte ou de compte ; Stripe Payments Europe, Irlande, avec transfert vers les États-Unis), Anthropic (États-Unis, uniquement la vue Claude). Pour les États-Unis s’appliquent le Swiss-U.S. Data Privacy Framework ou des clauses contractuelles types.</dd>
+<dt>Prestataires</dt><dd>Supabase (base de données en Suisse), Infomaniak (domaine, e-mail, Suisse), GitHub Pages (diffusion de l’app, États-Unis), GoatCounter (statistiques sans cookies ni adresse IP), Stripe (traitement des paiements pour l’abonnement et Lifetime : nom, e-mail, données de paiement – Oxivo ne voit aucune donnée de carte ou de compte ; Stripe Payments Europe, Irlande, avec transfert vers les États-Unis), Brevo (envoi des e-mails d’Oxivo comme le code d’accès, la confirmation d’achat et les rappels : adresse e-mail et contenu du message ; Sendinblue SAS, France), Anthropic (États-Unis, uniquement la vue Claude). Pour les États-Unis s’appliquent le Swiss-U.S. Data Privacy Framework ou des clauses contractuelles types.</dd>
 <dt>Suppression</dt><dd>Tu peux supprimer toi-même les données de l’appareil à tout moment. Les rendus sont supprimés à l’expiration du code de classe, les autres données en ligne dès que tu les supprimes ou supprimes le code. Les sauvegardes de la version de base sont supprimées après 12 mois sans modification. Sur demande, nous supprimons immédiatement.</dd>
 <dt>Tes droits</dt><dd>Tu peux à tout moment demander l’accès à tes données, leur rectification, leur suppression et leur remise : info@oxivo.app. Tu peux également déposer une plainte auprès du PFPDT.</dd>
 </dl>
@@ -6257,6 +6265,7 @@ const NEWS=[
  {id:'n261215a2',d:'2026-12-15',r:['stud'],go:'auftrag',ic:'task',t:['Test avec une personne : rendre un protocole papier','Test with a person: submit a paper protocol'],x:['Test fait avec le protocole imprimé ? Dans l’onglet «Devoir», photographie le protocole rempli ou téléverse-le en PDF – ton enseignant·e le voit directement.','Did the test with the printed protocol? In the «Assignment» tab, take a photo of the completed protocol or upload it as a PDF – your teacher sees it right away.']},
  {id:'n261215w1',d:'2026-12-15',r:['stud','doz','coach','admin','all'],go:'saw',ic:'card',b:[['Sur le téléphone : appuie longuement sur la vue d’ensemble – puis fais glisser les widgets, retire-les avec «−» et ajoute des thèmes avec «+»','En mode édition, touche un widget pour choisir le thème et la taille'],['On your phone: press and hold the overview – then drag widgets, remove them with «−» and add topics with «+»','En mode édition, touche un widget pour choisir le thème et la taille']],t:['Crée ta propre vue d’ensemble','Crée ta propre vue d’ensemble']},
  {id:'n261215d3',d:'2026-12-15',r:['stud','doz','coach','admin','all'],go:'menu',ic:'list',b:[['Menu réorganisé : l’essentiel en haut, puis compte et abonnement, paramètres et aide','Carte plus petite avec ton nom – la flèche ouvre ton profil','Compose ton accès rapide : touche « Personnaliser » ou appuie longuement sur une tuile','La recherche du menu trouve aussi des mots comme « facture » ou « sauvegarde »'],['Menu reorganised: the most important things on top, then account & subscription, settings and help','Smaller card with your name – the arrow opens your profile','Build your own quick access: tap “Customise” or long-press a tile','Menu search also finds words like “invoice” or “backup”']],t:['Menu plus clair','Menu plus clair']},
+ {id:'n261216g1',d:'2026-12-16',r:['doz','admin'],go:'cls',ic:'chart',b:[['Protocoles papier : «à évaluer» au lieu de 0/1 – ils ne comptent dans «% correct» qu’après ton évaluation','Évaluer dans la remise avec «Réussi» ou «À retravailler», avec une liste de contrôle','Les remises identiques n’apparaissent plus qu’une fois avec «2×»'],['Protocoles papier : «à évaluer» au lieu de 0/1 – ils ne comptent dans «% correct» qu’après ton évaluation','Évaluer dans la remise avec «Réussi» ou «À retravailler», avec une liste de contrôle','Identical submissions now appear once with «2×»']],t:['Évaluation plus claire','Évaluation plus claire']},
  {id:'n261215d1',d:'2026-12-15',r:['stud','doz','coach','admin','all'],go:'menu',ic:'contrast',b:[['Oxivo s’adapte automatiquement à ton appareil – clair ou sombre, comme ton téléphone ou ton PC','Dans le menu sous « Apparence » : clair, sombre ou automatique – ton choix est conservé','Test en direct : nouveau bouton soleil pour du noir sur blanc et de grands chiffres en extérieur','Le quiz au projecteur et les impressions restent toujours clairs'],['Oxivo now follows your device automatically – light or dark, just like your phone or PC','Dans le menu sous « Apparence » : clair, sombre ou automatique – ton choix est conservé','Live test: new sun button for black on white and large numbers outdoors','Le quiz au projecteur et les impressions restent toujours clairs']],t:['Clair, sombre ou automatique','Light, dark or automatic']},
  {id:'n261216c1',d:'2026-12-16',r:['stud','doz','coach','admin','all'],go:'',ic:'chart',t:['«Mon code» affiche ton code','«My code» shows your code'],x:['Dans le menu, sous «Mon code», tu vois maintenant ton code d’accès et tu peux le copier – pratique pour te connecter sur un autre appareil. Sur ordinateur, la touche Échap ferme maintenant chaque fenêtre.','Under «My code» in the menu you now see your access code and can copy it – handy for signing in on another device. On a computer, the Esc key now closes every window.']},
  {id:'n261215l1',d:'2026-12-15',r:['stud','admin'],go:'cards',ic:'card',t:['Fiches : les fiches ratées reviennent','Flashcards: missed cards come back'],x:['Les fiches auxquelles tu as mal répondu reviennent après 1, 3 et 7 jours – sous « À revoir aujourd’hui ». Les manches mixtes alternent les thèmes, et aucune question n’apparaît deux fois.','Cards you got wrong come back after 1, 3 and 7 days – under “Review today”. Mixed rounds alternate topics, and no question appears twice.']},
@@ -9580,10 +9589,16 @@ function ckCancels(){ckLoad('cx','admin_cancels',{days:180}).then(C=>{if(!C)retu
  ckAfter('biz','ckcx',html)}).catch(()=>{})}
 function ckLt(L){if(!L||!L.length)return '<p class="adnote">Temps de chargement : mesuré dès aujourd’hui (une fois par jour et par appareil, sans nom).</p>';const B={1:'moins d’1 s',2:'1–2 s',4:'2–4 s',x:'plus de 4 s'},tot=L.reduce((a,x)=>a+x.n,0),g=k=>L.filter(x=>x.f.slice(-1)===k).reduce((a,x)=>a+x.n,0),net=L.filter(x=>x.f[3]==='n').reduce((a,x)=>a+x.n,0),mx=Math.max(1,...['1','2','4','x'].map(g));
  return `<h4 class="lkh ckcxh">Temps de chargement à l’ouverture (7 jours)</h4>${['1','2','4','x'].map(k=>`<div class="ckfr"><span>${B[k]}</span><i style="--w:${Math.round(g(k)/mx*100)}%"></i><b>${g(k)}</b><span>${tot?Math.round(g(k)/tot*100):0} %</span></div>`).join('')}<p class="adnote">${net} sur ${tot} démarrages ont dû recharger l’app (mise à jour ou première visite) ; les autres venaient de la mémoire de l’appareil.</p>`}
-function ckStore(){Promise.allSettled([ckLoad('st','admin_store'),ckLoad('ml','admin_mail')]).then(([A,B])=>{const S=A.status==='fulfilled'?A.value:null,ML=B.status==='fulfilled'?B.value:null;if(!S)return;const T=S.tables||[],mx=Math.max(1,...T.map(x=>x.bytes)),pc=Math.min(100,Math.round(S.db_bytes/S.limit_bytes*100)),cl=S.cleanup,R=cl&&cl.res||{},sum=Object.values(R).reduce((a,b)=>a+(+b||0),0);
+/* --- E-Mail-Statistik (Mail-Ausbau 16.12.) --- */
+const CKMK={welcome:'Bienvenue',forgot:'Code oublié',trial_end:'Fin de la période gratuite',access_end:'Fin de l’accès',tip3:'Astuce jour 3',feedback10:'Retour jour 10',winback30:'E-mail de reconquête'};
+function ckMail(ML,FB){const K=ML.kinds||{},B=ML.brevo,ks=Object.keys(CKMK).filter(k=>K[k]);const pc=(a,b)=>b?Math.round(a/b*100)+' %':'–';
+ return `<div class="ckml">${ks.length?`<div class="ckmlk">${ks.map(k=>`<span><b>${K[k]}</b>${CKMK[k]}</span>`).join('')}</div>`:''}${B&&B.requests!=null?`<div class="ckmlk"><span><b>${B.delivered||0}</b>livrés</span><span><b>${pc(B.uniqueOpens||0,B.delivered||0)}</b>ouverts</span><span><b>${pc(B.uniqueClicks||0,B.delivered||0)}</b>Bouton touché</span><span class="${(B.hardBounces||0)+(B.softBounces||0)?'bad':''}"><b>${(B.hardBounces||0)+(B.softBounces||0)}</b>retournés</span><span class="${B.spamReports?'bad':''}"><b>${B.spamReports||0}</b>comme spam</span></div>`:''}<p class="adnote">Nombre par type d’e-mail ces 30 derniers jours${B&&B.requests!=null?'; livraison selon Brevo (30 jours, comptée anonymement)':''}. Désinscrits des conseils : ${ML.optout||0}. E-mail de reconquête : ${ML.winback?'ein':'aus'}.</p>${ckMfb(FB)}</div>`}
+const CKMFBL=['','Très bon','Bon','Moyen','Pas bien'];
+function ckMfb(F){if(!F||!F.length)return '';const rows=F.slice(0,10).map(x=>{const t=x.text?String(x.text).slice(0,280):null,who=esc(x.name||x.email||'–'),r=x.rating?CKMFBL[x.rating]:'–';return `<div class="ckrow ckfb"><span>${who}<small>${ckAgo(x.at)}${t?` · ${esc(t)}`:``}</small></span><b class="${x.rating>=3?`bad`:``}">${r}</b></div>`}).join('');return `<b class="cksub">Réponses à l’e-mail de feedback</b>${rows}`}
+function ckStore(){Promise.allSettled([ckLoad('st','admin_store'),ckLoad('ml','admin_mail'),ckLoad('mf','admin_mail_fb')]).then(([A,B,C])=>{const S=A.status==='fulfilled'?A.value:null,ML=B.status==='fulfilled'?B.value:null,FB=C.status==='fulfilled'?C.value:null;if(!S)return;const T=S.tables||[],mx=Math.max(1,...T.map(x=>x.bytes)),pc=Math.min(100,Math.round(S.db_bytes/S.limit_bytes*100)),cl=S.cleanup,R=cl&&cl.res||{},sum=Object.values(R).reduce((a,b)=>a+(+b||0),0);
  const html=`<section class="ckbox ckst"><h4 class="lkh">Stockage et nettoyage</h4><div class="approg"><b>${ckB(S.db_bytes)}</b> sur ${ckB(S.limit_bytes)} utilisés (${pc} %)<div class="apbarm"><i style="--w:${Math.max(1,pc)}%"></i></div></div>
  ${T.map(x=>`<div class="ckfr"><span>${esc(x.t)}</span><i style="--w:${Math.round(x.bytes/mx*100)}%"></i><b>${ckB(x.bytes)}</b><span>${x.rows_} Z.</span></div>`).join('')}
- ${ckLt(S.lt)}${ML?`<p class="adnote">E-mails (7 jours) : ${ML.sent7} envoyés${ML.fail7?`, <b>${ML.fail7} en échec</b>`:''}${ML.wait?`, ${ML.wait} en attente`:''}.${ML.key?'':' <b>Clé Brevo absente du coffre (brevo_api_key).</b>'}${ML.last_err?' Dernière erreur : '+esc(String(ML.last_err).slice(0,120)):''}</p>`:''}<p class="adnote">Photos de protocole : ${S.files?S.files.n:0} (${ckB(S.files?S.files.bytes:0)}). ${cl?`Dernier nettoyage ${ckAgo(cl.at)}: ${sum} entrées supprimées.`:'Le nettoyage tourne chaque nuit à 03:27.'} Durées : activité 60 jours, erreurs 90 jours, push 30 jours, rendus 180 jours (avec photo), photos sans rendu 2 jours.</p></section>`;
+ ${ckLt(S.lt)}${ML?`<p class="adnote">E-mails (7 jours) : ${ML.sent7} envoyés${ML.fail7?`, <b>${ML.fail7} en échec</b>`:''}${ML.wait?`, ${ML.wait} en attente`:''}.${ML.key?'':' <b>Clé Brevo absente du coffre (brevo_api_key).</b>'}${ML.last_err?' Dernière erreur : '+esc(String(ML.last_err).slice(0,120)):''}</p>${ckMail(ML,FB)}`:''}<p class="adnote">Photos de protocole : ${S.files?S.files.n:0} (${ckB(S.files?S.files.bytes:0)}). ${cl?`Dernier nettoyage ${ckAgo(cl.at)}: ${sum} entrées supprimées.`:'Le nettoyage tourne chaque nuit à 03:27.'} Durées : activité 60 jours, erreurs 90 jours, push 30 jours, rendus 180 jours (avec photo), photos sans rendu 2 jours.</p></section>`;
  ckAfter('tech','ckst',html)}).catch(()=>{})}
 {const _b=ckBizView;ckBizView=function(){_b.apply(this,arguments);ckCancels()};const _t=ckTech;ckTech=function(){_t.apply(this,arguments);ckStore()}}
 /* --- Inhalte über alle Klassen --- */
@@ -10153,8 +10168,26 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fgo],[data
  window.oxDB('code_forgot',{email:v,lang:lg}).then(r=>{b.disabled=false;if(r&&r.ok===false){m.className='gfgm no';m.textContent='Merci de saisir une adresse e-mail valable.';return}m.className='gfgm ok';m.textContent='S’il existe un achat avec cette adresse, l’e-mail avec ton code est en route. Regarde aussi dans les indésirables.'}).catch(()=>{b.disabled=false;m.className='gfgm no';m.textContent='Cela n’a pas fonctionné. Vérifie la connexion et réessaie.'})});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='oxfge'){e.preventDefault();const b=document.querySelector('[data-fgs]');if(b)b.click()}});
 fgBox();new MutationObserver(()=>{if(g('oxerr')&&!g('oxfg'))fgBox()}).observe(document.body,{childList:true,subtree:true});
+function unsubRun(n){const m=/#abmelden=([a-f0-9]{8,64})/.exec(location.hash||'');if(!m)return;if(!window.oxDB){if((n||0)<40)setTimeout(()=>unsubRun((n||0)+1),250);return}
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ const say=(ok)=>{const t=ok?'Tu ne recevras plus de conseils ni de nouveautés par e-mail. Tu continueras à recevoir les e-mails concernant ton code et ton abonnement.':'Le lien de désinscription n’est pas valable ou a expiré. Écris-nous simplement à info@oxivo.app.',h=ok?'Désinscrit':'Ça n’a pas marché';try{oxToast(t,h)}catch(e){try{alert(h+': '+t)}catch(z){}}};
+ window.oxDB('mail_unsub',{token:m[1]}).then(r=>say(!!(r&&r.ok))).catch(()=>say(false))}
+unsubRun();window.addEventListener('hashchange',()=>unsubRun());
+const MFBL=['Très bon','Bon','Moyen','Pas bien'];
+function fbRun(n){const m=/#feedback=([a-f0-9]{8,64})(?:&r=([1-4]))?/.exec(location.hash||'');if(!m)return;if(!window.oxDB){if((n||0)<40)setTimeout(()=>fbRun((n||0)+1),250);return}
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ const tok=m[1];let rt=m[2]?+m[2]:null;if(rt)window.oxDB('mail_fb',{token:tok,rating:rt,txt:null}).catch(()=>{});
+ const old=g('mfb');if(old)old.remove();const o=document.createElement('div');o.id='mfb';o.className='aboov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','mfbh');
+ o.innerHTML=`<div class="abobox mfbbox"><button class="abox" aria-label="Fermer" data-mfbx>×</button><p class="aboey">Oxivo</p><h2 id="mfbh">Comment ça se passe avec Oxivo ?</h2><p class="abosub">Qu’est-ce qui te plaît, que te manque-t-il ? Une phrase suffit – Andrin lit chaque réponse personnellement.</p><div class="mfbr" role="radiogroup" aria-label="Évaluation">${MFBL.map((x,i)=>`<button type="button" role="radio" aria-checked="${rt===i+1}" class="${rt===i+1?'on':''}" data-mfbr="${i+1}">${x}</button>`).join('')}</div><textarea id="mfbt" rows="5" maxlength="2000" placeholder="Ta réponse …" aria-label="Ta réponse"></textarea><button type="button" class="main" data-mfbs>Envoyer</button><p class="gfgm" id="mfbm" role="status"></p></div>`;
+ document.body.appendChild(o);setTimeout(()=>{const t=g('mfbt');if(t)t.focus()},80);
+ const close=()=>{o.remove();document.removeEventListener('keydown',esc,true)},esc=e=>{if(e.key==='Escape'&&g('mfb')){e.stopPropagation();close()}};document.addEventListener('keydown',esc,true);
+ o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-mfbx]'))return close();const b=e.target.closest('[data-mfbr]');if(b){rt=+b.dataset.mfbr;o.querySelectorAll('[data-mfbr]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});return}
+  const s=e.target.closest('[data-mfbs]');if(!s)return;const tx=(g('mfbt').value||'').trim(),mm=g('mfbm');if(!tx&&!rt){mm.className='gfgm no';mm.textContent='Choisis une évaluation ou écris quelques mots.';return}
+  s.disabled=true;mm.className='gfgm';mm.textContent='Envoi …';
+  window.oxDB('mail_fb',{token:tok,rating:rt,txt:tx||null}).then(r=>{if(!r||!r.ok)throw 0;mm.className='gfgm ok';mm.textContent='Merci pour ta réponse !';o.querySelector('.mfbbox').classList.add('done');setTimeout(close,2200)}).catch(()=>{s.disabled=false;mm.className='gfgm no';mm.textContent='Ça n’a pas marché. Tu peux aussi simplement répondre à l’e-mail.'})})}
+fbRun();window.addEventListener('hashchange',()=>fbRun());
 
-window.oxAsgPlus={apText,apNudge,apPaper,apRead,apKo,fgBox,_t:{ax:o=>{AX=o;axSave();axLive()},det:id=>koDetail(id),close:()=>koClose(),live:k=>koLive(k),kol:()=>(KOL||[]).length,ck:t=>ckOpen(t)}};
+window.oxAsgPlus={apText,apNudge,apPaper,apRead,apKo,fgBox,unsubRun,fbRun,_t:{ax:o=>{AX=o;axSave();axLive()},det:id=>koDetail(id),close:()=>koClose(),live:k=>koLive(k),kol:()=>(KOL||[]).length,ck:t=>ckOpen(t)}};
 })();
 /*<ASGP*/
 
@@ -12096,32 +12129,7 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
  addEventListener('hashchange',()=>{if(ED)leave()});
 })();/*<SAWJS*/</script>
 
-<!--ASGP>--><style>.appaper{border-style:dashed}
-.apup{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:12px;font-weight:600;cursor:pointer}
-.apup input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.apup:focus-within{outline:2px solid var(--ink);outline-offset:2px}
-.apfile{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
-.apfile img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line,#ddd)}
-.apfile span{display:flex;flex-direction:column;min-width:0}.apfile b{overflow-wrap:anywhere}
-.appdf{display:grid!important;place-items:center;width:72px;height:72px;border-radius:10px;background:#e5484d;color:#fff;font-weight:800}
-.apview img{display:block;max-width:100%;max-height:70vh;margin:6px auto;border-radius:10px}
-.apimg{display:block;width:100%;padding:0;border:0;background:none;min-height:0;box-shadow:none;cursor:zoom-in}
-.apbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.apbar button{min-height:44px;margin:0}
-@media (max-width:760px){.apbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.apbar button{width:100%;justify-content:center;padding-left:8px;padding-right:8px}.apbar button:first-child{grid-column:1/-1}}
-.appan{margin:8px 0}
-.aptx{width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.45;padding:10px;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--card,#fff);color:inherit;resize:vertical}
-.approg{margin:4px 0 10px}.approg b{font-size:1.1em}
-.apbarm{height:8px;border-radius:5px;background:rgba(127,127,127,.2);overflow:hidden;margin-top:6px}
-.apbarm i{display:block;height:100%;width:var(--w);background:#2fb36b;border-radius:5px}
-.apchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
-.apchips span{padding:4px 10px;border-radius:999px;background:rgba(127,127,127,.14);font-size:14px}
-.apurl{font-size:13px;overflow-wrap:anywhere;margin:8px 0 4px;opacity:.8}
-.gfg{margin:2px 0 6px;text-align:center}
-.gfgl{background:none!important;border:0!important;box-shadow:none!important;color:#4b5563!important;text-decoration:underline;font-size:14px;min-height:44px;padding:6px 10px;opacity:.85;cursor:pointer}
-.gfgf{text-align:left;margin-top:6px;padding:12px;border-radius:12px;background:rgba(127,127,127,.1)}.gfgf p{margin:0 0 8px;font-size:14px;line-height:1.4}
-.gfgf input{width:100%;box-sizing:border-box;margin-bottom:8px}.gfgf button{width:100%}
-.gfgm{min-height:1em}.gfgm.ok{color:#1f7a45!important}.gfgm.no{color:#c62828!important}.gfgn{font-size:12.5px!important;opacity:.75;margin-top:8px!important}</style><!--<ASGP-->
+
 <script>/*BKJS>*/(function(){
  const OV=[
   ['uecal','Calendrier',()=>window.ueCal&&window.ueCal()],
@@ -12196,7 +12204,88 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
   const w=topWin();if(!w){if(BK.st.length){e.preventDefault();back()}return}
   setTimeout(()=>{if(!w.isConnected||!vis(w)||topWin()!==w)return;const x=xBtn(w);if(x)try{x.click()}catch(y){}},60)});
  try{const C=window.Capacitor,A=C&&C.Plugins&&C.Plugins.App;if(A&&A.addListener)A.addListener('backButton',()=>{if(BK.st.length&&!topOv())back()})}catch(e){}
-})();/*<BKJS*/</script><script>/*MNJS>*/(function(){
+})();/*<BKJS*/</script><!--ASGP>--><style>.appaper{border-style:dashed}
+.apup{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:12px;font-weight:600;cursor:pointer}
+.apup input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.apup:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.apfile{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
+.apfile img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line,#ddd)}
+.apfile span{display:flex;flex-direction:column;min-width:0}.apfile b{overflow-wrap:anywhere}
+.appdf{display:grid!important;place-items:center;width:72px;height:72px;border-radius:10px;background:#e5484d;color:#fff;font-weight:800}
+.apview img{display:block;max-width:100%;max-height:70vh;margin:6px auto;border-radius:10px}
+.apimg{display:block;width:100%;padding:0;border:0;background:none;min-height:0;box-shadow:none;cursor:zoom-in}
+.apbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.apbar button{min-height:44px;margin:0}
+@media (max-width:760px){.apbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.apbar button{width:100%;justify-content:center;padding-left:8px;padding-right:8px}.apbar button:first-child{grid-column:1/-1}}
+.appan{margin:8px 0}
+.aptx{width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.45;padding:10px;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--card,#fff);color:inherit;resize:vertical}
+.approg{margin:4px 0 10px}.approg b{font-size:1.1em}
+.apbarm{height:8px;border-radius:5px;background:rgba(127,127,127,.2);overflow:hidden;margin-top:6px}
+.apbarm i{display:block;height:100%;width:var(--w);background:#2fb36b;border-radius:5px}
+.apchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.apchips span{padding:4px 10px;border-radius:999px;background:rgba(127,127,127,.14);font-size:14px}
+.apurl{font-size:13px;overflow-wrap:anywhere;margin:8px 0 4px;opacity:.8}
+.gfg{margin:2px 0 6px;text-align:center}
+.gfgl{background:none!important;border:0!important;box-shadow:none!important;color:#4b5563!important;text-decoration:underline;font-size:14px;min-height:44px;padding:6px 10px;opacity:.85;cursor:pointer}
+.gfgf{text-align:left;margin-top:6px;padding:12px;border-radius:12px;background:rgba(127,127,127,.1)}.gfgf p{margin:0 0 8px;font-size:14px;line-height:1.4}
+.gfgf input{width:100%;box-sizing:border-box;margin-bottom:8px}.gfgf button{width:100%}
+.gfgm{min-height:1em}.gfgm.ok{color:#1f7a45!important}.gfgm.no{color:#c62828!important}.gfgn{font-size:12.5px!important;opacity:.75;margin-top:8px!important}
+
+#mfb .mfbr{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}#mfb .mfbr button{flex:1 1 auto;min-height:40px;padding:8px 10px;border-radius:10px;border:1px solid var(--line,#d4d8de);background:transparent;color:inherit;font-weight:700}#mfb .mfbr button.on{background:var(--ink,#111827);color:var(--bg,#fff);border-color:transparent}#mfb textarea{width:100%;box-sizing:border-box;min-height:110px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#d4d8de);font:inherit;background:transparent;color:inherit;resize:vertical;margin-bottom:10px}#mfb .main{width:100%}</style><!--<ASGP-->
+<script>/*AGJS>*/(function(){
+ const H=document.documentElement,$=i=>document.getElementById(i);
+ const role=()=>H.dataset.role||'all',stud=()=>role()==='stud';
+ const T={todo:'à évaluer',todoS:'en cours d’évaluation',pass:'réussi',fail:'à retravailler',proto:'Protocole',given:'Protocole remis',
+  hint:'Protocole manuscrit – ne compte dans «% correct» et les points de classement qu’après ton évaluation.',
+  rate:'Évaluation',chk:'Points à vérifier :',howto:'Vérifie le protocole, puis choisis «Réussi» ou «À retravailler» et «Enregistrer».',
+  cl:['Consentement de la personne testée','Valeurs de repos (FC de repos ou tension)','Mesures complètes','Résultat calculé correctement','Plan d’entraînement établi','Valeurs plausibles'],
+  after:'«Réussi» compte comme rempli (points et «% correct»), «À retravailler» comme non rempli.'};
+ 
+ const SUB=new Map();
+ const keep=d=>{if(Array.isArray(d))d.forEach(s=>{if(s&&s.id!=null&&'n' in s){const k=String(s.id),o=SUB.get(k);if(o&&o.payload&&o.payload.edited_at&&!(s.payload&&s.payload.edited_at))return;SUB.set(k,s)}});return d};
+ const wrap=f=>{if(!f||f.__ag)return f;const w=function(fn){const r=f.apply(this,arguments);try{if(fn==='list_submissions'&&r&&r.then)r.then(keep,()=>{})}catch(e){}return r};w.__ag=1;return w};
+ try{let cur=wrap(window.oxDB);Object.defineProperty(window,'oxDB',{configurable:true,get:()=>cur,set:v=>{cur=wrap(v)}})}catch(e){}
+ const byId=id=>SUB.get(String(id));
+ const isPaper=s=>!!(s&&s.n===1&&s.payload&&s.payload.paper);
+ const state=s=>{if(!s)return null;if(!(s.payload&&s.payload.edited_at)&&!(s.ok>0))return 'todo';return s.ok>0?'pass':'fail'};
+ function chip(el,st){if(el.dataset.ag===st)return;el.dataset.ag=st;el.classList.remove('g','m','b','ag-todo','ag-pass','ag-fail');el.classList.add('ag-'+st);
+  el.textContent=st==='todo'?(stud()?T.todoS:T.todo):st==='pass'?T.pass:T.fail}
+ function chips(root){root.querySelectorAll('.kosc').forEach(el=>{const t=el.textContent.replace(/\s/g,'');
+  const host=el.closest('[data-clsps],[data-kos]'),id=host&&(host.dataset.clsps||host.dataset.kos),s=id?byId(id):null;
+  if(s){if(isPaper(s))chip(el,state(s));return}
+  if(el.dataset.ag)return;
+  if(t==='0/1')chip(el,'todo');else if(t==='1/1')chip(el,'pass')})}
+ function texts(root){root.querySelectorAll('.clspa,small').forEach(el=>{if(el.dataset.agt)return;const h=el.innerHTML;
+  if(/: 0\/1 richtig/.test(h)){el.innerHTML=h.replace(/: 0\/1 richtig/,': '+T.given);el.dataset.agt=1}
+  else if(/ · 0\/1 Punkte/.test(h)){el.innerHTML=h.replace(/ · 0\/1 Punkte/,' · '+T.given);el.dataset.agt=1}
+  else if(/ · 1\/1 Punkte/.test(h)){el.innerHTML=h.replace(/ · 1\/1 Punkte/,' · '+T.pass);el.dataset.agt=1}})}
+ 
+ function person(){const o=$('clspov');if(!o||o.hidden)return;const rows=[...o.querySelectorAll('.clsph [data-clsps]')];if(!rows.length)return;
+  const s0=byId(rows[0].dataset.clsps);if(!s0||typeof clsKey!=='function')return;const key=clsKey(s0.student);
+  const S=[...SUB.values()].filter(s=>clsKey(s.student)===key&&s.n>0),R=S.filter(s=>!(isPaper(s)&&state(s)==='todo'));
+  const ok=R.reduce((t,s)=>t+(s.ok||0),0),nn=R.reduce((t,s)=>t+(s.n||0),0),pc=nn?Math.round(ok/nn*100)+' %':'–';
+  const tile=o.querySelectorAll('.clspst>div')[2],b=tile&&tile.querySelector('b');if(b&&b.textContent!==pc)b.textContent=pc;
+  const todo=S.filter(s=>isPaper(s)&&state(s)==='todo').length,st=o.querySelector('.clspst');
+  if(st&&todo&&!o.querySelector('.agnote'))st.insertAdjacentHTML('afterend',`<p class="agnote">${T.hint}</p>`);
+  let prev=null,cnt=1,keep=null;rows.forEach(r=>{if(r.dataset.agd)return;const sig=r.querySelector('.koi b')?.textContent+'|'+r.querySelector('.koi small')?.textContent+'|'+r.querySelector('.kosc')?.textContent;
+   if(prev===sig&&keep){r.hidden=true;r.dataset.agd=1;cnt++;let x=keep.querySelector('.agx');if(!x){keep.querySelector('.koi b').insertAdjacentHTML('beforeend','<span class="agx"></span>');x=keep.querySelector('.agx')}x.textContent=cnt+'×'}
+   else{prev=sig;keep=r;cnt=1}})}
+ 
+ function detail(){const o=$('kod');if(!o||o.hidden||o.dataset.ag===o.dataset.id)return;const s=byId(o.dataset.id);if(!isPaper(s))return;o.dataset.ag=o.dataset.id;
+  const st=state(s),big=o.querySelector('.prbig');if(big)big.innerHTML=`<b class="kosc ag-${st}" style="font-size:18px">${st==='todo'?T.todo:st==='pass'?T.pass:T.fail}</b>`;
+  o.querySelectorAll('.apview .note').forEach(n=>{n.textContent=T.howto});
+  const inp=$('kod-ok'),lab=inp&&inp.closest('label');if(lab)lab.style.display='none';
+  const kv=o.querySelector('.kodv');const h=kv&&kv.previousElementSibling;
+  if(h&&!o.querySelector('.agrate'))h.insertAdjacentHTML('beforebegin',`<div class="agrate"><h4 class="lvoh">${T.rate}</h4><p class="agnote">${T.chk}</p><ol class="agcl">${T.cl.map(x=>`<li>${x}</li>`).join('')}</ol><p class="agnote">${T.after}</p></div>`)}
+ document.addEventListener('click',e=>{const b=e.target.closest('#kod [data-kodv]');if(!b)return;const o=$('kod'),s=o&&byId(o.dataset.id);if(!isPaper(s))return;const inp=$('kod-ok');if(!inp)return;
+  const all=[...o.querySelectorAll('[data-kodv]')];inp.value=all.indexOf(b)===0?'1':'0'},true);
+ 
+ document.addEventListener('click',e=>{const b=e.target.closest('#kod [data-kodsave]');if(!b)return;const o=$('kod'),s=o&&byId(o.dataset.id),inp=$('kod-ok');if(!isPaper(s)||!inp)return;const v=Math.max(0,Math.min(1,parseInt(inp.value,10)||0));let n=0;
+  const t=setInterval(()=>{const fb=$('kod-fb');if(fb&&fb.classList.contains('ok')){clearInterval(t);const ed=new Date().toISOString();[s,SUB.get(String(s.id))].forEach(x=>{if(x){x.ok=v;x.payload=Object.assign({},x.payload,{edited_at:ed})}});document.querySelectorAll('[data-ag]').forEach(x=>delete x.dataset.ag);run()}else if(++n>40||(fb&&fb.classList.contains('no')))clearInterval(t)},150)},true);
+ let q=0;const run=()=>{q=0;try{chips(document.body);texts(document.body);person();detail()}catch(e){}};
+ new MutationObserver(m=>{if(m.every(x=>x.target.closest&&x.target.closest('.agx,.agrate')))return;if(!q)q=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true});
+ window.oxAg={run};
+})();/*<AGJS*/</script><script>/*MNJS>*/(function(){
  const H=document.documentElement,$=i=>document.getElementById(i);
  const acc=()=>{try{return window.oxAcc&&window.oxAcc()}catch(e){return null}};
  const role=()=>H.dataset.role||window.oxBase||'all';
