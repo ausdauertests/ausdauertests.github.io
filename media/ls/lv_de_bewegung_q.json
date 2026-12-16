@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Einstieg"
+  },
+  {
+   "t": 9.36,
+   "name": "Richtwert"
+  },
+  {
+   "t": 21.76,
+   "name": "Moderat oder intensiv"
+  },
+  {
+   "t": 34.76,
+   "name": "Rechnen"
+  },
+  {
+   "t": 50.4,
+   "name": "Einordnen"
+  },
+  {
+   "t": 67.32,
+   "name": "Kraft und Sitzen"
+  },
+  {
+   "t": 79.28,
+   "name": "Nächster Schritt"
+  },
+  {
+   "t": 91.68,
+   "name": "Frage"
+  },
+  {
+   "t": 111.28,
+   "name": "Zusammenfassung"
+  }
+ ],
+ "quiz": {
+  "t": 101.16,
+  "q": "Deine Frage: Eine Kundin geht 50 Minuten zügig, joggt 50 Minuten und macht zweimal Krafttraining pro Woche. Welche Farbe zeigt Oxivo?",
+  "a": [
+   "Rot",
+   "Gelb",
+   "Grün"
+  ],
+  "ok": 2
+ }
+}

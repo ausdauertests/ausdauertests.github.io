@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Einstieg"
+  },
+  {
+   "t": 11.44,
+   "name": "Messen"
+  },
+  {
+   "t": 23.2,
+   "name": "Rechnen"
+  },
+  {
+   "t": 43.68,
+   "name": "Einordnen"
+  },
+  {
+   "t": 63.0,
+   "name": "Taille"
+  },
+  {
+   "t": 74.24,
+   "name": "Grenzen"
+  },
+  {
+   "t": 88.24,
+   "name": "Nächster Schritt"
+  },
+  {
+   "t": 100.0,
+   "name": "Frage"
+  },
+  {
+   "t": 121.64,
+   "name": "Zusammenfassung"
+  }
+ ],
+ "quiz": {
+  "t": 108.08,
+  "q": "Deine Frage: Ein Kraftsportler hat einen BMI von 28 und eine Taille von 84 Zentimetern. Was sagt das?",
+  "a": [
+   "Übergewicht – er muss abnehmen",
+   "Taille unauffällig – wohl viel Muskeln",
+   "Adipositas"
+  ],
+  "ok": 1
+ }
+}

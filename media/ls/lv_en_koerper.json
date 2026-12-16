@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Intro"
+  },
+  {
+   "t": 11.2,
+   "name": "Measuring"
+  },
+  {
+   "t": 23.28,
+   "name": "Calculating"
+  },
+  {
+   "t": 42.0,
+   "name": "Rating"
+  },
+  {
+   "t": 61.04,
+   "name": "Waist"
+  },
+  {
+   "t": 71.44,
+   "name": "Limits"
+  },
+  {
+   "t": 85.04,
+   "name": "Next step"
+  },
+  {
+   "t": 97.04,
+   "name": "Question"
+  },
+  {
+   "t": 118.2,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 110.28,
+  "q": "Your question: a strength athlete has a BMI of 28 and a waist of 84 centimetres. What does that tell you?",
+  "a": [
+   "Overweight – he must lose weight",
+   "Waist normal – probably lots of muscle",
+   "Obesity"
+  ],
+  "ok": 1
+ }
+}

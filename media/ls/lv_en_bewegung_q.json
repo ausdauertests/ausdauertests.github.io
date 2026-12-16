@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Intro"
+  },
+  {
+   "t": 9.6,
+   "name": "Guideline"
+  },
+  {
+   "t": 21.84,
+   "name": "Moderate or vigorous"
+  },
+  {
+   "t": 34.24,
+   "name": "Calculating"
+  },
+  {
+   "t": 49.72,
+   "name": "Rating"
+  },
+  {
+   "t": 66.08,
+   "name": "Strength and sitting"
+  },
+  {
+   "t": 77.04,
+   "name": "Next step"
+  },
+  {
+   "t": 89.68,
+   "name": "Question"
+  },
+  {
+   "t": 109.4,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 99.36,
+  "q": "Your question: a client walks briskly for 50 minutes, jogs for 50 minutes and does strength training twice a week. Which colour does Oxivo show?",
+  "a": [
+   "Red",
+   "Yellow",
+   "Green"
+  ],
+  "ok": 2
+ }
+}
