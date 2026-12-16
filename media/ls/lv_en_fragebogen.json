@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Intro"
+  },
+  {
+   "t": 8.72,
+   "name": "Filling it in"
+  },
+  {
+   "t": 16.32,
+   "name": "Areas"
+  },
+  {
+   "t": 28.24,
+   "name": "Traffic light"
+  },
+  {
+   "t": 47.52,
+   "name": "Health"
+  },
+  {
+   "t": 62.24,
+   "name": "Follow-up"
+  },
+  {
+   "t": 76.88,
+   "name": "Limits"
+  },
+  {
+   "t": 87.92,
+   "name": "Question"
+  },
+  {
+   "t": 105.32,
+   "name": "Summary"
+  }
+ ],
+ "quiz": {
+  "t": 101.05,
+  "q": "Your question: a client sleeps five and a half hours a night and rates his stress 8 out of 10. What does Oxivo suggest?",
+  "a": [
+   "Only a sleep diary",
+   "Sleep and stress diaries",
+   "A food diary"
+  ],
+  "ok": 1
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Einstieg"
+  },
+  {
+   "t": 8.92,
+   "name": "Ausfüllen"
+  },
+  {
+   "t": 16.4,
+   "name": "Bereiche"
+  },
+  {
+   "t": 26.48,
+   "name": "Ampel"
+  },
+  {
+   "t": 44.4,
+   "name": "Gesundheit"
+  },
+  {
+   "t": 58.32,
+   "name": "Vertiefung"
+  },
+  {
+   "t": 74.24,
+   "name": "Grenzen"
+  },
+  {
+   "t": 84.96,
+   "name": "Frage"
+  },
+  {
+   "t": 102.04,
+   "name": "Zusammenfassung"
+  }
+ ],
+ "quiz": {
+  "t": 97.64,
+  "q": "Deine Frage: Ein Kunde schläft fünfeinhalb Stunden pro Nacht und gibt Stress 8 von 10 an. Was schlägt Oxivo vor?",
+  "a": [
+   "Nur ein Schlafprotokoll",
+   "Schlaf- und Stressprotokoll",
+   "Ein Ernährungsprotokoll"
+  ],
+  "ok": 1
+ }
+}

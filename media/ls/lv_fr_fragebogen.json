@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Introduction"
+  },
+  {
+   "t": 8.16,
+   "name": "Remplir"
+  },
+  {
+   "t": 15.48,
+   "name": "Domaines"
+  },
+  {
+   "t": 26.56,
+   "name": "Feu tricolore"
+  },
+  {
+   "t": 47.36,
+   "name": "Santé"
+  },
+  {
+   "t": 60.96,
+   "name": "Approfondir"
+  },
+  {
+   "t": 77.36,
+   "name": "Limites"
+  },
+  {
+   "t": 88.2,
+   "name": "Question"
+  },
+  {
+   "t": 104.44,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 94.4,
+  "q": "À toi : un client dort cinq heures et demie par nuit et note son stress à 8 sur 10. Que propose Oxivo ?",
+  "a": [
+   "Seulement un journal du sommeil",
+   "Journal du sommeil et du stress",
+   "Un journal alimentaire"
+  ],
+  "ok": 1
+ }
+}

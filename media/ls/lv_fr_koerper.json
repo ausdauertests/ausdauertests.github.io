@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "t": 0.0,
+   "name": "Introduction"
+  },
+  {
+   "t": 9.76,
+   "name": "Mesurer"
+  },
+  {
+   "t": 21.92,
+   "name": "Calcul"
+  },
+  {
+   "t": 40.24,
+   "name": "Classement"
+  },
+  {
+   "t": 58.16,
+   "name": "Tour de taille"
+  },
+  {
+   "t": 69.6,
+   "name": "Limites"
+  },
+  {
+   "t": 82.64,
+   "name": "Étape suivante"
+  },
+  {
+   "t": 94.32,
+   "name": "Question"
+  },
+  {
+   "t": 115.32,
+   "name": "Synthèse"
+  }
+ ],
+ "quiz": {
+  "t": 101.2,
+  "q": "À toi : un athlète de force a un IMC de 28 et un tour de taille de 84 centimètres. Qu’en conclus-tu ?",
+  "a": [
+   "Surpoids – il doit maigrir",
+   "Taille normale – sans doute musclé",
+   "Obésité"
+  ],
+  "ok": 1
+ }
+}
