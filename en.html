@@ -4737,7 +4737,7 @@ function krIco(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentCo
 /* 16.12. OXKRPUB: Kraft for Pro (see HANDOFF) */
 var OXKRPUB=false,OXKRT=Date.parse('2026-12-17T06:00:00+01:00');function oxKrPub(){var v=null;try{v=localStorage.getItem('oxivo-krpub-test')}catch(e){}if(v==='1')return true;if(v==='0')return false;return OXKRPUB||Date.now()>=OXKRT}(function(){var w=OXKRT-Date.now();if(w>0&&w<864e5)setTimeout(function(){try{oxKraftApply();window.krModBuild&&krModBuild()}catch(e){}},w+500)})();
 function oxKrBasis(){var h=document.documentElement.classList;return h.contains('oxfree')}
-function oxKraft(){var A=window.oxAcc&&window.oxAcc(),f=false;try{f=localStorage.getItem('oxivo-kraft')==='1'}catch(e){}if(A&&A.s==='admin'&&f)return true;return !!(oxKrPub()&&A&&!oxKrBasis()&&['coach','doz','admin','stud','test'].indexOf(A.s)>=0)}
+function oxKraft(){var A=window.oxAcc&&window.oxAcc(),f=false;try{f=localStorage.getItem('oxivo-kraft')==='1'}catch(e){}if(A&&A.s==='admin'&&f)return true;return !!(oxKrPub()&&A&&!oxKrBasis()&&['coach','admin','test'].indexOf(A.s)>=0)}
 function krCat(k){var on=oxKraft()&&k;document.documentElement.classList.toggle('wb-kraft',!!on);document.querySelectorAll('[data-cat]').forEach(function(b){b.classList.toggle('on',(b.dataset.cat==='kraft')===!!on)})}
 function oxKraftApply(){var on=oxKraft(),H=document.documentElement.classList;H.toggle('kraft-on',on);H.toggle('krpub',oxKrPub());H.toggle('kraft-lock',!on&&oxKrPub()&&oxKrBasis());if(!on)krCat(false)}
 function krBuild(){var m=document.getElementById('main');if(!m||document.getElementById('v-kwahl'))return;var G=[];KRT.forEach(function(t){if(G.indexOf(t.g)<0)G.push(t.g)});
