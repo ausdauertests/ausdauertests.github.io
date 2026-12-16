@@ -4732,7 +4732,7 @@ var KRV=['kwahl'].concat(KRT.map(function(t){return t.id}));
 var KRSTEP=['Aperçu et déroulement','Contrôle des risques','Valeurs mesurées','Calculer soi-même','Lire le graphique','Interprétation et entraînement','Fiches','Réaliser le test avec une personne','Protocole (PDF)'];
 function krIco(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+KRI[k]+'</svg>'}
 /* 16.12. OXKRPUB: Kraft for Pro (see HANDOFF) */
-var OXKRPUB=false,OXKRT=Date.parse('2026-12-17T00:00:00+01:00');function oxKrPub(){var v=null;try{v=localStorage.getItem('oxivo-krpub-test')}catch(e){}if(v==='1')return true;if(v==='0')return false;return OXKRPUB||Date.now()>=OXKRT}(function(){var w=OXKRT-Date.now();if(w>0&&w<864e5)setTimeout(function(){try{oxKraftApply();window.krModBuild&&krModBuild()}catch(e){}},w+500)})();
+var OXKRPUB=false,OXKRT=Date.parse('2026-12-17T06:00:00+01:00');function oxKrPub(){var v=null;try{v=localStorage.getItem('oxivo-krpub-test')}catch(e){}if(v==='1')return true;if(v==='0')return false;return OXKRPUB||Date.now()>=OXKRT}(function(){var w=OXKRT-Date.now();if(w>0&&w<864e5)setTimeout(function(){try{oxKraftApply();window.krModBuild&&krModBuild()}catch(e){}},w+500)})();
 function oxKrBasis(){var h=document.documentElement.classList;return h.contains('oxfree')}
 function oxKraft(){var A=window.oxAcc&&window.oxAcc(),f=false;try{f=localStorage.getItem('oxivo-kraft')==='1'}catch(e){}if(A&&A.s==='admin'&&f)return true;return !!(oxKrPub()&&A&&!oxKrBasis()&&['coach','doz','admin','stud','test'].indexOf(A.s)>=0)}
 function krCat(k){var on=oxKraft()&&k;document.documentElement.classList.toggle('wb-kraft',!!on);document.querySelectorAll('[data-cat]').forEach(function(b){b.classList.toggle('on',(b.dataset.cat==='kraft')===!!on)})}
@@ -6901,7 +6901,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 /* ---------- Was ist neu ---------- */
 const NEWS=[
- {id:'n261217k1',d:'2026-12-17',from:'2026-12-17T00:00:00+01:00',r:['coach','doz','stud','test','admin'],go:'',ic:'stat',t:['La grande mise à jour : force et mode de vie','The big update: strength and lifestyle'],b:[["11 tests de force avec images, déroulement, calculateur et brève évaluation", "Bilan mode de vie avec questionnaire et évaluation", "Pour les apprenant·e·s : fiches, battles, vidéos et nouveaux devoirs « Cas de force » et « Cas mode de vie »"], ["11 strength tests with pictures, procedure, calculator and short assessment", "Bilan mode de vie avec questionnaire et évaluation", "For learners: flashcards, battles, learning videos and new assignments «Strength cases» and «Lifestyle cases»"]]},
+ {id:'n261217k1',d:'2026-12-17',from:'2026-12-17T06:00:00+01:00',r:['coach','doz','stud','test','admin'],go:'',ic:'stat',t:['La grande mise à jour : force et mode de vie','The big update: strength and lifestyle'],b:[["11 tests de force avec images, déroulement, calculateur et brève évaluation", "Bilan mode de vie avec questionnaire et évaluation", "Pour les apprenants : battles et nouveaux devoirs «Cas de force» et «Cas mode de vie»"], ["11 strength tests with pictures, procedure, calculator and short assessment", "Bilan mode de vie avec questionnaire et évaluation", "For learners: battles and new assignments «Strength cases» and «Lifestyle cases»"]]},
  {id:'n261216b2',d:'2026-12-16',r:['stud','admin'],go:'cards',ic:'card',t:['Apprendre au look Battle','Apprendre au look Battle'],x:['Cartes d’apprentissage, vidéos d’apprentissage, examen blanc et ta progression ont maintenant le look du Battle : arène sombre, thèmes en couleur et progression dorée.','Flashcards, learning videos, the practice exam and your progress now look like the Battle: dark arena, colourful topics and golden progress.']},
  {id:'n261216s7',d:'2026-12-16',r:['stud','admin'],go:'',ic:'lock',t:['Connexion avec code de classe : nom et 4 chiffres','Class code sign-in: name and 4 digits'],x:['Nouveau·elle ou sur un autre appareil ? Touche ou saisis ton nom, entre tes 4 chiffres – c’est fait. Tu peux ajouter ta date de naissance et ton e-mail plus tard si tu veux. Sur ton appareil, tu restes connecté·e jusqu’à ce que tu te déconnectes toi-même.','New here or on another device? Tap or type your name, enter your 4 digits – done. You can add your birthday and email later if you like. On your device you stay signed in until you sign out yourself.']},
  {id:'n261216k7',d:'2026-12-16',r:['admin'],go:'',ic:'lock',t:['Cockpit : classes et accès au même endroit','Cockpit: classes & access in one place'],x:['Dans le cockpit admin, «Classes et accès» montre chaque classe avec son code, son QR et son invitation, tous les élèves avec l’état de leur PIN, et tu peux réinitialiser les PIN directement. Au lieu de 12 onglets, il n’y en a plus que 6.','In the admin cockpit, «Classes & access» now shows every class with its access code, QR and invitation, all students with their PIN status, and lets you reset PINs directly. Instead of 12 tabs there are now 6.']},
@@ -11700,6 +11700,8 @@ addEventListener('hashchange',function(){if(/^#k_/.test(location.hash)&&!documen
 (function(){
 var H=document.documentElement,X=window.KRX||{},KD=window.KRDATA||{};
 function on(){return H.classList.contains('kraft-on')}
+/* OXKRLERN: learn content (cards, videos) admin-only until release, see HANDOFF 16.12. */
+function lern(){return on()&&(window.OXKRLERN===true||H.classList.contains('adm'))}
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function ff(x,d){if(x==null||isNaN(x))return '–';return Number(x).toFixed(d==null?0:d).replace('.',',')}
@@ -11797,9 +11799,9 @@ function K(){try{return window.oxKr?window.oxKr():null}catch(e){return null}}
 var LKC={};KIDS.forEach(function(x){LKC[x]=(LK[x]||[]).map(function(q){var a=q.slice();a.kr=1;return a})});
 function lkInit(){var k=K();if(!k)return false;KIDS.forEach(function(x){k.TNAME['sci_kr_'+x]=tn(x)});
  k.SICO.kraft=DUMB;KIDS.forEach(function(x){k.SICO['kr_'+x]=DUMB});return true}
-window.oxKrLk=function(mk){if(!on())return [];return FOLD.ids.map(function(x){return mk('sci_'+x,'s')})};
-function lkSync(){var k=K();if(!k)return;var i=k.SCIF.indexOf(FOLD);if(on()&&i<0)k.SCIF.push(FOLD);else if(!on()&&i>=0)k.SCIF.splice(i,1);
- KIDS.forEach(function(x){var id='sci_kr_'+x;if(on())k.QUIZ2[id]=LKC[x];else delete k.QUIZ2[id]})}
+window.oxKrLk=function(mk){if(!lern())return [];return FOLD.ids.map(function(x){return mk('sci_'+x,'s')})};
+function lkSync(){var k=K();if(!k)return;var o=lern(),i=k.SCIF.indexOf(FOLD);if(o&&i<0)k.SCIF.push(FOLD);else if(!o&&i>=0)k.SCIF.splice(i,1);
+ KIDS.forEach(function(x){var id='sci_kr_'+x;if(o)k.QUIZ2[id]=LKC[x];else delete k.QUIZ2[id]})}
 
 /* ---------- Battle-Generatoren ---------- */
 var KBG=[{id:'kr1rm',c:'#c2255c',n:'Estimer le 1RM',d:'1RM à partir de la charge et des répétitions',ic:DUMB},
@@ -11953,7 +11955,7 @@ window.oxKrSr=function(I,close){if(!on()||!X.T)return;Object.keys(X.T).forEach(f
  FC.forEach(function(c){I.push({g:'Cas de force',ic:'test',t:'Cas '+c.n+' · '+tn(X.T[c.id].k),s:c.who,k:'cas force '+c.sit,go:function(){close();fcOpen(c.n)}})})};
 
 /* ---------- Einführung (Tour): Kraft-Schritt in der Vorschau ---------- */
-window.krTourText=function(){return on()?'Tests de force : 11 tests avec calculateur, normes, fiches, battle et cas.':null};
+window.krTourText=function(){return on()?(lern()?'Tests de force : 11 tests avec calculateur, normes, fiches, battle et cas.':'Tests de force : 11 tests avec calculateur, normes, battle et cas.'):null};
 
 /* ls-lern */
 var LEAF='<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.8c0 5.8-7.5 10.4-7.5 10.4z"/>';
@@ -11992,8 +11994,8 @@ var LSN={ges:'Santé et tension',bew:'Activité physique',ern:'Nutrition',sch:'S
 var LPRE='sci_ls_',LPR2='ls_',LIDS=Object.keys(LSK),LFOLD={id:'lebensstil',n:'Mode de vie',s:'Santé, activité, alimentation, sommeil, stress',ids:LIDS.map(function(k){return 'ls_'+k}),ico:'lebensstil'};
 var LSC={};LIDS.forEach(function(x){LSC[x]=LSK[x].map(function(q){var a=q.slice();a.kr=1;return a})});
 function lsLk(){var k=K();if(!k)return;LIDS.forEach(function(x){k.TNAME[LPRE+x]=LSN[x];k.SICO[LPR2+x]=LEAF});k.SICO[LFOLD.ico]=LEAF;
- var i=k.SCIF.indexOf(LFOLD);if(on()&&i<0)k.SCIF.push(LFOLD);else if(!on()&&i>=0)k.SCIF.splice(i,1);
- LIDS.forEach(function(x){var id='sci_ls_'+x;if(on())k.QUIZ2[id]=LSC[x];else delete k.QUIZ2[id]})}
+ var o=lern(),i=k.SCIF.indexOf(LFOLD);if(o&&i<0)k.SCIF.push(LFOLD);else if(!o&&i>=0)k.SCIF.splice(i,1);
+ LIDS.forEach(function(x){var id='sci_ls_'+x;if(o)k.QUIZ2[id]=LSC[x];else delete k.QUIZ2[id]})}
 var LBG=[{id:'krlsbmi',c:'#2f855a',n:'IMC et tour de taille',d:'Calculer et classer l’IMC',ic:LEAF},{id:'krlsbew',c:'#1971c2',n:'Minutes d’activité',d:'Calculer les minutes hebdomadaires selon l’OMS',ic:'<path d="M4 18 10 8l4 6 6-10"/>'}];
 function lsBt(){var k=K();if(!k)return;LBG.forEach(function(g){var i=k.BTG.indexOf(g);if(on()&&i<0)k.BTG.push(g);else if(!on()&&i>=0)k.BTG.splice(i,1);k.BTS[g.id]=40})}
 function lsGen(g,seed){var r=axRng((seed>>>0)||11),I=[],i,v;
@@ -12035,11 +12037,11 @@ var LVD=[[140,128,113],[136,125,116],[134,122,116]];
 function lvL(){var l=(H.lang||'de').slice(0,2);return l==='fr'||l==='en'?l:'de'}
 function lvMm(d){return d?Math.floor(d/60)+':'+('0'+Math.round(d%60)).slice(-2):''}
 function lvQ(){try{return matchMedia('(min-width:1000px) and (min-aspect-ratio:4/3)').matches?'_q':''}catch(e){return ''}}
-window.oxLvX=function(V){if(!on())return [];V=V||{};var l=lvL(),q=lvQ();
+window.oxLvX=function(V){if(!lern())return [];V=V||{};var l=lvL(),q=lvQ();
  return KIDS.map(function(x){var b='media/kraft/kv_'+l+'_'+x;return {id:'kr_'+x,s:tn(x),t:tn(x),f:'kraft',src:b+'.mp4',po:b+'.jpg',ck:'sci_kr_'+x,n:(LKC[x]||[]).length,ico:'kr_'+x,len:lvMm(KVD[Math.max(0,['de','en','fr'].indexOf(l))][KIDS.indexOf(x)]),on:!!V['kr_'+x],q:false}})
  .concat(LVK.map(function(a){var b='media/ls/lv_'+l+'_'+a[0]+q;return {id:'lsv_'+a[0],s:a[2],t:a[1],f:'lebensstil',src:b+'.mp4',po:b+'.jpg',ck:'sci_ls_'+a[3],n:(LSC[a[3]]||[]).length,ico:'lebensstil',len:lvMm(LVD[Math.max(0,['de','en','fr'].indexOf(l))][LVK.indexOf(a)]),on:!!V['lsv_'+a[0]]}}))};
 function sync(){navSync();lkSync();btSync();try{lsLk();lsBt()}catch(e){}akSync();if(on())fcMount()}
-new MutationObserver(function(){akSync()}).observe(H,{attributes:true,attributeFilter:['data-role']});
+new MutationObserver(function(){akSync();lkSync();try{lsLk()}catch(e){}}).observe(H,{attributes:true,attributeFilter:['data-role']});
 var n0=0;(function w(){var ok=lkInit();sync();if(!ok&&++n0<40)setTimeout(w,500)})();
 new MutationObserver(function(){sync()}).observe(H,{attributes:true,attributeFilter:['class']});
 addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
