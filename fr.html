@@ -3797,6 +3797,14 @@ html.oxtop #st2 .ueband .st2pk.lyin,html.oxtop #st2 .ueband .uecta{margin-top:12
  @keyframes bkin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 }
 @media (prefers-reduced-motion:reduce){.bkpill.bkin{animation:none}}
+/*BK2 17.12. A*/
+.bkpill{position:absolute;background:#fff;color:#16171a;border:1px solid #d8dade;box-shadow:0 1px 2px rgb(22 23 26/.06)}.bkpill::before{display:none}
+html[data-theme=dark] .bkpill{background:#1f2125;color:#f4f4f2;border-color:rgb(255 255 255/.16)}
+@media (max-width:899px){.bkpill{top:calc(env(safe-area-inset-top,0px) + 25px);bottom:auto;left:12px;height:38px;max-width:min(116px,calc(100vw - 214px));padding:0 12px 0 8px;font-size:14.5px}
+ html:has(.bkpill:not([hidden])) header .brand>svg,html:has(.bkpill:not([hidden])) header .brhome{visibility:hidden}
+ @keyframes bkin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}}
+@media (max-width:359px){.bkpill{width:44px;height:44px;max-width:none;padding:0;justify-content:center;top:calc(env(safe-area-inset-top,0px) + 22px)}.bkpill span{display:none}}
+.bkpill:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .bkcode b{font-size:20px;letter-spacing:.08em;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}
 #oxgate .bkcode [data-bkcopy]{width:auto;min-height:36px;margin:4px auto 0;padding:0 10px;border:0;border-radius:8px;background:none!important;color:inherit!important;box-shadow:none!important;font:inherit;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}/*<BK*//*AG>*/.kosc.ag-todo{background:color-mix(in srgb,#e8962b 16%,transparent);color:light-dark(#7a4500,#f5b860);font-size:12.5px;line-height:1.2;white-space:nowrap;min-width:0;padding:5px 9px}
 .kosc.ag-pass{background:color-mix(in srgb,#2f9e5a 16%,transparent);color:light-dark(#155e32,#6fdc98);font-size:12.5px;white-space:nowrap;min-width:0;padding:5px 9px}
