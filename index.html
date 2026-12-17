@@ -5227,7 +5227,27 @@ html:not(.oxtop) #st2 .ueband .uecta{margin-top:12px}
 #st2 .uervm small,#st2 .uetr{white-space:nowrap}
 
 html[data-theme=dark] #st2 .ueband .uecta>i,html[data-theme=dark] #st2 .mkd.mkt{background:#f4f4f2!important;color:#16171a!important}
-html[data-theme=dark] #st2 .mkd.mkt.mke::after{background:#16171a}/*<PK*/</style>
+html[data-theme=dark] #st2 .mkd.mkt.mke::after{background:#16171a}
+
+#swbox .mkw{padding:2px 0 0}#swbox .mkw .mkhd{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 6px}#swbox .mkw .mkhd b{font-size:15px;font-weight:800;min-width:9em;text-align:center}
+#swbox .mkar{width:30px;height:30px;border-radius:50%;border:0;background:var(--ktrow,rgba(0,0,0,.05));box-shadow:var(--ktring);color:inherit;font:inherit;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+#swbox .mkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}#swbox .mkg>span{font-size:11px;font-weight:700;color:var(--ktsub,#666);padding-bottom:2px;text-transform:capitalize}
+#swbox .mkd{position:relative;height:34px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;padding:0}
+#swbox .mkd.mkt{background:var(--ktic,#16171a);color:var(--ktinv,#fff)}#swbox .mkd.mke::after{content:'';position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--mB,#b3263c)}#swbox .mkd.mkt.mke::after{background:#fff}
+#swbox .mkl{border-top:1px solid var(--line,#e6e6ea);margin-top:6px;padding-top:4px}#swbox .mkn{display:flex;justify-content:space-between;gap:10px;width:100%;padding:8px 2px;border:0;background:none;color:inherit;font:inherit;text-align:left}#swbox .mkn b{font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#swbox .mkn small{flex:none;font-size:12.5px;color:var(--ktsub,#666)}
+html[data-theme=dark] #swbox .mkd.mkt{background:#f4f4f2;color:#16171a}html[data-theme=dark] #swbox .mkd.mkt.mke::after{background:#16171a}
+#st2 .uer.pkmx{display:none!important}
+html.pkanim #st2 .uegrid>.lycol,html.pkanim #swbox .sw{animation:pkup .45s cubic-bezier(.2,.7,.2,1) both}
+html.pkanim #st2 .uegrid>.lycol:nth-child(2),html.pkanim #swbox .sw:nth-child(2){animation-delay:.07s}html.pkanim #st2 .uegrid>.lycol:nth-child(3),html.pkanim #swbox .sw:nth-child(3){animation-delay:.14s}html.pkanim #swbox .sw:nth-child(n+4){animation-delay:.2s}
+@keyframes pkup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.pkanim #st2 .uegrid>.lycol,html.pkanim #swbox .sw{animation:none}}
+#st2 .uegrid .st2tx,#st2 .uegrid .uert{min-width:0!important;flex:1 1 0!important;overflow:hidden}
+#st2 .uegrid .uerv,#st2 .uegrid .st2b{flex:none}
+#st2 .uegrid .uer,#st2 .uegrid .st2i{display:flex!important;align-items:center;gap:12px}
+#st2 .uegrid .uert b,#st2 .uegrid .st2tx b,#st2 .mkn b{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;display:block!important}
+#st2 .uegrid .uert,#st2 .uegrid .st2tx{overflow:hidden!important}
+#swbox .mkw .mkar{min-height:0!important;min-width:0!important;width:30px!important;height:30px!important;padding:0!important}
+#swbox .mkw .mkd,#swbox .mkw .mkn{min-height:0!important}/*<PK*/</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -7685,6 +7705,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 /* ---------- Was ist neu ---------- */
 const NEWS=[
+ {id:'n261218p2',d:'2026-12-18',r:['coach','basis','doz','stud','admin'],go:'',ic:'cal',t:['Kalender auf der Übersicht','Calendar on your overview'],x:['Den Monat auf einen Blick: Tag antippen öffnet ihn, ein leerer Tag trägt gleich einen Termin ein.','See the month at a glance: tap a day to open it, tap an empty day to add a date.']},
  {id:'n261218q3',d:'2026-12-18',r:['doz','admin'],go:'',ic:'timer',t:['Beamer-Quiz: Zeit passt sich an','Beamer quiz: time adapts'],x:['Lange Fragen bekommen automatisch mehr Zeit, «+10 s» per Knopf, und wenn alle geantwortet haben, wird aufgelöst.','Long questions get more time automatically, «+10 s» at a click, and once everyone has answered, the answer is revealed.']},
 {id:'n261217q2',d:'2026-12-17',r:['doz','admin'],go:'',ic:'stat',t:['Beamer-Quiz als Quiz-Show','Beamer quiz as a game show'],x:['Dunkle Bühne, Trommelwirbel vor dem Auflösen, Konfetti ab 80 % richtig und ein Podest für die Besten.','Dark stage, drum roll before the reveal, confetti from 80 % correct and a podium for the best.']},
 {id:'n261217q1',d:'2026-12-17',r:['doz','admin'],go:'',ic:'stat',t:['Beamer-Quiz: gross und mit Presenter','Beamer quiz: big and presenter-ready'],x:['Schrift füllt den Beamer, QR-Code zum Mitmachen, Leertaste oder Presenter für «Weiter» und F für Vollbild.','Text fills the projector, QR code to join, space bar or presenter for «Next» and F for full screen.']},
@@ -13930,7 +13951,7 @@ window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div')
  function row(icon,t,s,b,g,hot){return `<button type="button" class="st2i${hot?' top':''}" ${go(g)}><span class="st2ic">${ic(icon)}</span><span class="st2tx"><b>${esc(t)}</b><small>${esc(s)}</small></span><span class="st2b">${esc(b)}</span></button>`}
  function msVo(m){const x=String((m&&m.snap&&m.snap.big)||'').match(/([\d.,]+)\s*ml\/kg\/min/);return x?parseFloat(x[1].replace(',','.')):null}
  function msTrend(m){try{const v=msVo(m);if(v==null)return '';const P=msAll().filter(x=>x&&x!==m&&x.p===m.p&&x.snap&&x.snap.title===m.snap.title&&(x.d||'')<(m.d||'')).sort((a,b)=>(b.d||'').localeCompare(a.d||''))[0];const w=msVo(P);if(w==null||w===v)return '';const up=v>w,d=Math.round(Math.abs(v-w)*10)/10;return `<em class="uetr ${up?'up':'dn'}" title="${up?'Besser als beim letzten Test':'Schlechter als beim letzten Test'}: ${String(w).replace('.',',')}">${up?'▲':'▼'} ${String(d).replace('.',',')}</em>`}catch(e){return ''}}
- function msRows(){let L=[];try{L=msAll().filter(m=>m&&m.d&&m.snap).sort((a,b)=>(b.d||'').localeCompare(a.d||'')||(b.c||0)-(a.c||0)).slice(0,2)}catch(e){}
+ function msRows(){let L=[];try{L=msAll().filter(m=>m&&m.d&&m.snap).sort((a,b)=>(b.d||'').localeCompare(a.d||'')||(b.c||0)-(a.c||0)).slice(0,4)}catch(e){}
   if(!L.length)return `<p class="ueempty">Noch keine Messung. Mit «Test starten» legst du los.</p>`;
   return `<div class="uel">${L.map(m=>`<button type="button" class="uer" data-st2go="prof:${esc(m.p||'')}"><span class="ueav">${ic('test')}</span><span class="uert"><b>${esc(m.p||'–')}</b><small>${esc(String(m.snap.title||'').replace(/\s*\(.*?\)/,''))} · ${esc(String(m.d).replace(/^\d\d(\d\d)-(\d\d)-(\d\d).*/,'$3.$2.$1'))}</small></span><span class="uerv uervm">${String(m.snap.big||'').split(' · ').map((v,i)=>i?`<small>${esc(v)}${msTrend(m)}</small>`:`<b>${esc(v)}</b>`).join('')}</span></button>`).join('')}</div>`}
  function kv(L){return `<div class="uel">${L.map(x=>`<button type="button" class="uer" ${go(x[3])}><span class="ueav ueavn">${esc(String(x[0]))}</span><span class="uert"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span><span class="uerv">›</span></button>`).join('')}</div>`}
@@ -14078,32 +14099,54 @@ window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div')
      const vis=ids.filter(x=>!o.hc.includes(x)),n=vis.length,wi=n>1?vis.findIndex(x=>o.w.includes(x)):-1;if(o.hc.length||o.w.length){g.classList.remove('pk3w0','pk3w1','pk3w2','pk2w0','pk2w1');g.classList.toggle('ue2',n===2&&wi<0);g.classList.toggle('pk1',n===1);if(wi>=0)g.classList.add('pk'+n+'w'+wi)}}}
    if(g&&pc()){const cc=g.querySelector('.lycol[data-pkc="cal"]');if(cc&&!cc.querySelector('.mkc'))mkPut()}
    if(g&&pc())todoFill();
+   if(!pc()&&$('swbox'))animOnce();
+   if(g&&pc()){requestAnimationFrame(msFit);animOnce();const ct=st.querySelector('.uecta');if(ct&&!ct.title)ct.title='Test starten (T)'}
    requestAnimationFrame(longNames);
   }catch(e){console.warn('pk',e)}finally{busy=false}}
 
  
- let mkOff=0;
- function mkHTML(){const L=document.documentElement.lang||'de',loc=L.slice(0,2)==='fr'?'fr-CH':L.slice(0,2)==='en'?'en-GB':'de-CH';
-  let E=[];try{E=window.ueCalNext?window.ueCalNext(300):[]}catch(e){}
-  const now=new Date(),base=new Date(now.getFullYear(),now.getMonth()+mkOff,1),y=base.getFullYear(),m=base.getMonth(),off=(base.getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+ let mkOff=0,mkOffW=0;
+ function mkLoc(){const L=document.documentElement.lang||'de';return L.slice(0,2)==='fr'?'fr-CH':L.slice(0,2)==='en'?'en-GB':'de-CH'}
+ function mkParts(off,nN){const loc=mkLoc();let E=[];try{E=window.ueCalNext?window.ueCalNext(300):[]}catch(e){}
+  const now=new Date(),base=new Date(now.getFullYear(),now.getMonth()+off,1),y=base.getFullYear(),m=base.getMonth(),fd=(base.getDay()+6)%7,days=new Date(y,m+1,0).getDate();
   const iso=d=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),td=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
   const cnt={};E.forEach(e=>{if(e&&e.d)cnt[String(e.d).slice(0,10)]=(cnt[String(e.d).slice(0,10)]||0)+1});
   const wd=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(loc,{weekday:'short'}).replace('.','').slice(0,2));
-  let c='';for(let i=0;i<off;i++)c+='<i></i>';
+  let c='';for(let i=0;i<fd;i++)c+='<i></i>';
   for(let d=1;d<=days;d++){const k=iso(d),n=cnt[k]||0;c+=`<button type="button" class="mkd${k===td?' mkt':''}${n?' mke':''}" data-mkday="${k}" aria-label="${esc(new Date(y,m,d).toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'}))}${n?' · '+n:''}">${d}</button>`}
-  const nx=E.slice(0,2).map(e=>{const d=new Date(String(e.d).slice(0,10)+'T12:00');return `<button type="button" class="mkn" data-mkday="${esc(String(e.d).slice(0,10))}"><b>${esc(e.t||'')}</b><small>${esc(d.toLocaleDateString(loc,{weekday:'short',day:'numeric',month:'short'}))}</small></button>`}).join('');
+  const nx=E.slice(0,nN).map(e=>{const d=new Date(String(e.d).slice(0,10)+'T12:00');return `<button type="button" class="mkn" data-mkday="${esc(String(e.d).slice(0,10))}"><b>${esc(e.t||'')}</b><small>${esc(d.toLocaleDateString(loc,{weekday:'short',day:'numeric',month:'short'}))}</small></button>`}).join('');
   const mn=base.toLocaleDateString(loc,{month:'long',year:'numeric'});
-  return `<section class="lyc uec mkc"><header><span class="mkhd"><button type="button" class="mkar" data-mkmv="-1" aria-label="Voriger Monat">‹</button><b>${esc(mn.charAt(0).toUpperCase()+mn.slice(1))}</b><button type="button" class="mkar" data-mkmv="1" aria-label="Nächster Monat">›</button></span><button type="button" class="lyall" data-st2go="fn:ueCal">Kalender ›</button></header><div class="mkg">${wd.map(x=>`<span>${esc(x)}</span>`).join('')}${c}</div><div class="mkl">${nx||'<p class="ueempty">Keine weiteren Termine.</p>'}</div></section>`}
+  return {hd:`<span class="mkhd"><button type="button" class="mkar" data-mkmv="-1" aria-label="Voriger Monat">‹</button><b>${esc(mn.charAt(0).toUpperCase()+mn.slice(1))}</b><button type="button" class="mkar" data-mkmv="1" aria-label="Nächster Monat">›</button></span>`,
+   grid:`<div class="mkg">${wd.map(x=>`<span>${esc(x)}</span>`).join('')}${c}</div>`,list:`<div class="mkl">${nx||'<p class="ueempty">Keine weiteren Termine.</p>'}</div>`}}
+ function mkHTML(){const P=mkParts(mkOff,2);return `<section class="lyc uec mkc"><header>${P.hd}<button type="button" class="lyall" data-st2go="fn:ueCal">Kalender ›</button></header>${P.grid}${P.list}</section>`}
+ function mkW(){const P=mkParts(mkOffW,1);return `<div class="mkbox mkw">${P.hd}${P.grid}${P.list}</div>`}
+ window.oxPkMk=mkW;
  function mkPut(){if(!pc())return;const c=document.querySelector('#st2 .uegrid>.lycol[data-pkc="cal"]');if(!c)return;c.innerHTML=mkHTML();const h=c.querySelector('header');if(h)h.title=TIP}
- document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#st2 [data-mkmv],#st2 [data-mkday]');if(!t)return;e.preventDefault();e.stopPropagation();
-  if(t.dataset.mkmv){mkOff=Math.max(-12,Math.min(24,mkOff+ +t.dataset.mkmv));mkPut();const b=document.querySelector(`#st2 [data-mkmv="${t.dataset.mkmv}"]`);if(b)b.focus({preventScroll:true});return}
-  try{window.ueCal&&window.ueCal(t.dataset.mkday)}catch(x){}},true);
-
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-mkmv],[data-mkday]');if(!t||!t.closest('#st2,#swbox'))return;
+  if(t.closest('.sw-ed'))return;e.preventDefault();e.stopPropagation();
+  const w=t.closest('.mkw');
+  if(t.dataset.mkmv){const d=+t.dataset.mkmv;if(w){mkOffW=Math.max(-12,Math.min(24,mkOffW+d));const n=document.createElement('div');n.innerHTML=mkW();w.replaceWith(n.firstElementChild)}else{mkOff=Math.max(-12,Math.min(24,mkOff+d));mkPut()}
+   const b=document.querySelector(`${w?'#swbox .mkw':'#st2 .mkc'} [data-mkmv="${t.dataset.mkmv}"]`);if(b)b.focus({preventScroll:true});return}
+  
+  const empty=t.classList.contains('mkd')&&!t.classList.contains('mke');
+  try{window.ueCal&&window.ueCal(t.dataset.mkday)}catch(x){}
+  if(empty)setTimeout(()=>{const n=document.querySelector('#uecal [data-ucnew]');if(n)n.click()},90)},true);
  
  function todoFill(){if(!pc())return;const c=document.querySelector('#st2 .uegrid>.lycol[data-pkc="todo"] section');if(!c||c.querySelector('.pkqf'))return;const n=c.querySelectorAll('.uer,.st2i').length;if(n>=3)return;
   const d=document.createElement('div');d.innerHTML=genQk();const R=[...d.querySelectorAll('.uer')].slice(0,Math.max(0,4-n));if(!R.length)return;
   const w=document.createElement('div');w.className='pkqf';w.innerHTML=`<p class="pkqh">Schnell starten</p><div class="uel">${R.map(r=>r.outerHTML).join('')}</div>`;c.appendChild(w)}
  function longNames(){document.querySelectorAll('#st2 .uert b,#st2 .mkn b,#st2 .uegrid .st2tx b').forEach(b=>{if(b.dataset.pkt)return;b.dataset.pkt=1;if(b.scrollWidth>b.clientWidth+1&&!b.title)b.title=b.textContent.trim()})}
+
+ 
+ function msFit(){if(!pc())return;const c=document.querySelector('#st2 .uegrid>.lycol[data-pkc="ms"] section');if(!c)return;const R=[...c.querySelectorAll('.uel>.uer')];if(R.length<3)return;
+  R.forEach((r,i)=>r.classList.toggle('pkmx',i>=2));const H=c.getBoundingClientRect().height,top=c.getBoundingClientRect().top,pb=parseFloat(getComputedStyle(c).paddingBottom)||0;
+  for(let i=2;i<R.length;i++){R[i].classList.remove('pkmx');if(R[i].getBoundingClientRect().bottom-top+pb>H+1){R[i].classList.add('pkmx');break}}}
+ 
+ let anim=0;function animOnce(){if(anim)return;anim=1;H.classList.add('pkanim');setTimeout(()=>H.classList.remove('pkanim'),1600)}
+ 
+ document.addEventListener('keydown',e=>{if(!pc()||e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;const a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;
+  const st=$('st2');if(!st||!st.offsetParent||document.querySelector('[role=dialog]:not([hidden])[aria-modal=true],#pkm'))return;const k=e.key.toLowerCase();
+  if(k==='t'){const b=st.querySelector('.uecta');if(b){e.preventDefault();b.click()}}else if(k==='k'){if(window.ueCal){e.preventDefault();window.ueCal()}}else if(k==='/'){const s=document.querySelector('#oxtop [data-srch]');if(s){e.preventDefault();s.click()}}});
  function rerender(flash){closeMenu();if(typeof window.ueRender==='function')window.ueRender();apply();
   if(flash)requestAnimationFrame(()=>flash.forEach(sel=>{const e=document.querySelector(sel);if(e){e.classList.remove('pkfl');void e.offsetWidth;e.classList.add('pkfl')}}))}
  const sel=(kind,i)=>kind==='k'?`#st2 .ueband .st2ks>:nth-child(${i+1})`:`#st2 .uegrid>.lycol:nth-child(${i+1})`;
@@ -14544,6 +14587,7 @@ window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div')
   nx:['Planung','Nächster Termin','cal','fn:ueCal','sw',()=>{const E=calL(1)[0];return E?[+E.d.slice(8,10)+'. '+(window.ueMon?ueMon(E.d):''),E.t]:['–','Keine Termine']},()=>rows(calL(3).map(e=>({a:e.t,b:(window.ueWhen?ueWhen(e):e.d),go:'fn:ueCal'})),'Keine Termine in den nächsten Tagen. Tippen zum Eintragen.')],
   td:['Planung','Heute zu tun','todo','fn:ueCal','sw',()=>{const L=todoL();return[L.length,L.length===1?'Aufgabe heute':'Aufgaben heute']},()=>rows(todoL().slice(0,3).map(x=>({a:x.t,b:x.s,go:x.go})),'Alles erledigt.')],
   kl:['Planung','Kalender','cal','fn:ueCal','s',()=>['','Termine und Retests']],
+  kal:['Planung','Kalender','cal','fn:ueCal','w',null,()=>window.oxPkMk?window.oxPkMk():''],
   wi:['Wissen','Wissen für heute','bulb','','w',null,()=>'<span class="sw-dyk"></span>'],
   lv:['Wissen','Lernvideos','play','fn:sciOpen','s',()=>['','kurz erklärt']],
   ch:['Team','Nachrichten','chat','fn:chOpen','s',()=>['','Chat öffnen']],
@@ -14566,9 +14610,9 @@ window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div')
   uk:['Unterricht','Lernkarten','card','fn:cardsHome','s',()=>['','eigene und alle']]};
  window.sawPP=function(){let P=null;try{P=window.lkPlanInfo&&window.lkPlanInfo()}catch(e){}if(P&&window.lkPlanOpen)window.lkPlanOpen();else if(window.ueCal)window.ueCal()};
  const CATS={coach:['Kunden','Planung','Tests','Wissen','Team'],admin:['Kunden','Planung','Tests','Wissen','Team'],stud:['Lernen','Aufträge','Rang','Planung'],doz:['Klasse','Kontrolle','Unterricht','Planung']};
- const ROLE_T={coach:['rt','kd','lm','ms','ts','nx','td','kl','wi','lv','ch','tm'],stud:['lk','wh','pp','la','lw','au','tu','pw','rl','nx','td','kl'],doz:['ab','cl','a7','ko','ag','ul','uk','nx','td','kl']};
+ const ROLE_T={coach:['rt','kd','lm','ms','ts','nx','kal','td','kl','wi','lv','ch','tm'],stud:['lk','wh','pp','la','lw','au','tu','pw','rl','nx','kal','td','kl'],doz:['ab','cl','a7','ko','ag','ul','uk','nx','kal','td','kl']};
  ROLE_T.admin=ROLE_T.coach;
- const DEF={coach:[['lm','w'],['nx','w'],['wi','w']],stud:[['td','w'],['nx','w'],['lw','w']],doz:[['ko','w'],['nx','w'],['wi','w']]};
+ const DEF={coach:[['lm','w'],['nx','w'],['kal','w']],stud:[['td','w'],['nx','w'],['kal','w']],doz:[['ko','w'],['nx','w'],['kal','w']]};
  const DEF0={coach:'rt,ms,lm,nx,ch,kd,wi',stud:'au,lk,td,nx,pw,wh,lw',doz:'ab,cl,ko,nx,ag,a7,wi'};/*Chat 6 17.12.: alte Standard-Liste unverändert → neue kurze*/
  DEF.admin=DEF.coach;
  const MAX=8;
@@ -14576,6 +14620,7 @@ window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div')
  const KEY=()=>'oxivo-saw-'+role()+'-'+own();
  const okT=id=>(ROLE_T[role()]||ROLE_T.coach).includes(id)||(role()==='doz'&&id==='wi');
  function load(){let L=null;try{L=JSON.parse(localStorage.getItem(KEY())||'null')}catch(e){}
+  try{if(Array.isArray(L)&&!localStorage.getItem(KEY()+'-kal')){L=L.map(x=>Array.isArray(x)&&(x[0]==='wi'||x[0]==='lw')?['kal','w']:x);localStorage.setItem(KEY(),JSON.stringify(L));localStorage.setItem(KEY()+'-kal','1')}}catch(e){}
   if(Array.isArray(L)){const r0=role()==='admin'?'coach':role();if(L.map(x=>x&&x[0]).join(',')===DEF0[r0])L=null}
   if(!Array.isArray(L))L=(DEF[role()]||DEF.coach).map(x=>x.slice());
   L=L.filter(x=>Array.isArray(x)&&T[x[0]]&&okT(x[0])).map(x=>[x[0],T[x[0]][4].includes(x[1])?x[1]:T[x[0]][4][0]]).slice(0,MAX);
