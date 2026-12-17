@@ -12755,7 +12755,7 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
  const $=i=>document.getElementById(i),esc=window.esc||(t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]));
  const RK='oxivo-rem-v1';
  const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
- function get(){try{const o=JSON.parse(localStorage.getItem(RK)||'{}');o.it=o.it||{};o.auto=o.auto||{};o.asked=o.asked||{};return o}catch(e){return{it:{},auto:{},asked:{}}}}
+ function get(){try{const o=JSON.parse(localStorage.getItem(RK)||'{}');o.it=o.it||{};o.auto=o.auto||{};o.asked=o.asked||{};o.cand=o.cand||{};return o}catch(e){return{it:{},auto:{},asked:{},cand:{}}}}
  function put(o){try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}}
  const lang=()=>{const l=document.documentElement.lang||'de';return /^en/.test(l)?'en':/^fr/.test(l)?'fr':'de'};
  const loc=()=>({de:'de-CH',en:'en-GB',fr:'fr-CH'})[lang()];
@@ -12828,7 +12828,7 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
   <div class="remact">${SH.edit?`<button type="button" data-remdel>Löschen</button>`:`<button type="button" data-remno>Nicht nötig</button>`}<button type="button" class="main" data-remok>${x.on?(SH.edit?'Speichern':'Erinnern'):'Fertig'}</button></div></div>`}
  function remSheetNote(){if(SH)render()}
  function close(){const o=$('remsh');if(o){o.classList.remove('on');setTimeout(()=>o.remove(),280)}SH=null;setTimeout(next,600)}
- function save(x,alw){const R=get();R.it[x.id]=x;R.asked[x.id]=1;if(alw)R.auto[x.kind]=x.ch.filter(c=>c!=='own');put(R);sched(x).catch(()=>{});
+ function save(x,alw){const R=get();R.it[x.id]=x;R.asked[x.id]=1;delete R.cand[x.id];if(alw)R.auto[x.kind]=x.ch.filter(c=>c!=='own');put(R);sched(x).catch(()=>{});
   const T=times(x);if(x.on&&T.length)try{oxToast(T.map(d=>fmt(d)).join(' · '),canDeliver()?'Erinnerung gesetzt':'Erinnerung gespeichert')}catch(e){}
   try{if(typeof st2Render==='function'&&$('st2'))st2Render()}catch(e){}}
  document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
@@ -12836,12 +12836,14 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
   const it=t.closest('[data-remedit]');if(it&&!t.closest('[data-remlt]')&&!t.closest('[data-remlx]')){const R=get(),x=R.it[it.dataset.remedit];if(x){show(x,true)}return}
   const lt=t.closest('[data-remlx]');if(lt){const R=get(),x=R.it[lt.dataset.remlx];if(x){unsched(x);delete R.it[x.id];put(R);listRender()}return}
   if(t.closest('[data-remlistx]')){const o=$('remlist');if(o)o.remove();return}
+  const cs=t.closest('[data-remcand]');if(cs){const x=get().cand[cs.dataset.remcand];if(x){x.ch=x.ch&&x.ch.length?x.ch:DEF[x.kind].slice();x.on=true;show(x)}return}
+  const cx=t.closest('[data-remcx]');if(cx){const R=get();delete R.cand[cx.dataset.remcx];R.asked[cx.dataset.remcx]=1;put(R);listRender();return}
   if(t.closest('[data-remautox]')){const R=get();delete R.auto[t.closest('[data-remautox]').dataset.remautox];put(R);listRender();return}
   if(!SH||!t.closest('#remsh'))return;const x=SH.x;
   if(t.closest('[data-remx]')){if(!SH.edit){const R=get();R.asked[x.id]=1;put(R)}close();return}
   if(t.closest('[data-remon]')){try{window.pushOn()}catch(e){}return}
   const c=t.closest('[data-remc]');if(c){const k=c.dataset.remc;let a=x.ch||[];a=a.includes(k)?a.filter(y=>y!==k):[...a,k];if(!a.length)a=[k];x.ch=a;if(k==='own'&&a.includes('own')&&!x.own){const v=ownVal(x);x.own=v[0]+'T'+v[1]}render();return}
-  if(t.closest('[data-remno]')){const R=get();R.asked[x.id]=1;put(R);close();return}
+  if(t.closest('[data-remno]')){const R=get();R.asked[x.id]=1;delete R.cand[x.id];put(R);close();listRender();return}
   if(t.closest('[data-remdel]')){const R=get();unsched(x);delete R.it[x.id];put(R);close();listRender();try{st2Render()}catch(e){}return}
   if(t.closest('[data-remok]')){save(x,SH.alw);close();listRender();return}});
  document.addEventListener('change',e=>{const t=e.target;if(!SH||!t.closest||!t.closest('#remsh'))return;const x=SH.x;
@@ -12851,7 +12853,8 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
  
  function offer(x){const R=get();if(R.it[x.id]||R.asked[x.id])return;if(new Date(x.due)<=new Date())return;
   const a=(R.auto[x.kind]||[]).filter(c=>CH[x.kind].some(y=>y[0]===c));if(a.length){x.ch=a.slice();x.on=true;if(times(x).length){R.it[x.id]=x;R.asked[x.id]=1;put(R);sched(x).catch(()=>{})}return}
-  x.ch=DEF[x.kind].slice();x.on=true;if(times(x).length){R.it[x.id]=x;R.asked[x.id]=1;put(R);sched(x,1).catch(()=>{})}}
+  x.ch=DEF[x.kind].slice();x.on=true;R.cand[x.id]=x;const K=Object.keys(R.cand);if(K.length>40)K.slice(0,K.length-40).forEach(k=>delete R.cand[k]);put(R);cnt()}
+ const cands=()=>{const R=get(),now=new Date();return Object.values(R.cand).filter(x=>x&&!R.it[x.id]&&new Date(x.due)>now).sort((a,b)=>a.due.localeCompare(b.due))}
  const hid=s=>{let h=2166136261;for(let k=0;k<s.length;k++){h^=s.charCodeAt(k);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
  
  function fromStart(){try{if(typeof st2Role!=='function'||typeof ST2==='undefined'||!ST2.d)return;const r=st2Role();
@@ -12880,13 +12883,14 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
   el.querySelectorAll('.st2i').forEach(b=>{if(b.querySelector('.remtag'))return;const tt=(b.querySelector('.st2tx b')||{}).textContent||'';const x=A.find(y=>y.t===tt);if(!x)return;const T=times(x);if(!T.length)return;const s=b.querySelector('.st2tx');if(s)s.insertAdjacentHTML('beforeend','<span class="remtag">'+BELL+esc(T.map(d=>fmt(d)).join(' · '))+'</span>')})}
  
  function menuRow(){const p=$('mdpush');if(!p||$('remmenu'))return;p.insertAdjacentHTML('afterend','<button type="button" class="remmenu" id="remmenu" data-remopen><span class="remb">'+BELL+'</span><span><b>Meine Erinnerungen</b><small id="remcnt"></small></span><i aria-hidden="true">›</i></button>');cnt()}
- function cnt(){const c=$('remcnt');if(!c)return;const n=Object.values(get().it).filter(x=>x.on&&times(x).length).length;c.textContent=n?(n===1?'1 aktiv':n+' aktiv'):'Aufträge, Abgaben, Retests'}
+ function cnt(){const c=$('remcnt');if(!c)return;const n=Object.values(get().it).filter(x=>x.on&&times(x).length).length,v=cands().length;c.textContent=n?(n===1?'1 aktiv':n+' aktiv'):v?(v===1?'1 Vorschlag':v+' Vorschläge'):'Aufträge, Abgaben, Retests'}
  (function mm(n){if(n>120)return;setTimeout(()=>{if(!$('mdpush'))return mm(n+1);menuRow();new MutationObserver(()=>{menuRow();cnt()}).observe($('mdpush').parentNode,{childList:true})},500)})(0);
  function openList(){let o=$('remlist');if(!o){o=document.createElement('div');o.id='remlist';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}listRender()}
  function listRender(){cnt();const o=$('remlist');if(!o)return;const R=get(),L=Object.values(R.it).sort((a,b)=>a.due.localeCompare(b.due));
   const auto=Object.entries(R.auto).filter(([k,v])=>v&&v.length);
   o.innerHTML=`<div class="rembox remlistbox"><div class="remh"><span class="remb">${BELL}</span><span><b>Meine Erinnerungen</b><small>Tippe auf einen Eintrag, um Zeit oder Vorlauf zu ändern.</small></span><button type="button" class="remclose" data-remlistx aria-label="Schliessen">×</button></div>
-  ${L.length?L.map(x=>{const T=times(x),d=new Date(x.due);return `<div class="remli" data-remedit="${x.id}" role="button" tabindex="0"><span><b>${esc(x.kind==='rt'?'Retest '+x.s:x.t)}</b><small>${esc(x.kind==='asg'?'Auftrag · Abgabe '+fmt(d):x.kind==='end'?(x.s?x.s+' · ':'')+'Abgabe endet '+fmt(d):x.kind==='bt'?'Battle-Auftrag · bis '+fmt(d):x.t+' · '+fmtDay(d))}</small><small class="remwhen">${x.on&&T.length?BELL+esc(T.map(y=>fmt(y)).join(' · ')):esc('Aus')}</small></span><button type="button" class="remlx" data-remlx="${x.id}" aria-label="Löschen">×</button></div>`}).join(''):'<p class="remnone">Noch keine Erinnerungen. Sobald ein Auftrag mit Abgabedatum kommt oder du einen Test speicherst, fragt Oxivo dich.</p>'}
+  ${L.length?L.map(x=>{const T=times(x),d=new Date(x.due);return `<div class="remli" data-remedit="${x.id}" role="button" tabindex="0"><span><b>${esc(x.kind==='rt'?'Retest '+x.s:x.t)}</b><small>${esc(x.kind==='asg'?'Auftrag · Abgabe '+fmt(d):x.kind==='end'?(x.s?x.s+' · ':'')+'Abgabe endet '+fmt(d):x.kind==='bt'?'Battle-Auftrag · bis '+fmt(d):x.t+' · '+fmtDay(d))}</small><small class="remwhen">${x.on&&T.length?BELL+esc(T.map(y=>fmt(y)).join(' · ')):esc('Aus')}</small></span><button type="button" class="remlx" data-remlx="${x.id}" aria-label="Löschen">×</button></div>`}).join(''):'<p class="remnone">Noch keine Erinnerungen. Vorschläge zu Aufträgen und Retests findest du hier, sobald es welche gibt.</p>'}
+  ${(()=>{const V=cands();return V.length?`<p class="remlbl">Vorschläge</p>${V.map(x=>{const d=new Date(x.due);return `<div class="remli"><span><b>${esc(x.kind==='rt'?'Retest '+(x.s||''):x.t)}</b><small>${esc(x.kind==='asg'?'Auftrag · Abgabe '+fmt(d):x.kind==='end'?(x.s?x.s+' · ':'')+'Abgabe endet '+fmt(d):x.kind==='bt'?'Battle-Auftrag · bis '+fmt(d):(x.t||'')+' · '+fmtDay(d))}</small></span><button type="button" class="linkb" data-remcand="${x.id}">Erinnern</button><button type="button" class="remlx" data-remcx="${x.id}" aria-label="Nicht nötig">×</button></div>`}).join('')}`:''})()}
   ${auto.length?`<p class="remlbl">Automatisch</p>${auto.map(([k,v])=>`<div class="remli"><span><b>${k==='asg'?'Aufträge':k==='end'?'Meine Aufträge (Ablauf)':k==='bt'?'Battle-Aufträge':'Retests'}</b><small>${esc(v.map(c=>(CH[k].find(y=>y[0]===c)||[0,c])[1]).join(' + '))}</small></span><button type="button" class="linkb" data-remautox="${k}">Wieder fragen</button></div>`).join('')}`:''}
   <p class="remhint">Ruhezeit 21:00–07:00: Erinnerungen mit Vorlauf kommen davor oder danach. Erledigte Aufträge und Retests: Die Erinnerung fällt automatisch weg.</p>
   ${canDeliver()?'':(native()?'<p class="remnote">Mitteilungen sind für Oxivo ausgeschaltet. Erlaube sie in den iPhone-Einstellungen.</p>':'<p class="remnote">Mitteilungen sind auf diesem Gerät noch aus. <button type="button" class="linkb" data-remon2>Einschalten</button></p>')}</div>`;
