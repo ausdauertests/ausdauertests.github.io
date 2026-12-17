@@ -2373,7 +2373,8 @@ input[type=date]{display:block;width:100%;max-width:100%;min-width:0;-webkit-app
 @media(max-width:760px){.exlv>span{width:100%}.seg{flex-basis:100%}}
 .brset{margin-top:14px}.brup{display:inline-block;margin:0}.btnl{display:inline-flex;align-items:center;font:700 15px DM Sans,Arial,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--t);cursor:pointer}.brprev{max-height:44px;max-width:140px;object-fit:contain;border:1px solid var(--line);border-radius:6px;padding:2px;background:#fff}
 .ic-bt{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z'/%3E%3C/svg%3E")}
-.btc.on{background:var(--t);color:var(--on-t)}.lvhr{text-align:center;min-width:120px;border:0;background:none;padding:4px;cursor:pointer;color:var(--ink)}.lvhr small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);font-weight:700}.lvhr b{font-size:clamp(34px,6vw,52px);font-variant-numeric:tabular-nums;line-height:1}
+.btc.on{background:var(--t);color:var(--on-t)}#lv .lvhr{display:flex;align-items:center;gap:14px;width:100%;min-width:0;text-align:left;padding:12px 16px;margin-top:12px;border-radius:18px;background:rgba(255,255,255,.07);transition:background .2s}#lv .lvhr:active{background:rgba(255,255,255,.14)}#lv .lvhr[hidden]{display:none}#lv .lvhr .hrh{flex:none;width:30px;height:30px;color:#ff4d5e;animation:hrbeat var(--hrb,1s) ease-out infinite}#lv .lvhr .hrh svg{width:100%;height:100%;fill:currentColor}@keyframes hrbeat{0%,40%,100%{transform:scale(1)}12%{transform:scale(1.2)}}#lv .lvhr .hrv{display:flex;align-items:baseline;gap:5px}#lv .lvclock .lvhr .hrv b{margin:0;line-height:1;font-variant-numeric:tabular-nums;transition:opacity .3s}#lv .lvhr .hrv i{font-style:normal;font-size:15px;font-weight:600;opacity:.6}#lv .lvhr .hrm{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}#lv .lvhr .hrcs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}#lv .lvhr .hrc{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;white-space:nowrap}#lv .lvhr .hrc[hidden]{display:none}#lv .lvhr .hrc.ok{background:#1f8a47}#lv .lvhr .hrc.lo{background:#c47a00}#lv .lvhr .hrc.hi{background:#c8323c}#lv .lvclock .lvhr small{font-size:12px;letter-spacing:.06em;text-transform:none;font-weight:600}#lv .lvhr.stale .hrv b{opacity:.35}#lv .lvhr.stale .hrh{animation:none;opacity:.35}@media(prefers-reduced-motion:reduce){#lv .lvhr .hrh{animation:none}}@media(max-width:380px){#lv .lvhr{gap:10px;padding:10px 12px}#lv .lvhr .hrh{width:24px;height:24px}}
+.lvhr{text-align:center;min-width:120px;border:0;background:none;padding:4px;cursor:pointer;color:var(--ink)}.lvhr small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);font-weight:700}.lvhr b{font-size:clamp(34px,6vw,52px);font-variant-numeric:tabular-nums;line-height:1}
 input.btf{background:var(--ink)!important;color:var(--bg)!important;transition:background .6s}
 .lvov{position:fixed;inset:0;z-index:9000;background:rgb(0 0 0/.55);overflow:auto;padding:max(12px,env(safe-area-inset-top)) 12px 24px}
 .msg h4{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.profb{min-height:36px;padding:4px 12px;font-size:14px}
@@ -4558,6 +4559,114 @@ html[data-theme=dark] #v-wahl .we-n{background:#f4f4f2;color:#16171a}html[data-t
 @media (min-width:1100px){html body #v-wahl .wwrap .we-g{grid-template-columns:minmax(0,1fr)}html body #v-wahl .wwrap .we-t{flex-wrap:wrap}html body #v-wahl .wwrap .we-t>div{flex-basis:calc(100% - 40px)}html body #v-wahl .wwrap .we-go{margin-left:38px}}
 
 /*<KTSW*/
+/*LVKT>*/
+
+:root{--ktinv:#fff;--ktok:#1f8a47;--ktwarm:#c47a00}html[data-theme=dark]{--ktinv:#16171a;--ktok:#3ccf73;--ktwarm:#e8962b}
+html body #lv#lv .lvclock{background:var(--ktbg)!important;border:1px solid var(--ktbd)!important;box-shadow:var(--ktsh)!important;color:var(--ktink)!important}
+html[data-theme=dark] body #lv#lv .lvclock{color-scheme:dark}
+html body #lv#lv .lvclock small,html body #lv#lv .lvclock small#lv-stg{color:var(--ktsub)!important}
+html body #lv#lv .lvclock>div:first-child>b,html body #lv#lv .lvclock #lv-time{color:var(--ktink)!important}
+html body #lv#lv .lvclock #lv-next{color:var(--ktsub)!important}html body #lv#lv .lvclock #lv-next.now{color:#fff!important}
+html body #lv#lv .lvclock .lvprog i{background:color-mix(in srgb,var(--ktink) 12%,transparent)!important}
+html body #lv#lv .lvclock .lvprog i span{background:var(--ktok)!important}
+html body #lv#lv .lvclock.run{box-shadow:0 0 0 2px var(--ktok),var(--ktsh)!important;background:var(--ktbg)!important}html body #lv#lv .lvclock.run small#lv-stg{color:var(--ktok)!important}
+html body #lv#lv .lvclock.meas{box-shadow:0 0 0 2px var(--ktwarm),var(--ktsh)!important;background:var(--ktbg)!important}html body #lv#lv .lvclock.meas small#lv-stg{color:var(--ktwarm)!important}
+html body #lv#lv .lvclock .lvctl>button{background:var(--ktrow)!important;border:1px solid var(--ktrbd)!important;color:var(--ktink)!important;box-shadow:none!important}
+html body #lv#lv .lvclock .lvctl>button:hover{background:color-mix(in srgb,var(--ktink) 6%,var(--ktrow))!important}
+html body #lv#lv .lvclock .lvctl>button[aria-pressed=false]{color:var(--ktsub)!important}
+html body #lv#lv .lvclock .lvctl>button:not(.main) .ic{background:currentColor!important;opacity:1}
+html body #lv#lv .lvclock .lvctl>button.main{background:var(--ktink)!important;color:var(--ktinv)!important;border-color:var(--ktink)!important;box-shadow:0 6px 16px color-mix(in srgb,#16171a 18%,transparent)!important}
+html body #lv#lv .lvclock .lvctl>button.main .ic{background:var(--ktinv)!important}
+html body #lv#lv .lvclock.run .lvctl>button.main{background:var(--ktok)!important;border-color:var(--ktok)!important;color:#fff!important}html body #lv#lv .lvclock.run .lvctl>button.main .ic{background:#fff!important}
+html body #lv#lv .lvclock .lvctl>button.btc.on,html body #lv#lv .lvclock .lvctl>button.btc[aria-pressed=true]{border-color:var(--ktok)!important;color:var(--ktok)!important;background:color-mix(in srgb,var(--ktok) 8%,var(--ktrow))!important}html body #lv#lv .lvclock .lvctl>button.btc.on .ic{background:var(--ktok)!important}
+html body #lv#lv .lvhr{background:var(--ktrow)!important;border:1px solid var(--ktrbd)!important;color:var(--ktink)!important}
+html body #lv#lv .lvhr:active{background:color-mix(in srgb,var(--ktink) 6%,var(--ktrow))!important}
+html body #lv#lv .lvhr .hrh{width:44px!important;height:44px!important;padding:10px;box-sizing:border-box;border-radius:14px;background:var(--ktmet);box-shadow:var(--ktring);color:#e0313e!important}
+html body #lv#lv .lvclock .lvhr .hrv b{color:var(--ktink)!important}html body #lv#lv .lvhr .hrv i{color:var(--ktsub);opacity:1!important}
+html body #lv#lv .lvclock .lvhr small{color:var(--ktsub)!important}
+html body #lv#lv .lvhr .hrc{background:color-mix(in srgb,var(--ktink) 9%,transparent)!important;color:var(--ktink)!important}
+html body #lv#lv .lvhr .hrc.ok{background:var(--ktok)!important;color:#fff!important}html body #lv#lv .lvhr .hrc.lo{background:var(--ktwarm)!important;color:#fff!important}html body #lv#lv .lvhr .hrc.hi{background:#c8323c!important;color:#fff!important}
+html[data-theme=dark] body #lv#lv .lvhr .hrc:is(.ok,.lo){color:#16171a!important}
+html body #lv#lv [data-lvset]{background:var(--ktrow)!important;border:1px solid var(--ktrbd)!important;color:var(--ktink)!important;box-shadow:none!important}
+html body #lv#lv [data-lvset]:is(.on,[aria-pressed=true]){background:var(--ktink)!important;color:var(--ktinv)!important;border-color:var(--ktink)!important}
+html body #lv#lv .lvhr .hrm{flex:1 1 auto;min-width:0}html body #lv#lv .lvhr .hrcs{flex-wrap:nowrap}@media(max-width:380px){html body #lv#lv .lvhr .hrh{width:36px!important;height:36px!important;padding:8px}}
+
+html body #lv#lv .lvph.ltph{background:var(--ktbg)!important;border:1px solid var(--ktbd)!important;border-left:5px solid var(--ktok)!important;box-shadow:var(--ktsh)!important;color:var(--ktink)!important;border-radius:20px!important}
+html body #lv#lv .lvph.ltph.lvcd{border-left-color:#2a5ea8!important}
+html body #lv#lv .lvph .lvphb{background:var(--ktink)!important;color:var(--ktinv)!important}html body #lv#lv .lvph .lvphb .ic{background:var(--ktinv)!important}html body #lv#lv .lvph .lvphb.run{background:var(--ktok)!important;color:#fff!important}html body #lv#lv .lvph .lvphb.run .ic{background:#fff!important}
+html body #lv#lv .lv3a>details.lvmore,html body #lv#lv .lv3a>details.lvnotes{background:var(--ktrow)!important;border:1px solid var(--ktrbd)!important;border-radius:16px!important;color:var(--ktink)!important}
+html body #lv#lv .lv3a>details.lvmore>summary{color:var(--ktink)!important}
+html body #lv#lv .lv3a>.lvgrid input{border-radius:14px!important;border:1px solid var(--ktrbd)!important;background:var(--ktrow)!important;color:var(--ktink)!important;font-size:18px!important;font-weight:700;font-variant-numeric:tabular-nums}
+html body #lv#lv .lv3a>.lvgrid label{color:var(--ktsub)!important;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+html body #lv#lv .lv3a>.lvchs{background:var(--ktbg);border:1px solid var(--ktbd);border-radius:20px;padding:12px;box-shadow:var(--ktsh);gap:10px;margin:10px 0 0!important}
+html body #lv#lv .lv3a>.lvchs .lvchr{background:var(--ktrow);border:1px solid var(--ktrbd);border-radius:14px;padding:8px 10px}
+html body #lv#lv .lv3a>.lvchs .lvchr>small{color:var(--ktink)!important;font-size:13px}
+html body #lv#lv .lv3a .lvch{background:var(--ktmet)!important;border:0!important;box-shadow:var(--ktring)!important;color:#16171a!important;min-width:64px}
+html body #lv#lv .lv3a .lvch.on{background:var(--ktink)!important;color:var(--ktinv)!important;box-shadow:none!important}
+html body #lv#lv .lv3a>.lvchs+p.note{margin:8px 2px 4px!important;font-size:13.5px!important;line-height:1.45;color:var(--ktsub)!important}
+html body #lv#lv .lv3a>.lvtarget{background:var(--ktrow);border:1px solid var(--ktrbd);border-radius:14px;padding:10px 12px;color:var(--ktink)}
+html body #lv#lv .lv3b>.scr{background:var(--ktbg);border:1px solid var(--ktbd);border-radius:20px;box-shadow:var(--ktsh);padding:6px 8px 8px}
+html body #lv#lv .lv3b .lvtab thead th{color:var(--ktsub)!important;border:0!important;background:none!important}
+html body #lv#lv .lv3b .lvtab tbody tr{border:0!important}html body #lv#lv .lv3b .lvtab tbody :is(th,td){border:0!important;background:none!important;padding-top:3px!important;padding-bottom:3px!important}
+html body #lv#lv .lv3b .lvtab tbody th{color:var(--ktsub)!important}
+html body #lv#lv .lv3b .lvtab tbody th>*{color:inherit}
+html body #lv#lv .lv3b .lvtab tr.cur{outline:0!important}
+html body #lv#lv .lv3b .lvtab tr.cur th{color:var(--ktinv)!important;background:var(--ktink)!important;border-radius:12px 0 0 12px}
+html body #lv#lv .lv3b .lvtab tr.cur td:last-child{border-radius:0 12px 12px 0}
+html body #lv#lv .lv3b .lvtab tr.cur td{background:color-mix(in srgb,var(--ktink) 7%,transparent)!important}
+html body #lv#lv .lv3b .lvtab input{border-radius:12px!important;border:1px solid var(--ktrbd)!important;background:var(--ktrow)!important;color:var(--ktink)!important;font-weight:700;font-size:17px!important;text-align:center;font-variant-numeric:tabular-nums}
+html[data-theme=dark] body #lv#lv .lv3b .lvtab input{background:rgb(255 255 255/.06)!important}
+html body #lv#lv .lv3b .lvtab tr.cur input{border-color:var(--ktink)!important}
+html body #lv#lv .hrlink{color:var(--ktsub)!important}
+html body #lv#lv .lv3a>.lvgrid input::placeholder{font-weight:500;color:var(--ktsub);opacity:.7}
+html body #lv#lv .lv3b>.scr{margin-top:6px}
+
+@media(max-width:760px){
+html body #lv#lv .lv3a>details.lvmore>summary{padding:8px 0!important;font-size:14px}
+html body #lv#lv .lvph.ltph{padding:10px 12px!important;margin:0 0 10px!important}
+html body #lv#lv .lvph.ltph .ltflow{margin:0 0 6px!important;font-size:11.5px}
+html body #lv#lv .lvph.ltph .ltrow{gap:10px;align-items:center}
+html body #lv#lv .lvph.ltph .lvpht p{font-size:13px!important;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0!important}
+html body #lv#lv .lvph.ltph.open .lvpht p{-webkit-line-clamp:unset;display:block}
+html body #lv#lv .lvph.ltph .lvpht>small,html body #lv#lv .lvph.ltph .lvpht>b:first-child{font-size:11px}
+html body #lv#lv .lvph.ltph .ltclk b{font-size:24px!important}html body #lv#lv .lvph.ltph .ltclk .ltst{display:none}
+html body #lv#lv .lvph.ltph .lvphb{min-height:40px!important;margin-top:8px;font-size:14px!important}
+html body #lv#lv .lv3a>.lvgrid{margin:0!important;display:block!important}
+html body #lv#lv .lv3a>.lvgrid label{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px;margin:0!important;padding:0 2px!important;text-align:left!important;width:100%!important}
+html body #lv#lv .lv3a>.lvgrid input{width:120px!important;min-height:44px!important;margin:0!important;flex:none}
+html body #lv#lv .lv3a>.lvchs{padding:8px!important;gap:6px!important;margin-top:8px!important;border-radius:18px}
+html body #lv#lv .lv3a>.lvchs{grid-template-columns:minmax(0,1fr)!important;box-sizing:border-box;max-width:100%}html body #lv#lv .lv3a>.lvchs .lvchr{min-width:0;max-width:100%;box-sizing:border-box;flex-wrap:nowrap!important;padding:4px 4px 4px 10px!important;gap:6px!important}
+html body #lv#lv .lv3a>.lvchs .lvchr>small{min-width:0!important;flex:1 1 auto;font-size:12.5px!important}
+html body #lv#lv .lv3a>.lvchs .lvchr>span{flex-wrap:nowrap!important;gap:5px!important}
+html body #lv#lv .lv3a .lvch{min-height:34px!important;min-width:0!important;padding:4px 8px!important;font-size:13px!important;white-space:nowrap}
+html body #lv#lv .lv3a>.lvchs+p.note{font-size:12px!important;line-height:1.4;margin:6px 4px 2px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body #lv#lv .lv3a>.lvchs+p.note:active{-webkit-line-clamp:unset}
+html body #lv#lv .lvclock{padding:12px!important;gap:8px!important;align-items:center!important;margin:10px 0!important}
+html body #lv#lv .lvclock>div:first-child{order:0;flex:1 1 auto!important}
+html body #lv#lv .lvclock small#lv-stg{font-size:11px!important}
+html body #lv#lv .lvclock>div:first-child>b,html body #lv#lv .lvclock #lv-time{font-size:52px!important;margin-top:2px!important;letter-spacing:-1.5px!important}
+html body #lv#lv .lvclock #lv-next{font-size:12.5px!important;margin-top:4px!important;min-height:0}
+html body #lv#lv .lvclock .lvhr{order:1;flex:0 0 auto!important;width:auto!important;margin:0!important;padding:8px 10px!important;gap:8px!important;border-radius:16px!important;flex-wrap:wrap;max-width:58%}
+html body #lv#lv .lvhr .hrh{width:32px!important;height:32px!important;padding:7px!important;border-radius:11px!important}
+html body #lv#lv .lvclock .lvhr .hrv b{font-size:36px!important}html body #lv#lv .lvhr .hrv i{font-size:12px!important}
+html body #lv#lv .lvhr .hrm{flex:1 1 100%!important;margin:0!important;align-items:flex-start!important;gap:3px!important}
+html body #lv#lv .lvhr .hrcs{justify-content:flex-start!important;gap:4px!important}
+html body #lv#lv .lvhr .hrc{font-size:10.5px!important;padding:2px 7px!important}
+html body #lv#lv .lvclock .lvhr small{font-size:10.5px!important;letter-spacing:.02em!important}
+html body #lv#lv .lvclock .lvprog{order:2;margin:0!important}
+html body #lv#lv .lvclock .lvctl{order:3;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))!important;gap:6px!important}
+html body #lv#lv .lvclock .lvctl:not(:has([data-lvnext])){grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))!important}
+html body #lv#lv .lvclock .lvctl>button.main{grid-column:1/2!important;min-height:52px!important;font-size:16px!important;border-radius:14px!important;padding:6px 8px!important;gap:6px!important;min-width:0}
+html body #lv#lv .lvclock .lvctl>button:not(.main){grid-column:auto!important;min-height:52px!important;flex-direction:column!important;gap:2px!important;font-size:11px!important;padding:4px 2px!important;text-align:center!important;border-radius:12px!important}
+html body #lv#lv .lvclock .lvctl>button:not(.main) span{display:block;white-space:normal;line-height:1.1;max-width:100%;overflow-wrap:anywhere;hyphens:auto}
+html body #lv#lv .lv3b>.scr{padding:4px 6px 6px!important;margin-top:4px}
+html body #lv#lv .lv3b .lvtab thead th{padding:4px!important;font-size:12px}
+html body #lv#lv .lv3b .lvtab tbody :is(th,td){padding-top:2px!important;padding-bottom:2px!important}
+html body #lv#lv .lv3b .lvtab input{min-height:40px!important;height:40px!important;font-size:16px!important}
+html body #lv#lv .lv3b .lvtab tbody th{width:82px!important}
+html body #lv#lv .hrlink{margin:4px auto!important;padding:4px!important;font-size:13px}
+}
+/*<LVKT*/
 /*LB>*/html[data-role=stud] :is(#cards,#sci,#lkex) .lvbox{--bg:#17181c;--card:#1f2127;--ink:#f4f4f2;--sub:#a9acb2;--line:#34373f;--tl:#2a2d34;background:radial-gradient(120% 55% at 50% 0%,#33363d 0%,#1b1c21 55%,#141518 100%);background-attachment:local;color:var(--ink);border-color:#2c2f36;color-scheme:dark}
 html[data-role=stud] :is(#cards,#sci,#lkex){background:#141518}
 @media(min-width:761px){html[data-role=stud] :is(#cards,#sci,#lkex){background:rgb(0 0 0/.6)}}
@@ -9614,7 +9723,7 @@ function lvP3(){lvSetup();const id=LV.id,c=LVC[id],k=LV.k;let pre=lvPh(0);
  const grid=c.rows?`<div class="scr"><table class="lvtab"><thead><tr><th></th>${c.cols.map(([,h,u])=>`<th>${id==='laktat'&&h==='Charge'?LV.unit:h}${u&&u!==h&&!(id==='laktat'&&h==='Charge')?` <small>${u}</small>`:''}</th>`).join('')}</tr></thead><tbody>${LV.rows.map((r,i)=>`<tr id="lv-r${i}"><th>${c.lab(i)}<small id="lv-rt${i}"></small></th>${c.cols.map(([n])=>`<td><input data-lr="${i}" data-lc="${n}" type="number" inputmode="${n==='bo'?'none':'decimal'}" step="any" value="${lvE(r[n]||'')}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
  const ub=id==='ukk'&&LV.ort==='band';const walk=ub?`<div class="lvwalk"><button class="main lvlap" data-lvukk="1">2,00 km atteints – stop</button><div><b>Tapis de course</b><small>Pente 0–1 % · allure libre</small></div></div><p class="lvsay" id="lv-say">«Marchez 2 km aussi vite que possible – réglez vous-même la vitesse, ne courez pas, n’utilisez pas les poignées.» C’est parti !</p>`:id==='ukk'||id==='cooper'?`<div class="lvwalk"><button class="main lvlap" data-lvlap="1">Tour +1</button><div><b id="lv-laps">${LV.laps}</b><small>tours · <span id="lv-dist">${LV.laps*400}</span> m${id==='ukk'?' sur 2000 m':''}</small></div><button data-lvlap="-1">−1</button></div><p class="lvsay" id="lv-say">${id==='ukk'?'«Marchez 2 km aussi vite que possible à allure régulière – sans courir.» C’est parti !':'«Courez 12 minutes aussi loin que possible. Répartissez bien votre allure.» C’est parti !'}</p>`:id==='gehtest'?`<div class="lvwalk"><button class="main lvlap" data-lvlap="1">Tour +1</button><div><b id="lv-laps">${LV.laps}</b><small>tours · <span id="lv-dist">${LV.laps*60}</span> m</small></div><button data-lvlap="-1">−1</button></div><p class="lvsay" id="lv-say">«Marchez pendant 6 minutes aussi loin que possible en faisant des allers-retours – sans courir.» C’est parti !</p>`:'';
  return `<div class="lv3${grid?'':' ng'}"><div class="lv3a">${c.hint?`<details class="lvmore lvhintd"><summary>Déroulement</summary><p class="read lvhint">${c.hint}</p></details>`:''}${pre}
- <div class="lvclock"><div><small id="lv-stg">${id==='gehtest'||id==='cooper'?'Temps restant':id==='ukk'?'Temps de marche':'Prêt'}</small><b id="lv-time">${id==='gehtest'?'6:00':id==='cooper'?'12:00':'0:00'}</b><span id="lv-next"></span></div><div class="lvprog" id="lv-prog" aria-hidden="true"></div><div class="lvctl"><button class="main" data-lvrun><i class="ic ic-play"></i><span>Démarrer</span></button>${!LVW(id)?`<button data-lvnext><i class="ic ic-chev"></i><span>${id==='astrand'?'Minute suivante':'Palier suivant'}</span></button>`:''}<button data-lvsnd aria-pressed="${LV.snd}"><i class="ic ${LV.snd?'ic-bell':'ic-belloff'}"></i>Son</button><button data-btc class="btc"><i class="ic ic-bt"></i><span>Connecter le pouls</span></button></div><button class="lvhr" id="lv-hr" data-bthr hidden title="Reprendre la FC actuelle dans la ligne en cours"><small>FC en direct · toucher = reprendre</small><b>–</b></button></div><button class="hrlink" data-hrhelp>Pouls : que puis-je connecter ?</button><p class="lvkeys" aria-hidden="true">Touches : <b>Barre d’espace</b> Start/Pause${!LVW(id)?' · <b>N</b> palier suivant · <b>B</b> Borg':' · <b>R</b> Tour +1'} · <b>A</b> Arrêt · <b>Enter</b> champ suivant</p><p class="note" id="lv-btmsg" aria-live="polite"></p>
+ <div class="lvclock"><div><small id="lv-stg">${id==='gehtest'||id==='cooper'?'Temps restant':id==='ukk'?'Temps de marche':'Prêt'}</small><b id="lv-time">${id==='gehtest'?'6:00':id==='cooper'?'12:00':'0:00'}</b><span id="lv-next"></span></div><div class="lvprog" id="lv-prog" aria-hidden="true"></div><div class="lvctl"><button class="main" data-lvrun><i class="ic ic-play"></i><span>Démarrer</span></button>${!LVW(id)?`<button data-lvnext><i class="ic ic-chev"></i><span>${id==='astrand'?'Minute suivante':'Palier suivant'}</span></button>`:''}<button data-lvsnd aria-pressed="${LV.snd}"><i class="ic ${LV.snd?'ic-bell':'ic-belloff'}"></i>Son</button><button data-btc class="btc"><i class="ic ic-bt"></i><span>Connecter le pouls</span></button></div><button class="lvhr" id="lv-hr" data-bthr hidden title="Reprendre la FC actuelle dans la ligne en cours"><span class="hrh" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21 3.4 12.6A5.5 5.5 0 0 1 11 4.7l1 1 1-1a5.5 5.5 0 0 1 7.6 7.9z"/></svg></span><span class="hrv"><b>–</b><i>/min</i></span><span class="hrm"><span class="hrcs"><span class="hrc hrz" hidden></span><span class="hrc hrtr" hidden></span></span><small>FC en direct</small></span></button></div><button class="hrlink" data-hrhelp>Pouls : que puis-je connecter ?</button><p class="lvkeys" aria-hidden="true">Touches : <b>Barre d’espace</b> Start/Pause${!LVW(id)?' · <b>N</b> palier suivant · <b>B</b> Borg':' · <b>R</b> Tour +1'} · <b>A</b> Arrêt · <b>Enter</b> champ suivant</p><p class="note" id="lv-btmsg" aria-live="polite"></p>
  ${grid?walk:''}<p class="lvss" id="lv-ss" aria-live="polite" hidden></p>
  <details class="lvmore lvnotes"${LV.note?' open':''}><summary>Notes de l’examinateur${LV.note?' <small class="lvnn">'+LV.note.split('\n').filter(Boolean).length+'</small>':''}</summary><div class="lvchips lvnq">${LVNQ.map(t=>`<button type="button" data-lvnq="${lvE(t)}">${lvE(t)}</button>`).join('')}<button type="button" data-lvnq="" class="lvnqt"><i class="ic ic-timer"></i>Insérer l’heure</button></div><textarea id="lv-note" rows="2" maxlength="600" placeholder="Saisir ou toucher ci-dessus – avec heure et palier">${lvE(LV.note||'')}</textarea><small class="lvnc" id="lv-nc">${(LV.note||'').length}/600</small></details></div><div class="lv3b">${grid||walk}</div></div>
  <div class="btns lvnav"><button data-lvgo="1">Retour</button><button class="main" data-lvgo="3">Terminer → résultat</button></div>`}
@@ -10040,7 +10149,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-prof],[dat
  if(b.dataset.lvics!=null&&LV.m){const rt=retestOf(LV.m);if(rt)icsDL('Retest '+LV.m.snap.title+' – '+(LV.m.p||''),rt,'Oxivo : retest avec le même protocole')}});
 /* ---- Puls per Bluetooth ---- */
 const BT={dev:null,ch:null,hr:null,hist:[],st:'',man:false,rt:0,last:0,bat:null,warn:''};
-function btUI(){const b=document.querySelector('[data-btc]'),v=$('lv-hr');if(b){b.classList.toggle('on',!!BT.ch);b.querySelector('span').textContent=BT.ch?(BT.dev&&BT.dev.name?BT.dev.name:'Connecté'):'Connecter le pouls'}if(v){v.hidden=!BT.ch;v.querySelector('b').textContent=BT.hr!=null?BT.hr:'–'}const m=$('lv-btmsg');if(m)m.textContent=[BT.st,BT.warn,BT.bat!=null&&BT.bat<=20?`Batterie de la ceinture faible (${BT.bat} %).`:''].filter(Boolean).join(' ')}
+
+function hrDeco(v){if(!v||v.hidden)return;const n=performance.now(),hr=BT.hr,st=hr!=null&&(!BT.last||n-BT.last>5000);v.classList.toggle('stale',st);if(hr)v.style.setProperty('--hrb',(60/Math.max(40,Math.min(200,hr))).toFixed(2)+'s');
+ const z=v.querySelector('.hrz'),tr=v.querySelector('.hrtr'),sm=v.querySelector('small');if(!z||!tr||!sm)return;
+ let zt='',zk='',tt='',tk='';
+ if(st){tt='Pas de signal';tk='lo'}else if(hr!=null){
+  if(LV.id==='astrand'&&(LV.run||LV.t>0)){if(hr<120&&LV.t>=120){zt='sous 120';zk='lo'}else if(hr>170){zt='au-dessus de 170';zk='hi'}else if(hr>=125&&hr<=170){zt='Zone cible';zk='ok'}}
+  const h=BT.hist.filter(x=>x[0]>=n-30000);if(h.length>=8&&n-h[0][0]>=20000){const a=h.map(x=>x[1]),r=Math.max(...a)-Math.min(...a);if(r<=5){tt='stable';tk='ok'}else{const o=h.filter(x=>x[0]<n-15000).map(x=>x[1]);if(o.length){const m=o.reduce((p,c)=>p+c,0)/o.length;if(hr-m>=3)tt='↑ monte';else if(m-hr>=3)tt='↓ baisse'}}}}
+ z.hidden=!zt;z.textContent=zt;z.className='hrc hrz'+(zk?' '+zk:'');tr.hidden=!tt;tr.textContent=tt;tr.className='hrc hrtr'+(tk?' '+tk:'');
+ let lb='Toucher = retenir';if(LV.stage>=0){const el=$('lv')&&$('lv').querySelector(`[data-lr="${LV.stage}"][data-lc="hf"]`);const kd=(typeof LVC!=='undefined'&&LVC[LV.id]&&LVC[LV.id].kind==='min')?'Minute':'Palier';lb=el?'Toucher →'+' '+kd+' '+(LV.stage+1):'Toucher = reprendre'}
+ sm.textContent=lb}
+setInterval(()=>{if(BT.ch)hrDeco($('lv-hr'))},1000);window.oxBT=()=>BT;window.oxBtUI=()=>btUI();
+function btUI(){const b=document.querySelector('[data-btc]'),v=$('lv-hr');if(b){b.classList.toggle('on',!!BT.ch);b.querySelector('span').textContent=BT.ch?(BT.dev&&BT.dev.name?BT.dev.name:'Connecté'):'Connecter le pouls'}if(v){v.hidden=!BT.ch;v.querySelector('b').textContent=BT.hr!=null?BT.hr:'–';hrDeco(v)}const m=$('lv-btmsg');if(m)m.textContent=[BT.st,BT.warn,BT.bat!=null&&BT.bat<=20?`Batterie de la ceinture faible (${BT.bat} %).`:''].filter(Boolean).join(' ')}
 async function btRe(){if(BT.rt>=5||!BT.dev){BT.st='Connexion perdue – touche à nouveau «Connecter le pouls».';btUI();return}BT.rt++;BT.st=`Connexion interrompue – reconnexion (${BT.rt}/5) …`;btUI();
  await new Promise(r=>setTimeout(r,800*BT.rt));try{const srv=await BT.dev.gatt.connect(),sv=await srv.getPrimaryService('heart_rate'),ch=await sv.getCharacteristic('heart_rate_measurement');await ch.startNotifications();ch.addEventListener('characteristicvaluechanged',btParse);BT.ch=ch;BT.rt=0;BT.last=performance.now();BT.st='Reconnecté.';btUI()}catch(e){btRe()}}
 async function btBat(srv){try{const s=await srv.getPrimaryService('battery_service'),c=await s.getCharacteristic('battery_level'),v=await c.readValue();BT.bat=v.getUint8(0);btUI()}catch(e){BT.bat=null}}
