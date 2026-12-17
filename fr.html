@@ -13920,7 +13920,7 @@ go();window.oxNvK=run})();/*<NVJS*/</script><script>/*GDJS>*/(function(){
  setTimeout(spWatch,1200);setInterval(spWatch,3000);
  
  let FIRST=0,MAN=0;
- function wrap(){const T=window.oxTour;if(typeof T!=='function'||T.gd)return;const W=function(o){if(o&&o.first)FIRST=Date.now();else MAN=Date.now();return T.apply(this,arguments)};W.gd=1;W.ab2=T.ab2;window.oxTour=W}
+ function wrap(){const I=window.oxIntro;if(typeof I==='function'&&!I.gd){const WI=function(){MAN=Date.now();return I.apply(this,arguments)};WI.gd=1;window.oxIntro=WI}const T=window.oxTour;if(typeof T!=='function'||T.gd)return;const W=function(o){if(o&&o.first)FIRST=Date.now();else MAN=Date.now();return T.apply(this,arguments)};W.gd=1;W.ab2=T.ab2;window.oxTour=W}
  wrap();let wn=0;const wt=setInterval(()=>{wrap();if(++wn>40)clearInterval(wt)},250);
  const st=document.createElement('style');st.textContent='html.gdhold #oxtour{visibility:hidden!important}label.gdhid,html.iosapp body #mdrawer .mdp .mdset label.mnsw.gdhid,html.iosapp body #mdrawer .mdp label:has([data-mshared]){display:none!important}html.iosapp .spnp.sub{display:none}';document.head.appendChild(st);
  function role(){return H.dataset.role||'all'}
