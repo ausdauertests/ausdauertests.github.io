@@ -973,6 +973,7 @@ html.oxdk:has(#simmini:not([hidden])) #helpbtn{bottom:calc(152px + env(safe-area
 #opsupd .main{background:var(--mT,#fff);color:var(--mTi,#141414);border-color:var(--mT,#fff);white-space:nowrap}#opsupd .opsx{background:none;border:0;color:currentColor;opacity:.85;padding:0 6px}
 @keyframes opsup{from{transform:translate(-50%,30px);opacity:0}}
 .opsin .opsk{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rc);font-weight:800}
+@media(max-width:700px){#opsin.lvov:not([hidden]){background:rgb(0 0 0/.45);display:flex;align-items:center;justify-content:center;padding:16px}#opsin .lvbox.opsin{margin:0;width:100%;max-width:480px;height:auto;max-height:calc(100dvh - 32px);overflow:auto;min-height:0!important;border-radius:20px!important;padding:20px 18px 18px!important;box-shadow:0 30px 80px rgb(0 0 0/.35)}#opsin .opsin .btns .main{width:100%}}
 .opsit{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;margin:0 0 10px;border:1px solid var(--line);border-left:4px solid var(--rc);border-radius:14px;background:var(--card);color:var(--ink);opacity:0;animation:opsin .45s var(--d) ease forwards;min-height:0}
 .opsit>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:3px}.opsit b{font-size:16px}.opsit small{font-size:14px;color:var(--sub);line-height:1.35}
 .opsn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--rc);color:#fff;font-weight:800}
@@ -4099,6 +4100,10 @@ html.gv2.gv2web #oxgate#oxgate .gv2v p{font-size:16px}
 #gv2sh .gv2msg{margin:10px 0 0;font-size:14px;color:#555;min-height:20px}
 @keyframes gv2up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 html.gv2 #oxgate .gv2opt{margin:12px 0 0;text-align:left}
+html.gv2 #oxgate .gv2mh{display:block;margin:6px 2px 0;font-size:12.5px;font-weight:400;line-height:1.35;color:#5f5f68}
+html.gv2 #oxgate .gv2opt>summary{list-style:none;gap:8px}html.gv2 #oxgate .gv2opt>summary::-webkit-details-marker{display:none}
+html.gv2 #oxgate .gv2opt>summary::before{content:'+';display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:16px;line-height:1;flex:none}
+html.gv2 #oxgate .gv2opt[open]>summary::before{content:'\2212'}
 html.gv2 #oxgate .gv2opt>summary{cursor:pointer;font-size:14px;font-weight:700;color:#b3243f;min-height:40px!important;display:flex;align-items:center}
 
 html.oxlsw,html.oxlsw body{background:#f6f6f8!important}
@@ -11396,13 +11401,15 @@ function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains
   team:['Team','Mit Kolleginnen und Kollegen Kunden teilen und zusammenarbeiten.'],
   adm:['Verwaltung','Das Admin-Cockpit: Nutzung, Codes, Ankündigungen, Rückmeldungen und Fehler.'],
   me:['Profil und Menü','Ein Klick auf deinen Namen oder «Menü» öffnet rechts das Menü mit Profil, Suche, Code, Einstellungen, Hilfe und Abmelden.'+(st?' Dein Wappen zeigt deinen Rang.':'')]};
- const S=(k,sel,box)=>({t:T[k][0],x:T[k][1],sel,box});let L=[];
- if(tp){const q=k=>'#oxtop [data-oxt='+k+']';L=[S('ov',q('home')),S('day','#st2 .lyband'),S('cta','#st2 .uecta'),S('tsel',q('tests'))];[['lern','lern'],['auf','auf'],['unt','unt'],['kun','kun'],['ern','ern'],['team','team'],['chat','chat'],['adm','adm']].forEach(([k,t])=>{if(document.querySelector(q(k)))L.push(S(t,q(k)))});L.push(S('cal','#oxtop [data-uecal]'),S('search','#oxtop [data-srch]'),S('bell','#lybellp'),S('me','#oxtop .oxtme'));return L}
+ const S=(k,sel,box)=>({k,t:T[k][0],x:T[k][1],sel,box});let L=[];
+ if(tp){const q=k=>'#oxtop [data-oxt='+k+']';L=[S('ov',q('home')),S('day','#st2 .lyband'),S('cta','#st2 .uecta'),S('tsel',q('tests'))];[['lern','lern'],['auf','auf'],['unt','unt'],['kun','kun'],['ern','ern'],['team','team'],['chat','chat'],['adm','adm']].forEach(([k,t])=>{if(document.querySelector(q(k)))L.push(S(t,q(k)))});L.push(S('cal','#oxtop [data-uecal]'),S('search','#oxtop [data-srch]'),S('bell','#lybellp'),S('me','#oxtop .oxtme'));return H.classList.contains('oxfree')?bsKeep(L):L}
  if(ph){L=[S('start','#oxdock [data-dk=start]'),S('day','#st2 .lyband'),S('cta','#st2 .uecta'),(document.querySelector('#swbox .sw-g')?S('saw','#swbox .sw-g'):S('cal','#st2 .ueqt[data-st2go="fn:ueCal"]')),S('tests','#oxdock [data-dk=tests]')];if(!co&&R!=='doz')L.push(S('lern','#oxdock [data-dk=lern]'));if(st)L.push(S('auf','#oxdock [data-dk=auf]'));if(dz)L.push(S('unt','#oxdock [data-dk=unt]'));if(co)L.push(S('kun','#oxdock [data-dk=kun]'));if(co&&!document.documentElement.classList.contains('oxfree'))L.push(S('team','#oxdock [data-dk=team]'));L.push(S('mehr','#oxdock [data-dk=mehr]'))}
  else if(pc){L=[S('prof','#mdacc .mdacc',1)];if(ad)L.push(S('role','#mdacc .mdrole',1));L.push(S('start','.oxtab[data-oxt=home]',1),S('aus','.md-nav [data-ng=aus]',1));if(!document.documentElement.classList.contains('oxnat'))L.push(S('kraft','.md-nav [data-ng=kraft]',1),S('ern','.md-nav [data-ng=ern]',1));if(!co&&R!=='doz')L.push(S('lern','.mdp .md-lern',1));if(dz)L.push(S('unt','.mdp .md-unt',1));if(co)L.push(S('mein','.mdp .md-mein',1));L.push(S('tog','#mdtog'))}
  else{L=[{t:'Tests',x:'Oben in der Leiste wählst du Start, die Testauswahl und die 7 Ausdauertests.',sel:'#nav'},{t:'Menü',x:'Profil, Lernen, Unterricht, Kunden, Einstellungen und Hilfe.',sel:'#menubtn'}]}
  L.push(S('search','.srbtn[data-srch]'));{const bh=document.getElementById('lybellh');if(bh&&bh.offsetParent)L.push(S('bell','#lybellh'))}L.push(S('meh','#uemeh'));try{const A=window.oxAcc&&window.oxAcc();if(A&&A.s==='admin'&&!window.__asView)L.push({t:'Admin-Cockpit',x:'Im Menü'+' › Verwaltung › «Admin-Cockpit»: Nutzung, Ankündigungen an alle, Codes verlängern oder sperren, Rückmeldungen, Fehler und Inhalte korrigieren – und mit «Ansicht als …» die App so sehen wie eine bestimmte Person.',c:1,box:1})}catch(e){}
+ if(H.classList.contains('oxfree'))L=bsKeep(L);
  return L}
+function bsKeep(L){const K=['day','cta','tsel','tests','kun','mehr','me'];return L.filter(function(x){return K.indexOf(x.k)!==-1})}
 function tour(o){o=o||{};const R=H.dataset.role||'all';try{if(window.oxVeil)window.oxVeil(0)}catch(e){}
  if(H.classList.contains('mddock')&&H.classList.contains('mdcol')&&!H.classList.contains('oxtop')){try{mdCol(false)}catch(e){}}
  if(H.classList.contains('oxtop')&&!H.classList.contains('mdcol')){try{mdCol(true)}catch(e){}}
@@ -14025,7 +14032,7 @@ function scan(){var o=sheet('<h3>Code scannen</h3><video playsinline muted autop
    if(q&&q.data){var cd=codeFrom(q.data);if(cd){ev('qr-ok','QR-Code erkannt');var i=document.getElementById('oxcode');if(i){i.value=cd;i.dispatchEvent(new Event('input',{bubbles:true}))}try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}shClose();var nb=document.getElementById('oxnb');if(nb&&!nb.checked){var lb=nb.closest('label');if(lb)lb.scrollIntoView({block:'center',behavior:'smooth'})}}else m.textContent='QR-Code erkannt, aber kein Oxivo-Zugangscode.'}}finally{busy=false}},250)
  }).catch(function(){m.textContent='Die Kamera ist nicht freigegeben. Erlaube sie in den Einstellungen oder gib den Code von Hand ein.'})}
 function short(){var bx=document.querySelector('#oxgate .gbox.gv2box.gprof'),s=bx&&bx.querySelector('#gps'),e=bx&&bx.querySelector('#gpe');if(!s||!e||bx.querySelector('.gv2opt'))return;
- var d=document.createElement('details');d.className='gv2opt';d.innerHTML='<summary>Studio oder Firma (freiwillig)</summary>';var ls=s.closest('label'),le=e.closest('label');ls.parentNode.insertBefore(d,ls);d.appendChild(ls);if(le)d.parentNode.insertBefore(le,d);
+ var d=document.createElement('details');d.className='gv2opt';d.innerHTML='<summary>Studio oder Firma (freiwillig)</summary>';var ls=s.closest('label'),le=e.closest('label');ls.parentNode.insertBefore(d,ls);d.appendChild(ls);if(le){d.parentNode.insertBefore(le,d);if(!le.querySelector('.gv2mh')){var mh=document.createElement('small');mh.className='gv2mh';mh.textContent='Nur damit du deinen Code per E-Mail zurückbekommst, falls du ihn vergisst.';le.appendChild(mh)}}
  var h=bx.querySelector('h2');if(h)h.textContent='Wie heisst du?';var g=bx.querySelector('.gsub');if(g)g.textContent='Dein Name steht auf Testbericht und Trainingsplan. Danach zeigt dir Oxivo kurz, was wo ist.'}
 function build(){var app=nat(),g=document.getElementById('oxgate'),bx=g&&g.querySelector('.gbox'),code=document.getElementById('oxcode'),nb=document.getElementById('oxnb'),go=document.getElementById('oxgo');
  if(!bx||!code||!nb||!go||bx.classList.contains('gv2box')||bx.classList.contains('gprof')||bx.classList.contains('gwin'))return;
