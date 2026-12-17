@@ -12,6 +12,7 @@ if(window.oxLs)return;
 const K='oxivo-ls-v1';
 /* ---------- Sprache: DE-Text → [EN, FR]. {0}, {1} … = Platzhalter ---------- */
 const L10={
+'Weiter':['Next','Suivant'],'Überspringen':['Skip','Passer'],'Neu beginnen':['Start over','Recommencer'],'Schritt {0} von {1}':['Step {0} of {1}','Étape {0} sur {1}'],'Angefangener Check vom {0} – hier geht es weiter.':['Check started on {0} – continue here.','Bilan commencé le {0} – reprenez ici.'],
 'Speichern nicht möglich (Speicher voll?)':['Could not save (storage full?)','Enregistrement impossible (mémoire pleine ?)'],
 'PDF grösser als 5 MB':['PDF larger than 5 MB','PDF de plus de 5 Mo'],
 'Datei nicht lesbar':['File cannot be read','Fichier illisible'],
@@ -523,7 +524,17 @@ const CSS=`#lsov{position:fixed;inset:0;z-index:9050;background:var(--bg,#fff);c
 @media(max-width:600px){#lsov .lsrc{display:flex;width:100%}#lsov .lsrc button{flex:1;white-space:nowrap;font-size:13px;padding:0 8px}}
 @media(max-width:600px){#lsov fieldset.lfs{padding:2px 14px 12px;border-radius:16px}#lsov fieldset.lfs .lyn{max-width:none}#lsov fieldset.lfs .lsc{grid-template-columns:repeat(11,1fr);max-width:none}#lsov fieldset.lfs .lsc button{min-height:38px;font-size:13px;border-radius:8px}#lsov .lprog{top:58px}}
 #lsimg{position:fixed;inset:0;z-index:9100;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px}#lsimg img,#lsimg iframe{max-width:100%;max-height:100%;background:#fff}#lsimg iframe{width:100%;height:100%}#lsimg button{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;font-size:24px;cursor:pointer}
-@media(max-width:600px){#lsov .lhd h2{font-size:17px}#lsov .lpill{display:none}#lsov table.rt thead{display:none}#lsov table.rt tr{display:block;border:1px solid var(--line,#ddd);border-radius:12px;padding:8px 10px;margin:0 0 8px}#lsov table.rt td{display:block;border:0;padding:2px 0}}`;
+@media(max-width:600px){#lsov .lhd h2{font-size:17px}#lsov .lpill{display:none}#lsov table.rt thead{display:none}#lsov table.rt tr{display:block;border:1px solid var(--line,#ddd);border-radius:12px;padding:8px 10px;margin:0 0 8px}#lsov table.rt td{display:block;border:0;padding:2px 0}}
+/* B 17.12.: Check Schritt für Schritt */
+#lsov .lwiz fieldset.lfs{display:none}#lsov .lwiz fieldset.lfs.on{display:block;animation:lwzin .18s ease-out}@keyframes lwzin{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+#lsov .lwiz:not(.last)~.lact{display:none}
+#lsov .lwz{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;margin:14px -4px 0;padding:10px 4px calc(env(safe-area-inset-bottom,0px) + 10px);background:var(--bg,#fff);border-top:1px solid var(--line,#e2e0db)}
+.lwz span{flex:1;text-align:center;font-size:13px;font-weight:600;color:var(--muted,#74736f)}#lsov .lwz .lb{min-height:48px;min-width:110px}.lwz .lb:disabled{opacity:.35}.lwz [hidden]{display:none}
+#lsov.lwizon fieldset.lfs .lyn button{min-height:48px;font-size:16px}#lsov.lwizon fieldset.lfs .lsc{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#lsov.lwizon fieldset.lfs .lsc button{min-height:44px;min-width:0;font-size:16px}
+#lsov.lwizon .lq{scroll-margin:120px}#lsov.lwizon .lq.done>span{opacity:.75}
+.lamp{display:grid;gap:6px;margin-top:14px}.lamp[hidden]{display:none}.lamr{padding:10px 12px;border-radius:12px;background:var(--card,#f6f5f2);border-left:4px solid #cfcfcf;font-size:14px;line-height:1.35}.lamr small{display:block;margin-top:2px;color:var(--muted,#74736f);font-size:13px}
+.lamr.g{border-left-color:#2f9e5a}.lamr.y{border-left-color:#e8b21f}.lamr.r{border-left-color:#d64545}.lamr .amp{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:0}.lamr .amp.g{background:#2f9e5a}.lamr .amp.y{background:#e8b21f}.lamr .amp.r{background:#d64545}
+.lres{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:14px}`;
 
 let ST={pid:'',tab:'kunde',ed:null};
 function D0(){return load()}
@@ -546,8 +557,15 @@ function lsProg(){const ov=$('#lsov');if(!ov||ST.tab!=='ed')return;const fs=$$('
   const c=f.querySelector('[data-lsp]');if(c){c.textContent=n?d+'/'+n:'';c.classList.toggle('full',n>0&&d===n)}N+=n;D+=d});
  let b=$('.lprog',ov);if(!b){b=document.createElement('div');b.className='lprog';b.innerHTML='<div class="lpr"><i><b></b></i><span></span></div><nav class="lnav" aria-label="'+E(T('Abschnitte'))+'">'+fs.map((f,i)=>{const n=f.querySelector('.lsn'),t=f.querySelector('.lst');f.id=f.id||'lfs'+i;return '<button type="button" data-lgo="'+f.id+'">'+(n?'<em>'+n.textContent+'</em>':'')+'<span>'+E(t?t.textContent:'')+'</span></button>'}).join('')+'</nav>';fs[0].parentNode.insertBefore(b,fs[0])}
  fs.forEach((f,i)=>{const c=f.querySelector('[data-lsp]'),g=b.querySelector('[data-lgo="'+f.id+'"]');if(g&&c){g.classList.toggle('full',c.classList.contains('full'));g.classList.toggle('part',!!c.textContent&&!c.classList.contains('full')&&!/^0\//.test(c.textContent))}});
- if(!ov._lnav){ov._lnav=1;ov.addEventListener('scroll',()=>{const pr=$('.lprog',ov);if(!pr||ST.tab!=='ed')return;const top=pr.getBoundingClientRect().bottom+10;let cur=null;$$('.lbody fieldset.lfs',ov).forEach(f=>{if(f.getBoundingClientRect().top<=top+40)cur=f});$$('.lnav button',pr).forEach(g=>{const on=!!cur&&g.dataset.lgo===cur.id;if(on&&!g.classList.contains('cur')){g.classList.add('cur');try{g.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}else if(!on)g.classList.remove('cur')})},{passive:true})}
- $('b',b).style.width=(N?Math.round(D/N*100):0)+'%';$('span',b).textContent=T('{0} von {1} beantwortet',D,N);b.classList.toggle('full',N>0&&D===N)}
+ if(!ov._lnav){ov._lnav=1;ov.addEventListener('scroll',()=>{const pr=$('.lprog',ov);if(!pr||ST.tab!=='ed'||wizOn())return;const top=pr.getBoundingClientRect().bottom+10;let cur=null;$$('.lbody fieldset.lfs',ov).forEach(f=>{if(f.getBoundingClientRect().top<=top+40)cur=f});$$('.lnav button',pr).forEach(g=>{const on=!!cur&&g.dataset.lgo===cur.id;if(on&&!g.classList.contains('cur')){g.classList.add('cur');try{g.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}else if(!on)g.classList.remove('cur')})},{passive:true})}
+ $('b',b).style.width=(N?Math.round(D/N*100):0)+'%';$('span',b).textContent=T('{0} von {1} beantwortet',D,N);b.classList.toggle('full',N>0&&D===N);
+ if(wizOn()){const st=Math.max(0,Math.min(fs.length-1,ST.step||0)),R=lsEval(ST.ed.A);ST.step=st;
+  fs.forEach((f,i)=>{f.classList.toggle('on',i===st);let a=f.querySelector('[data-lamp]');if(!a&&(SECR[i]||[]).length){a=document.createElement('div');a.className='lamp';a.dataset.lamp='';f.appendChild(a)}
+   if(a){const rows=(SECR[i]||[]).map(k=>R.find(x=>x.k===k)).filter(x=>x&&x.a);a.innerHTML=rows.length?rows.map(x=>`<div class="lamr ${x.a}"><span class="amp ${x.a}"></span><b>${E(x.l)}: ${E(T(AMPT[x.a]))}</b>${x.n&&x.n!=='–'?`<small>${E(x.n)}</small>`:''}</div>`).join(''):'';a.hidden=!rows.length}});
+  $$('.lnav button',b).forEach(g=>g.classList.toggle('cur',g.dataset.lgo===fs[st].id));
+  const w=$('.lwiz',ov),last=st===fs.length-1,cf=fs[st].querySelector('[data-lsp]'),none=cf&&/^0\//.test(cf.textContent);if(w)w.classList.toggle('last',last);ov.classList.toggle('lwizon',true);
+  const t=$('[data-wzt]',ov);if(t)t.textContent=T('Schritt {0} von {1}',st+1,fs.length);const bb=$('[data-wzb]',ov);if(bb)bb.disabled=st===0;const nn=$('[data-wzn]',ov);if(nn){nn.hidden=last;nn.textContent=none?T('Überspringen'):T('Weiter')}
+ }else ov.classList.remove('lwizon')}
 function formH(L,A){let o='',grid=[];const flush=()=>{if(grid.length){o+=`<div class="lg">${grid.join('')}</div>`;grid=[]}};let open=false;
  L.forEach(it=>{if(it.s){flush();if(open)o+='</fieldset>';const lt=T(it.s),mm=/^(\d+)\s*·\s*(.*)$/.exec(lt);o+=`<fieldset class="lfs"><legend>${mm?`<span class="lsn">${mm[1]}</span><span class="lst">${E(mm[2])}</span>`:`<span class="lst">${E(lt)}</span>`}<span class="lsp" data-lsp></span></legend>`;open=true;return}
   if(it.t==='num')grid.push(fieldH(it,A));else{flush();o+=fieldH(it,A)}});flush();if(open)o+='</fieldset>';return o}
@@ -568,7 +586,15 @@ function vKunde(){const D=load(),K=kunden(),P=P0();
  o+=`<div class="lrow"><button type="button" class="lb s" data-go="ber">${T('Lebensstil-Bericht')}</button><button type="button" class="lb s" data-go="vorl">${T('Papier-Vorlagen drucken')}</button><button type="button" class="lb s" data-ernrech>${T('Ernährungsrechner')}</button></div>`;
  return o}
 
-function vLs(){const r=ST.ed;return edH('ls',formH(LS1,r.A))}
+function wzTop(ov){const f=$('.lbody fieldset.lfs.on',ov);if(!f){ov.scrollTop=0;return}ov.scrollTop+=f.getBoundingClientRect().top-ov.getBoundingClientRect().top-140}
+function wizOn(){return ST.tab==='ed'&&ST.kind==='ls'&&ST.ed&&ST.ed.src==='app'}
+function dKey(){return 'oxivo-lsd:'+(localStorage.getItem('oxivo-owner')||'x')+':'+ST.pid}
+function dSave(){try{if(wizOn()&&ST.ed.isnew)localStorage.setItem(dKey(),JSON.stringify({ed:ST.ed,step:ST.step||0,t:Date.now()}))}catch(e){}}
+function dGet(){try{const d=JSON.parse(localStorage.getItem(dKey())||'null');return d&&Date.now()-d.t<14*864e5&&d.ed&&d.ed.isnew?d:null}catch(e){return null}}
+function dDel(){try{localStorage.removeItem(dKey())}catch(e){}}
+const SECR=[['ges','kor'],['bew'],['ern'],['sch'],['str'],['wob'],['gen'],[],[]];
+function vLs(){const r=ST.ed;if(r.src!=='app')return edH('ls',formH(LS1,r.A));ST.step=ST.step||0;
+ return edH('ls',(ST.resumed?`<div class="lbox lres"><span>${T('Angefangener Check vom {0} – hier geht es weiter.',dch(new Date(ST.resumed).toISOString().slice(0,10)))}</span><button type="button" class="lb s sm" data-lsfresh>${T('Neu beginnen')}</button></div>`:'')+'<div class="lwiz">'+formH(LS1,r.A)+`<div class="lwz" data-lwz><button type="button" class="lb s" data-wzb>${T('Zurück')}</button><span data-wzt></span><button type="button" class="lb" data-wzn>${T('Weiter')}</button></div></div>`)}
 function vEp(){const r=ST.ed;r.days=r.days||[{}];
  const body=`<fieldset><legend>${T('Portionen pro Tag zählen')}</legend><p class="lsub" style="margin:0 0 6px">${r.src==='pap'?T('Mahlzeiten auf dem Blatt durchgehen und pro Gruppe die Portionen zählen.'):T('Pro Tag die Portionen je Gruppe eintragen.')} ${T('Portionen nach BLV/SGE: {0}.',PYR.map(g=>E(T(g.s)+': '+T(g.u))).join(' · '))}</p>
 ${r.days.map((d,i)=>`<div class="day"><div class="lrow" style="margin:0 0 6px"><b>${T('Tag {0}',i+1)}</b><input type="date" data-day="${i}" data-dk="date" value="${E(d.date||'')}" style="width:auto">${ynH('dtyp'+i,d.typ,[['w','Werktag'],['e','Wochenende']])}${r.days.length>1?`<button type="button" class="lb s sm" data-dayx="${i}">${T('Tag entfernen')}</button>`:''}</div>
@@ -686,11 +712,11 @@ function newRec(kind,src){const r={id:uid(),d:today(),src,img:[],A:{},isnew:1};c
  if(kind==='ep')r.days=[{},{},{}];if(kind==='sp')r.nights=Array.from({length:7},()=>({}));if(kind==='st')r.hr=[];return r}
 function edit(kind,rec){ST.kind=kind;ST.ed=JSON.parse(JSON.stringify(rec));ST.tab='ed';render()}
 function saveEd(){const D=load(),P=D.c[ST.pid];if(!P)return;const r=ST.ed;delete r.isnew;
- if(ST.kind==='ls'&&r.A.cons!=='j'&&r.src==='app'){toast(T('Bitte die Einwilligung bestätigen (Abschnitt 9).'));return}
+ if(ST.kind==='ls'&&r.A.cons!=='j'&&r.src==='app'){r.isnew=1;toast(T('Bitte die Einwilligung bestätigen (Abschnitt 9).'));return}
  /* 15.12.: unmögliche Werte nicht auswerten (vorher nur rot markiert, z. B. Jahrgang 2 → 2024 Jahre, BMI 4444) */
- if(ST.kind==='ls'){const B=LS1.filter(it=>it.min!=null&&bad(it,r.A[it.k]));if(B.length){toast(T('Bitte prüfen: {0} liegt ausserhalb des möglichen Bereichs.',B.map(it=>T(it.l)).join(', ')));const el=$('#lsov [data-k="'+B[0].k+'"]');if(el){el.classList.add('bad');el.scrollIntoView({block:'center'});el.focus()}return}}
+ if(ST.kind==='ls'){const B=LS1.filter(it=>it.min!=null&&bad(it,r.A[it.k]));if(B.length){toast(T('Bitte prüfen: {0} liegt ausserhalb des möglichen Bereichs.',B.map(it=>T(it.l)).join(', ')));const el=$('#lsov [data-k="'+B[0].k+'"]');if(el&&wizOn()){r.isnew=1;const fs=$$('#lsov .lbody fieldset.lfs');ST.step=Math.max(0,fs.indexOf(el.closest('fieldset.lfs')));lsProg()}if(el){el.classList.add('bad');el.scrollIntoView({block:'center'});el.focus()}return}}
  if(ST.kind==='sp'){const bn=(r.nights||[]).find(x=>{const q=num(x.q),l=num(x.lat),w=num(x.wake);return (ok(q)&&(q<0||q>10))||(ok(l)&&(l<0||l>300))||(ok(w)&&(w<0||w>30))});if(bn){toast(T('Bitte prüfen: Qualität 0–10, Einschlafdauer bis 300 min, Wachphasen bis 30.'));return}}
- const L=P[ST.kind],i=L.findIndex(x=>x.id===r.id);if(i>=0)L[i]=r;else L.push(r);P.u=today();if(!save(D))return;toast(T('Gespeichert (nur auf diesem Gerät)'));ST.show=[ST.kind,r.id];ST.tab='show';render()}
+ const L=P[ST.kind],i=L.findIndex(x=>x.id===r.id);if(i>=0)L[i]=r;else L.push(r);P.u=today();if(!save(D))return;if(ST.kind==='ls')dDel();ST.resumed=0;toast(T('Gespeichert (nur auf diesem Gerät)'));ST.show=[ST.kind,r.id];ST.tab='show';render()}
 function render(){const ov=$('#lsov');if(!ov)return;const b=$('.lbody',ov);let h='';
  if(ST.tab==='kunde')h=vKunde();else if(ST.tab==='ber')h=vBer();else if(ST.tab==='vorl')h=vVorl();
  else if(ST.tab==='ed')h=({ls:vLs,ep:vEp,sp:vSp,st:vSt})[ST.kind]();
@@ -713,17 +739,21 @@ function open(){
   document.body.appendChild(ov);
   ov.addEventListener('click',async e=>{const t=e.target;
    if(t.closest('[data-x]')){close();return}
-   const lg=t.closest('[data-lgo]');if(lg){const f=document.getElementById(lg.dataset.lgo);if(f){const ov2=$('#lsov'),pr=$('.lprog',ov2),y=f.getBoundingClientRect().top-ov2.getBoundingClientRect().top+ov2.scrollTop-((pr&&pr.offsetHeight)||0)-70;ov2.scrollTo({top:y,behavior:'smooth'})}return}
+   if(t.closest('[data-wzn]')){ST.step=(ST.step||0)+1;lsProg();dSave();wzTop(ov);return}
+   if(t.closest('[data-wzb]')){ST.step=Math.max(0,(ST.step||0)-1);lsProg();dSave();wzTop(ov);return}
+   if(t.closest('[data-lsfresh]')){dDel();ST.resumed=0;ST.step=0;edit('ls',newRec('ls','app'));return}
+   const lg=t.closest('[data-lgo]');if(lg&&wizOn()){const fs=$$('#lsov .lbody fieldset.lfs');ST.step=Math.max(0,fs.findIndex(x=>x.id===lg.dataset.lgo));lsProg();dSave();wzTop(ov);return}if(lg){const f=document.getElementById(lg.dataset.lgo);if(f){const ov2=$('#lsov'),pr=$('.lprog',ov2),y=f.getBoundingClientRect().top-ov2.getBoundingClientRect().top+ov2.scrollTop-((pr&&pr.offsetHeight)||0)-70;ov2.scrollTo({top:y,behavior:'smooth'})}return}
    if(t.closest('[data-ernrech]')){loadErn();return}
    const g=t.closest('[data-go]');if(g){ST.tab=g.dataset.go;render();return}
    const y=t.closest('[data-yn] button');if(y&&ST.ed){const k=y.parentNode.dataset.yn,v=y.dataset.v,on=y.getAttribute('aria-pressed')!=='true';
-    if(/^dtyp\d+$/.test(k))ST.ed.days[+k.slice(4)].typ=on?v:'';else ST.ed.A[k]=on?v:'';$$('button',y.parentNode).forEach(x=>x.setAttribute('aria-pressed',on&&x===y));lsProg();return}
+    if(/^dtyp\d+$/.test(k))ST.ed.days[+k.slice(4)].typ=on?v:'';else ST.ed.A[k]=on?v:'';$$('button',y.parentNode).forEach(x=>x.setAttribute('aria-pressed',on&&x===y));lsProg();dSave();
+    if(on&&wizOn()){const q=y.closest('[data-lq]'),f=q&&q.closest('fieldset.lfs');if(f){const Q=$$('[data-lq]',f),nx=Q.slice(Q.indexOf(q)+1).find(z=>!z.classList.contains('done'));if(nx)setTimeout(()=>{try{nx.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},180);else{const n=$('[data-wzn]',ov);if(n)setTimeout(()=>{try{n.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},180)}}}return}
    const sr=t.closest('[data-src] button');if(sr&&ST.ed){ST.ed.src=sr.dataset.v;render();return}
-   const nw=t.closest('[data-new]');if(nw){if(!P0())return;edit(nw.dataset.new,newRec(nw.dataset.new,nw.dataset.src));return}
+   const nw=t.closest('[data-new]');if(nw){if(!P0())return;ST.step=0;ST.resumed=0;if(nw.dataset.new==='ls'&&nw.dataset.src==='app'){const d=dGet();if(d){ST.resumed=d.t;ST.step=d.step||0;ST.kind='ls';ST.ed=d.ed;ST.tab='ed';render();return}}edit(nw.dataset.new,newRec(nw.dataset.new,nw.dataset.src));return}
    const op=t.closest('[data-open]');if(op){ST.show=op.dataset.open.split(':');ST.tab='show';render();return}
    const ed=t.closest('[data-edit]');if(ed){const [k,id]=ed.dataset.edit.split(':'),r=P0()[k].find(x=>x.id===id);if(r)edit(k,r);return}
    if(t.closest('[data-esave]')){saveEd();return}
-   if(t.closest('[data-ecancel]')){ST.ed=null;ST.tab='kunde';render();return}
+   if(t.closest('[data-ecancel]')){if(wizOn())dDel();ST.ed=null;ST.resumed=0;ST.tab='kunde';render();return}
    const dl=t.closest('[data-edel]');if(dl){if(!dl.dataset.sure){dl.dataset.sure=1;dl.textContent=T('Wirklich löschen?');return}const D=load(),P=D.c[ST.pid];P[ST.kind]=P[ST.kind].filter(x=>x.id!==ST.ed.id);(ST.ed.img||[]).forEach(imgDel);save(D);ST.ed=null;ST.tab='kunde';render();return}
    if(t.closest('[data-dayadd]')){ST.ed.days.push({});render();return}
    const dx=t.closest('[data-dayx]');if(dx){ST.ed.days.splice(+dx.dataset.dayx,1);render();return}
@@ -736,7 +766,7 @@ function open(){
      pvOpen(aDoc({area:T('Lebensstil'),kind:T('Lebensstil · Ergebnisbericht'),title:T('Lebensstil-Profil'),who:P.n,meta:T('Kunden-Nr.')+' '+P.nr+' · '+dch(r.d),body:sum+berHTML(P,r,L).replace(/<div class="lbox">[\s\S]*?<\/div>\n?/,''),css:LSCSS,fl:T('Lebensstil-Bericht {0}',P.n),fr:T('Erstellt mit Oxivo · keine medizinische Diagnose'),sig:1}),T('Lebensstil-Profil'));return}
     printDoc(`<div class="page" style="height:auto;min-height:297mm"><div class="hd"><div class="t"><div class="kick">${T('LEBENSSTIL · ERGEBNISBERICHT')}</div><h1>${LOGO}${T('Lebensstil-Profil')}</h1></div></div>${berHTML(P,L[L.length-1],L)}</div>`,T('Lebensstil-Bericht {0}',P.n))}
     else{const sel={};$$('[data-vs]',ov).forEach(c=>sel[c.dataset.vs]=c.checked);if(!Object.values(sel).some(Boolean)){toast(T('Mindestens ein Protokoll wählen'));return}printDoc(paperHTML(sel,P0()),T('Oxivo Protokolle'))}return}});
-  ov.addEventListener('input',e=>{setByPath(e.target);lsProg()});
+  ov.addEventListener('input',e=>{setByPath(e.target);lsProg();dSave()});
   ov.addEventListener('change',async e=>{const t=e.target;setByPath(t);
    if(t.matches('[data-pick]')){const id=t.value;if(!id){ST.pid='';render();return}const D=load();if(!D.c[id]){const k=kunden().find(x=>x.id===id);ensure(D,id,k?k.n:id);save(D)}ST.pid=id;render();return}
    if(t.matches('[data-file]')&&ST.ed){for(const file of [...t.files]){try{const v=await shrink(file),id='i'+uid();await imgPut(id,v);ST.ed.img=(ST.ed.img||[]).concat([id])}catch(er){toast(String(er))}}render()}});
