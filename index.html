@@ -12248,7 +12248,7 @@ var tries=0;(function w(){if(document.getElementById('v-kwahl')){build();return}
 addEventListener('hashchange',function(){if(/^#k_/.test(location.hash)&&!document.querySelector('.krpage'))go()});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kcal]');if(!b||!window.oxCalAdd)return;var a=b.dataset.kcal.split('|');if(window.oxCalAdd(a[0],a[1])){b.disabled=true;b.textContent='Im Kalender eingetragen ✓'}});
 function krDue(days){var lim=new Date();lim.setDate(lim.getDate()+(days||14));var LIM=lim.toISOString().slice(0,10),O={};
- kmsAll().forEach(function(m){var k=(m.p||'').trim().toLowerCase();if(!k)return;if(!O[k]||O[k].kd<m.d)O[k]={n:m.p.trim(),kd:m.d}});
+ kmsAll().forEach(function(m){var k=(m.p||'').trim().toLowerCase();if(!k||!/^\d{4}-\d\d-\d\d/.test(m.d||''))return;if(!O[k]||O[k].kd<m.d)O[k]={n:m.p.trim(),kd:m.d}});
  Object.keys(O).forEach(function(k){var t=new Date(O[k].kd+'T12:00:00');t.setDate(t.getDate()+56);O[k].kr=t.toISOString().slice(0,10)});
  try{var D=JSON.parse(localStorage.getItem('oxivo-ls-v1')||'{}');Object.values(D.c||{}).forEach(function(c){var L=(c.ls||[]).slice().sort(function(a,b){return b.d.localeCompare(a.d)});if(!L.length||!L[0].rt)return;var k=String(c.n||'').trim().toLowerCase();if(!k)return;O[k]=O[k]||{n:String(c.n).trim()};O[k].lr=L[0].rt})}catch(e){}
  var R=[];Object.keys(O).forEach(function(k){var o=O[k];if(o.kr&&o.kr<=LIM)R.push({n:o.n,w:'Kraft',r:o.kr});if(o.lr&&o.lr<=LIM)R.push({n:o.n,w:'Lebensstil',r:o.lr})});return R.sort(function(a,b){return a.r.localeCompare(b.r)})}
