@@ -124,3 +124,8 @@
 .rk-lite .bl .sh{display:none}
 .rk-lite .rkbar i{animation:none!important}
 .rk-lite .bl .emr{box-shadow:none}
+
+#oxr-skip{min-height:44px;min-width:44px;padding:10px 16px;touch-action:manipulation}
+#oxr-stage{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#oxr-hint{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));z-index:5;text-align:center;font:500 12.5px 'DM Sans',Arial;color:#c9ced8;opacity:0;animation:oxrh 4s 1.2s ease-out forwards;pointer-events:none}
+@keyframes oxrh{15%,70%{opacity:.75}100%{opacity:0}}
