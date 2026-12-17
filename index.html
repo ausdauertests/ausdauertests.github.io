@@ -5005,7 +5005,31 @@ html.oxtop #st2 .lygrid.uegrid{align-items:stretch!important}html.oxtop #st2 .ue
 #st2 .ueband .uecta>em{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ktrow,rgba(0,0,0,.05));box-shadow:var(--ktring);font-size:18px!important;opacity:1!important;color:var(--ktink,#16171a)}
 html.oxtop #st2 .ueband .uecta{min-height:72px;height:72px;width:min(300px,34%);box-sizing:border-box}
 html:not(.oxtop) #st2 .ueband .uecta{margin-top:12px}
-#st2 .ueband .st2ks>*{position:relative}#st2 .ueband .st2ks .lykd{position:absolute!important;top:9px!important;right:9px!important;bottom:auto!important;left:auto!important;transform:none!important;margin:0!important}/*<PK*/</style>
+#st2 .ueband .st2ks>*{position:relative}#st2 .ueband .st2ks .lykd{position:absolute!important;top:9px!important;right:9px!important;bottom:auto!important;left:auto!important;transform:none!important;margin:0!important}
+
+#st2 .mkc header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#st2 .mkhd{display:flex;align-items:center;gap:6px}#st2 .mkhd b{font-size:15.5px;font-weight:800;min-width:9.5em;text-align:center}
+#st2 .mkar{width:28px;height:28px;border-radius:50%;border:0;background:var(--ktrow,rgba(0,0,0,.05));box-shadow:var(--ktring);color:inherit;font:inherit;font-size:17px;line-height:1;cursor:pointer}
+#st2 .mkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:10px 2px 4px;text-align:center}
+#st2 .mkg>span{font-size:11px;font-weight:700;color:var(--ktsub,#666);padding-bottom:2px;text-transform:capitalize}
+#st2 .mkd{position:relative;height:32px;border:0;border-radius:9px;background:none;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#st2 .mkd:hover{background:var(--tl,rgba(0,0,0,.05))}#st2 .mkd:focus-visible{outline:2px solid var(--mB,#b3263c);outline-offset:1px}
+#st2 .mkd.mkt{background:var(--ktic,#16171a);color:var(--ktinv,#fff)}
+#st2 .mkd.mke::after{content:'';position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--mB,#b3263c)}#st2 .mkd.mkt.mke::after{background:#fff}
+#st2 .mkl{border-top:1px solid var(--line,#e6e6ea);margin-top:8px;padding-top:6px}
+#st2 .mkn{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;padding:7px 4px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:8px}
+#st2 .mkn:hover{background:var(--tl,rgba(0,0,0,.05))}#st2 .mkn b{font-size:13.5px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#st2 .mkn small{flex:none;font-size:12px;color:var(--ktsub,#666)}
+#st2 .mkc .mkd{height:30px!important;min-height:0!important;padding:0!important;line-height:30px;box-shadow:none!important}
+#st2 .mkc .mkar{width:26px!important;height:26px!important;min-height:0!important;min-width:0!important;padding:0!important;flex:none;display:grid;place-items:center}
+#st2 .mkc .mkn{min-height:0!important;box-shadow:none!important}
+
+#st2 .pkqf{margin-top:12px}#st2 .pkqh{margin:0 2px 6px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ktsub,#666)}
+#st2 .uec .uert b,#st2 .uegrid .st2i .st2tx b{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}#st2 .uegrid .st2i .st2tx{min-width:0;flex:1 1 auto;overflow:hidden}
+#st2 .uetr{display:inline;font-style:normal;font-size:11.5px;font-weight:700;margin-left:5px}#st2 .uetr.up{color:var(--ktok,#1f8a47)}#st2 .uetr.dn{color:var(--bad,#b8473a)}
+#st2 .uervm small,#st2 .uetr{white-space:nowrap}
+
+html[data-theme=dark] #st2 .ueband .uecta>i,html[data-theme=dark] #st2 .mkd.mkt{background:#f4f4f2!important;color:#16171a!important}
+html[data-theme=dark] #st2 .mkd.mkt.mke::after{background:#16171a}/*<PK*/</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -13663,9 +13687,11 @@ window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div')
  const go=g=>/^ly/.test(g)?`data-lygo="${g}"`:`data-st2go="${esc(g)}"`;
  function card(t,body,link,cls){return `<section class="lyc uec${cls?' '+cls:''}"><header><b>${t}</b>${link||''}</header>${body}</section>`}
  function row(icon,t,s,b,g,hot){return `<button type="button" class="st2i${hot?' top':''}" ${go(g)}><span class="st2ic">${ic(icon)}</span><span class="st2tx"><b>${esc(t)}</b><small>${esc(s)}</small></span><span class="st2b">${esc(b)}</span></button>`}
+ function msVo(m){const x=String((m&&m.snap&&m.snap.big)||'').match(/([\d.,]+)\s*ml\/kg\/min/);return x?parseFloat(x[1].replace(',','.')):null}
+ function msTrend(m){try{const v=msVo(m);if(v==null)return '';const P=msAll().filter(x=>x&&x!==m&&x.p===m.p&&x.snap&&x.snap.title===m.snap.title&&(x.d||'')<(m.d||'')).sort((a,b)=>(b.d||'').localeCompare(a.d||''))[0];const w=msVo(P);if(w==null||w===v)return '';const up=v>w,d=Math.round(Math.abs(v-w)*10)/10;return `<em class="uetr ${up?'up':'dn'}" title="${up?'Besser als beim letzten Test':'Schlechter als beim letzten Test'}: ${String(w).replace('.',',')}">${up?'▲':'▼'} ${String(d).replace('.',',')}</em>`}catch(e){return ''}}
  function msRows(){let L=[];try{L=msAll().filter(m=>m&&m.d&&m.snap).sort((a,b)=>(b.d||'').localeCompare(a.d||'')||(b.c||0)-(a.c||0)).slice(0,2)}catch(e){}
   if(!L.length)return `<p class="ueempty">Noch keine Messung. Mit «Test starten» legst du los.</p>`;
-  return `<div class="uel">${L.map(m=>`<button type="button" class="uer" data-st2go="prof:${esc(m.p||'')}"><span class="ueav">${ic('test')}</span><span class="uert"><b>${esc(m.p||'–')}</b><small>${esc(String(m.snap.title||'').replace(/\s*\(.*?\)/,''))} · ${esc(String(m.d).replace(/^\d\d(\d\d)-(\d\d)-(\d\d).*/,'$3.$2.$1'))}</small></span><span class="uerv uervm">${String(m.snap.big||'').split(' · ').map((v,i)=>i?`<small>${esc(v)}</small>`:`<b>${esc(v)}</b>`).join('')}</span></button>`).join('')}</div>`}
+  return `<div class="uel">${L.map(m=>`<button type="button" class="uer" data-st2go="prof:${esc(m.p||'')}"><span class="ueav">${ic('test')}</span><span class="uert"><b>${esc(m.p||'–')}</b><small>${esc(String(m.snap.title||'').replace(/\s*\(.*?\)/,''))} · ${esc(String(m.d).replace(/^\d\d(\d\d)-(\d\d)-(\d\d).*/,'$3.$2.$1'))}</small></span><span class="uerv uervm">${String(m.snap.big||'').split(' · ').map((v,i)=>i?`<small>${esc(v)}${msTrend(m)}</small>`:`<b>${esc(v)}</b>`).join('')}</span></button>`).join('')}</div>`}
  function kv(L){return `<div class="uel">${L.map(x=>`<button type="button" class="uer" ${go(x[3])}><span class="ueav ueavn">${esc(String(x[0]))}</span><span class="uert"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span><span class="uerv">›</span></button>`).join('')}</div>`}
  function secA(r,D){if(r==='stud'||r==='doz')return '';/*Chat 6 17.12.: gleiche Zahlen wie oben im Band*/if(r==='stud')return card('Dein Lernstand',kv([[D.lkp!=null?D.lkp+'%':'–','Lernkarten sicher','nach Themen üben','fn:cardsHome'],[(D.asg||[]).length,'Aufträge offen',(D.asg||[]).length?'nächster zuerst':'alles erledigt','#auftrag'],[D.wk!=null?'+'+D.wk:'–','Punkte diese Woche','Rangliste der Klasse','fn:rkPop']]),`<button type="button" class="lyall" data-st2go="fn:cardsHome">Üben ›</button>`);
   if(r==='doz'||r==='all')return card('Stand der Klasse',kv([[D.subs||0,'Neue Abgaben','seit gestern','#kontrolle'],[D.subs7!=null?D.subs7:'–','Abgaben','in 7 Tagen','#kontrolle'],[D.cls!=null?D.cls:'–','Klassen','Klasse live öffnen','fn:clsOpen']]),`<button type="button" class="lyall" data-st2go="#kontrolle">Kontrolle ›</button>`);
@@ -13809,7 +13835,34 @@ window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div')
     if(cols.length===def.length){if(o.c){const have={};def.forEach((id,i)=>{const s=cols[i].firstElementChild;if(s)have[id]=s.outerHTML});ids.forEach((id,i)=>{cols[i].innerHTML=have[id]||(id==='qk'?genQk():id==='ku'?genKu():'')})}
      cols.forEach((c,i)=>{c.dataset.pkc=ids[i];c.draggable=true;const h=c.querySelector('header');if(h)h.title=TIP;if(o.hc.includes(ids[i]))c.remove();else c.classList.toggle('pkwide',o.w.includes(ids[i]))});
      const vis=ids.filter(x=>!o.hc.includes(x)),n=vis.length,wi=n>1?vis.findIndex(x=>o.w.includes(x)):-1;if(o.hc.length||o.w.length){g.classList.remove('pk3w0','pk3w1','pk3w2','pk2w0','pk2w1');g.classList.toggle('ue2',n===2&&wi<0);g.classList.toggle('pk1',n===1);if(wi>=0)g.classList.add('pk'+n+'w'+wi)}}}
+   if(g&&pc()){const cc=g.querySelector('.lycol[data-pkc="cal"]');if(cc&&!cc.querySelector('.mkc'))mkPut()}
+   if(g&&pc())todoFill();
+   requestAnimationFrame(longNames);
   }catch(e){console.warn('pk',e)}finally{busy=false}}
+
+ 
+ let mkOff=0;
+ function mkHTML(){const L=document.documentElement.lang||'de',loc=L.slice(0,2)==='fr'?'fr-CH':L.slice(0,2)==='en'?'en-GB':'de-CH';
+  let E=[];try{E=window.ueCalNext?window.ueCalNext(300):[]}catch(e){}
+  const now=new Date(),base=new Date(now.getFullYear(),now.getMonth()+mkOff,1),y=base.getFullYear(),m=base.getMonth(),off=(base.getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+  const iso=d=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),td=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  const cnt={};E.forEach(e=>{if(e&&e.d)cnt[String(e.d).slice(0,10)]=(cnt[String(e.d).slice(0,10)]||0)+1});
+  const wd=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(loc,{weekday:'short'}).replace('.','').slice(0,2));
+  let c='';for(let i=0;i<off;i++)c+='<i></i>';
+  for(let d=1;d<=days;d++){const k=iso(d),n=cnt[k]||0;c+=`<button type="button" class="mkd${k===td?' mkt':''}${n?' mke':''}" data-mkday="${k}" aria-label="${esc(new Date(y,m,d).toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long'}))}${n?' · '+n:''}">${d}</button>`}
+  const nx=E.slice(0,2).map(e=>{const d=new Date(String(e.d).slice(0,10)+'T12:00');return `<button type="button" class="mkn" data-mkday="${esc(String(e.d).slice(0,10))}"><b>${esc(e.t||'')}</b><small>${esc(d.toLocaleDateString(loc,{weekday:'short',day:'numeric',month:'short'}))}</small></button>`}).join('');
+  const mn=base.toLocaleDateString(loc,{month:'long',year:'numeric'});
+  return `<section class="lyc uec mkc"><header><span class="mkhd"><button type="button" class="mkar" data-mkmv="-1" aria-label="Voriger Monat">‹</button><b>${esc(mn.charAt(0).toUpperCase()+mn.slice(1))}</b><button type="button" class="mkar" data-mkmv="1" aria-label="Nächster Monat">›</button></span><button type="button" class="lyall" data-st2go="fn:ueCal">Kalender ›</button></header><div class="mkg">${wd.map(x=>`<span>${esc(x)}</span>`).join('')}${c}</div><div class="mkl">${nx||'<p class="ueempty">Keine weiteren Termine.</p>'}</div></section>`}
+ function mkPut(){if(!pc())return;const c=document.querySelector('#st2 .uegrid>.lycol[data-pkc="cal"]');if(!c)return;c.innerHTML=mkHTML();const h=c.querySelector('header');if(h)h.title=TIP}
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#st2 [data-mkmv],#st2 [data-mkday]');if(!t)return;e.preventDefault();e.stopPropagation();
+  if(t.dataset.mkmv){mkOff=Math.max(-12,Math.min(24,mkOff+ +t.dataset.mkmv));mkPut();const b=document.querySelector(`#st2 [data-mkmv="${t.dataset.mkmv}"]`);if(b)b.focus({preventScroll:true});return}
+  try{window.ueCal&&window.ueCal(t.dataset.mkday)}catch(x){}},true);
+
+ 
+ function todoFill(){if(!pc())return;const c=document.querySelector('#st2 .uegrid>.lycol[data-pkc="todo"] section');if(!c||c.querySelector('.pkqf'))return;const n=c.querySelectorAll('.uer,.st2i').length;if(n>=3)return;
+  const d=document.createElement('div');d.innerHTML=genQk();const R=[...d.querySelectorAll('.uer')].slice(0,Math.max(0,4-n));if(!R.length)return;
+  const w=document.createElement('div');w.className='pkqf';w.innerHTML=`<p class="pkqh">Schnell starten</p><div class="uel">${R.map(r=>r.outerHTML).join('')}</div>`;c.appendChild(w)}
+ function longNames(){document.querySelectorAll('#st2 .uert b,#st2 .mkn b,#st2 .uegrid .st2tx b').forEach(b=>{if(b.dataset.pkt)return;b.dataset.pkt=1;if(b.scrollWidth>b.clientWidth+1&&!b.title)b.title=b.textContent.trim()})}
  function rerender(flash){closeMenu();if(typeof window.ueRender==='function')window.ueRender();apply();
   if(flash)requestAnimationFrame(()=>flash.forEach(sel=>{const e=document.querySelector(sel);if(e){e.classList.remove('pkfl');void e.offsetWidth;e.classList.add('pkfl')}}))}
  const sel=(kind,i)=>kind==='k'?`#st2 .ueband .st2ks>:nth-child(${i+1})`:`#st2 .uegrid>.lycol:nth-child(${i+1})`;
