@@ -13522,8 +13522,8 @@ window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div')
  
  const SUB=new Map();
  const keep=d=>{if(Array.isArray(d))d.forEach(s=>{if(s&&s.id!=null&&'n' in s){const k=String(s.id),o=SUB.get(k);if(o&&o.payload&&o.payload.edited_at&&!(s.payload&&s.payload.edited_at))return;SUB.set(k,s)}});return d};
- const wrap=f=>{if(!f||f.__ag)return f;const w=function(fn){const r=f.apply(this,arguments);try{if(fn==='list_submissions'&&r&&r.then)r.then(keep,()=>{})}catch(e){}return r};w.__ag=1;return w};
- try{let cur=wrap(window.oxDB);Object.defineProperty(window,'oxDB',{configurable:true,get:()=>cur,set:v=>{cur=wrap(v)}})}catch(e){}
+ const wrap=f=>{if(!f||f.__ag)return f;const w=function(fn){const r=f.apply(this,arguments);try{if(fn==='list_submissions'&&r&&r.then)r.then(keep,()=>{})}catch(e){}return r};try{Object.keys(f).forEach(k=>{w[k]=f[k]})}catch(e){}w.__ag=1;return w};
+ try{let cur=wrap(window.oxDB);Object.defineProperty(window,'oxDB',{configurable:true,get:()=>cur,set:v=>{const p=cur;cur=wrap(v);try{if(p&&cur)Object.keys(p).forEach(k=>{if(!cur.hasOwnProperty(k))cur[k]=p[k]})}catch(e){}}})}catch(e){}/*AGFIX 17.12.*/
  const byId=id=>SUB.get(String(id));
  const isPaper=s=>!!(s&&s.n===1&&s.payload&&s.payload.paper);
  const state=s=>{if(!s)return null;if(!(s.payload&&s.payload.edited_at)&&!(s.ok>0))return 'todo';return s.ok>0?'pass':'fail'};
