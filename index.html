@@ -4629,6 +4629,7 @@ html[data-theme=dark] #v-wahl .we-n{background:#f4f4f2;color:#16171a}html[data-t
 @media (min-width:1100px){html body #v-wahl .wwrap .we-g{grid-template-columns:minmax(0,1fr)}html body #v-wahl .wwrap .we-t{flex-wrap:wrap}html body #v-wahl .wwrap .we-t>div{flex-basis:calc(100% - 40px)}html body #v-wahl .wwrap .we-go{margin-left:38px}}
 
 /*<KTSW*/
+/*KTFB>*/@supports not (color:color-mix(in srgb,red 50%,blue)){:root{--ktbg:radial-gradient(130% 75% at 50% 0%,#e8e9ec 0%,#fff 62%,#f8f9f9 100%);--ktbd:#d3d4d7;--ktsh:0 14px 32px rgba(58,61,67,.18);--ktrbd:#d2d4d5;--ktsub:#55585c}html[data-theme=dark]{--ktbg:radial-gradient(130% 75% at 50% 0%,#373a40 0%,#1b1c21 60%,#141518 100%);--ktbd:#484c53;--ktsub:#b7bac0}}/*<KTFB*/
 /*CKKT>*/
 #ckv#ckv{background:color-mix(in srgb,var(--ktink) 3.5%,var(--bg));color:var(--ktink);--ckr:20px;--ckr2:14px}
 #ckv#ckv .ckhd{position:relative}
@@ -11874,8 +11875,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$('medel');if(o)o.re
 .krres table,.krtab{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.krres td,.krtab td,.krtab th{padding:7px 6px;border-top:1px solid var(--line,#e3e2de);text-align:left;vertical-align:top}.krres td:last-child{text-align:right;font-weight:600;overflow-wrap:anywhere}.krres td:first-child{min-width:42%}.krtab td,.krtab th{overflow-wrap:anywhere}
 .krtab th{font-size:12.5px;color:var(--sub,#74736f);font-weight:600}
 .krscale{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:4px 0 8px}
-.krscale span{font-size:11px;line-height:1.15;text-align:center;padding:6px 2px;border-radius:6px;background:color-mix(in srgb,var(--c) 16%,transparent);color:#4a4a47;transition:.3s;overflow-wrap:anywhere}
-.krscale span.on{background:var(--c);color:#fff;opacity:1;font-weight:700;transform:scale(1.08);box-shadow:0 3px 10px color-mix(in srgb,var(--c) 45%,transparent)}
+.krscale span{font-size:11px;line-height:1.15;text-align:center;padding:6px 2px;border-radius:6px;background:rgba(0,0,0,.05);background:color-mix(in srgb,var(--c) 16%,transparent);color:#4a4a47;transition:.3s;overflow-wrap:anywhere}
+.krscale span.on{background:var(--c);color:#fff;opacity:1;font-weight:700;transform:scale(1.08);box-shadow:0 3px 10px rgba(0,0,0,.18);box-shadow:0 3px 10px color-mix(in srgb,var(--c) 45%,transparent)}
 .krscale.off{display:block}.krscale.off span{display:block;opacity:1;background:#efeeea;color:#4a4a47;font-size:13px}
 .krsvg{width:100%;height:auto;max-height:280px;margin-top:6px;font-family:inherit}
 .krsvg .ax line{stroke:#b9b8b3;stroke-width:1.5}.krsvg .tk{font-size:15px;fill:#74736f}.krsvg .tl{font-size:16px;font-weight:600;fill:#3a3a38}.krsvg .tv{font-size:19px;font-weight:700;fill:#141414}
@@ -11918,9 +11919,9 @@ html:not(.kraft-on) .krpage{display:none!important}
 @media(max-width:720px){.krpb{grid-template-columns:1fr auto}.krpb div{grid-column:1/3;order:3}.krpb em{grid-column:1/3;order:4}}
 
 /* 15.12. Lesbarkeit: Ergebniszahl in Stufenfarbe, abgedunkelt (hell) bzw. aufgehellt (dunkel) */
-.krres>b.lv{color:color-mix(in srgb,var(--c) 62%,#000)}
-html[data-theme=dark] .krres>b.lv{color:color-mix(in srgb,var(--c) 78%,#fff)}
-html[data-theme=dark] .krscale span{color:#cfcfcb;background:color-mix(in srgb,var(--c) 22%,#1c1c1c)}
+.krres>b.lv{color:inherit;color:color-mix(in srgb,var(--c) 62%,#000)}
+html[data-theme=dark] .krres>b.lv{color:inherit;color:color-mix(in srgb,var(--c) 78%,#fff)}
+html[data-theme=dark] .krscale span{color:#cfcfcb;background:#2a2a2a;background:color-mix(in srgb,var(--c) 22%,#1c1c1c)}
 html[data-theme=dark] .krscale span.on{color:#fff}
 html[data-theme=dark] .krscale.off span{color:#c8c8c4}
 .krscale span.on.lt{color:#141414}
@@ -11955,7 +11956,7 @@ html[data-theme=dark] .krchk.lt-bad{background:#3a1712;color:#ffd2c8;border-colo
 .krdet>ul,.krdet>ol{margin:0 0 14px}
 .krrisk{gap:8px}
 .krrisk label{border:1px solid var(--line,#e3e2de);border-radius:12px;background:var(--bg,#fff);padding:11px 12px!important;align-items:center!important;transition:border-color .15s,background .15s}
-.krrisk label.on{border-color:#c0392b;background:color-mix(in srgb,#c0392b 7%,var(--bg,#fff))}
+.krrisk label.on{border-color:#c0392b;background:#fbeeec;background:color-mix(in srgb,#c0392b 7%,var(--bg,#fff))}
 .krrisk input{accent-color:#c0392b}
 .krbp{align-items:end}
 .krun{position:relative;display:block}
@@ -12035,10 +12036,10 @@ html.krovon,html.krovon body{overflow:hidden}
 .krov .krrisk input{width:22px!important;height:22px!important;margin:0!important;flex:none;padding:0!important}
 .krov [data-kovrisk] details.krfold{border-radius:16px;background:var(--card,#f3f2ef)}.krov [data-kovrisk] details.krfold>summary::after{display:none}
 
-.krcmp{margin:10px 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,currentColor 6%,transparent);border-left:4px solid #9a9995}.krcmp b{display:block;font-size:15px}.krcmp span{font-size:13px;opacity:.8}
+.krcmp{margin:10px 0;padding:10px 14px;border-radius:12px;background:rgba(127,127,127,.08);background:color-mix(in srgb,currentColor 6%,transparent);border-left:4px solid #9a9995}.krcmp b{display:block;font-size:15px}.krcmp span{font-size:13px;opacity:.8}
 .krcmp.up{border-color:#2e8b57}.krcmp.down{border-color:#c0392b}
 .krbat .krbatc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}.krbat .krbatc button{border:1px solid var(--line,#d9d8d3);background:transparent;color:inherit;border-radius:999px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
-.krbat .krbatc button.on{background:currentColor;border-color:currentColor}.krbat .krbatc button.on{color:inherit}.krbat .krbatc button.on{background:color-mix(in srgb,currentColor 88%,transparent);color:var(--card,#fff)}
+.krbat .krbatc button.on{background:currentColor;border-color:currentColor}.krbat .krbatc button.on{color:inherit}.krbat .krbatc button.on{background:currentColor;background:color-mix(in srgb,currentColor 88%,transparent);color:var(--card,#fff)}
 .krbatl{margin:6px 0 0;padding-left:22px}.krbatl li{margin:4px 0}.krbatl a{font-weight:700;color:inherit}
 html:not(.adm) #v-kwahl .krnote{display:none}
 .krlsamp{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}.krlsamp span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px}
@@ -12049,10 +12050,25 @@ html:not(.adm) #v-kwahl .krnote{display:none}
 .krest{margin-top:8px}
 #krov .kovres .krcmp{display:none}
 /* B 17.12.: krov tile style (KTSW vars) */
-.krov .kovres,.krov [data-kovrisk] details.krfold,.krov .kovhist,.krov .kovnext,.krov .krlvbox{background:var(--ktbg,var(--card,#f3f2ef));border:1px solid var(--ktbd,#e2e4e8);box-shadow:var(--ktsh,none);border-radius:20px;color:var(--ktink,#16171a)}
+.krov .kovres,.krov [data-kovrisk] details.krfold,.krov .kovhist,.krov .kovnext{background:var(--ktbg,var(--card,#f3f2ef));border:1px solid var(--ktbd,#e2e4e8);box-shadow:var(--ktsh,none);border-radius:20px;color:var(--ktink,#16171a)}
 .krov .krovh,.krov .krovst{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 .krov :is(label,button,small,b,td,th){overflow-wrap:break-word;min-width:0}
 .krov .krrisk label{background:var(--ktrow,#fff);border:1px solid var(--ktrbd,#e7e9ec);border-radius:14px;padding:10px 12px}
+/* B 1712 scale */
+.krscale span{line-height:1.3}
+.krscale.off span{line-height:1.35}
+@media(max-width:720px){.krscale{gap:3px}.krscale span{font-size:12px;line-height:1.25;padding:6px 1px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}}
+/* B 1712 kraft phone */
+@media(max-width:600px){.krsvg .tk{font-size:25px}.krsvg .tl{font-size:25px}.krsvg .tv{font-size:29px}.krsvg{max-height:none}
+.krtab th,.krtab td{overflow-wrap:normal;word-break:normal;hyphens:manual}
+table.krtab.kcard,table.krtab.kcard tbody{display:block}table.krtab.kcard tr:first-child{display:none}
+table.krtab.kcard tr{display:block;padding:10px 0;border-top:1px solid var(--line,#e3e2de)}
+table.krtab.kcard td{display:flex;gap:10px;border:0;padding:2px 0;font-size:14px;line-height:1.4}
+table.krtab.kcard td:first-child{display:block;font-size:15px;padding-bottom:4px}
+table.krtab.kcard td[data-l]:not(:first-child)::before{content:attr(data-l);flex:0 0 38%;color:var(--sub,#74736f);font-size:13px}}
+@media(max-width:600px){.krres table tr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;border-top:1px solid var(--line,#e3e2de);padding:7px 0}.krres table td{display:block;border:0;padding:0}.krres table td:first-child{flex:1 1 55%;min-width:0}.krres table td:last-child{flex:0 1 auto;margin-left:auto;text-align:right}}
+@media(max-width:600px){.krscale{display:flex!important;flex-wrap:wrap;gap:4px}.krscale span{flex:1 0 auto;min-width:3.6em;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;padding:6px 6px;white-space:nowrap}}
+.krscale span{font-size:12.5px}@media(max-width:600px){.krscale span{font-size:12px}}
 
 /* Kraft – Fälle, Dunkelmodus (Quelle bt/kraft_lern.css) */
 .krfcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:8px 0 4px}
@@ -12543,6 +12559,11 @@ var KDT=0;function krDueDeco(){if(!document.documentElement.classList.contains('
 try{new MutationObserver(function(){clearTimeout(KDT);KDT=setTimeout(krDueDeco,120)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 setTimeout(krDueDeco,900);
 })();
+
+/* B 1712 kcard */
+(function(){var cv=document.createElement('canvas').getContext('2d');function wide(td){var cs=getComputedStyle(td),w=td.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);cv.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;return (td.textContent||'').split(/\s+/).some(function(x){return x&&cv.measureText(x).width>w+1})}
+function fix(){if(innerWidth>600)return;document.querySelectorAll('table.krtab:not([data-kc])').forEach(function(t){if(!t.getClientRects().length)return;t.setAttribute('data-kc','1');var R=t.rows;if(!R.length||!R[0].cells[0]||R[0].cells[0].tagName!=='TH')return;var H=[].map.call(R[0].cells,function(c){return c.textContent.trim()});var b=false;for(var i=1;i<R.length;i++)[].forEach.call(R[i].cells,function(c,j){if(H[j])c.setAttribute('data-l',H[j]);if(!b&&wide(c))b=true});if(!b&&t.getBoundingClientRect().width>t.parentElement.clientWidth+1)b=true;if(b&&H.length>=3)t.classList.add('kcard')})}
+var tm;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(fix,60)}).observe(document.documentElement,{childList:true,subtree:true});addEventListener('hashchange',function(){setTimeout(fix,200)});addEventListener('resize',function(){document.querySelectorAll('table.krtab[data-kc]').forEach(function(t){t.removeAttribute('data-kc');t.classList.remove('kcard')});fix()})})();
 
 /* Oxivo Kraftdiagnostik – Lernen (Etappen 5–9): Navigation, Lernkarten, Battle-Generatoren, Kraft-Fälle 101–122.
    Quelle: bt/kraft_lern.js · wird von tools/kraft/splice.py nach bt/kraft.js eingespielt. Alles nur sichtbar mit kraft-on (Admin-Vorschau). */

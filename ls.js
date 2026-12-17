@@ -12,6 +12,10 @@ if(window.oxLs)return;
 const K='oxivo-ls-v1';
 /* ---------- Sprache: DE-Text → [EN, FR]. {0}, {1} … = Platzhalter ---------- */
 const L10={
+'Dein Verlauf':['Your progress','Ton évolution'],
+'Stress (PSS-4)':['Stress (PSS-4)','Stress (PSS-4)'],
+'Wohlbefinden (WHO-5)':['Well-being (WHO-5)','Bien-être (WHO-5)'],
+'Ziel':['Goal','Objectif'],
 '4 · Essgewohnheiten':['4 · Eating habits','4 · Habitudes alimentaires'],
 '5 · Schlaf':['5 · Sleep','5 · Sommeil'],
 '6 · Stress und Erholung':['6 · Stress and recovery','6 · Stress et récupération'],
@@ -622,17 +626,17 @@ const LS1=[
  {k:'form',t:'sel',l:'Ernährungsform',o:[['gem','gemischt'],['veg','vegetarisch'],['vgn','vegan'],['and','andere']]},TX('all','Allergien oder Unverträglichkeiten'),
  {s:'4 · Essgewohnheiten',d:'Wie und wo du isst – hilft, Empfehlungen alltagstauglich zu machen.'},{k:'meals',t:'sel',l:'Mahlzeiten pro Tag',o:[['1','1'],['2','2'],['3','3'],['4','4 oder mehr']]},Y('regz','Isst du ungefähr zu regelmässigen Zeiten?'),{k:'emo',t:'sel',l:'Essen bei Stress oder Emotionen',o:[['n','nein'],['j','ja'],['b','möchte ich besprechen']]},{k:'koch',t:'sel',l:'Kochst du selbst?',o:[['j','ja'],['t','teilweise'],['n','nein']]},{k:'ausw',t:'sel',l:'Auswärts essen',o:[['s','selten'],['1','1–2× pro Woche'],['3','3–5× pro Woche'],['t','täglich']]},{k:'verd',t:'sel',l:'Verdauung',o:[['r','regelmässig'],['u','unregelmässig'],['b','Beschwerden']]},
  {s:'5 · Schlaf',d:'Schlaf ist die Basis für Erholung und Trainingsfortschritt.'},N('sh','Schlaf pro Nacht (h)',2,{ch:[5,6,7,8,9],min:2,max:14,sep:{1:','}}),S10('sq','Schlafqualität (0 = sehr schlecht, 10 = sehr gut)'),S10('se','Erholt beim Aufwachen (0 = gar nicht, 10 = völlig)'),
- {s:'6 · Stress und Erholung',pg:3,d:'Hohe Belastung bremst die Erholung.'},INF('Wie oft hattest du im letzten Monat …','0 = nie · 1 = fast nie · 2 = manchmal · 3 = ziemlich oft · 4 = sehr oft'),
+ {s:'6 · Stress und Erholung',d:'Hohe Belastung bremst die Erholung.'},INF('Wie oft hattest du im letzten Monat …','0 = nie · 1 = fast nie · 2 = manchmal · 3 = ziemlich oft · 4 = sehr oft'),
  LK('pss1','… das Gefühl, wichtige Dinge in deinem Leben nicht beeinflussen zu können?',PSSO),LK('pss2','… Zuversicht, deine persönlichen Probleme bewältigen zu können?',PSSO),
  LK('pss3','… das Gefühl, dass sich die Dinge zu deinen Gunsten entwickeln?',PSSO),LK('pss4','… das Gefühl, dass sich die Schwierigkeiten so häufen, dass du sie nicht mehr bewältigen kannst?',PSSO),
  S10('erh','Erholung im Alltag (0 = keine, 10 = sehr gut)'),
- {s:'7 · Wohlbefinden',d:'Wie es dir im Moment geht.'},INF('In den letzten zwei Wochen …','5 = die ganze Zeit · 4 = meistens · 3 = etwas mehr als die Hälfte der Zeit · 2 = etwas weniger als die Hälfte · 1 = ab und zu · 0 = zu keinem Zeitpunkt'),
+ {s:'7 · Wohlbefinden',pg:3,d:'Wie es dir im Moment geht.'},INF('In den letzten zwei Wochen …','5 = die ganze Zeit · 4 = meistens · 3 = etwas mehr als die Hälfte der Zeit · 2 = etwas weniger als die Hälfte · 1 = ab und zu · 0 = zu keinem Zeitpunkt'),
  LK('w1','… war ich froh und guter Laune.',WHOO),LK('w2','… habe ich mich ruhig und entspannt gefühlt.',WHOO),LK('w3','… habe ich mich energisch und aktiv gefühlt.',WHOO),
  LK('w4','… habe ich mich beim Aufwachen frisch und ausgeruht gefühlt.',WHOO),LK('w5','… war mein Alltag voller Dinge, die mich interessieren.',WHOO),
- {s:'8 · Genussmittel',pg:4,d:'Ehrliche Angaben helfen, passende Schritte zu finden.'},Y('smoke','Rauchst du (Zigaretten, E-Zigarette, Snus, Shisha)?'),N('cig','Zigaretten pro Tag',2,{ch:[0,5,10,15,20],min:0,max:80}),
+ {s:'8 · Genussmittel',d:'Ehrliche Angaben helfen, passende Schritte zu finden.'},Y('smoke','Rauchst du (Zigaretten, E-Zigarette, Snus, Shisha)?'),N('cig','Zigaretten pro Tag',2,{ch:[0,5,10,15,20],min:0,max:80}),
  H(N('alkd','Alkohol (Tage/Woche)',1,{ch:[0,1,2,3,4,5,6,7],min:0,max:7}),'1 Glas = 3 dl Bier, 1 dl Wein oder 2 cl Schnaps'),N('alkg','Gläser pro Trinktag',2,{ch:[1,2,3,4,5],min:0,max:30}),N('caf','Kaffee oder Energy-Drinks pro Tag',2,{ch:[0,1,2,3,4],min:0,max:20}),
  {s:'9 · Ziele',d:'Konkret und messbar, jeweils mit Datum.'},{k:'z1',t:'goal',l:'Kurzfristig (bis 4 Wochen)'},{k:'z2',t:'goal',l:'Mittelfristig (bis zum Retest, 8–12 Wochen)'},{k:'z3',t:'goal',l:'Langfristig (6–12 Monate)'},TX('motw','Was motiviert dich dabei?'),{k:'bereit',t:'sel',l:'Bereitschaft zur Veränderung',o:[['4','sehr hoch'],['3','hoch'],['2','mittel'],['1','gering']]},
- {s:'10 · Alltag und Begleitung',d:'Was im Alltag hilft oder bremst – und wie wir zusammenarbeiten.'},S10('mot','Motivation (0 = keine, 10 = sehr hoch)'),N('zeit','Zeit für Bewegung (h/Woche)',2,{ch:[1,2,3,5,7],min:0,max:40}),TX('job','Beruf / Alltag, Arbeitszeiten (Schicht?)'),TX('hue','Was ist deine grösste Hürde?'),TX('erw','Was erwartest du von der Begleitung?'),{k:'chk',t:'sel',l:'Check-in gewünscht',o:[['w','wöchentlich'],['2','alle 2 Wochen'],['m','monatlich']]},{k:'rt',t:'date',l:'Retest (in 8–12 Wochen)'},
+ {s:'10 · Alltag und Begleitung',d:'Was im Alltag hilft oder bremst – und wie wir zusammenarbeiten.'},S10('mot','Motivation (0 = keine, 10 = sehr hoch)'),TX('job','Beruf / Alltag, Arbeitszeiten (Schicht?)'),TX('hue','Was ist deine grösste Hürde?'),TX('erw','Was erwartest du von der Begleitung?'),{k:'chk',t:'sel',l:'Check-in gewünscht',o:[['w','wöchentlich'],['2','alle 2 Wochen'],['m','monatlich']]},N('zeit','Zeit für Bewegung (h/Woche)',2,{ch:[1,2,3,5,7],min:0,max:40}),{k:'rt',t:'date',l:'Retest (in 8–12 Wochen)'},
  {k:'cons',t:'cons',l:'Ich bin einverstanden, dass meine Gesundheitsangaben im Kundenprofil gespeichert werden.'}];
 const MEALS=['Frühstück','Znüni','Mittagessen','Zvieri','Abendessen','Später / Snacks','Getränke über den Tag'];
 const A1=['Arbeit / Ausbildung','Zeitdruck','Familie, Beziehung','Finanzen','Gesundheit','Training / Wettkampf'];
@@ -640,7 +644,7 @@ const A2=['Ich will alles perfekt machen.','Ich kann schlecht Nein sagen.','Ich 
 const A3=['Körper (Verspannung, Herzklopfen, Schlaf)','Gedanken (Grübeln, Konzentration)','Gefühle (gereizt, niedergeschlagen)','Verhalten (mehr essen, weniger Bewegung, Rückzug)'];
 const CBI=['Wie oft bist du müde?','Wie oft bist du körperlich erschöpft?','Wie oft bist du emotional erschöpft?','Wie oft denkst du: «Ich kann nicht mehr»?','Wie oft fühlst du dich ausgelaugt?','Wie oft fühlst du dich schwach und anfällig für Krankheiten?'];
 const CBIO=[['immer',100],['oft',75],['manchmal',50],['selten',25],['nie',0]];
-const PROT={ls:{c:'LS1',n:'Lebensstil-Fragebogen',p:4},ep:{c:'EP1',n:'Ernährungsprotokoll',p:3},sp:{c:'SP1',n:'Schlafprotokoll',p:1},st:{c:'ST1',n:'Stressprotokoll',p:2}};
+const PROT={ls:{c:'LS1',n:'Lebensstil-Fragebogen',p:3},ep:{c:'EP1',n:'Ernährungsprotokoll',p:3},sp:{c:'SP1',n:'Schlafprotokoll',p:1},st:{c:'ST1',n:'Stressprotokoll',p:2}};
 
 /* ---------- Auswertung ---------- */
 const AMP=['g','y','r'],AMPT={g:'im Richtwert',y:'Verbesserung möglich',r:'Schwerpunkt'};
@@ -735,7 +739,7 @@ const CSS=`#lsov{position:fixed;inset:0;z-index:9050;background:var(--bg,#fff);c
 #lsov .lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 #lsov label{display:flex;flex-direction:column;gap:4px;font-size:13px}
 #lsov input,#lsov select,#lsov textarea{font:inherit;padding:8px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#fff);color:inherit;min-height:42px;min-width:0;width:100%;box-sizing:border-box}
-#lsov input.bad{border-color:#c0392b;background:color-mix(in srgb,#c0392b 8%,transparent)}
+#lsov input.bad{border-color:#c0392b;background:rgba(192,57,43,.08);background:color-mix(in srgb,#c0392b 8%,transparent)}
 #lsov .lq{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line,#e3e3e3);flex-wrap:wrap}#lsov .lq>span{flex:1 1 220px}
 #lsov .lyn{display:flex;gap:6px;flex-wrap:wrap}#lsov .lyn button{min-width:48px;min-height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line,#ccc);background:none;color:inherit;cursor:pointer}
 #lsov .lyn button[aria-pressed=true]{background:var(--ink,#141414);color:var(--bg,#fff);border-color:var(--ink,#141414)}
@@ -782,7 +786,7 @@ const CSS=`#lsov{position:fixed;inset:0;z-index:9050;background:var(--bg,#fff);c
 #lsov fieldset.lfs label{font-size:13px;font-weight:600;color:var(--sub,#555)}
 #lsov fieldset.lfs input{background:var(--bg,#fff);border-color:var(--line,#ddd);min-height:46px;font-size:16px;font-weight:600;color:var(--ink,#141414)}
 #lsov fieldset.lfs input.done:not(.bad){border-color:#2f855a}
-#lsov input:focus,#lsov select:focus,#lsov textarea:focus{outline:none;border-color:var(--ink,#141414);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink,#141414) 14%,transparent)}
+#lsov input:focus,#lsov select:focus,#lsov textarea:focus{outline:none;border-color:var(--ink,#141414);box-shadow:0 0 0 3px rgba(20,20,20,.14);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink,#141414) 14%,transparent)}
 #lsov .lprog{position:sticky;top:64px;z-index:2;display:flex;align-items:center;gap:12px;background:var(--bg,#fff);padding:8px 0 10px;margin:0 0 6px}
 #lsov .lprog i{flex:1;height:8px;border-radius:99px;background:var(--card,#eee);overflow:hidden}
 #lsov .lprog b{display:block;height:100%;border-radius:99px;background:var(--ink,#141414);transition:width .3s}
@@ -804,7 +808,7 @@ const CSS=`#lsov{position:fixed;inset:0;z-index:9050;background:var(--bg,#fff);c
 #lsov .lnav::-webkit-scrollbar{display:none}
 #lsov .lnav button{flex:none;display:flex;align-items:center;gap:6px;min-height:34px;padding:0 12px 0 5px;border-radius:99px;border:1px solid var(--line,#ddd);background:var(--bg,#fff);color:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 #lsov .lnav em{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--card,#eee);font-size:12px;font-weight:800}
-#lsov .lnav button.part em{background:color-mix(in srgb,#d69e2e 30%,var(--card,#eee))}
+#lsov .lnav button.part em{background:#f1dcb4;background:color-mix(in srgb,#d69e2e 30%,var(--card,#eee))}
 #lsov .lnav button.full em{background:#2f855a;color:#fff}
 #lsov .lnav button.cur{border-color:var(--ink,#141414);background:var(--ink,#141414);color:var(--bg,#fff)}
 #lsov .lnav button.cur em{background:var(--bg,#fff);color:var(--ink,#141414)}
@@ -883,7 +887,7 @@ const CSS=`#lsov{position:fixed;inset:0;z-index:9050;background:var(--bg,#fff);c
 #lsov fieldset.lfs .lg{gap:8px}
 #lsov fieldset.lfs .lg>label{background:var(--kr);border:1px solid var(--krb);border-radius:15px;padding:10px 12px;color:var(--ki)}
 #lsov fieldset.lfs .lg>label.lbd{background:none;border:0;padding:0}
-#lsov fieldset.lfs .lyn{background:color-mix(in srgb,var(--ki) 7%,transparent);border:0;border-radius:14px;padding:4px;gap:4px}
+#lsov fieldset.lfs .lyn{background:rgba(22,23,26,.07);background:color-mix(in srgb,var(--ki) 7%,transparent);border:0;border-radius:14px;padding:4px;gap:4px}
 #lsov fieldset.lfs .lyn button{border-radius:11px;min-height:42px;color:var(--ki)}
 #lsov fieldset.lfs .lyn button[aria-pressed=true]{background:#16171a;color:#fff;font-weight:800;box-shadow:0 1px 2px rgb(22 23 26/.08),0 3px 10px rgb(22 23 26/.12)}
 #lsov fieldset.lfs .lsc button,#lsov .lchips button{background:var(--kr);border:1px solid var(--krb);color:var(--ki)}
@@ -914,7 +918,7 @@ html[data-theme=dark] #lsov fieldset.lfs .lyn button[aria-pressed=true],html[dat
 /* B 17.12. 18:22: Auswahl ab 3 Möglichkeiten als ganze Zeilen untereinander (Liste mit Radio-Punkt) */
 #lsov fieldset.lfs .lqk .lyn{display:flex!important;flex-direction:column;gap:6px;background:none;padding:0;border-radius:0;max-width:none;width:100%}
 #lsov fieldset.lfs .lqk .lyn button{flex:none;display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 14px;text-align:left;font-size:15px;font-weight:600;line-height:1.3;border-radius:13px;background:var(--kr,#fff);border:1px solid var(--krb,#e7e9ec);color:var(--ki,#16171a);box-shadow:none;transform:none}
-#lsov fieldset.lfs .lqk .lyn button::before{content:'';flex:none;width:20px;height:20px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ki,#16171a) 30%,transparent);box-sizing:border-box}
+#lsov fieldset.lfs .lqk .lyn button::before{content:'';flex:none;width:20px;height:20px;border-radius:50%;border:2px solid rgba(22,23,26,.3);border:2px solid color-mix(in srgb,var(--ki,#16171a) 30%,transparent);box-sizing:border-box}
 #lsov fieldset.lfs .lqk .lyn button[aria-pressed=true]{background:#16171a;border-color:#16171a;color:#fff;font-weight:700;box-shadow:0 3px 10px rgb(22 23 26/.14)}
 #lsov fieldset.lfs .lqk .lyn button[aria-pressed=true]::before{border:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.3l3 3 6-6.3' fill='none' stroke='%2316171a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
 html[data-theme=dark] #lsov fieldset.lfs .lqk .lyn button{background:rgb(255 255 255/.04)}
@@ -926,9 +930,10 @@ html[data-theme=dark] #lsov fieldset.lfs .lqk .lyn button[aria-pressed=true]::be
 #lsov.lwizon .lnav button.cur{box-shadow:none}
 #lsov.lwizon .lnav button em{box-shadow:none!important;outline:0}
 #lsov.lwizon .lnav button.cur em{background:var(--ink,#16171a)!important;color:var(--bg,#fff)!important}
-#lsov.lwizon .lnav button.full:not(.cur) em{background:color-mix(in srgb,#2e8b57 16%,var(--card,#eee));color:#1f6e43}
+#lsov.lwizon .lnav button.full:not(.cur) em{background:#d7e8dd;background:color-mix(in srgb,#2e8b57 16%,var(--card,#eee));color:#1f6e43}
 html[data-theme=dark] #lsov.lwizon .lnav button.full:not(.cur) em{color:#7fd6a2}
-@media(max-width:600px){#lsov.lwizon .lnav{gap:0;justify-content:space-between;padding-left:2px;padding-right:2px}#lsov.lwizon .lnav button{flex:0 0 auto;width:auto;max-width:none;min-width:0;padding:0}#lsov.lwizon .lnav button em{width:min(28px,calc((100vw - 40px) / 10 - 5px));height:min(28px,calc((100vw - 40px) / 10 - 5px));font-size:12.5px}#lsov.lwizon .lnav button.cur em{box-shadow:none!important}}`;
+@media(max-width:600px){#lsov.lwizon .lnav{gap:0;justify-content:space-between;padding-left:2px;padding-right:2px}#lsov.lwizon .lnav button{flex:0 0 auto;width:auto;max-width:none;min-width:0;padding:0}#lsov.lwizon .lnav button em{width:min(28px,calc((100vw - 40px) / 10 - 5px));height:min(28px,calc((100vw - 40px) / 10 - 5px));font-size:12.5px}#lsov.lwizon .lnav button.cur em{box-shadow:none!important}}
+#lsov .lpill{font-size:12px}`;
 
 let ST={pid:'',tab:'kunde',ed:null};
 function D0(){return load()}
@@ -1101,7 +1106,7 @@ function kbHTML(P,r,L){L=L||[r];const R=lsEval(r.A),A=r.A,pl=(r.plan||[]).filter
  return `<div class="ber kb"><p class="kbi">${T('Hallo {0}, hier ist deine Auswertung vom {1}. Grün heisst: passt. Gelb: hier lohnt sich etwas. Rot: hier setzen wir an.',E(String(P.n).split(' ')[0]),dch(r.d))}</p>
 <table class="rt kbt"><thead><tr><th>${T('Bereich')}</th>${prev?`<th>${T('Vorher')} · ${dch(prev.d)}</th>`:''}<th>${T('Jetzt')}</th><th>${T('Was heisst das für mich?')}</th></tr></thead><tbody>${R.map((x,i)=>`<tr class="kb-${x.a||'n'}"><td><b>${E(x.l)}</b></td>${prev?`<td><span class="amp ${RP[i].a||'n'}"></span><small>${E(RP[i].v)}</small></td>`:''}<td><span class="amp ${x.a||'n'}"></span><small>${E(x.v)}</small></td><td>${E(txt(x))}</td></tr>`).join('')}</tbody></table>
 <h3>${T('Deine Ziele')}</h3><ul>${[['z1','Kurzfristig'],['z2','Mittelfristig'],['z3','Langfristig']].filter(([k])=>A[k]).map(([k,l])=>`<li><b>${T(l)}${A[k+'d']?T(' · bis {0}',dch(A[k+'d'])):''}:</b> ${E(A[k])}</li>`).join('')||`<li>${T('Noch keine Ziele festgelegt.')}</li>`}</ul>
-<h3>${T('Meine 3 Schritte')}</h3>${pl.length?`<ol class="kbs">${pl.map(x=>`<li>${E(x)}</li>`).join('')}</ol>`:`<p class="lsub">${T('Die Schritte vereinbaren wir im nächsten Gespräch.')}</p>`}
+${lsTrendH(L)}<h3>${T('Meine 3 Schritte')}</h3>${pl.length?`<ol class="kbs">${pl.map(x=>`<li>${E(x)}</li>`).join('')}</ol>`:`<p class="lsub">${T('Die Schritte vereinbaren wir im nächsten Gespräch.')}</p>`}
 ${rt?`<p class="kbrt"><b>${T('Nächster Check')}:</b> ${dch(rt)} – ${T('dann sehen wir, was sich verändert hat.')}</p>`:''}
 <p class="lsub">${T('Diese Auswertung ersetzt keine ärztliche Abklärung. Grundlagen: Schweizer und internationale Empfehlungen (u. a. WHO, SGE/BLV, ESC).')}</p></div>`}
 
@@ -1110,41 +1115,41 @@ const PCSS=`.kbt{width:100%;border-collapse:collapse;margin:4mm 0}.kbt td,.kbt t
 .page{width:210mm;height:297mm;padding:13mm 15mm 14mm;position:relative;page-break-after:always;overflow:hidden}.page:last-child{page-break-after:auto}
 .reg{position:absolute;width:5mm;height:5mm;background:#141414}.tl{top:6mm;left:6mm}.tr{top:6mm;right:6mm}.bl{bottom:6mm;left:6mm}.br{bottom:6mm;right:6mm}
 .hd{display:flex;gap:4mm;align-items:flex-start;border-bottom:2px solid #141414;padding-bottom:3mm;margin-bottom:3mm}.hd .t{flex:1}.kick{font-size:7.5pt;letter-spacing:.12em;color:#6b6b67;font-weight:700}
-.hd h1{margin:1mm 0 0;font-size:17pt}.qrw{text-align:center;font-size:6.5pt;color:#555;font-weight:700}.qrw svg{width:19mm;height:19mm;display:block}
+.hd h1{margin:1mm 0 0;font-size:17pt}.qrw{text-align:center;font-size:6.5pt;color:#555;font-weight:700}.qrw svg{width:19mm;height:19mm;display:block}.pfol .hd{padding-bottom:1.5mm;margin-bottom:2mm;align-items:center}.pfol .hd h1{font-size:12.5pt;margin:.5mm 0 0}.pfol .qrw svg{width:15mm;height:15mm}.pfol .hd .who{flex:1.3;margin:0 2mm 0 0;align-self:flex-end}.pfol .hd .t{flex:1}.tx2{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}.tx3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 5mm}
 .who{display:flex;gap:4mm;align-items:flex-end;margin:0 0 2mm}.lab{font-size:7pt;color:#666;margin-bottom:1mm;display:block}.line{border-bottom:1px solid #141414;height:7mm;font-size:11pt;padding:1mm 1mm 0}
 .dg{display:inline-flex}.dg i{width:5.2mm;height:7mm;border:1px solid #141414;margin-right:-1px;display:inline-block;font-style:normal;text-align:center;line-height:7mm;font-size:11pt}.dg i.sep{border:0;width:3mm;font-weight:700}
 h2{font-size:9.5pt;letter-spacing:.06em;text-transform:uppercase;margin:2.6mm 0 1.2mm;padding:1.2mm 2mm;background:#141414;color:#fff;border-radius:1.5mm}.pwhy{margin:0 0 1.2mm;font-size:8.5pt;color:#55554f;font-style:italic}
 .r{display:flex;align-items:center;gap:3mm;padding:1.1mm 0;border-bottom:1px solid #e2e0db;font-size:9.2pt}.r>span:first-child{flex:1}
 .yn{display:inline-flex;gap:3mm;font-size:8.5pt}.yn b{display:inline-flex;align-items:center;gap:1.2mm;font-weight:400}.bx{width:4.2mm;height:4.2mm;border:1.2px solid #141414;display:inline-block}
 .sc{display:inline-flex;gap:1.4mm}.sc b{width:5.4mm;height:5.4mm;border:1.1px solid #141414;border-radius:50%;font-size:6.5pt;display:inline-flex;align-items:center;justify-content:center;font-weight:400;color:#444}
-.grid{display:grid;gap:2.2mm 5mm;margin:1.5mm 0;grid-template-columns:repeat(4,1fr)}
+.grid{display:grid;gap:2.2mm 5mm;margin:1.5mm 0;grid-template-columns:repeat(4,1fr)}.grid.g5{grid-template-columns:repeat(5,1fr);gap:2mm 4mm}
 table{width:100%;border-collapse:collapse;font-size:8.6pt}th{font-size:7pt;text-transform:uppercase;letter-spacing:.04em;color:#555;text-align:left;padding:1.2mm;border-bottom:1.5px solid #141414}td{border-bottom:1px solid #bbb;border-right:1px solid #e2e0db;padding:1mm 1.5mm;vertical-align:top}td:last-child{border-right:0}
 .ft{position:absolute;left:15mm;right:15mm;bottom:9mm;display:flex;justify-content:space-between;gap:6mm;font-size:7pt;color:#666;border-top:1px solid #ccc;padding-top:1.5mm}.tip{font-size:7.8pt;color:#555;margin:1mm 0}
 .sig{display:grid;grid-template-columns:2fr 1fr;gap:6mm;margin-top:2mm}
 .ber table{font-size:9pt}.ber td,.ber th{padding:1.6mm}.amp{display:inline-block;width:3.4mm;height:3.4mm;border-radius:50%;vertical-align:-.5mm;margin-right:1.5mm;border:1px solid rgba(0,0,0,.3)}.amp.g{background:#2f855a}.amp.y{background:#d69e2e}.amp.r{background:#c0392b}.lsub{font-size:7.5pt;color:#555}.lbox{border:1px solid #ccc;border-radius:2mm;padding:3mm;margin-bottom:3mm}h3{font-size:11pt;margin:4mm 0 1.5mm}`;
 const LSCSS='.amp{display:inline-block;width:3.2mm;height:3.2mm;border-radius:50%;vertical-align:-.5mm;margin-right:1.5mm}.amp.g{background:#2f9e5a}.amp.y{background:#e8b21f}.amp.r{background:#d64545}.amp.n{background:#cfcfcf}.lsum{display:flex;gap:6mm;margin:1mm 0 2.5mm;font-size:9pt}.lsum b{font-size:11pt;margin-right:.8mm}.ber h3{font-size:7.5pt;letter-spacing:1.5pt;text-transform:uppercase;color:#666;margin:3.2mm 0 1.2mm;padding-bottom:1.2mm;border-bottom:.4pt solid #cfcfcf}.ber ul{margin:0}.ber .rt td,.ber .rt th{font-size:7.9pt;padding:1mm 1.4mm;line-height:1.25}.ber .rt td:nth-child(3){font-size:7.3pt;color:#555}.ber .rt td:nth-child(4){white-space:nowrap}.ber ul{padding-left:4mm}.ber li{margin:.3mm 0;font-size:8.3pt}.ber h3+ul:not(:last-child){columns:1}.rt tr:has(.amp.g) td:first-child{box-shadow:inset .9mm 0 #2f9e5a}.rt tr:has(.amp.y) td:first-child{box-shadow:inset .9mm 0 #e8b21f}.rt tr:has(.amp.r) td:first-child{box-shadow:inset .9mm 0 #d64545}.rt tr:has(.amp.r) td{background:#fcf1f0}.rt td:first-child{padding-left:2.8mm}.lsub{font-size:7.5pt;color:#555}.ber>.lsub:last-child{margin-top:2.5mm}.lsigp{display:flex;align-items:flex-end;gap:4mm;margin:3mm 0 1mm}.lsigp img{height:16mm;border-bottom:.6pt solid #141414}';
-const KBCSS='.kbt tr td{background:none!important;box-shadow:none!important}.kbt tr.kb-g td:first-child{box-shadow:inset .9mm 0 #2f9e5a!important}.kbt tr.kb-y td:first-child{box-shadow:inset .9mm 0 #e8b21f!important}.kbt tr.kb-r td:first-child{box-shadow:inset .9mm 0 #d64545!important}.kbt tr.kb-r td{background:#fcf1f0!important}.kbi{font-size:10.5pt;line-height:1.45;margin:0 0 3mm}.kbt td{font-size:9pt!important;padding:1.6mm 1.8mm!important}.kbt small{display:block;font-size:7.6pt;color:#555;margin-top:.5mm}.kbrt{font-size:10pt;margin:3mm 0;padding:2.5mm 3mm;border-radius:2mm;background:#f1f5ef}.kb h3{font-size:8pt}.kb li{font-size:9.5pt}';
+const KBCSS='.kbtrg{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:1mm 0 3mm}.kbtr{border:.3mm solid #e2e4e8;border-radius:3mm;padding:2mm 2.5mm;break-inside:avoid}.kbtrh{display:flex;justify-content:space-between;gap:2mm;font-size:9.5pt;align-items:baseline}.kbtrh span{font-weight:700;font-size:9pt;white-space:nowrap}.kbtr svg{width:100%;height:auto;display:block}.kbt tr td{background:none!important;box-shadow:none!important}.kbt tr.kb-g td:first-child{box-shadow:inset .9mm 0 #2f9e5a!important}.kbt tr.kb-y td:first-child{box-shadow:inset .9mm 0 #e8b21f!important}.kbt tr.kb-r td:first-child{box-shadow:inset .9mm 0 #d64545!important}.kbt tr.kb-r td{background:#fcf1f0!important}.kbi{font-size:10.5pt;line-height:1.45;margin:0 0 3mm}.kbt td{font-size:9pt!important;padding:1.6mm 1.8mm!important}.kbt small{display:block;font-size:7.6pt;color:#555;margin-top:.5mm}.kbrt{font-size:10pt;margin:3mm 0;padding:2.5mm 3mm;border-radius:2mm;background:#f1f5ef}.kb h3{font-size:8pt}.kb li{font-size:9.5pt}';
 const LOGO='<svg width="22" height="22" viewBox="0 0 512 512" style="vertical-align:-3px;margin-right:6px"><rect x="7" y="7" width="498" height="498" rx="100" fill="#fff" stroke="#141414" stroke-width="14"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 function qr(t){try{const q=window.qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:3,margin:1,scalable:true})}catch(e){return ''}}
 function dgH(n,sep,val){val=String(val==null?'':val);let o='',j=0;for(let k=0;k<n;k++){if(sep&&sep[k])o+=`<i class="sep">${sep[k]===','?DS():sep[k]}</i>`;o+=`<i>${E(val[j++]||'')}</i>`}return `<span class="dg">${o}</span>`}
 const pyn=o=>`<span class="yn">${o.map(x=>`<b><i class="bx"></i>${E(T(x))}</b>`).join('')}</span>`;
 const psc='<span class="sc">'+Array.from({length:11},(_,i)=>`<b>${i}</b>`).join('')+'</span>';
 const prow=(q,c)=>`<div class="r"><span>${q}</span>${c}</div>`;
-function ppage(code,pn,pt,kick,title,body,P,hint){const nr=P?String(P.nr):'';
- return `<div class="page"><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i><div class="hd"><div class="t"><div class="kick">${kick}</div><h1>${LOGO}${title}</h1></div><div class="qrw">${qr(`oxivo:${code}:v1:${pn}/${pt}${nr?':K'+nr:''}`)}${code} · v1 · ${T('S. {0}/{1}',pn,pt)}</div></div>
-<div class="who"><div style="flex:2"><span class="lab">${T('Name')}</span><div class="line">${P?E(P.n):''}</div></div><div><span class="lab">${T('Kunden-Nr.')}</span>${dgH(6,null,nr)}</div><div><span class="lab">${T('Datum')}</span>${dgH(6,{2:'.',4:'.'})}</div></div>${body}
+function ppage(code,pn,pt,kick,title,body,P,hint){const nr=P?String(P.nr):'',fol=code==='LS1'&&pn>1,WHO=`<div class="who"><div style="flex:2"><span class="lab">${T('Name')}</span><div class="line">${P?E(P.n):''}</div></div><div><span class="lab">${T('Kunden-Nr.')}</span>${dgH(6,null,nr)}</div>${fol?'':`<div><span class="lab">${T('Datum')}</span>${dgH(6,{2:'.',4:'.'})}</div>`}</div>`;
+ return `<div class="page${code==='LS1'&&pn>1?' pfol':''}"><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i><div class="hd"><div class="t"><div class="kick">${kick}</div><h1>${LOGO}${title}</h1></div>${fol?WHO:''}<div class="qrw">${qr(`oxivo:${code}:v1:${pn}/${pt}${nr?':K'+nr:''}`)}${code} · v1 · ${T('S. {0}/{1}',pn,pt)}</div></div>
+${fol?'':WHO}${body}
 <div class="ft"><span>${T(hint||'Mit Kugelschreiber, Zahlen in die Kästchen, je ein Kreuz. Danach in Oxivo: Kunde › Papier abtippen, Foto anhängen.')}</span><span style="white-space:nowrap">oxivo · ${code} v1 · ${T('Seite {0}/{1}',pn,pt)}</span></div></div>`}
 function paperLS(){const pages=[[],[],[],[]];let pg=0,grid=[];const out=[];
- const push=h=>pages[pg].push(h),flush=()=>{if(grid.length){push(`<div class="grid">${grid.join('')}</div>`);grid=[]}};
+ const push=h=>pages[pg].push(h),flush=()=>{if(grid.length){push(`<div class="grid g5">${grid.join('')}</div>`);grid=[]}};
  push(`<p class="pwhy" style="margin:0 0 2mm">${T('Bitte so genau beantworten, wie es geht. Es gibt keine richtigen oder falschen Antworten.')}</p>`);
  LS1.forEach(it=>{if(it.s){flush();if(it.pg)pg=it.pg-1;push(`<h2>${E(T(it.s))}</h2>${it.d?`<p class="pwhy">${E(T(it.d))}</p>`:''}`);return}
   if(it.t==='info'){flush();push(`<p class="tip">${E(T(it.p||it.l))}</p>`);return}
   if(it.t==='lk'){flush();push(prow(E(T(it.l)),pyn(it.o.map(x=>x[0]))));return}
   if(it.t==='bd'){grid.push(`<div style="grid-column:span 2"><span class="lab">${E(T(it.l))}</span>${dgH(8,{2:'.',4:'.'})}</div>`);return}
-  if(it.t==='date'){flush();push(`<div class="grid"><div><span class="lab">${E(T(it.l))}</span>${dgH(6,{2:'.',4:'.'})}</div></div>`);return}
+  if(it.t==='date'){grid.push(`<div style="grid-column:span 2"><span class="lab">${E(T(it.l))}</span>${dgH(6,{2:'.',4:'.'})}</div>`);return}
   if(it.t==='num'){grid.push(`<div><span class="lab">${E(T(it.l))}</span>${dgH(it.dg,it.sep)}</div>`);return}flush();
   if(it.t==='yn')push(prow(E(T(it.l)),pyn(['ja','nein'])));else if(it.t==='sc')push(prow(E(T(it.l)),psc));else if(it.t==='sel')push(prow(E(T(it.l)),pyn(it.o.map(x=>x[1]))));
-  else if(it.t==='txt')push(`<div style="margin:1.5mm 0"><span class="lab">${E(T(it.l))}</span><div class="line"></div></div>`);
+  else if(it.t==='txt'){const h=`<div style="margin:1.5mm 0"><span class="lab">${E(T(it.l))}</span><div class="line"></div></div>`,L=pages[pg],k=L.length-1;if(L[k]&&L[k].startsWith('<div class="txq">')){L[k]=`<div class="tx2">`+L[k].slice(17,-6)+h+`</div>`}else if(L[k]&&L[k].startsWith('<div class="tx2">')&&(L[k].match(/class="line"/g)||[]).length===2){L[k]=`<div class="tx3">`+L[k].slice(17,-6)+h+`</div>`}else push(`<div class="txq">`+h+`</div>`)}
   else if(it.t==='goal')push(`<div class="grid" style="grid-template-columns:3fr 1fr;align-items:end"><div><span class="lab">${E(T(it.l))}</span><div class="line"></div></div><div><span class="lab">${T('bis Datum')}</span>${dgH(6,{2:'.',4:'.'})}</div></div>`);
   else if(it.t==='cons')push(`<div class="sig"><div class="r" style="border:0"><span><i class="bx"></i> ${T('Ich bin einverstanden, dass diese Gesundheitsangaben in meinem Kundenprofil gespeichert werden.')}</span></div><div><span class="lab">${T('Unterschrift')}</span><div class="line"></div></div></div>`)});
  flush();return pages.filter(p=>p.length).map(p=>p.join(''))}
@@ -1160,6 +1165,23 @@ function paperHTML(sel,P){let H='';
  if(sel.sp)H+=ppage('SP1',1,1,T('SCHLAFPROTOKOLL · 14 NÄCHTE'),T('Schlafprotokoll'),paperSP(),P);
  if(sel.st){const p=paperST();H+=ppage('ST1',1,2,T('STRESSPROTOKOLL · TEIL A'),T('Stressprotokoll'),p[0],P)+ppage('ST1',2,2,T('STRESSPROTOKOLL · TEIL B UND C'),T('Stressprotokoll'),p[1],P,'CBI nach Kristensen et al. 2005, eigene Übersetzung, nicht validiert. Danach in Oxivo: Kunde › Papier abtippen.')}
  return H}
+/* B 1712 trend: Verlauf über alle Checks im Kundenbericht (Andrin 17.12. 22:33, Punkt 4) */
+function lsTrendH(L){L=(L||[]).filter(r=>r&&r.A&&r.d).slice().sort((a,b)=>a.d.localeCompare(b.d)).slice(-8);if(L.length<2)return '';
+ const S=[{l:'Bewegung',u:'h/Woche',g:'up',v:A=>{const e=lsEqMin(A);return e>0?Math.round(e/6)/10:NaN},t:2.5,mx:8},
+  {l:'Schlaf',u:'h',g:'band',v:A=>num(A.sh),t:7,mx:10},
+  {l:'Stress (PSS-4)',u:'/16',g:'down',v:A=>{const x=lsPSS(A);return ok(x)?x:NaN},t:6,mx:16},
+  {l:'Wohlbefinden (WHO-5)',u:'/100',g:'up',v:A=>{const x=lsWHO(A);return ok(x)?x:NaN},t:50,mx:100}];
+ const W=300,H=118,x0=30,x1=W-12,y0=H-24,y1=12,n=L.length,X=i=>x0+(n<2?0:i*(x1-x0)/(n-1));
+ const card=s=>{const V=L.map(r=>s.v(r.A));if(V.filter(ok).length<2)return '';const mx=Math.max(s.mx,...V.filter(ok)),Y=v=>y0-(v/mx)*(y0-y1);
+  const pts=V.map((v,i)=>ok(v)?[X(i),Y(v),v]:null).filter(Boolean),last=pts[pts.length-1],first=pts[0],d=last[2]-first[2];
+  const better=s.g==='down'?d<0:s.g==='band'?Math.abs(last[2]-7.5)<Math.abs(first[2]-7.5):d>0,flat=Math.abs(d)<(s.mx*0.03);
+  const col=flat?'#6a6e75':better?'#2f9e5a':'#c0392b';const fm=v=>String(v).replace('.',',');
+  return `<div class="kbtr"><div class="kbtrh"><b>${E(T(s.l))}</b><span style="color:${col}">${flat?'=':better?'▲':'▼'} ${fm(first[2])} → ${fm(last[2])} ${E(s.u)}</span></div>
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${E(T(s.l))}"><line x1="${x0}" y1="${Y(s.t)}" x2="${x1}" y2="${Y(s.t)}" stroke="#9aa0a6" stroke-dasharray="4 4" stroke-width="1"/><text x="${x0+2}" y="${Y(s.t)-4}" font-size="11" fill="#6a6e75">${T('Ziel')} ${fm(s.t)}</text>
+  <polyline fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>
+  ${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="#fff" stroke="${col}" stroke-width="2"/>`).join('')}
+  ${L.map((r,i)=>`<text x="${X(i).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="11" fill="#6a6e75">${E(dch(r.d).slice(0,6))}</text>`).join('')}</svg></div>`};
+ const c=S.map(card).join('');return c?`<h3>${T('Dein Verlauf')}</h3><div class="kbtrg">${c}</div>`:''}
 function kbOpen(){const P=P0(),L=P&&P.ls?P.ls.slice().sort((a,b)=>a.d.localeCompare(b.d)):[],r=L[L.length-1];if(!r){toast(T('Zuerst den Lebensstil-Fragebogen erfassen.'));return}
  if(typeof aDoc==='function'&&typeof pvOpen==='function')pvOpen(aDoc({area:T('Lebensstil'),kind:T('Lebensstil · deine Auswertung'),title:T('Dein Lebensstil-Check'),who:P.n,meta:dch(r.d),body:kbHTML(P,r,L),css:LSCSS+KBCSS,fl:T('Lebensstil-Check {0}',P.n),fr:T('Erstellt mit Oxivo · keine medizinische Diagnose')}),T('Dein Lebensstil-Check'));else printDoc(kbHTML(P,r,L),T('Kundenblatt {0}',P.n))}
 function printDoc(body,title){let fr=$('#lsprint');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='lsprint';fr.setAttribute('aria-hidden','true');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);
