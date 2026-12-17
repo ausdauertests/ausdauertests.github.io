@@ -12,6 +12,7 @@ if(window.oxLs)return;
 const K='oxivo-ls-v1';
 /* ---------- Sprache: DE-Text → [EN, FR]. {0}, {1} … = Platzhalter ---------- */
 const L10={
+'Bitte prüfen – möglich sind {0} bis {1}.':['Please check – possible values are {0} to {1}.','Veuillez vérifier – valeurs possibles : {0} à {1}.'],'letztes Mal: {0}':['last time: {0}','la dernière fois : {0}'],'Lebensstil-Check abgeschlossen':['Lifestyle check completed','Bilan mode de vie terminé'],'Nächste Schritte':['Next steps','Prochaines étapes'],'Starten':['Start','Démarrer'],'Keine Vertiefung nötig – alles im Richtwert oder ohne Angabe.':['No further protocol needed – everything within the guideline or not stated.','Aucun approfondissement nécessaire – tout est dans la norme ou non renseigné.'],'Ganze Auswertung':['Full evaluation','Évaluation complète'],'Zur Übersicht':['To the overview','Vers l’aperçu'],'Kunden-Modus':['Client mode','Mode client'],'Kunden-Modus beenden':['End client mode','Quitter le mode client'],'Die Kundin oder der Kunde füllt selbst aus. Ampel erst am Schluss.':['The client fills it in themselves. Traffic lights only at the end.','La cliente ou le client remplit seul·e. Feux seulement à la fin.'],'Handy der Kundin oder dem Kunden geben: grosse Schrift, ohne Hinweise für Trainer/innen.':['Hand the phone to the client: large text, no notes for trainers.','Donner le téléphone à la cliente ou au client : grand texte, sans remarques pour l’entraîneur.'],
 'Weiter':['Next','Suivant'],'Überspringen':['Skip','Passer'],'Neu beginnen':['Start over','Recommencer'],'Schritt {0} von {1}':['Step {0} of {1}','Étape {0} sur {1}'],'Angefangener Check vom {0} – hier geht es weiter.':['Check started on {0} – continue here.','Bilan commencé le {0} – reprenez ici.'],
 'Speichern nicht möglich (Speicher voll?)':['Could not save (storage full?)','Enregistrement impossible (mémoire pleine ?)'],
 'PDF grösser als 5 MB':['PDF larger than 5 MB','PDF de plus de 5 Mo'],
@@ -534,7 +535,19 @@ const CSS=`#lsov{position:fixed;inset:0;z-index:9050;background:var(--bg,#fff);c
 #lsov.lwizon .lq{scroll-margin:120px}#lsov.lwizon .lq.done>span{opacity:.75}
 .lamp{display:grid;gap:6px;margin-top:14px}.lamp[hidden]{display:none}.lamr{padding:10px 12px;border-radius:12px;background:var(--card,#f6f5f2);border-left:4px solid #cfcfcf;font-size:14px;line-height:1.35}.lamr small{display:block;margin-top:2px;color:var(--muted,#74736f);font-size:13px}
 .lamr.g{border-left-color:#2f9e5a}.lamr.y{border-left-color:#e8b21f}.lamr.r{border-left-color:#d64545}.lamr .amp{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:0}.lamr .amp.g{background:#2f9e5a}.lamr .amp.y{background:#e8b21f}.lamr .amp.r{background:#d64545}
-.lres{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:14px}`;
+.lres{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:14px}
+.lprev{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--muted,#8a8984)}.lq>span .lprev{margin-top:2px}
+.lbadm{display:block;margin-top:4px;font-size:13px;font-weight:600;color:#c0392b}.lbadm[hidden]{display:none}
+.lkmb{display:flex;align-items:center;gap:10px;margin:10px 0 4px}.lkmb small{font-size:12.5px;color:var(--muted,#74736f);line-height:1.35}.lkmb .lb{flex:none}
+#lsov.lkm .ltabs,#lsov.lkm .lhead,#lsov.lkm .lbody>fieldset:not(.lfs),#lsov.lkm .lamp,#lsov.lkm .lres,#lsov.lkm .lprev{display:none!important}
+#lsov.lkm{font-size:18px}#lsov.lkm fieldset.lfs .lq>span,#lsov.lkm fieldset.lfs label{font-size:18px;line-height:1.4}#lsov.lkm fieldset.lfs legend .lst{font-size:22px}
+#lsov.lkm fieldset.lfs .lyn button{min-height:56px;font-size:18px}#lsov.lkm fieldset.lfs .lsc button{min-height:52px;font-size:18px}#lsov.lkm fieldset.lfs input{font-size:20px;min-height:52px}
+#lsov.lkm .lkmb{justify-content:flex-end}#lsov.lkm .lkmb small{display:none}
+.lfin{padding:6px 0 20px}.lfinh{display:flex;align-items:center;gap:12px;margin:6px 0 10px}.lfinh b{display:block;font-size:20px}.lfinh small{color:var(--muted,#74736f)}.lfok{width:44px;height:44px;border-radius:50%;background:#2f9e5a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.lsum2{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 12px;font-size:15px}.lsum2 b{font-size:18px;margin-right:3px}.lsum2 .amp,.lfgrid .amp{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.amp.g{background:#2f9e5a}.amp.y{background:#e8b21f}.amp.r{background:#d64545}.amp.n{background:#cfcfcf}
+.lfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}.lfgrid .lamr small{font-size:13px}.lfgrid .lamr .lnx{color:inherit;margin-top:4px}
+.lfnext{display:grid;gap:8px}.lfn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,#e2e0db)}.lfn b{display:block}.lfn small{color:var(--muted,#74736f);font-size:13px}.lfn .lb{min-height:44px;flex:none}
+.lfact{margin-top:16px}.lfact .lb{min-height:48px}.lfact .lb:first-child{flex:1 1 200px}`;
 
 let ST={pid:'',tab:'kunde',ed:null};
 function D0(){return load()}
@@ -543,14 +556,15 @@ function P0(){const D=load();return ST.pid?D.c[ST.pid]:null}
 function ynH(k,v,opts){opts=opts||[['j','Ja'],['n','Nein']];return `<span class="lyn" data-yn="${k}">${opts.map(([x,l])=>`<button type="button" data-v="${x}" aria-pressed="${String(v)===String(x)}">${E(T(l))}</button>`).join('')}</span>`}
 function scH(k,v){return `<span class="lsc" data-yn="${k}">${Array.from({length:11},(_,i)=>`<button type="button" data-v="${i}" aria-pressed="${String(v)===String(i)}">${i}</button>`).join('')}</span>`}
 function bad(it,v){const x=num(v);return v!==''&&v!=null&&ok(x)&&((it.min!=null&&x<it.min)||(it.max!=null&&x>it.max))}
+function prevH(it){const P=ST.prevA;if(!P||ST.kind!=='ls')return '';const v=P[it.k];if(v==null||v==='')return '';let t=String(v);if(it.t==='yn'||it.t==='sel'){const o=it.o||[['j','Ja'],['n','Nein']],m=o.find(x=>String(x[0])===String(v));t=m?T(m[1]):t}return `<small class="lprev">${T('letztes Mal: {0}',E(t))}</small>`}
 function fieldH(it,A){const v=A[it.k];
- if(it.t==='yn')return `<div class="lq" data-lq><span>${E(T(it.l))}</span>${ynH(it.k,v)}</div>`;
- if(it.t==='sc'){const tl=T(it.l),m=/^(.*?)\s*\(0\s*=\s*([^,]+),\s*10\s*=\s*([^)]+)\)$/.exec(tl);return `<div class="lq lqs" data-lq><span>${E(m?m[1]:tl)}</span>${scH(it.k,v)}${m?`<div class="lscl"><small>0 · ${E(m[2])}</small><small>10 · ${E(m[3])}</small></div>`:''}</div>`}
- if(it.t==='sel')return `<div class="lq" data-lq><span>${E(T(it.l))}</span>${ynH(it.k,v,it.o)}</div>`;
+ if(it.t==='yn')return `<div class="lq" data-lq><span>${E(T(it.l))}${prevH(it)}</span>${ynH(it.k,v)}</div>`;
+ if(it.t==='sc'){const tl=T(it.l),m=/^(.*?)\s*\(0\s*=\s*([^,]+),\s*10\s*=\s*([^)]+)\)$/.exec(tl);return `<div class="lq lqs" data-lq><span>${E(m?m[1]:tl)}${prevH(it)}</span>${scH(it.k,v)}${m?`<div class="lscl"><small>0 · ${E(m[2])}</small><small>10 · ${E(m[3])}</small></div>`:''}</div>`}
+ if(it.t==='sel')return `<div class="lq" data-lq><span>${E(T(it.l))}${prevH(it)}</span>${ynH(it.k,v,it.o)}</div>`;
  if(it.t==='txt')return `<label style="margin:8px 0">${E(T(it.l))}<input data-k="${it.k}" value="${E(v||'')}"></label>`;
  if(it.t==='goal')return `<div class="lg" style="grid-template-columns:3fr 1fr;margin:6px 0"><label>${E(T(it.l))}<input data-k="${it.k}" value="${E(A[it.k]||'')}"></label><label>${T('bis')}<input type="date" data-k="${it.k}d" value="${E(A[it.k+'d']||'')}"></label></div>`;
  if(it.t==='cons')return `<div class="lq"><span>${E(T(it.l))}</span>${ynH('cons',v,[['j','Ja']])}</div>`;
- const tl=T(it.l),um=/^(.*?)\s*\(([^()=]{1,16})\)$/.exec(tl);return `<label>${E(um?um[1]:tl)}<span class="lun"><input data-k="${it.k}" type="text" inputmode="decimal" value="${E(v??'')}" class="${bad(it,v)?'bad':''}" ${it.min!=null?`data-min="${it.min}" data-max="${it.max}"`:''}>${um?`<i>${E(um[2])}</i>`:''}</span></label>`}
+ const tl=T(it.l),um=/^(.*?)\s*\(([^()=]{1,16})\)$/.exec(tl);return `<label>${E(um?um[1]:tl)}<span class="lun"><input data-k="${it.k}" type="text" inputmode="decimal" value="${E(v??'')}" class="${bad(it,v)?'bad':''}" ${it.min!=null?`data-min="${it.min}" data-max="${it.max}"`:''}>${um?`<i>${E(um[2])}</i>`:''}</span>${prevH(it)}${it.min!=null&&bad(it,v)?`<small class="lbadm">${T('Bitte prüfen – möglich sind {0} bis {1}.',f(it.min),f(it.max))}</small>`:''}</label>`}
 function lsProg(){const ov=$('#lsov');if(!ov||ST.tab!=='ed')return;const fs=$$('.lbody fieldset.lfs',ov);if(!fs.length)return;let N=0,D=0;
  fs.forEach(f=>{let n=0,d=0;$$('[data-lq]',f).forEach(q=>{n++;const on=!!q.querySelector('[aria-pressed=true]');q.classList.toggle('done',on);if(on)d++});
   $$('input[data-k]',f).forEach(i=>{if(i.type==='date'||i.closest('[data-lq]'))return;n++;const on=String(i.value).trim()!=='';i.classList.toggle('done',on);if(on)d++});
@@ -594,7 +608,7 @@ function dGet(){try{const d=JSON.parse(localStorage.getItem(dKey())||'null');ret
 function dDel(){try{localStorage.removeItem(dKey())}catch(e){}}
 const SECR=[['ges','kor'],['bew'],['ern'],['sch'],['str'],['wob'],['gen'],[],[]];
 function vLs(){const r=ST.ed;if(r.src!=='app')return edH('ls',formH(LS1,r.A));ST.step=ST.step||0;
- return edH('ls',(ST.resumed?`<div class="lbox lres"><span>${T('Angefangener Check vom {0} – hier geht es weiter.',dch(new Date(ST.resumed).toISOString().slice(0,10)))}</span><button type="button" class="lb s sm" data-lsfresh>${T('Neu beginnen')}</button></div>`:'')+'<div class="lwiz">'+formH(LS1,r.A)+`<div class="lwz" data-lwz><button type="button" class="lb s" data-wzb>${T('Zurück')}</button><span data-wzt></span><button type="button" class="lb" data-wzn>${T('Weiter')}</button></div></div>`)}
+ return edH('ls',(ST.resumed?`<div class="lbox lres"><span>${T('Angefangener Check vom {0} – hier geht es weiter.',dch(new Date(ST.resumed).toISOString().slice(0,10)))}</span><button type="button" class="lb s sm" data-lsfresh>${T('Neu beginnen')}</button></div>`:'')+`<div class="lkmb"><button type="button" class="lb s sm" data-lkm aria-pressed="${!!ST.km}">${ST.km?T('Kunden-Modus beenden'):T('Kunden-Modus')}</button><small>${ST.km?T('Die Kundin oder der Kunde füllt selbst aus. Ampel erst am Schluss.'):T('Handy der Kundin oder dem Kunden geben: grosse Schrift, ohne Hinweise für Trainer/innen.')}</small></div>`+'<div class="lwiz">'+formH(LS1,r.A)+`<div class="lwz" data-lwz><button type="button" class="lb s" data-wzb>${T('Zurück')}</button><span data-wzt></span><button type="button" class="lb" data-wzn>${T('Weiter')}</button></div></div>`)}
 function vEp(){const r=ST.ed;r.days=r.days||[{}];
  const body=`<fieldset><legend>${T('Portionen pro Tag zählen')}</legend><p class="lsub" style="margin:0 0 6px">${r.src==='pap'?T('Mahlzeiten auf dem Blatt durchgehen und pro Gruppe die Portionen zählen.'):T('Pro Tag die Portionen je Gruppe eintragen.')} ${T('Portionen nach BLV/SGE: {0}.',PYR.map(g=>E(T(g.s)+': '+T(g.u))).join(' · '))}</p>
 ${r.days.map((d,i)=>`<div class="day"><div class="lrow" style="margin:0 0 6px"><b>${T('Tag {0}',i+1)}</b><input type="date" data-day="${i}" data-dk="date" value="${E(d.date||'')}" style="width:auto">${ynH('dtyp'+i,d.typ,[['w','Werktag'],['e','Wochenende']])}${r.days.length>1?`<button type="button" class="lb s sm" data-dayx="${i}">${T('Tag entfernen')}</button>`:''}</div>
@@ -633,6 +647,12 @@ ${e.rhr?`<tr><td>${T('Ruhepuls')}</td><td>${T('Mittel {0} ± {1}, zuletzt {2}',f
  o+=`<div class="lrow"><button type="button" class="lb" data-edit="${kind}:${r.id}">${T('Bearbeiten')}</button><button type="button" class="lb s" data-go="kunde">${T('Zurück')}</button>${kind==='ls'?`<button type="button" class="lb s" data-go="ber">${T('Bericht drucken')}</button>`:''}</div>`;
  return o}
 
+function vFin(r){const R=lsEval(r.A),V=vertief(R,r.A),cnt=k=>R.filter(x=>x.a===k).length,PK=[[/Schlaf|sleep|sommeil/i,'sp'],[/Stress/i,'st'],[/Ernährung|nutrition|alimentaire/i,'ep']];
+ return `<div class="lfin"><div class="lfinh"><span class="lfok">✓</span><div><b>${T('Lebensstil-Check abgeschlossen')}</b><small>${E((P0()||{}).n||'')} · ${dch(r.d)}</small></div></div>
+<p class="lsum2">${AMP.map(k=>`<span><span class="amp ${k}"></span><b>${cnt(k)}</b> ${E(T(AMPT[k]))}</span>`).join('')}</p>
+<div class="lfgrid">${R.map(x=>`<div class="lamr ${x.a||'n'}"><span class="amp ${x.a||'n'}"></span><b>${E(x.l)}</b><small>${E(x.v)}</small>${x.a&&x.a!=='g'&&x.n&&x.n!=='–'?`<small class="lnx">${E(x.n)}</small>`:''}</div>`).join('')}</div>
+<h3>${T('Nächste Schritte')}</h3>${V.length?`<div class="lfnext">${V.map(v=>{const pk=(PK.find(q=>q[0].test(v[0]))||[])[1];return `<div class="lfn"><div><b>${E(v[0])}</b><small>${E(v[1])}</small></div>${pk?`<button type="button" class="lb s sm" data-new="${pk}" data-src="app">${T('Starten')}</button>`:''}</div>`}).join('')}</div>`:`<p>${T('Keine Vertiefung nötig – alles im Richtwert oder ohne Angabe.')}</p>`}
+<div class="lrow lfact"><button type="button" class="lb" data-print="ber">${T('Bericht drucken')}</button><button type="button" class="lb s" data-open="ls:${r.id}">${T('Ganze Auswertung')}</button><button type="button" class="lb s" data-go="kunde">${T('Zur Übersicht')}</button></div></div>`}
 function vBer(){const P=P0();if(!P)return `<p>${T('Zuerst eine Person wählen.')}</p>`;const L=P.ls.slice().sort((a,b)=>a.d.localeCompare(b.d)),r=L[L.length-1];
  if(!r)return `<p>${T('Für {0} gibt es noch keinen Lebensstil-Fragebogen.',E(P.n))}</p><button type="button" class="lb" data-new="ls" data-src="app">${T('Jetzt erfassen')}</button>`;
  return berHTML(P,r,L)+`<div class="lrow"><button type="button" class="lb" data-print="ber">${T('Drucken / PDF')}</button><button type="button" class="lb s" data-go="kunde">${T('Zurück')}</button></div>`}
@@ -710,23 +730,25 @@ function newRec(kind,src){const r={id:uid(),d:today(),src,img:[],A:{},isnew:1};c
  if(kind==='ls'){const k=kunden().find(x=>x.id===ST.pid);if(k){if(k.sex)r.A.sex=k.sex;if(k.cm)r.A.cm=k.cm;if(k.kg)r.A.kg=k.kg;if(ok(num(k.age)))r.A.jg=String(new Date().getFullYear()-num(k.age))}
   const last=P&&P.ls.slice().sort((a,b)=>b.d.localeCompare(a.d))[0];if(last){['sex','jg','cm','z1','z1d','z2','z2d','z3','z3d','all','medt'].forEach(x=>{if(last.A[x]!=null&&r.A[x]==null)r.A[x]=last.A[x]})}}
  if(kind==='ep')r.days=[{},{},{}];if(kind==='sp')r.nights=Array.from({length:7},()=>({}));if(kind==='st')r.hr=[];return r}
-function edit(kind,rec){ST.kind=kind;ST.ed=JSON.parse(JSON.stringify(rec));ST.tab='ed';render()}
+function setPrev(){const P=P0();ST.prevA=null;if(ST.kind==='ls'&&P&&ST.ed){const L=P.ls.filter(x=>x.id!==ST.ed.id).sort((a,b)=>b.d.localeCompare(a.d));if(L[0])ST.prevA=L[0].A}}
+function edit(kind,rec){ST.kind=kind;ST.ed=JSON.parse(JSON.stringify(rec));ST.tab='ed';setPrev();render()}
 function saveEd(){const D=load(),P=D.c[ST.pid];if(!P)return;const r=ST.ed;delete r.isnew;
  if(ST.kind==='ls'&&r.A.cons!=='j'&&r.src==='app'){r.isnew=1;toast(T('Bitte die Einwilligung bestätigen (Abschnitt 9).'));return}
  /* 15.12.: unmögliche Werte nicht auswerten (vorher nur rot markiert, z. B. Jahrgang 2 → 2024 Jahre, BMI 4444) */
  if(ST.kind==='ls'){const B=LS1.filter(it=>it.min!=null&&bad(it,r.A[it.k]));if(B.length){toast(T('Bitte prüfen: {0} liegt ausserhalb des möglichen Bereichs.',B.map(it=>T(it.l)).join(', ')));const el=$('#lsov [data-k="'+B[0].k+'"]');if(el&&wizOn()){r.isnew=1;const fs=$$('#lsov .lbody fieldset.lfs');ST.step=Math.max(0,fs.indexOf(el.closest('fieldset.lfs')));lsProg()}if(el){el.classList.add('bad');el.scrollIntoView({block:'center'});el.focus()}return}}
  if(ST.kind==='sp'){const bn=(r.nights||[]).find(x=>{const q=num(x.q),l=num(x.lat),w=num(x.wake);return (ok(q)&&(q<0||q>10))||(ok(l)&&(l<0||l>300))||(ok(w)&&(w<0||w>30))});if(bn){toast(T('Bitte prüfen: Qualität 0–10, Einschlafdauer bis 300 min, Wachphasen bis 30.'));return}}
- const L=P[ST.kind],i=L.findIndex(x=>x.id===r.id);if(i>=0)L[i]=r;else L.push(r);P.u=today();if(!save(D))return;if(ST.kind==='ls')dDel();ST.resumed=0;toast(T('Gespeichert (nur auf diesem Gerät)'));ST.show=[ST.kind,r.id];ST.tab='show';render()}
+ const L=P[ST.kind],i=L.findIndex(x=>x.id===r.id);if(i>=0)L[i]=r;else L.push(r);P.u=today();if(!save(D))return;if(ST.kind==='ls')dDel();ST.resumed=0;ST.km=0;toast(T('Gespeichert (nur auf diesem Gerät)'));ST.show=[ST.kind,r.id];ST.tab=(ST.kind==='ls'&&r.src==='app')?'fin':'show';render()}
 function render(){const ov=$('#lsov');if(!ov)return;const b=$('.lbody',ov);let h='';
  if(ST.tab==='kunde')h=vKunde();else if(ST.tab==='ber')h=vBer();else if(ST.tab==='vorl')h=vVorl();
  else if(ST.tab==='ed')h=({ls:vLs,ep:vEp,sp:vSp,st:vSt})[ST.kind]();
+ else if(ST.tab==='fin'){const P=P0(),r=P&&P.ls.find(x=>x.id===ST.show[1]);h=r?vFin(r):vKunde()}
  else if(ST.tab==='show'){const P=P0(),r=P&&P[ST.show[0]].find(x=>x.id===ST.show[1]);h=r?vShow(ST.show[0],r):vKunde()}
  b.innerHTML=h;$$('.ltabs button',ov).forEach(x=>x.setAttribute('aria-pressed',x.dataset.go===ST.tab||(x.dataset.go==='kunde'&&/^(ed|show)$/.test(ST.tab))));
- const P=P0();$('.lhd h2',ov).textContent=T('Lebensstil')+(P?' · '+P.n:'');ov.scrollTop=0;thumbs();lsProg()}
+ const P=P0();$('.lhd h2',ov).textContent=T('Lebensstil')+(P?' · '+P.n:'');ov.classList.toggle('lkm',!!ST.km&&(ST.tab==='ed'&&ST.kind==='ls'&&ST.ed&&ST.ed.src==='app'));ov.scrollTop=0;thumbs();lsProg()}
 async function thumbs(){for(const b of $$('#lsov [data-img]')){const v=await imgGet(b.dataset.img);if(!v){b.textContent=T('fehlt');continue}b.innerHTML=v.t==='pdf'?'<span>PDF</span>':`<img alt="" src="${v.d}">`}}
 async function showImg(id){const v=await imgGet(id);if(!v)return;const o=document.createElement('div');o.id='lsimg';o.innerHTML=(v.t==='pdf'?`<iframe src="${v.d}" title="PDF"></iframe>`:`<img alt="${T('Beleg')}" src="${v.d}">`)+`<button type="button" aria-label="${T('Schliessen')}">×</button>`;o.addEventListener('click',e=>{if(e.target===o||e.target.closest('button'))o.remove()});document.body.appendChild(o)}
 function setByPath(t){const r=ST.ed;if(!r)return;
- if(t.dataset.k){r.A[t.dataset.k]=t.value;if(t.dataset.min!=null){const it=LS1.find(x=>x.k===t.dataset.k);t.classList.toggle('bad',!!(it&&bad(it,t.value)))}}
+ if(t.dataset.k){r.A[t.dataset.k]=t.value;if(t.dataset.min!=null){const it=LS1.find(x=>x.k===t.dataset.k),bb=!!(it&&bad(it,t.value));t.classList.toggle('bad',bb);const lb=t.closest('label');let h=lb&&lb.querySelector('.lbadm');if(bb&&lb&&!h){h=document.createElement('small');h.className='lbadm';lb.appendChild(h)}if(h){h.hidden=!bb;h.textContent=T('Bitte prüfen – möglich sind {0} bis {1}.',f(it.min),f(it.max))}}}
  else if(t.dataset.day!=null){r.days[+t.dataset.day][t.dataset.dk]=t.value}
  else if(t.dataset.nt!=null){r.nights[+t.dataset.nt][t.dataset.nk]=t.type==='checkbox'?t.checked:t.value}
  else if(t.dataset.hr!=null){r.hr[+t.dataset.hr][t.dataset.hk]=t.value}
@@ -739,6 +761,7 @@ function open(){
   document.body.appendChild(ov);
   ov.addEventListener('click',async e=>{const t=e.target;
    if(t.closest('[data-x]')){close();return}
+   if(t.closest('[data-lkm]')){ST.km=!ST.km;render();ov.scrollTop=0;return}
    if(t.closest('[data-wzn]')){ST.step=(ST.step||0)+1;lsProg();dSave();wzTop(ov);return}
    if(t.closest('[data-wzb]')){ST.step=Math.max(0,(ST.step||0)-1);lsProg();dSave();wzTop(ov);return}
    if(t.closest('[data-lsfresh]')){dDel();ST.resumed=0;ST.step=0;edit('ls',newRec('ls','app'));return}
@@ -749,11 +772,11 @@ function open(){
     if(/^dtyp\d+$/.test(k))ST.ed.days[+k.slice(4)].typ=on?v:'';else ST.ed.A[k]=on?v:'';$$('button',y.parentNode).forEach(x=>x.setAttribute('aria-pressed',on&&x===y));lsProg();dSave();
     if(on&&wizOn()){const q=y.closest('[data-lq]'),f=q&&q.closest('fieldset.lfs');if(f){const Q=$$('[data-lq]',f),nx=Q.slice(Q.indexOf(q)+1).find(z=>!z.classList.contains('done'));if(nx)setTimeout(()=>{try{nx.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},180);else{const n=$('[data-wzn]',ov);if(n)setTimeout(()=>{try{n.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},180)}}}return}
    const sr=t.closest('[data-src] button');if(sr&&ST.ed){ST.ed.src=sr.dataset.v;render();return}
-   const nw=t.closest('[data-new]');if(nw){if(!P0())return;ST.step=0;ST.resumed=0;if(nw.dataset.new==='ls'&&nw.dataset.src==='app'){const d=dGet();if(d){ST.resumed=d.t;ST.step=d.step||0;ST.kind='ls';ST.ed=d.ed;ST.tab='ed';render();return}}edit(nw.dataset.new,newRec(nw.dataset.new,nw.dataset.src));return}
+   const nw=t.closest('[data-new]');if(nw){if(!P0())return;ST.step=0;ST.resumed=0;if(nw.dataset.new==='ls'&&nw.dataset.src==='app'){const d=dGet();if(d){ST.resumed=d.t;ST.step=d.step||0;ST.kind='ls';ST.ed=d.ed;ST.tab='ed';setPrev();render();return}}edit(nw.dataset.new,newRec(nw.dataset.new,nw.dataset.src));return}
    const op=t.closest('[data-open]');if(op){ST.show=op.dataset.open.split(':');ST.tab='show';render();return}
    const ed=t.closest('[data-edit]');if(ed){const [k,id]=ed.dataset.edit.split(':'),r=P0()[k].find(x=>x.id===id);if(r)edit(k,r);return}
    if(t.closest('[data-esave]')){saveEd();return}
-   if(t.closest('[data-ecancel]')){if(wizOn())dDel();ST.ed=null;ST.resumed=0;ST.tab='kunde';render();return}
+   if(t.closest('[data-ecancel]')){if(wizOn())dDel();ST.km=0;ST.ed=null;ST.resumed=0;ST.tab='kunde';render();return}
    const dl=t.closest('[data-edel]');if(dl){if(!dl.dataset.sure){dl.dataset.sure=1;dl.textContent=T('Wirklich löschen?');return}const D=load(),P=D.c[ST.pid];P[ST.kind]=P[ST.kind].filter(x=>x.id!==ST.ed.id);(ST.ed.img||[]).forEach(imgDel);save(D);ST.ed=null;ST.tab='kunde';render();return}
    if(t.closest('[data-dayadd]')){ST.ed.days.push({});render();return}
    const dx=t.closest('[data-dayx]');if(dx){ST.ed.days.splice(+dx.dataset.dayx,1);render();return}
