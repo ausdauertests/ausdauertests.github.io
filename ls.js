@@ -12,6 +12,170 @@ if(window.oxLs)return;
 const K='oxivo-ls-v1';
 /* ---------- Sprache: DE-Text → [EN, FR]. {0}, {1} … = Platzhalter ---------- */
 const L10={
+'4 · Essgewohnheiten':['4 · Eating habits','4 · Habitudes alimentaires'],
+'5 · Schlaf':['5 · Sleep','5 · Sommeil'],
+'6 · Stress und Erholung':['6 · Stress and recovery','6 · Stress et récupération'],
+'7 · Wohlbefinden':['7 · Well-being','7 · Bien-être'],
+'8 · Genussmittel':['8 · Stimulants','8 · Stimulants'],
+'9 · Ziele':['9 · Goals','9 · Objectifs'],
+'10 · Alltag und Begleitung':['10 · Daily life and coaching','10 · Quotidien et accompagnement'],
+'Kunde':['Client','Client'],
+'Rechner':['Calculator','Calcul'],
+'Moderate Bewegung (h/Woche)':['Moderate activity (h/week)','Activité modérée (h/semaine)'],
+'Intensive Bewegung (h/Woche)':['Vigorous activity (h/week)','Activité intense (h/semaine)'],
+'{0} h/Woche (moderat + 2 × intensiv)':['{0} h/week (moderate + 2 × vigorous)','{0} h/semaine (modérée + 2 × intense)'],
+'Auf 2,5 Stunden Bewegung pro Woche kommen':['Reach 2.5 hours of activity per week','Atteindre 2,5 heures d’activité par semaine'],
+'Bewegungszeit schrittweise auf 2,5 Stunden pro Woche steigern':['Gradually increase activity time to 2.5 hours per week','Augmenter progressivement le temps d’activité à 2,5 heures par semaine'],
+'Geburtsdatum':['Date of birth','Date de naissance'],
+'{0} Jahre':['{0} years','{0} ans'],
+'{0} Wochen':['{0} weeks','{0} semaines'],
+'Bitte das Geburtsdatum prüfen.':['Please check the date of birth.','Merci de vérifier la date de naissance.'],
+' (Mittel aus 2)':[' (mean of 2)',' (moyenne de 2)'],
+'0 = nie · 1 = fast nie · 2 = manchmal · 3 = ziemlich oft · 4 = sehr oft':['0 = never · 1 = almost never · 2 = sometimes · 3 = fairly often · 4 = very often','0 = jamais · 1 = presque jamais · 2 = parfois · 3 = assez souvent · 4 = très souvent'],
+'1 Portion = 120 g, etwa eine Handvoll · Richtwert 5 (3 Gemüse, 2 Früchte)':['1 portion = 120 g, about a handful · guideline 5 (3 vegetables, 2 fruit)','1 portion = 120 g, environ une poignée · repère 5 (3 légumes, 2 fruits)'],
+'1 Portion = 2 dl Milch, 150–200 g Joghurt oder 30 g Käse · Richtwert 2–3':['1 portion = 2 dl milk, 150–200 g yoghurt or 30 g cheese · guideline 2–3','1 portion = 2 dl de lait, 150–200 g de yogourt ou 30 g de fromage · repère 2–3'],
+'1 Portion = 75–125 g Brot oder 180–300 g Kartoffeln · Richtwert 3, gerne Vollkorn':['1 portion = 75–125 g bread or 180–300 g potatoes · guideline 3, preferably wholegrain','1 portion = 75–125 g de pain ou 180–300 g de pommes de terre · repère 3, de préférence complet'],
+'1 kleine Handvoll = 20–30 g · Richtwert 1':['1 small handful = 20–30 g · guideline 1','1 petite poignée = 20–30 g · repère 1'],
+'150–300 min moderat oder 75–150 min intensiv pro Woche, Kraft an 2 Tagen, ab 65 J. Gleichgewicht an 3 Tagen (WHO 2020); Grenze 75 min für «Schwerpunkt»: Praxisregel':['150–300 min moderate or 75–150 min vigorous per week, strength on 2 days, from 65 balance on 3 days (WHO 2020); 75 min limit for «focus»: practice rule','150–300 min modéré ou 75–150 min intense par semaine, force 2 jours, dès 65 ans équilibre 3 jours (OMS 2020) ; limite de 75 min pour « priorité » : règle pratique'],
+'5 = die ganze Zeit · 4 = meistens · 3 = etwas mehr als die Hälfte der Zeit · 2 = etwas weniger als die Hälfte · 1 = ab und zu · 0 = zu keinem Zeitpunkt':['5 = all of the time · 4 = most of the time · 3 = more than half of the time · 2 = less than half of the time · 1 = some of the time · 0 = at no time','5 = tout le temps · 4 = la plupart du temps · 3 = plus de la moitié du temps · 2 = moins de la moitié du temps · 1 = de temps en temps · 0 = jamais'],
+'Alkoholfreie Tage würden dir guttun.':['Alcohol-free days would do you good.','Des jours sans alcool te feraient du bien.'],
+'Alle drei Ziele sind schon ausgefüllt.':['All three goals are already filled in.','Les trois objectifs sont déjà remplis.'],
+'Allergien oder Unverträglichkeiten':['Allergies or intolerances','Allergies ou intolérances'],
+'Auf 150 min Bewegung pro Woche kommen':['Reach 150 min of activity per week','Atteindre 150 min d’activité par semaine'],
+'Bei der Ernährung gibt es mehrere Ansatzpunkte – ein Ernährungsprotokoll hilft.':['There are several starting points in your diet – a food diary helps.','Il y a plusieurs leviers dans ton alimentation – un journal alimentaire aide.'],
+'Bericht für die Kundin oder den Kunden':['Report for the client','Rapport pour la cliente ou le client'],
+'Bewegungsapparat':['musculoskeletal','appareil locomoteur'],
+'Bist du schwanger oder wurdest du in den letzten 3 Monaten operiert?':['Are you pregnant or have you had surgery in the last 3 months?','Es-tu enceinte ou as-tu été opéré·e au cours des 3 derniers mois ?'],
+'Bitte lass das vor intensivem Training ärztlich abklären.':['Please have this checked by a doctor before intensive training.','Fais vérifier cela par un médecin avant un entraînement intense.'],
+'Blutdruck (Mittel)':['Blood pressure (mean)','Tension (moyenne)'],
+'Blutdruck diastolisch (mmHg)':['Blood pressure diastolic (mmHg)','Tension diastolique (mmHg)'],
+'Blutdruck diastolisch, 2. Messung (mmHg)':['Blood pressure diastolic, 2nd reading (mmHg)','Tension diastolique, 2e mesure (mmHg)'],
+'Blutdruck systolisch (mmHg)':['Blood pressure systolic (mmHg)','Tension systolique (mmHg)'],
+'Blutdruck systolisch, 2. Messung (mmHg)':['Blood pressure systolic, 2nd reading (mmHg)','Tension systolique, 2e mesure (mmHg)'],
+'Blutdruck unter 120/70 normal, 120–139/70–89 erhöht, ab 140/90 Bluthochdruck (ESC 2024; Mittel aus 2 Messungen, ein Termin ersetzt keine Diagnose). Ruhepuls über 100: abklären.':['Blood pressure below 120/70 normal, 120–139/70–89 elevated, from 140/90 hypertension (ESC 2024; mean of 2 readings, one appointment is not a diagnosis). Resting heart rate above 100: get checked.','Tension inférieure à 120/70 normale, 120–139/70–89 élevée, dès 140/90 hypertension (ESC 2024 ; moyenne de 2 mesures, un rendez-vous ne remplace pas un diagnostic). Pouls au repos supérieur à 100 : faire vérifier.'],
+'Blutdruck ärztlich abklären lassen':['Have blood pressure checked by a doctor','Faire contrôler la tension par un médecin'],
+'Brustschmerz':['chest pain','douleur thoracique'],
+'Dein Lebensstil-Check':['Your lifestyle check','Ton bilan mode de vie'],
+'Dein Schlaf ist etwas knapp oder unruhig.':['Your sleep is a little short or restless.','Ton sommeil est un peu court ou agité.'],
+'Dein Stress ist hoch – wir schauen gemeinsam genauer hin.':['Your stress is high – let’s look at it more closely together.','Ton stress est élevé – regardons cela de plus près ensemble.'],
+'Dein Stress ist im Rahmen.':['Your stress is within a normal range.','Ton stress reste dans la norme.'],
+'Dein Wohlbefinden ist etwas gedämpft.':['Your well-being is somewhat low.','Ton bien-être est un peu bas.'],
+'Dein Wohlbefinden ist tief – sprich mit uns oder einer Fachperson darüber.':['Your well-being is low – talk to us or a professional about it.','Ton bien-être est bas – parles-en avec nous ou avec un·e spécialiste.'],
+'Deine Gesundheitsangaben sprechen nicht gegen Training.':['Your health information does not speak against training.','Tes informations de santé ne s’opposent pas à l’entraînement.'],
+'Deine Ziele':['Your goals','Tes objectifs'],
+'Diese Auswertung ersetzt keine ärztliche Abklärung. Grundlagen: Schweizer und internationale Empfehlungen (u. a. WHO, SGE/BLV, ESC).':['This evaluation does not replace a medical check-up. Basis: Swiss and international recommendations (incl. WHO, SGE/BLV, ESC).','Cette évaluation ne remplace pas un examen médical. Bases : recommandations suisses et internationales (notamment OMS, SSN/OSAV, ESC).'],
+'Du bewegst dich genug – weiter so.':['You are active enough – keep it up.','Tu bouges suffisamment – continue ainsi.'],
+'Du bist zurzeit eher gestresst – plane Erholung fest ein.':['You are rather stressed at the moment – schedule recovery time.','Tu es plutôt stressé·e en ce moment – planifie des moments de récupération.'],
+'Du fühlst dich insgesamt wohl.':['Overall you feel good.','Dans l’ensemble, tu te sens bien.'],
+'Du isst weitgehend nach den Schweizer Empfehlungen.':['You largely eat according to the Swiss recommendations.','Tu manges en grande partie selon les recommandations suisses.'],
+'Du schläfst genug.':['You sleep enough.','Tu dors suffisamment.'],
+'Ein Rauchstopp ist der grösste Gewinn für deine Gesundheit.':['Quitting smoking is the biggest gain for your health.','Arrêter de fumer est le plus grand gain pour ta santé.'],
+'Einige Lebensmittelgruppen kommen zu kurz oder zu häufig vor.':['Some food groups are eaten too little or too often.','Certains groupes d’aliments sont trop peu ou trop souvent consommés.'],
+'Einwilligung digital unterschrieben am {0}':['Consent signed digitally on {0}','Consentement signé numériquement le {0}'],
+'Erholt beim Aufwachen (0 = gar nicht, 10 = völlig)':['Rested on waking (0 = not at all, 10 = completely)','Reposé·e au réveil (0 = pas du tout, 10 = complètement)'],
+'Erholung im Alltag (0 = keine, 10 = sehr gut)':['Recovery in daily life (0 = none, 10 = very good)','Récupération au quotidien (0 = aucune, 10 = très bonne)'],
+'Etwas mehr Bewegung oder Krafttraining lohnt sich.':['A little more activity or strength training is worthwhile.','Un peu plus d’activité ou de renforcement en vaut la peine.'],
+'Fachbericht drucken':['Print professional report','Imprimer le rapport professionnel'],
+'Fleisch, Wurst (Portionen pro Woche)':['Meat, sausage (portions per week)','Viande, charcuterie (portions par semaine)'],
+'Fragen angelehnt an den PAR-Q+ (2024). Ein Ja heisst nicht «kein Training», sondern «zuerst genauer anschauen».':['Questions based on the PAR-Q+ (2024). A yes does not mean «no training» but «take a closer look first».','Questions inspirées du PAR-Q+ (2024). Un oui ne signifie pas « pas d’entraînement », mais « d’abord regarder de plus près ».'],
+'Gewicht oder Taillenumfang liegen deutlich ausserhalb des Richtwerts – ein lohnendes Ziel.':['Weight or waist circumference are clearly outside the guideline – a worthwhile goal.','Le poids ou le tour de taille sont nettement hors du repère – un objectif qui en vaut la peine.'],
+'Gewicht oder Taillenumfang liegen leicht über dem Richtwert.':['Weight or waist circumference are slightly above the guideline.','Le poids ou le tour de taille dépassent légèrement le repère.'],
+'Gewicht und Taillenumfang liegen im empfohlenen Bereich.':['Weight and waist circumference are in the recommended range.','Le poids et le tour de taille sont dans la zone recommandée.'],
+'Gleichgewicht an 3 Tagen pro Woche üben':['Practise balance on 3 days per week','Travailler l’équilibre 3 jours par semaine'],
+'Gleichgewicht {0}×/Woche':['Balance {0}×/week','Équilibre {0}×/semaine'],
+'Gleichgewichtstraining (Tage/Woche)':['Balance training (days/week)','Entraînement de l’équilibre (jours/semaine)'],
+'Hallo {0}, hier ist deine Auswertung vom {1}. Grün heisst: passt. Gelb: hier lohnt sich etwas. Rot: hier setzen wir an.':['Hi {0}, here is your evaluation from {1}. Green means: fine. Yellow: worth working on. Red: this is where we start.','Bonjour {0}, voici ton évaluation du {1}. Vert : ça va. Jaune : ça vaut la peine d’agir. Rouge : c’est là que nous commençons.'],
+'Hast du Schmerzen in der Brust – in Ruhe, im Alltag oder bei Bewegung?':['Do you have chest pain – at rest, in daily life or during activity?','As-tu des douleurs dans la poitrine – au repos, au quotidien ou en bougeant ?'],
+'Hast du ein Problem mit Knochen, Gelenken, Muskeln, Bändern oder Sehnen, das durch mehr Bewegung schlimmer werden könnte?':['Do you have a problem with bones, joints, muscles, ligaments or tendons that could get worse with more activity?','As-tu un problème d’os, d’articulations, de muscles, de ligaments ou de tendons qui pourrait s’aggraver avec plus d’activité ?'],
+'Hast du eine andere chronische Erkrankung (z. B. Diabetes, Asthma, Krebs, Osteoporose)?':['Do you have another chronic condition (e.g. diabetes, asthma, cancer, osteoporosis)?','As-tu une autre maladie chronique (p. ex. diabète, asthme, cancer, ostéoporose) ?'],
+'Hat dir eine Ärztin oder ein Arzt gesagt, dass du dich nur unter medizinischer Aufsicht bewegen sollst?':['Has a doctor told you to be physically active only under medical supervision?','Un médecin t’a-t-il dit de ne faire de l’activité physique que sous surveillance médicale ?'],
+'Hat dir eine Ärztin oder ein Arzt gesagt, dass du eine Herzerkrankung oder Bluthochdruck hast?':['Has a doctor told you that you have a heart condition or high blood pressure?','Un médecin t’a-t-il dit que tu as une maladie cardiaque ou de l’hypertension ?'],
+'Heute nicht belasten – Blutdruck ab 180/110 zuerst ärztlich abklären.':['No exercise today – blood pressure from 180/110 must first be checked by a doctor.','Pas d’effort aujourd’hui – une tension dès 180/110 doit d’abord être vérifiée par un médecin.'],
+'Hülsenfrüchte, Tofu, Eier, Fleisch, Fisch · Richtwert 1 Portion':['Pulses, tofu, eggs, meat, fish · guideline 1 portion','Légumineuses, tofu, œufs, viande, poisson · repère 1 portion'],
+'Ich bin einverstanden, dass meine Gesundheitsangaben im Kundenprofil gespeichert werden.':['I agree that my health information is stored in my client profile.','J’accepte que mes informations de santé soient enregistrées dans mon profil client.'],
+'In den Kalender':['Add to calendar','Ajouter au calendrier'],
+'In den letzten zwei Wochen …':['Over the last two weeks …','Au cours des deux dernières semaines …'],
+'Intensive Bewegung (min/Woche)':['Vigorous activity (min/week)','Activité intense (min/semaine)'],
+'Jede Nacht mindestens 7 Stunden schlafen':['Sleep at least 7 hours every night','Dormir au moins 7 heures chaque nuit'],
+'Jeden Tag etwas Schönes einplanen':['Plan something enjoyable every day','Prévoir quelque chose d’agréable chaque jour'],
+'Jetzt':['Now','Maintenant'],
+'Kaffee oder Energy-Drinks pro Tag':['Coffee or energy drinks per day','Café ou boissons énergisantes par jour'],
+'Kalender ist hier nicht verfügbar.':['Calendar is not available here.','Le calendrier n’est pas disponible ici.'],
+'Kein Rauchen und wenig Alkohol – gut so.':['No smoking and little alcohol – well done.','Pas de tabac et peu d’alcool – très bien.'],
+'Keine Angabe.':['Not stated.','Non renseigné.'],
+'Krafttraining (Tage/Woche)':['Strength training (days/week)','Renforcement musculaire (jours/semaine)'],
+'Lebensstil · deine Auswertung':['Lifestyle · your evaluation','Mode de vie · ton évaluation'],
+'Lebensstil-Check {0}':['Lifestyle check {0}','Bilan mode de vie {0}'],
+'Mehr Bewegung ist dein wichtigster Hebel – wir starten in kleinen Schritten.':['More activity is your most important lever – we start with small steps.','Bouger davantage est ton levier principal – nous commençons par petits pas.'],
+'Moderate Bewegung (min/Woche)':['Moderate activity (min/week)','Activité modérée (min/semaine)'],
+'Motivation (0 = keine, 10 = sehr hoch)':['Motivation (0 = none, 10 = very high)','Motivation (0 = aucune, 10 = très élevée)'],
+'Nimmst du regelmässig verschriebene Medikamente?':['Do you regularly take prescribed medication?','Prends-tu régulièrement des médicaments prescrits ?'],
+'Noch keine Ziele festgelegt.':['No goals set yet.','Aucun objectif fixé pour l’instant.'],
+'Nächster Check':['Next check','Prochain bilan'],
+'Oxivo gibt Empfehlungen für gesunde Erwachsene, keine medizinische Diagnose. Grundlagen: PAR-Q+ 2024 (Gesundheitsfragen), ESC 2024 (Blutdruck), WHO 2000/2008 (BMI, Taille), WHO 2020 (Bewegung), SGE/BLV 2024 (Lebensmittelpyramide), Watson et al. 2015 (Schlaf), PSS-4 (Cohen et al. 1983), WHO-5 (Topp et al. 2015), EKSN 2026 und BAG (Alkohol). «Praxisregel» = Einteilung von Oxivo.':['Oxivo gives recommendations for healthy adults, not a medical diagnosis. Basis: PAR-Q+ 2024 (health questions), ESC 2024 (blood pressure), WHO 2000/2008 (BMI, waist), WHO 2020 (activity), SGE/BLV 2024 (food pyramid), Watson et al. 2015 (sleep), PSS-4 (Cohen et al. 1983), WHO-5 (Topp et al. 2015), EKSN 2026 and FOPH (alcohol). «Practice rule» = Oxivo classification.','Oxivo donne des recommandations pour des adultes en bonne santé, pas de diagnostic médical. Bases : PAR-Q+ 2024 (questions de santé), ESC 2024 (tension), OMS 2000/2008 (IMC, taille), OMS 2020 (activité), SSN/OSAV 2024 (pyramide alimentaire), Watson et al. 2015 (sommeil), PSS-4 (Cohen et al. 1983), WHO-5 (Topp et al. 2015), EKSN 2026 et OFSP (alcool). « Règle pratique » = classement Oxivo.'],
+'Oxivo: Lebensstil-Check wiederholen':['Oxivo: repeat lifestyle check','Oxivo : refaire le bilan mode de vie'],
+'PSS-4 (Cohen et al. 1983), 0–16, höher = mehr Stress; Einteilung 0–5 / 6–8 / ab 9: Praxisregel; Erholung bis 3 mindestens gelb':['PSS-4 (Cohen et al. 1983), 0–16, higher = more stress; classification 0–5 / 6–8 / 9+: practice rule; recovery up to 3 at least yellow','PSS-4 (Cohen et al. 1983), 0–16, plus élevé = plus de stress ; classement 0–5 / 6–8 / dès 9 : règle pratique ; récupération jusqu’à 3 au moins jaune'],
+'PSS-4 {0}/16':['PSS-4 {0}/16','PSS-4 {0}/16'],
+'Rauchst du (Zigaretten, E-Zigarette, Snus, Shisha)?':['Do you smoke (cigarettes, e-cigarette, snus, shisha)?','Fumes-tu (cigarettes, cigarette électronique, snus, chicha) ?'],
+'Retest':['Retest','Retest'],
+'Retest (in 8–12 Wochen)':['Retest (in 8–12 weeks)','Retest (dans 8–12 semaines)'],
+'Retest Lebensstil – {0}':['Lifestyle retest – {0}','Retest mode de vie – {0}'],
+'Richtwert höchstens 1 Portion':['Guideline at most 1 portion','Repère au maximum 1 portion'],
+'Ruhepuls über 100':['resting heart rate above 100','pouls au repos supérieur à 100'],
+'Schweizer Lebensmittelpyramide 2024 (SGE/BLV), Fleisch höchstens 2–3 Portionen pro Woche; Einteilung 6+ / 4–5 / 0–3 Gruppen: Praxisregel':['Swiss food pyramid 2024 (SGE/BLV), meat at most 2–3 portions per week; classification 6+ / 4–5 / 0–3 groups: practice rule','Pyramide alimentaire suisse 2024 (SSN/OSAV), viande au maximum 2–3 portions par semaine ; classement 6+ / 4–5 / 0–3 groupes : règle pratique'],
+'Schwindel/Bewusstlosigkeit':['dizziness/loss of consciousness','vertiges/perte de connaissance'],
+'Taillenumfang (cm)':['Waist circumference (cm)','Tour de taille (cm)'],
+'Taillenumfang um 3 cm senken':['Reduce waist circumference by 3 cm','Réduire le tour de taille de 3 cm'],
+'Täglich 5 Portionen Gemüse und Früchte':['5 portions of vegetables and fruit daily','5 portions de légumes et fruits par jour'],
+'Unterschrift mit dem Finger':['Sign with your finger','Signature avec le doigt'],
+'Verlierst du wegen Schwindel das Gleichgewicht oder warst du in den letzten 12 Monaten bewusstlos?':['Do you lose your balance because of dizziness or have you lost consciousness in the last 12 months?','Perds-tu l’équilibre à cause de vertiges ou as-tu perdu connaissance au cours des 12 derniers mois ?'],
+'Vorher':['Before','Avant'],
+'Vorschläge aus der Auswertung – antippen zum Übernehmen:':['Suggestions from the evaluation – tap to use:','Propositions issues de l’évaluation – touche pour reprendre :'],
+'WHO-5 (Topp et al. 2015): über 50 gut, bis 50 im Gespräch nachfragen, bis 28 Hinweis auf eine Depression – Fachperson empfehlen':['WHO-5 (Topp et al. 2015): above 50 good, up to 50 follow up in conversation, up to 28 sign of depression – recommend a professional','WHO-5 (Topp et al. 2015) : au-dessus de 50 bon, jusqu’à 50 en parler, jusqu’à 28 signe de dépression – recommander un·e spécialiste'],
+'WHO-5 {0}/100':['WHO-5 {0}/100','WHO-5 {0}/100'],
+'Was das heisst':['What it means','Ce que cela signifie'],
+'Was ist deine grösste Hürde?':['What is your biggest obstacle?','Quel est ton plus grand obstacle ?'],
+'Wasser, ungesüsster Tee · Richtwert 1–2 Liter':['Water, unsweetened tea · guideline 1–2 litres','Eau, thé non sucré · repère 1–2 litres'],
+'Welche Medikamente (Name, Dosis)?':['Which medication (name, dose)?','Quels médicaments (nom, dose) ?'],
+'Weniger Alkohol pro Anlass schützt deine Gesundheit.':['Less alcohol per occasion protects your health.','Moins d’alcool par occasion protège ta santé.'],
+'Wie oft hattest du im letzten Monat …':['In the last month, how often have you …','Au cours du dernier mois, combien de fois as-tu …'],
+'Wir berücksichtigen deine Angaben im Training und messen den Blutdruck nochmals.':['We take your information into account in training and measure your blood pressure again.','Nous tenons compte de tes informations à l’entraînement et mesurons à nouveau ta tension.'],
+'Wohlbefinden sehr tief angegeben.':['Very low well-being reported.','Bien-être indiqué comme très bas.'],
+'Zu wenig Schlaf bremst Erholung und Fortschritt – ein Schlafprotokoll hilft.':['Too little sleep slows recovery and progress – a sleep diary helps.','Trop peu de sommeil freine la récupération et les progrès – un journal du sommeil aide.'],
+'Zuerst ein Datum wählen.':['Choose a date first.','Choisis d’abord une date.'],
+'Zwei alkoholfreie Tage mehr pro Woche':['Two more alcohol-free days per week','Deux jours sans alcool de plus par semaine'],
+'Zwei feste Erholungszeiten pro Woche':['Two fixed recovery times per week','Deux moments de récupération fixes par semaine'],
+'ab und zu':['some of the time','de temps en temps'],
+'chronische Erkrankung':['chronic condition','maladie chronique'],
+'dann sehen wir, was sich verändert hat.':['then we will see what has changed.','nous verrons alors ce qui a changé.'],
+'die ganze Zeit':['all of the time','tout le temps'],
+'etwas mehr als die Hälfte der Zeit':['more than half of the time','plus de la moitié du temps'],
+'etwas weniger als die Hälfte der Zeit':['less than half of the time','moins de la moitié du temps'],
+'fast nie':['almost never','presque jamais'],
+'meistens':['most of the time','la plupart du temps'],
+'nur unter ärztlicher Aufsicht':['only under medical supervision','uniquement sous surveillance médicale'],
+'schwanger/Operation':['pregnant/surgery','enceinte/opération'],
+'sehr oft':['very often','très souvent'],
+'ziemlich oft':['fairly often','assez souvent'],
+'zu keinem Zeitpunkt':['at no time','jamais'],
+'Öle und Fette (Esslöffel)':['Oils and fats (tablespoons)','Huiles et matières grasses (cuillères à soupe)'],
+'… Zuversicht, deine persönlichen Probleme bewältigen zu können?':['… felt confident about your ability to handle your personal problems?','… été confiant·e dans ta capacité à gérer tes problèmes personnels ?'],
+'… das Gefühl, dass sich die Dinge zu deinen Gunsten entwickeln?':['… felt that things were going your way?','… eu le sentiment que les choses allaient comme tu le voulais ?'],
+'… das Gefühl, dass sich die Schwierigkeiten so häufen, dass du sie nicht mehr bewältigen kannst?':['… felt difficulties were piling up so high that you could not overcome them?','… eu le sentiment que les difficultés s’accumulaient au point de ne plus pouvoir les surmonter ?'],
+'… das Gefühl, wichtige Dinge in deinem Leben nicht beeinflussen zu können?':['… felt that you were unable to control the important things in your life?','… eu le sentiment de ne pas pouvoir contrôler les choses importantes de ta vie ?'],
+'… habe ich mich beim Aufwachen frisch und ausgeruht gefühlt.':['… I woke up feeling fresh and rested.','… je me suis réveillé·e frais/fraîche et reposé·e.'],
+'… habe ich mich energisch und aktiv gefühlt.':['… I have felt active and vigorous.','… je me suis senti·e actif/active et énergique.'],
+'… habe ich mich ruhig und entspannt gefühlt.':['… I have felt calm and relaxed.','… je me suis senti·e calme et tranquille.'],
+'… war ich froh und guter Laune.':['… I have felt cheerful and in good spirits.','… je me suis senti·e bien et de bonne humeur.'],
+'… war mein Alltag voller Dinge, die mich interessieren.':['… my daily life has been filled with things that interest me.','… ma vie quotidienne a été remplie de choses intéressantes.'],
+'Wie oft bist du müde?':['How often are you tired?','À quelle fréquence es-tu fatigué·e ?'],
+'Wie oft bist du körperlich erschöpft?':['How often are you physically exhausted?','À quelle fréquence es-tu épuisé·e physiquement ?'],
+'Wie oft bist du emotional erschöpft?':['How often are you emotionally exhausted?','À quelle fréquence es-tu épuisé·e émotionnellement ?'],
+'Wie oft denkst du: «Ich kann nicht mehr»?':['How often do you think: «I can’t take it anymore»?','À quelle fréquence penses-tu : « Je n’en peux plus » ?'],
+'Wie oft fühlst du dich ausgelaugt?':['How often do you feel worn out?','À quelle fréquence te sens-tu vidé·e ?'],
+'Wie oft fühlst du dich schwach und anfällig für Krankheiten?':['How often do you feel weak and susceptible to illness?','À quelle fréquence te sens-tu faible et sensible aux maladies ?'],
+'Blutdruck':['Blood pressure','Tension artérielle'],
+'Taille zu Grösse':['Waist-to-height','Tour de taille / taille'],
 "Essgewohnheiten":["Eating habits","Habitudes alimentaires"],
 "Wie und wo du isst – hilft, Empfehlungen alltagstauglich zu machen.":["How and where you eat – helps to make recommendations practical.","Comment et où tu manges – aide à rendre les recommandations applicables au quotidien."],
 "Bitte so genau beantworten, wie es geht. Es gibt keine richtigen oder falschen Antworten.":["Please answer as precisely as you can. There are no right or wrong answers.", "Merci de répondre aussi précisément que possible. Il n’y a pas de bonnes ou de mauvaises réponses."],
@@ -165,12 +329,12 @@ const L10={
 'Gedanken (Grübeln, Konzentration)':['Thoughts (brooding, concentration)','Pensées (ruminations, concentration)'],
 'Gefühle (gereizt, niedergeschlagen)':['Feelings (irritable, low)','Émotions (irritable, abattu·e)'],
 'Verhalten (mehr essen, weniger Bewegung, Rückzug)':['Behaviour (eating more, moving less, withdrawing)','Comportement (manger plus, bouger moins, repli)'],
-'Wie oft sind Sie müde?':['How often do you feel tired?','À quelle fréquence êtes-vous fatigué·e ?'],
-'Wie oft sind Sie körperlich erschöpft?':['How often are you physically exhausted?','À quelle fréquence êtes-vous physiquement épuisé·e ?'],
-'Wie oft sind Sie emotional erschöpft?':['How often are you emotionally exhausted?','À quelle fréquence êtes-vous émotionnellement épuisé·e ?'],
-'Wie oft denken Sie: «Ich kann nicht mehr»?':['How often do you think: «I can’t take it anymore»?','À quelle fréquence pensez-vous : «Je n’en peux plus» ?'],
-'Wie oft fühlen Sie sich ausgelaugt?':['How often do you feel worn out?','À quelle fréquence vous sentez-vous vidé·e ?'],
-'Wie oft fühlen Sie sich schwach und anfällig für Krankheiten?':['How often do you feel weak and susceptible to illness?','À quelle fréquence vous sentez-vous faible et vulnérable aux maladies ?'],
+'Wie oft bist du müde?':['How often do you feel tired?','À quelle fréquence êtes-vous fatigué·e ?'],
+'Wie oft bist du körperlich erschöpft?':['How often are you physically exhausted?','À quelle fréquence êtes-vous physiquement épuisé·e ?'],
+'Wie oft bist du emotional erschöpft?':['How often are you emotionally exhausted?','À quelle fréquence êtes-vous émotionnellement épuisé·e ?'],
+'Wie oft denkst du: «Ich kann nicht mehr»?':['How often do you think: «I can’t take it anymore»?','À quelle fréquence pensez-vous : «Je n’en peux plus» ?'],
+'Wie oft fühlst du dich ausgelaugt?':['How often do you feel worn out?','À quelle fréquence vous sentez-vous vidé·e ?'],
+'Wie oft fühlst du dich schwach und anfällig für Krankheiten?':['How often do you feel weak and susceptible to illness?','À quelle fréquence vous sentez-vous faible et vulnérable aux maladies ?'],
 'immer':['always','toujours'],'oft':['often','souvent'],'manchmal':['sometimes','parfois'],'selten':['seldom','rarement'],'nie':['never / almost never','jamais'],
 'Lebensstil-Fragebogen':['Lifestyle questionnaire','Questionnaire mode de vie'],'Ernährungsprotokoll':['Food diary','Journal alimentaire'],'Schlafprotokoll':['Sleep diary','Journal du sommeil'],'Stressprotokoll':['Stress diary','Journal du stress'],
 'im Richtwert':['within guideline','dans la norme'],'Verbesserung möglich':['room for improvement','amélioration possible'],'Schwerpunkt':['focus','priorité'],
@@ -416,86 +580,116 @@ function shrink(file){return new Promise((res,rej)=>{if(file.type==='application
 
 /* ---------- Kundenkartei (nur lesen) ---------- */
 function kunden(){let L=[];try{L=JSON.parse(localStorage.getItem('oxivo-kunden-v1')||'[]')}catch(e){}
- return L.filter(c=>c&&c.n).map(c=>{let age=num(c.age);if(ok(age)&&c.ad){age=Math.round(age+Math.max(0,Math.floor((Date.now()-new Date(c.ad).getTime())/31557600000)))}if(c.bd&&window.oxAgeAt){const b=num(window.oxAgeAt(c.bd));if(ok(b))age=b}return {id:'k:'+(c.id||c.n.toLowerCase()),n:c.n,sex:c.sex,age:ok(age)?age:'',cm:c.cm,kg:c.kg}})}
+ return L.filter(c=>c&&c.n).map(c=>{let age=num(c.age);if(ok(age)&&c.ad){age=Math.round(age+Math.max(0,Math.floor((Date.now()-new Date(c.ad).getTime())/31557600000)))}if(c.bd&&window.oxAgeAt){const b=num(window.oxAgeAt(c.bd));if(ok(b))age=b}return {id:'k:'+(c.id||c.n.toLowerCase()),n:c.n,sex:c.sex,age:ok(age)?age:'',bd:c.bd,cm:c.cm,kg:c.kg,rhf:c.rhf}})}
+function addD(d,n){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
 function person(D,pid){return D.c[pid]}
 function ensure(D,pid,n){if(!D.c[pid])D.c[pid]={n,nr:D.nx++,ls:[],ep:[],sp:[],st:[]};const P=D.c[pid];['ls','ep','sp','st'].forEach(k=>P[k]=P[k]||[]);if(n)P.n=n;return P}
 
 /* ---------- Inhalte: eine Liste für App UND Papier ---------- */
 const PYR=[ // BLV/SGE, Erwachsene 18–65 J.
- {k:'gf',l:'Gemüse und Früchte',s:'Gemüse, Früchte',u:'Portionen à 120 g',min:5,t:'5 Portionen (3 Gemüse, 2 Früchte)',dg:2},
- {k:'gk',l:'Getreide, Kartoffeln, Hülsenfrüchte',s:'Getreide, Kartoffeln',u:'Portionen',min:3,t:'3 Portionen, ½ Vollkorn',dg:2},
- {k:'mi',l:'Milch und Milchprodukte',s:'Milchprodukte',u:'Portionen (2 dl Milch, 150–200 g Joghurt, 30 g Käse)',min:2,max:3,t:'2–3 Portionen',dg:2},
- {k:'pr',l:'Proteinlieferant (Hülsenfrüchte, Tofu, Eier, Fleisch, Fisch)',s:'Proteinlieferant',u:'Portionen',min:1,t:'1 Portion',dg:2},
- {k:'nu',l:'Nüsse, Samen',s:'Nüsse (Handvoll)',u:'Handvoll (15–30 g)',min:1,t:'1 kleine Handvoll',dg:1},
- {k:'su',l:'Süsses, süsse Getränke, salzige Snacks',s:'Süsses, Snacks',u:'Portionen',max:1,t:'0–1 Portion',dg:2},
- {k:'dr',l:'Ungesüsste Getränke',s:'Getränke (Liter)',u:'Liter',min:1,max:2,t:'1–2 Liter',dg:2,sep:{1:','}}];
+ {k:'gf',h:'1 Portion = 120 g, etwa eine Handvoll · Richtwert 5 (3 Gemüse, 2 Früchte)',l:'Gemüse und Früchte',s:'Gemüse, Früchte',u:'Portionen à 120 g',min:5,t:'5 Portionen (3 Gemüse, 2 Früchte)',dg:2},
+ {k:'gk',h:'1 Portion = 75–125 g Brot oder 180–300 g Kartoffeln · Richtwert 3, gerne Vollkorn',l:'Getreide, Kartoffeln, Hülsenfrüchte',s:'Getreide, Kartoffeln',u:'Portionen',min:3,t:'3 Portionen, ½ Vollkorn',dg:2},
+ {k:'mi',h:'1 Portion = 2 dl Milch, 150–200 g Joghurt oder 30 g Käse · Richtwert 2–3',l:'Milch und Milchprodukte',s:'Milchprodukte',u:'Portionen (2 dl Milch, 150–200 g Joghurt, 30 g Käse)',min:2,max:3,t:'2–3 Portionen',dg:2},
+ {k:'pr',h:'Hülsenfrüchte, Tofu, Eier, Fleisch, Fisch · Richtwert 1 Portion',l:'Proteinlieferant (Hülsenfrüchte, Tofu, Eier, Fleisch, Fisch)',s:'Proteinlieferant',u:'Portionen',min:1,t:'1 Portion',dg:2},
+ {k:'nu',h:'1 kleine Handvoll = 20–30 g · Richtwert 1',l:'Nüsse, Samen',s:'Nüsse (Handvoll)',u:'Handvoll (15–30 g)',min:1,t:'1 kleine Handvoll',dg:1},
+ {k:'su',h:'Richtwert höchstens 1 Portion',l:'Süsses, süsse Getränke, salzige Snacks',s:'Süsses, Snacks',u:'Portionen',max:1,t:'0–1 Portion',dg:2},
+ {k:'dr',h:'Wasser, ungesüsster Tee · Richtwert 1–2 Liter',l:'Ungesüsste Getränke',s:'Getränke (Liter)',u:'Liter',min:1,max:2,t:'1–2 Liter',dg:2,sep:{1:','}}];
 const Y=(k,l)=>({k,t:'yn',l}),N=(k,l,dg,o={})=>Object.assign({k,t:'num',l,dg},o),S10=(k,l)=>({k,t:'sc',l}),TX=(k,l)=>({k,t:'txt',l});
+const PSSO=[['0','nie'],['1','fast nie'],['2','manchmal'],['3','ziemlich oft'],['4','sehr oft']],WHOO=[['5','die ganze Zeit'],['4','meistens'],['3','etwas mehr als die Hälfte der Zeit'],['2','etwas weniger als die Hälfte der Zeit'],['1','ab und zu'],['0','zu keinem Zeitpunkt']];
+const LK=(k,l,o)=>({k,t:'lk',l,o}),INF=(l,p)=>({t:'info',l,p}),H=(it,h)=>Object.assign(it,{h});
 const LS1=[
  {s:'1 · Gesundheit und Medizinisches',d:'Damit Tests und Training für dich sicher sind.'},
- {k:'sex',t:'sel',l:'Geschlecht',o:[['w','Frau'],['m','Mann'],['d','divers']]},N('jg','Jahrgang',4,{min:1920,max:2015}),
- Y('herz','Hat Ihnen ein Arzt Bluthochdruck oder eine Herzkrankheit festgestellt?'),Y('diab','Diabetes, Lungen- oder Gelenkerkrankung?'),Y('brust','Brustschmerz, Schwindel oder Ohnmacht bei Belastung?'),
- Y('preg','Schwanger, kürzlich operiert oder verletzt?'),Y('arzt','Ärztliche Einschränkung für Sport?'),Y('med','Regelmässig Medikamente?'),TX('medt','Welche Medikamente (Name, Dosis)'),TX('sup','Supplemente (z. B. Protein, Vitamin D, Magnesium)'),
- N('bps','Blutdruck oben (mmHg)',3,{min:70,max:250,pair:'bpd'}),N('bpd','Blutdruck unten (mmHg)',3,{min:40,max:150,half:1}),N('rhr','Ruhepuls (/min)',3,{min:30,max:120}),N('cm','Grösse (cm)',3,{min:100,max:230}),N('kg','Gewicht (kg)',4,{min:30,max:250,sep:{3:','}}),N('waist','Taille (cm)',3,{min:40,max:200}),
- {s:'2 · Bewegung',d:'Zeigt, wie nahe du an den Bewegungsempfehlungen bist.'},{k:'steps',t:'sel',l:'Schritte pro Tag (ungefähr)',o:[['1','unter 5000'],['2','5000–8000'],['3','8000–12000'],['4','über 12000']]},N('mod','Moderat (min/Woche)',3,{min:0,max:3000}),N('int','Intensiv (min/Woche)',3,{min:0,max:2000}),N('kraft','Krafttraining (×/Woche)',1,{min:0,max:14}),N('sit','Sitzen (h/Tag)',2,{min:0,max:20}),
- {s:'3 · Ernährung (Portionen pro Tag)',d:'Grob schätzen reicht – genauer wird es im Ernährungsprotokoll.'},...PYR.map(g=>N('p_'+g.k,g.s,g.dg,{sep:g.sep,min:0,max:g.k==='dr'?8:20})),
- {s:'Essgewohnheiten',pg:2,d:'Wie und wo du isst – hilft, Empfehlungen alltagstauglich zu machen.'},{k:'form',t:'sel',l:'Ernährungsform',o:[['gem','gemischt'],['veg','vegetarisch'],['vgn','vegan'],['and','andere']]},TX('all','Allergien / Unverträglichkeiten'),{k:'meals',t:'sel',l:'Mahlzeiten pro Tag',o:[['1','1'],['2','2'],['3','3'],['4','4 oder mehr']]},Y('regz','Isst du ungefähr zu regelmässigen Zeiten?'),{k:'emo',t:'sel',l:'Essen bei Stress oder Emotionen',o:[['n','nein'],['j','ja'],['b','möchte ich besprechen']]},{k:'koch',t:'sel',l:'Kochst du selbst?',o:[['j','ja'],['t','teilweise'],['n','nein']]},{k:'ausw',t:'sel',l:'Auswärts essen',o:[['s','selten'],['1','1–2× pro Woche'],['3','3–5× pro Woche'],['t','täglich']]},{k:'verd',t:'sel',l:'Verdauung',o:[['r','regelmässig'],['u','unregelmässig'],['b','Beschwerden']]},
- {s:'4 · Schlaf',pg:2,d:'Schlaf ist die Basis für Erholung und Trainingsfortschritt.'},N('sh','Schlaf pro Nacht (h)',2,{min:2,max:14,sep:{1:','}}),S10('sq','Schlafqualität (0 = sehr schlecht, 10 = sehr gut)'),S10('se','Erholt beim Aufwachen'),
- {s:'5 · Stress und Erholung',d:'Hohe Belastung bremst die Erholung.'},S10('stv','Stress im Alltag (0 = keiner, 10 = sehr hoch)'),S10('erh','Erholung (0 = keine, 10 = sehr gut)'),
- {s:'6 · Wohlbefinden',d:'Wie es dir im Moment geht.'},S10('mood','Stimmung'),S10('nrg','Energie im Alltag'),
- {s:'7 · Genussmittel',d:'Ehrliche Angaben helfen, passende Schritte zu finden.'},Y('smoke','Rauchen'),N('cig','Zigaretten pro Tag',2,{min:0,max:80}),N('alkd','Alkohol (Tage/Woche)',1,{min:0,max:7}),N('alkg','Gläser pro Trinktag',2,{min:0,max:30}),N('caf','Kaffee/Energy pro Tag',2,{min:0,max:20}),
- {s:'8 · Ziele',pg:3,d:'Konkret und messbar, jeweils mit Datum.'},{k:'z1',t:'goal',l:'Kurzfristig (bis 4 Wochen)'},{k:'z2',t:'goal',l:'Mittelfristig (bis zum Retest, 8–12 Wochen)'},{k:'z3',t:'goal',l:'Langfristig (6–12 Monate)'},TX('motw','Was motiviert dich dabei?'),{k:'bereit',t:'sel',l:'Bereitschaft zur Veränderung',o:[['4','sehr hoch'],['3','hoch'],['2','mittel'],['1','gering']]},
- {s:'9 · Alltag und Begleitung',d:'Was im Alltag hilft oder bremst – und wie wir zusammenarbeiten.'},S10('mot','Motivation'),N('zeit','Zeit für Bewegung (h/Woche)',2,{min:0,max:40}),TX('job','Beruf / Alltag, Arbeitszeiten (Schicht?)'),TX('hue','Grösste Hürde'),TX('erw','Was erwartest du von der Begleitung?'),{k:'chk',t:'sel',l:'Check-in gewünscht',o:[['w','wöchentlich'],['2','alle 2 Wochen'],['m','monatlich']]},
- {k:'cons',t:'cons',l:'Einverstanden, dass diese Gesundheitsangaben im Kundenprofil gespeichert werden (Unterschrift auf dem Papier bzw. mündlich bestätigt).'}];
+ {k:'sex',t:'sel',l:'Geschlecht',o:[['w','Frau'],['m','Mann']]},{k:'gd',t:'bd',l:'Geburtsdatum'},
+ INF('Fragen angelehnt an den PAR-Q+ (2024). Ein Ja heisst nicht «kein Training», sondern «zuerst genauer anschauen».'),
+ Y('herz','Hat dir eine Ärztin oder ein Arzt gesagt, dass du eine Herzerkrankung oder Bluthochdruck hast?'),
+ Y('brust','Hast du Schmerzen in der Brust – in Ruhe, im Alltag oder bei Bewegung?'),
+ Y('schw','Verlierst du wegen Schwindel das Gleichgewicht oder warst du in den letzten 12 Monaten bewusstlos?'),
+ Y('diab','Hast du eine andere chronische Erkrankung (z. B. Diabetes, Asthma, Krebs, Osteoporose)?'),
+ Y('med','Nimmst du regelmässig verschriebene Medikamente?'),TX('medt','Welche Medikamente (Name, Dosis)?'),TX('sup','Supplemente (z. B. Protein, Vitamin D, Magnesium)'),
+ Y('gel','Hast du ein Problem mit Knochen, Gelenken, Muskeln, Bändern oder Sehnen, das durch mehr Bewegung schlimmer werden könnte?'),
+ Y('arzt','Hat dir eine Ärztin oder ein Arzt gesagt, dass du dich nur unter medizinischer Aufsicht bewegen sollst?'),
+ Y('preg','Bist du schwanger oder wurdest du in den letzten 3 Monaten operiert?'),
+ H(N('bps','Blutdruck systolisch (mmHg)',3,{min:70,max:250,pair:'bpd'}),'oberer Wert · 1. Messung nach 5 min ruhig sitzen'),H(N('bpd','Blutdruck diastolisch (mmHg)',3,{min:40,max:150,half:1}),'unterer Wert · 1. Messung'),
+ H(N('bps2','Blutdruck systolisch, 2. Messung (mmHg)',3,{min:70,max:250}),'1–2 min nach der 1. Messung, gleicher Arm'),H(N('bpd2','Blutdruck diastolisch, 2. Messung (mmHg)',3,{min:40,max:150}),'Oxivo rechnet mit dem Mittelwert'),
+ H(N('rhr','Ruhepuls (/min)',3,{min:30,max:150}),'morgens oder nach 5 min Sitzen, 60 s zählen'),N('cm','Grösse (cm)',3,{min:100,max:230}),H(N('kg','Gewicht (kg)',4,{min:30,max:250,sep:{3:','}}),'morgens, leichte Kleidung'),
+ H(N('waist','Taillenumfang (cm)',3,{min:40,max:200}),'stehend, ausgeatmet, Mitte zwischen unterster Rippe und Beckenkamm'),
+ {s:'2 · Bewegung',d:'Zeigt, wie nahe du an den Bewegungsempfehlungen bist.'},{k:'steps',t:'sel',l:'Schritte pro Tag (ungefähr)',o:[['1','unter 5000'],['2','5000–8000'],['3','8000–12000'],['4','über 12000']]},H(N('modh','Moderate Bewegung (h/Woche)',3,{sep:{2:','},ch:['0','0,5','1','1,5','2','2,5','3','4','5'],min:0,max:50}),'mässig anstrengend, z. B. zügig gehen, Velo fahren – Sprechen geht, Singen nicht'),
+ H(N('inth','Intensive Bewegung (h/Woche)',3,{sep:{2:','},ch:['0','0,5','1','1,5','2','2,5','3'],min:0,max:35}),'sehr anstrengend, z. B. Joggen, Spinning – nur noch kurze Sätze möglich'),
+ H(N('kraft','Krafttraining (Tage/Woche)',1,{ch:[0,1,2,3,4,5],min:0,max:7}),'mit allen grossen Muskelgruppen'),H(N('gg','Gleichgewichtstraining (Tage/Woche)',1,{ch:[0,1,2,3,4,5],min:0,max:7}),'z. B. Einbeinstand, Tai-Chi – empfohlen ab 65 Jahren'),
+ H(N('sit','Sitzen (h/Tag)',2,{ch:[4,6,8,10,12],min:0,max:20}),'Arbeit, Auto und Freizeit zusammen'),
+ {s:'3 · Ernährung (Portionen pro Tag)',pg:2,d:'Grob schätzen reicht – genauer wird es im Ernährungsprotokoll.'},...PYR.map(g=>H(N('p_'+g.k,g.s,g.dg,{sep:g.sep,min:0,max:g.k==='dr'?8:20,ch:g.k==='dr'?['0,5',1,'1,5',2,'2,5']:g.k==='nu'||g.k==='su'||g.k==='pr'?[0,1,2,3]:[0,1,2,3,4,5,6]}),g.h)),
+ H(N('fl','Fleisch, Wurst (Portionen pro Woche)',2,{ch:[0,1,2,3,5,7],min:0,max:21}),'1 Portion = 100–120 g · Richtwert höchstens 2–3 pro Woche'),H(N('oel','Öle und Fette (Esslöffel)',1,{ch:[1,2,3],min:0,max:9}),'pflanzliche Öle bevorzugen · Richtwert 2 Esslöffel'),
+ {k:'form',t:'sel',l:'Ernährungsform',o:[['gem','gemischt'],['veg','vegetarisch'],['vgn','vegan'],['and','andere']]},TX('all','Allergien oder Unverträglichkeiten'),
+ {s:'4 · Essgewohnheiten',d:'Wie und wo du isst – hilft, Empfehlungen alltagstauglich zu machen.'},{k:'meals',t:'sel',l:'Mahlzeiten pro Tag',o:[['1','1'],['2','2'],['3','3'],['4','4 oder mehr']]},Y('regz','Isst du ungefähr zu regelmässigen Zeiten?'),{k:'emo',t:'sel',l:'Essen bei Stress oder Emotionen',o:[['n','nein'],['j','ja'],['b','möchte ich besprechen']]},{k:'koch',t:'sel',l:'Kochst du selbst?',o:[['j','ja'],['t','teilweise'],['n','nein']]},{k:'ausw',t:'sel',l:'Auswärts essen',o:[['s','selten'],['1','1–2× pro Woche'],['3','3–5× pro Woche'],['t','täglich']]},{k:'verd',t:'sel',l:'Verdauung',o:[['r','regelmässig'],['u','unregelmässig'],['b','Beschwerden']]},
+ {s:'5 · Schlaf',d:'Schlaf ist die Basis für Erholung und Trainingsfortschritt.'},N('sh','Schlaf pro Nacht (h)',2,{ch:[5,6,7,8,9],min:2,max:14,sep:{1:','}}),S10('sq','Schlafqualität (0 = sehr schlecht, 10 = sehr gut)'),S10('se','Erholt beim Aufwachen (0 = gar nicht, 10 = völlig)'),
+ {s:'6 · Stress und Erholung',pg:3,d:'Hohe Belastung bremst die Erholung.'},INF('Wie oft hattest du im letzten Monat …','0 = nie · 1 = fast nie · 2 = manchmal · 3 = ziemlich oft · 4 = sehr oft'),
+ LK('pss1','… das Gefühl, wichtige Dinge in deinem Leben nicht beeinflussen zu können?',PSSO),LK('pss2','… Zuversicht, deine persönlichen Probleme bewältigen zu können?',PSSO),
+ LK('pss3','… das Gefühl, dass sich die Dinge zu deinen Gunsten entwickeln?',PSSO),LK('pss4','… das Gefühl, dass sich die Schwierigkeiten so häufen, dass du sie nicht mehr bewältigen kannst?',PSSO),
+ S10('erh','Erholung im Alltag (0 = keine, 10 = sehr gut)'),
+ {s:'7 · Wohlbefinden',d:'Wie es dir im Moment geht.'},INF('In den letzten zwei Wochen …','5 = die ganze Zeit · 4 = meistens · 3 = etwas mehr als die Hälfte der Zeit · 2 = etwas weniger als die Hälfte · 1 = ab und zu · 0 = zu keinem Zeitpunkt'),
+ LK('w1','… war ich froh und guter Laune.',WHOO),LK('w2','… habe ich mich ruhig und entspannt gefühlt.',WHOO),LK('w3','… habe ich mich energisch und aktiv gefühlt.',WHOO),
+ LK('w4','… habe ich mich beim Aufwachen frisch und ausgeruht gefühlt.',WHOO),LK('w5','… war mein Alltag voller Dinge, die mich interessieren.',WHOO),
+ {s:'8 · Genussmittel',pg:4,d:'Ehrliche Angaben helfen, passende Schritte zu finden.'},Y('smoke','Rauchst du (Zigaretten, E-Zigarette, Snus, Shisha)?'),N('cig','Zigaretten pro Tag',2,{ch:[0,5,10,15,20],min:0,max:80}),
+ H(N('alkd','Alkohol (Tage/Woche)',1,{ch:[0,1,2,3,4,5,6,7],min:0,max:7}),'1 Glas = 3 dl Bier, 1 dl Wein oder 2 cl Schnaps'),N('alkg','Gläser pro Trinktag',2,{ch:[1,2,3,4,5],min:0,max:30}),N('caf','Kaffee oder Energy-Drinks pro Tag',2,{ch:[0,1,2,3,4],min:0,max:20}),
+ {s:'9 · Ziele',d:'Konkret und messbar, jeweils mit Datum.'},{k:'z1',t:'goal',l:'Kurzfristig (bis 4 Wochen)'},{k:'z2',t:'goal',l:'Mittelfristig (bis zum Retest, 8–12 Wochen)'},{k:'z3',t:'goal',l:'Langfristig (6–12 Monate)'},TX('motw','Was motiviert dich dabei?'),{k:'bereit',t:'sel',l:'Bereitschaft zur Veränderung',o:[['4','sehr hoch'],['3','hoch'],['2','mittel'],['1','gering']]},
+ {s:'10 · Alltag und Begleitung',d:'Was im Alltag hilft oder bremst – und wie wir zusammenarbeiten.'},S10('mot','Motivation (0 = keine, 10 = sehr hoch)'),N('zeit','Zeit für Bewegung (h/Woche)',2,{ch:[1,2,3,5,7],min:0,max:40}),TX('job','Beruf / Alltag, Arbeitszeiten (Schicht?)'),TX('hue','Was ist deine grösste Hürde?'),TX('erw','Was erwartest du von der Begleitung?'),{k:'chk',t:'sel',l:'Check-in gewünscht',o:[['w','wöchentlich'],['2','alle 2 Wochen'],['m','monatlich']]},{k:'rt',t:'date',l:'Retest (in 8–12 Wochen)'},
+ {k:'cons',t:'cons',l:'Ich bin einverstanden, dass meine Gesundheitsangaben im Kundenprofil gespeichert werden.'}];
 const MEALS=['Frühstück','Znüni','Mittagessen','Zvieri','Abendessen','Später / Snacks','Getränke über den Tag'];
 const A1=['Arbeit / Ausbildung','Zeitdruck','Familie, Beziehung','Finanzen','Gesundheit','Training / Wettkampf'];
 const A2=['Ich will alles perfekt machen.','Ich kann schlecht Nein sagen.','Ich mache alles lieber selbst.','Ich mache mir viele Sorgen, was schiefgehen könnte.','Ich traue mir zu wenig zu.'];
 const A3=['Körper (Verspannung, Herzklopfen, Schlaf)','Gedanken (Grübeln, Konzentration)','Gefühle (gereizt, niedergeschlagen)','Verhalten (mehr essen, weniger Bewegung, Rückzug)'];
-const CBI=['Wie oft sind Sie müde?','Wie oft sind Sie körperlich erschöpft?','Wie oft sind Sie emotional erschöpft?','Wie oft denken Sie: «Ich kann nicht mehr»?','Wie oft fühlen Sie sich ausgelaugt?','Wie oft fühlen Sie sich schwach und anfällig für Krankheiten?'];
+const CBI=['Wie oft bist du müde?','Wie oft bist du körperlich erschöpft?','Wie oft bist du emotional erschöpft?','Wie oft denkst du: «Ich kann nicht mehr»?','Wie oft fühlst du dich ausgelaugt?','Wie oft fühlst du dich schwach und anfällig für Krankheiten?'];
 const CBIO=[['immer',100],['oft',75],['manchmal',50],['selten',25],['nie',0]];
-const PROT={ls:{c:'LS1',n:'Lebensstil-Fragebogen',p:3},ep:{c:'EP1',n:'Ernährungsprotokoll',p:3},sp:{c:'SP1',n:'Schlafprotokoll',p:1},st:{c:'ST1',n:'Stressprotokoll',p:2}};
+const PROT={ls:{c:'LS1',n:'Lebensstil-Fragebogen',p:4},ep:{c:'EP1',n:'Ernährungsprotokoll',p:3},sp:{c:'SP1',n:'Schlafprotokoll',p:1},st:{c:'ST1',n:'Stressprotokoll',p:2}};
 
 /* ---------- Auswertung ---------- */
 const AMP=['g','y','r'],AMPT={g:'im Richtwert',y:'Verbesserung möglich',r:'Schwerpunkt'};
 const worse=(a,b)=>AMP[Math.max(AMP.indexOf(a),AMP.indexOf(b))];
 function pyrOk(g,v){if(!ok(v))return null;if(g.min!=null&&v<g.min)return false;if(g.max!=null&&v>g.max)return false;return true}
+function lsPSS(A){const v=['pss1','pss2','pss3','pss4'].map(k=>num(A[k]));return v.every(ok)?v[0]+(4-v[1])+(4-v[2])+v[3]:NaN}
+function lsWHO(A){const v=['w1','w2','w3','w4','w5'].map(k=>num(A[k]));return v.every(ok)?v.reduce((a,b)=>a+b,0)*4:NaN}
+function lsAge(A){if(A.gd){const b=new Date(A.gd+'T12:00:00'),n=new Date();if(isNaN(b))return NaN;let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a}const j=num(A.jg);return ok(j)?new Date().getFullYear()-j:NaN}
+function lsBP(A){const P=[[num(A.bps),num(A.bpd)],[num(A.bps2),num(A.bpd2)]].filter(x=>ok(x[0])&&ok(x[1]));return P.length?{s:Math.round(P.reduce((a,x)=>a+x[0],0)/P.length),d:Math.round(P.reduce((a,x)=>a+x[1],0)/P.length),n:P.length}:{s:NaN,d:NaN,n:0}}
 function lsEval(A){const R=[],n=k=>num(A[k]),yes=k=>A[k]==='j';
- const age=ok(n('jg'))?new Date().getFullYear()-n('jg'):NaN;
+ const age=lsAge(A);
  // Gesundheit
- {const bs=n('bps'),bd=n('bpd'),rf=[];let a=null;
-  if(['herz','diab','brust','preg','arzt','med'].some(k=>A[k])||ok(bs))a='g';
-  if(yes('diab'))rf.push(T('Diabetes/Lunge/Gelenk')),a=worse(a,'y');if(yes('preg'))rf.push(T('schwanger/OP/Verletzung')),a=worse(a,'y');if(yes('med'))rf.push(T('Medikamente')+(A.medt?': '+A.medt:'')),a=worse(a,'y');
-  if(ok(bs)&&ok(bd)){if(bs>=140||bd>=90)a=worse(a,'r');else if(bs>=120||bd>=70)a=worse(a,'y')}
-  if(yes('herz'))rf.push(T('Bluthochdruck/Herz')),a=worse(a,'r');if(yes('brust'))rf.push(T('Beschwerden bei Belastung')),a=worse(a,'r');if(yes('arzt'))rf.push(T('ärztliche Einschränkung')),a=worse(a,'r');
-  R.push({k:'ges',l:T('Gesundheit'),a,v:[ok(bs)?T('Blutdruck {0}/{1} mmHg',f(bs),f(bd)):'',ok(n('rhr'))?T('Ruhepuls {0}',f(n('rhr'))):'',rf.join(', ')].filter(Boolean).join(' · ')||'–',
-   rw:T('Blutdruck unter 120/70 normal, 120–139/70–89 erhöht, ab 140/90 Bluthochdruck (ESC 2024, Einzelmessung)'),
-   n:a==='r'?T('Vor intensivem Training oder Belastungstest ärztlich abklären.'):a==='y'?T('Beim Training berücksichtigen, Blutdruck bei der nächsten Messung wiederholen.'):'–'})}
+ {const bp=lsBP(A),bs=bp.s,bd=bp.d,hr=n('rhr'),rf=[];let a=null,stop=false;
+  if(['herz','diab','brust','schw','gel','preg','arzt','med'].some(k=>A[k])||ok(bs))a='g';
+  if(yes('diab'))rf.push(T('chronische Erkrankung')),a=worse(a,'y');if(yes('gel'))rf.push(T('Bewegungsapparat')),a=worse(a,'y');if(yes('preg'))rf.push(T('schwanger/Operation')),a=worse(a,'y');if(yes('med'))rf.push(T('Medikamente')+(A.medt?': '+A.medt:'')),a=worse(a,'y');
+  if(ok(bs)&&ok(bd)){if(bs>=180||bd>=110){a='r';stop=true}else if(bs>=140||bd>=90)a=worse(a,'r');else if(bs>=120||bd>=70)a=worse(a,'y')}
+  if(ok(hr)&&hr>100)rf.push(T('Ruhepuls über 100')),a=worse(a,'r');
+  if(yes('herz'))rf.push(T('Bluthochdruck/Herz')),a=worse(a,'r');if(yes('brust'))rf.push(T('Brustschmerz')),a=worse(a,'r');if(yes('schw'))rf.push(T('Schwindel/Bewusstlosigkeit')),a=worse(a,'r');if(yes('arzt'))rf.push(T('nur unter ärztlicher Aufsicht')),a=worse(a,'r');
+  R.push({k:'ges',l:T('Gesundheit'),a,v:[ok(bs)?T('Blutdruck {0}/{1} mmHg',f(bs),f(bd))+(bp.n>1?T(' (Mittel aus 2)'):''):'',ok(hr)?T('Ruhepuls {0}',f(hr)):'',rf.join(', ')].filter(Boolean).join(' · ')||'–',
+   rw:T('Blutdruck unter 120/70 normal, 120–139/70–89 erhöht, ab 140/90 Bluthochdruck (ESC 2024; Mittel aus 2 Messungen, ein Termin ersetzt keine Diagnose). Ruhepuls über 100: abklären.'),
+   n:stop?T('Heute nicht belasten – Blutdruck ab 180/110 zuerst ärztlich abklären.'):a==='r'?T('Vor intensivem Training oder Belastungstest ärztlich abklären.'):a==='y'?T('Beim Training berücksichtigen, Blutdruck bei der nächsten Messung wiederholen.'):'–'})}
  // Körper
  {const cm=n('cm'),kg=n('kg'),w=n('waist'),bmi=kg/((cm/100)**2);let a=null,v=[];
   if(ok(bmi)){v.push('BMI '+f(bmi,1));a=bmi<18.5||bmi>=30?'r':bmi>=25?'y':'g'}
   if(ok(w)&&(A.sex==='m'||A.sex==='w')){v.push(T('Taille {0} cm',f(w)));const [y1,r1]=A.sex==='m'?[94,102]:[80,88];a=worse(a||'g',w>=r1?'r':w>=y1?'y':'g')}
   R.push({k:'kor',l:T('Körper'),a,v:v.join(' · ')||'–',rw:T('BMI 18,5–24,9 (WHO 2000); Taille Männer unter 94, Frauen unter 80 cm (WHO 2008)')+(ok(age)&&age>65?T(' – über 65 J. nur grob'):''),n:a==='r'||a==='y'?T('Ernährungsprotokoll und Ernährungsrechner; Verlauf mit Taille statt nur Gewicht.'):T('halten')})}
  // Bewegung
- {const m=n('mod'),i=n('int'),kr=n('kraft');let a=null,v=[],eq=NaN;
-  if(ok(m)||ok(i)){eq=(ok(m)?m:0)+2*(ok(i)?i:0);v.push(T('{0} min/Woche (moderat + 2 × intensiv)',f(eq)));a=eq>=150?'g':eq>=75?'y':'r'}
+ {const m=lsMin(A,'mod'),i=lsMin(A,'int'),kr=n('kraft');let a=null,v=[],eq=NaN;
+  if(ok(m)||ok(i)){eq=(ok(m)?m:0)+2*(ok(i)?i:0);v.push(T('{0} h/Woche (moderat + 2 × intensiv)',String(Math.round(eq/6)/10).replace('.',',')));a=eq>=150?'g':eq>=75?'y':'r'}
   if(ok(kr)){v.push(T('Kraft {0}×/Woche',f(kr)));if(kr<2)a=worse(a||'g','y')}
+  if(ok(age)&&age>=65&&ok(n('gg'))){v.push(T('Gleichgewicht {0}×/Woche',f(n('gg'))));if(n('gg')<3)a=worse(a||'g','y')}
   if(ok(n('sit')))v.push(T('Sitzen {0} h/Tag',f(n('sit'))));
-  R.push({k:'bew',l:T('Bewegung'),a,v:v.join(' · ')||'–',rw:T('150–300 min moderat oder 75–150 min intensiv pro Woche, Kraft an 2 Tagen (WHO 2020); Grenze 75 min für «Schwerpunkt»: Praxisregel'),
-   n:a==='r'?T('Klein starten: 3× 20–30 min zügig gehen; Ausdauertest als Ausgangswert (z. B. UKK-Walkingtest).'):a==='y'?(ok(eq)&&eq<150?T('Bewegungszeit schrittweise auf 150 min steigern'):T('Krafttraining an 2 Tagen pro Woche'))+(ok(n('sit'))&&n('sit')>=8?T('; langes Sitzen unterbrechen'):''):T('halten')})}
+  R.push({k:'bew',l:T('Bewegung'),a,v:v.join(' · ')||'–',rw:T('150–300 min moderat oder 75–150 min intensiv pro Woche, Kraft an 2 Tagen, ab 65 J. Gleichgewicht an 3 Tagen (WHO 2020); Grenze 75 min für «Schwerpunkt»: Praxisregel'),
+   n:a==='r'?T('Klein starten: 3× 20–30 min zügig gehen; Ausdauertest als Ausgangswert (z. B. UKK-Walkingtest).'):a==='y'?(ok(eq)&&eq<150?T('Bewegungszeit schrittweise auf 2,5 Stunden pro Woche steigern'):ok(kr)&&kr<2?T('Krafttraining an 2 Tagen pro Woche'):T('Gleichgewicht an 3 Tagen pro Woche üben'))+(ok(n('sit'))&&n('sit')>=8?T('; langes Sitzen unterbrechen'):''):T('halten')})}
  // Ernährung
- {const r=PYR.map(g=>({g,v:num(A['p_'+g.k]),o:pyrOk(g,num(A['p_'+g.k]))})).filter(x=>x.o!==null),hit=r.filter(x=>x.o).length;let a=null;
+ {const r=PYR.map(g=>({g,v:num(A['p_'+g.k]),o:pyrOk(g,num(A['p_'+g.k]))})).filter(x=>x.o!==null);if(ok(n('fl')))r.push({g:{s:'Fleisch (pro Woche)'},v:n('fl'),o:n('fl')<=3});const hit=r.filter(x=>x.o).length;let a=null;
   if(r.length>=5)a=hit>=6?'g':hit>=4?'y':'r';
   const miss=r.filter(x=>!x.o).map(x=>T(x.g.s));
-  R.push({k:'ern',l:T('Ernährung'),a,v:r.length?T('{0} von {1} Gruppen im Richtwert',hit,r.length)+(miss.length?T(' · offen: ')+miss.slice(0,3).join(', '):''):'–',rw:T('Lebensmittelpyramide BLV/SGE; Einteilung 6–7 / 4–5 / 0–3 Gruppen: Praxisregel'),
+  R.push({k:'ern',l:T('Ernährung'),a,v:r.length?T('{0} von {1} Gruppen im Richtwert',hit,r.length)+(miss.length?T(' · offen: ')+miss.slice(0,3).join(', '):''):'–',rw:T('Schweizer Lebensmittelpyramide 2024 (SGE/BLV), Fleisch höchstens 2–3 Portionen pro Woche; Einteilung 6+ / 4–5 / 0–3 Gruppen: Praxisregel'),
    n:a==='r'||a==='y'?T('Ernährungsprotokoll 3 Tage; danach höchstens 3 Schritte.'):T('halten')})}
  // Schlaf
  {const h=n('sh'),q=n('sq');let a=null;if(ok(h))a=h>=7?'g':h>=6?'y':'r';if(ok(q)&&q<=4)a=worse(a||'g','y');
   R.push({k:'sch',l:T('Schlaf'),a,v:[ok(h)?T('{0} h pro Nacht',f(h,1)):'',ok(q)?T('Qualität {0}/10',f(q)):''].filter(Boolean).join(' · ')||'–',rw:T('7 h und mehr (Watson et al. 2015); unter 6 h und Qualität bis 4: Praxisregel'),n:a==='r'||a==='y'?T('Schlafprotokoll 7–14 Tage.'):T('halten')})}
  // Stress
- {const s=n('stv'),e=n('erh');let a=null;if(ok(s))a=s>=7?'r':s>=5?'y':'g';if(ok(e)&&e<=3)a=worse(a||'g','y');
-  R.push({k:'str',l:T('Stress'),a,v:[ok(s)?T('Stress {0}/10',f(s)):'',ok(e)?T('Erholung {0}/10',f(e)):''].filter(Boolean).join(' · ')||'–',rw:T('Praxisregel: bis 4 / 5–6 / ab 7; Erholung bis 3 mindestens gelb'),n:a==='r'||a==='y'?T('Stressprotokoll (Stress-Ampel und Burnout-Test).'):T('halten')})}
+ {const ps=lsPSS(A),s=n('stv'),e=n('erh');let a=null;if(ok(ps))a=ps>=9?'r':ps>=6?'y':'g';else if(ok(s))a=s>=7?'r':s>=5?'y':'g';if(ok(e)&&e<=3)a=worse(a||'g','y');
+  R.push({k:'str',l:T('Stress'),a,v:[ok(ps)?T('PSS-4 {0}/16',f(ps)):ok(s)?T('Stress {0}/10',f(s)):'',ok(e)?T('Erholung {0}/10',f(e)):''].filter(Boolean).join(' · ')||'–',rw:ok(ps)?T('PSS-4 (Cohen et al. 1983), 0–16, höher = mehr Stress; Einteilung 0–5 / 6–8 / ab 9: Praxisregel; Erholung bis 3 mindestens gelb'):T('Praxisregel: bis 4 / 5–6 / ab 7; Erholung bis 3 mindestens gelb'),n:a==='r'||a==='y'?T('Stressprotokoll (Stress-Ampel und Burnout-Test).'):T('halten')})}
  // Wohlbefinden
- {const m=n('mood'),g=n('nrg'),v=[m,g].filter(ok),x=v.length?v.reduce((s,y)=>s+y,0)/v.length:NaN;let a=null;if(ok(x))a=x>=6?'g':x>=4?'y':'r';
-  R.push({k:'wob',l:T('Wohlbefinden'),a,v:[ok(m)?T('Stimmung {0}/10',f(m)):'',ok(g)?T('Energie {0}/10',f(g)):''].filter(Boolean).join(' · ')||'–',rw:T('Praxisregel: Mittel ab 6 / 4–5,9 / unter 4'),
+ {const w=lsWHO(A),m=n('mood'),g=n('nrg'),v=[m,g].filter(ok),x=v.length?v.reduce((s,y)=>s+y,0)/v.length:NaN;let a=null;if(ok(w))a=w>50?'g':w>28?'y':'r';else if(ok(x))a=x>=6?'g':x>=4?'y':'r';
+  R.push({k:'wob',l:T('Wohlbefinden'),a,v:ok(w)?T('WHO-5 {0}/100',f(w)):[ok(m)?T('Stimmung {0}/10',f(m)):'',ok(g)?T('Energie {0}/10',f(g)):''].filter(Boolean).join(' · ')||'–',rw:ok(w)?T('WHO-5 (Topp et al. 2015): über 50 gut, bis 50 im Gespräch nachfragen, bis 28 Hinweis auf eine Depression – Fachperson empfehlen'):T('Praxisregel: Mittel ab 6 / 4–5,9 / unter 4'),
    n:a==='r'?T('Im Gespräch nachfragen; bei anhaltender Niedergeschlagenheit Hausarzt/Hausärztin oder Fachperson. Stressprotokoll.'):a==='y'?T('Im Verlauf beobachten.'):'–'})}
  // Genussmittel
  {const d=n('alkd'),g=n('alkg');let a=null,v=[];if(A.smoke){a=A.smoke==='j'?'r':'g';v.push(A.smoke==='j'?T('raucht')+(ok(n('cig'))?T(' ({0}/Tag)',f(n('cig'))):''):T('rauchfrei'))}
@@ -507,7 +701,7 @@ function lsEval(A){const R=[],n=k=>num(A[k]),yes=k=>A[k]==='j';
 function vertief(R,A){const g=k=>(R.find(x=>x.k===k)||{}).a,bad=k=>g(k)==='y'||g(k)==='r',out=[];
  if(g('ges')==='r')out.push([T('Ärztliche Abklärung'),T('vor intensivem Training oder Belastungstest')]);
  if(bad('sch'))out.push([T('Schlafprotokoll'),T('7–14 Tage, jeden Morgen eintragen')]);
- if(bad('str')||bad('wob'))out.push([T('Stressprotokoll'),T('Stress-Ampel und Burnout-Test (CBI)')+((num(A.int)>=75||num(A.kraft)>=3)?T(', dazu Teil C (Ruhepuls/HRV)'):'')]);
+ if(bad('str')||bad('wob'))out.push([T('Stressprotokoll'),T('Stress-Ampel und Burnout-Test (CBI)')+((lsMin(A,'int')>=75||num(A.kraft)>=3)?T(', dazu Teil C (Ruhepuls/HRV)'):'')]);
  if(bad('ern')||bad('kor'))out.push([T('Ernährungsprotokoll'),T('3 Tage (2 Werktage, 1 Wochenendtag), danach Ernährungsrechner')]);
  if(bad('bew'))out.push([T('Ausdauertest'),T('als Ausgangswert, z. B. UKK-Walkingtest')]);
  return out}
@@ -647,7 +841,94 @@ const CSS=`#lsov{position:fixed;inset:0;z-index:9050;background:var(--bg,#fff);c
 .lsum2{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 12px;font-size:15px}.lsum2 b{font-size:18px;margin-right:3px}.lsum2 .amp,.lfgrid .amp{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.amp.g{background:#2f9e5a}.amp.y{background:#e8b21f}.amp.r{background:#d64545}.amp.n{background:#cfcfcf}
 .lfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}.lfgrid .lamr small{font-size:13px}.lfgrid .lamr .lnx{color:inherit;margin-top:4px}
 .lfnext{display:grid;gap:8px}.lfn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,#e2e0db)}.lfn b{display:block}.lfn small{color:var(--muted,#74736f);font-size:13px}.lfn .lb{min-height:44px;flex:none}
-.lfact{margin-top:16px}.lfact .lb{min-height:48px}.lfact .lb:first-child{flex:1 1 200px}`;
+.lfact{margin-top:16px}.lfact .lb{min-height:48px}.lfact .lb:first-child{flex:1 1 200px}
+#lsov.lwizon .lnav{justify-content:flex-start;flex-wrap:nowrap}#lsov.lwizon .lnav>button:first-child{margin-left:auto}#lsov.lwizon .lnav>button:last-child{margin-right:auto}@media(max-width:600px){#lsov.lwizon .lnav button.cur span{display:none}#lsov.lwizon .lnav{gap:4px}#lsov.lwizon .lnav button{padding:0 4px}}#lsov.lwizon .lnav button span{display:none}#lsov.lwizon .lnav button{padding:0 5px;min-height:36px}#lsov.lwizon .lnav button.cur span{display:inline;padding-right:8px}
+#lsov.lwizon .lnav button em{width:26px;height:26px}
+#lsov.lwizon .lprog{box-shadow:0 8px 12px -10px rgba(0,0,0,.18)}
+#lsov fieldset.lfs .lg{align-items:start}#lsov fieldset.lfs .lg>label{justify-content:flex-start}
+@media(min-width:700px){#lsov.lwizon fieldset.lfs .lg{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+#lsov label[hidden]{display:none!important}
+.lcalc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}.lcalc[hidden]{display:none}.lcalc span{flex:1 1 90px;max-width:170px;display:flex;flex-direction:column;padding:8px 12px;border-radius:12px;background:var(--bg,#fff);border:1px solid var(--line,#e2e0db);min-width:0}.lcalc small{font-size:11.5px;color:var(--muted,#74736f);text-transform:uppercase;letter-spacing:.04em}.lcalc b{font-size:20px;font-variant-numeric:tabular-nums}
+.lnewr{display:flex;gap:8px;align-items:stretch}.lnewr input{flex:1;min-width:0}.lnewr .lb{flex:none;min-height:44px;white-space:nowrap}
+.linfo{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:var(--bg,#fff);border:1px dashed var(--line,#d9d8d3);font-size:13.5px;line-height:1.45;color:inherit}
+.lhint{display:block;font-size:12px;font-weight:500;line-height:1.35;color:var(--muted,#74736f)}
+#lsov .lqk .lyn{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;width:100%}#lsov .lqk .lyn button{min-height:46px;font-size:14px;line-height:1.2;padding:6px 8px;white-space:normal}
+#lsov .lqk{flex-direction:column;align-items:stretch!important}#lsov .lqk>span{margin-bottom:8px}
+.lsig{display:grid;gap:6px;margin:10px 0 4px}.lsigl{font-size:13px;font-weight:600;color:var(--muted,#74736f)}.lsig canvas{width:100%;max-width:520px;aspect-ratio:10/3;height:auto;background:#fff;border:1.5px dashed var(--line,#bdbcb7);border-radius:12px;touch-action:none;cursor:crosshair}.lsig .lb{justify-self:start}
+.lgsug{margin:6px 0 10px}.lgsug[hidden]{display:none}.lgsug small{display:block;font-size:12.5px;color:var(--muted,#74736f);margin-bottom:6px}.lgsug>div{display:flex;flex-wrap:wrap;gap:6px}.lgs{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#d9d8d3);background:var(--bg,#fff);color:inherit;font:inherit;font-size:13.5px;cursor:pointer}.lgs:disabled{opacity:.45}
+.lrt{display:flex!important;align-items:flex-end;gap:10px;flex-wrap:wrap}.lrt label{flex:0 1 220px}.lrt .lb{min-height:44px}
+.lchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.lchips button{min-width:40px;min-height:36px;padding:4px 10px;border-radius:999px;border:1px solid var(--line,#d9d8d3);background:var(--bg,#fff);color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.lchips button[aria-pressed=true]{background:var(--ink,#141414);color:var(--bg,#fff);border-color:var(--ink,#141414)}
+#lsov.lkm .lchips button{min-height:46px;min-width:52px;font-size:17px}
+.lbd{display:flex!important;align-items:center;gap:12px;flex-wrap:wrap}.lbd label{flex:0 1 230px}.lage{font-size:15px;font-weight:700;padding-top:18px}
+.lrt .lchips{margin:0 0 4px}
+/* B 17.12. 14:40: Schrittleiste passt immer, erledigt = Haken */
+#lsov .lprog,#lsov .lnav,#lsov .lpr{min-width:0;max-width:100%}
+#lsov .lpr>span{flex:none}
+#lsov.lwizon .lnav{scroll-behavior:smooth}
+#lsov.lwizon .lnav button.full:not(.cur) em{font-size:0}#lsov.lwizon .lnav button.full:not(.cur) em::before{content:'✓';font-size:14px}
+#lsov.lwizon .lnav button.cur{box-shadow:0 0 0 2px var(--bg,#fff),0 0 0 4px var(--ink,#141414)}
+@media(max-width:600px){#lsov.lwizon .lnav{gap:3px;overflow:visible;justify-content:space-between}#lsov.lwizon .lnav>button:first-child,#lsov.lwizon .lnav>button:last-child{margin:0}#lsov.lwizon .lnav button{flex:1 1 0;min-width:0;max-width:40px;justify-content:center;padding:0;min-height:34px;border:0;background:transparent}#lsov.lwizon .lnav button.cur{background:transparent;box-shadow:none;color:inherit}#lsov.lwizon .lnav button em{width:30px;height:30px;flex:none}#lsov.lwizon .lnav button.cur em{background:var(--ink,#141414);color:var(--bg,#fff);box-shadow:0 0 0 2px var(--bg,#fff),0 0 0 4px var(--ink,#141414)}#lsov.lwizon .lnav button.cur span{display:none}}
+#lsov .lstn{font-size:12.5px;font-weight:700;color:var(--sub,#666);margin:-2px 0 0}
+#lsov .ltabs .lts{display:none}@media(max-width:600px){#lsov .ltabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible}#lsov .ltabs button{padding:0 4px;font-size:13.5px;min-width:0}#lsov .ltabs .ltl{display:none}#lsov .ltabs .lts{display:inline}}
+/* B 17.12. 17:02: Kachel-Stil wie Live-Test/Übersicht (KTSW-Variablen), Text nie abgeschnitten */
+#lsov{--kb:var(--ktbg,var(--card,#f4f4f2));--kbd:var(--ktbd,#e2e4e8);--ksh:var(--ktsh,none);--kr:var(--ktrow,#fff);--krb:var(--ktrbd,#e7e9ec);--ki:var(--ktink,#16171a);--ks:var(--ktsub,#6a6e75)}
+#lsov fieldset.lfs,#lsov .lcard,#lsov .lfin,#lsov .lres,#lsov .lprev{background:var(--kb);border:1px solid var(--kbd);box-shadow:var(--ksh);color:var(--ki);border-radius:20px}
+#lsov fieldset.lfs{padding:4px 14px 14px}
+#lsov fieldset.lfs>legend{border-bottom:0;padding:14px 2px 6px;font-size:17px;font-weight:800}
+#lsov .lsn{background:var(--ktmet,#fff);color:var(--ktic,#16171a);box-shadow:var(--ktring,0 0 0 1px rgb(22 23 26/.14),0 2px 6px rgb(22 23 26/.1));border-radius:11px;width:32px;height:32px}
+#lsov fieldset.lfs .lsp{color:var(--ks)}
+#lsov fieldset.lfs>p,#lsov fieldset.lfs .lfd,#lsov fieldset.lfs legend+p{color:var(--ks)}
+#lsov fieldset.lfs .lq{background:var(--kr);border:1px solid var(--krb);border-radius:15px;padding:12px;margin:8px 0 0}
+#lsov fieldset.lfs .lq:last-child{border-bottom:1px solid var(--krb)}
+#lsov fieldset.lfs .lg{gap:8px}
+#lsov fieldset.lfs .lg>label{background:var(--kr);border:1px solid var(--krb);border-radius:15px;padding:10px 12px;color:var(--ki)}
+#lsov fieldset.lfs .lg>label.lbd{background:none;border:0;padding:0}
+#lsov fieldset.lfs .lyn{background:color-mix(in srgb,var(--ki) 7%,transparent);border:0;border-radius:14px;padding:4px;gap:4px}
+#lsov fieldset.lfs .lyn button{border-radius:11px;min-height:42px;color:var(--ki)}
+#lsov fieldset.lfs .lyn button[aria-pressed=true]{background:#16171a;color:#fff;font-weight:800;box-shadow:0 1px 2px rgb(22 23 26/.08),0 3px 10px rgb(22 23 26/.12)}
+#lsov fieldset.lfs .lsc button,#lsov .lchips button{background:var(--kr);border:1px solid var(--krb);color:var(--ki)}
+#lsov fieldset.lfs .lsc button[aria-pressed=true],#lsov .lchips button[aria-pressed=true]{background:#16171a;border-color:#16171a;color:#fff}
+html[data-theme=dark] #lsov fieldset.lfs .lyn button[aria-pressed=true],html[data-theme=dark] #lsov fieldset.lfs .lsc button[aria-pressed=true],html[data-theme=dark] #lsov .lchips button[aria-pressed=true]{background:#f4f4f2;border-color:#f4f4f2;color:#16171a}
+#lsov .lamr{background:var(--kr);border:1px solid var(--krb);border-left-width:4px;border-radius:14px}
+#lsov .lfn{background:var(--kr);border-color:var(--krb);border-radius:14px}
+#lsov .lhint,#lsov .lscl,#lsov .lsub{color:var(--ks)}
+/* nichts abschneiden: Umbruch statt Überlauf */
+#lsov :is(label,.lq>span,legend .lst,.lamr,.lfn,.lcard,button,small,b){overflow-wrap:break-word;min-width:0}#lsov legend .lst{hyphens:auto;-webkit-hyphens:auto}#lsov fieldset.lfs .lg>.lbd{grid-column:1/-1}#lsov .lbdw>label{flex:1 1 100%!important}#lsov fieldset.lfs .lbdw .oxbd,#lsov fieldset.lfs .lbdw .oxbdb{display:block;width:100%}
+#lsov .lbody>fieldset:not(.lfs){background:var(--kb);border:1px solid var(--kbd);box-shadow:var(--ksh);border-radius:20px;color:var(--ki)}
+#lsov fieldset.lfs .lyn button,#lsov .ltabs button,#lsov .lact .lb,#lsov .lwiz .lb{white-space:normal;line-height:1.2;padding-top:4px;padding-bottom:4px}
+#lsov fieldset.lfs label{font-size:13.5px}
+#lsov .lscl{gap:8px}#lsov .lscl span{min-width:0}#lsov .lscl small{font-size:12.5px;line-height:1.3}#lsov .lscl small:last-child{text-align:right}
+@media(max-width:380px){#lsov fieldset.lfs{padding:2px 10px 12px}#lsov fieldset.lfs .lq{padding:10px}#lsov fieldset.lfs .lsc{gap:2px}#lsov fieldset.lfs .lsc button{font-size:13px}#lsov .lchips button{min-width:36px;padding:4px 8px}}
+/* B 17.12. 17:54: Abstände, Zeilenhöhe, Lesegrösse */
+#lsov .lun input{padding-right:calc(var(--uw,3em) + 22px)}#lsov .lun i{font-size:13px;max-width:55%;white-space:nowrap}
+#lsov :is(.lhint,.lprev,.lscl,.lsub){font-size:13px;line-height:1.4}
+#lsov fieldset.lfs .lq>span:first-child{line-height:1.38;margin-bottom:10px}
+#lsov fieldset.lfs label{line-height:1.35}
+#lsov fieldset.lfs .lyn button,#lsov .lchips button,#lsov .lact .lb,#lsov .lwiz .lb{line-height:1.3}
+#lsov fieldset.lfs .lq{margin-top:10px}#lsov fieldset.lfs .lg{gap:10px}
+#lsov fieldset.lfs .lg>label .lun{margin-top:6px}
+#lsov fieldset.lfs .lhint{margin-top:6px}
+#lsov .lchips{gap:6px;margin-top:8px}
+#lsov fieldset.lfs>legend+p,#lsov fieldset.lfs .lfd{line-height:1.4;margin:2px 2px 4px}
+#lsov .lamr{line-height:1.4}#lsov .lamr small{display:block;margin-top:3px}
+/* B 17.12. 18:22: Auswahl ab 3 Möglichkeiten als ganze Zeilen untereinander (Liste mit Radio-Punkt) */
+#lsov fieldset.lfs .lqk .lyn{display:flex!important;flex-direction:column;gap:6px;background:none;padding:0;border-radius:0;max-width:none;width:100%}
+#lsov fieldset.lfs .lqk .lyn button{flex:none;display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 14px;text-align:left;font-size:15px;font-weight:600;line-height:1.3;border-radius:13px;background:var(--kr,#fff);border:1px solid var(--krb,#e7e9ec);color:var(--ki,#16171a);box-shadow:none;transform:none}
+#lsov fieldset.lfs .lqk .lyn button::before{content:'';flex:none;width:20px;height:20px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ki,#16171a) 30%,transparent);box-sizing:border-box}
+#lsov fieldset.lfs .lqk .lyn button[aria-pressed=true]{background:#16171a;border-color:#16171a;color:#fff;font-weight:700;box-shadow:0 3px 10px rgb(22 23 26/.14)}
+#lsov fieldset.lfs .lqk .lyn button[aria-pressed=true]::before{border:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.3l3 3 6-6.3' fill='none' stroke='%2316171a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+html[data-theme=dark] #lsov fieldset.lfs .lqk .lyn button{background:rgb(255 255 255/.04)}
+html[data-theme=dark] #lsov fieldset.lfs .lqk .lyn button[aria-pressed=true]{background:#f4f4f2;border-color:#f4f4f2;color:#16171a}
+html[data-theme=dark] #lsov fieldset.lfs .lqk .lyn button[aria-pressed=true]::before{background-color:#16171a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.3l3 3 6-6.3' fill='none' stroke='%23f4f4f2' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#lsov.lkm fieldset.lfs .lqk .lyn button{min-height:56px;font-size:18px}
+@media(min-width:700px){#lsov fieldset.lfs .lqk .lyn{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+/* B 17.12. 20:30: Zahlenreihe oben – nichts überlappt (kein Ring nach aussen, feste Kreise mit Abstand) */
+#lsov.lwizon .lnav button.cur{box-shadow:none}
+#lsov.lwizon .lnav button em{box-shadow:none!important;outline:0}
+#lsov.lwizon .lnav button.cur em{background:var(--ink,#16171a)!important;color:var(--bg,#fff)!important}
+#lsov.lwizon .lnav button.full:not(.cur) em{background:color-mix(in srgb,#2e8b57 16%,var(--card,#eee));color:#1f6e43}
+html[data-theme=dark] #lsov.lwizon .lnav button.full:not(.cur) em{color:#7fd6a2}
+@media(max-width:600px){#lsov.lwizon .lnav{gap:0;justify-content:space-between;padding-left:2px;padding-right:2px}#lsov.lwizon .lnav button{flex:0 0 auto;width:auto;max-width:none;min-width:0;padding:0}#lsov.lwizon .lnav button em{width:min(28px,calc((100vw - 40px) / 10 - 5px));height:min(28px,calc((100vw - 40px) / 10 - 5px));font-size:12.5px}#lsov.lwizon .lnav button.cur em{box-shadow:none!important}}`;
 
 let ST={pid:'',tab:'kunde',ed:null};
 function D0(){return load()}
@@ -658,16 +939,41 @@ function scH(k,v){return `<span class="lsc" data-yn="${k}">${Array.from({length:
 function bad(it,v){const x=num(v);return v!==''&&v!=null&&ok(x)&&((it.min!=null&&x<it.min)||(it.max!=null&&x>it.max))}
 function prevH(it){const P=ST.prevA;if(!P||ST.kind!=='ls')return '';const v=P[it.k];if(v==null||v==='')return '';let t=String(v);if(it.t==='yn'||it.t==='sel'){const o=it.o||[['j','Ja'],['n','Nein']],m=o.find(x=>String(x[0])===String(v));t=m?T(m[1]):t}return `<small class="lprev">${T('letztes Mal: {0}',E(t))}</small>`}
 function fieldH(it,A){const v=A[it.k];
+ if(it.t==='info')return `<p class="linfo">${E(T(it.l))}</p>`;
+ if(it.t==='lk')return `<div class="lq lqk" data-lq><span>${E(T(it.l))}${prevH(it)}</span>${ynH(it.k,v,it.o)}</div>`;
+ if(it.t==='bd'){const a=lsAge(A);if(ST.ed&&ST.ed.src==='app'&&window.oxBdHTML)return `<div class="lg lbd lbdw"><label>${E(T(it.l))}${window.oxBdHTML('lsgd',v||'',{minAge:10}).replace('id="lsgd"','id="lsgd" data-k="gd"')}</label></div>`;return `<div class="lg lbd"><label>${E(T(it.l))}<input type="date" data-k="gd" max="${today()}" min="1920-01-01" value="${E(v||'')}" class="${v&&(!ok(a)||a<10||a>110)?'bad':''}"></label><span class="lage" data-lage>${ok(a)?T('{0} Jahre',a):''}</span></div>`}
+ if(it.t==='date'){const cal=ST.ed&&ST.ed.src==='app';return `<div class="lg lrt"><label>${E(T(it.l))}<input type="date" data-k="${it.k}" value="${E(v||'')}"></label>${cal?`<span class="lchips">${[8,10,12].map(w=>`<button type="button" data-rtw="${w}">${T('{0} Wochen',w)}</button>`).join('')}</span><button type="button" class="lb s sm" data-rtcal>${T('In den Kalender')}</button>`:''}</div>`}
  if(it.t==='yn')return `<div class="lq" data-lq><span>${E(T(it.l))}${prevH(it)}</span>${ynH(it.k,v)}</div>`;
  if(it.t==='sc'){const tl=T(it.l),m=/^(.*?)\s*\(0\s*=\s*([^,]+),\s*10\s*=\s*([^)]+)\)$/.exec(tl);return `<div class="lq lqs" data-lq><span>${E(m?m[1]:tl)}${prevH(it)}</span>${scH(it.k,v)}${m?`<div class="lscl"><small>0 · ${E(m[2])}</small><small>10 · ${E(m[3])}</small></div>`:''}</div>`}
- if(it.t==='sel')return `<div class="lq" data-lq><span>${E(T(it.l))}${prevH(it)}</span>${ynH(it.k,v,it.o)}</div>`;
+ if(it.t==='sel')return `<div class="lq${it.o.length>2?' lqk':''}" data-lq><span>${E(T(it.l))}${prevH(it)}</span>${ynH(it.k,v,it.o)}</div>`;
  if(it.t==='txt')return `<label style="margin:8px 0">${E(T(it.l))}<input data-k="${it.k}" value="${E(v||'')}"></label>`;
  if(it.t==='goal')return `<div class="lg" style="grid-template-columns:3fr 1fr;margin:6px 0"><label>${E(T(it.l))}<input data-k="${it.k}" value="${E(A[it.k]||'')}"></label><label>${T('bis')}<input type="date" data-k="${it.k}d" value="${E(A[it.k+'d']||'')}"></label></div>`;
- if(it.t==='cons')return `<div class="lq"><span>${E(T(it.l))}</span>${ynH('cons',v,[['j','Ja']])}</div>`;
- const tl=T(it.l),um=/^(.*?)\s*\(([^()=]{1,16})\)$/.exec(tl);return `<label>${E(um?um[1]:tl)}<span class="lun"><input data-k="${it.k}" type="text" inputmode="decimal" value="${E(v??'')}" class="${bad(it,v)?'bad':''}" ${it.min!=null?`data-min="${it.min}" data-max="${it.max}"`:''}>${um?`<i>${E(um[2])}</i>`:''}</span>${prevH(it)}${it.min!=null&&bad(it,v)?`<small class="lbadm">${T('Bitte prüfen – möglich sind {0} bis {1}.',f(it.min),f(it.max))}</small>`:''}</label>`}
-function lsProg(){const ov=$('#lsov');if(!ov||ST.tab!=='ed')return;const fs=$$('.lbody fieldset.lfs',ov);if(!fs.length)return;let N=0,D=0;
+ if(it.t==='cons')return `<div class="lq"><span>${E(T(it.l))}</span>${ynH('cons',v,[['j','Ja']])}</div>${ST.ed&&ST.ed.src==='app'?`<div class="lsig"><span class="lsigl">${T('Unterschrift mit dem Finger')}</span><canvas data-sig width="600" height="180" aria-label="${T('Unterschrift')}"></canvas><button type="button" class="lb s sm" data-sigclr>${T('Löschen')}</button></div>`:''}`;
+ const tl=T(it.l),um=/^(.*?)\s*\(([^()=]{1,16})\)$/.exec(tl);return `<label>${E(um?um[1]:tl)}<span class="lun"${um?` style="--uw:${String(um[2]).length*0.62}em"`:''}><input data-k="${it.k}" type="text" inputmode="decimal" enterkeyhint="next" value="${E(v??'')}" class="${bad(it,v)?'bad':''}" ${it.min!=null?`data-min="${it.min}" data-max="${it.max}"`:''}>${um?`<i>${E(um[2])}</i>`:''}</span>${it.ch&&ST.ed&&ST.ed.src==='app'?`<span class="lchips" data-chk="${it.k}">${it.ch.map(c=>`<button type="button" data-chv="${E(String(c))}" aria-pressed="${String(v)===String(c)}">${E(String(c))}</button>`).join('')}</span>`:''}${it.h?`<small class="lhint">${E(T(it.h))}</small>`:''}${prevH(it)}${it.min!=null&&bad(it,v)?`<small class="lbadm">${T('Bitte prüfen – möglich sind {0} bis {1}.',f(it.min),f(it.max))}</small>`:''}</label>`}
+const LIF={medt:A=>A.med==='j',cig:A=>A.smoke==='j',alkg:A=>num(A.alkd)>0,gg:A=>{const a=lsAge(A);return ok(a)&&a>=65}};
+const GSUG={ges:'Blutdruck ärztlich abklären lassen',kor:'Taillenumfang um 3 cm senken',bew:'Auf 2,5 Stunden Bewegung pro Woche kommen',ern:'Täglich 5 Portionen Gemüse und Früchte',sch:'Jede Nacht mindestens 7 Stunden schlafen',str:'Zwei feste Erholungszeiten pro Woche',wob:'Jeden Tag etwas Schönes einplanen',gen:'Zwei alkoholfreie Tage mehr pro Woche'};
+function goalDates(A){[['z1',28],['z2',null],['z3',365]].forEach(([k,n])=>{if(A[k]&&!A[k+'d']){A[k+'d']=n==null?(A.rt||addD(today(),70)):addD(today(),n);const i=$('#lsov [data-k="'+k+'d"]');if(i)i.value=A[k+'d']}})}
+function lsGoals(ov){goalDates(ST.ed.A);const f=$('[data-k="z1"]',ov),fs=f&&f.closest('fieldset.lfs');if(!fs)return;let c=$('[data-gsug]',fs);if(!c){c=document.createElement('div');c.className='lgsug';c.dataset.gsug='';fs.appendChild(c)}
+ const A=ST.ed.A,R=lsEval(A),L=R.filter(x=>x.a==='y'||x.a==='r').map(x=>x.k==='gen'&&A.smoke==='j'?'Rauchstopp planen':x.k==='bew'&&num(A.kraft)<2&&lsEqMin(A)>=150?'Krafttraining an 2 Tagen pro Woche':GSUG[x.k]).filter(Boolean),have=['z1','z2','z3'].map(k=>A[k]||'');
+ const h=L.length?`<small>${T('Vorschläge aus der Auswertung – antippen zum Übernehmen:')}</small><div>${L.map(t=>`<button type="button" class="lgs" data-gs="${E(T(t))}"${have.includes(T(t))?' disabled':''}>${E(T(t))}</button>`).join('')}</div>`:'';if(c.innerHTML!==h)c.innerHTML=h;c.hidden=!L.length}
+function lsMin(A,k){const h=num(A[k+'h']);return ok(h)?h*60:num(A[k])}
+function lsEqMin(A){const m=lsMin(A,'mod'),i=lsMin(A,'int');return (ok(m)?m:0)+2*(ok(i)?i:0)}
+function lsSig(ov){const c=$('[data-sig]',ov);if(!c||c._on)return;c._on=1;const x=c.getContext('2d');x.lineWidth=3.2;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#141414';
+ if(ST.ed.A.sig){const im=new Image();im.onload=()=>x.drawImage(im,0,0,c.width,c.height);im.src=ST.ed.A.sig}
+ let d=false,last=null;const pt=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ c.addEventListener('pointerdown',e=>{d=true;last=pt(e);try{c.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ c.addEventListener('pointermove',e=>{if(!d)return;const p=pt(e);x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p;e.preventDefault()});
+ const up=()=>{if(!d)return;d=false;try{const t=document.createElement('canvas');t.width=300;t.height=90;t.getContext('2d').drawImage(c,0,0,300,90);ST.ed.A.sig=t.toDataURL('image/png');ST.ed.A.sigd=today();dSave()}catch(_){}};
+ c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.addEventListener('pointerleave',up)}
+window.oxLsVitals=function(name){try{const n=String(name||'').trim().toLowerCase();if(!n)return null;const D=load();const P=Object.values(D.c).find(p=>(p.n||'').trim().toLowerCase()===n);if(!P||!P.ls||!P.ls.length)return null;const r=P.ls.slice().sort((a,b)=>b.d.localeCompare(a.d))[0];if((Date.now()-new Date(r.d).getTime())>31*864e5)return null;const B=lsBP(r.A);return {d:r.d,bs:B.s,bd:B.d,hr:num(r.A.rhr)}}catch(e){return null}};
+function lsCond(ov){const A=ST.ed&&ST.ed.A;if(!A)return;const app=wizOn();Object.keys(LIF).forEach(k=>{const i=$('[data-k="'+k+'"]',ov),l=i&&i.closest('label');if(!l)return;const sh=!app||LIF[k](A);l.hidden=!sh;if(!sh&&A[k]){A[k]='';i.value=''}});
+ if(!app)return;lsGoals(ov);lsSig(ov);const g=$('[data-k="waist"]',ov),lg=g&&g.closest('.lg');if(!lg)return;let c=$('[data-lcalc]',ov);if(!c){c=document.createElement('p');c.className='lcalc';c.dataset.lcalc='';lg.after(c)}
+ const cm=num(A.cm),kg=num(A.kg),w=num(A.waist),bmi=cm>0&&kg>0?kg/Math.pow(cm/100,2):NaN,wh=cm>0&&w>0?w/cm:NaN,B=lsBP(A),bp=B.n>0;
+ const parts=[];if(!isNaN(bmi))parts.push(`<span><small>BMI</small><b>${f(bmi,1)}</b></span>`);if(!isNaN(wh))parts.push(`<span><small>${T('Taille zu Grösse')}</small><b>${f(wh,2)}</b></span>`);if(bp)parts.push(`<span><small>${B.n>1?T('Blutdruck (Mittel)'):T('Blutdruck')}</small><b>${B.s}/${B.d}</b></span>`);
+ c.innerHTML=parts.join('');c.hidden=!parts.length}
+function lsProg(){const ov=$('#lsov');if(!ov||ST.tab!=='ed')return;const fs=$$('.lbody fieldset.lfs',ov);if(!fs.length)return;let N=0,D=0;lsCond(ov);
  fs.forEach(f=>{let n=0,d=0;$$('[data-lq]',f).forEach(q=>{n++;const on=!!q.querySelector('[aria-pressed=true]');q.classList.toggle('done',on);if(on)d++});
-  $$('input[data-k]',f).forEach(i=>{if(i.type==='date'||i.closest('[data-lq]'))return;n++;const on=String(i.value).trim()!=='';i.classList.toggle('done',on);if(on)d++});
+  $$('input[data-k]',f).forEach(i=>{if((i.type==='date'&&i.dataset.k!=='gd')||i.closest('[data-lq]')||i.closest('[hidden]'))return;n++;const on=String(i.value).trim()!=='';i.classList.toggle('done',on);if(on)d++});
   const c=f.querySelector('[data-lsp]');if(c){c.textContent=n?d+'/'+n:'';c.classList.toggle('full',n>0&&d===n)}N+=n;D+=d});
  let b=$('.lprog',ov);if(!b){b=document.createElement('div');b.className='lprog';b.innerHTML='<div class="lpr"><i><b></b></i><span></span></div><nav class="lnav" aria-label="'+E(T('Abschnitte'))+'">'+fs.map((f,i)=>{const n=f.querySelector('.lsn'),t=f.querySelector('.lst');f.id=f.id||'lfs'+i;return '<button type="button" data-lgo="'+f.id+'">'+(n?'<em>'+n.textContent+'</em>':'')+'<span>'+E(t?t.textContent:'')+'</span></button>'}).join('')+'</nav>';fs[0].parentNode.insertBefore(b,fs[0])}
  fs.forEach((f,i)=>{const c=f.querySelector('[data-lsp]'),g=b.querySelector('[data-lgo="'+f.id+'"]');if(g&&c){g.classList.toggle('full',c.classList.contains('full'));g.classList.toggle('part',!!c.textContent&&!c.classList.contains('full')&&!/^0\//.test(c.textContent))}});
@@ -675,8 +981,8 @@ function lsProg(){const ov=$('#lsov');if(!ov||ST.tab!=='ed')return;const fs=$$('
  $('b',b).style.width=(N?Math.round(D/N*100):0)+'%';$('span',b).textContent=T('{0} von {1} beantwortet',D,N);b.classList.toggle('full',N>0&&D===N);
  if(wizOn()){const st=Math.max(0,Math.min(fs.length-1,ST.step||0)),R=lsEval(ST.ed.A);ST.step=st;
   fs.forEach((f,i)=>{f.classList.toggle('on',i===st);let a=f.querySelector('[data-lamp]');if(!a&&(SECR[i]||[]).length){a=document.createElement('div');a.className='lamp';a.dataset.lamp='';f.appendChild(a)}
-   if(a){const rows=(SECR[i]||[]).map(k=>R.find(x=>x.k===k)).filter(x=>x&&x.a);a.innerHTML=rows.length?rows.map(x=>`<div class="lamr ${x.a}"><span class="amp ${x.a}"></span><b>${E(x.l)}: ${E(T(AMPT[x.a]))}</b>${x.n&&x.n!=='–'?`<small>${E(x.n)}</small>`:''}</div>`).join(''):'';a.hidden=!rows.length}});
-  $$('.lnav button',b).forEach(g=>g.classList.toggle('cur',g.dataset.lgo===fs[st].id));
+   if(a){const rows=(SECR[i]||[]).map(k=>R.find(x=>x.k===k)).filter(x=>x&&x.a);a.innerHTML=rows.length?rows.map(x=>`<div class="lamr ${x.a}"><span class="amp ${x.a}"></span><b>${E(x.l)}: ${E(T(AMPT[x.a]))}</b>${x.v&&x.v!=='–'?`<small class="lamv">${E(x.v)}</small>`:''}${x.n&&x.n!=='–'?`<small>${E(x.n)}</small>`:''}</div>`).join(''):'';a.hidden=!rows.length}});
+  $$('.lnav button',b).forEach(g=>g.classList.toggle('cur',g.dataset.lgo===fs[st].id));{const nv=$('.lnav',b),cg=nv&&$('button.cur',nv);if(nv&&cg&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=cg.offsetLeft-(nv.clientWidth-cg.offsetWidth)/2}
   const w=$('.lwiz',ov),last=st===fs.length-1,cf=fs[st].querySelector('[data-lsp]'),none=cf&&/^0\//.test(cf.textContent);if(w)w.classList.toggle('last',last);ov.classList.toggle('lwizon',true);
   const t=$('[data-wzt]',ov);if(t)t.textContent=T('Schritt {0} von {1}',st+1,fs.length);const bb=$('[data-wzb]',ov);if(bb)bb.disabled=st===0;const nn=$('[data-wzn]',ov);if(nn){nn.hidden=last;nn.textContent=none?T('Überspringen'):T('Weiter')}
  }else ov.classList.remove('lwizon')}
@@ -690,7 +996,7 @@ function edH(kind,body){const r=ST.ed;return `<div class="lbox lhead"><small>${E
 <div class="lrow lact"><button type="button" class="lb" data-esave>${T('Speichern und auswerten')}</button><button type="button" class="lb s" data-ecancel>${T('Abbrechen')}</button>${r.id&&!r.isnew?`<button type="button" class="lb s" data-edel>${T('Löschen')}</button>`:''}</div>`}
 
 function vKunde(){const D=load(),K=kunden(),P=P0();
- let o=`<fieldset><legend>${T('Person')}</legend><div class="lg"><label>${T('Aus der Kundenkartei')}<select data-pick><option value="">${T('– wählen –')}</option>${K.map(k=>`<option value="${E(k.id)}"${k.id===ST.pid?' selected':''}>${E(k.n)}</option>`).join('')}${Object.entries(D.c).filter(([id])=>id.startsWith('f:')).map(([id,p])=>`<option value="${E(id)}"${id===ST.pid?' selected':''}>${E(T('{0} (nur Lebensstil)',p.n))}</option>`).join('')}</select></label><label>${T('Oder neu (Name)')}<input data-newn placeholder="${T('z. B. M. Muster')}"></label></div><div class="lrow"><button type="button" class="lb s sm" data-newp>${T('Neu anlegen')}</button></div></fieldset>`;
+ let o=`<fieldset><legend>${T('Person')}</legend><div class="lg"><label>${T('Aus der Kundenkartei')}<select data-pick><option value="">${T('– wählen –')}</option>${K.map(k=>`<option value="${E(k.id)}"${k.id===ST.pid?' selected':''}>${E(k.n)}</option>`).join('')}${Object.entries(D.c).filter(([id])=>id.startsWith('f:')).map(([id,p])=>`<option value="${E(id)}"${id===ST.pid?' selected':''}>${E(T('{0} (nur Lebensstil)',p.n))}</option>`).join('')}</select></label><label>${T('Oder neu (Name)')}<span class="lnewr"><input data-newn placeholder="${T('z. B. M. Muster')}" enterkeyhint="done"><button type="button" class="lb sm" data-newp>${T('Neu anlegen')}</button></span></label></div></fieldset>`;
  if(!P)return o+`<p class="lsub">${T('Person wählen. Die Kunden-Nr. kommt auf die Papier-Protokolle, damit ein hochgeladenes Blatt der richtigen Person zugeordnet wird.')}</p>`+vVorl(true);
  const last=k=>P[k].slice().sort((a,b)=>b.d.localeCompare(a.d))[0],lsl=last('ls'),R=lsl?lsEval(lsl.A):null;
  o+=`<div class="lbox"><b style="font-size:17px">${E(P.n)}</b> · ${T('Kunden-Nr.')} <span class="knr">${P.nr}</span>${R?`<div style="margin-top:8px">${R.map(x=>`<span style="display:inline-flex;align-items:center;margin:2px 10px 2px 0;font-size:13px"><i class="amp ${x.a||'n'}"></i>${E(x.l)}</span>`).join('')}</div><p class="lsub" style="margin:6px 0 0">${T('Stand Lebensstil {0}',dch(lsl.d))}</p>`:''}</div>`;
@@ -701,7 +1007,7 @@ function vKunde(){const D=load(),K=kunden(),P=P0();
  o+=`<div class="lrow"><button type="button" class="lb s" data-lci>${T('Kurzer Check-in')}</button><button type="button" class="lb s" data-lkb>${T('Kundenblatt (1 Seite)')}</button><button type="button" class="lb s" data-go="ber">${T('Lebensstil-Bericht')}</button><button type="button" class="lb s" data-go="vorl">${T('Papier-Vorlagen drucken')}</button><button type="button" class="lb s" data-ernrech>${T('Ernährungsrechner')}</button></div>`;
  return o}
 
-function wzTop(ov){const f=$('.lbody fieldset.lfs.on',ov);if(!f){ov.scrollTop=0;return}ov.scrollTop+=f.getBoundingClientRect().top-ov.getBoundingClientRect().top-140}
+function wzTop(ov){const f=$('.lbody fieldset.lfs.on',ov);if(!f){ov.scrollTop=0;return}const pr=$('.lprog',ov),off=pr?pr.getBoundingClientRect().bottom-ov.getBoundingClientRect().top+12:140;ov.scrollTop+=f.getBoundingClientRect().top-ov.getBoundingClientRect().top-off}
 function wizOn(){return ST.tab==='ed'&&ST.kind==='ls'&&ST.ed&&ST.ed.src==='app'}
 function dKey(){return 'oxivo-lsd:'+(localStorage.getItem('oxivo-owner')||'x')+':'+ST.pid}
 function dSave(){try{if(wizOn()&&ST.ed.isnew)localStorage.setItem(dKey(),JSON.stringify({ed:ST.ed,step:ST.step||0,t:Date.now()}))}catch(e){}}
@@ -740,13 +1046,13 @@ function lsPlanDef(R){return R.filter(x=>x.a==='r').concat(R.filter(x=>x.a==='y'
 function addW(d,w){const t=new Date(d+'T12:00:00');t.setDate(t.getDate()+w*7);return t.toISOString().slice(0,10)}
 function lsCmpH(P,r,R){const pv=P.ls.filter(x=>x.d<r.d).sort((a,b)=>b.d.localeCompare(a.d))[0];if(!pv)return '';const Q=lsEval(pv.A),up=[],dn=[];R.forEach((x,i)=>{const a=x.a,b=Q[i]&&Q[i].a;if(!a||!b||a===b)return;(AR[a]<AR[b]?up:dn).push(x.l)});
  return `<div class="lbox lcmp"><b>${T('Seit dem letzten Fragebogen ({0})',dch(pv.d))}</b><br>${up.length?`<span class="amp g"></span>${T('besser: {0}',E(up.join(', ')))}<br>`:''}${dn.length?`<span class="amp r"></span>${T('schlechter: {0}',E(dn.join(', ')))}<br>`:''}${!up.length&&!dn.length?T('Alle Bereiche unverändert.'):''}</div>`}
-function lsPlanH(r,R){const pl=(r.plan&&r.plan.length?r.plan:lsPlanDef(R)),rt=r.rt||addW(r.d,8);
+function lsPlanH(r,R){const pl=(r.plan&&r.plan.length?r.plan:lsPlanDef(R)),rt=r.rt||(r.A&&r.A.rt)||addW(r.d,8);
  return `<h3>${T('Die 3 wichtigsten Schritte')}</h3><p class="lsub">${T('Vorschlag aus der Ampel – im Gespräch anpassen und speichern.')}</p><div class="lplan">${[0,1,2].map(i=>`<label>${i+1}.<input data-lpl="${i}" value="${E(pl[i]||'')}" placeholder="${T('Schritt')}"></label>`).join('')}<label>${T('Retest am')}<input type="date" data-lrt value="${E(rt)}"></label></div><div class="lrow"><button type="button" class="lb s" data-lplsave="${r.id}">${T('Schritte und Retest speichern')}</button>${window.oxCalAdd?`<button type="button" class="lb" data-lcal>${T('Retest in den Kalender')}</button>`:''}</div>`}
 function ampTd(a){return `<span class="amp ${a||'n'}"></span>${a?T(AMPT[a]):T('keine Angabe')}`}
 function vShow(kind,r){const P=P0();let o=`<div class="lbox">${T('{0} vom {1} · {2} · {3} ({4})','<b>'+E(T(PROT[kind].n))+'</b>',dch(r.d),r.src==='pap'?T('Papier abgetippt'):T('in der App'),E(P.n),P.nr)}</div>`;
  if(kind==='ls'){const R=lsEval(r.A);o+=`<div class="tw"><table class="rt"><thead><tr><th>${T('Bereich')}</th><th>${T('Ergebnis')}</th><th>${T('Ampel')}</th><th>${T('Nächster Schritt')}</th></tr></thead><tbody>${R.map(x=>`<tr><td><b>${E(x.l)}</b></td><td>${E(x.v)}<div class="lsub">${E(x.rw)}</div></td><td style="white-space:nowrap">${ampTd(x.a)}</td><td>${E(x.n)}</td></tr>`).join('')}</tbody></table></div>`;
   o+=lsCmpH(P,r,R)+lsPlanH(r,R);const V=vertief(R,r.A);o+=`<h3>${T('Empfohlene Vertiefung')}</h3>${V.length?'<ul>'+V.map(v=>`<li><b>${E(v[0])}</b> – ${E(v[1])}</li>`).join('')+'</ul>':`<p>${T('Keine – beim nächsten Kontakt Lebensstil kurz wiederholen.')}</p>`}`;
-  if(num(r.A.mood)<=2)o+=`<div class="lbox" style="border-color:#c0392b"><b>${T('Stimmung sehr tief angegeben.')}</b> ${T('Im Gespräch nachfragen. Bei Bedarf Hausarzt/Hausärztin; rund um die Uhr: Die Dargebotene Hand, Telefon 143.')}</div>`}
+  if(num(r.A.mood)<=2||lsWHO(r.A)<=28)o+=`<div class="lbox" style="border-color:#c0392b"><b>${T('Wohlbefinden sehr tief angegeben.')}</b> ${T('Im Gespräch nachfragen. Bei Bedarf Hausarzt/Hausärztin; rund um die Uhr: Die Dargebotene Hand, Telefon 143.')}</div>`}
  if(kind==='ep'){const e=epEval(r);o+=e?`<div class="tw"><table><thead><tr><th>${T('Gruppe')}</th>${(r.days||[]).map((_,i)=>`<th>${T('Tag {0}',i+1)}</th>`).join('')}<th>${T('Mittel')}</th><th>${T('Empfehlung')}</th><th>${T('Ampel')}</th></tr></thead><tbody>${e.rows.map(x=>`<tr><td>${E(T(x.g.s))}</td>${(r.days||[]).map(d=>`<td>${f(num(d['p_'+x.g.k]),1)}</td>`).join('')}<td><b>${f(x.m,1)}</b></td><td>${E(T(x.g.t))}</td><td style="white-space:nowrap">${ampTd(x.a)}</td></tr>`).join('')}</tbody></table></div>
 <h3>${T('Die nächsten Schritte (höchstens 3)')}</h3>${e.prio.length?'<ol>'+e.prio.map(x=>`<li>${T('{0}: im Mittel {1}, Empfehlung {2}.','<b>'+E(T(x.g.s))+'</b>',f(x.m,1),E(T(x.g.t)))}</li>`).join('')+'</ol>':`<p>${T('Alle Gruppen im Richtwert.')}</p>`}<p class="lsub">${T('Ampel: grün = Empfehlung erreicht, gelb = bis 1 Portion (Getränke 0,5 l) daneben, rot = mehr (Praxisregel). Energie und Protein: Ernährungsrechner.')}</p>`:`<p>${T('Keine Portionen eingetragen.')}</p>`}
  if(kind==='sp'){const e=spEval(r);o+=e?`<div class="lbox"><span class="amp ${e.a}"></span><b>${T('{0} h Schlaf im Mittel',f(e.m,1))}</b> ${T('({0} Nächte, kürzeste {1} h, längste {2} h) · Qualität im Mittel {3}/10 · Bettzeit ± {4} min',e.n,f(e.min,1),f(e.max,1),f(e.q,1),f(e.sd))}<div class="lsub">${T('Richtwert 7 h und mehr (Watson et al. 2015); unter 6 h rot: Praxisregel. Schlafdauer geschätzt.')}</div></div>${e.pat.length?`<h3>${T('Auffälligkeiten')}</h3><ul>`+e.pat.map(x=>`<li>${E(x)}</li>`).join('')+'</ul>':''}<p class="lsub">${T('Bei starkem Schnarchen mit Atempausen oder dauernder Tagesmüdigkeit: ärztlich abklären.')}</p>`:`<p>${T('Mindestens eine Nacht mit «ins Bett» und «aufgestanden» eintragen.')}</p>`}
@@ -765,23 +1071,39 @@ function vFin(r){const R=lsEval(r.A),V=vertief(R,r.A),cnt=k=>R.filter(x=>x.a===k
 <p class="lsum2">${AMP.map(k=>`<span><span class="amp ${k}"></span><b>${cnt(k)}</b> ${E(T(AMPT[k]))}</span>`).join('')}</p>
 <div class="lfgrid">${R.map(x=>`<div class="lamr ${x.a||'n'}"><span class="amp ${x.a||'n'}"></span><b>${E(x.l)}</b><small>${E(x.v)}</small>${x.a&&x.a!=='g'&&x.n&&x.n!=='–'?`<small class="lnx">${E(x.n)}</small>`:''}</div>`).join('')}</div>
 <h3>${T('Nächste Schritte')}</h3>${V.length?`<div class="lfnext">${V.map(v=>{const pk=(PK.find(q=>q[0].test(v[0]))||[])[1];return `<div class="lfn"><div><b>${E(v[0])}</b><small>${E(v[1])}</small></div>${pk?`<button type="button" class="lb s sm" data-new="${pk}" data-src="app">${T('Starten')}</button>`:''}</div>`}).join('')}</div>`:`<p>${T('Keine Vertiefung nötig – alles im Richtwert oder ohne Angabe.')}</p>`}
-<div class="lrow lfact"><button type="button" class="lb" data-print="ber">${T('Bericht drucken')}</button><button type="button" class="lb s" data-open="ls:${r.id}">${T('Ganze Auswertung')}</button><button type="button" class="lb s" data-go="kunde">${T('Zur Übersicht')}</button></div></div>`}
+<div class="lrow lfact"><button type="button" class="lb" data-print="kb">${T('Bericht für die Kundin oder den Kunden')}</button><button type="button" class="lb s" data-print="ber">${T('Fachbericht drucken')}</button><button type="button" class="lb s" data-open="ls:${r.id}">${T('Ganze Auswertung')}</button><button type="button" class="lb s" data-go="kunde">${T('Zur Übersicht')}</button></div></div>`}
 function vBer(){const P=P0();if(!P)return `<p>${T('Zuerst eine Person wählen.')}</p>`;const L=P.ls.slice().sort((a,b)=>a.d.localeCompare(b.d)),r=L[L.length-1];
  if(!r)return `<p>${T('Für {0} gibt es noch keinen Lebensstil-Fragebogen.',E(P.n))}</p><button type="button" class="lb" data-new="ls" data-src="app">${T('Jetzt erfassen')}</button>`;
- return berHTML(P,r,L)+`<div class="lrow"><button type="button" class="lb" data-print="ber">${T('Drucken / PDF')}</button><button type="button" class="lb s" data-go="kunde">${T('Zurück')}</button></div>`}
+ return berHTML(P,r,L)+`<div class="lrow"><button type="button" class="lb" data-print="ber">${T('Drucken / PDF')}</button><button type="button" class="lb s" data-print="kb">${T('Bericht für die Kundin oder den Kunden')}</button><button type="button" class="lb s" data-go="kunde">${T('Zurück')}</button></div>`}
 function berHTML(P,r,L){const R=lsEval(r.A),V=vertief(R,r.A),A=r.A;
  const hist=L.length>1?`<h3>${T('Verlauf')}</h3><div class="tw"><table><thead><tr><th>${T('Bereich')}</th>${L.slice(-5).map(x=>`<th>${dch(x.d)}</th>`).join('')}</tr></thead><tbody>${R.map((x,i)=>`<tr><td>${E(x.l)}</td>${L.slice(-5).map(y=>`<td><span class="amp ${lsEval(y.A)[i].a||'n'}"></span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
  const ex=[['ep','Ernährung'],['sp','Schlaf'],['st','Stress']].map(([k,l])=>{const x=P[k].slice().sort((a,b)=>b.d.localeCompare(a.d))[0];if(!x)return '';
   if(k==='ep'){const e=epEval(x);return e?`<li><b>${T('Ernährungsprotokoll {0}:',dch(x.d))}</b> ${T('{0} von {1} Gruppen im Richtwert{2}',e.rows.filter(y=>y.a==='g').length,e.rows.filter(y=>y.a).length,e.prio.length?T('; Schritte: ')+e.prio.map(y=>E(T(y.g.s))).join(', '):'')}</li>`:''}
   if(k==='sp'){const e=spEval(x);return e?`<li><b>${T('Schlafprotokoll {0}:',dch(x.d))}</b> <span class="amp ${e.a}"></span>${T('{0} h im Mittel über {1} Nächte, Qualität {2}/10',f(e.m,1),e.n,f(e.q,1))}</li>`:''}
   const e=stEval(x,null);return `<li><b>${T('Stressprotokoll {0}:',dch(x.d))}</b> ${ok(e.cbi)?`<span class="amp ${e.a}"></span>CBI ${f(e.cbi)}/100`:''}${e.top?T(' · stärkster Bereich: ')+E(e.top[0]):''}</li>`}).join('');
- return `<div class="ber"><div class="lbox"><b style="font-size:18px">${T('Lebensstil-Profil')}</b><br>${E(P.n)} · ${T('Kunden-Nr.')} ${P.nr} · ${dch(r.d)}${ok(num(A.jg))?T(' · {0} Jahre',new Date().getFullYear()-num(A.jg)):''}</div>
+ return `<div class="ber"><div class="lbox"><b style="font-size:18px">${T('Lebensstil-Profil')}</b><br>${E(P.n)} · ${T('Kunden-Nr.')} ${P.nr} · ${dch(r.d)}${ok(lsAge(A))?T(' · {0} Jahre',lsAge(A)):''}</div>
 <div class="tw"><table class="rt"><thead><tr><th>${T('Bereich')}</th><th>${T('Ergebnis')}</th><th>${T('Richtwert')}</th><th>${T('Ampel')}</th><th>${T('Nächster Schritt')}</th></tr></thead><tbody>${R.map(x=>`<tr><td><b>${E(x.l)}</b></td><td>${E(x.v)}</td><td class="lsub">${E(x.rw)}</td><td style="white-space:nowrap">${ampTd(x.a)}</td><td>${E(x.n)}</td></tr>`).join('')}</tbody></table></div>
-<h3>${T('Ziele')}</h3><ul>${[['z1','Kurzfristig'],['z2','Mittelfristig'],['z3','Langfristig']].map(([k,l])=>`<li><b>${T(l)}${A[k+'d']?T(' · bis {0}',dch(A[k+'d'])):''}:</b> ${E(A[k]||'–')}</li>`).join('')}</ul>
+<h3>${T('Ziele')}</h3><ul>${[['z1','Kurzfristig'],['z2','Mittelfristig'],['z3','Langfristig']].map(([k,l])=>`<li><b>${T(l)}${A[k+'d']?T(' · bis {0}',dch(A[k+'d'])):''}:</b> ${E(A[k]||'–')}</li>`).join('')}${A.rt&&!r.rt?`<li><b>${T('Retest')}:</b> ${dch(A.rt)}</li>`:''}</ul>
 ${(r.plan&&r.plan.filter(Boolean).length)?`<h3>${T('Vereinbarte Schritte')}</h3><ol>${r.plan.filter(Boolean).map(x=>`<li>${E(x)}</li>`).join('')}</ol>${r.rt?`<p><b>${T('Retest am {0}',dch(r.rt))}</b></p>`:''}`:''}
 <h3>${T('Empfohlene Vertiefung')}</h3>${V.length?'<ul>'+V.map(v=>`<li><b>${E(v[0])}</b> – ${E(v[1])}</li>`).join('')+'</ul>':`<p>${T('Keine.')}</p>`}
 ${ex?`<h3>${T('Vertiefte Protokolle')}</h3><ul>`+ex+'</ul>':''}${hist}
-<p class="lsub">${T('Oxivo gibt Empfehlungen für gesunde Erwachsene, keine medizinische Diagnose. Grundlagen: ESC 2024 (Blutdruck), WHO 2000/2008 (BMI, Taille), WHO 2020 (Bewegung), BLV/SGE (Lebensmittelpyramide), Watson et al. 2015 (Schlaf), EKSN 2026 und BAG (Alkohol). «Praxisregel» = Einteilung von Oxivo.')}</p></div>`}
+${A.sig?`<div class="lsigp"><img alt="" src="${A.sig}"><span class="lsub">${T('Einwilligung digital unterschrieben am {0}',dch(A.sigd||r.d))}</span></div>`:''}<p class="lsub">${T('Oxivo gibt Empfehlungen für gesunde Erwachsene, keine medizinische Diagnose. Grundlagen: PAR-Q+ 2024 (Gesundheitsfragen), ESC 2024 (Blutdruck), WHO 2000/2008 (BMI, Taille), WHO 2020 (Bewegung), SGE/BLV 2024 (Lebensmittelpyramide), Watson et al. 2015 (Schlaf), PSS-4 (Cohen et al. 1983), WHO-5 (Topp et al. 2015), EKSN 2026 und BAG (Alkohol). «Praxisregel» = Einteilung von Oxivo.')}</p></div>`}
+const KBT={ges:{g:'Deine Gesundheitsangaben sprechen nicht gegen Training.',y:'Wir berücksichtigen deine Angaben im Training und messen den Blutdruck nochmals.',r:'Bitte lass das vor intensivem Training ärztlich abklären.'},
+ kor:{g:'Gewicht und Taillenumfang liegen im empfohlenen Bereich.',y:'Gewicht oder Taillenumfang liegen leicht über dem Richtwert.',r:'Gewicht oder Taillenumfang liegen deutlich ausserhalb des Richtwerts – ein lohnendes Ziel.'},
+ bew:{g:'Du bewegst dich genug – weiter so.',y:'Etwas mehr Bewegung oder Krafttraining lohnt sich.',r:'Mehr Bewegung ist dein wichtigster Hebel – wir starten in kleinen Schritten.'},
+ ern:{g:'Du isst weitgehend nach den Schweizer Empfehlungen.',y:'Einige Lebensmittelgruppen kommen zu kurz oder zu häufig vor.',r:'Bei der Ernährung gibt es mehrere Ansatzpunkte – ein Ernährungsprotokoll hilft.'},
+ sch:{g:'Du schläfst genug.',y:'Dein Schlaf ist etwas knapp oder unruhig.',r:'Zu wenig Schlaf bremst Erholung und Fortschritt – ein Schlafprotokoll hilft.'},
+ str:{g:'Dein Stress ist im Rahmen.',y:'Du bist zurzeit eher gestresst – plane Erholung fest ein.',r:'Dein Stress ist hoch – wir schauen gemeinsam genauer hin.'},
+ wob:{g:'Du fühlst dich insgesamt wohl.',y:'Dein Wohlbefinden ist etwas gedämpft.',r:'Dein Wohlbefinden ist tief – sprich mit uns oder einer Fachperson darüber.'},
+ gen:{g:'Kein Rauchen und wenig Alkohol – gut so.',y:'Alkoholfreie Tage würden dir guttun.',r:'Weniger Alkohol pro Anlass schützt deine Gesundheit.',rs:'Ein Rauchstopp ist der grösste Gewinn für deine Gesundheit.'}};
+function kbHTML(P,r,L){L=L||[r];const R=lsEval(r.A),A=r.A,pl=(r.plan||[]).filter(Boolean),rt=r.rt||A.rt,prev=L.filter(x=>x.id!==r.id&&x.d<=r.d).slice(-1)[0],RP=prev?lsEval(prev.A):null;
+ const txt=x=>x.a?T(x.k==='gen'&&x.a==='r'&&A.smoke==='j'?KBT.gen.rs:KBT[x.k][x.a]):T('Keine Angabe.');
+ return `<div class="ber kb"><p class="kbi">${T('Hallo {0}, hier ist deine Auswertung vom {1}. Grün heisst: passt. Gelb: hier lohnt sich etwas. Rot: hier setzen wir an.',E(String(P.n).split(' ')[0]),dch(r.d))}</p>
+<table class="rt kbt"><thead><tr><th>${T('Bereich')}</th>${prev?`<th>${T('Vorher')} · ${dch(prev.d)}</th>`:''}<th>${T('Jetzt')}</th><th>${T('Was heisst das für mich?')}</th></tr></thead><tbody>${R.map((x,i)=>`<tr class="kb-${x.a||'n'}"><td><b>${E(x.l)}</b></td>${prev?`<td><span class="amp ${RP[i].a||'n'}"></span><small>${E(RP[i].v)}</small></td>`:''}<td><span class="amp ${x.a||'n'}"></span><small>${E(x.v)}</small></td><td>${E(txt(x))}</td></tr>`).join('')}</tbody></table>
+<h3>${T('Deine Ziele')}</h3><ul>${[['z1','Kurzfristig'],['z2','Mittelfristig'],['z3','Langfristig']].filter(([k])=>A[k]).map(([k,l])=>`<li><b>${T(l)}${A[k+'d']?T(' · bis {0}',dch(A[k+'d'])):''}:</b> ${E(A[k])}</li>`).join('')||`<li>${T('Noch keine Ziele festgelegt.')}</li>`}</ul>
+<h3>${T('Meine 3 Schritte')}</h3>${pl.length?`<ol class="kbs">${pl.map(x=>`<li>${E(x)}</li>`).join('')}</ol>`:`<p class="lsub">${T('Die Schritte vereinbaren wir im nächsten Gespräch.')}</p>`}
+${rt?`<p class="kbrt"><b>${T('Nächster Check')}:</b> ${dch(rt)} – ${T('dann sehen wir, was sich verändert hat.')}</p>`:''}
+<p class="lsub">${T('Diese Auswertung ersetzt keine ärztliche Abklärung. Grundlagen: Schweizer und internationale Empfehlungen (u. a. WHO, SGE/BLV, ESC).')}</p></div>`}
 
 /* ---------- Papier-Vorlagen (gleiche Listen wie die Eingabe) ---------- */
 const PCSS=`.kbt{width:100%;border-collapse:collapse;margin:4mm 0}.kbt td,.kbt th{border:1px solid #ccc;padding:2.5mm;vertical-align:top;text-align:left;font-size:10pt}.kbs{font-size:11pt;line-height:1.6}.kbr{font-size:11pt;margin-top:4mm}.amp{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}.amp.g{background:#2f855a}.amp.y{background:#d69e2e}.amp.r{background:#c0392b}@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:"DM Sans",system-ui,sans-serif;color:#141414;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -800,7 +1122,8 @@ table{width:100%;border-collapse:collapse;font-size:8.6pt}th{font-size:7pt;text-
 .ft{position:absolute;left:15mm;right:15mm;bottom:9mm;display:flex;justify-content:space-between;gap:6mm;font-size:7pt;color:#666;border-top:1px solid #ccc;padding-top:1.5mm}.tip{font-size:7.8pt;color:#555;margin:1mm 0}
 .sig{display:grid;grid-template-columns:2fr 1fr;gap:6mm;margin-top:2mm}
 .ber table{font-size:9pt}.ber td,.ber th{padding:1.6mm}.amp{display:inline-block;width:3.4mm;height:3.4mm;border-radius:50%;vertical-align:-.5mm;margin-right:1.5mm;border:1px solid rgba(0,0,0,.3)}.amp.g{background:#2f855a}.amp.y{background:#d69e2e}.amp.r{background:#c0392b}.lsub{font-size:7.5pt;color:#555}.lbox{border:1px solid #ccc;border-radius:2mm;padding:3mm;margin-bottom:3mm}h3{font-size:11pt;margin:4mm 0 1.5mm}`;
-const LSCSS='.amp{display:inline-block;width:3.2mm;height:3.2mm;border-radius:50%;vertical-align:-.5mm;margin-right:1.5mm}.amp.g{background:#2f9e5a}.amp.y{background:#e8b21f}.amp.r{background:#d64545}.amp.n{background:#cfcfcf}.lsum{display:flex;gap:6mm;margin:1mm 0 2.5mm;font-size:9pt}.lsum b{font-size:11pt;margin-right:.8mm}.ber h3{font-size:7.5pt;letter-spacing:1.5pt;text-transform:uppercase;color:#666;margin:3.2mm 0 1.2mm;padding-bottom:1.2mm;border-bottom:.4pt solid #cfcfcf}.ber ul{margin:0}.ber .rt td,.ber .rt th{font-size:7.9pt;padding:1mm 1.4mm;line-height:1.25}.ber .rt td:nth-child(3){font-size:7.3pt;color:#555}.ber .rt td:nth-child(4){white-space:nowrap}.ber ul{padding-left:4mm}.ber li{margin:.3mm 0;font-size:8.3pt}.ber h3+ul:not(:last-child){columns:1}.rt tr:has(.amp.g) td:first-child{box-shadow:inset .9mm 0 #2f9e5a}.rt tr:has(.amp.y) td:first-child{box-shadow:inset .9mm 0 #e8b21f}.rt tr:has(.amp.r) td:first-child{box-shadow:inset .9mm 0 #d64545}.rt tr:has(.amp.r) td{background:#fcf1f0}.rt td:first-child{padding-left:2.8mm}.lsub{font-size:7.5pt;color:#555}.ber>.lsub:last-child{margin-top:2.5mm}';
+const LSCSS='.amp{display:inline-block;width:3.2mm;height:3.2mm;border-radius:50%;vertical-align:-.5mm;margin-right:1.5mm}.amp.g{background:#2f9e5a}.amp.y{background:#e8b21f}.amp.r{background:#d64545}.amp.n{background:#cfcfcf}.lsum{display:flex;gap:6mm;margin:1mm 0 2.5mm;font-size:9pt}.lsum b{font-size:11pt;margin-right:.8mm}.ber h3{font-size:7.5pt;letter-spacing:1.5pt;text-transform:uppercase;color:#666;margin:3.2mm 0 1.2mm;padding-bottom:1.2mm;border-bottom:.4pt solid #cfcfcf}.ber ul{margin:0}.ber .rt td,.ber .rt th{font-size:7.9pt;padding:1mm 1.4mm;line-height:1.25}.ber .rt td:nth-child(3){font-size:7.3pt;color:#555}.ber .rt td:nth-child(4){white-space:nowrap}.ber ul{padding-left:4mm}.ber li{margin:.3mm 0;font-size:8.3pt}.ber h3+ul:not(:last-child){columns:1}.rt tr:has(.amp.g) td:first-child{box-shadow:inset .9mm 0 #2f9e5a}.rt tr:has(.amp.y) td:first-child{box-shadow:inset .9mm 0 #e8b21f}.rt tr:has(.amp.r) td:first-child{box-shadow:inset .9mm 0 #d64545}.rt tr:has(.amp.r) td{background:#fcf1f0}.rt td:first-child{padding-left:2.8mm}.lsub{font-size:7.5pt;color:#555}.ber>.lsub:last-child{margin-top:2.5mm}.lsigp{display:flex;align-items:flex-end;gap:4mm;margin:3mm 0 1mm}.lsigp img{height:16mm;border-bottom:.6pt solid #141414}';
+const KBCSS='.kbt tr td{background:none!important;box-shadow:none!important}.kbt tr.kb-g td:first-child{box-shadow:inset .9mm 0 #2f9e5a!important}.kbt tr.kb-y td:first-child{box-shadow:inset .9mm 0 #e8b21f!important}.kbt tr.kb-r td:first-child{box-shadow:inset .9mm 0 #d64545!important}.kbt tr.kb-r td{background:#fcf1f0!important}.kbi{font-size:10.5pt;line-height:1.45;margin:0 0 3mm}.kbt td{font-size:9pt!important;padding:1.6mm 1.8mm!important}.kbt small{display:block;font-size:7.6pt;color:#555;margin-top:.5mm}.kbrt{font-size:10pt;margin:3mm 0;padding:2.5mm 3mm;border-radius:2mm;background:#f1f5ef}.kb h3{font-size:8pt}.kb li{font-size:9.5pt}';
 const LOGO='<svg width="22" height="22" viewBox="0 0 512 512" style="vertical-align:-3px;margin-right:6px"><rect x="7" y="7" width="498" height="498" rx="100" fill="#fff" stroke="#141414" stroke-width="14"/><circle cx="256" cy="256" r="159" fill="#141414"/><polyline points="97,266 184,266 215,210 251,333 292,159 323,266 415,266" fill="none" stroke="#fff" stroke-width="33" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 function qr(t){try{const q=window.qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:3,margin:1,scalable:true})}catch(e){return ''}}
 function dgH(n,sep,val){val=String(val==null?'':val);let o='',j=0;for(let k=0;k<n;k++){if(sep&&sep[k])o+=`<i class="sep">${sep[k]===','?DS():sep[k]}</i>`;o+=`<i>${E(val[j++]||'')}</i>`}return `<span class="dg">${o}</span>`}
@@ -811,16 +1134,20 @@ function ppage(code,pn,pt,kick,title,body,P,hint){const nr=P?String(P.nr):'';
  return `<div class="page"><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i><div class="hd"><div class="t"><div class="kick">${kick}</div><h1>${LOGO}${title}</h1></div><div class="qrw">${qr(`oxivo:${code}:v1:${pn}/${pt}${nr?':K'+nr:''}`)}${code} · v1 · ${T('S. {0}/{1}',pn,pt)}</div></div>
 <div class="who"><div style="flex:2"><span class="lab">${T('Name')}</span><div class="line">${P?E(P.n):''}</div></div><div><span class="lab">${T('Kunden-Nr.')}</span>${dgH(6,null,nr)}</div><div><span class="lab">${T('Datum')}</span>${dgH(6,{2:'.',4:'.'})}</div></div>${body}
 <div class="ft"><span>${T(hint||'Mit Kugelschreiber, Zahlen in die Kästchen, je ein Kreuz. Danach in Oxivo: Kunde › Papier abtippen, Foto anhängen.')}</span><span style="white-space:nowrap">oxivo · ${code} v1 · ${T('Seite {0}/{1}',pn,pt)}</span></div></div>`}
-function paperLS(){const pages=[[],[],[]];let pg=0,grid=[];const out=[];
+function paperLS(){const pages=[[],[],[],[]];let pg=0,grid=[];const out=[];
  const push=h=>pages[pg].push(h),flush=()=>{if(grid.length){push(`<div class="grid">${grid.join('')}</div>`);grid=[]}};
  push(`<p class="pwhy" style="margin:0 0 2mm">${T('Bitte so genau beantworten, wie es geht. Es gibt keine richtigen oder falschen Antworten.')}</p>`);
  LS1.forEach(it=>{if(it.s){flush();if(it.pg)pg=it.pg-1;push(`<h2>${E(T(it.s))}</h2>${it.d?`<p class="pwhy">${E(T(it.d))}</p>`:''}`);return}
+  if(it.t==='info'){flush();push(`<p class="tip">${E(T(it.p||it.l))}</p>`);return}
+  if(it.t==='lk'){flush();push(prow(E(T(it.l)),pyn(it.o.map(x=>x[0]))));return}
+  if(it.t==='bd'){grid.push(`<div style="grid-column:span 2"><span class="lab">${E(T(it.l))}</span>${dgH(8,{2:'.',4:'.'})}</div>`);return}
+  if(it.t==='date'){flush();push(`<div class="grid"><div><span class="lab">${E(T(it.l))}</span>${dgH(6,{2:'.',4:'.'})}</div></div>`);return}
   if(it.t==='num'){grid.push(`<div><span class="lab">${E(T(it.l))}</span>${dgH(it.dg,it.sep)}</div>`);return}flush();
   if(it.t==='yn')push(prow(E(T(it.l)),pyn(['ja','nein'])));else if(it.t==='sc')push(prow(E(T(it.l)),psc));else if(it.t==='sel')push(prow(E(T(it.l)),pyn(it.o.map(x=>x[1]))));
   else if(it.t==='txt')push(`<div style="margin:1.5mm 0"><span class="lab">${E(T(it.l))}</span><div class="line"></div></div>`);
   else if(it.t==='goal')push(`<div class="grid" style="grid-template-columns:3fr 1fr;align-items:end"><div><span class="lab">${E(T(it.l))}</span><div class="line"></div></div><div><span class="lab">${T('bis Datum')}</span>${dgH(6,{2:'.',4:'.'})}</div></div>`);
   else if(it.t==='cons')push(`<div class="sig"><div class="r" style="border:0"><span><i class="bx"></i> ${T('Ich bin einverstanden, dass diese Gesundheitsangaben in meinem Kundenprofil gespeichert werden.')}</span></div><div><span class="lab">${T('Unterschrift')}</span><div class="line"></div></div></div>`)});
- flush();return pages.map(p=>p.join(''))}
+ flush();return pages.filter(p=>p.length).map(p=>p.join(''))}
 function paperEP(n){const rows=MEALS.map(m=>`<tr><td style="width:27mm;height:19mm"><b>${E(T(m))}</b></td><td style="width:15mm"></td><td></td><td style="width:30mm"></td></tr>`).join('');
  return (n===1?`<p class="pwhy">${T('Warum: Zeigt, was und wie viel du wirklich isst – die Grundlage für die Auswertung und den Ernährungsrechner.')}</p>`:'')+prow(T('Tag {0}',n),pyn(['Werktag','Wochenende']))+`<table><tr><th>${T('Mahlzeit')}</th><th>${T('Uhrzeit')}</th><th>${T('Was genau (Lebensmittel, Zubereitung, Marke)')}</th><th>${T('Menge (Portion oder g)')}</th></tr>${rows}</table><p class="tip">${T('Direkt nach dem Essen eintragen. Auch kleine Dinge und alle Getränke aufschreiben.')}</p>`}
 function paperSP(){const t=dgH(4,{2:':'});return `<p class="pwhy">${T('Warum: Zeigt deinen Schlafrhythmus über 2 Wochen – einzelne schlechte Nächte fallen so weniger ins Gewicht.')}</p><p class="tip">${T('Jeden Morgen eintragen. Zeiten als hh:mm. Letzte Spalte: K = Koffein nach 14 Uhr, A = Alkohol, T = Training am Abend.')}</p><table><tr><th>${T('Nacht')}</th><th>${T('Datum')}</th><th>${T('Ins Bett')}</th><th>${T('Eingeschlafen nach (min)')}</th><th>${T('Nachts wach (×)')}</th><th>${T('Aufgestanden')}</th><th>${T('Qualität 0–10')}</th><th>${T('K / A / T')}</th></tr>${Array.from({length:14},(_,i)=>`<tr><td style="height:12.2mm">${i+1}</td><td>${dgH(4,{2:'.'})}</td><td>${t}</td><td>${dgH(3)}</td><td>${dgH(2)}</td><td>${t}</td><td>${dgH(2)}</td><td>${pyn(['K','A','T'])}</td></tr>`).join('')}</table>`}
@@ -828,18 +1155,13 @@ function paperST(){const s03=L=>L.map(x=>prow(E(T(x)),pyn(['0','1','2','3']))).j
  return [`<p class="pwhy">${T('Warum: Zeigt, was dich belastet, wie du reagierst und wie gut du dich erholst.')}</p><p class="tip">${T('0 = gar nicht, 1 = etwas, 2 = deutlich, 3 = stark. Gilt für die letzten 4 Wochen.')}</p><h2>${T('A1 · Belastungen – was setzt mich unter Druck?')}</h2>${s03(A1)}<h2>${T('A2 · Eigener Druck – wie setze ich mich selbst unter Druck?')}</h2>${s03(A2)}<h2>${T('A3 · Reaktionen – woran merke ich Stress?')}</h2>${s03(A3)}`,
  `<h2>${T('B · Burnout-Test (CBI, persönliches Burnout)')}</h2><p class="tip">${T('Je ein Kreuz pro Zeile.')}</p>${CBI.map(q=>prow(E(T(q)),pyn(CBIO.map(x=>x[0])))).join('')}<h2>${T('C · Erholung: 7 Morgen, 5 Minuten liegend, gleiche Zeit (Pulsgurt)')}</h2><table><tr><th>${T('Tag {0}','').trim()}</th><th>${T('Datum')}</th><th>${T('Ruhepuls (/min)')}</th><th>${T('HRV (ms)')}</th><th>${T('Schlaf (h)')}</th><th>${T('Erholt 0–10')}</th></tr>${Array.from({length:7},(_,i)=>`<tr><td style="height:11mm">${i+1}</td><td>${dgH(4,{2:'.'})}</td><td>${dgH(3)}</td><td>${dgH(3)}</td><td>${dgH(2,{1:','})}</td><td>${dgH(2)}</td></tr>`).join('')}</table><p class="tip">${T('Auswertung macht Oxivo nach dem Abtippen: CBI-Wert (0–100), stärkster Ampel-Bereich, Ruhepuls und HRV gegenüber dem eigenen Mittel.')}</p>`]}
 function paperHTML(sel,P){let H='';
- if(sel.ls){const p=paperLS();H+=p.map((pp,i)=>ppage('LS1',i+1,3,T('LEBENSSTIL · ZUM AUSFÜLLEN VON HAND'),T('Lebensstil-Fragebogen'),pp,P)).join('')}
+ if(sel.ls){const p=paperLS();p.forEach((x,i)=>{H+=ppage('LS1',i+1,p.length,T('LEBENSSTIL · ZUM AUSFÜLLEN VON HAND'),T('Lebensstil-Fragebogen'),x,P)})}
  if(sel.ep)for(let n=1;n<=3;n++)H+=ppage('EP1',n,3,T('ERNÄHRUNGSPROTOKOLL · 3 TAGE (2 WERKTAGE, 1 WOCHENENDTAG)'),T('Ernährungsprotokoll'),paperEP(n),P);
  if(sel.sp)H+=ppage('SP1',1,1,T('SCHLAFPROTOKOLL · 14 NÄCHTE'),T('Schlafprotokoll'),paperSP(),P);
  if(sel.st){const p=paperST();H+=ppage('ST1',1,2,T('STRESSPROTOKOLL · TEIL A'),T('Stressprotokoll'),p[0],P)+ppage('ST1',2,2,T('STRESSPROTOKOLL · TEIL B UND C'),T('Stressprotokoll'),p[1],P,'CBI nach Kristensen et al. 2005, eigene Übersetzung, nicht validiert. Danach in Oxivo: Kunde › Papier abtippen.')}
  return H}
-function kbHTML(P,r){const R=lsEval(r.A),AT={g:'gut',y:'achten',r:'handeln'},pl=(r.plan||[]).filter(Boolean);
- return `<div class="page"><div class="hd"><div class="t"><div class="kick">${T('MEIN LEBENSSTIL · KURZ ERKLÄRT')}</div><h1>${LOGO}${E(P.n)}</h1></div><div class="qrw">${T('Stand {0}',dch(r.d))}</div></div>
-<p class="pwhy">${T('Grün = passt, gelb = darauf achten, rot = hier lohnt sich etwas zu ändern. Die Einteilung beruht auf deinen Angaben im Fragebogen.')}</p>
-<table class="kbt"><tr><th style="width:34mm">${T('Bereich')}</th><th style="width:22mm">${T('Ampel')}</th><th>${T('Was heisst das für mich?')}</th></tr>${R.filter(x=>x.a).map(x=>`<tr><td><b>${E(x.l)}</b><br><small>${E(x.v)}</small></td><td><i class="amp ${x.a}"></i>${E(T(AT[x.a]))}</td><td>${E(x.n&&x.n!=='–'?x.n:T('Weiter so.'))}</td></tr>`).join('')}</table>
-<h2>${T('Meine 3 Schritte')}</h2>${pl.length?`<ol class="kbs">${pl.map(x=>`<li>${E(x)}</li>`).join('')}</ol>`:`<p class="tip">${T('Die Schritte vereinbaren wir im nächsten Gespräch.')}</p>`}
-${r.rt?`<p class="kbr"><b>${T('Nächste Überprüfung')}:</b> ${dch(r.rt)}</p>`:''}
-<div class="ft"><span>${T('Fragen? Sprich deinen Coach an.')}</span><span>oxivo</span></div></div>`}
+function kbOpen(){const P=P0(),L=P&&P.ls?P.ls.slice().sort((a,b)=>a.d.localeCompare(b.d)):[],r=L[L.length-1];if(!r){toast(T('Zuerst den Lebensstil-Fragebogen erfassen.'));return}
+ if(typeof aDoc==='function'&&typeof pvOpen==='function')pvOpen(aDoc({area:T('Lebensstil'),kind:T('Lebensstil · deine Auswertung'),title:T('Dein Lebensstil-Check'),who:P.n,meta:dch(r.d),body:kbHTML(P,r,L),css:LSCSS+KBCSS,fl:T('Lebensstil-Check {0}',P.n),fr:T('Erstellt mit Oxivo · keine medizinische Diagnose')}),T('Dein Lebensstil-Check'));else printDoc(kbHTML(P,r,L),T('Kundenblatt {0}',P.n))}
 function printDoc(body,title){let fr=$('#lsprint');if(fr)fr.remove();fr=document.createElement('iframe');fr.id='lsprint';fr.setAttribute('aria-hidden','true');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);
  const d=fr.contentDocument;d.open();d.write(`<!doctype html><html lang="${LG()}"><head><meta charset="utf-8"><title>${E(title)}</title><style>@font-face{font-family:"DM Sans";src:url(${location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'')}dmsans-latin.woff2) format("woff2")}${PCSS}</style></head><body>${body}</body></html>`);d.close();
  const go=()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){toast(T('Drucken nicht möglich'))}};try{Promise.race([d.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>setTimeout(go,150))}catch(e){setTimeout(go,400)}}
@@ -849,14 +1171,15 @@ function vVorl(embed){const P=P0();return `${embed?`<h3>${T('Papier-Vorlagen')}<
 
 /* ---------- Ablauf ---------- */
 function newRec(kind,src){const r={id:uid(),d:today(),src,img:[],A:{},isnew:1};const P=P0();
- if(kind==='ls'){const k=kunden().find(x=>x.id===ST.pid);if(k){if(k.sex)r.A.sex=k.sex;if(k.cm)r.A.cm=k.cm;if(k.kg)r.A.kg=k.kg;if(ok(num(k.age)))r.A.jg=String(new Date().getFullYear()-num(k.age))}
-  const last=P&&P.ls.slice().sort((a,b)=>b.d.localeCompare(a.d))[0];if(last){['sex','jg','cm','z1','z1d','z2','z2d','z3','z3d','all','medt'].forEach(x=>{if(last.A[x]!=null&&r.A[x]==null)r.A[x]=last.A[x]})}}
+ if(kind==='ls'){r.A.rt=addD(today(),70);const k=kunden().find(x=>x.id===ST.pid);if(k){if(k.sex==='w'||k.sex==='m')r.A.sex=k.sex;if(k.cm)r.A.cm=k.cm;if(k.kg)r.A.kg=k.kg;if(k.rhf)r.A.rhr=k.rhf;if(k.bd){try{const iso=window.oxBdIso?window.oxBdIso(k.bd):k.bd;if(/^\d{4}-\d\d-\d\d$/.test(iso))r.A.gd=iso}catch(e){}}if(!r.A.gd&&ok(num(k.age)))r.A.jg=String(new Date().getFullYear()-num(k.age))}
+  const last=P&&P.ls.slice().sort((a,b)=>b.d.localeCompare(a.d))[0];if(last){['sex','gd','jg','cm','z1','z1d','z2','z2d','z3','z3d','all','medt'].forEach(x=>{if(last.A[x]!=null&&r.A[x]==null&&!(x==='sex'&&last.A[x]==='d'))r.A[x]=last.A[x]})}}
  if(kind==='ep')r.days=[{},{},{}];if(kind==='sp')r.nights=Array.from({length:7},()=>({}));if(kind==='st')r.hr=[];return r}
 function setPrev(){const P=P0();ST.prevA=null;if(ST.kind==='ls'&&P&&ST.ed){const L=P.ls.filter(x=>x.id!==ST.ed.id).sort((a,b)=>b.d.localeCompare(a.d));if(L[0])ST.prevA=L[0].A}}
 function edit(kind,rec){ST.kind=kind;ST.ed=JSON.parse(JSON.stringify(rec));ST.tab='ed';setPrev();render()}
 function saveEd(){const D=load(),P=D.c[ST.pid];if(!P)return;const r=ST.ed;delete r.isnew;
  if(ST.kind==='ls'&&r.A.cons!=='j'&&r.src==='app'){r.isnew=1;toast(T('Bitte die Einwilligung bestätigen (Abschnitt 9).'));return}
  /* 15.12.: unmögliche Werte nicht auswerten (vorher nur rot markiert, z. B. Jahrgang 2 → 2024 Jahre, BMI 4444) */
+ if(ST.kind==='ls'&&r.A.gd){const a=lsAge(r.A);if(!ok(a)||a<10||a>110){r.isnew=1;toast(T('Bitte das Geburtsdatum prüfen.'));const el=$('#lsov [data-k="gd"]');if(el&&wizOn()){ST.step=0;lsProg()}if(el)try{el.scrollIntoView({block:'center'});el.focus()}catch(e){}return}}
  if(ST.kind==='ls'){const B=LS1.filter(it=>it.min!=null&&bad(it,r.A[it.k]));if(B.length){toast(T('Bitte prüfen: {0} liegt ausserhalb des möglichen Bereichs.',B.map(it=>T(it.l)).join(', ')));const el=$('#lsov [data-k="'+B[0].k+'"]');if(el&&wizOn()){r.isnew=1;const fs=$$('#lsov .lbody fieldset.lfs');ST.step=Math.max(0,fs.indexOf(el.closest('fieldset.lfs')));lsProg()}if(el){el.classList.add('bad');el.scrollIntoView({block:'center'});el.focus()}return}}
  if(ST.kind==='sp'){const bn=(r.nights||[]).find(x=>{const q=num(x.q),l=num(x.lat),w=num(x.wake);return (ok(q)&&(q<0||q>10))||(ok(l)&&(l<0||l>300))||(ok(w)&&(w<0||w>30))});if(bn){toast(T('Bitte prüfen: Qualität 0–10, Einschlafdauer bis 300 min, Wachphasen bis 30.'));return}}
  const L=P[ST.kind],i=L.findIndex(x=>x.id===r.id);if(i>=0)L[i]=r;else L.push(r);P.u=today();if(!save(D))return;if(ST.kind==='ls')dDel();ST.resumed=0;ST.km=0;toast(T('Gespeichert (nur auf diesem Gerät)'));ST.show=[ST.kind,r.id];ST.tab=(ST.kind==='ls'&&r.src==='app')?'fin':'show';render()}
@@ -869,7 +1192,8 @@ function render(){const ov=$('#lsov');if(!ov)return;const b=$('.lbody',ov);let h
  const P=P0();$('.lhd h2',ov).textContent=T('Lebensstil')+(P?' · '+P.n:'');ov.classList.toggle('lkm',!!ST.km&&(ST.tab==='ed'&&ST.kind==='ls'&&ST.ed&&ST.ed.src==='app'));ov.scrollTop=0;thumbs();lsProg()}
 async function thumbs(){for(const b of $$('#lsov [data-img]')){const v=await imgGet(b.dataset.img);if(!v){b.textContent=T('fehlt');continue}b.innerHTML=v.t==='pdf'?'<span>PDF</span>':`<img alt="" src="${v.d}">`}}
 async function showImg(id){const v=await imgGet(id);if(!v)return;const o=document.createElement('div');o.id='lsimg';o.innerHTML=(v.t==='pdf'?`<iframe src="${v.d}" title="PDF"></iframe>`:`<img alt="${T('Beleg')}" src="${v.d}">`)+`<button type="button" aria-label="${T('Schliessen')}">×</button>`;o.addEventListener('click',e=>{if(e.target===o||e.target.closest('button'))o.remove()});document.body.appendChild(o)}
-function setByPath(t){const r=ST.ed;if(!r)return;
+function setByPath(t){const r=ST.ed;if(!r)return;if(t.dataset.k==='gd'){r.A.gd=t.value;const a=lsAge(r.A);if(t.value)r.A.jg=t.value.slice(0,4);t.classList.toggle('bad',!!t.value&&(!ok(a)||a<10||a>110));const l=t.closest('.lbd'),g=l&&l.querySelector('[data-lage]');if(g)g.textContent=ok(a)?T('{0} Jahre',a):'';return}
+ if(t.dataset.k){const lb=t.closest('label'),cc=lb&&lb.querySelector('[data-chk]');if(cc)$$('button',cc).forEach(b=>b.setAttribute('aria-pressed',String(String(t.value).trim()===b.dataset.chv)))}
  if(t.dataset.k){r.A[t.dataset.k]=t.value;if(t.dataset.min!=null){const it=LS1.find(x=>x.k===t.dataset.k),bb=!!(it&&bad(it,t.value));t.classList.toggle('bad',bb);const lb=t.closest('label');let h=lb&&lb.querySelector('.lbadm');if(bb&&lb&&!h){h=document.createElement('small');h.className='lbadm';lb.appendChild(h)}if(h){h.hidden=!bb;h.textContent=T('Bitte prüfen – möglich sind {0} bis {1}.',f(it.min),f(it.max))}}}
  else if(t.dataset.day!=null){r.days[+t.dataset.day][t.dataset.dk]=t.value}
  else if(t.dataset.nt!=null){r.nights[+t.dataset.nt][t.dataset.nk]=t.type==='checkbox'?t.checked:t.value}
@@ -879,10 +1203,15 @@ function open(){
  if(!$('#lscss')){const s=document.createElement('style');s.id='lscss';s.textContent=CSS;document.head.appendChild(s)}
  let ov=$('#lsov');if(ov&&ov.dataset.lg!==LG()){ov.remove();ov=null}if(!ov){ov=document.createElement('div');ov.id='lsov';ov.dataset.lg=LG();ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label',T('Lebensstil'));
   ov.innerHTML=`<div class="lw"><div class="lhd"><h2>${T('Lebensstil')}</h2><span class="lpill">${T('VORSCHAU · NUR ADMIN')}</span><button type="button" class="lx" aria-label="${T('Schliessen')}" data-x>×</button></div>
-<div class="ltabs"><button type="button" data-go="kunde">${T('Kunde und Protokolle')}</button><button type="button" data-go="ber">${T('Bericht')}</button><button type="button" data-go="vorl">${T('Papier-Vorlagen')}</button><button type="button" data-ernrech>${T('Ernährungsrechner')}</button></div><div class="lbody"></div></div>`;
+<div class="ltabs">${[['data-go="kunde"','Kunde und Protokolle','Kunde'],['data-go="ber"','Bericht','Bericht'],['data-go="vorl"','Papier-Vorlagen','Papier'],['data-ernrech','Ernährungsrechner','Rechner']].map(([a,l,k])=>`<button type="button" ${a} aria-label="${E(T(l))}"><span class="ltl">${T(l)}</span><span class="lts" aria-hidden="true">${T(k)}</span></button>`).join('')}</div><div class="lbody"></div></div>`;
   document.body.appendChild(ov);
   ov.addEventListener('click',async e=>{const t=e.target;
    if(t.closest('[data-x]')){close();return}
+   const chb=t.closest('[data-chv]');if(chb){const lb=chb.closest('label'),i=lb&&lb.querySelector('input[data-k]');if(i){i.value=chb.dataset.chv;i.dispatchEvent(new Event('input',{bubbles:true}))}return}
+   const gs=t.closest('[data-gs]');if(gs){const A=ST.ed.A,k=['z1','z2','z3'].find(k=>!A[k]);if(!k){toast(T('Alle drei Ziele sind schon ausgefüllt.'));return}A[k]=gs.dataset.gs;const i=$('[data-k="'+k+'"]',ov);if(i)i.value=A[k];lsProg();dSave();return}
+   const rw=t.closest('[data-rtw]');if(rw){const i=$('[data-k="rt"]',ov);i.value=addD(today(),7*num(rw.dataset.rtw));i.dispatchEvent(new Event('input',{bubbles:true}));return}
+   if(t.closest('[data-rtcal]')){const A=ST.ed.A,P=P0();if(!A.rt){toast(T('Zuerst ein Datum wählen.'));return}if(typeof window.icsDL==='function')window.icsDL(T('Retest Lebensstil – {0}',P?P.n:''),A.rt,T('Oxivo: Lebensstil-Check wiederholen'));else toast(T('Kalender ist hier nicht verfügbar.'));return}
+   if(t.closest('[data-sigclr]')){const c=$('[data-sig]',ov);if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);delete ST.ed.A.sig;delete ST.ed.A.sigd;dSave();return}
    if(t.closest('[data-lkm]')){ST.km=!ST.km;render();ov.scrollTop=0;return}
    if(t.closest('[data-wzn]')){ST.step=(ST.step||0)+1;lsProg();dSave();wzTop(ov);return}
    if(t.closest('[data-wzb]')){ST.step=Math.max(0,(ST.step||0)-1);lsProg();dSave();wzTop(ov);return}
@@ -890,7 +1219,7 @@ function open(){
    const lg=t.closest('[data-lgo]');if(lg&&wizOn()){const fs=$$('#lsov .lbody fieldset.lfs');ST.step=Math.max(0,fs.findIndex(x=>x.id===lg.dataset.lgo));lsProg();dSave();wzTop(ov);return}if(lg){const f=document.getElementById(lg.dataset.lgo);if(f){const ov2=$('#lsov'),pr=$('.lprog',ov2),y=f.getBoundingClientRect().top-ov2.getBoundingClientRect().top+ov2.scrollTop-((pr&&pr.offsetHeight)||0)-70;ov2.scrollTo({top:y,behavior:'smooth'})}return}
    if(t.closest('[data-ernrech]')){loadErn();return}
    if(t.closest('[data-lcal]')){const P=P0(),d=($('[data-lrt]',ov)||{}).value;if(P&&d&&window.oxCalAdd){window.oxCalAdd(T('Lebensstil-Retest {0}',P.n),d);toast(T('Im Kalender eingetragen'))}return}
-   if(t.closest('[data-lkb]')){const P=P0(),r=P&&ciLast(P);if(!r){toast(T('Zuerst den Lebensstil-Fragebogen erfassen.'));return}printDoc(kbHTML(P,r),T('Kundenblatt {0}',P.n));return}
+   if(t.closest('[data-lkb]')){kbOpen();return}
    const ci=t.closest('[data-lci]');if(ci){ciOpen();return}
    const cs=t.closest('[data-lcisave]');if(cs){ciSave();return}
    const cv=t.closest('[data-civ]');if(cv){const g=cv.closest('[data-cik]');$$('[data-civ]',g).forEach(b=>b.setAttribute('aria-pressed',String(b===cv)));return}
@@ -913,11 +1242,14 @@ function open(){
    if(t.closest('[data-hradd]')){ST.ed.hr.push({});render();return}
    const im=t.closest('[data-img]');if(im){showImg(im.dataset.img);return}
    if(t.closest('[data-newp]')){const n=($('[data-newn]',ov).value||'').trim();if(!n){toast(T('Name eingeben'));return}const D=load(),id='f:'+n.toLowerCase().replace(/\s+/g,'-')+'-'+uid().slice(-4);ensure(D,id,n);save(D);ST.pid=id;render();return}
-   const pr=t.closest('[data-print]');if(pr){if(pr.dataset.print==='ber'){const P=P0(),L=P.ls.slice().sort((a,b)=>a.d.localeCompare(b.d));if(typeof aDoc==='function'&&typeof pvOpen==='function'){const r=L[L.length-1],R=lsEval(r.A),sum='<p class="lsum">'+AMP.map(k=>`<span><span class="amp ${k}"></span><b>${R.filter(x=>x.a===k).length}</b> ${E(T(AMPT[k]))}</span>`).join('')+'</p>';
+   const pr=t.closest('[data-print]');if(pr&&pr.dataset.print==='kb'){kbOpen();return}
+   if(pr){if(pr.dataset.print==='ber'){const P=P0(),L=P.ls.slice().sort((a,b)=>a.d.localeCompare(b.d));if(typeof aDoc==='function'&&typeof pvOpen==='function'){const r=L[L.length-1],R=lsEval(r.A),sum='<p class="lsum">'+AMP.map(k=>`<span><span class="amp ${k}"></span><b>${R.filter(x=>x.a===k).length}</b> ${E(T(AMPT[k]))}</span>`).join('')+'</p>';
      pvOpen(aDoc({area:T('Lebensstil'),kind:T('Lebensstil · Ergebnisbericht'),title:T('Lebensstil-Profil'),who:P.n,meta:T('Kunden-Nr.')+' '+P.nr+' · '+dch(r.d),body:sum+berHTML(P,r,L).replace(/<div class="lbox">[\s\S]*?<\/div>\n?/,''),css:LSCSS,fl:T('Lebensstil-Bericht {0}',P.n),fr:T('Erstellt mit Oxivo · keine medizinische Diagnose'),sig:1}),T('Lebensstil-Profil'));return}
     printDoc(`<div class="page" style="height:auto;min-height:297mm"><div class="hd"><div class="t"><div class="kick">${T('LEBENSSTIL · ERGEBNISBERICHT')}</div><h1>${LOGO}${T('Lebensstil-Profil')}</h1></div></div>${berHTML(P,L[L.length-1],L)}</div>`,T('Lebensstil-Bericht {0}',P.n))}
     else{const sel={};$$('[data-vs]',ov).forEach(c=>sel[c.dataset.vs]=c.checked);if(!Object.values(sel).some(Boolean)){toast(T('Mindestens ein Protokoll wählen'));return}printDoc(paperHTML(sel,P0()),T('Oxivo Protokolle'))}return}});
-  ov.addEventListener('input',e=>{setByPath(e.target);lsProg();dSave()});
+  {let sx=0,sy=0,ok_=false;ov.addEventListener('touchstart',e=>{const t=e.target;ok_=wizOn()&&e.touches.length===1&&!!t.closest('.lbody')&&!t.closest('input,textarea,select,canvas,.lchips,.lsc,.lyn,.oxwh,.lnav,button,[data-sig]');if(ok_){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+   ov.addEventListener('touchend',e=>{if(!ok_)return;ok_=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<70||Math.abs(dx)<2*Math.abs(dy))return;const b=$(dx<0?'[data-wzn]':'[data-wzb]',ov);if(b&&!b.hidden&&!b.disabled)b.click()},{passive:true})}
+  ov.addEventListener('input',e=>{setByPath(e.target);lsProg();dSave()});ov.addEventListener('oxbd',e=>{setByPath(e.target);lsProg();dSave()});ov.addEventListener('keydown',e=>{if(e.key==='Enter'&&wizOn()&&e.target.matches&&e.target.matches('.lbody fieldset.lfs.on input[data-k]:not([type=hidden]):not([type=date])')){e.preventDefault();const f=e.target.closest('fieldset'),L=$$('input[data-k]:not([type=hidden]):not([type=date]),textarea[data-k]',f).filter(x=>x.getClientRects().length),i=L.indexOf(e.target);if(i>=0&&i<L.length-1){L[i+1].focus();try{L[i+1].select()}catch(x){}}else{const nn=$('[data-wzn]',ov);e.target.blur();if(nn&&!nn.hidden)nn.click()}return}if(e.key==='Enter'&&e.target.matches&&e.target.matches('[data-newn]')){e.preventDefault();const b=$('[data-newp]',ov);b&&b.click()}});
   ov.addEventListener('change',async e=>{const t=e.target;setByPath(t);
    if(t.matches('[data-pick]')){const id=t.value;if(!id){ST.pid='';render();return}const D=load();if(!D.c[id]){const k=kunden().find(x=>x.id===id);ensure(D,id,k?k.n:id);save(D)}ST.pid=id;render();return}
    if(t.matches('[data-file]')&&ST.ed){for(const file of [...t.files]){try{const v=await shrink(file),id='i'+uid();await imgPut(id,v);ST.ed.img=(ST.ed.img||[]).concat([id])}catch(er){toast(String(er))}}render()}});
@@ -938,6 +1270,6 @@ function prof(ov,name){if(!ov||!ov.isConnected||ov.dataset.name!==name)return;co
  el.querySelector('[data-lsprof]').addEventListener('click',()=>openFor(pid,k.n));
  const ft=$('.prfoot',box);if(ft)box.insertBefore(el,ft);else box.appendChild(el)}
 window.oxLsProf=prof;
-function lsSum(n){const D=load(),q=String(n||'').trim().toLowerCase();const P=Object.values(D.c).find(c=>String(c.n||'').trim().toLowerCase()===q);if(!P||!P.ls||!P.ls.length)return null;const r=P.ls.slice().sort((a,b)=>b.d.localeCompare(a.d))[0],R=lsEval(r.A);return {d:r.d,dch:dch(r.d),rows:R.map(x=>({l:x.l,a:x.a})),plan:(r.plan||[]).filter(Boolean),rt:r.rt||'',rtch:dch(r.rt||''),pid:Object.keys(D.c).find(k=>D.c[k]===P)}}
+function lsSum(n){const D=load(),q=String(n||'').trim().toLowerCase();const P=Object.values(D.c).find(c=>String(c.n||'').trim().toLowerCase()===q);if(!P||!P.ls||!P.ls.length)return null;const r=P.ls.slice().sort((a,b)=>b.d.localeCompare(a.d))[0],R=lsEval(r.A);return {d:r.d,dch:dch(r.d),rows:R.map(x=>({l:x.l,a:x.a})),plan:(r.plan||[]).filter(Boolean),rt:r.rt||r.A.rt||'',rtch:dch(r.rt||r.A.rt||''),pid:Object.keys(D.c).find(k=>D.c[k]===P)}}
 window.oxLs={openFor,open,close,lsEval,epEval,spEval,stEval,paperHTML,LS1,PYR,T,lsSum};
 })();
