@@ -4825,7 +4825,28 @@ html[data-theme=dark][data-role=stud] #mdrawer .md-l\65 rn .st.ok-t{color:#6ee7a
 html[data-theme=dark][data-role=stud] #mdrawer .md-l\65 rn .st.no-t{color:#ff9a97}
 
 html[data-role=stud] #mdrawer#mdrawer[data-mf=l\65 rn] .mdp .md-l\65 rn{border:0;box-shadow:none;margin-top:0}
-@media(prefers-reduced-motion:reduce){html[data-role=stud] :is(#cards,#sci) :is(.scifold,.scirow,.lk\72 ){transition:none}}/*<LB*/</style>
+@media(prefers-reduced-motion:reduce){html[data-role=stud] :is(#cards,#sci) :is(.scifold,.scirow,.lk\72 ){transition:none}}/*<LB*//*PK>*/#pkm{position:fixed;z-index:9600;min-width:250px;max-width:320px;max-height:calc(100vh - 16px);overflow:auto;padding:6px;border-radius:14px;background:var(--card,#fff);color:var(--ink,#111);border:1px solid var(--line,#e4e4ea);box-shadow:0 18px 48px rgba(0,0,0,.22),0 2px 8px rgba(0,0,0,.08);font-size:14px;animation:pkin .14s ease-out}
+@keyframes pkin{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+#pkm .pkh{margin:4px 10px 2px;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pkm .pks{margin:8px 10px 4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sub,#5c5c66)}
+#pkm button{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:6px 10px;border:0;border-radius:9px;background:none;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+#pkm button>i{display:inline-grid;place-items:center;width:18px;flex:0 0 18px;color:var(--acc,#b3263c);font-style:normal}
+#pkm button>span{flex:1;min-width:0}
+#pkm button>em{font-style:normal;font-size:12px;color:var(--sub,#5c5c66)}
+#pkm button[aria-checked="true"]{font-weight:700}
+#pkm button:hover:not([disabled]),#pkm button:focus-visible{background:var(--tl,#f2f2f5);outline:none}
+#pkm button:focus-visible{box-shadow:inset 0 0 0 2px var(--acc,#b3263c)}
+#pkm button[disabled]{opacity:.45;cursor:default}
+#pkm hr{border:0;border-top:1px solid var(--line,#e4e4ea);margin:6px 4px}
+#pkm .pkt{margin:6px 10px 4px;font-size:12px;line-height:1.35;color:var(--sub,#5c5c66)}
+html.oxtop #st2 .uegrid>.lycol[data-pkc]{transition:transform .2s,opacity .2s}
+html.oxtop #st2 .pkdrag{opacity:.45}
+html.oxtop #st2 .pkover{outline:2px dashed var(--acc,#b3263c);outline-offset:4px;border-radius:18px}
+html.oxtop #st2 .ueband .st2ks>.pkover{outline-color:#fff;border-radius:14px}
+html.oxtop #st2 .pkfl{animation:pkfl .5s ease-out}
+@keyframes pkfl{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#pkm,html.oxtop #st2 .pkfl{animation:none}}
+#pkm button>span::first-letter{text-transform:uppercase}/*<PK*/</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -7233,6 +7254,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 /* ---------- Was ist neu ---------- */
 const NEWS=[
+ {id:'n261217p1',d:'2026-12-17',r:['coach','basis','doz','stud','admin'],go:'',ic:'card',t:['On a computer: choose your own tiles','On a computer: choose your own tiles'],x:['Right-click a tile on the overview to choose its topic or move it. Drag a tile with the mouse to swap two tiles.','Right-click a tile on the overview to choose its topic or move it. Drag a tile with the mouse to swap two tiles.']},
  {id:'n261217a2',d:'2026-12-17',r:['coach','admin'],go:'wahl',ic:'test',t:['One recommendation for endurance and strength','One recommendation for endurance and strength'],x:['Enter the person once, tap a goal – you get suitable endurance and strength tests including the order.','Enter the person once, tap a goal – you get suitable endurance and strength tests including the order.']},
  {id:'n261217a1',d:'2026-12-17',r:['stud','coach','doz','basis','admin'],go:'',ic:'stat',t:['A calmer overview','A calmer overview'],x:['Fewer tiles, clear cards and a new bar at the bottom. Add more tiles with «Customise overview».','Fewer tiles, clear cards and a new bar at the bottom. Add more tiles with «Customise overview».']},
  {id:'n261217b2',d:'2026-12-17',r:['coach','admin'],go:'',ic:'task',t:['Live entry: step by step','Live entry: step by step'],x:['Lifestyle check with a traffic light per area and saved drafts; strength tests with person, measurement and result in full screen.','Lifestyle check with a traffic light per area and saved drafts; strength tests with person, measurement and result in full screen.']},
@@ -13419,7 +13441,120 @@ window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div')
  function storeBadge(){if(H.classList.contains('oxnat')||H.classList.contains('oxtwa'))return;const g=document.querySelector('#oxgate .gbox');if(!g||g.querySelector('.ueasb'))return;const L=/en\.html$/.test(location.pathname)?'en':/fr\.html$/.test(location.pathname)?'fr':'de';
   const d=document.createElement('div');d.className='ueasb';d.innerHTML=`<a href="https://apps.apple.com/app/id6846186784" target="_blank" rel="noopener" aria-label="Get Oxivo on the App Store"><img src="media/appstore-${L}.svg" alt="App Store" width="150" height="50"></a><small>Google Play: coming soon</small>`;g.appendChild(d)}
  (function w(n){storeBadge();if(n<40)setTimeout(()=>w(n+1),500)})(0);
-})();/*<UEJS*/</script>
+})();/*<UEJS*/</script><script>/*PKJS>*/(function(){
+ const H=document.documentElement,$=i=>document.getElementById(i);
+ const esc=window.esc||(t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]));
+ const SV=p=>`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+ const IC={ok:SV('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),sw:SV('<path d="M7 7h11l-3-3M17 17H6l3 3"/>'),l:SV('<path d="M15 6l-6 6 6 6"/>'),r:SV('<path d="M9 6l6 6-6 6"/>'),rs:SV('<path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/>'),
+  test:SV('<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>'),user:SV('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>')};
+ const pc=()=>H.classList.contains('oxtop');
+ const role=()=>typeof st2Role==='function'?st2Role():(H.dataset.role||'');
+ const D=()=>(typeof ST2!=='undefined'&&ST2.d)||{};
+ const nz=v=>v==null||v===''?'–':v;
+ const rank=()=>{const d=D();return d.tier!=null&&!!window.OXR};
+ function in7(){try{const t=new Date(),e=new Date(t.getTime()+7*864e5),f=x=>x.toISOString().slice(0,10),a=f(t),b=f(e);return (window.ueCalNext?window.ueCalNext(60):[]).filter(x=>x.d>=a&&x.d<=b).length}catch(x){return'–'}}
+ function todoN(){try{return st2Items(D()).filter(x=>x.go!=='#wahl').length}catch(x){return'–'}}
+ 
+ const K={
+  kd:['Clients','Clients',d=>[d.kd||0,0],'lyku'],
+  rt:['retests due','retests due',d=>{const v=(d.rtToday||0)+(d.rtOver||0);return[v,v>0]},'lyrt'],
+  ms:['Measurements','Measurements',d=>[nz(d.ms),0],'lyms'],
+  te:['dates in 7 days','dates in 7 days',()=>[in7(),0],'fn:ueCal'],
+  td:['to do today','To do today',()=>[todoN(),0],'fn:ueCal'],
+  cl:['Classes','Classes',d=>[nz(d.cls),0],'fn:clsOpen'],
+  ab:['new submissions','New submissions',d=>[d.subs||0,+d.subs>0],'#kontrolle'],
+  a7:['in 7 days','Submissions in 7 days',d=>[nz(d.subs7),0],'#kontrolle'],
+  ac:['active today','Active today',d=>[nz(d.act),0],'ck:use'],
+  fb:['Feedback','Feedback',d=>[d.fb||0,+d.fb>0],'ck:fb'],
+  er:['open errors','open errors',d=>[d.err||0,+d.err>0],'ck:err'],
+  wk:['this week','Points this week',d=>[d.wk!=null?'+'+d.wk:'–',0],'fn:rkPop'],
+  lk:['cards confident','flashcards mastered',d=>[d.lkp!=null?d.lkp+'%':'–',0],'fn:cardsHome'],
+  au:['open tasks','open tasks',d=>{const k=(d.asg||[]).length;return[k,k>0]},'#auftrag'],
+  rg:['Rank','Rank in the class',d=>[d.place?'#'+d.place:'–',0],'fn:rkPop'],
+  wh:['cards due','cards due again',d=>{const k=d.lkDue||0;return[k,k>0]},'fn:lkDueOpen'],
+  pp:['days until exam','days until exam',d=>{const P=d.lkPlan;return[P&&P.days>=0?P.days:'–',!!(P&&P.days>=0&&P.days<=3)]},'fn:sawPP']};
+ const KR={coach:['kd','rt','ms','te','td'],admin:['ac','fb','er','kd','rt','ms','te','td'],doz:['cl','ab','a7','te','td'],stud:['wk','lk','au','rg','wh','pp','te','td']};
+ const KD=()=>{const r=role();return r==='stud'?(rank()?['wk','lk','au']:['au','lk','rg']):r==='doz'?['cl','ab','a7']:r==='admin'?['ac','fb','er']:['kd','rt','ms']};
+ 
+ const C={todo:'To do today',ms:'Latest measurements',cal:'Upcoming dates',qk:'Quick start',ku:'Recent clients'};
+ 
+ const CR={coach:['todo','ms','cal','ku','qk'],admin:['todo','ms','cal','ku','qk'],doz:['todo','cal','qk'],stud:['todo','cal','qk']};
+ const CD=()=>{const r=role();return r==='stud'||r==='doz'?['todo','cal']:['todo','ms','cal']};
+ const ok=()=>!!KR[role()];
+ 
+ const own=()=>{try{return localStorage.getItem('oxivo-owner')||''}catch(e){return''}};
+ const KEY=()=>'oxivo-pk-'+role()+'-'+own();
+ function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY())||'null')}catch(e){}o=o&&typeof o==='object'?o:{};const r=role();
+  const fix=(L,all,def)=>{if(!Array.isArray(L)||L.length!==def.length)return null;const s=new Set();L=L.filter(x=>all.includes(x)&&!s.has(x)&&s.add(x));return L.length===def.length?L:null};
+  return{k:fix(o.k,KR[r]||[],KD()),c:fix(o.c,CR[r]||[],CD())}}
+ function save(o){const s={};if(o.k&&o.k.join()!==KD().join())s.k=o.k;if(o.c&&o.c.join()!==CD().join())s.c=o.c;try{if(s.k||s.c)localStorage.setItem(KEY(),JSON.stringify(s));else localStorage.removeItem(KEY())}catch(e){}}
+ 
+ const goA=g=>/^ly/.test(g)?`data-lygo="${g}"`:`data-st2go="${esc(g)}"`;
+ function kHTML(id){const k=K[id],v=k[2](D());return `<button type="button" class="lyk${v[1]?' lyhot':''}" ${goA(k[3])} data-pkk="${id}" aria-label="${esc(String(v[0])+' '+k[0])}"><b>${esc(String(v[0]))}</b><small>${esc(k[0])}</small><i class="lykc" aria-hidden="true">›</i>${v[1]?'<i class="lykd" aria-hidden="true"></i>':''}</button>`}
+ function card(t,body,link){return `<section class="lyc uec"><header><b>${esc(t)}</b>${link||''}</header>${body}</section>`}
+ function genQk(){let h='';try{h=st2Quick()}catch(e){}const d=document.createElement('div');d.innerHTML=h;const Q=[...d.querySelectorAll('.st2qt')];
+  if(!Q.length)return card(C.qk,'<p class="ueempty">Nothing to start.</p>');
+  return card(C.qk,`<div class="uel">${Q.map(b=>{const s=b.querySelector('svg');return `<button type="button" class="uer" ${goA(b.dataset.st2go||'')}><span class="ueav">${s?s.outerHTML:''}</span><span class="uert"><b>${esc(b.querySelector('b')?b.querySelector('b').textContent:'')}</b><small>${esc(b.querySelector('small')?b.querySelector('small').textContent:'')}</small></span><span class="uerv">›</span></button>`}).join('')}</div>`)}
+ function genKu(){let L=[];try{const seen=new Set();L=msAll().filter(m=>m&&m.p&&m.d&&m.snap).sort((a,b)=>(b.d||'').localeCompare(a.d||'')||(b.c||0)-(a.c||0)).filter(m=>!seen.has(m.p)&&seen.add(m.p)).slice(0,3)}catch(e){}
+  const all=`<button type="button" class="lyall" data-lygo="lyku">All ›</button>`;
+  if(!L.length)return card(C.ku,`<p class="ueempty">No clients with a measurement yet.</p>`,all);
+  return card(C.ku,`<div class="uel">${L.map(m=>`<button type="button" class="uer" data-st2go="prof:${esc(m.p)}"><span class="ueav">${IC.user}</span><span class="uert"><b>${esc(m.p)}</b><small>${esc(m.snap.title||'')} · ${esc(String(m.d).replace(/^\d\d(\d\d)-(\d\d)-(\d\d).*/,'$3.$2.$1'))}</small></span><span class="uerv">›</span></button>`).join('')}</div>`,all)}
+ const TIP='Right-click: customise tile';
+ let busy=false;
+ function apply(){if(busy||!pc()||!ok())return;const st=$('st2'),band=st&&st.querySelector('.ueband');if(!band)return;busy=true;
+  try{const o=load();
+   const ks=band.querySelector('.st2ks');
+   if(ks&&!ks.dataset.pk){ks.dataset.pk='1';const ids=o.k||KD();
+    if(o.k){ks.innerHTML=ids.map(kHTML).join('')}else{[...ks.children].forEach((e,i)=>{if(ids[i])e.dataset.pkk=ids[i]})}
+    ks.querySelectorAll('[data-pkk]').forEach(e=>{e.title=TIP;if(e.tagName==='BUTTON')e.draggable=true})}
+   const g=st.querySelector('.uegrid');
+   if(g&&!g.dataset.pk){g.dataset.pk='1';const cols=[...g.children].filter(c=>c.classList.contains('lycol')),def=CD(),ids=o.c||def;
+    if(cols.length===def.length){if(o.c){const have={};def.forEach((id,i)=>{const s=cols[i].firstElementChild;if(s)have[id]=s.outerHTML});ids.forEach((id,i)=>{cols[i].innerHTML=have[id]||(id==='qk'?genQk():id==='ku'?genKu():'')})}
+     cols.forEach((c,i)=>{c.dataset.pkc=ids[i];c.draggable=true;const h=c.querySelector('header');if(h)h.title=TIP})}}
+  }catch(e){console.warn('pk',e)}finally{busy=false}}
+ function rerender(flash){closeMenu();if(typeof window.ueRender==='function')window.ueRender();apply();
+  if(flash)requestAnimationFrame(()=>flash.forEach(sel=>{const e=document.querySelector(sel);if(e){e.classList.remove('pkfl');void e.offsetWidth;e.classList.add('pkfl')}}))}
+ const sel=(kind,i)=>kind==='k'?`#st2 .ueband .st2ks>:nth-child(${i+1})`:`#st2 .uegrid>.lycol:nth-child(${i+1})`;
+ function cur(kind){const o=load();return (kind==='k'?o.k||KD():o.c||CD()).slice()}
+ function setOrder(kind,L,fl){const o=load();o[kind]=L;save(o);rerender(fl.map(i=>sel(kind,i)))}
+ function choose(kind,pos,id){const L=cur(kind),j=L.indexOf(id);if(j===pos)return closeMenu();if(j>=0){L[j]=L[pos];L[pos]=id;setOrder(kind,L,[pos,j])}else{L[pos]=id;setOrder(kind,L,[pos])}}
+ function move(kind,pos,dir){const L=cur(kind),j=pos+dir;if(j<0||j>=L.length)return;[L[pos],L[j]]=[L[j],L[pos]];setOrder(kind,L,[pos,j])}
+ function reset(){try{localStorage.removeItem(KEY())}catch(e){}rerender([0,1,2].map(i=>sel('k',i)).concat([0,1,2].map(i=>sel('c',i))))}
+ 
+ let M=null;
+ function closeMenu(){const m=$('pkm');if(m){m.remove();if(M&&M.back&&M.back.isConnected)try{M.back.focus({preventScroll:true})}catch(e){}}M=null}
+ function target(el){if(!el||!el.closest)return null;const k=el.closest('#st2 .ueband .st2ks>[data-pkk]');if(k)return{kind:'k',el:k,id:k.dataset.pkk};const c=el.closest('#st2 .uegrid>.lycol[data-pkc]');if(c)return{kind:'c',el:c,id:c.dataset.pkc};return null}
+ function openMenu(t,x,y,back){closeMenu();const L=cur(t.kind),pos=L.indexOf(t.id);if(pos<0)return;const all=t.kind==='k'?KR[role()]:CR[role()],nm=id=>t.kind==='k'?K[id][1]:C[id];
+  const m=document.createElement('div');m.id='pkm';m.setAttribute('role','menu');m.setAttribute('aria-label','Customise tile');
+  m.innerHTML=`<p class="pkh">${esc(nm(t.id))}</p><p class="pks">Choose topic</p>${all.map(id=>{const j=L.indexOf(id),me=id===t.id;return `<button type="button" role="menuitemradio" aria-checked="${me}" data-pk="set" data-v="${id}"><i>${me?IC.ok:j>=0?IC.sw:''}</i><span>${esc(nm(id))}</span>${!me&&j>=0?'<em>swap</em>':''}</button>`}).join('')}
+   <hr><button type="button" role="menuitem" data-pk="mv" data-v="-1"${pos===0?' disabled':''}><i>${IC.l}</i><span>Move left</span></button><button type="button" role="menuitem" data-pk="mv" data-v="1"${pos===L.length-1?' disabled':''}><i>${IC.r}</i><span>Move right</span></button>
+   <hr><button type="button" role="menuitem" data-pk="std"><i>${IC.rs}</i><span>Restore default</span></button><p class="pkt">Tip: you can also drag tiles with the mouse.</p>`;
+  document.body.appendChild(m);M={kind:t.kind,pos,back:back||t.el,sy:scrollY};
+  const r={width:m.offsetWidth,height:m.offsetHeight},W=innerWidth,Hh=innerHeight;let l=Math.min(x,W-r.width-8),tp=y;if(tp+r.height>Hh-8)tp=Math.max(8,Hh-r.height-8);m.style.left=Math.max(8,l)+'px';m.style.top=tp+'px';
+  const f=m.querySelector('button:not([disabled])');if(f)f.focus({preventScroll:true})}
+ document.addEventListener('contextmenu',e=>{if(!pc()||!ok())return;if(e.target.closest&&e.target.closest('#pkm')){e.preventDefault();return}const t=target(e.target);if(!t)return;e.preventDefault();openMenu(t,e.clientX,e.clientY)});
+ document.addEventListener('keydown',e=>{const m=$('pkm');
+  if(m){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeMenu();return}
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Home'||e.key==='End'){e.preventDefault();const B=[...m.querySelectorAll('button:not([disabled])')],i=B.indexOf(document.activeElement);const n=e.key==='Home'?0:e.key==='End'?B.length-1:(i+(e.key==='ArrowDown'?1:-1)+B.length)%B.length;B[n]&&B[n].focus();return}
+   if(e.key==='Tab'){e.preventDefault();closeMenu();return}}
+  if((e.key==='ContextMenu'||(e.key==='F10'&&e.shiftKey))&&pc()&&ok()){const a=document.activeElement,t=target(a);if(!t)return;e.preventDefault();const r=(t.kind==='k'?t.el:a).getBoundingClientRect();openMenu(t,r.left+12,r.bottom+4,a)}},true);
+ document.addEventListener('click',e=>{const m=$('pkm');if(!m)return;const b=e.target.closest&&e.target.closest('#pkm [data-pk]');
+  if(!b){if(!(e.target.closest&&e.target.closest('#pkm'))){closeMenu()}else{e.stopPropagation()}return}
+  e.preventDefault();e.stopPropagation();if(b.disabled||!M)return;const a=b.dataset.pk,k=M.kind,p=M.pos;
+  if(a==='set')choose(k,p,b.dataset.v);else if(a==='mv')move(k,p,+b.dataset.v);else if(a==='std')reset()},true);
+ addEventListener('resize',()=>closeMenu());addEventListener('scroll',()=>{if($('pkm')&&M&&Math.abs(scrollY-M.sy)>40)closeMenu()},{passive:true});addEventListener('hashchange',()=>closeMenu());addEventListener('blur',()=>closeMenu());
+ 
+ let DG=null;
+ document.addEventListener('dragstart',e=>{if(!pc()||!ok())return;const t=target(e.target);if(!t||e.target!==t.el)return;closeMenu();DG=t;t.el.classList.add('pkdrag');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',t.id)}catch(x){}});
+ document.addEventListener('dragover',e=>{if(!DG)return;const t=target(e.target);document.querySelectorAll('.pkover').forEach(x=>{if(!t||x!==t.el)x.classList.remove('pkover')});if(!t||t.kind!==DG.kind||t.el===DG.el)return;e.preventDefault();try{e.dataTransfer.dropEffect='move'}catch(x){}t.el.classList.add('pkover')});
+ document.addEventListener('drop',e=>{if(!DG)return;const t=target(e.target),d=DG;DG=null;document.querySelectorAll('.pkover,.pkdrag').forEach(x=>x.classList.remove('pkover','pkdrag'));if(!t||t.kind!==d.kind||t.el===d.el)return;e.preventDefault();
+  const L=cur(d.kind),i=L.indexOf(d.id),j=L.indexOf(t.id);if(i<0||j<0)return;[L[i],L[j]]=[L[j],L[i]];setOrder(d.kind,L,[i,j])});
+ document.addEventListener('dragend',()=>{DG=null;document.querySelectorAll('.pkover,.pkdrag').forEach(x=>x.classList.remove('pkover','pkdrag'))});
+ 
+ let mo=null,moEl=null;function watch(){const st=$('st2');if(!st)return;if(moEl!==st){if(mo)mo.disconnect();moEl=st;mo=new MutationObserver(()=>apply());mo.observe(st,{childList:true})}apply()}
+ setInterval(watch,800);watch();
+ window.oxPk={apply,open:(el,x,y)=>{const t=target(el);if(t)openMenu(t,x,y)},reset};
+})();/*<PKJS*/</script>
 
 
 <script>/*BKJS>*/(function(){
