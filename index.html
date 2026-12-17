@@ -780,7 +780,7 @@ html.asview body{padding-top:42px}
 .ckasg .ckam.green{background:var(--ckok)}.ckasg .ckam.amber{background:var(--ckmid)}.ckasg .ckam.red{background:var(--ckoff)}
 .ckcxh{margin-top:14px}.ckcxc{padding:8px 0;border-top:1px solid var(--line)}.ckcxc p{margin:0 0 3px;font-style:italic}.ckcxc small{opacity:.75}
 .ckst .approg{margin:4px 0 10px}.ckst .apbarm{height:8px;border-radius:5px;background:rgba(127,127,127,.2);overflow:hidden;margin-top:6px}.ckst .apbarm i{display:block;height:100%;width:var(--w);background:#22b8cf;border-radius:5px}
-.ckst .ckfr{grid-template-columns:minmax(80px,1fr) minmax(40px,1fr) 66px 44px}.ckcx .ckfr{grid-template-columns:minmax(130px,1.7fr) minmax(40px,1fr) 30px 44px}.ckcx .ckfr>span:first-child{white-space:normal}
+.ckst .ckfr{grid-template-columns:minmax(80px,1fr) minmax(40px,1fr) 66px 44px}.ckcx .ckfr{grid-template-columns:minmax(130px,1.7fr) minmax(40px,1fr) 30px 44px}.ckcx .ckfr>span:first-child{white-space:normal}.ckkf .ckfr{grid-template-columns:minmax(130px,1.7fr) minmax(40px,1fr) 30px 44px}.ckkf .ckfr>span:first-child{white-space:normal;overflow:visible}
 /* Ende Cockpit-Ausbau */
 
 .ckml{margin-top:8px}.ckmlk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ckmlk span{display:flex;flex-direction:column;min-width:86px;padding:7px 10px;border:1px solid var(--line,#e4e7ec);border-radius:10px;font-size:12px;opacity:.95}.ckmlk span b{font-size:17px;line-height:1.2}.ckmlk span.bad b{color:#c0392b}
@@ -10255,7 +10255,14 @@ function ckStore(){Promise.allSettled([ckLoad('st','admin_store'),ckLoad('ml','a
  ${T.map(x=>`<div class="ckfr"><span>${esc(x.t)}</span><i style="--w:${Math.round(x.bytes/mx*100)}%"></i><b>${ckB(x.bytes)}</b><span>${x.rows_} Z.</span></div>`).join('')}
  ${ckLt(S.lt)}${ML?`<p class="adnote">E-Mails (7 Tage): ${ML.sent7} gesendet${ML.fail7?`, <b>${ML.fail7} fehlgeschlagen</b>`:''}${ML.wait?`, ${ML.wait} warten`:''}.${ML.key?'':' <b>Brevo-Schlüssel fehlt im Vault (brevo_api_key).</b>'}${ML.last_err?' Letzter Fehler: '+esc(String(ML.last_err).slice(0,120)):''}</p>${ckMail(ML,FB)}`:''}<p class="adnote">Protokoll-Fotos: ${S.files?S.files.n:0} (${ckB(S.files?S.files.bytes:0)}). ${cl?`Letztes Aufräumen ${ckAgo(cl.at)}: ${sum} Einträge gelöscht.`:'Aufräumen läuft jede Nacht um 03:27.'} Fristen: Aktivität 60 Tage, Fehlermeldungen 90 Tage, Push 30 Tage, Abgaben 180 Tage (mit Foto), Fotos ohne Abgabe 2 Tage.</p></section>`;
  ckAfter('tech','ckst',html)}).catch(()=>{})}
-{const _b=ckBizView;ckBizView=function(){_b.apply(this,arguments);ckCancels()};const _t=ckTech;ckTech=function(){_t.apply(this,arguments);ckStore()}}
+/* --- KF funnel 17.12. (C): steps 1-2 from feature_use kf-*, 3-4 from subscriptions 30d --- */
+function ckFunnel(){Promise.all([ckLoad('kfu','admin_usage',{days:30}),ckLoad('ab','admin_abos')]).then(()=>{const U=Array.isArray(CK.D.kfu)?CK.D.kfu:[],g=k=>{const x=U.find(y=>y.f===k);return x?x.tot||0:0},B=ckBiz(),now=Date.now();
+ const R30=B.R.filter(x=>x.created_at&&now-new Date(x.created_at)<30*864e5);
+ const col=(p,t)=>{const R=R30.filter(x=>p==='app'?x.provider==='apple':x.provider!=='apple'),S=[['Kaufblatt geöffnet',g('kf-blatt-'+p)],['Kauf-Knopf getippt',g('kf-kauf-'+p)],['Gratismonat oder Lifetime gestartet',R.length],['Zahlt jetzt',R.filter(x=>/^(active|past_due|lifetime)$/.test(x.status||'')).length]],mx=Math.max(1,...S.map(s=>s[1])),b=S[0][1];
+  return `<div class="ckkfc"><h4 class="lkh ckcxh">${t}</h4>${S.map((s,i)=>`<div class="ckfr"><span>${i+1}. ${s[0]}</span><i style="--w:${Math.round(s[1]/mx*100)}%"></i><b>${s[1]}</b><span>${i&&b?Math.round(s[1]/b*100)+' %':''}</span></div>`).join('')}</div>`};
+ const html=`<section class="ckbox ckkf"><h4 class="lkh">Kauf-Trichter (30 Tage)</h4>${col('web','Web (Stripe)')}${col('app','iPhone-App (App Store)')}<p class="adnote">Schritte 1–2 zählen angemeldete Geräte einmal pro Tag, ohne Namen (erfasst ab 17.12.2026, Admin nicht mitgezählt). Schritte 3–4 aus den Abos, die in den letzten 30 Tagen begonnen haben. Prozent = Anteil von Schritt 1.</p></section>`;
+ ckAfter('biz','ckkf',html)}).catch(()=>{})}
+{const _b=ckBizView;ckBizView=function(){_b.apply(this,arguments);ckCancels();ckFunnel()};const _t=ckTech;ckTech=function(){_t.apply(this,arguments);ckStore()}}
 /* --- Inhalte über alle Klassen --- */
 function ckAll(CS){if(!CS)return '';const C=CS.cases||[],Q=CS.qs||[];if(!C.length&&!Q.length)return '';
  return `<section class="ckbox"><h4 class="lkh">Über alle Klassen: hier hapert es</h4><div class="ckcols ckin2"><div>${C.length?`<b class="cksub">Fälle mit den tiefsten Werten</b>${C.map(c=>`<div class="ckrow"><span>${esc(ckCase(c.c))}<small>${c.cnt} Abgaben · ${c.cls} Klassen</small></span><b class="${c.pct<55?'bad':''}">${c.pct} %</b></div>`).join('')}`:''}</div><div>${Q.length?`<b class="cksub">Fragen mit den meisten Fehlern</b>${Q.map(q=>`<div class="ckrow"><span>${esc(q.q)}<small>${q.cnt}× beantwortet</small></span><b class="bad">${Math.round(q.bad/q.cnt*100)} % falsch</b></div>`).join('')}`:''}</div></div><div class="btns"><button class="cksm" data-ckt="txt"><i class="ic ic-pen"></i> Fragen korrigieren</button></div></section>`}
@@ -10296,6 +10303,10 @@ async function ckBulkSend(kind,b){const L=CKP.sel||[],m=$('ck-bm2'),tx=($('ck-bx
  m.textContent=`${ok} Nachrichten gesendet${er?`, ${er} nicht möglich`:''}.`}
 function ckNoteSave(key,b){const m=$('ck-nm2');b.disabled=true;const v={note:$('ck-nn').value.trim()||null,follow:$('ck-nf').value||null,tags:$('ck-ng').value.trim()||null};
  ckDB('admin_note_set',Object.assign({key},v)).then(()=>{const N=ckNotes();if(!v.note&&!v.follow&&!v.tags)delete N[key];else N[key]=Object.assign(v,{at:new Date().toISOString()});CK.D.nt=N;b.disabled=false;m.textContent='Gespeichert.'}).catch(e=>{b.disabled=false;m.textContent=ckMiss(e)?'Bereit, sobald das Datenbank-Update ausgeführt ist.':'Speichern hat nicht geklappt.'})}
+/* KF funnel tracking 17.12. (C): sheet opened / buy tapped, web vs app, once per day and device */
+(()=>{const T=f=>{try{if(typeof opsTrack==='function')opsTrack(f+'-'+(document.documentElement.classList.contains('oxiap')?'app':'web'))}catch(e){}};
+ try{new MutationObserver(()=>{const o=document.getElementById('aboov');if(o&&!o.__kf){o.__kf=1;T('kf-blatt')}}).observe(document.body,{childList:true})}catch(e){}
+ document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#aboov #abogo');if(b&&b.disabled)T('kf-kauf')})})();
 /* Version und Plattform anonym zählen (einmal pro Tag und Gerät) */
 setTimeout(()=>{try{if(typeof opsTrack!=='function')return;const d=new Date(document.lastModified);if(!isNaN(d)){const p=n=>String(n).padStart(2,'0');opsTrack('v'+p(d.getFullYear()%100)+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours()))}
  const ios=!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.oxHR||window.webkit&&window.webkit.messageHandlers&&/iPhone|iPad/.test(navigator.userAgent)),st=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;opsTrack(ios?'pf-ios':/Android/.test(navigator.userAgent)?'pf-android':st?'pf-pwa':'pf-web');
