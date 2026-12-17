@@ -13232,7 +13232,8 @@ window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div')
   const cta=`<button type="button" class="uecta" data-st2go="#wahl"><i>${ic('test')}</i><span><b>Test starten</b><small>Test wählen und los</small></span><em aria-hidden="true">›</em></button>`;
   const band=`<div class="lyband ueband ue-${lk}${r==='admin'?' lyadm':''}"><div class="uebk"></div><span class="uetile">${LOGO()}</span><p class="st2d">${lk==='b'?st2Date():'Willkommen bei Oxivo'}</p><h2 class="st2h">${esc(title)}</h2>${strip}${cta}</div>`;
   const q=`<div class="ueq">${tiles(r).map(x=>`<button type="button" class="ueqt" ${go(x[2])}><i>${ic(x[0])}</i><b>${x[1]}</b></button>`).join('')}</div>`;
-  const todo=card('Heute zu tun',`<div class="st2l">${L.slice(0,P?3:2).map((x,i)=>row(x.ic,x.t,x.s,x.b,x.go,i===0)).join('')}</div>`,L.length>(P?3:2)?`<button type="button" class="lyall" data-lyall="todo">Alle ›</button>`:'');
+  let hm=0;try{hm=msAll().length}catch(e){}
+  const todo=card('Heute zu tun',L.length?`<div class="st2l">${L.slice(0,P?3:2).map((x,i)=>row(x.ic,x.t,x.s,x.b,x.go,i===0)).join('')}</div>`:`<p class="ueempty">${hm?'Für heute ist nichts offen. Fällige Retests und Termine erscheinen hier.':'Hier erscheinen fällige Retests und Termine. Starte zuerst einen Test.'}</p>`,L.length>(P?3:2)?`<button type="button" class="lyall" data-lyall="todo">Alle ›</button>`:'');
   el.innerHTML=band+(P?'':q)+(()=>{const a=secA(r,D);return `<div class="lygrid uegrid${a?'':' ue2'}"><div class="lycol">${todo}</div>${a?`<div class="lycol">${a}</div>`:''}<div class="lycol">${secB()}</div></div>`})()+(P?'<span class="uevk uevl"></span><span class="uevk uevr"></span>':'');
   try{ueKs(el,D)}catch(x){}
   H.classList.add('lyon','ueon');H.classList.toggle('lyadmin',r==='admin');drawEkg();watchSize();meBtn()}
