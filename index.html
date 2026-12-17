@@ -3779,7 +3779,8 @@ html.oxtop #st2 .ueband .st2pk.lyin,html.oxtop #st2 .ueband .uecta{margin-top:12
  #ucform .ucfb{margin-top:6px}
 }html.oxtop .oxtekg{display:none!important}
 @media(min-width:1280px){html.oxtop #st2 .uevk{opacity:1}#st2 .uevb{stroke:var(--mB,var(--acc,#b33));stroke-opacity:.22;stroke-width:1.4}#st2 .uevs{stroke:var(--mB,var(--acc,#b33));stroke-opacity:.8;stroke-width:2.2;stroke-dasharray:150 850;animation-duration:6s;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--mB,#b33) 70%,transparent))}}
-@media(prefers-reduced-motion:reduce){#st2 .uevs{animation:none;stroke-opacity:0}}#uecal .ucic{padding:0}/*<UE*//*BK>*/.bkpill{position:fixed;z-index:2147482000;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);left:14px;display:inline-flex;align-items:center;gap:6px;height:38px;max-width:62vw;padding:0 16px 0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(18,18,20,.92);color:#fff;font:600 14px/1 inherit;font-family:inherit;box-shadow:0 6px 22px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent;backdrop-filter:none}
+@media(prefers-reduced-motion:reduce){#st2 .uevs{animation:none;stroke-opacity:0}}#uecal .ucic{padding:0}@media (max-width:1799px){html.oxtop.mddock:not(.mdcol) #st2 .lygrid.uegrid{grid-template-columns:minmax(0,1fr)!important}html.oxtop.mddock:not(.mdcol) #st2 .lygrid:not(.uegrid){grid-template-columns:minmax(0,1fr)}}
+/*<UE*//*BK>*/.bkpill{position:fixed;z-index:2147482000;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);left:14px;display:inline-flex;align-items:center;gap:6px;height:38px;max-width:62vw;padding:0 16px 0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(18,18,20,.92);color:#fff;font:600 14px/1 inherit;font-family:inherit;box-shadow:0 6px 22px rgba(0,0,0,.35);cursor:pointer;-webkit-tap-highlight-color:transparent;backdrop-filter:none}
 .bkpill[hidden]{display:none}
 .bkpill svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .bkpill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -4591,7 +4592,116 @@ html[data-role=stud] #mdrawer#mdrawer[data-mf=l\65 rn] .mdp .md-l\65 rn{border:0
 button.uesf{height:auto!important;min-height:40px}
 
 html header .brhome{flex-shrink:0!important;overflow:visible!important;text-overflow:clip!important}
-@media(max-width:430px){html header .brhome{font-size:24px!important}}/*<AB*/</style>
+@media(max-width:430px){html header .brhome{font-size:24px!important}}/*<AB*/
+/*KTSW>*/
+:root{--ktbg:radial-gradient(130% 75% at 50% 0%,color-mix(in srgb,#d9dbdf 60%,#fff) 0%,#fff 62%,color-mix(in srgb,#d9dbdf 18%,#fff) 100%);
+ --ktbd:color-mix(in srgb,#8a8f97 38%,#fff);--ktsh:0 14px 32px color-mix(in srgb,#3a3d43 18%,transparent);
+ --ktrow:rgb(255 255 255/.72);--ktrbd:color-mix(in srgb,#8a8f97 22%,#e7e7e7);--ktink:#16171a;--ktsub:color-mix(in srgb,#55595f 75%,#555);
+ --ktmet:linear-gradient(180deg,#fff,#f6f7f8);--ktic:#16171a;--ktring:0 0 0 1px rgb(22 23 26/.14),0 2px 6px rgb(22 23 26/.10)}
+html[data-theme=dark]{--ktbg:radial-gradient(130% 75% at 50% 0%,color-mix(in srgb,#3a3d43 55%,#33363d) 0%,#1b1c21 60%,#141518 100%);
+ --ktbd:color-mix(in srgb,#8a8f97 30%,#2c2f36);--ktsh:0 14px 34px rgb(0 0 0/.35);--ktrow:rgb(255 255 255/.045);--ktrbd:rgb(255 255 255/.11);--ktink:#f4f4f2;--ktsub:color-mix(in srgb,#c9ccd2 45%,#a9acb2);--ktring:0 0 0 1px rgb(255 255 255/.22),0 2px 8px rgb(0 0 0/.45)}
+/* Menü-Bereiche */
+html body #mdrawer#mdrawer .mdp section:is(.md-mein,.mnsec,.mnset,.md-hilfe,.md-unt,.md-admin,.md-l\65 rn,.md-q):not([hidden]){background:var(--ktbg)!important;border:1px solid var(--ktbd)!important;border-radius:20px!important;padding:14px 12px 10px!important;margin:6px 0 14px!important;box-shadow:var(--ktsh)!important;color:var(--ktink)!important}
+html[data-theme=dark] body #mdrawer#mdrawer .mdp section:is(.md-mein,.mnsec,.mnset,.md-hilfe,.md-unt,.md-admin,.md-l\65 rn,.md-q){color-scheme:dark}
+html body #mdrawer#mdrawer .mdp section:is(.md-mein,.mnsec,.mnset,.md-hilfe,.md-unt,.md-admin,.md-l\65 rn,.md-q)>h4{color:var(--ktsub)!important;padding-left:4px}
+html body #mdrawer#mdrawer .mdp section:is(.md-mein,.mnsec,.mnset,.md-hilfe,.md-unt,.md-admin,.md-l\65 rn,.md-q) .mdl{background:none!important;border:0!important;box-shadow:none!important;display:grid;gap:8px}
+html body #mdrawer#mdrawer .mdp section:is(.md-mein,.mnsec,.mnset,.md-hilfe,.md-unt,.md-admin,.md-l\65 rn,.md-q) :is(.m\64 b,s\75 mmary){color:var(--ktink)!important;background:var(--ktrow)!important;border:1px solid var(--ktrbd)!important;border-radius:14px!important}
+html body #mdrawer#mdrawer .mdp section:is(.md-mein,.mnsec,.mnset,.md-hilfe,.md-unt,.md-admin,.md-l\65 rn,.md-q) :is(.m\64 b,s\75 mmary)>svg,html body #mdrawer#mdrawer .mdp section .mdi{background:var(--ktmet)!important;color:var(--ktic)!important;border:0!important;box-shadow:var(--ktring)!important}
+html body #mdrawer#mdrawer .mdp section:is(.md-mein,.mnsec,.mnset,.md-hilfe,.md-unt,.md-admin,.md-l\65 rn,.md-q) :is(small,p){color:var(--ktsub)}
+/* Übersicht-Kacheln (Handy-Widgets + PC) */
+html body #swbox#swbox .sw,html body #st2#st2 :is(.st2c,.uecard){background:var(--ktbg)!important;border:1px solid var(--ktbd)!important;box-shadow:var(--ktsh)!important;color:var(--ktink)!important}
+html body #swbox#swbox .sw .sw-c{color:var(--ktsub)!important}
+html body #swbox#swbox .sw .sw-ic{background:var(--ktmet)!important;color:var(--ktic)!important;box-shadow:var(--ktring)}
+html body #swbox#swbox .sw .sw-ic *{color:var(--ktic)!important}
+html body #swbox#swbox .sw :is(.sw-t,small){color:var(--ktsub)!important}
+/* Schnellzugriff-Kacheln wie die Zeilen: Kachel halbtransparent, Symbol als Metall-Kachel */
+html body #mdrawer#mdrawer #mdq .mqt{background:var(--ktrow)!important;border:1px solid var(--ktrbd)!important;color:var(--ktink)!important;box-shadow:none!important}
+html body #mdrawer#mdrawer #mdq .mqt .mqn{color:var(--ktink)!important}
+html body #mdrawer#mdrawer #mdq .mqt .mqi{background:var(--ktmet)!important;color:var(--ktic)!important;border:0!important;box-shadow:var(--ktring)!important}
+html body #mdrawer#mdrawer #mdq .mqt .mqi svg{color:var(--ktic)!important;stroke:currentColor}
+html body #mdrawer#mdrawer #mdq .mned{background:var(--ktrow)!important;border:1px solid var(--ktrbd)!important;color:var(--ktink)!important}
+
+/* PC-Übersicht: Spalten als Karten, Einträge als Zeilen */
+html body #st2#st2 section.lyc.uec{background:var(--ktbg)!important;border:1px solid var(--ktbd)!important;border-radius:20px!important;padding:12px!important;box-shadow:var(--ktsh)!important;color:var(--ktink)!important}
+html body #st2#st2 section.lyc.uec :is(h3,h4,.uech,header) {color:var(--ktink)!important}
+html body #st2#st2 section.lyc.uec :is(.st2i,.uer){background:var(--ktrow)!important;border:1px solid var(--ktrbd)!important;border-radius:14px!important;margin-bottom:8px;color:var(--ktink)!important}
+html body #st2#st2 section.lyc.uec :is(.st2i,.uer) small{color:var(--ktsub)}
+html body #st2#st2 section.lyc.uec :is(.st2i,.uer)>:first-child:is(span,i,svg,div):not(:only-child):not(.uedt){background:var(--ktmet)!important;color:var(--ktic)!important;border:0!important;box-shadow:var(--ktring)!important}html body #st2#st2 section.lyc.uec :is(.st2i,.uer)>:first-child:not(.uedt) svg{color:var(--ktic)!important;stroke:currentColor}
+html body #st2#st2 section.lyc.uec .uedt{background:var(--ktbg)!important;border:1px solid var(--ktbd)!important;color:var(--ktink)!important}html body #st2#st2 section.lyc.uec .uedt :is(b,small){color:inherit!important}html body #st2#st2 section.lyc.uec .uedt small{opacity:.7}
+html.oxtop #st2 .lygrid.uegrid.ue2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}
+html.oxtop body #oxdyk#oxdyk{background:var(--ktbg)!important;border:1px solid var(--ktbd)!important;border-radius:20px!important;box-shadow:var(--ktsh)!important;color:var(--ktink)!important}
+/* Menü unten (Handy) – Schwarz-Weiss, aktiv als Pille, Menü-Knopf schwarz/weiss (Chat 6 17.12.) */
+html body #oxdock#oxdock{background:rgb(255 255 255/.86)!important;-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px);border-top:1px solid rgb(22 23 26/.08)!important;box-shadow:0 -6px 24px rgb(22 23 26/.06)!important}
+html[data-theme=dark] body #oxdock#oxdock{background:rgb(20 21 24/.88)!important;border-top-color:rgb(255 255 255/.08)!important;box-shadow:0 -6px 24px rgb(0 0 0/.4)!important}
+html body #oxdock#oxdock>:is(a,button){color:#6a6e75!important;font-weight:600}
+html[data-theme=dark] body #oxdock#oxdock>:is(a,button){color:#a3a7ad!important}
+html body #oxdock#oxdock>[aria-current]{color:#16171a!important;font-weight:800}
+html[data-theme=dark] body #oxdock#oxdock>[aria-current]{color:#f4f4f2!important}
+html body #oxdock#oxdock>[aria-current]:not(.lyfab) svg{background:#16171a!important;color:#fff!important}
+html[data-theme=dark] body #oxdock#oxdock>[aria-current]:not(.lyfab) svg{background:#f4f4f2!important;color:#16171a!important}
+html body #oxdock#oxdock .lyfab svg{background:#16171a!important;color:#fff!important;box-shadow:0 0 0 4px rgb(255 255 255/.95),0 6px 16px rgb(22 23 26/.28)!important}
+html[data-theme=dark] body #oxdock#oxdock .lyfab svg{background:#f4f4f2!important;color:#16171a!important;box-shadow:0 0 0 4px #141518,0 6px 18px rgb(0 0 0/.55)!important}
+/* Übrige Start-Karten im gleichen Stil (Chat 6 17.12.) */
+html body .fbrow .fbcard.fbcard,html body #st2#st2 .sacard{background:var(--ktbg)!important;border:1px solid var(--ktbd)!important;border-radius:20px!important;box-shadow:var(--ktsh)!important;color:var(--ktink)!important}
+html body .fbrow .fbcard.fbcard :is(small,span:not(.fbtx)),html body #st2#st2 .sacard :is(p,small,span){color:var(--ktsub)}
+html body #swbox#swbox .sw-open{background:var(--ktrow)!important;border:1px solid var(--ktrbd)!important;color:var(--ktink)!important;border-radius:999px!important}
+html body .fbrow .fbcard.fbcard .fbic{background:var(--ktmet)!important;color:var(--ktic)!important;box-shadow:var(--ktring)!important}
+/* Person erfassen – Ziel-Karten, Sportart, Material, Empfehlung (A · Chat 6, 17.12.) */
+#v-wahl .wgoals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+#v-wahl .wgoal{position:relative;min-width:0;font:inherit;text-align:left;display:grid;row-gap:2px;align-content:start;padding:12px;border-radius:16px;border:1px solid var(--ktrbd,#e7e9ec);background:var(--ktrow,#fff);color:var(--ktink,#16171a);cursor:pointer;min-height:44px}
+#v-wahl .wgoal .wgi{width:38px;height:38px;border-radius:11px;background:#fff;color:#16171a;box-shadow:0 0 0 1px rgb(22 23 26/.14),0 2px 6px rgb(22 23 26/.10);display:grid;place-items:center;margin-bottom:6px}
+#v-wahl .wgoal .wgi svg{width:20px;height:20px}
+#v-wahl .wgoal b{font-size:15px;line-height:1.2;hyphens:auto;-webkit-hyphens:auto}#v-wahl .wgoal small{font-size:12px;color:var(--ktsub,#6a6e75);line-height:1.3;hyphens:auto;-webkit-hyphens:auto}
+#v-wahl .wgoal.on{background:#16171a;border-color:#16171a;color:#fff}#v-wahl .wgoal.on small{color:#c9ccd2}#v-wahl .wgoal.on .wgi{box-shadow:none}
+#v-wahl .wgoal.on:after{content:'';position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316171a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+html[data-theme=dark] #v-wahl .wgoal.on{background:#f4f4f2;border-color:#f4f4f2;color:#16171a}html[data-theme=dark] #v-wahl .wgoal.on small{color:#4a4e55}html[data-theme=dark] #v-wahl .wgoal.on:after{background-color:#16171a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E")}
+#v-wahl .wsec3 h4,#v-wahl .wsp h4{margin:14px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ktsub,#6a6e75)}
+#v-wahl .wseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ktink,#16171a) 7%,transparent)}
+#v-wahl .wseg button{font:inherit;font-size:13.5px;line-height:1.15;font-weight:600;border:0;background:transparent;border-radius:11px;min-height:40px;padding:6px 2px;color:var(--ktink,#16171a);cursor:pointer}
+#v-wahl .wseg[data-wseg=zweck] button{font-size:12.5px;hyphens:auto;-webkit-hyphens:auto}#v-wahl .wseg button.on{background:var(--card,#fff);font-weight:800;box-shadow:0 1px 2px rgb(22 23 26/.08),0 3px 10px rgb(22 23 26/.08)}
+html[data-theme=dark] #v-wahl .wseg button.on{background:#f4f4f2;color:#16171a}
+#v-wahl .wreha{margin:0 0 6px}
+#v-wahl .wsp{margin:4px 0 6px;padding:14px;border-radius:16px;background:var(--card,#fff);border:1px solid var(--ktrbd,#e7e9ec)}
+html[data-theme=dark] #v-wahl .wsp{background:rgb(255 255 255/.04)}
+#v-wahl .wsph{display:flex;flex-direction:column;margin-bottom:10px}#v-wahl .wsph b{font-size:16px}#v-wahl .wsph small{font-size:12.5px;color:var(--ktsub,#6a6e75)}
+#v-wahl .wspg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#v-wahl .wspg button{font:inherit;font-size:14px;text-align:left;min-height:42px;padding:8px 12px;border-radius:12px;border:1px solid var(--ktrbd,#e7e9ec);background:var(--ktrow,#fff);color:var(--ktink,#16171a);cursor:pointer}
+#v-wahl .wspg button.on{background:#16171a;border-color:#16171a;color:#fff;font-weight:700}html[data-theme=dark] #v-wahl .wspg button.on{background:#f4f4f2;color:#16171a}
+#v-wahl .wspx{margin:8px 2px 0;font-size:12.5px;color:var(--ktsub,#6a6e75)}#v-wahl .wspx:empty{display:none}
+#v-wahl .wspok{margin-top:12px;width:100%;font:inherit;font-weight:800;min-height:44px;border-radius:12px;border:0;background:#16171a;color:#fff;cursor:pointer}html[data-theme=dark] #v-wahl .wspok{background:#f4f4f2;color:#16171a}
+#v-wahl .wspsum{display:flex;width:100%;align-items:center;gap:10px;font:inherit;font-size:14.5px;font-weight:700;text-align:left;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--ktrbd,#e7e9ec);background:var(--ktrow,#fff);color:var(--ktink,#16171a);margin:0 0 4px;cursor:pointer}
+#v-wahl .wspsum em,#v-wahl .wmate{margin-left:auto;font-style:normal;font-weight:700;font-size:13px;color:var(--ktsub,#6a6e75);text-decoration:underline}
+#v-wahl .wspsum[hidden],#v-wahl .wsp[hidden],#v-wahl .wreha[hidden],#v-wahl .wkxw[hidden],#v-wahl .wmatk2[hidden],#v-wahl #w-saiw[hidden],#v-wahl .wsel-h[hidden]{display:none!important}
+#v-wahl .wmatd>summary{list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;min-height:44px;padding:4px 0}#v-wahl .wmatd>summary::-webkit-details-marker{display:none}
+#v-wahl .wmatk{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ktsub,#6a6e75)}#v-wahl .wmats{font-size:14px;color:var(--ktink,#16171a)}
+#v-wahl .wmatd[open] .wmats,#v-wahl .wmatd[open] .wmate{display:none}
+#v-wahl .wmatd .wmat legend{font-size:12px}
+#v-wahl .we{margin:14px 0 6px}#v-wahl .we-h{margin:0 0 10px}#v-wahl .we-h2{margin:22px 0 4px}
+#v-wahl .we-g{display:grid;gap:12px}
+#v-wahl .we-c{background:var(--ktbg,#fff);border:1px solid var(--ktbd,#e2e4e8);border-radius:20px;box-shadow:var(--ktsh,none);padding:14px;color:var(--ktink,#16171a)}
+#v-wahl .we-hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}#v-wahl .we-hd b{font-size:18px}
+#v-wahl .we-i{width:38px;height:38px;flex:none;border-radius:11px;background:#fff;color:#16171a;box-shadow:0 0 0 1px rgb(22 23 26/.14),0 2px 6px rgb(22 23 26/.10);display:grid;place-items:center}#v-wahl .we-i svg{width:20px;height:20px}
+#v-wahl .we-pro{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 9px;background:linear-gradient(135deg,#8a6a1c,#e9cf7a 50%,#8a6a1c);color:#16171a}
+#v-wahl .we-t{display:flex;gap:12px;align-items:center;background:var(--ktrow,#fff);border:1px solid var(--ktrbd,#e7e9ec);border-radius:15px;padding:12px;margin-top:8px}
+#v-wahl .we-t>div{min-width:0;flex:1}#v-wahl .we-t b{font-size:15.5px}#v-wahl .we-t p{margin:3px 0 0;font-size:13px;color:var(--ktsub,#6a6e75);line-height:1.38}
+#v-wahl .we-n{width:26px;height:26px;flex:none;border-radius:50%;background:#16171a;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;align-self:flex-start}
+#v-wahl .we-t.alt .we-n{background:#fff;color:#16171a;box-shadow:0 0 0 1px rgb(22 23 26/.18)}
+html[data-theme=dark] #v-wahl .we-n{background:#f4f4f2;color:#16171a}html[data-theme=dark] #v-wahl .we-t.alt .we-n{background:transparent;color:#f4f4f2;box-shadow:0 0 0 1px rgb(255 255 255/.35)}
+#v-wahl .we-go{flex:none;min-height:40px;padding:0 14px;border-radius:999px;font-weight:800}
+#v-wahl .we-note{display:flex;gap:9px;font-size:13px;line-height:1.4;background:#fff8ec;border:1px solid #f1dcb5;border-radius:13px;padding:10px 12px;margin:10px 0 0;color:#5b3b00}#v-wahl .we-note svg{flex:none;width:18px;height:18px;color:#b26a00;margin-top:1px}
+#v-wahl .we-c.lock .we-t{opacity:.6}
+#v-wahl .we-lockb{display:flex;width:100%;align-items:center;gap:10px;margin-top:10px;padding:11px 12px;border:0;border-radius:14px;background:#16171a;color:#fff;font:inherit;font-size:13.5px;text-align:left;cursor:pointer}#v-wahl .we-lockb svg{width:18px;height:18px;flex:none}#v-wahl .we-lockb span{flex:1;min-width:0}#v-wahl .we-lockb b{flex:none}#v-wahl .we-lockb b{margin-left:auto;white-space:nowrap;background:linear-gradient(135deg,#8a6a1c,#e9cf7a 50%,#8a6a1c);color:#16171a;border-radius:999px;padding:6px 11px;font-size:12px}
+#v-wahl .we-ord h4{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ktsub,#6a6e75)}#v-wahl .we-ord ol{margin:0;padding:0;list-style:none;counter-reset:o}
+#v-wahl .we-ord li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed color-mix(in srgb,var(--ktink,#16171a) 15%,transparent);font-size:14.5px}#v-wahl .we-ord li:last-child{border:0}
+#v-wahl .we-ord li:before{counter-increment:o;content:counter(o);width:24px;height:24px;flex:none;border-radius:50%;background:#fff;color:#16171a;box-shadow:0 0 0 1px rgb(22 23 26/.18);display:grid;place-items:center;font-weight:800;font-size:12px}
+#v-wahl .we-ord small{margin-left:auto;color:var(--ktsub,#6a6e75);font-size:12.5px;text-align:right}
+#v-wahl .we-ls{display:flex;width:100%;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;font:inherit;text-align:left;border-radius:18px;border:1px solid var(--ktbd,#e2e4e8);background:var(--ktbg,#fff);color:var(--ktink,#16171a);cursor:pointer}#v-wahl .we-ls small{display:block;color:var(--ktsub,#6a6e75);font-size:13px}#v-wahl .we-ls em{margin-left:auto;font-style:normal;font-size:20px}
+#v-wahl .we-none{margin:8px 0 0;font-size:14px;color:var(--ktsub,#6a6e75)}
+@media (min-width:900px){#v-wahl .wgoals{grid-template-columns:repeat(3,minmax(0,1fr))}#v-wahl .wspg{grid-template-columns:repeat(3,minmax(0,1fr))}#v-wahl .we-g{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}#v-wahl .we-ord{grid-column:1/-1}}
+@media (min-width:1100px){html body #v-wahl .wwrap .we-g{grid-template-columns:minmax(0,1fr)}html body #v-wahl .wwrap .we-t{flex-wrap:wrap}html body #v-wahl .wwrap .we-t>div{flex-basis:calc(100% - 40px)}html body #v-wahl .wwrap .we-go{margin-left:38px}}
+
+/*<KTSW*/
+</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -5415,20 +5525,104 @@ laktat:()=>`<h4>Einordnen</h4><p>Für Laktatschwellen gibt es keine allgemeinen 
 
 const medTab=k=>`<h4>Vor dem Test prüfen: Medikamente und Red Flags</h4>${tb(['Situation','Entscheid für diesen Test'],Object.values(SIT).map(S=>[S.l,`<span class="dot ${DECC[S.d[k]]}"></span>${DEC[S.d[k]]}`]))}<p>Grundlage: absolute und relative Kontraindikationen nach ACSM; für den 6-Minuten-Gehtest nach ATS 2002 (Ruhepuls über 120 /min, Blutdruck über 180/100 mmHg). Im Zweifel nicht testen.</p>`;
 
+/* 17.12. (A · Chat 6): Person erfassen – Ziel-Karten, Sportart nur einmal, Material merken, Empfehlung Ausdauer + Kraft */
+const WIC={ges:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',abn:'<path d="M12 3c1 4 6 5 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 2 1 3 3 3 3 1-3 0-6 1-8z"/>',fit:'<path d="M3 12h4l2-5 4 10 2-5h6"/>',mus:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',all:'<path d="M4 20h4v-4h4v-4h4V8h4"/>',sport:'<circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M3 12h18"/>',heart:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
+const wSv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WIC[k]}</svg>`;
+const WGOAL=[['ges','Gesundheit','Einstieg, fit bleiben'],['abn','Abnehmen','Körperfett senken'],['fit','Ausdauer','Leistung steigern'],['mus','Muskelaufbau','Kraft und Masse'],['all','Alltag','Sturzprävention, mobil'],['sport','Sportart','Wettkampf, Saison']];
+const WSPORT=[['lauf','Laufen'],['rad','Radfahren / MTB'],['tri','Triathlon'],['schwimm','Schwimmen'],['rud','Rudern'],['lang','Ski-Langlauf'],['walk','Walking / Wandern'],['ball','Ballsport'],['racket','Rückschlagsport'],['kraft','Kraft / Fitness'],['gruppe','Gruppenfitness / Tanz'],['and','Andere']];
+const WSPX={ball:'z. B. Fussball, Unihockey, Handball, Basketball',racket:'z. B. Tennis, Badminton, Squash',gruppe:'z. B. Zumba, Pump, Yoga'};
+function wSeg(k,o){return `<div class="wseg" role="group" data-wseg="${k}">${o.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="false">${t}</button>`).join('')}</div>`}
+function wGoalsHTML(){return `<div class="wgoals" role="group" aria-label="Ziel">${WGOAL.map(([k,t,x])=>`<button type="button" class="wgoal" data-wg="${k}" aria-pressed="false"><span class="wgi">${wSv(k)}</span><b>${t}</b><small>${x}</small></button>`).join('')}</div>
+ <label class="opt wreha" hidden><input type="checkbox" id="w-rehax"><span>Wiedereinstieg nach Krankheit (Verlauf)</span></label>
+ <div class="wsp" id="w-spbox" hidden><div class="wsph"><b>Welche Sportart?</b><small>Hilft bei Testwahl und Normwerten</small></div><div class="wspg">${WSPORT.map(([k,t])=>`<button type="button" data-wsp="${k}" aria-pressed="false">${t}</button>`).join('')}</div><p class="wspx" id="w-spx"></p>
+ <h4>Niveau</h4>${wSeg('niv',[['hob','Hobby'],['wk','Wettkampf'],['lei','Leistung']])}<div id="w-saiw"><h4>Saisonphase</h4>${wSeg('sai',[['vor','Vorbereitung'],['sai','Saison'],['pau','Pause']])}</div><button type="button" class="wspok" id="w-spok">Fertig</button></div>
+ <button type="button" class="wspsum" id="w-spsum" hidden><span id="w-spsumt"></span><em>ändern</em></button>
+ <h4>Was soll der Test liefern?</h4>${wSeg('zweck',[['ein','Einstufung'],['verl','Verlauf'],['zon','Trainings&shy;bereiche']])}
+ <div class="wkxw"><h4>Erfahrung im Krafttraining</h4>${wSeg('kx',[['no','Keine'],['lt1','Unter 1 Jahr'],['gt1','Über 1 Jahr']])}</div>`}
+let WG='ges';
+function wKrMode(){try{if(typeof oxKraft==='function'&&oxKraft())return 'pro';const r=document.documentElement.dataset.role;if(typeof oxKrPub==='function'&&oxKrPub()&&typeof oxKrBasis==='function'&&oxKrBasis()&&r!=='stud'&&r!=='doz')return 'lock'}catch(e){}return 'none'}
+function wToSel(){const z=$('w-ziel'),niv=$('w-niv').value;let v=WG==='mus'?'ges':WG==='sport'?(niv==='hob'?'fit':'leist'):WG==='all'&&$('w-rehax').checked?'reha':WG;z.value=v;if(WG!=='sport')$('w-sport').value='none'}
+function wFromSel(){const z=$('w-ziel').value,sp=$('w-sport').value;WG=sp!=='none'?'sport':z==='leist'?'sport':z==='reha'?'all':z;if(z==='leist'&&$('w-niv').value==='hob')$('w-niv').value='wk';if(WG==='sport'&&sp==='none')$('w-sport').value='lauf';$('w-rehax').checked=z==='reha';wPaint(false)}
+function wPaint(openSp){
+ document.querySelectorAll('#v-wahl .wgoal').forEach(b=>{const on=b.dataset.wg===WG;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ const r=document.querySelector('#v-wahl .wreha');if(r)r.hidden=WG!=='all';
+ const sp=$('w-sport').value,niv=$('w-niv').value,box=$('w-spbox'),sum=$('w-spsum');
+ document.querySelectorAll('#v-wahl [data-wsp]').forEach(b=>{const on=b.dataset.wsp===sp;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ document.querySelectorAll('#v-wahl [data-wseg]').forEach(g=>{const v=$('w-'+g.dataset.wseg).value;g.querySelectorAll('button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})});
+ $('w-saiw').hidden=niv==='hob';$('w-spx').textContent=WSPX[sp]||'';
+ const isS=WG==='sport';if(openSp!==undefined){box.hidden=!(isS&&openSp)}else if(!isS)box.hidden=true;
+ sum.hidden=!isS||!box.hidden;
+ const lab=o=>{const e=$('w-'+o);return e.options[e.selectedIndex]?e.options[e.selectedIndex].text:''},spn=(WSPORT.find(x=>x[0]===sp)||['',''])[1];
+ $('w-spsumt').textContent=[spn,lab('niv'),niv==='hob'?'':lab('sai')].filter(Boolean).join(' · ');
+ const km=wKrMode();document.querySelector('#v-wahl .wkxw').hidden=km==='none';document.querySelector('#v-wahl .wmatk2').hidden=km==='none';wMatSum()}
+const WMAT=['velo','band','bahn','gang','lak','hfm','khan','kdyn','kstu','kmat','kban','kmas'];
+function wMatSum(){const on=WMAT.filter(k=>{const e=$('w-'+k);return e&&e.checked&&!e.closest('[hidden]')}).map(k=>$('w-'+k).nextElementSibling.textContent.replace(/\s*\(.*\)$/,''));const t=$('w-mats');if(t)t.textContent=on.length?on.join(', '):'alles vorhanden'}
+function wMatSave(){try{localStorage.setItem('oxivo-wmat',JSON.stringify(WMAT.filter(k=>$('w-'+k)&&$('w-'+k).checked)))}catch(e){}}
+function wInit(){const W=$('v-wahl');if(!W||W.dataset.wi)return;W.dataset.wi=1;
+ let m=null;try{m=JSON.parse(localStorage.getItem('oxivo-wmat')||'null')}catch(e){}
+ if(Array.isArray(m)){WMAT.forEach(k=>{const e=$('w-'+k);if(e)e.checked=m.includes(k)});$('w-matd').open=false}
+ W.addEventListener('click',e=>{const g=e.target.closest('[data-wg]');if(g){WG=g.dataset.wg;if(WG==='sport'&&$('w-sport').value==='none')$('w-sport').value='lauf';wToSel();wPaint(WG==='sport');return}
+  const s=e.target.closest('[data-wsp]');if(s){$('w-sport').value=s.dataset.wsp;wToSel();wPaint(true);return}
+  const b=e.target.closest('[data-wseg] button');if(b){$('w-'+b.closest('[data-wseg]').dataset.wseg).value=b.dataset.v;wToSel();wPaint(WG==='sport'?!$('w-spbox').hidden:undefined);return}
+  if(e.target.closest('#w-spok')){wPaint(false);return}if(e.target.closest('#w-spsum')){wPaint(true);return}});
+ W.addEventListener('change',e=>{if(e.target.id==='w-rehax')wToSel();if(WMAT.includes((e.target.id||'').slice(2)))wMatSum()});
+ window.addEventListener('hashchange',()=>{if(location.hash==='#wahl')try{wPaint()}catch(x){}});
+ wFromSel()}
+/* Kraft-Empfehlung: Regeln nach Zielgruppe, Erfahrung, Blutdruck, Bewegungsapparat und Material (Entscheidungshilfe) */
+function wKrRec(c){const g=id=>$('w-'+id).value,kx=g('kx'),sp=g('sport'),niv=g('niv'),sai=g('sai'),age=c.age||40,anyK=['khan','kdyn','kstu','kmat','kban','kmas'].some(k=>$('w-'+k).checked),h=k=>!anyK||$('w-'+k).checked;
+ const bp=(c.sys&&c.sys>=140)||(c.dia&&c.dia>=90),cv=['cv','ren'].includes(c.dis),old=age>=60,inak=c.act==='in',rueck=c.ortho==='ruecken',knie=c.ortho==='knie'||c.ortho==='gang',ballS=['ball','racket'].includes(sp),runS=['lauf','tri'].includes(sp),perf=WG==='sport'&&niv!=='hob';
+ const notes=[],T={};const add=(id,sc,why,ok)=>{if(ok===false)return;T[id]={id,sc,why}};
+ add('k_hand',40+(age>=50?25:0)+(inak?10:0)+(['ges','all'].includes(WG)?15:0)-(perf?15:0),'Guter Gesundheitsmarker, keine Krafterfahrung nötig.',h('kdyn'));
+ add('k_chair',30+(old?35:0)+(WG==='all'?30:0)+(inak?10:0)-(perf?30:0),'Funktionelle Beinkraft – wichtig für Alltag und Einstieg.',h('kstu')&&c.ortho!=='gang');
+ add('k_sts',20+(old?25:0)+(WG==='all'?20:0)+(c.ortho==='gang'?15:0)-(perf?30:0),'Kurzer Beinkraft-Test, auch mit Gehhilfe möglich.',h('kstu'));
+ add('k_xrm',25+(WG==='mus'?40:0)+(kx!=='no'?20:0)+(WG==='abn'?10:0)+(sp==='kraft'?20:0)+(perf&&!ballS?10:0)-(old&&inak?15:0),kx==='no'?'Schätzt das 1RM ohne Ausbelastung – mit leichter Last und 10–15 Wiederholungen.':'Schätzt das 1RM ohne Ausbelastung – Grundlage für Trainingsbereiche.',h('khan')&&!cv);
+ add('k_1rm',10+((WG==='mus'||perf||sp==='kraft')?35:0),'Direkte Maximalkraft – nur mit sicherer Technik.',h('khan')&&kx==='gt1'&&!bp&&!cv&&!rueck&&!knie&&age<60&&c.fre==null);
+ add('k_cmj',10+(ballS?45:0)+(perf&&runS?20:0)+(WG==='sport'?10:0),'Sprungkraft – wichtig für Antritt und Richtungswechsel.',!knie&&age<65);
+ add('k_weit',8+(ballS?30:0)+(perf&&runS?25:0),'Horizontale Sprungkraft, nur ein Massband nötig.',h('kmas')&&!knie&&age<65);
+ add('k_mcg',15+(rueck?45:0)+(['ges','all'].includes(WG)?5:0),rueck?'Rumpftests in 4 Positionen – schonend bei Rückenbeschwerden.':'Rumpfkraftausdauer und Verhältnisse in 4 Positionen.',h('kmat'));
+ add('k_sor',12+(WG==='ges'&&!old?10:0)+(['rud','lang'].includes(sp)?15:0),'Kraftausdauer der Rückenstrecker.',h('kban')&&!rueck);
+ add('k_push',15+(['fit','ges','abn'].includes(WG)&&!old&&!inak?15:0)+(sp==='gruppe'?10:0),'Kraftausdauer Oberkörper, ohne Material.',h('kmat')&&!(bp&&old));
+ add('k_situp',6,'Kraftausdauer Rumpf in 60 s.',h('kmat')&&!rueck);
+ if(bp)notes.push('Kein 1RM-Test: Blutdruck erhöht (Pressatmung vermeiden, Ausatmen bei Anstrengung).');
+ else if(kx!=='gt1'&&(WG==='mus'||perf))notes.push('Kein 1RM-Test: erst ab über 1 Jahr Krafttraining mit sicherer Technik.');
+ if(cv)notes.push('Bekannte Herz-Kreislauf- oder Nierenerkrankung: keine Maximal- und Mehrwiederholungstests ohne ärztliche Freigabe.');
+ if(WG==='sport'&&niv!=='hob'&&sai==='sai')notes.push('In der Saison: keine Maximal- oder Sprungtests am Tag vor einem Wettkampf.');
+ if(rueck)notes.push('Rückenbeschwerden: McGill statt Biering-Sørensen.');
+ const L=Object.values(T).sort((a,b)=>b.sc-a.sc),pick=[];L.forEach(t=>{if(pick.length<2&&!(pick[0]&&((pick[0].id==='k_chair'&&t.id==='k_sts')||(pick[0].id==='k_sts'&&t.id==='k_chair')||(pick[0].id==='k_1rm'&&t.id==='k_xrm')||(pick[0].id==='k_xrm'&&t.id==='k_1rm')||(pick[0].id==='k_cmj'&&t.id==='k_weit'))))pick.push(t)});
+ return {pick,notes}}
+const WKORD={k_hand:1,k_cmj:2,k_weit:2,k_1rm:3,k_xrm:3,k_chair:4,k_sts:4,k_push:5,k_situp:5,k_mcg:6,k_sor:6};
+function wEmpf(best,c){const o=$('w-out');if(!o||!best)return;const km=wKrMode(),nm=id=>{const t=(typeof KRT!=='undefined'?KRT:[]).find(x=>x.id===id);return t?t.n:id};
+ const A=best.slice(0,2),tc=(n,b,p,go,alt)=>`<div class="we-t${alt?' alt':''}"><span class="we-n">${n}</span><div><b>${b}</b>${p?`<p>${p}</p>`:''}</div>${go}</div>`;
+ const aw=r=>{const p=r.pro[0]||'';return esc(p)};
+ let h=`<div class="we" id="w-empf"><h3 class="we-h">Empfehlung</h3><div class="we-g">`;
+ h+=`<div class="we-c"><div class="we-hd"><span class="we-i">${wSv('fit')}</span><b>Ausdauer</b></div>${A.length?A.map((r,i)=>tc(i+1,esc(r.nm),aw(r),`<button type="button" class="${i?'':'main '}we-go" data-live="${r.id}" data-from="wahl">Starten</button>`,i>0)).join(''):'<p class="we-none">Kein passender Test – siehe Hinweise unten.</p>'}</div>`;
+ let K=null;if(km!=='none'){K=wKrRec(c);
+  h+=`<div class="we-c${km==='lock'?' lock':''}"><div class="we-hd"><span class="we-i">${wSv('mus')}</span><b>Kraft</b>${km==='lock'?'<em class="we-pro">PRO</em>':''}</div>${K.pick.length?K.pick.map((t,i)=>tc(i+1,esc(nm(t.id)),esc(t.why),km==='pro'?`<button type="button" class="${i?'':'main '}we-go" data-wkr="${t.id}">Starten</button>`:'',i>0)).join(''):'<p class="we-none">Mit dem vorhandenen Material ist kein Krafttest möglich.</p>'}${K.notes.map(x=>`<p class="we-note">${wSv('warn')}<span>${esc(x)}</span></p>`).join('')}${km==='lock'?`<button type="button" class="we-lockb" data-wkpro>${wSv('lock')}<span>Krafttests mit Bericht gibt es in Pro.</span><b>Pro freischalten</b></button>`:''}</div>`}
+ h+=`</div>`;
+ if(km==='pro'&&K&&K.pick.length&&A.length){const seq=K.pick.slice().sort((a,b)=>(WKORD[a.id]||9)-(WKORD[b.id]||9)).map(t=>[nm(t.id),WKORD[t.id]<=2?'ermüdet kaum':'Kraft vor Ausdauer']).concat([[A[0].nm,'Ausdauer zuletzt']]);
+  h+=`<div class="we-c we-ord"><h4>Am gleichen Tag – Reihenfolge</h4><ol>${seq.map(([a,b])=>`<li><span>${esc(a)}</span><small>${b}</small></li>`).join('')}</ol></div>`;
+  h+=`<button type="button" class="we-ls" data-wls><span class="we-i">${wSv('heart')}</span><span><b>Lebensstil-Fragebogen</b><small>Schlaf, Ernährung, Stress – ergänzen</small></span><em>›</em></button>`}
+ h+=`<h3 class="we-h2">Alle Ausdauertests im Detail</h3></div>`;
+ const f=o.querySelector('.kv');if(f)f.insertAdjacentHTML('afterend',h);else o.insertAdjacentHTML('afterbegin',h);
+ o.querySelectorAll('.flag.ok-b').forEach(x=>{if(/^Empfehlung:/.test(x.textContent.trim()))x.hidden=true})}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-wkr]');if(k){location.hash=k.dataset.wkr;return}
+ if(e.target.closest('[data-wkpro]')){try{window.oxFreeWall&&window.oxFreeWall('kraft')}catch(x){}return}
+ if(e.target.closest('[data-wls]')){try{window.oxErnGo&&window.oxErnGo()}catch(x){}}});
+
 function buildWahl(){const sel=(id,l,o,v)=>`<label>${l}<select id="w-${id}">${o.map(([a,x])=>`<option value="${a}"${a===v?' selected':''}>${x}</option>`).join('')}</select></label>`,num=(id,l,v,ph)=>`<label>${l}<input id="w-${id}" type="number" inputmode="decimal" step="any" value="${v}"${ph?` placeholder="${ph}"`:''}></label>`;
  $('main').insertAdjacentHTML('beforeend',`<section class="view" id="v-wahl"><div class="thead wh"><h2>Person erfassen</h2></div>
  <div class="wwrap"><div class="box wform">
  <div class="wsec wsec1"><h3>Person</h3><div class="grid wnm" style="grid-template-columns:1fr"><label>Vor- und Nachname<input id="w-p" type="text" list="w-pl" autocomplete="off" placeholder="Name eingeben – gespeicherte Daten werden übernommen"></label><datalist id="w-pl"></datalist></div><div class="grid g4">${sel('sex','Geschlecht',[['w','Frau'],['m','Mann']],'w')}${num('age','Alter (Jahre)',45)}${num('cm','Grösse (cm)',168)}${num('kg','Gewicht (kg)',70)}</div>
- <div class="grid">${sel('act','Aktivität (letzte 3 Monate)',[['in','inaktiv (unter 150 min/Woche)'],['ak','aktiv (ab 150 min/Woche)'],['sp','ambitioniert / Wettkampf']],'in')}${sel('sport','Hauptsportart',[['none','keine bestimmte'],['lauf','Laufen'],['rad','Radfahren / Mountainbike'],['tri','Triathlon'],['schwimm','Schwimmen'],['rud','Rudern'],['lang','Ski-Langlauf'],['walk','Walking / Wandern'],['ball','Ballsport (z. B. Fussball, Unihockey)'],['racket','Rückschlagsport (z. B. Tennis, Badminton)'],['kraft','Kraft- und Fitnesstraining'],['gruppe','Gruppenfitness / Tanz'],['and','andere']],'none')}</div>
+ <div class="grid">${sel('act','Aktivität (letzte 3 Monate)',[['in','inaktiv (unter 150 min/Woche)'],['ak','aktiv (ab 150 min/Woche)'],['sp','ambitioniert / Wettkampf']],'in')}</div>
 </div>
  <div class="wsec wsec2"><h3>Gesundheit · Risiko-Check</h3><div class="grid">${sel('sym','Warnzeichen (Brustschmerz, Atemnot, Ohnmacht, Herzrasen, geschwollene Knöchel)',[['no','keine'],['yes','ja, mindestens eines']],'no')}${sel('dis','Bekannte Erkrankung',[['none','keine'],['cv','Herz-Kreislauf (z. B. KHK, Herzinsuffizienz)'],['met','Stoffwechsel (Diabetes Typ 1 oder 2)'],['ren','Nierenerkrankung'],['lung','Lunge (z. B. Asthma, COPD)']],'none')}</div>
  <div class="grid g3">${num('sys','BD systolisch','', 'mmHg')}${num('dia','BD diastolisch','', 'mmHg')}${num('hr','Ruhepuls','', '/min')}</div>
  <div class="grid">${sel('ortho','Bewegungsapparat',[['none','keine Einschränkung'],['knie','Knie/Hüfte: Laufen schmerzt'],['ruecken','Rückenbeschwerden'],['gang','Gangunsicherheit / Gehhilfe'],['velo','Velofahren nicht möglich']],'none')}${sel('med','Medikamente / Situation',MEDO,'none')}</div>
 </div>
- <div class="wsec wsec3"><h3>Ziel und Zweck</h3><div class="grid">${sel('ziel','Ziel der Person',[['ges','Gesundheit / Einstieg'],['abn','Gewicht reduzieren'],['fit','Ausdauer verbessern (Freizeit)'],['leist','Leistung / Wettkampf'],['all','Alltag und Selbständigkeit'],['reha','Wiedereinstieg nach Krankheit (Verlauf)']],'ges')}${sel('zweck','Was soll der Test liefern?',[['ein','Einstufung mit Normwerten'],['verl','Verlaufskontrolle (Retest)'],['zon','Trainingsbereiche festlegen']],'ein')}</div>
+ <div class="wsec wsec3"><h3>Ziel</h3>${wGoalsHTML()}<div class="wsel-h" hidden>${sel('ziel','Ziel der Person',[['ges','Gesundheit / Einstieg'],['abn','Gewicht reduzieren'],['fit','Ausdauer verbessern (Freizeit)'],['leist','Leistung / Wettkampf'],['all','Alltag und Selbständigkeit'],['reha','Wiedereinstieg nach Krankheit (Verlauf)']],'ges')}${sel('zweck','Was soll der Test liefern?',[['ein','Einstufung mit Normwerten'],['verl','Verlaufskontrolle (Retest)'],['zon','Trainingsbereiche festlegen']],'ein')}${sel('sport','Hauptsportart',[['none','keine bestimmte'],['lauf','Laufen'],['rad','Radfahren / Mountainbike'],['tri','Triathlon'],['schwimm','Schwimmen'],['rud','Rudern'],['lang','Ski-Langlauf'],['walk','Walking / Wandern'],['ball','Ballsport (z. B. Fussball, Unihockey)'],['racket','Rückschlagsport (z. B. Tennis, Badminton)'],['kraft','Kraft- und Fitnesstraining'],['gruppe','Gruppenfitness / Tanz'],['and','andere']],'none')}${sel('kx','Erfahrung im Krafttraining',[['no','keine'],['lt1','unter 1 Jahr'],['gt1','über 1 Jahr']],'no')}${sel('niv','Niveau',[['hob','Hobby'],['wk','Wettkampf'],['lei','Leistung']],'hob')}${sel('sai','Saisonphase',[['vor','Vorbereitung'],['sai','Saison'],['pau','Pause']],'vor')}</div>
 </div>
- <div class="wsec wsec4"><fieldset class="opts wmat"><legend>Vorhanden <small style="font-weight:400;text-transform:none;letter-spacing:0">(ankreuzen, was du hast – leer = alles)</small></legend>
- ${[['velo','Velo-Ergometer'],['band','Laufband'],['bahn','400-m-Bahn'],['gang','30-m-Gang'],['lak','Laktatmessgerät'],['hfm','HF-Messung (Brustgurt)']].map(([v,x])=>`<label class="opt"><input type="checkbox" id="w-${v}"><span>${x}</span></label>`).join('')}</fieldset></div>
+ <div class="wsec wsec4"><details class="wmatd" id="w-matd" open><summary><span class="wmatk">Vorhanden</span><span class="wmats" id="w-mats"></span><em class="wmate">ändern</em></summary><fieldset class="opts wmat"><legend>Ausdauer <small style="font-weight:400;text-transform:none;letter-spacing:0">(ankreuzen, was du hast – leer = alles)</small></legend>
+ ${[['velo','Velo-Ergometer'],['band','Laufband'],['bahn','400-m-Bahn'],['gang','30-m-Gang'],['lak','Laktatmessgerät'],['hfm','HF-Messung (Brustgurt)']].map(([v,x])=>`<label class="opt"><input type="checkbox" id="w-${v}"><span>${x}</span></label>`).join('')}</fieldset><fieldset class="opts wmat wmatk2"><legend>Kraft</legend>${[['khan','Hantel / Gerät'],['kdyn','Handdynamometer'],['kstu','Stuhl'],['kmat','Matte'],['kban','Bank zum Fixieren'],['kmas','Massband']].map(([v,x])=>`<label class="opt"><input type="checkbox" id="w-${v}"><span>${x}</span></label>`).join('')}</fieldset></details></div>
  <div class="btns"><button class="main" id="w-go">Auswerten</button><button id="w-rnd"><i class="ic ic-shuffle"></i>Zufällige Person</button></div></div>
  <div id="w-out"></div>
  <h3 class="tcsh">Oder direkt einen Test wählen</h3><div class="tcf" role="group" aria-label="Filter">${[['all','Alle'],['nodev','Ohne Velo/Labor'],['sub','Submaximal'],['max','Maximal'],['beg','Für Einsteiger']].map(([k,l],i)=>`<button data-tcf="${k}" class="${i?'':'on'}" aria-pressed="${i?'false':'true'}">${l}</button>`).join('')}</div>
@@ -5501,7 +5695,7 @@ function wahl(){const MT=['velo','band','bahn','gang','lak','hfm'],anyM=MT.some(
   +(best.length?`<div class="flag ok-b"><b>Empfehlung: ${best[0].nm}</b>${best[1]?` · Alternative: ${best[1].nm}`:''}</div>`:`<div class="flag stop"><b>Kein passender Test.</b> Material, Belastbarkeit oder Ziel prüfen – ev. ärztliche Abklärung oder Fragebogen statt Test.</div>`)
   +R.map(r=>`<div class="wcard ${r.out?'out':''}"><div class="wh"><b>${r.nm}</b><span>${lbl(r)}${r.out?'':` · ${r.sc}/100`}</span></div>${r.pro.map(x=>`<p class="pro">✓ ${tip(esc(x),new Set())}</p>`).join('')}${r.con.map(x=>`<p class="con">✗ ${esc(x)}</p>`).join('')}${r.out?'':`<div class="btns wbt"><button data-take="${r.id}">Daten übernehmen → ${r.btn||r.nm}</button><button class="main" data-live="${r.id}" data-from="wahl"><i class="ic ic-play"></i>Test mit Person durchführen</button></div>`}</div>`).join('')
   +(tips.length?`<div class="box" style="margin-top:12px"><h3>Hinweise zur Durchführung</h3><ul>${tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'')
-  +'<p class="src">Grundlagen: ACSM Guidelines (12. Aufl. 2025) – Preparticipation Screening und Kontraindikationen; ATS 2002 (6-Minuten-Gehtest); Tanaka et al. 2001 (HFmax). Entscheidungshilfe – ersetzt nicht die fachliche Beurteilung.</p>'}
+  +'<p class="src">Grundlagen: ACSM Guidelines (12. Aufl. 2025) – Preparticipation Screening und Kontraindikationen; ATS 2002 (6-Minuten-Gehtest); Tanaka et al. 2001 (HFmax). Entscheidungshilfe – ersetzt nicht die fachliche Beurteilung.</p>';try{wEmpf(best,{age,act,sys,dia,dis,ortho,bmi,fre})}catch(e){console.warn(e)}}
 /* 13.12.: Person erfassen mit Name → Kundenkartei; Live-Test übernimmt die Person automatisch */
 function wSave(){const n=($('w-p')||{}).value;if(!n||!n.trim())return;const g=x=>$('w-'+x).value;if(!g('age'))return;const had=kdAll().some(c=>c.n.toLowerCase()===n.trim().toLowerCase());kdSave({p:n.trim(),sex:g('sex'),age:g('age'),cm:g('cm'),kg:g('kg')},{rhf:g('hr'),med:g('med')!=='none'?g('med'):''});if(kdAll().some(c=>c.n.toLowerCase()===n.trim().toLowerCase())){const o=$('w-out');o.insertAdjacentHTML('afterbegin',`<p class="fb ok wkd">${lvE(n.trim())} ${had?'in der Kundenkartei aktualisiert.':'in der Kundenkartei gespeichert.'}</p>`)}}
 function wFill(){const n=($('w-p').value||'').trim().toLowerCase(),c=n&&kdAll().find(x=>x.n.toLowerCase()===n);if(!c)return;const set=(x,v)=>{const e=$('w-'+x);if(e&&v!=null&&v!==''){if(e.tagName==='SELECT'){if([...e.options].some(o=>o.value===v))e.value=v}else e.value=v}};set('sex',c.sex);set('age',kdAge(c));set('cm',c.cm);set('kg',c.kg);set('hr',c.rhf);set('med',c.med)}
@@ -6913,6 +7107,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 /* ---------- Was ist neu ---------- */
 const NEWS=[
+ {id:'n261217a2',d:'2026-12-17',r:['coach','admin'],go:'wahl',ic:'test',t:['Eine Empfehlung für Ausdauer und Kraft','One recommendation for endurance and strength'],x:['Person einmal erfassen, Ziel antippen – du bekommst passende Tests für Ausdauer und Kraft samt Reihenfolge.','Enter the person once, tap a goal – you get suitable endurance and strength tests including the order.']},
+ {id:'n261217a1',d:'2026-12-17',r:['stud','coach','doz','basis','admin'],go:'',ic:'stat',t:['Ruhigere Übersicht','A calmer overview'],x:['Weniger Kacheln, klare Karten und eine neue Leiste unten. Mehr Kacheln holst du mit «Übersicht anpassen».','Fewer tiles, clear cards and a new bar at the bottom. Add more tiles with «Customise overview».']},
  {id:'n261217b2',d:'2026-12-17',r:['coach','admin'],go:'',ic:'task',t:['Live erfassen: Schritt für Schritt','Live entry: step by step'],x:['Lebensstil-Check mit Ampel pro Bereich und Zwischenspeichern; Kraft-Tests mit Person, Messung und Ergebnis im Vollbild.','Lifestyle check with a traffic light per area and saved drafts; strength tests with person, measurement and result in full screen.']},
  {id:'n261216s7',d:'2026-12-16',r:['stud','admin'],go:'',ic:'lock',t:['Anmelden mit Klassencode: Name und 4 Ziffern','Class code sign-in: name and 4 digits'],x:['Namen wählen, 4 Ziffern eingeben – fertig. Auf deinem Gerät bleibst du angemeldet.','Pick your name, enter your 4 digits – done. You stay signed in on your device.']},
  {id:'n261216k7',d:'2026-12-16',r:['admin'],go:'',ic:'lock',t:['Cockpit: Klassen & Zugänge an einem Ort','Cockpit: classes & access in one place'],x:['Unter «Klassen & Zugänge»: Codes, QR, Einladung und PINs jeder Klasse an einem Ort.','Under «Classes & access»: codes, QR, invitation and PINs of every class in one place.']},
@@ -8682,7 +8878,7 @@ addEventListener('keydown',e=>{const o=$('oxguide');if(e.key==='Escape'&&o&&!o.h
 
 
 /* ================= Steuerung ================= */
-build();buildSim();buildAU();buildWahl();$('w-go').onclick=()=>{wahl();wSave()};$('w-rnd').onclick=()=>{$('w-p').value='';const r=(a,b)=>Math.round(a+Math.random()*(b-a));const sx=pick(['w','m']);$('w-sex').value=sx;$('w-age').value=r(18,82);$('w-cm').value=sx==='m'?r(166,190):r(155,178);$('w-kg').value=sx==='m'?r(62,110):r(50,95);['act','sport','ziel','zweck','ortho'].forEach(i=>{const e=$('w-'+i);e.value=pick([...e.options].map(o=>o.value))});$('w-dis').value=pick(['none','none','none','cv','met','lung']);$('w-sym').value=Math.random()<.1?'yes':'no';$('w-sys').value=r(110,175);$('w-dia').value=r(65,100);$('w-hr').value=r(52,92);$('w-med').value=pick(SITPOOL);wahl()};document.addEventListener('click',e=>{const b=e.target.closest('[data-take]');if(b)takeWahl(b.dataset.take)});$('au-start').onclick=auStart;$('ko-go').onclick=kontrolle;$('ko-all').onclick=kontrolleAll;$('ko-vgo').onclick=verteilen;
+build();buildSim();buildAU();buildWahl();wInit();$('w-go').onclick=()=>{wMatSave();wahl();wSave()};$('w-rnd').onclick=()=>{$('w-p').value='';const r=(a,b)=>Math.round(a+Math.random()*(b-a));const sx=pick(['w','m']);$('w-sex').value=sx;$('w-age').value=r(18,82);$('w-cm').value=sx==='m'?r(166,190):r(155,178);$('w-kg').value=sx==='m'?r(62,110):r(50,95);['act','sport','ziel','zweck','ortho'].forEach(i=>{const e=$('w-'+i);e.value=pick([...e.options].map(o=>o.value))});$('w-dis').value=pick(['none','none','none','cv','met','lung']);$('w-sym').value=Math.random()<.1?'yes':'no';$('w-sys').value=r(110,175);$('w-dia').value=r(65,100);$('w-hr').value=r(52,92);$('w-med').value=pick(SITPOOL);$('w-kx').value=pick(['no','lt1','gt1']);wFromSel();wahl()};document.addEventListener('click',e=>{const b=e.target.closest('[data-take]');if(b)takeWahl(b.dataset.take)});$('au-start').onclick=auStart;$('ko-go').onclick=kontrolle;$('ko-all').onclick=kontrolleAll;$('ko-vgo').onclick=verteilen;
 const run={u:()=>{ukk();medCheck('u')},k:()=>{cooper();medCheck('k')},a:()=>{astrand();medCheck('a')},p:()=>{pwc();medCheck('p')},c:()=>{conconi();medCheck('c')},g:()=>{geh();medCheck('g')},l:()=>{laktat();medCheck('l')}};
 const set=(k,o)=>Object.entries(o).forEach(([n,v])=>$(k+'-'+n).value=v);
 const EX={a:()=>set('a',{sex:'m',age:40,kg:75,w:125,h5:146,h6:148,ziel:'ges'}),
@@ -12977,21 +13173,21 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
   if(!L.length)return `<p class="ueempty">Noch keine Messung. Mit «Test starten» legst du los.</p>`;
   return `<div class="uel">${L.map(m=>`<button type="button" class="uer" data-st2go="prof:${esc(m.p||'')}"><span class="ueav">${ic('test')}</span><span class="uert"><b>${esc(m.p||'–')}</b><small>${esc(m.snap.title||'')} · ${esc(String(m.d).replace(/^\d\d(\d\d)-(\d\d)-(\d\d).*/,'$3.$2.$1'))}</small></span><span class="uerv">${esc(m.snap.big||'')}</span></button>`).join('')}</div>`}
  function kv(L){return `<div class="uel">${L.map(x=>`<button type="button" class="uer" ${go(x[3])}><span class="ueav ueavn">${esc(String(x[0]))}</span><span class="uert"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span><span class="uerv">›</span></button>`).join('')}</div>`}
- function secA(r,D){if(r==='stud')return card('Dein Lernstand',kv([[D.lkp!=null?D.lkp+'%':'–','Lernkarten sicher','nach Themen üben','fn:cardsHome'],[(D.asg||[]).length,'Aufträge offen',(D.asg||[]).length?'nächster zuerst':'alles erledigt','#auftrag'],[D.wk!=null?'+'+D.wk:'–','Punkte diese Woche','Rangliste der Klasse','fn:rkPop']]),`<button type="button" class="lyall" data-st2go="fn:cardsHome">Üben ›</button>`);
+ function secA(r,D){if(r==='stud'||r==='doz')return '';/*Chat 6 17.12.: gleiche Zahlen wie oben im Band*/if(r==='stud')return card('Dein Lernstand',kv([[D.lkp!=null?D.lkp+'%':'–','Lernkarten sicher','nach Themen üben','fn:cardsHome'],[(D.asg||[]).length,'Aufträge offen',(D.asg||[]).length?'nächster zuerst':'alles erledigt','#auftrag'],[D.wk!=null?'+'+D.wk:'–','Punkte diese Woche','Rangliste der Klasse','fn:rkPop']]),`<button type="button" class="lyall" data-st2go="fn:cardsHome">Üben ›</button>`);
   if(r==='doz'||r==='all')return card('Stand der Klasse',kv([[D.subs||0,'Neue Abgaben','seit gestern','#kontrolle'],[D.subs7!=null?D.subs7:'–','Abgaben','in 7 Tagen','#kontrolle'],[D.cls!=null?D.cls:'–','Klassen','Klasse live öffnen','fn:clsOpen']]),`<button type="button" class="lyall" data-st2go="#kontrolle">Kontrolle ›</button>`);
   return card('Letzte Messungen',msRows(),`<button type="button" class="lyall" data-lygo="lyms">Alle ›</button>`)}
  function secB(){const E=(window.ueCalNext?window.ueCalNext(3):[]);
   const body=E.length?`<div class="uel">${E.map(e=>`<button type="button" class="uer" data-st2go="fn:ueCal" data-uecd="${esc(e.d)}"><span class="ueav uedt"><b>${+e.d.slice(8,10)}</b><small>${esc(window.ueMon?window.ueMon(e.d):'')}</small></span><span class="uert"><b>${esc(e.t)}</b><small>${esc(window.ueWhen?window.ueWhen(e):e.d)}</small></span><span class="uerv">›</span></button>`).join('')}</div>`:`<p class="ueempty">Keine Termine in den nächsten Tagen.</p><button type="button" class="uead" data-st2go="fn:ueCal">+ Termin eintragen</button>`;
   return card('Nächste Termine',body,`<button type="button" class="lyall" data-st2go="fn:ueCal">Kalender ›</button>`)}
  function render(){const el=$('st2');if(!el||typeof ST2==='undefined'||typeof st2Items!=='function')return;const D=ST2.d||{},r=role(),P=pc(),lk=ueLook();
-  const L=st2Items(D).filter(x=>x.go!=='#wahl');
+  const L=st2Items(D).filter(x=>x.go!=='#wahl'&&x.go!=='stms');
   const strip=st2Strip(D).replace('class="st2pk"','class="st2pk lyin"');
   const title=st2Title(D);
   const cta=`<button type="button" class="uecta" data-st2go="#wahl"><i>${ic('test')}</i><span><b>Test starten</b><small>Test wählen und los</small></span><em aria-hidden="true">›</em></button>`;
   const band=`<div class="lyband ueband ue-${lk}${r==='admin'?' lyadm':''}"><div class="uebk"></div><span class="uetile">${LOGO()}</span><p class="st2d">${lk==='b'?st2Date():'Willkommen bei Oxivo'}</p><h2 class="st2h">${esc(title)}</h2>${strip}${cta}</div>`;
   const q=`<div class="ueq">${tiles(r).map(x=>`<button type="button" class="ueqt" ${go(x[2])}><i>${ic(x[0])}</i><b>${x[1]}</b></button>`).join('')}</div>`;
   const todo=card('Heute zu tun',`<div class="st2l">${L.slice(0,P?3:2).map((x,i)=>row(x.ic,x.t,x.s,x.b,x.go,i===0)).join('')}</div>`,L.length>(P?3:2)?`<button type="button" class="lyall" data-lyall="todo">Alle ›</button>`:'');
-  el.innerHTML=band+(P?'':q)+`<div class="lygrid uegrid"><div class="lycol">${todo}</div><div class="lycol">${secA(r,D)}</div><div class="lycol">${secB()}</div></div>`+(P?'<span class="uevk uevl"></span><span class="uevk uevr"></span>':'');
+  el.innerHTML=band+(P?'':q)+(()=>{const a=secA(r,D);return `<div class="lygrid uegrid${a?'':' ue2'}"><div class="lycol">${todo}</div>${a?`<div class="lycol">${a}</div>`:''}<div class="lycol">${secB()}</div></div>`})()+(P?'<span class="uevk uevl"></span><span class="uevk uevr"></span>':'');
   try{ueKs(el,D)}catch(x){}
   H.classList.add('lyon','ueon');H.classList.toggle('lyadmin',r==='admin');drawEkg();watchSize();meBtn()}
  
@@ -13447,13 +13643,15 @@ window.ltFlow=flow;})();/*<LTJS*/</script><script>/*UEJS>*/(function(){
  const CATS={coach:['Kunden','Planung','Tests','Wissen','Team'],admin:['Kunden','Planung','Tests','Wissen','Team'],stud:['Lernen','Aufträge','Rang','Planung'],doz:['Klasse','Kontrolle','Unterricht','Planung']};
  const ROLE_T={coach:['rt','kd','lm','ms','ts','nx','td','kl','wi','lv','ch','tm'],stud:['lk','wh','pp','la','lw','au','tu','pw','rl','nx','td','kl'],doz:['ab','cl','a7','ko','ag','ul','uk','nx','td','kl']};
  ROLE_T.admin=ROLE_T.coach;
- const DEF={coach:[['rt','s'],['ms','s'],['lm','w'],['nx','w'],['ch','s'],['kd','s'],['wi','w']],stud:[['au','s'],['lk','s'],['td','w'],['nx','w'],['pw','s'],['wh','s'],['lw','w']],doz:[['ab','s'],['cl','s'],['ko','w'],['nx','w'],['ag','s'],['a7','s'],['wi','w']]};
+ const DEF={coach:[['lm','w'],['nx','w'],['wi','w']],stud:[['td','w'],['nx','w'],['lw','w']],doz:[['ko','w'],['nx','w'],['wi','w']]};
+ const DEF0={coach:'rt,ms,lm,nx,ch,kd,wi',stud:'au,lk,td,nx,pw,wh,lw',doz:'ab,cl,ko,nx,ag,a7,wi'};/*Chat 6 17.12.: alte Standard-Liste unverändert → neue kurze*/
  DEF.admin=DEF.coach;
  const MAX=8;
  const own=()=>{try{return localStorage.getItem('oxivo-owner')||''}catch(e){return''}};
  const KEY=()=>'oxivo-saw-'+role()+'-'+own();
  const okT=id=>(ROLE_T[role()]||ROLE_T.coach).includes(id)||(role()==='doz'&&id==='wi');
  function load(){let L=null;try{L=JSON.parse(localStorage.getItem(KEY())||'null')}catch(e){}
+  if(Array.isArray(L)){const r0=role()==='admin'?'coach':role();if(L.map(x=>x&&x[0]).join(',')===DEF0[r0])L=null}
   if(!Array.isArray(L))L=(DEF[role()]||DEF.coach).map(x=>x.slice());
   L=L.filter(x=>Array.isArray(x)&&T[x[0]]&&okT(x[0])).map(x=>[x[0],T[x[0]][4].includes(x[1])?x[1]:T[x[0]][4][0]]).slice(0,MAX);
   const seen=new Set();return L.filter(x=>!seen.has(x[0])&&seen.add(x[0]))}
