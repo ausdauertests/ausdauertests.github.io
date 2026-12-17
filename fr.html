@@ -951,6 +951,20 @@ html #oxgate .gabo .ga\62 e{font-size:11.5px!important}
 /* Master-Test 17.12. (Andrin: beim ersten App-Start kurz ein Bild, dann weiss): kein altes Login-Video, Login ohne 2,5-s-Pause fliessend einblenden */
 #oxgate .gbg video,#oxgate .gcap{display:none!important}#oxgate#oxgate .gbg{background:#fff!important}
 html.gv2 #oxgate .gbox>:not(.glk):not(.gtag){animation:gfd .45s .1s both}
+/* Master-Test 17.12. (Andrin, Video Lernkarten-Test + Screenshot Auftrag am Handy): Lösungen brechen um statt seitlich hinaus, gewählter Auftrag als ruhige Karte */
+#au-work .way .row,#kod .way .row{flex-wrap:wrap!important;gap:4px 12px}
+#au-work .way .row>span,#kod .way .row>span{min-width:0}
+#au-work .way .row>b,#kod .way .row>b{white-space:normal!important;min-width:0;overflow-wrap:break-word;text-align:left!important;margin-left:0!important;font-size:15px!important;line-height:1.4;font-weight:600}
+@media (max-width:760px){#au-work .way .row>span,#au-work .way .row>b,#kod .way .row>span,#kod .way .row>b{flex:1 1 100%}}
+#au-asg.auasg{display:block;border:1px solid var(--line);border-left:4px solid var(--mB,#e8962b);border-radius:14px;background:var(--card);padding:14px 16px 14px;margin:10px 0 12px}
+#au-asg.auasg>.ic-bell{display:none}
+#au-asg.auasg>span{display:block;font-size:14px;line-height:1.45;color:var(--sub)}
+#au-asg.auasg>span>b:first-child{display:block;font-size:17px;line-height:1.3;color:var(--ink);margin:0 0 3px}
+#au-asg.auasg .audo{color:var(--ink);font-size:15px;line-height:1.4;font-weight:600;margin-top:10px}
+#au-asg.auasg .auhowt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin-top:12px}
+#au-asg.auasg .auhow{font-size:14px;color:var(--ink)}
+#au-asg.auasg .aucal{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0;min-height:40px}
+@media (max-width:760px){.austu #au-start{width:100%;min-height:48px;font-size:16px}.austu #au-als{margin-top:4px}}
 /* Master-Test 13.12.: obige Korrekturen vom 11./12.12. waren durch eine spätere Zusammenführung verloren gegangen – wiederhergestellt */
 /* Ablauf-Karten («Über den Test und Ablauf») am PC: so viele Spalten wie Platz, Wörter laufen nicht mehr über den Kartenrand */
 @media(min-width:1100px){html .abls{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
@@ -8412,7 +8426,7 @@ function asgMark(){setTimeout(()=>{try{pushNudge()}catch(x){}},0);const stud=(do
  document.querySelectorAll('a[href="#auftrag"]:not(.stc)').forEach(t=>{let d=t.querySelector('.asgdot');if(open.length){if(!d){d=document.createElement('i');d.className='asgdot';d.setAttribute('aria-label','Devoir ouvert');t.appendChild(d)}d.textContent=open.length>1?open.length:''}else if(d)d.remove()})}
 function asgChooser(){const box=$('au-asg');if(!box)return;let ch=$('au-asgl');if(ASGS.length<2||(AU&&AU.n&&!AU.done)||(AX&&AX.aid&&!AX.done&&ASGS.some(x=>x.id===AX.aid))){if(ch)ch.remove();return}
  if(!ch){ch=document.createElement('div');ch.id='au-asgl';ch.className='asgl';box.parentNode.insertBefore(ch,box)}
- ch.innerHTML=`<h4 class="asglh">Tes devoirs <span>${ASGS.filter(x=>!asgDone(x)).length} ouvert</span></h4>${ASGS.map(x=>{const d=asgDone(x),cur=ASG&&ASG.id===x.id;return `<button type="button" class="asgi${cur?' on':''}${d?' dn':''}" data-asgsel="${esc(x.id)}"><i class="asgst ${d?'dn':asgLate(x)||asgSoon(x)?'due':x.started?'go':'nw'}">${d?'Rendu':asgLate(x)?'En retard':asgSoon(x)?'Bientôt dû':x.started?'Commencé':'Ouvert'}</i><b>${esc(asgName(x))}</b><small>${x.due_at?'À rendre jusqu’au '+dueTxt(x.due_at)+' · '+asgLeft(x.due_at):'sans date de rendu'}${x.minutes?' · '+x.minutes+' min':''}${d&&x.sub?' · '+x.sub.ok+'/'+x.sub.n+' Points':''}</small></button>`}).join('')}`}
+ ch.innerHTML=`<h4 class="asglh">Tes devoirs <span>${ASGS.filter(x=>!asgDone(x)).length} ouvert</span></h4>${ASGS.map(x=>{const d=asgDone(x),cur=ASG&&ASG.id===x.id;return `<button type="button" class="asgi${cur?' on':''}${d?' dn':''}" data-asgsel="${esc(x.id)}"><i class="asgst ${d?'dn':asgLate(x)||asgSoon(x)?'due':x.started?'go':'nw'}">${d?'Rendu':asgLate(x)?'En retard':asgSoon(x)?'Bientôt dû':x.started?'Commencé':'Ouvert'}</i><b>${esc(asgName(x))}</b><small>${x.due_at?'À rendre jusqu’au '+dueTxt(x.due_at)+(d?'':' · '+asgLeft(x.due_at)):'sans date de rendu'}${x.minutes&&!d?' · '+x.minutes+' min':''}${d&&x.sub?' · '+x.sub.ok+'/'+x.sub.n+' Points':''}</small></button>`}).join('')}`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-asgsel]');if(!b)return;try{localStorage.setItem('oxivo-asgsel',b.dataset.asgsel)}catch(x){}asgPick();if(AU&&AU.done&&ASG&&!asgDone(ASG))auRelease();try{auAsg()}catch(x){}asgChooser();const n=$('au-name');if(n)n.scrollIntoView({behavior:'smooth',block:'center'})});
 function asgPoll(){const A=window.oxAcc&&window.oxAcc();if(!A||!window.oxDB||document.hidden||(document.documentElement.dataset.role||'')!=='stud'){asgMark();return}asgFetch().then(()=>{asgMark();asgChooser();asgRemind()}).catch(()=>{})}
 setTimeout(asgPoll,2500);setInterval(asgPoll,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)asgPoll()});
