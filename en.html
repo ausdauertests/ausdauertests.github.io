@@ -7188,7 +7188,8 @@ function nwRole(){const A=window.oxAcc&&window.oxAcc();if(!A)return null;if(A.s=
 const NWDAYS=14;
 function nwFree(){return document.documentElement.classList.contains('oxfree')}
 window.nwCount=function(){try{return nwFor(false).length}catch(e){return 0}};function nwBuy(){const h=document.documentElement.classList;return !((h.contains('oxnat')&&!h.contains('oxiap'))||h.contains('oxtwa'))}
-function nwFor(all){const r=nwRole();if(!r)return[];const nat=document.documentElement.classList.contains('oxnat'),ok=n=>!n.from||Date.now()>=Date.parse(n.from),rec=n=>r==='admin'||Date.now()-Date.parse(n.d)<=NWDAYS*864e5,pv=r==='basis'&&nwBuy()?NEWS.filter(n=>n.pv&&ok(n)&&rec(n)).slice(0,2).map(n=>n.id):[];return NEWS.filter(n=>r==='admin'?true:(n.r.includes(r)||pv.includes(n.id))).filter(n=>!(n.p&&nwFree()&&nat)).filter(n=>!(n.f&&!nwFree())).filter(n=>!(n.k&&!nwBuy())).filter(ok).filter(rec).filter(n=>all||!nwSeen().includes(n.id))}
+function nwFor(all){const r=nwRole();if(!r)return[];const nat=document.documentElement.classList.contains('oxnat'),ok=n=>!n.from||Date.now()>=Date.parse(n.from),rec=n=>r==='admin'||Date.now()-Date.parse(n.d)<=NWDAYS*864e5,pv=r==='basis'&&nwBuy()?NEWS.filter(n=>n.pv&&ok(n)&&rec(n)).slice(0,2).map(n=>n.id):[];return NEWS.filter(n=>r==='admin'?true:(n.r.includes(r)||pv.includes(n.id))).filter(n=>!(n.p&&nwFree()&&nat)).filter(n=>!(n.f&&!nwFree())).filter(n=>!(n.k&&!nwBuy())).filter(ok).filter(rec).filter(n=>all||!nwSeen().includes(n.id)).filter(n=>all||!(Date.parse(n.d)<=nwInit()))}
+function nwInit(){let v=null;try{v=localStorage.getItem('oxivo-news-init')}catch(e){}return v==='1'?0:(+v||Date.now())}
 function nwSeen(){try{return JSON.parse(localStorage.getItem('oxivo-news')||'[]')}catch(e){return[]}}
 function nwHead(){const r=nwRole(),en=nwEN();return r==='stud'?(en?'New for learners':'Neu für Lernende'):r==='coach'?(en?'New for trainers':'Neu für Trainer/innen'):r==='basis'?(en?'New for you':'New for you'):r==='admin'?(en?'New in Oxivo':'Neu in Oxivo'):(en?'New for teachers':'Neu für Dozierende')}
 function nwShow(all){const L=nwFor(all);if(L.length){try{opsTrack('nw-auf')}catch(x){}}if(!L.length){if(all){const o=lkOv('nwov');o.innerHTML=`<div class="lvbox nwbox"><div class="lvtop"><div><b>${nwEN()?'What’s new':'What’s new'}</b></div><button class="lvx" data-nwx aria-label="${nwEN()?'Close':'Close'}"><i class="ic ic-close"></i></button></div><p class="btnote">${nwEN()?'Nothing new right now.':'Im Moment nichts Neues.'}</p></div>`}return}
@@ -7206,7 +7207,7 @@ function nwWho(n,en,ad){const nat=document.documentElement.classList.contains('o
  if(n.p&&!nat&&(r==='coach'||r==='admin'))o+=`<em>${nwFree()?(en?'Pro only':'Pro only'):'Pro'}</em>`;return o}
 function nwClose(){const o=$('nwov');if(o){o.hidden=true;o.innerHTML=''}if(![...document.querySelectorAll('.lvov')].some(x=>!x.hidden))document.documentElement.classList.remove('lvon')}
 function nwAuto(){if(!nwRole())return;if((document.getElementById('oxtour')||document.getElementById('oxrev')||document.getElementById('oxveil')||document.getElementById('oxintro')||document.getElementById('oxgate')||document.documentElement.classList.contains('sw-ed')||[...document.querySelectorAll('.lvov,#spov,#rkpop,#stin,#oxguide')].some(x=>!x.hidden&&x.offsetParent!==null)))return setTimeout(nwAuto,4000);if(nwRole()==='stud'&&(typeof spGet==='function')&&!spGet())return;
- let f=0;try{f=localStorage.getItem('oxivo-news-init')?0:1;localStorage.setItem('oxivo-news-init','1')}catch(e){}if(f){try{localStorage.setItem('oxivo-news',JSON.stringify(Array.from(new Set(nwSeen().concat(nwFor(true).map(n=>n.id)))).slice(-200)))}catch(e){}return}nwShow(false)}
+ let f=0;try{f=localStorage.getItem('oxivo-news-init')?0:1;if(f)localStorage.setItem('oxivo-news-init',String(Date.now()))}catch(e){}if(f){try{localStorage.setItem('oxivo-news',JSON.stringify(Array.from(new Set(nwSeen().concat(nwFor(true).map(n=>n.id)))).slice(-200)))}catch(e){}return}nwShow(false)}
 setTimeout(nwAuto,3500);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nwx],[data-nwgo],[data-news]');if(!b)return;const d=b.dataset;
  if(d.news!=null){const x=document.querySelector('[data-mclose]');if(x)x.click();nwShow(true);return}
@@ -11311,15 +11312,15 @@ const sv=p=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke=
 const AUS=['wahl','astrand','pwc','conconi','cooper','gehtest','ukk','laktat'];
 function role(){const A=window.oxAcc&&window.oxAcc();if(!A)return'';if(A.s==='admin')return'admin';return H.dataset.role||''}
 function tabs(r){const T={home:['Overview'],tests:['Tests',1],lern:['Learning'],auf:['Assignments'],unt:['Teaching'],kun:['Clients'],team:['Team'],chat:['Chat'],ern:['Lifestyle'],adm:['Administration']};
- const L=r==='stud'?['home','tests','lern','auf','chat']:r==='doz'?['home','unt','tests','chat']:r==='all'?['home','unt','tests','lern','chat']:r==='coach'?['home','kun','tests','team','chat']:r==='admin'?['home','tests','lern','unt','kun','ern','adm']:['home','tests','lern'];
+ const L=r==='stud'?['home','tests','lern','auf','chat']:r==='doz'?['home','unt','tests','chat']:r==='all'?['home','unt','tests','lern','chat']:r==='coach'?(H.classList.contains('oxfree')?['home','kun','tests']:['home','kun','tests','team','chat']):r==='admin'?['home','tests','lern','unt','kun','ern','adm']:['home','tests','lern'];
  return L.map(k=>({k,t:T[k][0],dd:T[k][1]}))}
 function cur(){if(H.classList.contains('oxpg')){const f=($('mdrawer')||{dataset:{}}).dataset.mf;return f==='tests'?'tests':f||''}const t=H.dataset.tab||'start';return t==='start'?'home':AUS.includes(t)?'tests':t==='auftrag'?'auf':''}
 const PGF=['kun','lern','unt','tests'];function pg(){const dr=$('mdrawer'),on=H.classList.contains('oxtop')&&H.classList.contains('mddock')&&!H.classList.contains('mdcol')&&!!dr&&PGF.includes(dr.dataset.mf||'');if(on!==H.classList.contains('oxpg')){H.classList.toggle('oxpg',on);if(on){const p=dr.querySelector('.mdp');if(p)p.scrollTop=0}}mark()}
 function who(){const A=window.oxAcc&&window.oxAcc()||{},r=role();let n='',s='',img='';
  if(r==='stud'){try{n=rkName()||(typeof spName==='function'&&spName())||''}catch(e){}let t=-1;try{t=window.__rkTier==null?-1:+window.__rkTier}catch(e){}
   if(t>=0&&window.OXR){s=window.OXR.T[t].n;try{if(!rkHide())img=`media/rank/r${t}.webp`}catch(e){}}else s='Students'}
- else{n=A.l||'';s=r==='admin'?'Admin':r==='coach'?'Coach':r==='doz'||r==='all'?'Lecturers':''}
- if(!n)n=A.l||'oxivo';const ini=n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();return{n,s,img,ini}}
+ else{n=A.l||'';s=r==='admin'?'Admin':r==='coach'?'Coach':r==='doz'||r==='all'?'Lecturers':'';if(r==='coach'&&(H.classList.contains('oxfree')||/^B-/.test(String(A.c||'')))){try{const P=window.oxProf&&window.oxProf();if(P&&P.n){n=String(P.n).trim();s='Basic version'}}catch(e){}}}
+ if(!n)n=A.l||'oxivo';const ini=n.split(/[^A-Za-z0-9\u00C0-\u024F]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();return{n,s,img,ini}}
 let bar=null,dd=null,R0='';
 function build(){const r=role();R0=r;if(!bar){bar=document.createElement('div');bar.id='oxtop';bar.setAttribute('role','navigation');bar.setAttribute('aria-label','Main sections');document.body.prepend(bar)}
  const lg=document.querySelector('header .brand svg'),W=who();
