@@ -5140,6 +5140,142 @@ html body #mdrawer#mdrawer .md-tests .mdtl a:is([href="#wahl"],[href="#kwahl"]) 
 html[data-theme=dark] body #mdrawer#mdrawer .md-tests .mdtl a:is([href="#wahl"],[href="#kwahl"]),html[data-theme=dark] #oxtdd.mdtkdd .oxtdg a:is([href="#wahl"],[href="#kwahl"]){box-shadow:none}
 html body #mdrawer#mdrawer .md-tests .mdtl a:is([href="#wahl"],[href="#kwahl"])::before{display:block!important}
 /*<MDTK*/
+/*KOKT>*/
+#v-kontrolle .kodb:not(.inau){background:var(--ktbg)!important;border:1px solid var(--ktbd)!important;border-radius:22px!important;box-shadow:var(--ktsh)!important;color:var(--ktink);padding:16px 14px 18px!important}
+#v-kontrolle .kodb:not(.inau)>h3{font-size:13px!important;letter-spacing:.08em;text-transform:uppercase;color:var(--ktsub);margin:0 0 8px!important}
+#v-kontrolle .kodb:not(.inau)>.kodbt{display:none}
+#v-kontrolle .kodb:not(.inau) #ko-cls{display:flex!important;flex-wrap:nowrap!important;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;align-items:flex-start!important;padding:2px 2px 8px;margin:0 -2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#v-kontrolle .kodb:not(.inau) #ko-cls::-webkit-scrollbar{display:none}
+#v-kontrolle .kodb:not(.inau) #ko-cls button{flex:0 0 172px!important;width:172px!important;min-width:172px!important;max-width:172px!important;justify-content:flex-start;scroll-snap-align:start;margin:0!important;padding:10px 12px!important;border-radius:16px!important;border:1px solid var(--ktrbd)!important;background:var(--ktrow)!important;box-shadow:none!important;text-align:left;line-height:1.3;font-size:12.5px;color:var(--ktsub);white-space:normal}
+#v-kontrolle .kodb:not(.inau) #ko-cls button :is(small,span){font-size:12px;line-height:1.3;overflow-wrap:break-word;white-space:normal!important;max-width:100%}
+#v-kontrolle .kodb:not(.inau) #ko-cls button b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;color:var(--ktink);overflow-wrap:break-word;margin-bottom:2px}
+#v-kontrolle .kodb:not(.inau) #ko-cls button.on{border:2px solid var(--ktink)!important;background:var(--kosel)!important;box-shadow:var(--ktring)!important}
+#v-kontrolle .kodb:not(.inau) .kodbrow{display:flex;gap:8px;align-items:center;margin:2px 0 0}
+#v-kontrolle .kodb:not(.inau) .kodbrow select{display:none}
+#v-kontrolle .kodb:not(.inau) .kodbrow button{min-height:38px;padding:6px 14px;border-radius:999px;font-size:13.5px;background:var(--kosel);border:1px solid var(--ktbd);box-shadow:var(--ktring)}
+#v-kontrolle .kodb:not(.inau) #ko-dbst{font-size:13px;line-height:1.4;color:var(--ktsub)}
+#kokt[hidden],#kotab[hidden]{display:none}
+#kokt{margin:12px 0 0}
+#kokt .kokpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+@media(min-width:760px){#kokt .kokpi{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#kokt .kokc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:74px;margin:0;padding:10px 12px;border-radius:16px;border:1px solid var(--ktrbd);background:var(--ktrow);box-shadow:none;color:var(--ktink);text-align:left;font:inherit;cursor:pointer}
+#kokt .kokc b{font-size:21px;line-height:1.15;font-weight:800;overflow-wrap:break-word;max-width:100%}
+#kokt .kokc span{font-size:12.5px;color:var(--ktsub);line-height:1.3}
+#kokt .kokc small{font-size:11.5px;color:var(--ktsub);line-height:1.3}
+#kokt .kokc.on{border:2px solid var(--ktink);background:var(--kosel);box-shadow:var(--ktring)}
+#kokt .kokc:disabled{opacity:.55;cursor:default}
+#kotab{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:5;margin:0 0 12px}
+#kotab .kotabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;border-radius:999px;background:var(--ktbg);border:1px solid var(--ktbd);box-shadow:var(--ktsh)}
+#kotab .kotabs::-webkit-scrollbar{display:none}
+#kotab .kotabs button{flex:1 1 auto;min-width:0;min-height:40px;margin:0;padding:6px 8px;border-radius:999px;border:0;background:transparent;box-shadow:none;color:var(--ktsub);font-size:12.5px;font-weight:700;white-space:nowrap}
+#kotab .kotabs button.on{background:var(--ktink);color:#fff}
+html:not([data-theme=dark]) #kotab .kotabs button.on{color:#fff}
+html[data-theme=dark] #kotab .kotabs button.on{color:#16171a}
+
+#v-kontrolle .kodb[data-kot]:not(.inau):not([data-kot=run]) :is(#ko-run,#ko-bt){display:none!important}
+#v-kontrolle .kodb[data-kot]:not(.inau):not([data-kot=abg]) #ko-ol{display:none!important}
+#v-kontrolle .kodb[data-kot]:not(.inau):not([data-kot=weak]) :is(#ko-weak,#ko-err){display:none!important}
+#v-kontrolle .kodb[data-kot]:not(.inau):not([data-kot=rank]) #ko-rank{display:none!important}
+#v-kontrolle .kodb[data-kot]:not(.inau) :is(#ko-ol,#ko-weak,#ko-rank)>:is(.kolh,h4.lvoh):first-child{margin-top:4px}
+
+#v-kontrolle .kodb:not(.inau) :is(.kol,.kork,.kowk){border-radius:18px!important;border:1px solid var(--ktrbd)!important;background:var(--ktrow)!important;box-shadow:none!important;overflow:hidden}
+#v-kontrolle .kodb:not(.inau) .kork:not(.kokall)>li:nth-child(n+11),#v-kontrolle .kodb:not(.inau) #ko-rkx:not(.kokall)>.lr:nth-child(n+11 of .lr){display:none}
+#v-kontrolle .kodb:not(.inau) .kokmore{display:block;width:100%;min-height:44px;margin:10px 0 0;border-radius:14px;background:var(--kosel);border:1px solid var(--ktbd);box-shadow:var(--ktring);font-weight:700}
+
+#v-kontrolle,#v-kontrolle *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#v-kontrolle .kodb:not(.inau) .seg.korm{height:auto!important;align-items:stretch}
+#v-kontrolle .kodb:not(.inau) .seg.korm button{height:auto!important;min-height:44px;white-space:normal;line-height:1.2;padding-top:6px;padding-bottom:6px}
+.kodb.inau :is(#kokt,#kotab){display:none!important}
+
+.au2lh .au2new.koknew{order:3;flex:1 1 100%;display:flex;align-items:center;gap:12px;min-height:60px;margin:2px 0 0;padding:10px 12px;border:1px solid var(--ktrbd)!important;border-radius:16px;background:var(--ktrow,#fff)!important;box-shadow:none!important;color:var(--ktink)!important;text-shadow:none!important;text-align:left;white-space:normal;font-weight:700}
+html:not([data-theme=dark]) .au2lh .au2new.koknew{background:#fff!important}
+.au2new.koknew .kokni{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--kosel,#f6f7f8);box-shadow:var(--ktring);color:var(--ktink)}
+.au2new.koknew .kokni svg{width:20px;height:20px}
+.au2new.koknew .koknt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.25}
+.au2new.koknew .koknt b{font-size:15.5px}
+.au2new.koknew .koknt small{font-size:12.5px;font-weight:500;color:var(--ktsub)}
+.au2new.koknew .koknc{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--ktrbd);color:var(--ktsub)}
+.au2new.koknew .koknc svg{width:14px;height:14px}
+.au2new.koknew:active{transform:scale(.985)}
+.au2new.koknew.on{outline:2px solid var(--ktink);outline-offset:2px}
+.au2lh:has(.koknew) .au2tabs{order:1}
+:root{--kosel:var(--ktmet)}
+html[data-theme=dark]{--kosel:rgb(255 255 255/.10)}
+
+.kodb #ko-run{--au2g:var(--ktink);--au2s:var(--kosel);--au2run:#2f6fde;--au2ln:var(--ktrbd);--au2card:#fff;--kokin:#fff}
+html[data-theme=dark] .kodb #ko-run{--au2card:#16171a;--au2run:#7aa7f5;--kokin:#16171a}
+.kodb #ko-run .au2it{background:var(--au2card)!important;box-shadow:none!important}
+.kodb #ko-run .au2it.on{border:1.5px solid var(--ktink)}
+.kodb #ko-run .au2co{border-radius:12px;background:var(--kosel);color:var(--ktink);box-shadow:var(--ktring)}
+.kodb #ko-run .au2it.on .au2co{background:var(--ktink);color:var(--kokin);box-shadow:none}
+.kodb #ko-run .au2nm{color:var(--ktink);background:var(--kosel);border:1px solid var(--ktrbd);border-radius:999px;padding:3px 9px;font-size:13px}
+.kodb #ko-run .korun.au2c{background:var(--au2card);box-shadow:none;border-radius:20px}
+.kodb #ko-run .au2hd:after{display:none}
+.kodb #ko-run .au2k{color:var(--ktsub);letter-spacing:.06em}
+.kodb #ko-run .au2hd h3{color:var(--ktink)}
+.kodb #ko-run .au2dial .b0,.kodb #ko-run .au2dial .b2{stop-color:#f2f3f5}
+.kodb #ko-run .au2dial .b1,.kodb #ko-run .au2dial .b3{stop-color:#d3d6db}
+.kodb #ko-run .au2dial .f0{stop-color:#fff}
+.kodb #ko-run .au2dial .f1{stop-color:#f4f5f7}
+html[data-theme=dark] .kodb #ko-run .au2dial :is(.b0,.b2){stop-color:#3a3d43}
+html[data-theme=dark] .kodb #ko-run .au2dial :is(.b1,.b3){stop-color:#24262b}
+html[data-theme=dark] .kodb #ko-run .au2dial .f0{stop-color:#202227}
+html[data-theme=dark] .kodb #ko-run .au2dial .f1{stop-color:#16171a}
+.kodb #ko-run .au2dial .bz{filter:none}
+.kodb #ko-run .au2dial :is(.fc,.t1,.t5){stroke:var(--ktsub);stroke-opacity:.35}
+.kodb #ko-run .au2dial .tr{stroke:var(--ktrbd)}
+.kodb #ko-run .au2dial .n{fill:var(--ktink)}
+.kodb #ko-run .au2dial :is(.d,.l){fill:var(--ktsub)}
+.kodb #ko-run .au2kpi b{background:none!important;-webkit-text-fill-color:currentColor;color:var(--ktink);font-size:19px}
+.kodb #ko-run .apbar.au2act{gap:8px;padding:12px}
+.kodb #ko-run .au2a{gap:6px;padding:10px 4px 8px;border:1px solid var(--ktrbd);border-radius:14px;background:var(--au2card);color:var(--ktink);font-weight:600}
+.kodb #ko-run .au2a i{width:36px;height:36px;border-radius:11px;background:var(--kosel);color:var(--ktink);box-shadow:var(--ktring)}
+.kodb #ko-run .au2a.pri{border-color:var(--ktink)}
+.kodb #ko-run .au2a.pri i{background:var(--ktink);color:var(--kokin);box-shadow:none}
+.kodb #ko-run .au2a.end{color:#b3263e}
+html[data-theme=dark] .kodb #ko-run .au2a.end{color:#f08a9b}
+.kodb #ko-run .au2a.end i{background:rgb(179 38 62/.10);color:currentColor;box-shadow:0 0 0 1px rgb(179 38 62/.25)}
+.kodb #ko-run .au2a:active{transform:scale(.97)}
+.kodb #ko-run .au2av.run{--c:var(--au2run)}
+.kodb #ko-run .au2fl button.on{background:var(--ktink);color:var(--kokin);border-color:var(--ktink)}
+@media(max-width:360px){.kodb #ko-run .au2a i{width:32px;height:32px}}
+
+#v-kontrolle .kodb[data-kot]:not(.inau) #ko-run .au2tabs{display:none}
+.kodb #ko-run .au2tabs button.on{border-color:var(--ktink)!important;box-shadow:inset 0 -2px 0 var(--ktink)!important}
+.kodb #ko-run .au2tabs em{background:var(--kosel)!important;color:var(--ktink)!important}
+
+#v-kontrolle .kodb[data-kot]:not(.inau) #ko-dbst{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#v-kontrolle .kodb:not(.inau) .korkh label{background:var(--au2card,#fff)!important;border:1px solid var(--ktrbd)!important;border-radius:14px!important;box-shadow:none!important}
+#v-kontrolle .btns:has(#tv-open),#v-kontrolle details.fold{margin:10px 0!important}
+#v-kontrolle #tv-open.koktile,#v-kontrolle details.fold summary.koktile{display:flex!important;align-items:center;gap:12px;width:100%;min-height:62px;margin:0;padding:10px 12px!important;border:1px solid var(--ktbd)!important;border-radius:16px!important;background:var(--ktbg)!important;box-shadow:var(--ktsh)!important;color:var(--ktink)!important;text-align:left;font:inherit;flex-wrap:nowrap}
+#v-kontrolle details.fold{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#v-kontrolle details.fold[open]{padding:0 0 12px!important}
+#v-kontrolle details.fold[open] > :not(summary){margin-left:4px;margin-right:4px}
+#v-kontrolle details.fold summary.koktile::before{display:none!important;content:none!important}
+.koktile .kokni{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--kosel);box-shadow:var(--ktring);color:var(--ktink)}
+.koktile .kokni svg{width:20px;height:20px}
+.koktile .koknt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.25}
+.koktile .koknt b{font-size:15.5px;font-weight:700}
+.koktile .koknt small,.koktile .koknt .sum{font-size:12.5px;font-weight:500;color:var(--ktsub)!important;margin:0!important}
+.koktile .koknc{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--ktrbd);color:var(--ktsub);transition:transform .2s}
+.koktile .koknc svg{width:14px;height:14px}
+details[open] summary.koktile .koknc{transform:rotate(90deg)}
+#v-kontrolle .btns:has(#tv-open){display:block}
+
+.kodb #ko-run .au2c.kokbar .au2dial{display:none!important}
+.kodb #ko-run .kokpb{flex:1 1 100%;order:5;margin:2px 0 0}
+.kodb #ko-run .kokpb .kokpn{display:flex;align-items:baseline;gap:6px;margin:0 0 8px;color:var(--ktink)}
+.kodb #ko-run .kokpn b{font-size:28px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.kodb #ko-run .kokpn span{font-size:15px;font-weight:700;color:var(--ktsub)}
+.kodb #ko-run .kokpn small{margin-left:auto;font-size:13px;font-weight:700;color:var(--ktink);font-variant-numeric:tabular-nums}
+.kodb #ko-run .kokbr{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--kosel);box-shadow:inset 0 0 0 1px var(--ktrbd)}
+.kodb #ko-run .kokbr i{display:block;height:100%;transition:width .4s}
+.kodb #ko-run .kokbr i.ok{background:#1f9d6b}
+.kodb #ko-run .kokbr i.run{background:var(--au2run)}
+.kodb #ko-run .kokbl{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:12.5px;color:var(--ktsub)}
+.kodb #ko-run .kokbl span{display:inline-flex;align-items:center;gap:6px}
+.kodb #ko-run .kokbl span:before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
+/*<KOKT*/
 /*LVKT>*/
 
 :root{--ktinv:#fff;--ktok:#1f8a47;--ktwarm:#c47a00}html[data-theme=dark]{--ktinv:#16171a;--ktok:#3ccf73;--ktwarm:#e8962b}
@@ -16076,6 +16212,59 @@ window.oxVbClose=close;
  try{Object.defineProperty(window,'oxLsVitals',{configurable:true,get(){return vit},set(f){if(f!==vit)VO=f}})}catch(e){}
  new MutationObserver(()=>{if(!VS)return;document.querySelectorAll('[data-kovvit]:not([data-kpv])').forEach(p=>{p.dataset.kpv='1';const t1='Blood pressure and resting heart rate taken from the client profile of';const t2='– measure again today if needed.';p.textContent=t1+' '+dch(VS)+' '+t2})}).observe(document.documentElement,{childList:true,subtree:true});
 })();/*<KPVJS*/</script>
+<script>/*KOKTJS>*/
+(function(){
+ const K='oxivo-kot',T=[['run','Running'],['abg','Submissions'],['weak','Weak spots'],['rank','Leaderboard']];
+ const $=s=>document.querySelector(s);
+ const box=()=>{const b=$('#v-kontrolle .kodb');return b&&!b.classList.contains('inau')?b:null};
+ const has=id=>{const e=document.getElementById(id);return !!(e&&e.children.length&&e.textContent.trim())};
+ const num=s=>{const m=String(s||'').match(/(\d[\d'’]*)/);return m?+m[1].replace(/['’]/g,''):0};
+ function avail(){const r=document.getElementById('ko-run');return {run:has('ko-run')||has('ko-bt'),abg:has('ko-ol'),weak:has('ko-weak')||has('ko-err'),rank:has('ko-rank')}}
+ function kpi(){const on=$('#ko-cls .on'),sm=on?on.querySelectorAll('small'):[],ns=t=>(String(t||'').match(/\d[\d'’]*/g)||[]).map(x=>+x.replace(/['’]/g,''));
+  const a=ns(sm[0]&&sm[0].textContent),all=!on||on.dataset.kocl==='';const per=all?0:(a[0]||0),abg=all?(a[0]||0):(a[1]||0);
+  const w7m=sm[1]&&sm[1].textContent.match(/:\s*(\d+)\s*$/),w7=w7m?+w7m[1]:0;
+  const lauf=ns(($('#ko-run .au2tabs em')||{}).textContent)[0]||0;
+  const pc=[...document.querySelectorAll('#ko-rank .kork>li')].map(li=>{const m=li.textContent.match(/(\d+)\s*%\s*$/);return m?+m[1]:null}).filter(x=>x!==null);
+  const avg=pc.length?Math.round(pc.reduce((x,y)=>x+y,0)/pc.length):null;
+  const wk=$('#ko-weak .kowk b, #ko-weak .kowk strong');
+  return [['run',lauf,'Running',''],['abg',abg,'Submissions',w7?w7+' '+'in the last 7 days':''],['rank',avg===null?'–':avg+'%','Ø correct',per?per+' people':''],['weak',wk?wk.textContent.trim():'–','Weakest topic','']]}
+ function cur(av){let c='';try{c=sessionStorage.getItem(K)||''}catch(e){}if(!av[c])c=av.run?'run':['abg','rank','weak'].find(k=>av[k])||'run';return c}
+ function set(k){const b=box();if(!b)return;b.dataset.kot=k;try{sessionStorage.setItem(K,k)}catch(e){}paint()}
+ const SV=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+ function bar(){document.querySelectorAll('.kodb #ko-run .korun.au2c').forEach(c=>{const n=k=>{const x=c.querySelector('.au2fl [data-au2f="'+k+'"]');const m=x&&x.textContent.match(/\d+/);return m?+m[0]:0};
+  const t=n('all'),d=n('done'),r=n('run'),o=Math.max(0,t-d-r),key=[t,d,r].join('/');if(!c.querySelector('.au2dial'))return;let e=c.querySelector('.kokpb');
+  if(e&&e.dataset.k===key)return;const hd=c.querySelector('.au2hd');if(!hd)return;if(!e){e=document.createElement('div');e.className='kokpb';hd.appendChild(e)}e.dataset.k=key;c.classList.add('kokbar');
+  const pc=v=>t?(v/t*100).toFixed(1)+'%':'0%',lb=(c.querySelector('.au2fl [data-au2f="done"]')||{}).textContent||'',lr=(c.querySelector('.au2fl [data-au2f="run"]')||{}).textContent||'',lo=(c.querySelector('.au2fl [data-au2f="open"]')||{}).textContent||'';
+  e.innerHTML='<div class="kokpn"><b>'+d+'</b><span>/ '+t+'</span><small>'+(t?Math.round(d/t*100):0)+' %</small></div><div class="kokbr" role="img" aria-label="'+d+' / '+t+'"><i class="ok" style="width:'+pc(d)+'"></i><i class="run" style="width:'+pc(r)+'"></i></div><div class="kokbl"><span style="--c:#1f9d6b">'+lb.trim()+'</span><span style="--c:var(--au2run)">'+lr.trim()+'</span><span style="--c:var(--ktrbd)">'+lo.trim()+'</span></div>'})}
+ function deco(){bar();document.querySelectorAll('.au2new:not(.koknew)').forEach(x=>{x.classList.add('koknew');x.innerHTML='<span class="kokni">'+SV('<path d="M12 5v14M5 12h14"/>')+'</span><span class="koknt"><b>New assignment</b><small>Send to the class</small></span><span class="koknc">'+SV('<path d="m9 6 6 6-6 6"/>')+'</span>'})}
+ function tile(el,ic,ti,su){if(!el||el.classList.contains('koktile'))return;el.classList.add('koktile');el.innerHTML='<span class="kokni">'+SV(ic)+'</span><span class="koknt"><b>'+ti+'</b>'+(su?'<small>'+su+'</small>':'')+'</span><span class="koknc">'+SV('<path d="m9 6 6 6-6 6"/>')+'</span>'}
+ function deco2(){const v=document.getElementById('v-kontrolle');if(!v)return;
+  tile(v.querySelector('#tv-open'),'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>','Klassenansicht (Beamer)','Show ranking and progress on the big screen');
+  const s1=v.querySelector('details.konew>summary'),s2=v.querySelector('details.kooff>summary');
+  if(s1&&!s1.classList.contains('koktile')){const su=(s1.querySelector('.sum')||{}).textContent||'';tile(s1,'<path d="M12 5v14M5 12h14"/>','Create new class',su)}
+  if(s2&&!s2.classList.contains('koktile')){const su=(s2.querySelector('.sum')||{}).textContent||'';tile(s2,'<path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/>','Offline',su)}}
+ let busy=0;
+ function paint(){deco();deco2();const b=box();if(!b||busy)return;busy=1;try{
+  const av=avail(),any=Object.values(av).some(Boolean);let top=document.getElementById('kokt');
+  let tb=document.getElementById('kotab');
+  if(!any){if(top)top.hidden=true;if(tb)tb.hidden=true;b.removeAttribute('data-kot');return}
+  if(!top){top=document.createElement('div');top.id='kokt';tb=document.createElement('div');tb.id='kotab';const a=document.getElementById('ko-dbst');a.after(top);top.after(tb)}
+  top.hidden=false;tb.hidden=false;const c=b.dataset.kot&&av[b.dataset.kot]?b.dataset.kot:cur(av);b.dataset.kot=c;
+  const P=kpi(),L=T.filter(t=>av[t[0]]);
+  const h='<div class="kokpi">'+P.map(p=>'<button type="button" class="kokc'+(p[0]===c?' on':'')+'" data-kot="'+p[0]+'"'+(av[p[0]]?'':' disabled')+'><b>'+p[1]+'</b><span>'+p[2]+'</span>'+(p[3]?'<small>'+p[3]+'</small>':'')+'</button>').join('')+'</div>'
+   ;const h2='<div class="kotabs" role="tablist" aria-label="Display">'+L.map(t=>'<button type="button" role="tab" data-kot="'+t[0]+'" aria-selected="'+(t[0]===c)+'"'+(t[0]===c?' class="on"':'')+'>'+t[1]+'</button>').join('')+'</div>';
+  if(top.__h!==h){top.innerHTML=h;top.__h=h}if(tb.__h!==h2){tb.innerHTML=h2;tb.__h=h2;const on=tb.querySelector('.on');if(on)try{on.parentNode.scrollLeft=on.offsetLeft-12}catch(e){}}
+  const cl=document.getElementById('ko-cls'),co=cl&&cl.querySelector('.on');if(co&&cl.__on!==co){cl.__on=co;try{cl.scrollLeft=Math.max(0,co.offsetLeft-cl.offsetLeft-8)}catch(e){}}
+  b.querySelectorAll('#ko-rank .kork,#ko-rkx').forEach(l=>{const li=l.matches('#ko-rkx')?l.querySelectorAll(':scope>.lr'):l.children;let x=l.nextElementSibling&&l.nextElementSibling.classList.contains('kokmore')?l.nextElementSibling:null;
+   if(li.length>10){if(!x){x=document.createElement('button');x.type='button';x.className='kokmore';l.after(x)}const all=l.classList.contains('kokall');x.textContent=all?'Show less':'All '+li.length+' show';x.onclick=()=>{l.classList.toggle('kokall');paint()}}else if(x)x.remove()})
+ }finally{busy=0}}
+ document.addEventListener('click',e=>{const t=e.target.closest(':is(#kokt,#kotab) [data-kot]');if(!t||t.disabled)return;set(t.dataset.kot);const b=box();if(b){const y=b.querySelector('#kotab').getBoundingClientRect().top+scrollY-70;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})}});
+ let tm=0;const go=()=>{clearTimeout(tm);tm=setTimeout(paint,120)};
+ function hook(){const v=document.getElementById('v-kontrolle'),u=document.getElementById('v-auftrag');if(!v)return setTimeout(hook,500);const mo=new MutationObserver(m=>{if(m.some(r=>!(r.target.closest&&r.target.closest(':is(#kokt,#kotab,.koknew,.kokpb)'))))go()});mo.observe(v,{childList:true,subtree:true});if(u)mo.observe(u,{childList:true,subtree:true});go()}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hook);else hook();
+ window.oxKokt={paint,set};
+})();
+/*<KOKTJS*/</script>
 <div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:9px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Install</button>
