@@ -31,9 +31,9 @@ window.FGT={"bp":{"t":"Load parameters","lv":{"1":{"main":["a1","a2","a3","a5","
   o.hidden=false;H.classList.add('fgon');return o}
  function close(){stopAll();const o=$('fg');if(o){o.hidden=true;o.innerHTML=''}H.classList.remove('fgon','fgstage');S=null}
  let LDT=null;function ldT(){if(window.FGT)return Promise.resolve();if(LDT)return LDT;const l=lang();LDT=new Promise(res=>{const sc=document.createElement('script');sc.src='media/fg/fgt-'+(/^(en|fr)$/.test(l)?l:'de')+'.js?v='+(window.FGV||'');sc.onload=sc.onerror=()=>res();document.head.appendChild(sc)});return LDT}
- window.fgOpen=function(){if(!acc())return;ldT().then(home)};
+ window.fgOpen=function(){if(!acc())return;try{if(!H.classList.contains('mddock')&&typeof mdOpen==='function'&&document.querySelector('#mdrawer.open,#mdrawer[open],html.mdon'))mdOpen(false)}catch(e){}ldT().then(home)};
  
- function tile(){if(!(window.oxFgOn&&window.oxFgOn()))return;document.querySelectorAll('.lkhome .lkmore').forEach(m=>{if(m.querySelector('[data-fgopen]'))return;const b=document.createElement('button');b.className='lklink';b.setAttribute('data-fgopen','');b.innerHTML=`<span class="lkmi"><i class="ic ic-chat"></i></span><span><b>Practise the expert interview</b><small>Oral exam – an expert asks follow-ups</small></span><i class="ic ic-chev"></i>`;m.appendChild(b)})}
+ function tile(){if(!(window.oxFgOn&&window.oxFgOn()))return;document.querySelectorAll('.mdb[data-fgopen]').forEach(b=>{if(b.style.display)b.style.display=''});document.querySelectorAll('.lkhome .lkmore').forEach(m=>{if(m.querySelector('[data-fgopen]'))return;const b=document.createElement('button');b.className='lklink';b.setAttribute('data-fgopen','');b.innerHTML=`<span class="lkmi"><i class="ic ic-chat"></i></span><span><b>Practise the expert interview</b><small>Oral exam – an expert asks follow-ups</small></span><i class="ic ic-chev"></i>`;m.appendChild(b)})}
  new MutationObserver(()=>tile()).observe(document.body,{childList:true,subtree:true});tile();
  window.fgClose=close;
  
