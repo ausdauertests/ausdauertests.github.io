@@ -5189,7 +5189,25 @@ html body #mdrawer#mdrawer .md-tests .mdtl a:is([href="#wahl"],[href="#kwahl"]) 
 #oxtdd.mdtkdd .oxtdg a:is([href="#wahl"],[href="#kwahl"]){position:relative;min-height:58px;padding:7px 50px 7px 8px;margin-bottom:4px;background:var(--ktbg);border:1px solid var(--ktbd);border-radius:14px;box-shadow:0 4px 12px rgba(58,61,67,0.08);box-shadow:0 4px 12px color-mix(in srgb,#3a3d43 8%,transparent)}
 #oxtdd.mdtkdd .oxtdg a:is([href="#wahl"],[href="#kwahl"])::before{width:38px;height:38px;margin:0 10px 0 0;border-radius:11px;background-size:20px,cover}
 html[data-theme=dark] body #mdrawer#mdrawer .md-tests .mdtl a:is([href="#wahl"],[href="#kwahl"]),html[data-theme=dark] #oxtdd.mdtkdd .oxtdg a:is([href="#wahl"],[href="#kwahl"]){box-shadow:none}
-html body #mdrawer#mdrawer .md-tests .mdtl a:is([href="#wahl"],[href="#kwahl"])::before{display:block!important}
+html body #mdrawer#mdrawer .md-tests .mdtl a:is([href="#wahl"],[href="#kwahl"])::before{display:block!important}html body #mdrawer#mdrawer .md-tests .mdtl{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+html body #mdrawer#mdrawer .md-tests .mdtl a:not([href="#wahl"]):not([href="#kwahl"]){display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;min-width:0;min-height:112px;padding:12px 5px 10px;border-radius:16px;background:rgb(255 255 255/.72);border:1px solid color-mix(in srgb,var(--ktink) 14%,transparent);text-align:center;box-shadow:none}
+html body #mdrawer#mdrawer .md-tests .mdtl a:not([href="#wahl"]):not([href="#kwahl"])[href]::before{flex:none;width:54px;height:54px;margin:0 0 8px;border-radius:14px;background-size:cover;background-position:center;box-shadow:0 0 0 1px rgb(22 23 26/.14),0 2px 6px rgb(22 23 26/.1)}
+html body #mdrawer#mdrawer .md-tests .mdtl a:not([href="#wahl"]):not([href="#kwahl"]) .mdtx{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;width:100%}
+html body #mdrawer#mdrawer .md-tests .mdtl a:not([href="#wahl"]):not([href="#kwahl"]) .mdtx b{font-size:13.5px;font-weight:700;line-height:1.2;max-width:100%;overflow-wrap:break-word;hyphens:auto}
+html body #mdrawer#mdrawer .md-tests .mdtl a:not([href="#wahl"]):not([href="#kwahl"]) .mdtx small{font-size:11.5px;line-height:1.25;color:var(--ktsub);max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body #mdrawer#mdrawer .md-tests .mdtl a:not([href="#wahl"]):not([href="#kwahl"]):active{transform:scale(.96)}
+html[data-theme=dark] body #mdrawer#mdrawer .md-tests .mdtl a:not([href="#wahl"]):not([href="#kwahl"]){background:rgb(255 255 255/.043);border-color:rgb(255 255 255/.11)}
+html[data-theme=dark] body #mdrawer#mdrawer .md-tests .mdtl a:not([href="#wahl"]):not([href="#kwahl"])[href]::before{box-shadow:0 0 0 1px rgb(255 255 255/.22),0 2px 8px rgb(0 0 0/.45)}
+#oxtdd.mdtkdd .oxtdg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-content:start}
+#oxtdd.mdtkdd .oxtdg>small:first-child,#oxtdd.mdtkdd .oxtdg>.mdtsub,#oxtdd.mdtkdd .oxtdg>a:is([href="#wahl"],[href="#kwahl"]),#oxtdd.mdtkdd .oxtdg>:not(a):not(p){grid-column:1/-1}
+#oxtdd.mdtkdd .oxtdg>a:not([href="#wahl"]):not([href="#kwahl"]){display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-width:0;min-height:100px;padding:10px 4px 8px;border-radius:14px;background:var(--ktbg);border:1px solid var(--ktrbd);text-align:center}
+#oxtdd.mdtkdd .oxtdg>a:not([href="#wahl"]):not([href="#kwahl"]) .mdtim{width:46px;height:46px;border-radius:13px;box-shadow:0 0 0 1px rgb(22 23 26/.14),0 2px 6px rgb(22 23 26/.1)}
+#oxtdd.mdtkdd .oxtdg>a:not([href="#wahl"]):not([href="#kwahl"]) .mdtx{display:flex;flex-direction:column;align-items:center;min-width:0;width:100%}
+#oxtdd.mdtkdd .oxtdg>a:not([href="#wahl"]):not([href="#kwahl"]) .mdtx b{font-size:12.5px;font-weight:700;line-height:1.2;max-width:100%;overflow-wrap:break-word;hyphens:auto}
+#oxtdd.mdtkdd .oxtdg>a:not([href="#wahl"]):not([href="#kwahl"]) .mdtx small{font-size:11px;line-height:1.25;color:var(--ktsub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(hover:hover){#oxtdd.mdtkdd .oxtdg>a:not([href="#wahl"]):not([href="#kwahl"]):hover{background:var(--ktbg);border-color:color-mix(in srgb,var(--mc) 45%,var(--ktrbd));transform:translateY(-1px)}}
+html[data-theme=dark] #oxtdd.mdtkdd .oxtdg>a:not([href="#wahl"]):not([href="#kwahl"]) .mdtim{box-shadow:0 0 0 1px rgb(255 255 255/.22),0 2px 8px rgb(0 0 0/.45)}
+html body #mdrawer#mdrawer .md-tests .mdtl a:not([href="#wahl"]):not([href="#kwahl"]) .mdtx :is(b,small),#oxtdd.mdtkdd .oxtdg>a:not([href="#wahl"]):not([href="#kwahl"]) .mdtx :is(b,small){text-align:center!important;white-space:normal!important;text-overflow:clip!important}
 /*<MDTK*/
 /*KOKT>*/
 #v-kontrolle .kodb:not(.inau){background:var(--ktbg)!important;border:1px solid var(--ktbd)!important;border-radius:22px!important;box-shadow:var(--ktsh)!important;color:var(--ktink);padding:16px 14px 18px!important}
@@ -16140,7 +16158,7 @@ window.oxVbClose=close;
 <script>/*MDTKJS>*/
 (function(){var G={astrand:'Ergomètre vélo',conconi:'Course',gehtest:'Marche',laktat:'Laboratoire',k_xrm:'Force maximale',k_chair:'Jambes au quotidien',k_cmj:'Détente',k_sor:'Tronc et haut du corps'};
  var I={wahl:'Quel test convient ?',kwahl:'Quel test convient ?',astrand:'6 min · submaximal',pwc:'Paliers de 3 min',conconi:'jusqu’à épuisement',cooper:'Course de 12 min',gehtest:'6 min à son rythme',ukk:'2 km rapide',laktat:'avec prise de sang',
-  k_xrm:'3–10 rép. · estimer 1RM',k_1rm:'1 rép. maximale',k_hand:'Force de préhension',k_chair:'Se lever 30 s',k_sts:'Se lever 5×',k_cmj:'Hauteur de saut',k_weit:'meilleur de 3',k_sor:'Maintien du dos',k_mcg:'4 Haltetests',k_push:'rép. max.',k_situp:'60 s'};
+  k_xrm:'3–10 rép. · estimer 1RM',k_1rm:'1 rép. maximale',k_hand:'Force de préhension',k_chair:'Se lever 30 s',k_sts:'Se lever 5×',k_cmj:'Hauteur de saut',k_weit:'meilleur de 3',k_sor:'Maintien du dos',k_mcg:'Quatre tests de maintien',k_push:'rép. max.',k_situp:'60 s'};
  var H=document.documentElement;function es(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function img(k){return k.indexOf('k_')===0?'media/kraft/kt_'+k.slice(2)+'_s.jpg':'media/ausdauer/at_'+k+'_s.jpg'}
  function kt(){return [].slice.call(document.querySelectorAll('#nav a.cat-k')).map(function(a){return [a.getAttribute('href').slice(1),a.textContent.trim()]})}
