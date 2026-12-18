@@ -7914,7 +7914,7 @@ function OXR_f(n){try{return window.OXR?OXR.fmt(n):String(n)}catch(e){return Str
 function btT(){const A=window.oxAcc&&window.oxAcc();return !!(A&&['doz','admin'].includes(A.s))}
 function btDB(){const A=window.oxAcc&&window.oxAcc();return !!(A&&window.oxDB&&(rkName().length>=2||btT()))}
 function btCall(fn,b){const A=window.oxAcc();return window.oxDB(fn,Object.assign({p:A.c},b))}
-function btMe(){return {me:rkName(),tok:spTok()||null}}
+function btMe(){return {me:rkName(),tok:spTok()||null}}window.oxBTX=()=>BTX;
 let BTR=null,BTB=null;
 function btPlayers(force){const ck=btT()?BTH.cls||'':'';if(BTR&&!force&&BTR.ck===ck&&Date.now()-BTR.t<60000)return Promise.resolve(BTR.L);return Promise.all([btCall('class_ranking',ck?{me:'',class_name:ck}:{me:rkName()}).catch(()=>[]),btCall('badges_all',{}).catch(()=>({}))]).then(([R,B])=>{R=Array.isArray(R)?R:[];B=B&&typeof B==='object'?B:{};const L=R.map((x,i)=>({name:x.name,h:x.h,pts:x.pts,place:i+1,me:x.me&&!ck,bd:(B[x.h]||{}).l||{}}));BTR={t:Date.now(),L,ck};return L})}
 let BTBP=0;function btBdPush(){if(!btDB())return;clearTimeout(BTBP);BTBP=setTimeout(()=>{btCall('badges_put',Object.assign(btMe(),{data:{l:btMeBadges(),x:(spGet()||{}).bsx||''}})).catch(()=>{})},1500)}
@@ -8024,13 +8024,14 @@ function btAnswer(a){const B=BTX;if(!B||B.ans!=null)return;const it=B.I[B.ri],re
 function btNext(){const B=BTX;if(B.mode==='hot'){if(B.cur===0){B.cur=1;btHand();return}B.cur=0;B.ri++;if(B.ri>=B.I.length){btEnd();return}btHand();return}B.ri++;if(B.ri>=B.I.length){btEnd();return}btRound()}
 /* Live */
 function btLiveRun(){const B=BTX;B.Tm=BTS[B.g]||25;B.ri=-1;B.ph='';B.lv=[];clearInterval(B.tm);clearInterval(B.pl);
- B.pl=setInterval(()=>{if(!BTX||BTX!==B)return;if(B.mode==='tour'){btTourPoll(B);return}btCall('battle_get',{me:rkName(),id:B.b.id}).then(x=>{if(!x||BTX!==B)return;B.lv=x[(x.me==='a'?'b':'a')+'_live']||[];const s=$('bts1');if(s)s.textContent=B.lv.reduce((a,y)=>a+y.p,0);const w=$('btop');if(w){const d=B.lv.find(y=>y.r===B.ri);w.textContent=d?'has answered':'thinking …';w.className=d?'on':''}}).catch(()=>{})},1500);
+ B.poll=()=>{if(!BTX||BTX!==B)return;if(B.mode==='tour'){btTourPoll(B);return}btCall('battle_get',{me:rkName(),id:B.b.id}).then(x=>{if(!x||BTX!==B)return;B.lv=x[(x.me==='a'?'b':'a')+'_live']||[];const s=$('bts1');if(s)s.textContent=B.lv.reduce((a,y)=>a+y.p,0);const w=$('btop');if(w){const d=B.lv.find(y=>y.r===B.ri);w.textContent=d?'has answered':'thinking …';w.className=d?'on':''}}).catch(()=>{})};B.pl=setInterval(B.poll,1500);
  B.tm=setInterval(()=>{if(!BTX||BTX!==B)return;const now=Date.now()+B.off,el=now-B.st,per=(B.Tm+5)*1000;
   if(el<0){const c=$('btcd');const s=Math.ceil(-el/1000);if(c&&s<=3&&B.cds!==s){B.cds=s;if(s===3)btSnd('cd');c.innerHTML=`<span>${s}</span>`}return}
+  /*BTW 18.12. A: both answered -> next round after 2.5 s*/if(B.mode==='live'&&B.ans!=null&&B.sk!==B.ri&&B.ri>=0){const d=(B.lv||[]).find(y=>y.r===B.ri);if(d){const nx=B.st+(B.ri+1)*per,tg=now+2500;B.sk=B.ri;if(nx>tg){B.st-=nx-tg;return}}else if(now-(B.lpf||0)>700){B.lpf=now;B.poll()}}
   const i=Math.floor(el/per),ph=el-i*per<B.Tm*1000?'q':'r';if(i>=B.I.length){if(B.ph!=='end'){B.ph='end';clearInterval(B.tm);btEnd()}return}
   if(i!==B.ri){B.ri=i;B.ph='q';btRoundLive();return}
   const rem=btRem(),n=$('bttn');if(n)n.textContent=Math.ceil(rem);if(rem<=3.2&&!B.tk&&B.ans==null){B.tk=1;btSnd('tick')}
-  if(ph==='r'&&B.ph==='q'){B.ph='r';if(B.ans==null)btAnswer(null);const w=$('btwait');if(w&&B.mode==='tour'){w.textContent=B.place?`Rank ${B.place} of ${B.of} · next round in 5 s`:'Next round in 5 s'}else if(w){const d=B.lv.find(y=>y.r===B.ri);w.textContent=`${B.P[1].name}: ${d?'+'+d.p:'no answer'} · next round in 5 s`}}},200)}
+  if(ph==='r'&&B.ph==='q'){B.ph='r';if(B.ans==null)btAnswer(null);const w=$('btwait');if(w&&B.mode==='tour'){w.textContent=B.place?`Rank ${B.place} of ${B.of} · next round in 5 s`:'Next round in 5 s'}else if(w){const d=B.lv.find(y=>y.r===B.ri);w.textContent=B.sk===B.ri?`${B.P[1].name}: ${d?'+'+d.p:'no answer'} · Both answered – next round coming up`:`${B.P[1].name}: ${d?'+'+d.p:'no answer'} · next round in 5 s`}}},200)}
 function btRoundLive(){const B=BTX;const keep=B.tm;B.tm=null;btRound();clearInterval(B.tm);B.tm=keep;B.tk=0;const h=document.querySelector('#bt .bthp.r small');const hp=document.querySelector('#bt .bthp.r');if(hp&&!hp.querySelector('#btop'))hp.insertAdjacentHTML('beforeend',B.mode==='tour'?'':'<small id="btop">thinking …</small>');const tb=$('bttb');if(tb){const rem=btRem();tb.style.animationDuration=B.Tm+'s';tb.style.animationDelay=-(B.Tm-rem)+'s'}}
 /* Ende */
 function btEnd(){const B=BTX;clearInterval(B.tm);if(B.mode==='tour'){btTourEnd(B);return}const t=B.S.map(a=>a.reduce((s,x)=>s+(x||0),0)),ok=B.S[0].filter(x=>x>=100).length;
