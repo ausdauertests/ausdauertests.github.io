@@ -586,7 +586,7 @@ function shrink(file){return new Promise((res,rej)=>{if(file.type==='application
 
 /* ---------- Kundenkartei (nur lesen) ---------- */
 function kunden(){let L=[];try{L=JSON.parse(localStorage.getItem('oxivo-kunden-v1')||'[]')}catch(e){}
- return L.filter(c=>c&&c.n).map(c=>{let age=num(c.age);if(ok(age)&&c.ad){age=Math.round(age+Math.max(0,Math.floor((Date.now()-new Date(c.ad).getTime())/31557600000)))}if(c.bd&&window.oxAgeAt){const b=num(window.oxAgeAt(c.bd));if(ok(b))age=b}return {id:'k:'+(c.id||c.n.toLowerCase()),n:c.n,sex:c.sex,age:ok(age)?age:'',bd:c.bd,cm:c.cm,kg:c.kg,rhf:c.rhf}})}
+ return L.filter(c=>c&&c.n).map(c=>{let age=num(c.age);if(ok(age)&&c.ad){age=Math.round(age+Math.max(0,Math.floor((Date.now()-new Date(c.ad).getTime())/31557600000)))}if(c.bd&&window.oxAgeAt){const b=num(window.oxAgeAt(c.bd));if(ok(b))age=b}return {id:'k:'+(c.id||c.n.toLowerCase()),n:c.n,sex:c.sex,age:ok(age)?age:'',bd:c.bd,cm:c.cm,kg:c.kg,rhf:c.rhf,z:c.z}})}
 function addD(d,n){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
 function person(D,pid){return D.c[pid]}
 function ensure(D,pid,n){if(!D.c[pid])D.c[pid]={n,nr:D.nx++,ls:[],ep:[],sp:[],st:[]};const P=D.c[pid];['ls','ep','sp','st'].forEach(k=>P[k]=P[k]||[]);if(n)P.n=n;return P}
@@ -1201,8 +1201,8 @@ function vVorl(embed){const P=P0();return `${embed?`<h3>${T('Papier-Vorlagen')}<
 
 /* ---------- Ablauf ---------- */
 function newRec(kind,src){const r={id:uid(),d:today(),src,img:[],A:{},isnew:1};const P=P0();
- if(kind==='ls'){r.A.rt=addD(today(),70);const k=kunden().find(x=>x.id===ST.pid);if(k){if(k.sex==='w'||k.sex==='m')r.A.sex=k.sex;if(k.cm)r.A.cm=k.cm;if(k.kg)r.A.kg=k.kg;if(k.rhf)r.A.rhr=k.rhf;if(k.bd){try{const iso=window.oxBdIso?window.oxBdIso(k.bd):k.bd;if(/^\d{4}-\d\d-\d\d$/.test(iso))r.A.gd=iso}catch(e){}}if(!r.A.gd&&ok(num(k.age)))r.A.jg=String(new Date().getFullYear()-num(k.age))}
-  const last=P&&P.ls.slice().sort((a,b)=>b.d.localeCompare(a.d))[0];if(last){['sex','gd','jg','cm','z1','z1d','z2','z2d','z3','z3d','all','medt'].forEach(x=>{if(last.A[x]!=null&&r.A[x]==null&&!(x==='sex'&&last.A[x]==='d'))r.A[x]=last.A[x]})}}
+ if(kind==='ls'){r.A.rt=addD(today(),70);const k=kunden().find(x=>x.id===ST.pid)||(P&&kunden().find(x=>x.n.trim().toLowerCase()===String(P.n||'').trim().toLowerCase()));if(k){if(k.sex==='w'||k.sex==='m')r.A.sex=k.sex;if(k.cm)r.A.cm=k.cm;if(k.kg)r.A.kg=k.kg;if(k.rhf)r.A.rhr=k.rhf;if(k.bd){try{const iso=window.oxBdIso?window.oxBdIso(k.bd):k.bd;if(/^\d{4}-\d\d-\d\d$/.test(iso))r.A.gd=iso}catch(e){}}if(!r.A.gd&&ok(num(k.age)))r.A.jg=String(new Date().getFullYear()-num(k.age))}
+  const last=P&&P.ls.slice().sort((a,b)=>b.d.localeCompare(a.d))[0];if(last){['sex','gd','jg','cm','z1','z1d','z2','z2d','z3','z3d','all','medt'].forEach(x=>{if(last.A[x]!=null&&r.A[x]==null&&!(x==='sex'&&last.A[x]==='d'))r.A[x]=last.A[x]})}/* Ziele aus dem Kundenprofil (kpv.js), wenn dort neuer bearbeitet */if(k&&k.z&&(!last||(k.z.u||'')>=last.d))['z1','z1d','z2','z2d','z3','z3d'].forEach(x=>{if(k.z[x])r.A[x]=k.z[x];else delete r.A[x]})}
  if(kind==='ep')r.days=[{},{},{}];if(kind==='sp')r.nights=Array.from({length:7},()=>({}));if(kind==='st')r.hr=[];return r}
 function setPrev(){const P=P0();ST.prevA=null;if(ST.kind==='ls'&&P&&ST.ed){const L=P.ls.filter(x=>x.id!==ST.ed.id).sort((a,b)=>b.d.localeCompare(a.d));if(L[0])ST.prevA=L[0].A}}
 function edit(kind,rec){ST.kind=kind;ST.ed=JSON.parse(JSON.stringify(rec));ST.tab='ed';setPrev();render()}

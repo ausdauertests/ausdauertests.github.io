@@ -5511,7 +5511,78 @@ html.pkanim #st2 .uegrid>.lycol:nth-child(2),html.pkanim #swbox .sw:nth-child(2)
 #oxsp .sprp{position:absolute;left:0;top:0;width:132px;height:132px;border-radius:50%;border:1.5px solid #141414;opacity:0;pointer-events:none}html[data-theme=dark] #oxsp .sprp{border-color:#fff}
 #oxsp .spdisc,#oxsp .spbt,#oxsp .spcore{transform-origin:256px 256px;transform-box:view-box}#oxsp .spdisc{opacity:0}#oxsp .spcore{transform:scale(0)}
 #oxsp .spw{display:block;font:800 44px/1 Inter,system-ui,-apple-system,sans-serif;letter-spacing:14px;color:#141414;opacity:0;filter:blur(5px);margin-right:-14px}html[data-theme=dark] #oxsp .spw{color:#fff}
-#oxsp.out .spl,#oxsp.out .spw{transform:scale(1.06);opacity:0;transition:transform .45s ease,opacity .45s ease}/*<SPL2*/</style>
+#oxsp.out .spl,#oxsp.out .spw{transform:scale(1.06);opacity:0;transition:transform .45s ease,opacity .45s ease}/*<SPL2*//*KPV>*/#prof .kpv{margin:14px 0 6px}
+#prof .kpvh{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ktsub,#5a5d63);margin:18px 2px 8px}
+#prof .kpv .kpvh{margin-top:0}
+#prof .kpvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+#prof .kpvt{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:center;cursor:pointer;
+ background:var(--ktbg,#fff);border:1px solid var(--ktbd,#cfd1d5);border-radius:18px;padding:14px 14px 12px;box-shadow:var(--ktsh,0 8px 20px rgb(0 0 0/.08));color:var(--ktink,#16171a);min-height:0;text-align:left}
+#prof .kpvt:focus-visible{outline:3px solid var(--mA,#2563eb);outline-offset:2px}
+#prof .kpvt:active{transform:scale(.99)}
+#prof .kpvi{align-self:start;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--ktmet,#fff);box-shadow:var(--ktring,0 0 0 1px rgb(0 0 0/.14));color:var(--ktic,#16171a)}
+#prof .kpvb{display:flex;flex-direction:column;gap:2px;min-width:0}
+#prof .kpvb small{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ktsub,#5a5d63)}
+#prof .kpvb b{font-size:22px;line-height:1.2;font-weight:800;overflow-wrap:break-word}
+#prof .kpvb b.kpv0{font-size:15px;font-weight:700;line-height:1.35}
+#prof .kpvb em{font-style:normal;font-size:13px;line-height:1.35;color:var(--ktsub,#5a5d63);overflow-wrap:break-word}
+#prof .kpvrt{font-size:12.5px;font-weight:700;line-height:1.3;margin-top:2px;color:var(--ktsub,#5a5d63)}
+#prof .kpvrt.due{color:#b42318}
+html[data-theme=dark] #prof .kpvrt.due{color:#ff8a7a}
+#prof .kpva{display:inline-flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--ktsub,#5a5d63);text-align:center;max-width:76px;line-height:1.2}
+#prof .kpva svg{width:22px;height:22px;color:var(--ktink,#16171a)}
+#prof .kpvamp{display:flex;flex-wrap:wrap;gap:10px;font-size:18px!important}
+#prof .kpvamp span{display:inline-flex;align-items:center;gap:5px}
+#prof .kpvamp .amp{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid rgb(0 0 0/.2)}
+#prof .kpvamp .amp.g{background:#2e8b57}#prof .kpvamp .amp.y{background:#e8962b}#prof .kpvamp .amp.r{background:#c0392b}
+@media(max-width:520px){#prof .kpvg{grid-template-columns:minmax(0,1fr);gap:8px}#prof .kpvt{padding:12px}#prof .kpvb b{font-size:20px}#prof .kpvi{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){#prof .kpvt:active{transform:none}}
+#prof .kpvtr{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:800;padding:2px 7px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+#prof .kpvtr.up{background:#e3f4e9;color:#166534}#prof .kpvtr.dn{background:#fde8e6;color:#9f1d12}
+html[data-theme=dark] #prof .kpvtr.up{background:#123c24;color:#9be3b5}html[data-theme=dark] #prof .kpvtr.dn{background:#4a1712;color:#ffb3a8}
+#prof .kpve{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin:0 0 10px}
+#prof .kpve>span{display:flex;flex-direction:column;gap:1px;padding:9px 11px;border-radius:14px;background:var(--ktrow,#f6f6f7);border:1px solid var(--ktrbd,#e2e2e2)}
+#prof .kpve small{font-size:11.5px;font-weight:700;color:var(--ktsub,#5a5d63);text-transform:uppercase;letter-spacing:.04em}
+#prof .kpve b{font-size:16px;font-weight:800;color:var(--ktink,#16171a);overflow-wrap:break-word}
+#prof .kpvm{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
+#prof .kpvc{background:var(--ktbg,#fff);border:1px solid var(--ktbd,#cfd1d5);border-radius:18px;padding:12px 14px;box-shadow:var(--ktsh,0 8px 20px rgb(0 0 0/.08));min-width:0}
+#prof .kpvc3{grid-column:1/-1}
+#prof .kpvs{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ktsub,#5a5d63)}
+#prof .kpvn{margin:0;font-size:13.5px;color:var(--ktsub,#5a5d63)}
+#prof .kpvl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+#prof .kpvl li{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--ktrbd,#e8e8ea);font-size:14px}
+#prof .kpvl li:first-child{border-top:0}
+#prof .kpvl i{display:grid;place-items:center;color:var(--ktsub,#5a5d63)}#prof .kpvl i svg{width:17px;height:17px}
+#prof .kpvl span{overflow-wrap:break-word;min-width:0}
+#prof .kpvl b{font-weight:800;white-space:nowrap}
+#prof .kpvl em{font-style:normal;font-size:12.5px;color:var(--ktsub,#5a5d63);white-space:nowrap}
+#prof .kpvl li.due b{color:#b42318}html[data-theme=dark] #prof .kpvl li.due b{color:#ff8a7a}
+#prof .kpvz{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14px;line-height:1.4}
+#prof .kpvz b{display:block;font-size:12px;font-weight:800;color:var(--ktsub,#5a5d63)}
+#prof .kpvp{margin:0;padding-left:20px;font-size:14px;line-height:1.45}
+@media(max-width:520px){#prof .kpve{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#prof .kpve>span{padding:8px 9px}#prof .kpve b{font-size:15px}#prof .kpvm{grid-template-columns:minmax(0,1fr)}#prof .kpvl li{grid-template-columns:22px minmax(0,1fr) auto;row-gap:0}#prof .kpvl li em{grid-column:2/4;justify-self:start}}
+
+#prof .kpvhh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#prof .kpved,#prof .kpvlk{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:0;text-transform:none;color:var(--ktink,#16171a);padding:6px 11px;border-radius:999px;border:1px solid var(--ktbd,#cfd1d5);background:var(--ktbg,#fff)}
+#prof .kpvlk{padding:3px 9px;font-size:12.5px;margin-left:8px;vertical-align:middle}
+#prof .kpved:focus-visible,#prof .kpvlk:focus-visible,#prof .kpve>button:focus-visible,#prof .kpvst>button:focus-visible{outline:3px solid var(--mA,#2563eb);outline-offset:2px}
+#prof .kpve>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:1px;padding:9px 11px;border-radius:14px;background:var(--ktrow,#f6f6f7);border:1px solid var(--ktrbd,#e2e2e2);min-width:0}
+#prof .kpve>button:active{transform:scale(.98)}
+#prof .kpve>button.kpve0{border-style:dashed;background:transparent}
+#prof .kpve>button.kpve0 b{font-size:14px;color:var(--ktsub,#5a5d63)}
+#prof .kpve .kpvtr{margin-left:6px;font-size:11.5px;padding:1px 6px}
+#prof .kpvtr.nt{background:var(--ktrow,#eef0f3);color:var(--ktink,#16171a)}
+#prof .kpvl li.kpvst{display:block;padding:0}
+#prof .kpvst>button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:26px minmax(0,1fr) auto 18px;align-items:center;gap:8px;padding:8px 0}
+#prof .kpvst .kpvgo{display:grid;place-items:center;color:var(--ktsub,#5a5d63)}#prof .kpvst .kpvgo svg{width:16px;height:16px}
+#prof .kpvst.due b{color:#b42318}html[data-theme=dark] #prof .kpvst.due b{color:#ff8a7a}
+#prof .kpvx{display:flex;flex-direction:column;gap:3px;margin-top:6px;padding-top:12px;border-top:1px solid var(--ktrbd,#e2e2e2)}
+#prof .kpvx b{font-size:15px}#prof .kpvx small{font-size:13px;line-height:1.4;color:var(--ktsub,#5a5d63)}
+#prof .kpvbp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px}
+#prof .kpvbp i{font-style:normal;font-weight:800;color:var(--ktsub,#5a5d63)}
+#prof .kpvbp input{min-width:0}
+@media(max-width:520px){#prof .kpve>button{padding:8px 9px}#prof .kpvst>button{grid-template-columns:22px minmax(0,1fr) auto 16px}}
+#prof .prsd .grid .kpvx{grid-column:1/-1}
+#prof .kpve .kpvtr.nt{background:transparent;padding-left:0;color:var(--ktsub,#5a5d63)}/*<KPV*/</style>
 </head>
 <body><script>/* Native App (iOS): Dateien teilen, Drucken, Pulsgurt, Erinnerungen */
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -5573,7 +5644,7 @@ html.pkanim #st2 .uegrid>.lycol:nth-child(2),html.pkanim #swbox .sw:nth-child(2)
 <b class="brhome" role="link" tabindex="0" title="Go to start">oxivo</b><button class="rkhd" id="rkhd" hidden data-rkpop aria-label="My rank"></button><details class="langdd hlang"><summary class="langbtn" aria-label="Choose language" title="Language">EN</summary><div class="langmenu"><a data-lang="de" href="index.html" hreflang="de" lang="de">Deutsch</a><a data-lang="en" href="en.html" hreflang="en" lang="en">English</a><a data-lang="fr" href="fr.html" hreflang="fr" lang="fr">Français</a></div></details><button id="menubtn" class="menubtn" aria-expanded="false" aria-controls="mdrawer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button></div>
 <div class="hrow"><h1><span class="r-def">Understanding and calculating endurance tests</span><span class="r-doz">Teaching endurance tests</span><span class="r-coach">Endurance tests with clients</span></h1></div>
 <p class="lead r-def">Record the person, choose a test, enter values and calculate yourself. Tap <button class="ti" data-g="Help" aria-label="Explanation">?</button> for an explanation.</p><p class="lead r-doz">Present tests, load practice cases, hand out assignments and evaluate them under «Review».</p><p class="lead r-coach">Choose a test, start «Run test with person», hand over result and training plan.</p>
-<ul class="flow" style="display:none"><li><b>0</b> Overview</li><li><b>1</b> Risk check</li><li><b>2</b> Measured values</li><li><b>3</b> Calculate yourself</li><li><b>4</b> Read the graph</li><li><b>5</b> Interpretation &amp; training</li><li><b>6</b> Quiz</li></ul>
+<ul class="flow" style="display:none"><li><b>0</b> Overview</li><li><b>1</b> Risk check</li><li><b>2</b> Measurements</li><li><b>3</b> Calculate yourself</li><li><b>4</b> Read the graph</li><li><b>5</b> Interpretation &amp; training</li><li><b>6</b> Quiz</li></ul>
 </header>
 <div id="mdrawer" class="mdr" hidden><div class="mdbg" data-mclose="1"></div><aside class="mdp" role="dialog" aria-modal="true" aria-labelledby="mdt"><div class="mdh"><div><b id="mdt">Menu</b><small id="mdwho"></small></div><button class="mdx" data-mclose="1" aria-label="Close menu">×</button></div>
 <section class="md-top"><div id="mdacc"></div></section>
@@ -5662,7 +5733,7 @@ var KRT=[
 {id:'k_push',s:'Push-ups',n:'Push-ups to failure',g:'Strength endurance',m:'Upper-body strength endurance',mat:'Mat',e:'Number of clean repetitions',i:'push'},
 {id:'k_situp',s:'Sit-ups',n:'Sit-ups in 1 minute',g:'Strength endurance',m:'Core strength endurance',mat:'Mat, stopwatch',e:'Number in 60 s',i:'core'}];
 var KRV=['kwahl'].concat(KRT.map(function(t){return t.id}));
-var KRSTEP=['Overview and procedure','Risk check','Measured values','Calculate yourself','Read the graph','Rating and training','Flashcards','Run test with a person','Protocol (PDF)'];
+var KRSTEP=['Overview and procedure','Risk check','Measurements','Calculate yourself','Read the graph','Rating and training','Flashcards','Run test with a person','Protocol (PDF)'];
 function krIco(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+KRI[k]+'</svg>'}
 /* 16.12. OXKRPUB: Kraft for Pro (see HANDOFF) */
 var OXKRPUB=false,OXKRT=Date.parse('2026-12-17T06:00:00+01:00');function oxKrPub(){var v=null;try{v=localStorage.getItem('oxivo-krpub-test')}catch(e){}if(v==='1')return true;if(v==='0')return false;return OXKRPUB||Date.now()>=OXKRT}(function(){var w=OXKRT-Date.now();if(w>0&&w<864e5)setTimeout(function(){try{oxKraftApply();window.krModBuild&&krModBuild()}catch(e){}},w+500)})();
@@ -6128,7 +6199,7 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
  <button class="hpfb" data-fb="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-4.6A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5h.01"/></svg><span><b>Report a bug or send an idea</b><small>Briefly describe what does not work or is missing</small></span></button>
  <div class="hp-learn">
  <h4>How to proceed</h4>
- <ol class="hp-steps" start="0"><li><b>Overview:</b> Read what the test is about and how it works.</li><li><b>Risk check</b> Check the situation, decide and justify.</li><li><b>Measured values</b> enter.</li><li><b>Calculate yourself</b> – check each step with «Check».</li><li><b>Read the graph</b> and play.</li><li><b>Interpretation and training:</b> think for yourself, then «Show result» and compare.</li><li><b>Flashcards:</b> Multiple choice to check yourself.</li></ol>
+ <ol class="hp-steps" start="0"><li><b>Overview:</b> Read what the test is about and how it works.</li><li><b>Risk check</b> Check the situation, decide and justify.</li><li><b>Measurements</b> enter.</li><li><b>Calculate yourself</b> – check each step with «Check».</li><li><b>Read the graph</b> and play.</li><li><b>Interpretation and training:</b> think for yourself, then «Show result» and compare.</li><li><b>Flashcards:</b> Multiple choice to check yourself.</li></ol>
  <p class="src">The bar at the top shows your progress: grey = open, dashed = started, filled = done.</p>
  </div>
  <div class="hp-coach"><h4>How to proceed</h4><ol class="hp-steps"><li><b>Test selection:</b> enter the person – Oxivo suggests suitable tests.</li><li><b>Run test with a person</b> start in the test tab.</li><li><b>Before the test:</b> enter resting values and red flags – the app checks automatically.</li><li><b>Running the test:</b> timer, measurement window and heart rate strap guide you through the test.</li><li><b>Result and training plan</b> adjust, print or send to a phone.</li><li><b>Retest</b> into the calendar – see the progress under «My measurements».</li></ol></div>
@@ -6613,7 +6684,7 @@ laktat:[['After training the curve lies further to the right. What does that mea
 const QZ={};
 function quizHTML(id,k){return `<div class="quiz" id="${k}-quiz">${QUIZ[id].map(([q,o],i)=>`<fieldset class="qq"><legend>${i+1}. ${q}</legend>${o.map((x,j)=>`<label class="opt"><input type="radio" name="${k}-q${i}" value="${j}" data-quiz="${id}" data-qi="${i}"><span>${x}</span></label>`).join('')}<p class="fb" id="${k}-qf${i}"></p></fieldset>`).join('')}</div>`}
 function quizAns(id,i,j){const t=T[id],k=t.k,Q=QUIZ[id][i],fb=$(`${k}-qf${i}`),ok=j===Q[2];lsMark('q',k,i,ok,QUIZ[id].length);QZ[k]=QZ[k]||{};QZ[k][i]=ok;fb.className='fb '+(ok?'ok':'no');fb.textContent=(ok?'✓ Correct. ':'✗ Not quite. Correct is: «'+Q[1][Q[2]]+'». ')+Q[3];progress(k)}
-const STEPS=['Overview','Risk check','Measured values','Calculate yourself','Read the graph','Interpretation & training','Flashcards'];
+const STEPS=['Overview','Risk check','Measurements','Calculate yourself','Read the graph','Interpretation & training','Flashcards'];
 const HELPT={1:'Read the situation and ask yourself: <b>Does it change heart rate?</b> (e.g. beta blockers) → HR test distorted, choose another test. <b>Are precautions needed?</b> (e.g. insulin, asthma) → test with precautions. <b>Is it a warning sign?</b> (fever, chest pressure, fainting, very high blood pressure) → do not test, refer to a doctor. Always justify with the effect on the test.',
 2:'Take the values from the case. Decimals with comma or point. «Load example» shows a fully completed case, «New practice case» invents a new one.',
 3:'Work through the steps from top to bottom. The formulas and tables are in the «Look up» box. If something is wrong, «Check» shows a hint – small rounding differences are accepted.',
@@ -6963,7 +7034,7 @@ function laktat(){
   const chips=[];if(SOL('l'))for(const[r,z,c]of[[r2,2,'var(--ink)'],[r4,4,'var(--ink)']])if(r){lines.push({p:[[xs[0],z],[r.x,z]],c,w:2.5,dur:.7,dash:1},{p:[[r.x,z],[r.x,0]],c,w:2.5,dur:.6,dash:1});chips.push({axis:'x',v:r.x,t:fx(r.x)})}
   if(SOL('l')){if(r2)marks.push({x:r2.x,y:2,c:'var(--ink)'});if(r4)marks.push({x:r4.x,y:4,c:'var(--ink)'})}
   chart($('l-svg'),{a:anim.l,xs,ys,xl:u==='W'?'Power (W)':'Speed (km/h)',yl:'Lactate mmol/L',pts:d.map(r=>[r[0],r[2]]),lines,marks,chips})} else $('l-svg').innerHTML='';
- $('l-res').innerHTML=d.length<3?'<p class="warn">Enter at least three stages.</p>':`<div class="big val">${r4?fx(r4.x):'–'} at 4 mmol/L</div>`+row('2 mmol/L',r2?fx(r2.x)+' · HR '+f(r2.h,0):'–')+row('4 mmol/L',r4?fx(r4.x)+' · HR '+f(r4.h,0):'–')+(r4&&u==='W'?row('4 mmol/L relative',f(r4.x/kg,2)+' W/kg'):'')+(r2&&r4?row('Zone 1 (below 2 mmol/L)','to '+fx(r2.x))+row('Zone 2 (2–4 mmol/L)',fx(r2.x)+' – '+fx(r4.x))+row('Zone 3 (above 4 mmol/L)','above '+fx(r4.x)):'')+
+ $('l-res').innerHTML=d.length<3?'<p class="warn">Enter at least three stages.</p>':`<div class="big val">${r4?fx(r4.x):'–'} at 4 mmol/L</div>`+row('2 mmol/L',r2?fx(r2.x)+' · HR '+f(r2.h,0):'–')+row('4 mmol/L',r4?fx(r4.x)+' · HR '+f(r4.h,0):'–')+(r4&&u==='W'?row('4 mmol/L relative',f(r4.x/kg,2)+' W/kg'):'')+(r2&&r4?row('Zone 1 (below 2 mmol/L)','by '+fx(r2.x))+row('Zone 2 (2–4 mmol/L)',fx(r2.x)+' – '+fx(r4.x))+row('Zone 3 (above 4 mmol/L)','above '+fx(r4.x)):'')+
  `<p class="note">${tip('Limitations of the test: 2 and 4 mmol/L are fixed conventions. For comparison with a retest, protocol, measurement site, preparation and model must stay the same. A right shift of the curve means: same power output with less lactate.',new Set(UV.l))}</p>`;
  const st=(z,r)=>r?`between ${f(d[r.i-1][0],dp)} and ${f(d[r.i][0],dp)} ${u}`:'not reached';
  checks('l',[{q:'Load at 2 mmol/L',hint:'Stages '+st(2,r2)+' · P₁ + (P₂ − P₁) × (2 − La₁) ÷ (La₂ − La₁)',unit:u,v:r2?r2.x:NaN,tol:u==='W'?3:0.15,d:dp,tip:'Find the two stages between which 2 mmol/L lies, and interpolate linearly.'},
@@ -7163,7 +7234,7 @@ function axPlaus(m){const S=m.snap||{},F=[],num=v=>{const x=parseFloat(String(v)
 function axLiveCheck(m){const k=kdByName(m.p),con=k&&k.cons,v=m.v||{},S=m.snap||{},R=m.R||{},rest=R.rhf||v.rhf||(LV&&LV.R&&LV.R.rhf),bp=R.sys||R.bp||v.sys;
  return [{q:'Consent',a:con?(con.how==='sign'?'signed digitally':con.how==='oral'?'given verbally':'written')+(con.edu?' · Ausbildungszweck':''):'missing – obtain verbally or in writing',ok:!!con,c:'recorded'},
   {q:'Resting values',a:rest||bp?[rest?'HF '+rest:'',bp?'BD '+bp:''].filter(Boolean).join(' · '):'missing',ok:!!(rest||bp),c:'entered'},
-  {q:'Measured values',a:S.big&&S.big!=='–'?'complete':'incomplete',ok:!!(S.big&&S.big!=='–'),c:'complete'},
+  {q:'Measurements',a:S.big&&S.big!=='–'?'complete':'incomplete',ok:!!(S.big&&S.big!=='–'),c:'complete'},
   {q:'Result',a:(S.big||'–')+(S.cat?' · '+S.cat:''),ok:!!(S.big&&S.big!=='–'),c:'calculated'},
   {q:'Training plan',a:m.tp||(S.plan&&S.plan.length)?'created':'missing',ok:!!m.tp||!!(S.plan&&S.plan.length),c:'ja'},(()=>{const P=axPlaus(m);return {q:'Values plausible',a:P.length?P.join(' · '):'no issues',ok:!P.length,c:'plausible'}})()]}
 function axLive(){const box=$('au-work'),m=axLiveM(),ts=axLiveTests(),due=AX.due?dueTxt(AX.due):'';
@@ -7823,14 +7894,14 @@ let BTCL=null;function btClsLoad(id){id=id||'btcls';const fill=L=>{const s=$(id)
 function btNeedCls(){if(BTH.cls)return true;const s=$('btcls');if(s){s.focus();s.classList.add('need');setTimeout(()=>s.classList.remove('need'),1200)}return false}
 const btDay=d=>new Date(d).toLocaleDateString('de-CH',{weekday:'short',day:'2-digit',month:'2-digit'});
 function btTasks(){const el=$('bttasks');if(!el||!btDB())return;btCall('bt_task_get',{me:rkName()}).then(L=>{L=Array.isArray(L)?L:[];if(!L.length){el.innerHTML='';return}
- el.innerHTML=`<h4 class="lkh">Battle task</h4>`+L.map(t=>{const d=Math.min(t.done,t.n),ok=d>=t.n;return `<div class="bttask${ok?' ok':''}" style="--gc:${(BTG.find(x=>x.id===t.game)||{}).c||'#7048e8'}">${btIco(t.game)}<span><b>${t.n}× ${esc(btGN(t.game))}</b><small>${t.due_at?'to '+btDay(t.due_at)+' · ':''}${ok?'Done':d+' of '+t.n+' played'}</small><i class="btpb"><i style="width:${d/t.n*100}%"></i></i></span>${ok?'':`<button class="main" data-btg="${t.game}">Play</button>`}</div>`}).join('')}).catch(()=>{})}
+ el.innerHTML=`<h4 class="lkh">Battle task</h4>`+L.map(t=>{const d=Math.min(t.done,t.n),ok=d>=t.n;return `<div class="bttask${ok?' ok':''}" style="--gc:${(BTG.find(x=>x.id===t.game)||{}).c||'#7048e8'}">${btIco(t.game)}<span><b>${t.n}× ${esc(btGN(t.game))}</b><small>${t.due_at?'by '+btDay(t.due_at)+' · ':''}${ok?'Done':d+' of '+t.n+' played'}</small><i class="btpb"><i style="width:${d/t.n*100}%"></i></i></span>${ok?'':`<button class="main" data-btg="${t.game}">Play</button>`}</div>`}).join('')}).catch(()=>{})}
 function btOv(){if(!btNeedCls())return;const ov=lkOv('bt');ov.innerHTML=`<div class="lvbox btbox">${btTop('Class '+BTH.cls,1)}<div id="btov"><p class="btnote">Loading …</p></div></div>`;
  btCall('battle_class',{class_name:BTH.cls,days:30}).then(R=>{const el=$('btov');if(!el)return;if(!R){el.innerHTML='<p class="btnote">No data.</p>';return}
   const B=R.battles||[],P=R.players||[],G=R.games||[],T=R.tasks||[],TO=R.tours||[];
   el.innerHTML=`<div class="btstats"><div><b>${B.length}</b><small>Battles (30 days)</small></div><div><b>${P.length}</b><small>active learners</small></div><div><b>${TO.length}</b><small>Tournaments</small></div></div>
   ${G.length?`<h4 class="lkh">Games · share correct</h4>${G.map(g=>`<div class="btgrow" style="--gc:${(BTG.find(x=>x.id===g.game)||{}).c}">${btIco(g.game)}<span><b>${esc(btGN(g.game))}</b><small>${g.n}× played</small></span><em class="${g.pct<60?'lo':g.pct<80?'mid':'hi'}">${g.pct==null?'–':g.pct+' %'}</em></div>`).join('')}`:''}
   ${P.length?`<h4 class="lkh">Battle ranking</h4>${P.slice(0,15).map((p,i)=>`<div class="btprow"><i>${i+1}</i><b>${esc(p.name)}</b><small>${p.w} Siege · ${p.n} Battles</small></div>`).join('')}`:''}
-  ${T.length?`<h4 class="lkh">Battle tasks</h4>${T.map(t=>{const pr=t.prog||[],dn=pr.filter(x=>x.done>=t.n).length;return `<details class="bttk"><summary>${btIco(t.game)}<span><b>${t.n}× ${esc(btGN(t.game))}</b><small>${t.due_at?'to '+btDay(t.due_at)+' · ':''}${dn} of ${pr.length} done</small></span></summary>${pr.map(x=>`<div class="btprow"><b>${esc(x.name)}</b><small>${Math.min(x.done,t.n)}/${t.n}</small>${x.done>=t.n?'<em class="hi">done</em>':''}</div>`).join('')}<button class="btdel" data-bttdel="${t.id}">${btI('trash')}Delete task</button></details>`}).join('')}`:''}
+  ${T.length?`<h4 class="lkh">Battle tasks</h4>${T.map(t=>{const pr=t.prog||[],dn=pr.filter(x=>x.done>=t.n).length;return `<details class="bttk"><summary>${btIco(t.game)}<span><b>${t.n}× ${esc(btGN(t.game))}</b><small>${t.due_at?'by '+btDay(t.due_at)+' · ':''}${dn} of ${pr.length} done</small></span></summary>${pr.map(x=>`<div class="btprow"><b>${esc(x.name)}</b><small>${Math.min(x.done,t.n)}/${t.n}</small>${x.done>=t.n?'<em class="hi">done</em>':''}</div>`).join('')}<button class="btdel" data-bttdel="${t.id}">${btI('trash')}Delete task</button></details>`}).join('')}`:''}
   ${B.length?`<h4 class="lkh">Recent battles</h4>${B.slice(0,30).map(b=>`<div class="btbrow">${btIco(b.game)}<span><b>${esc(b.a)} – ${esc(b.b)}</b><small>${esc(btGN(b.game))} · ${b.mode==='live'?'Live':'Duel'} · ${btDay(b.at)}</small></span><em>${b.as!=null?b.as:'…'} : ${b.bs!=null?b.bs:'…'}</em></div>`).join('')}`:'<p class="btnote">No battles in this class yet.</p>'}`}).catch(()=>{const el=$('btov');if(el)el.innerHTML='<p class="btnote">No connection.</p>'})}
 function btTaskForm(){if(!btNeedCls())return;const ov=lkOv('bt'),fr=new Date();fr.setDate(fr.getDate()+((5-fr.getDay()+7)%7||7));
  ov.innerHTML=`<div class="lvbox btbox">${btTop('Battle task',1)}<p class="btnote">Class ${esc(BTH.cls)} gets a push notification. Duels, live battles and tournaments with this game count.</p>
@@ -7987,6 +8058,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 /* ---------- Was ist neu ---------- */
 const NEWS=[
+ {id:'n261218k2',d:'2026-12-18',r:['coach','admin'],go:'cust',ic:'person',t:['Client profile with overview','Client profile with overview'],x:['Everything at a glance: edit values and goals right in the profile – the next tests take them over automatically.','Everything at a glance: edit values and goals right in the profile – the next tests take them over automatically.']},
  {id:'n261218c1',d:'2026-12-18',r:['stud','admin'],go:'cards',ic:'task',t:['Practise cases now in Flashcards','Practise cases now in Flashcards'],x:['Under Learning › Flashcards, «Practise a case» starts a random case. «Your assignment» shows your latest submissions with feedback.','Under Learning › Flashcards, «Practise a case» starts a random case. «Your assignment» shows your latest submissions with feedback.']},
  {id:'n261218b1',d:'2026-12-18',r:['coach','admin'],go:'',ic:'task',t:['Tap check-in, progress in the report','Tap check-in, progress in the report'],x:['Sleep, stress, energy and mood by tapping; the client report shows which of the 3 steps are already done.','Sleep, stress, energy and mood by tapping; the client report shows which of the 3 steps are already done.']},
  {id:'n261218p2',d:'2026-12-18',r:['coach','basis','doz','stud','admin'],go:'',ic:'cal',t:['Calendar on your overview','Calendar on your overview'],x:['See the month at a glance: tap a day to open it, tap an empty day to add a date.','See the month at a glance: tap a day to open it, tap an empty day to add a date.']},
@@ -8531,7 +8603,7 @@ async function clsPerson(key){const A=clsA(),k=CLS.k,p=CLS.P&&CLS.P[key];if(!A||
  if(!CLS.S||CLS.Sk!==k||Date.now()-CLS.St>60000){CLS.S=await window.oxDB('list_submissions',{p:A.c,class_name:k,days:180}).catch(()=>[]);CLS.Sk=k;CLS.St=Date.now()}
  const S=(Array.isArray(CLS.S)?CLS.S:[]).filter(s=>clsKey(s.student)===key),real=S.filter(s=>s.n>0).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))),ok=real.reduce((t,s)=>t+(s.ok||0),0),nn=real.reduce((t,s)=>t+(s.n||0),0),prac=S.filter(s=>!(s.n>0)).reduce((t,s)=>t+(s.ok||0),0);
  const AO=(CLS.AS||[]).filter(x=>!x.ended_at),pc=nn?Math.round(ok/nn*100):null;
- const asg=AO.length?`<h4 class="lvoh">Assignments</h4><div class="clspa2">${AO.map(x=>{const s=p.as&&p.as[x.id],sub=s&&s.sub&&s.sub.n>0?s.sub:null;return `<div class="clspar"><i class="asgst ${sub?'dn':s?'go':'nw'}">${sub?'Submitted':s?'Started':'Open'}</i><div><b>${esc(asgName(x))}</b><small>${x.due_at?'to '+dueTxt(x.due_at):'no due date'}${s&&!sub?' · started '+clsT(s.started_at):''}</small></div>${sub?`<span class="kosc ${sub.ok/sub.n>=.8?'g':sub.ok/sub.n>=.5?'m':'b'}">${sub.ok}/${sub.n}</span>`:''}</div>`}).join('')}</div>`:'';
+ const asg=AO.length?`<h4 class="lvoh">Assignments</h4><div class="clspa2">${AO.map(x=>{const s=p.as&&p.as[x.id],sub=s&&s.sub&&s.sub.n>0?s.sub:null;return `<div class="clspar"><i class="asgst ${sub?'dn':s?'go':'nw'}">${sub?'Submitted':s?'Started':'Open'}</i><div><b>${esc(asgName(x))}</b><small>${x.due_at?'by '+dueTxt(x.due_at):'no due date'}${s&&!sub?' · started '+clsT(s.started_at):''}</small></div>${sub?`<span class="kosc ${sub.ok/sub.n>=.8?'g':sub.ok/sub.n>=.5?'m':'b'}">${sub.ok}/${sub.n}</span>`:''}</div>`}).join('')}</div>`:'';
  const hist=real.length?`<h4 class="lvoh">Recent submissions</h4><div class="tgrp clsph">${real.slice(0,8).map(s=>`<button type="button" class="kolr" data-clsps="${esc(String(s.id))}"><span class="koi"><b>${esc(caseLbl(s.case_no,s.payload))}</b><small>${msDate(String(s.created_at||'').slice(0,10))}${s.payload&&s.payload.note?' · Note':''}</small></span><span class="kosc ${s.ok/s.n>=.8?'g':s.ok/s.n>=.5?'m':'b'}">${s.ok}/${s.n}</span></button>`).join('')}</div>`:'<p class="clsnote">No submissions yet.</p>';
  const LOG=await window.oxDB('points_log',{p:A.c,class_name:k,student:p.n}).catch(()=>[]);const fix=`<details class="clsfix"><summary>Correct points</summary><p class="note">For example if someone just clicked through. Minus removes points, plus adds points.</p><div class="grid"><label>Points<input id="clsfx-p" type="number" step="10" placeholder="z. B. -300" inputmode="numeric"></label><label>Reason<input id="clsfx-n" maxlength="120" placeholder="e.g. just clicked through flashcards"></label></div><div class="btns"><button class="main" data-clsfix="${esc(key)}">Save correction</button></div><p class="fb" id="clsfx-fb"></p>${Array.isArray(LOG)&&LOG.length?`<ul class="clsfxl">${LOG.map(x=>`<li><b>${x.pts>0?'+':''}${x.pts}</b> ${esc(String(x.note||'').replace(/^Korrektur:\s*/,''))} <small>${msDate(String(x.at).slice(0,10))}</small></li>`).join('')}</ul>`:''}</details>`;
  box(`<div class="clspst"><div><b>${p.pts!=null?p.pts:'–'}</b><span>rank points</span></div><div><b>${real.length}</b><span>Submissions</span></div><div><b>${pc!=null?pc+' %':'–'}</b><span>correct</span></div><div><b>${prac}</b><span>Practice points</span></div></div>${asg}${hist}${fix}`)}
@@ -9023,7 +9095,7 @@ function cardsShow(){let ov=$('cards');if(!ov){ov=document.createElement('div');
  const wn=$('lkwn'),to=L.pts||0,t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0-350)/900);if(!wn.isConnected)return;wn.textContent='+'+Math.round(to*(k<0?0:1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
  requestAnimationFrame(()=>{const f=ov.querySelector('.lkring .fg');if(f)f.style.strokeDashoffset=f.style.getPropertyValue('--o')});
  if(rkOn()&&rkName().length>=2){rkGet(1).then(R=>{R=Array.isArray(R)?R:[];const box=$('lkrk');if(!box||!box.isConnected||!window.OXR)return;const nm=rkName().toLowerCase(),me=R.find(x=>x.me)||R.find(x=>String(x.name||'').trim().toLowerCase()===nm),O=window.OXR,p=(me?me.pts:0)+rkPend(),p0=Math.max(0,p-to),i=O.tierOf(p),i0=O.tierOf(p0),nx=O.T[i+1],pr=x=>{const a=O.T[O.tierOf(x)].p,b=O.T[O.tierOf(x)+1];return b?Math.min(1,(x-a)/(b.p-a)):1};
-  const hd=(k,pp,neu)=>{const n2=O.T[k+1];return `${rkB(k,'sm')}<span><b>${esc(O.T[k].n)}${neu?' <em>New rank!</em>':''}</b><small>${pp} points${n2?' · '+(n2.p-pp)+' more to '+esc(n2.n):' · highest rank'}</small></span>`};
+  const hd=(k,pp,neu)=>{const n2=O.T[k+1];return `${rkB(k,'sm')}<span><b>${esc(O.T[k].n)}${neu?' <em>New rank!</em>':''}</b><small>${pp} points${n2?' · '+(n2.p-pp)+' by '+esc(n2.n):' · highest rank'}</small></span>`};
   box.innerHTML=`<div class="lkrkh">${hd(i0,p0,0)}</div><div class="lkrkb"><i style="width:${pr(p0)*100}%"></i></div>`;
   const bar=()=>box.querySelector('.lkrkb i'),glow=on=>box.querySelector('.lkrkb').classList.toggle('glow',on);
   setTimeout(()=>{if(!box.isConnected)return;glow(true);if(i>i0){bar().style.width='100%';setTimeout(()=>rkUpFx(i0,i,p0,p).then(()=>{if(!box.isConnected)return;const h=box.querySelector('.lkrkh');h.innerHTML=hd(i,p,1);h.classList.add('up');const b=bar();b.style.transition='none';b.style.width='0%';void b.offsetWidth;b.style.transition='';b.style.width=pr(p)*100+'%';setTimeout(()=>glow(false),1500)}),1250)}else{bar().style.width=pr(p)*100+'%';setTimeout(()=>glow(false),1500)}},900)}).catch(()=>{})}}
@@ -9091,8 +9163,8 @@ function pushNudge(){const stud=(document.documentElement.dataset.role||'')==='s
 document.addEventListener('click',e=>{if(!e.target.closest('[data-punx]'))return;try{localStorage.setItem('oxivo-punudge',Date.now())}catch(x){}pushNudge()});
 function asgMark(){setTimeout(()=>{try{pushNudge()}catch(x){}},0);const stud=(document.documentElement.dataset.role||'')==='stud',open=stud?ASGS.filter(x=>!asgDone(x)):[],on=stud&&ASGS.length>0,dn=on&&!open.length;document.documentElement.classList.toggle('asgopen',open.length>0);
  document.querySelectorAll('.st-def .stc[href="#auftrag"]').forEach(c=>{const g=c.parentNode;if(!c.dataset.o)c.dataset.o=c.innerHTML;c.classList.toggle('asgon',open.length>0);c.classList.toggle('asgdn',!!dn);c.classList.toggle('asgmulti',ASGS.length>1);
-  if(on){const nx=open[0]||ASGS[0];const rows=ASGS.length>1?`<span class="asgrows">${ASGS.slice(0,5).map(x=>{const d=asgDone(x),st=d?'Submitted':x.started?'Started':'Open';return `<span class="asgr${d?' dn':''}"><i class="asgst ${d?'dn':asgLate(x)||asgSoon(x)?'due':x.started?'go':'nw'}">${d?st:asgLate(x)?'Overdue':asgSoon(x)?'Due soon':st}</i><b>${esc(asgName(x))}</b><small>${x.due_at?'to '+dueTxt(x.due_at):'no due date'}</small></span>`}).join('')}</span>`:'';
-   c.innerHTML=`<em class="asgb">${dn?'All submitted':open.length>1?open.length+' open assignments':'New assignment'}</em><b>${ASGS.length>1?(dn?'Assignments done':'Next due: '+esc(asgName(nx))):esc(asgName(nx))}</b><span>${dn?'See results in the «Assignment» tab':(nx.due_at?'to '+dueTxt(nx.due_at)+' · '+asgLeft(nx.due_at):(nx.minutes?nx.minutes+' minutes':'no time limit'))+' · in the «Assignment» tab'}</span>${rows}`;if(!dn&&g.firstElementChild!==c)g.insertBefore(c,g.firstElementChild)}else{c.innerHTML=c.dataset.o}});
+  if(on){const nx=open[0]||ASGS[0];const rows=ASGS.length>1?`<span class="asgrows">${ASGS.slice(0,5).map(x=>{const d=asgDone(x),st=d?'Submitted':x.started?'Started':'Open';return `<span class="asgr${d?' dn':''}"><i class="asgst ${d?'dn':asgLate(x)||asgSoon(x)?'due':x.started?'go':'nw'}">${d?st:asgLate(x)?'Overdue':asgSoon(x)?'Due soon':st}</i><b>${esc(asgName(x))}</b><small>${x.due_at?'by '+dueTxt(x.due_at):'no due date'}</small></span>`}).join('')}</span>`:'';
+   c.innerHTML=`<em class="asgb">${dn?'All submitted':open.length>1?open.length+' open assignments':'New assignment'}</em><b>${ASGS.length>1?(dn?'Assignments done':'Next due: '+esc(asgName(nx))):esc(asgName(nx))}</b><span>${dn?'See results in the «Assignment» tab':(nx.due_at?'by '+dueTxt(nx.due_at)+' · '+asgLeft(nx.due_at):(nx.minutes?nx.minutes+' minutes':'no time limit'))+' · in the «Assignment» tab'}</span>${rows}`;if(!dn&&g.firstElementChild!==c)g.insertBefore(c,g.firstElementChild)}else{c.innerHTML=c.dataset.o}});
  document.querySelectorAll('a[href="#auftrag"]:not(.stc)').forEach(t=>{let d=t.querySelector('.asgdot');if(open.length){if(!d){d=document.createElement('i');d.className='asgdot';d.setAttribute('aria-label','Open assignment');t.appendChild(d)}d.textContent=open.length>1?open.length:''}else if(d)d.remove()})}
 function asgChooser(){const box=$('au-asg');if(!box)return;let ch=$('au-asgl');if(ASGS.length<2||(AU&&AU.n&&!AU.done)||(AX&&AX.aid&&!AX.done&&ASGS.some(x=>x.id===AX.aid))){if(ch)ch.remove();return}
  if(!ch){ch=document.createElement('div');ch.id='au-asgl';ch.className='asgl';box.parentNode.insertBefore(ch,box)}
@@ -9108,7 +9180,7 @@ function auFb(){const o=$('au-fb'),A=window.oxAcc&&window.oxAcc(),L=mySubs();if(
 function koRun(k){const o=$('ko-run');if(!o)return;if(!k){o.innerHTML='<p class="read korhint">Tap a class to start an assignment or open the live view.</p>';koLiveStop();return}
  const L=KOLV,act=L&&!L.ended_at,now=Date.now(),kd=L&&L.kind||'fall',due=L&&L.due_at?Date.parse(L.due_at):null;
  const st=(L&&L.students||[]).map(x=>x.sub&&!(x.sub.n>0)?Object.assign({},x,{sub:null}):x),done=st.filter(x=>x.sub).length;
- const strip=KOLVS.length?`<div class="kostrip" role="tablist">${KOLVS.map(x=>{const d=(x.students||[]).filter(y=>y.sub&&y.sub.n>0).length,op=!x.ended_at;return `<button type="button" class="kost${KOLV&&KOLV.id===x.id?' on':''}${op?'':' end'}" data-kosel="${esc(x.id)}"><b>${esc(asgName(x))}</b><small>${op?(x.due_at?'to '+dueTxt(x.due_at):'running'):'ended'} · ${d}/${(x.students||[]).length}</small></button>`}).join('')}<button type="button" class="kost add${KOLSEL==='new'?' on':''}" data-konew><b>+ New assignment</b><small>${KOLVS.filter(x=>!x.ended_at).length} running</small></button></div>`:'';
+ const strip=KOLVS.length?`<div class="kostrip" role="tablist">${KOLVS.map(x=>{const d=(x.students||[]).filter(y=>y.sub&&y.sub.n>0).length,op=!x.ended_at;return `<button type="button" class="kost${KOLV&&KOLV.id===x.id?' on':''}${op?'':' end'}" data-kosel="${esc(x.id)}"><b>${esc(asgName(x))}</b><small>${op?(x.due_at?'by '+dueTxt(x.due_at):'running'):'ended'} · ${d}/${(x.students||[]).length}</small></button>`}).join('')}<button type="button" class="kost add${KOLSEL==='new'?' on':''}" data-konew><b>+ New assignment</b><small>${KOLVS.filter(x=>!x.ended_at).length} running</small></button></div>`:'';
  o.innerHTML=`${strip}<div class="korun"><div class="korh"><b>Assignment ${esc(k)}${L?' · '+AK[kd][0]:''}</b>${act?`<span class="kolv"><span class="kolive"></span>running · ${st.length} started · ${done} submitted</span>`:L?`<span class="kolv">ended · ${st.length} started · ${done} submitted</span>`:''}</div>
  <div class="btns">${act?`<button class="kodel" data-kostop>End assignment</button><button data-korefresh>Refresh</button><button data-koedit><i class="ic ic-timer"></i>Change time</button>`:''}<button data-bqopen><i class="ic ic-beamer"></i>Projector quiz</button></div>${act?'':koInAu()?koForm():`<div class="btns"><button class="main" data-goau><i class="ic ic-task"></i>Start new assignment</button></div>`}
  ${act?`<p class="read">Learners open “Assignment”, enter their name and start. ${L.minutes?L.minutes+' minutes per person':'No time limit'}${due?' · due '+dueTxt(due):''}. The list refreshes every 10 seconds.</p>${due?`<div class="btns"><button data-ics-due="${esc(L.due_at)}" data-ics-t="${esc(AK[kd][0]+' '+k)}"><i class="ic ic-bell"></i>Add due date to calendar</button></div>`:''}`:''}
@@ -10326,8 +10398,8 @@ async function msPDF(m){const J=await needPDF();const DM=await needDMF();const d
   font('bold',7.2,[119,119,119]);doc.setCharSpace(1.2);tx('PERFORMANCE TESTING · TEST REPORT',M,37);doc.setCharSpace(0);font('bold',16,[26,26,26]);tx(S.title,M,44);
   font('bold',12,[26,26,26]);tx(m.p||'–',W-M,38.5,{align:'right'});font('normal',8.5,[85,85,85]);tx([aSA(m),msDate(m.d)].filter(Boolean).join(' · '),W-M,44,{align:'right'});y=52}
  sec('Details');kv([...(S.vr?[['Procedure / variant',S.vr]]:[]),...S.ins.filter(x=>x[0]==='Situation').slice(0,1),...(S.dec?[['Decision “Risk check”',S.dec]]:[])]);
- const ins=S.ins.filter(x=>x[0]!=='Situation'&&!(S.vr&&x[1]===S.vr));if(ins.length){sec('Measured values');kv(ins,3)}
- if(S.tr&&S.tr.length){if(!ins.length)sec('Measured values');table(S.th,S.tr);
+ const ins=S.ins.filter(x=>x[0]!=='Situation'&&!(S.vr&&x[1]===S.vr));if(ins.length){sec('Measurements');kv(ins,3)}
+ if(S.tr&&S.tr.length){if(!ins.length)sec('Measurements');table(S.th,S.tr);
   const xi=Math.max(0,S.th.findIndex(h=>!/^nr\.?$/i.test(h.trim()))),yl=S.th.findIndex(h=>/laktat/i.test(h)),yi=yl>0?yl:S.th.findIndex(h=>/HF/i.test(h));const pts=S.tr.map(r=>[msNum(r[xi]),msNum(r[yi])]).filter(p=>p.every(Number.isFinite));
   if(yi>0&&pts.length>=2){need(64);const gx=M+12,gw=CW-16,gy=y+2,gh=50;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const px=(x1-x0)*.06||1,py=(y1-y0)*.12||1;x0-=px;x1+=px;y0-=py;y1+=py;
    const X=v=>gx+(v-x0)/(x1-x0)*gw,Y=v=>gy+gh-(v-y0)/(y1-y0)*gh;doc.setDrawColor(200);doc.setLineWidth(.15);font('normal',7,[110,110,108]);
@@ -10793,7 +10865,7 @@ function lvReport(m){const S=m.snap,E=lvE;const pv=msPrev(m),plan=aPlan(m),tot=p
  return `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>${E(S.title)} – ${E(m.p)}</title><style>${FFC()}${ACSS}</style></head><body>
  <div class="pg${pv?' pv':''}">${aTop(m)}<div class="ttl"><div><small>Performance testing · Test report</small><h1>${E(S.title)}</h1></div>${aPid(m)}</div>
  ${kv.length?`<section><h2>Details</h2><table class="kv">${S.vr?`<tr><td>Variant</td><td colspan="3">${E(S.vr)}</td></tr>`:''}${kv.map(r=>`<tr>${r.map(([a,b])=>`<td>${E(a)}</td><td>${E(b||'–')}</td>`).join('')}${r.length<2?'<td></td><td></td>':''}</tr>`).join('')}</table></section>`:''}
- ${S.tr&&S.tr.length?(()=>{const B=lvStBorg(m),bc=B&&B.col;return `<section><h2>Measured values</h2><table${S.tr.length>8?' class="many"':''}><thead><tr>${S.th.map(h=>`<th>${E(h)}</th>`).join('')}${bc?'<th>Borg</th>':''}</tr></thead><tbody>${S.tr.map((r,i)=>`<tr>${r.map(c=>`<td>${E(c)}</td>`).join('')}${bc?`<td>${E(String(B.v[i]||'–'))}</td>`:''}</tr>`).join('')}</tbody></table></section>`})():''}
+ ${S.tr&&S.tr.length?(()=>{const B=lvStBorg(m),bc=B&&B.col;return `<section><h2>Measurements</h2><table${S.tr.length>8?' class="many"':''}><thead><tr>${S.th.map(h=>`<th>${E(h)}</th>`).join('')}${bc?'<th>Borg</th>':''}</tr></thead><tbody>${S.tr.map((r,i)=>`<tr>${r.map(c=>`<td>${E(c)}</td>`).join('')}${bc?`<td>${E(String(B.v[i]||'–'))}</td>`:''}</tr>`).join('')}</tbody></table></section>`})():''}
  ${aPlain(m)?`<p class="plain">${E(aPlain(m))}</p>`:''}<section><h2>Result</h2><table class="res">${S.rows.map(([a,b])=>`<tr><td>${E(a)}</td><td>${E(b)}</td></tr>`).join('')}<tr class="fin"><td>Result</td><td><b>${E(S.big)}</b>${S.cat?`<span class="flag" style="border-color:${aTxt(S)};color:${aTxt(S)}">${E(S.cat)}</span>`:''}${(()=>{const K=window.ltShort&&ltShort(m);if(!K)return '';const c={ok:'#1f7a45',warn:'#9a6400',bad:'#b3261e'}[K.lv];return `<span class="flag" style="border-color:${c};color:${c}">${{ok:'valid',warn:'with caution',bad:'invalid'}[K.lv]}</span>`})()}</td></tr></table></section>
  ${A.length>1||S.catNote?`<section><h2>Interpretation</h2>${A.length>1?`<div class="sc">${A.map((x,i)=>`<span class="${i===S.catI?'on':''}"${i===S.catI?` style="background:${aCol(S)};color:${aInk(S)}"`:''}>${E(x)}</span>`).join('')}</div>`:''}<p class="note">${E(S.catNote)}</p></section>`:''}
  ${S.plan.length&&!plan?`<section><h2>Training recommendation</h2>${S.lvl?`<p class="note">${E(S.lvl)}</p>`:''}<ul>${S.plan.map(x=>`<li>${E(x)}</li>`).join('')}</ul></section>`:''}
@@ -11141,8 +11213,8 @@ function tpZones(TP,B){const z=[{n:1,t:'Zone 1 · base',feel:'easy, talking in f
  else if(H)h=[[Math.round(H*.65),Math.round(H*.8)],[Math.round(H*.8)+1,Math.round(H*.87)],[Math.round(H*.87)+1,Math.round(H*.95)]];
  z.forEach((q,i)=>{q.hf=h&&!TP.bb?`${h[i][0]}–${h[i][1]}`:'by Borg';q.h=h?h[i]:null});
  const same=(B.unit==='W'&&TP.mode==='velo')||(B.unit==='km/h'&&TP.mode==='lauf');
- if(B.x2&&B.x4&&same){const u=B.unit,fx=v=>u==='W'?Math.round(v)+' W':tpF1(v)+' km/h ('+tpPace(v)+')';z[0].ld='to '+fx(B.x2);z[1].ld=fx(B.x2)+' – '+fx(B.x4);z[2].ld=fx(B.x4)+' – '+fx(B.x4*1.07)}
- if(B.vk&&TP.mode==='lauf'){const fx=v=>tpF1(v)+' km/h ('+tpPace(v)+')';z[0].ld='to '+fx(B.vk*.85);z[1].ld=fx(B.vk*.85)+' – '+fx(B.vk*.95);z[2].ld=fx(B.vk*.95)+' – '+fx(B.vk*1.05)}
+ if(B.x2&&B.x4&&same){const u=B.unit,fx=v=>u==='W'?Math.round(v)+' W':tpF1(v)+' km/h ('+tpPace(v)+')';z[0].ld='by '+fx(B.x2);z[1].ld=fx(B.x2)+' – '+fx(B.x4);z[2].ld=fx(B.x4)+' – '+fx(B.x4*1.07)}
+ if(B.vk&&TP.mode==='lauf'){const fx=v=>tpF1(v)+' km/h ('+tpPace(v)+')';z[0].ld='by '+fx(B.vk*.85);z[1].ld=fx(B.vk*.85)+' – '+fx(B.vk*.95);z[2].ld=fx(B.vk*.95)+' – '+fx(B.vk*1.05)}
  if(B.pb&&TP.mode==='velo'&&h){const W=x=>Math.max(0,Math.round(((x-B.pa)/B.pb)/5)*5);z.forEach((q,i)=>{const a=W(h[i][0]),b=W(h[i][1]);q.ld=`≈ ${a}–${b} W`+((b>B.whi*1.15||a<B.wlo*.7)?' (estimated)':'')})}
  if(B.v6&&TP.mode==='walk'){const fx=v=>tpF1(v)+' km/h';z[0].ld=fx(B.v6*.8)+' – '+fx(B.v6*.95);z[1].ld='≈ '+fx(B.v6)+' (Testtempo)';z[2].ld='as fast as safely possible, short'}
  return z}
@@ -11422,7 +11494,7 @@ function ckBiz(){const R=(CK.D.ab&&CK.D.ab.rows)||[],now=Date.now(),PB=ckPByCode
 function ckBizView(){const o=$('ckbody');Promise.allSettled([ckLoad('ab','admin_abos'),ckLoad('pp','admin_people',{days:CK.per}),ckLoad('co','admin_cohorts')]).then(([A,,CO])=>{if(CK.tab!=='biz')return;const COH=CO.status==='fulfilled'&&Array.isArray(CK.D.co)?CK.D.co:null;if(A.status==='rejected'){o.innerHTML='<p class="adnote">Subscriptions could not be loaded.</p>';return}
  const B=ckBiz(),now=Date.now(),W=[];for(let i=7;i>=0;i--){const a=now-(i+1)*7*864e5,b=now-i*7*864e5;W.push(B.R.filter(x=>{const t=+new Date(x.created_at);return t>=a&&t<b}).length)}const mw=Math.max(1,...W);
  const TC=['#2fb36b','#22b8cf','#e39b22','#d9a92b','#8e6cf0','#e5484d'];let ti=0;const tile=(n,l,s,w)=>`<div class="ckt ckc${w?' warn':''}" style="--c:${TC[ti++%6]}"><b>${n}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`;
- const row=x=>{const p=B.pf(x),nm=x.name||(p&&p.name)||x.email||'–',sub=[CKABS[x.status]||(x.status==='lifetime'?'Lifetime':x.status),x.plan==='year'?'Year':x.plan==='month'?'Month':/^life/.test(x.plan||'')?'Lifetime':'',x.provider==='apple'?'App Store':x.provider==='google'?'Google Play':'',x.status==='trialing'&&x.trial_end?'Trial until '+ckD(x.trial_end):x.period_end&&x.status!=='lifetime'?(x.cancel_at_end?'ends ':'to ')+ckD(x.period_end):'',p?'last active '+ckAgo(p.last):''].filter(Boolean).join(' · ');
+ const row=x=>{const p=B.pf(x),nm=x.name||(p&&p.name)||x.email||'–',sub=[CKABS[x.status]||(x.status==='lifetime'?'Lifetime':x.status),x.plan==='year'?'Year':x.plan==='month'?'Month':/^life/.test(x.plan||'')?'Lifetime':'',x.provider==='apple'?'App Store':x.provider==='google'?'Google Play':'',x.status==='trialing'&&x.trial_end?'Trial until '+ckD(x.trial_end):x.period_end&&x.status!=='lifetime'?(x.cancel_at_end?'ends ':'by ')+ckD(x.period_end):'',p?'last active '+ckAgo(p.last):''].filter(Boolean).join(' · ');
   return p?`<button class="ckp" data-ckpp="${esc(p.key)}"><span class="ckav a-${p._a}" style="--rc:${CKRC[p.role]}">${esc(ckIni(nm))}</span><span class="ckpi"><b>${esc(nm)}</b><small>${esc(sub)}</small></span><i class="ic ic-chev"></i></button>`:`<div class="ckp"><span class="ckav a-none">${esc(ckIni(nm))}</span><span class="ckpi"><b>${esc(nm)}</b><small>${esc(sub)}</small></span></div>`};
  const sec=(t,L,e)=>`<section class="ckbox"><h4 class="lkh">${t} (${L.length})</h4>${L.length?L.map(row).join(''):`<p class="adnote">${e}</p>`}</section>`;
  o.innerHTML=`<div class="ckgrid4">${tile(B.pay,'Paying subscriptions','')}${tile('CHF '+ckNum(B.mrr,2),'per month (approx.)','CHF '+ckNum(B.mrr*12)+' per year')}${tile(B.trial,'trial',B.trialSoon.length?'ending within 7 days: '+B.trialSoon.length:'',B.trialSoon.length)}${tile(B.life,'Lifetime','CHF '+ckNum(B.lifeSum)+' one-time')}${tile(B.ended?Math.round(B.conv/B.ended*100)+' %':'–','Conversion',`${B.conv} of ${B.ended} paid after the trial`)}${tile(B.canceled,'Ended',B.endSoon.length?'cancelled, still running: '+B.endSoon.length:'')}</div>
@@ -11437,7 +11509,7 @@ function ckBizView(){const o=$('ckbody');Promise.allSettled([ckLoad('ab','admin_
 function ckAsg(L){if(!L||!L.length)return '';const now=Date.now();
  return `<section class="ckbox ckasg"><h4 class="lkh">Running assignments (${L.length})</h4>${L.map(a=>{const kd=a.kind||'fall',t=(a.opts&&a.opts.tests||[]).map(x=>TNAME[x]||x).join(', '),p=a.total?Math.round(a.done/a.total*100):0,du=a.due_at?Date.parse(a.due_at):null,h=du?(du-now)/36e5:null;
   const st=!a.open?'red':p>=80?'green':h!=null&&h<24&&p<50?'red':h!=null&&h<48&&p<80?'amber':'green';
-  return `<div class="ckar"><span class="ckam ${st}" aria-hidden="true"></span><span class="ckai"><b>${esc(a.class)} · ${esc(AK[kd]?AK[kd][0]:kd)}${t?' · '+esc(t):''}</b><small>${du?(a.open?'to '+dueTxt(a.due_at)+' · '+(h<1?'less than 1 h':h<48?Math.round(h)+' h':Math.round(h/24)+' days')+' left':'expired '+dueTxt(a.due_at)):'no due date'}${a.nudged?' · reminded '+ckAgo(a.nudged):''}</small><span class="ckmeter"><i style="--w:${p}%"></i></span></span><span class="ckbig"><b>${a.done}</b>/${a.total}<small>${a.started} started</small></span></div>`}).join('')}<p class="adnote">Traffic light: green from 80 % submitted, yellow if the deadline ends within 2 days and below 80 %, red if less than 1 day is left and below 50 %. Teachers can follow up in Review.</p></section>`}
+  return `<div class="ckar"><span class="ckam ${st}" aria-hidden="true"></span><span class="ckai"><b>${esc(a.class)} · ${esc(AK[kd]?AK[kd][0]:kd)}${t?' · '+esc(t):''}</b><small>${du?(a.open?'by '+dueTxt(a.due_at)+' · '+(h<1?'less than 1 h':h<48?Math.round(h)+' h':Math.round(h/24)+' days')+' left':'expired '+dueTxt(a.due_at)):'no due date'}${a.nudged?' · reminded '+ckAgo(a.nudged):''}</small><span class="ckmeter"><i style="--w:${p}%"></i></span></span><span class="ckbig"><b>${a.done}</b>/${a.total}<small>${a.started} started</small></span></div>`}).join('')}<p class="adnote">Traffic light: green from 80 % submitted, yellow if the deadline ends within 2 days and below 80 %, red if less than 1 day is left and below 50 %. Teachers can follow up in Review.</p></section>`}
 /* --- Kündigungen (Business) und Speicher (Technik) – Cockpit 4 --- */
 const CKWHY={too_expensive:'Too expensive',missing_features:'A feature is missing',unused:'I rarely use it',switched_service:'Switched to another app',too_complex:'Too complicated',low_quality:'Quality',customer_service:'Customer service',other:'Other reason',apple:'App Store – reason pending',ohne:'Not specified'};
 const ckB=n=>n>=1048576?(n/1048576).toFixed(1).replace('.0','')+' MB':Math.max(1,Math.round(n/1024))+' KB';
@@ -11887,7 +11959,7 @@ function st2First(){const r=st2Role(),A0=window.oxAcc&&window.oxAcc();let n='';t
 function st2Loc(){const l=(window.oxLang&&window.oxLang())||'de';return l==='en'?'en-GB':l==='fr'?'fr-CH':'de-CH'}
 function st2Date(){try{const t=new Date().toLocaleDateString(st2Loc(),{weekday:'long',day:'numeric',month:'long'});return t.charAt(0).toUpperCase()+t.slice(1)}catch(e){return ''}}
 function st2Days(iso){const a=new Date(new Date().toDateString()),b=new Date(new Date(iso).toDateString());return Math.round((b-a)/864e5)}
-function st2Due(iso){const n=st2Days(iso);return n<0?'overdue':n===0?'due today':n===1?'due tomorrow':'to '+new Date(iso).toLocaleDateString(st2Loc(),{weekday:'short',day:'numeric',month:'numeric'})}
+function st2Due(iso){const n=st2Days(iso);return n<0?'overdue':n===0?'due today':n===1?'due tomorrow':'by '+new Date(iso).toLocaleDateString(st2Loc(),{weekday:'short',day:'numeric',month:'numeric'})}
 /* Titel nach Lage: erste passende Regel gewinnt, sonst Tageszeit/Wochentag */
 function st2Bd(){let b='';try{b=localStorage.getItem('oxivo-bday')||'';if(!b&&typeof spGet==='function'){const P=spGet();b=P&&P.bd||''}}catch(e){}return b}
 function st2IsBd(){const m=/^(\d{1,2})\.(\d{1,2})/.exec(st2Bd());const d=new Date();return !!(m&&+m[1]===d.getDate()&&+m[2]===d.getMonth()+1)}
@@ -11941,7 +12013,7 @@ function st2Ini(n){return String(n||'?').split(' ').filter(Boolean).slice(0,2).m
 function st2Ekg(){const d='M0 30 L40 30 L48 24 L56 30 L64 30 L70 36 L78 4 L86 50 L92 30 L110 30 L122 21 L136 30 L200 30 L208 24 L216 30 L224 30 L230 36 L238 4 L246 50 L252 30 L270 30 L282 21 L296 30 L360 30';return `<svg class="st2ek" viewBox="0 0 360 60" preserveAspectRatio="none" aria-hidden="true"><path class="e0" d="${d}"/><path class="e1" pathLength="1000" d="${d}"/></svg>`}
 function st2Strip(D){const r=st2Role(),A=(window.oxAcc&&window.oxAcc())||{};let top='',bar='',K=null;
  if(r==='stud'&&D.tier!=null&&window.OXR){const O=window.OXR,T=O.T[D.tier],N=O.T[D.tier+1],pct=N?Math.max(4,Math.min(100,Math.round((D.pts-T.p)/(N.p-T.p)*100))):100,img=typeof rkHide==='function'&&rkHide()?'':`<img src="media/rank/r${D.tier}.webp" alt="" width="50" height="50">`;
-  top=`<button class="st2pt" data-rkopen>${img}<span class="st2pn"><b>${esc(T.n)} · ${O.fmt?O.fmt(D.pts):D.pts}</b><small>${N?(N.p-D.pts)+' to '+esc(N.n):'Highest rank'}</small></span>${D.place?`<em>#${D.place} / ${D.of}</em>`:''}</button>`;
+  top=`<button class="st2pt" data-rkopen>${img}<span class="st2pn"><b>${esc(T.n)} · ${O.fmt?O.fmt(D.pts):D.pts}</b><small>${N?(N.p-D.pts)+' by '+esc(N.n):'Highest rank'}</small></span>${D.place?`<em>#${D.place} / ${D.of}</em>`:''}</button>`;
   bar=`<div class="st2pb"><i style="width:${pct}%;background:linear-gradient(90deg,${T.c[0]},${T.c[2]},${T.c[1]})"></i></div>`;
   K=[[D.wk!=null?'+'+D.wk:'–','this week'],[D.lkp!=null?D.lkp+'%':'–','cards confident'],[(D.asg||[]).length,'open tasks']]}
  else{const nm=r==='stud'?st2First():String(A.l||'').replace(/\s*\(.*?\)\s*/g,' ').trim(),ini=st2Ini(nm),rl=r==='admin'?'Admin':r==='coach'?'Coach':r==='doz'?'Lecturers':'Students';
@@ -12153,7 +12225,7 @@ function hard(L){if(typeof KOL==='undefined'||!Array.isArray(KOL))return null;co
  const B=Object.values(G).filter(x=>x.n>=3&&x.ok/x.n<.7).sort((a,b)=>a.ok/a.n-b.ok/b.n||b.n-a.n)[0];return B||null}
 function sub(L,n){if(typeof KOL==='undefined'||!Array.isArray(KOL))return null;const x=KOL.find(y=>y&&y.payload&&y.payload.aid===L.id&&key(y.student)===key(n));return x?x.id:null}
 function item(x,sel){const kd=x.kind||'fall',op=!x.ended_at,S2=(x.students||[]),d=S2.filter(y=>y&&y.sub&&y.sub.n>0).length,due=x.due_at?Date.parse(x.due_at):NaN;
- return `<button type="button" class="kost au2it${sel?' on':''}${op?'':' end'}" data-kosel="${esc(x.id)}"><span class="au2co">${sv(IC[kd]||IC.fall)}</span><span class="au2tx"><b>${esc(asgName(x))}</b><small>${asgName(x)===kn(kd)?'':esc(kn(kd))+' · '}${op?(ok(due)?'to '+esc(dd(due)):'running'):'ended'}</small></span><span class="au2nm">${d}/${S.ro[x.id]&&ok(S.ro[x.id].total)?Math.max(S.ro[x.id].total,S2.length):S2.length}</span></button>`}
+ return `<button type="button" class="kost au2it${sel?' on':''}${op?'':' end'}" data-kosel="${esc(x.id)}"><span class="au2co">${sv(IC[kd]||IC.fall)}</span><span class="au2tx"><b>${esc(asgName(x))}</b><small>${asgName(x)===kn(kd)?'':esc(kn(kd))+' · '}${op?(ok(due)?'by '+esc(dd(due)):'running'):'ended'}</small></span><span class="au2nm">${d}/${S.ro[x.id]&&ok(S.ro[x.id].total)?Math.max(S.ro[x.id].total,S2.length):S2.length}</span></button>`}
 function act(a,ic,lb,c){return `<button type="button" class="au2a${c?' '+c:''}" ${a}><i>${sv(AI[ic])}</i><span>${lb}</span></button>`}
 function view(k){
  const o=g('ko-run');if(!o||!k)return;const LS=typeof KOLVS!=='undefined'&&Array.isArray(KOLVS)?KOLVS:[];if(!LS.length)return;
@@ -12234,12 +12306,12 @@ const SUM={a:[['Steady-state HR','147 /min at 125 W'],['Nomogram','≈ 3.0 L/min
  k:[['Distance','6 × 400 m + 180 m = 2580 m'],['Formula','(2580 − 504,9) ÷ 44,73'],['HRmax','188 /min measured at the end'],['Result','≈ 46 ml/kg/min · very good']],
  g:[['Distance','7 × 60 m + 12 m = 432 m'],['Predicted value','≈ 450 m (Enright & Sherrill)'],['Trend','from about 30 m an increase is relevant'],['Result','432 m ≈ 96 % – within the expected range']]};
 const S=99,CUES={
- a:[[0,0,'Example','Man · 40 years · 75 kg','#a-sex,#a-age,#a-kg'],[6.86,0,'Measured values','125 W · HR minutes 5 and 6: 146 and 148 → steady state Ø 147','#a-w,#a-h5,#a-h6'],[22.95,0.6,'Step 1','Mark HR 147 on the left on the men’s scale','#a-fig'],[30.59,1.2,'Step 2','Mark 125 W on the right on the men’s scale','#a-fig'],[38.0,2.65,'Step 3','Place a ruler on both points – draw the line','#a-fig'],[43.9,S,'Step 4','Intersection on the middle scale: ≈ 3.0 L/min','#a-fig'],[51.79,S,'Step 5','× 0.83 (40 years) = 2.5 L/min → 2500 ÷ 75 kg ≈ 33 ml/kg/min','#a-res',1],[72.81,S,'Important','Always use the scale for the correct sex','#a-sex']],
- p:[[0,0,'Example','Woman · 52 years · 64 kg','#p-sex,#p-age,#p-kg'],[7.08,0,'Measured values','50 W / HR 112 · 75 W / HR 124 · 100 W / HR 139','#p-rows'],[19.75,1.15,'Step 1','Plot the three stages as points','#p-fig'],[24.84,1.15,'Step 2','HRmax ≈ 208 − 0.7 × 52 ≈ 172 → PWC150 instead of PWC170','#p-var'],[43.34,3.3,'Step 3','Connect stages 2 and 3 and extend to HR 150','#p-fig'],[51.92,S,'Step 4','Straight down to the watt axis: ≈ 118 W','#p-fig'],[59.42,S,'Step 5','118 W ÷ 64 kg ≈ 1.85 W/kg','#p-res',1],[69.56,S,'Retest','Same bike, same cadence, same variant','']],
+ a:[[0,0,'Example','Man · 40 years · 75 kg','#a-sex,#a-age,#a-kg'],[6.86,0,'Measurements','125 W · HR minutes 5 and 6: 146 and 148 → steady state Ø 147','#a-w,#a-h5,#a-h6'],[22.95,0.6,'Step 1','Mark HR 147 on the left on the men’s scale','#a-fig'],[30.59,1.2,'Step 2','Mark 125 W on the right on the men’s scale','#a-fig'],[38.0,2.65,'Step 3','Place a ruler on both points – draw the line','#a-fig'],[43.9,S,'Step 4','Intersection on the middle scale: ≈ 3.0 L/min','#a-fig'],[51.79,S,'Step 5','× 0.83 (40 years) = 2.5 L/min → 2500 ÷ 75 kg ≈ 33 ml/kg/min','#a-res',1],[72.81,S,'Important','Always use the scale for the correct sex','#a-sex']],
+ p:[[0,0,'Example','Woman · 52 years · 64 kg','#p-sex,#p-age,#p-kg'],[7.08,0,'Measurements','50 W / HR 112 · 75 W / HR 124 · 100 W / HR 139','#p-rows'],[19.75,1.15,'Step 1','Plot the three stages as points','#p-fig'],[24.84,1.15,'Step 2','HRmax ≈ 208 − 0.7 × 52 ≈ 172 → PWC150 instead of PWC170','#p-var'],[43.34,3.3,'Step 3','Connect stages 2 and 3 and extend to HR 150','#p-fig'],[51.92,S,'Step 4','Straight down to the watt axis: ≈ 118 W','#p-fig'],[59.42,S,'Step 5','118 W ÷ 64 kg ≈ 1.85 W/kg','#p-res',1],[69.56,S,'Retest','Same bike, same cadence, same variant','']],
  c:[[0,0,'Example','Woman · 24 years · + 1 km/h per stage','#c-rows'],[9.43,1.85,'Step 1','Plot the HR at the end of each stage against speed','#c-fig'],[16.05,2.95,'Step 2','Line through the lower part: + 8 beats per stage','#c-fig'],[24.5,4.1,'Step 3','Line through the upper part: only + 3 to 4 beats','#c-fig'],[32.89,S,'Step 4','Intersection = deflection point: ≈ 14.3 km/h at HR ≈ 173','#c-fig'],[44.55,S,'Step 5','Trend value for comparison – not a reliable training threshold','#c-res',1]],
  l:[[0,0,'Example','Woman · 24 years · treadmill','#l-rows'],[6.32,0,'Protocol','Start 8 km/h · + 2 km/h every 3 min · lactate at end of stage','#l-rows'],[18.01,3.0,'Curve','Up to 10 km/h near resting value, rise from 12 km/h, steep from 14 km/h','#l-fig'],[30.32,4.95,'2 mmol/L','Horizontally to the curve, then read vertically','#l-fig'],[37.44,4.95,'2 mmol/L','≈ 12.3 km/h','#l-fig'],[42.41,S,'4 mmol/L','≈ 14.6 km/h · HR ≈ 172','#l-fig'],[52.34,S,'Important','2 and 4 mmol/L are conventions – always state the model','#l-res',1]],
  g:[[0,0,'Example','Woman · 70 years · 165 cm · 70 kg','#g-sex,#g-age,#g-cm,#g-kg'],[9.69,0,'Step 1','7 laps of 60 m = 420 m','#g-laps'],[16.55,1.4,'Step 2','+ 12 m remaining = 432 m','#g-rest,#g-fig'],[24.26,2.6,'Step 3','Predicted value after Enright & Sherrill ≈ 450 m','#g-fig'],[32.48,S,'Step 4','432 ÷ 450 ≈ 96 % – within the expected range','#g-fig'],[45.11,S,'Step 5','Look at the trend: from about 30 m an increase is relevant','#g-res',1]],
- u:[[0,0,'Example','Man · 45 years · 180 cm · 82 kg','#u-sex,#u-age,#u-cm,#u-kg'],[13.4,0,'Measured values','17:30 min = 17.5 min · HR at finish 150','#u-min,#u-sec,#u-hf'],[26.7,0.9,'Step 1','HRmax ≈ 208 − 0.7 × 45 ≈ 177 → 150 = 85 % → valid','#u-fig'],[46.9,1.8,'Step 2','BMI = 82 ÷ 1.8² = 25.3','#u-fig'],[56.9,S,'Step 3','184.9 − 4.65 × 17.5 − 0.22 × 150 − 0.26 × 45 − 1.05 × 25.3 ≈ 32.3 ml/kg/min','#u-res',1],[83.0,S,'Interpretation','Man, 45 years: fair – retest after 8–12 weeks','#u-fig']],
+ u:[[0,0,'Example','Man · 45 years · 180 cm · 82 kg','#u-sex,#u-age,#u-cm,#u-kg'],[13.4,0,'Measurements','17:30 min = 17.5 min · HR at finish 150','#u-min,#u-sec,#u-hf'],[26.7,0.9,'Step 1','HRmax ≈ 208 − 0.7 × 45 ≈ 177 → 150 = 85 % → valid','#u-fig'],[46.9,1.8,'Step 2','BMI = 82 ÷ 1.8² = 25.3','#u-fig'],[56.9,S,'Step 3','184.9 − 4.65 × 17.5 − 0.22 × 150 − 0.26 × 45 − 1.05 × 25.3 ≈ 32.3 ml/kg/min','#u-res',1],[83.0,S,'Interpretation','Man, 45 years: fair – retest after 8–12 weeks','#u-fig']],
  k:[[0,0,'Example','Woman · 28 years · 400 m track','#k-sex,#k-age'],[9.9,1.2,'Step 1','6 × 400 m + 180 m = 2580 m','#k-laps,#k-rest,#k-fig'],[22.4,S,'Step 2','(2580 − 504.9) ÷ 44.73 ≈ 46.4 ml/kg/min','#k-res',1],[37.1,S,'Interpretation','Woman, 28 years: very good','#k-fig'],[41.8,S,'Step 3','HR at the end 188 = HRmax for the training zones','#k-hf'],[54.3,S,'Important','Pace evenly – no sprint at the start','']]};
 let TR=null;
 const svgA=k=>{const v=document.getElementById(k+'-svg');return v?v.getAnimations({subtree:true}):[]};
@@ -12960,7 +13032,7 @@ function decide(sec){var c=$$('[data-rk]',sec).filter(function(e){return e.check
  var any=c.length||m||bs||bd||hr;sec._dec=any?d[0]:'';
  var el=$('[data-dec]',sec);el.className='krdec '+d[0];el.textContent=(any?'':'Nothing ticked or measured yet – ')+d[1];if(sec._built)try{update(sec)}catch(e){}}
 /* krneu 17.12.: test page layout like endurance tests (see HANDOFF) */
-var STEPS2=[['ue','Test'],['risk','Risk check'],['mess','Measured values'],['graf','Graph'],['train','Training'],['calc','Practise']];
+var STEPS2=[['ue','Test'],['risk','Risk check'],['mess','Measurements'],['graf','Graph'],['train','Training'],['calc','Practise']];
 function lernOk(){var H=document.documentElement;return H.classList.contains('adm')||window.OXKRLERN===true}
 function page(id,i){var t=T[id],k=t.k,D=KD,N=(D.NAME||{})[k]||id,li=function(x){return '<li>'+esc(x)+'</li>'};
  return '<section class="view krv krpage krneu" id="v-'+id+'" data-kr="'+id+'">'+
@@ -13669,7 +13741,7 @@ addEventListener('hashchange',function(){if(on())setTimeout(fcMount,60)});
  const nid=(id,i)=>{let h=2166136261;const s=id+'#'+i;for(let k=0;k<s.length;k++){h^=s.charCodeAt(k);h=Math.imul(h,16777619)>>>0}return h%2000000000};
  function pushReady(){try{const st=pushSt();return !!st.on&&'Notification' in window&&Notification.permission==='granted'}catch(e){return false}}
  function canDeliver(){return native()?!!LN():pushReady()}
- function msg(x,d){if(x.kind==='end'){if(d&&d<new Date(x.due))return{t:'Deadline in 1 hour: '+x.t,b:(x.s?x.s+' · ':'')+'check open submissions',u:'/#kontrolle'};return{t:'Submission closed: '+x.t,b:(x.s?x.s+' · ':'')+'check them now under Check',u:'/#kontrolle'}}if(x.kind==='bt')return{t:'Battle task: '+x.t,b:'to '+fmt(new Date(x.due),true),u:'/#battle'};if(x.kind==='asg')return{t:'Assignment: '+x.t,b:'submission '+fmt(new Date(x.due),true),u:'/#auftrag'};return{t:'Retest: '+x.t,b:(x.s?x.s+' · ':'')+fmtDay(new Date(x.due))+' – arrange an appointment',u:'/'}}
+ function msg(x,d){if(x.kind==='end'){if(d&&d<new Date(x.due))return{t:'Deadline in 1 hour: '+x.t,b:(x.s?x.s+' · ':'')+'check open submissions',u:'/#kontrolle'};return{t:'Submission closed: '+x.t,b:(x.s?x.s+' · ':'')+'check them now under Check',u:'/#kontrolle'}}if(x.kind==='bt')return{t:'Battle task: '+x.t,b:'by '+fmt(new Date(x.due),true),u:'/#battle'};if(x.kind==='asg')return{t:'Assignment: '+x.t,b:'submission '+fmt(new Date(x.due),true),u:'/#auftrag'};return{t:'Retest: '+x.t,b:(x.s?x.s+' · ':'')+fmtDay(new Date(x.due))+' – arrange an appointment',u:'/'}}
  async function unsched(x){if(native()){const L=LN();if(L)try{await L.cancel({notifications:[0,1,2,3].map(i=>({id:nid(x.id,i)}))})}catch(e){}return}
   if(!window.oxDB)return;try{const sub=await pushSub();if(sub)for(let i=0;i<4;i++)window.oxDB('push_plan',{endpoint:sub.endpoint,tag:'rem-'+x.id+'-'+i,at:null,title:'x'}).catch(()=>{})}catch(e){}}
  async function sched(x,silent){await unsched(x);if(!x.on)return;const T=times(x).slice(0,4);if(!T.length)return;
@@ -15137,7 +15209,7 @@ window.addEventListener('storage',sync);
   tabKa:'Classes & access',tabBiz:'Business',tabTxt:'Content',tabTech:'Technique',
   sAcc:'Accesses',sCodes:'All codes',sStats:'Class statistics',sBiz:'Overview',sOrg:'Organisations',sTxt:'Content',sNtc:'Announcements',sUse:'Usage',sTech:'Technique',sErr:'Errors',sFb:'Feedback',
   search:'Search: class, code, name',gCls:'Classes',gDoz:'Lecturers',gCoach:'Trainers & subscriptions',gTest:'Test & Admin',newC:'+ New class or codes',
-  until:'to',stud:'Students',codes:'codes',active:'active',off:'blocked',exp:'expired',soon:'expiring soon',
+  until:'by',stud:'Students',codes:'codes',active:'active',off:'blocked',exp:'expired',soon:'expiring soon',
   codeL:'Access code',noCode:'Code is stored encrypted only',invite:'Send invitation',copy:'Copy',qr:'QR gross',link:'Join link',
   extend:'Extend',lock:'Block',unlock:'Unlock',created:'created',
   kStud:'Students',kPin:'with PIN',kNo:'without PIN',kLock:'blocked',k7:'active in 7 days',
@@ -15844,6 +15916,145 @@ window.oxVbClose=close;
 (function(){function d(){var g=document.querySelector('#v-wahl .wgoals');if(!g)return;var x=g.nextElementSibling;if(!x||!x.classList.contains('wgdesc')){x=document.createElement('p');x.className='wgdesc';x.setAttribute('aria-live','polite');g.parentNode.insertBefore(x,g.nextSibling)}var o=g.querySelector('.wgoal.on small');var t=o?o.textContent:'';if(x.textContent!==t)x.textContent=t}
  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#v-wahl .wgoal,#w-rnd'))setTimeout(d,30)});addEventListener('hashchange',function(){setTimeout(d,300)});setInterval(d,1200);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',d);else d()})();
 /*<MDTKJS*/</script>
+<script>/*KPVJS>*/(function(){
+ if(typeof window.profOpen!=='function')return;
+ const H=document.documentElement,$=i=>document.getElementById(i);
+ const esc=window.esc||(t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]));
+ const SV=p=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+ const IC={a:SV('<path d="M3 12h4l2-6 4 12 2-6h6"/>'),k:SV('<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>'),l:SV('<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>'),go:SV('<path d="M9 6l6 6-6 6"/>')};
+ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ const dch=d=>{if(!d||!/^\d{4}-\d\d-\d\d/.test(d))return '';const p=d.slice(0,10).split('-');return p[2]+'.'+p[1]+'.'+p[0]};
+ const plus=(d,n)=>{const x=new Date(d.slice(0,10)+'T12:00:00');if(isNaN(x))return '';x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+ const kOn=()=>{try{return typeof window.oxKraft==='function'&&window.oxKraft()}catch(e){return false}};
+ const nk=n=>String(n||'').trim().toLowerCase();
+ function krName(id){const t=(window.KRT||[]).find(x=>x.id===id);return t?t.n:id}
+ function ausd(name){let L=[];try{L=msAll().filter(m=>nk(m.p||'–')===nk(name)).sort((a,b)=>(a.d||'').localeCompare(b.d||'')||(a.c||0)-(b.c||0))}catch(e){}const z=L[L.length-1],pv=z?L.slice(0,-1).reverse().find(m=>m.snap&&z.snap&&m.snap.title===z.snap.title):null;
+  let rt='';try{rt=z&&typeof retestOf==='function'?retestOf(z)||'':''}catch(e){}return {n:L.length,z,pv,rt,L}}
+ function kraft(name){let L=[];try{L=JSON.parse(localStorage.getItem('oxivo-kraft-ms')||'[]').filter(m=>m&&nk(m.p)===nk(name)&&/^\d{4}-\d\d-\d\d/.test(m.d||''))}catch(e){}
+  L.sort((a,b)=>a.d.localeCompare(b.d));const z=L[L.length-1],k=new Set(L.map(m=>m.k)).size,pv=z?L.slice(0,-1).reverse().find(m=>m.k===z.k):null;return {n:L.length,k,z,pv,rt:z?plus(z.d,56):'',L}}
+ function lsRaw(name){try{const D=JSON.parse(localStorage.getItem('oxivo-ls-v1')||'{}');const P=Object.values(D.c||{}).find(c=>nk(c.n)===nk(name));if(!P||!P.ls||!P.ls.length)return null;return P.ls.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||''))}catch(e){return null}}
+ function num(v){const x=parseFloat(String(v==null?'':v).replace(',','.'));return isFinite(x)?x:null}
+ function val(b){const x=String(b||'').match(/-?[\d']+(?:[.,]\d+)?/);return x?num(x[0].replace(/'/g,'')):null}
+ function trend(a,b,lowGood){if(a==null||b==null||!b||a===b)return '';const p=Math.round((a-b)/Math.abs(b)*100);if(!p)return '';const up=lowGood==='n'?null:lowGood?p<0:p>0;return `<span class="kpvtr ${up==null?'nt':up?'up':'dn'}">${p>0?'▲':'▼'} ${p>0?'+':''}${p} %</span>`}
+ const card=name=>{try{return kdAll().find(x=>nk(x.n)===nk(name))||null}catch(e){return null}};
+ const bpOf=a=>{const s1=num(a.bps),d1=num(a.bpd),s2=num(a.bps2),d2=num(a.bpd2);if(!s1||!d1)return null;return s2&&d2?[Math.round((s1+s2)/2),Math.round((d1+d2)/2)]:[s1,d1]};
+ 
+ function series(name,f,on){const S=[],C=card(name)||{},R=on?(lsRaw(name)||[]):[];
+  R.forEach(r=>{const a=r.A||{},b=f==='bp'?bpOf(a):null,v=f==='bp'?(b?b[0]:null):num(a[f==='rhf'?'rhr':f]);if(v!=null)S.push({d:r.d||'',v,t:b?b.join('/'):'',o:0})});
+  (C.hx||[]).forEach(h=>{const v=f==='bp'?num(h.bps):num(h[f]);if(v!=null)S.push({d:h.d||'',v,t:f==='bp'?num(h.bps)+'/'+num(h.bpd):'',o:1})});
+  const cv=f==='bp'?num(C.bps):num(C[f]);if(cv!=null&&(f!=='bp'||num(C.bpd)))S.push({d:((f==='bp'||f==='waist')?C.vu:C.u)||'',v:cv,t:f==='bp'?cv+'/'+num(C.bpd):'',o:2});
+  S.sort((x,y)=>x.d.localeCompare(y.d)||x.o-y.o);return S}
+ function newest(name,f,on){const S=series(name,f,on);if(!S.length)return null;const z=S[S.length-1],p=S.filter(x=>x.d<z.d).pop();return {v:z.v,t:z.t||String(z.v),p:p?p.v:null,d:z.d}}
+ 
+ function goals(name,on){const C=card(name)||{},R=on?lsRaw(name):null,r=R&&R[0];if(C.z&&(!r||(C.z.u||'')>=(r.d||'')))return C.z;return r?(r.A||{}):{}}
+ 
+ function sync(name){try{const R=lsRaw(name),r=R&&R[0];if(!r||!r.d)return;const K=kdAll(),c=K.find(x=>nk(x.n)===nk(name));if(!c||(c.u||'')>=r.d)return;const a=r.A||{};let ch=0;
+  const set=(k,v)=>{if(v!=null&&String(c[k]||'')!==String(v)){c[k]=String(v);ch=1}};set('cm',num(a.cm));set('kg',num(a.kg));set('rhf',num(a.rhr));
+  if((c.vu||'')<r.d){set('waist',num(a.waist));const b=bpOf(a);if(b){set('bps',b[0]);set('bpd',b[1])}}
+  if(ch){c.u=r.d;kdPut(K)}}catch(e){}}
+ function ls(name){try{return window.oxLs&&window.oxLs.lsSum?window.oxLs.lsSum(name):null}catch(e){return null}}
+ function due(rt){if(!rt)return '';const t=today();return `<span class="kpvrt${rt<=t?' due':''}">${rt<=t?'Retest due':'Retest'} ${esc(dch(rt))}</span>`}
+ function tile(kind,title,body,act,go){const g=go?' data-kpvgo="'+go+'"':'';return `<button type="button" class="kpvt kpv-${kind}" data-kpv="${kind}"${g}><span class="kpvi">${IC[kind]}</span><span class="kpvb"><small>${title}</small>${body}</span><span class="kpva">${act}${IC.go}</span></button>`}
+ function build(ov,name){const box=ov.querySelector('.lvbox');if(!box||box.querySelector('.kpv'))return;const meta=box.querySelector('.prmeta');if(!meta)return;
+  const A=ausd(name),on=kOn(),T=[];
+  T.push(A.n?tile('a','Endurance',`<b>${esc(A.z.snap.big)}${A.pv?trend(val(A.z.snap.big),val(A.pv.snap.big),/zeit|time|temps|min\b/i.test(A.z.snap.title)&&!/ml\/kg/.test(A.z.snap.big)):''}</b><em>${esc(A.z.snap.title)} · ${esc(dch(A.z.d))}</em>${due(A.rt)}`,A.n===1?'1 Test':A.n+' Tests','sec'):tile('a','Endurance','<b class="kpv0">No endurance test yet</b>','Start test','new'));
+  if(on){const K=kraft(name),S=ls(name);
+   T.push(K.n?tile('k','Strength',`<b>${esc(K.z.big)}${K.pv?trend(val(K.z.big),val(K.pv.big),/ s$|sek|sec/i.test(K.z.big)&&/up|tug|gang/i.test(K.z.k)):''}</b><em>${esc(krName(K.z.k))} · ${esc(dch(K.z.d))}</em>${due(K.rt)}`,K.k===1?'1 Test':K.k+' Tests','sec'):tile('k','Strength','<b class="kpv0">No strength test yet</b>','Choose test','new'));
+   if(S){const c={g:0,y:0,r:0};(S.rows||[]).forEach(x=>{if(c[x.a]!=null)c[x.a]++});
+    T.push(tile('l','Lifestyle',`<b class="kpvamp">${['g','y','r'].filter(a=>c[a]).map(a=>`<span><i class="amp ${a}"></i>${c[a]}</span>`).join('')||'–'}</b><em>Check from ${esc(S.dch)}</em>${due(S.rt)}`,'Open','ls'))}
+   else T.push(tile('l','Lifestyle','<b class="kpv0">No lifestyle check yet</b>','Record now','ls'))}
+  meta.insertAdjacentHTML('afterend',`<div class="kpv"><h3 class="kpvh kpvhh"><span>Overview</span><button type="button" class="kpved" data-kpvedit=""><i class="ic ic-pen"></i>Edit</button></h3>${eck(name,A,on)}<div class="kpvg">${T.join('')}</div>${more(name,A,on)}</div>`);
+  const first=box.querySelector('.prgh')||box.querySelector('.prb');if(first&&!box.querySelector('.kpvsa'))first.insertAdjacentHTML('beforebegin','<h3 class="kpvh kpvsa" id="kpv-a">Endurance</h3>');
+  sel(box)}
+ function eck(name,A,on){const E=[],ch=(l,v,tr,k)=>E.push(k!=null?`<button type="button" data-kpvedit="${k}"><small>${l}</small><b>${esc(v)}${tr||''}</b></button>`:`<span><small>${l}</small><b>${esc(v)}${tr||''}</b></span>`),
+  miss=(l,k)=>E.push(`<button type="button" class="kpve0" data-kpvedit="${k}"><small>${l}</small><b>+ add</b></button>`);
+  const kg=newest(name,'kg',on),cm=newest(name,'cm',on),w=newest(name,'waist',on),hr=newest(name,'rhf',on),bp=newest(name,'bp',on);
+  if(kg)ch('Weight',String(kg.v)+' kg',trend(kg.v,kg.p,'n'),'kg');else miss('Weight','kg');
+  if(kg&&cm&&cm.v>90)ch('BMI',(kg.v/((cm.v/100)**2)).toFixed(1),'', 'cm');else if(!cm)miss('Height','cm');
+  if(w)ch('Waist',String(w.v)+' cm',trend(w.v,w.p,true),'waist');else miss('Waist','waist');
+  if(hr)ch('Resting heart rate',hr.v+' /min',trend(hr.v,hr.p,true),'rhf');else miss('Resting heart rate','rhf');
+  if(bp)ch('Blood pressure',bp.t,trend(bp.v,bp.p,true),'bp');else miss('Blood pressure','bp');
+  let vo=null;try{const v=(A.L||[]).map(m=>({m,v:msVo(m)})).filter(x=>x.v!=null).pop();vo=v&&v.v}catch(e){}if(vo!=null)ch('VO₂max',String(vo)+' ml/kg/min');
+  const R=on?lsRaw(name):null,all=[...(A.L||[]).map(m=>m.d),...(on?kraft(name).L.map(m=>m.d):[]),...(R?R.map(r=>r.d):[])].filter(Boolean).sort();
+  if(all.length)ch('Client since',dch(all[0]));
+  return `<div class="kpve">${E.join('')}</div>`}
+ function more(name,A,on){const t=today(),N=[];
+  if(A.rt)N.push([A.rt,'a',A.z.snap.title,'a:'+A.z.t]);
+  let K=null,R=null;if(on){K=kraft(name);if(K.rt)N.push([K.rt,'k',krName(K.z.k),'k:'+K.z.k]);R=lsRaw(name);const S=ls(name);if(S&&S.rt)N.push([S.rt,'l','Lifestyle check','l:'])}
+  N.sort((x,y)=>x[0].localeCompare(y[0]));
+  const a=goals(name,on),G=[['z1','Short term'],['z2','Medium term'],['z3','Long term']].filter(([k])=>a[k]).map(([k,l])=>`<li><b>${l}${a[k+'d']?' · '+esc(dch(a[k+'d'])):''}</b>${esc(a[k])}</li>`),P=((R&&R[0]&&R[0].plan)||[]).filter(Boolean);
+  const nx=N.length?`<ul class="kpvl">${N.map(([d,k,n,st])=>`<li class="kpvst${d<=t?' due':''}"><button type="button" data-kpvst="${esc(st)}" title="Start test"><i>${IC[k]}</i><span>${esc(n)}</span><b>${d<=t?'due · ':''}${esc(dch(d))}</b><span class="kpvgo">${IC.go}</span></button></li>`).join('')}</ul>`:'<p class="kpvn">No retests planned yet.</p>';
+  const gl=G.length||P.length?`${G.length?`<ul class="kpvz">${G.join('')}</ul>`:''}${P.length?`<p class="kpvs">Next steps</p><ol class="kpvp">${P.slice(0,3).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}`:'<p class="kpvn">No goals yet. <button type="button" class="kpvlk" data-kpvedit="z">Add goals</button></p>';
+  const H=[...(A.L||[]).map(m=>({d:m.d,k:'a',n:m.snap.title,v:m.snap.big})),...(K?K.L.map(m=>({d:m.d,k:'k',n:krName(m.k),v:m.big})):[]),...(R?R.map(r=>({d:r.d,k:'l',n:'Lifestyle check',v:''})):[])].sort((x,y)=>(y.d||'').localeCompare(x.d||'')).slice(0,6);
+  const vl=H.length>1?`<div class="kpvc kpvc3"><p class="kpvs">Latest entries</p><ul class="kpvl">${H.map(x=>`<li><i>${IC[x.k]}</i><span>${esc(x.n)}</span><b>${esc(x.v||'✓')}</b><em>${esc(dch(x.d))}</em></li>`).join('')}</ul></div>`:'';
+  return `<div class="kpvm"><div class="kpvc"><p class="kpvs">Appointments & retests</p>${nx}</div>${on?`<div class="kpvc"><p class="kpvs">Goals<button type="button" class="kpvlk" data-kpvedit="z">Edit</button></p>${gl}</div>`:''}${vl}</div>`}
+ function sel(box){const s=box.querySelector('#prof-t');if(!s||s.dataset.kpv)return;s.dataset.kpv='1';const cur=s.value;
+  const a=[...s.options].map(o=>`<option value="${esc(o.value)}">${esc(o.textContent)}</option>`).join('');let h=`<optgroup label="Endurance">${a}</optgroup>`;
+  if(kOn()){h+=`<optgroup label="Strength">${(window.KRT||[]).map(t=>`<option value="${esc(t.id)}">${esc(t.n)}</option>`).join('')}</optgroup><optgroup label="Lifestyle"><option value="ls">Lifestyle check</option></optgroup>`}
+  s.innerHTML=h;s.value=cur}
+ function lsLoad(cb){if(window.oxLs&&window.oxLs.openFor){cb();return}const sc=document.createElement('script');sc.src='ls.js?v=2';sc.onload=cb;document.head.appendChild(sc)}
+ function startK(name,id){try{localStorage.setItem('oxivo-kr-person',name)}catch(e){}try{profClose()}catch(e){}location.hash=id;
+  setTimeout(()=>{const i=document.querySelector('#v-'+id+' [data-kp]');if(i&&i.value!==name){i.value=name;i.dispatchEvent(new Event('input',{bubbles:true}))}},500)}
+ function startLs(name){let pid=null;try{const D=JSON.parse(localStorage.getItem('oxivo-ls-v1')||'{}'),e0=Object.entries(D.c||{}).find(([k,p])=>p&&nk(p.n)===nk(name));if(e0)pid=e0[0];else{const c=card(name);if(c)pid='k:'+(c.id||nk(c.n))}}catch(e){}
+  lsLoad(()=>{try{profClose()}catch(e){}if(pid&&window.oxLs.openFor)window.oxLs.openFor(pid,name);else if(window.oxLs.open)window.oxLs.open()})}
+ 
+ function startA(name,id){const C=card(name)||{};let L=[];try{L=msAll().filter(m=>nk(m.p||'–')===nk(name)).sort((a,c)=>(c.d||'').localeCompare(a.d||''))}catch(e){}
+  const fm=k=>{for(const m of L){const x=Object.keys(m.v||{}).find(y=>y.endsWith('-'+k)&&m.v[y]!=='');if(x)return m.v[x]}return ''};
+  let age='';try{age=C.bd?oxAgeAt(C.bd):(C.n&&typeof kdAge==='function'?kdAge(C):'')}catch(e){}
+  const P={p:name,sex:C.sex||fm('sex'),age:age||fm('age'),cm:C.cm||fm('cm'),kg:C.kg||fm('kg')};if(C.bd)P.bd=C.bd;if(L[0]&&L[0].tl)P.tl=L[0].tl;Object.keys(P).forEach(k=>{if(P[k]==null||P[k]==='')delete P[k]});
+  try{profClose()}catch(e){}location.hash=id;setTimeout(()=>{const LV=window.oxLV&&window.oxLV();if(!LV||typeof lvOpen!=='function')return;LV.keep=1;LV.P=P;LV.R=C.rhf?{rhf:String(C.rhf)}:null;lvOpen(id)},150)}
+ function startSt(name,st){const k=st.slice(0,1),id=st.slice(2);if(k==='l')startLs(name);else if(k==='k')startK(name,id);else if(id)startA(name,id)}
+ 
+ const FOC={kg:'pe-kg',cm:'pe-cm',rhf:'pe-rhf',waist:'kpe-waist',bp:'kpe-bps',z:'kpe-z1'};let FK=null,PEND=null;
+ function edInject(ov,name){const g=ov.querySelector('.prsd .grid');if(!g||g.querySelector('.kpvx'))return;const on=kOn(),w=newest(name,'waist',on),bp=newest(name,'bp',on),Z=goals(name,on),
+  bpv=bp?bp.t.split('/'):['',''],iv=(id,v,a)=>`<input id="${id}" value="${esc(v==null?'':String(v))}"${a||''}>`;
+  const zh=on?[['z1','Short-term goal'],['z2','Medium-term goal'],['z3','Long-term goal']].map(([k,l])=>`<label>${l}${iv('kpe-'+k,Z[k]||'',' maxlength="140"')}</label><label>by ${iv('kpe-'+k+'d',Z[k+'d']||'',' type="date"')}</label>`).join(''):'';
+  const lw='Waist circumference in cm';
+  const hh=on?`Measurements and goals`:'Measurements';
+  const hn=on?'Changes apply right away to the next tests: endurance, strength and lifestyle check.':'Changes apply right away to the next tests.';
+  const h=`<div class="w kpvx"><b>${hh}</b><small>${hn}</small></div>
+<label>${lw}${iv('kpe-waist',w?String(w.v):'',' inputmode="decimal"')}</label><label>Blood pressure (mmHg)<span class="kpvbp">${iv('kpe-bps',bpv[0],' inputmode="numeric" placeholder="120" aria-label="Blood pressure upper (systolic)"')}<i>/</i>${iv('kpe-bpd',bpv[1]||'',' inputmode="numeric" placeholder="80" aria-label="Blood pressure lower (diastolic)"')}</span></label>${zh}`;
+  const cb=g.querySelector('.kdcbox');if(cb)cb.insertAdjacentHTML('beforebegin',h);else g.insertAdjacentHTML('beforeend',h);
+  if(FK){const f=$(FOC[FK]);FK=null;if(f)setTimeout(()=>{f.scrollIntoView({block:'center'});try{f.focus({preventScroll:true})}catch(e){}},80)}}
+ 
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#prof [data-profsave]');if(!b||!$('kpe-waist'))return;const ov=$('prof'),g=id=>{const x=$(id);return x?x.value.trim():''},fb=$('pe-fb');
+  const err=m=>{e.stopImmediatePropagation();e.preventDefault();if(fb){fb.className='fb no';fb.textContent=m}};
+  const w=g('kpe-waist'),bs=g('kpe-bps'),bd=g('kpe-bpd');
+  if(w&&!(num(w)>=40&&num(w)<=200))return err('Please enter the waist in cm (40–200).');
+  if((bs||bd)&&!(num(bs)>=70&&num(bs)<=260&&num(bd)>=40&&num(bd)<=160&&num(bs)>num(bd)))return err('Please enter blood pressure as two numbers, e.g. 128 / 82.');
+  const old=ov.dataset.name||'',nn=g('pe-n')||old;if(nn.length<2)return;try{if(typeof oxBdPart==='function'&&oxBdPart('pe-bd'))return}catch(x){}
+  const df=id=>{const x=$(id);return x?String(x.defaultValue).trim()!==x.value.trim():false},Z={};let zc=0;['z1','z1d','z2','z2d','z3','z3d'].forEach(k=>{if($('kpe-'+k)){Z[k]=g('kpe-'+k);if(df('kpe-'+k))zc=1}});
+  PEND={nn,v:{kg:g('pe-kg'),cm:g('pe-cm'),rhf:g('pe-rhf'),waist:w,bps:bs,bpd:bd},c:{kg:df('pe-kg'),cm:df('pe-cm'),rhf:df('pe-rhf'),waist:df('kpe-waist'),bp:df('kpe-bps')||df('kpe-bpd')},Z:zc?Z:null}},true);
+ function applyPend(name){const P=PEND;if(!P||nk(P.nn)!==nk(name))return;PEND=null;try{const K=kdAll(),c=K.find(x=>nk(x.n)===nk(name));if(!c)return;const t=today(),h={};
+  ['kg','cm','rhf'].forEach(k=>{if(P.c[k]&&num(P.v[k])!=null)h[k]=String(num(P.v[k]))});
+  if(P.c.waist){if(num(P.v.waist)!=null){c.waist=String(num(P.v.waist));h.waist=c.waist}else delete c.waist}
+  if(P.c.bp){if(num(P.v.bps)&&num(P.v.bpd)){c.bps=String(num(P.v.bps));c.bpd=String(num(P.v.bpd));h.bps=c.bps;h.bpd=c.bpd}else{delete c.bps;delete c.bpd}}
+  if(P.c.waist||P.c.bp||P.c.rhf)c.vu=t;
+  if(Object.keys(h).length){const X=(c.hx||[]).filter(x=>x&&x.d);const o=X.find(x=>x.d===t);if(o)Object.assign(o,h);else X.push(Object.assign({d:t},h));c.hx=X.slice(-60)}
+  if(P.Z)c.z=Object.assign({},P.Z,{u:t});c.u=t;kdPut(K)}catch(e){}}
+ document.addEventListener('click',e=>{const ov=$('prof'),name=ov&&ov.dataset.name;if(!name)return;
+  const n=e.target.closest('#prof [data-profnew]');if(n){const v=($('prof-t')||{}).value||'';if(/^k_/.test(v)){e.stopImmediatePropagation();e.preventDefault();startK(name,v);return}if(v==='ls'){e.stopImmediatePropagation();e.preventDefault();startLs(name);return}if(v){e.stopImmediatePropagation();e.preventDefault();startA(name,v)}return}
+  const ed=e.target.closest('#prof [data-kpvedit]');if(ed){e.preventDefault();FK=ed.dataset.kpvedit||null;profOpen(name,true);return}
+  const st=e.target.closest('#prof [data-kpvst]');if(st){e.preventDefault();startSt(name,st.dataset.kpvst);return}
+  const t=e.target.closest('#prof [data-kpv]');if(!t)return;const k=t.dataset.kpv,go=t.dataset.kpvgo;
+  if(k==='l'){startLs(name);return}
+  if(go==='new'){const s=$('prof-t');if(s){if(k==='k'){const f=(window.KRT||[])[0];if(f)s.value=f.id}s.focus();s.scrollIntoView({block:'center',behavior:'smooth'})}return}
+  const tg=k==='a'?$('kpv-a'):ov.querySelector('.krprof');if(tg)tg.scrollIntoView({block:'start',behavior:'smooth'})},true);
+ 
+ let busy=0;
+ function hook(){if(busy)return;const ov=$('prof');if(!ov||ov.hidden)return;const box=ov.querySelector('.lvbox'),name=ov.dataset.name||'';if(!box)return;busy=1;
+  try{if(ov.querySelector('#pe-n')){if(!ov.querySelector('.kpvx'))edInject(ov,name)}
+   else if(name&&ov.querySelector('.prmeta')&&!ov.querySelector('.kpv')){applyPend(name);sync(name);build(ov,name);
+    if(kOn()&&!window.oxLs&&!window.__kpvLs){window.__kpvLs=1;lsLoad(()=>{const o=$('prof');if(o&&!o.hidden&&o.dataset.name===name){const k=o.querySelector('.kpv');if(k)k.remove();busy=1;try{build(o,name)}finally{busy=0}}})}}}
+  catch(e){}finally{busy=0}}
+ new MutationObserver(hook).observe(document.documentElement,{childList:true,subtree:true});
+ try{const po=window.profOpen;window.profOpen=function(name,edit){try{if(name&&!edit){applyPend(name);sync(name)}}catch(e){}return po.apply(this,arguments)}}catch(e){}
+ 
+ let VO=typeof window.oxLsVitals==='function'?window.oxLsVitals:null,VS='';
+ const vit=function(name){let L=null;try{L=VO?VO(name):null}catch(e){}VS='';const C=card(name);if(C&&C.vu&&(!L||C.vu>(L.d||''))&&(Date.now()-new Date(C.vu+'T12:00:00').getTime())<=31*864e5){const bs=num(C.bps),bd=num(C.bpd),hr=num(C.rhf);if(bs||hr){VS=C.vu;return {d:C.vu,bs,bd,hr}}}return L};
+ try{Object.defineProperty(window,'oxLsVitals',{configurable:true,get(){return vit},set(f){if(f!==vit)VO=f}})}catch(e){}
+ new MutationObserver(()=>{if(!VS)return;document.querySelectorAll('[data-kovvit]:not([data-kpv])').forEach(p=>{p.dataset.kpv='1';const t1='Blood pressure and resting heart rate taken from the client profile of';const t2='– measure again today if needed.';p.textContent=t1+' '+dch(VS)+' '+t2})}).observe(document.documentElement,{childList:true,subtree:true});
+})();/*<KPVJS*/</script>
 <div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:9px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Install</button>
