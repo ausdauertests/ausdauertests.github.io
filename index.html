@@ -950,7 +950,7 @@ html.lvsun body #lv#lv#lv .lvclock #lv-time{font-size:clamp(64px,19vw,120px)!imp
 html.lvsun body #lv#lv#lv .lvclock>div:first-child>b{color:#000!important}
 
 @media(max-width:480px){html body header .brand:has(.oxcalcb){gap:4px}html body header .brand:has(.oxcalcb) .menubtn{width:44px;min-width:44px;height:44px;padding:0!important;justify-content:center;margin-left:0!important}html body header .brand:has(.oxcalcb) .menubtn>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
-@media(max-width:359px){html body header .brand:has(.oxcalcb)>.brhome{display:none}html body header .brand:has(.oxcalcb)>svg{margin-right:auto}}
+@media(max-width:370px){html body header .brand:has(.oxcalcb)>.brhome{display:none}html body header .brand:has(.oxcalcb)>svg{margin-right:auto}}
 
 html body #oxtop#oxtop .oxtt>.oxtab{opacity:1}
 
@@ -9368,9 +9368,9 @@ window.lkDueOpen=function(){cardsOpen('due')};
 
 let EXM=null;
 function exShuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function exIds(sc){sciNames();const SK=SCI.map(x=>'sci_'+x.id),FF=sc&&sc.startsWith('f:')?SCIX().find(f=>f.id===sc.slice(2)):null;return FF?(FF.id==='tests'?Object.keys(QUIZ):FF.ids.map(sciK)):sc?[sc]:Object.keys(QUIZ).concat(SK,ukIds())}
+function exIds(sc){sciNames();const SK=SCI.map(x=>'sci_'+x.id),FF=sc&&sc.startsWith('f:')?SCIX().find(f=>f.id===sc.slice(2)):null;return FF?(FF.id==='tests'?Object.keys(QUIZ):FF.ids.map(sciK)):sc?[sc]:Object.keys(QUIZ).concat(SK,ukIds(),window.oxLkNIds?window.oxLkNIds():[])}
 function exName(sc){if(!sc)return 'Alle Themen';if(sc.startsWith('f:')){const F=SCIX().find(f=>f.id===sc.slice(2));return F?F.n:'Thema'}return TNAME[sc]||'Thema'}
-function exPool(sc){const P=lkUniq(exShuf(exIds(sc).flatMap(id=>((QUIZ[id]||[]).concat(QUIZ2[id]||[])).filter(q=>!qMul(q)&&!qCalc(q)).map(q=>({id,q,ord:exShuf(q[1].map((_,k)=>k))})))));return lkSpread(P.slice(0,20))}
+function exPool(sc){const P=lkUniq(exShuf(exIds(sc).flatMap(id=>((QUIZ[id]||[]).concat(QUIZ2[id]||[])).filter(q=>!qCalc(q)).map(q=>({id,q,ord:exShuf(q[1].map((_,k)=>k))})))));return lkSpread(P.slice(0,20))}
 function exHist(){try{return JSON.parse(localStorage.getItem('oxivo-exh')||'[]')}catch(e){return[]}}
 function exNote(k,n){return Math.round((k/Math.max(1,n)*5+1)*10)/10}
 const exMMSS=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
@@ -9383,34 +9383,36 @@ window.lkExamOpen=function(sc){sciNames();const ov=lkOv('lkex');clearInterval(EX
  ${H.length?`<p class="exh">Letzte Probeprüfungen</p><div class="exhist">${H.map(h=>`<div><b class="${h.note>=4?'ok':'no'}">${h.note.toFixed(1)}</b><span>${esc(exName(h.sc))}<small>${new Date(h.d).toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit'})} · ${h.k}/${h.n} richtig</small></span></div>`).join('')}</div>`:''}</div></div>`};
 function exStart(sc){const P=exPool(sc);if(P.length<5){window.lkExamOpen(sc);return}EXM={sc,P,i:0,a:[],t0:Date.now(),lim:P.length*45000,tk:0};EXM.tk=setInterval(exTick,1000);exShow()}
 function exTick(){if(!EXM||EXM.end)return;const left=EXM.lim-(Date.now()-EXM.t0),o=document.getElementById('exclk');if(o){o.textContent=exMMSS(left);o.classList.toggle('low',left<60000)}if(left<=0)exEnd(true)}
-function exShow(){const E=EXM,c=E.P[E.i],ov=lkOv('lkex');
+function exShow(){const E=EXM,c=E.P[E.i],ov=lkOv('lkex'),mu=qMul(c.q),sel=E.sel||(E.sel=[]);
  ov.innerHTML=`<div class="lvbox lkplay lkexb">${exTop('Probeprüfung · '+exName(E.sc))}<div class="lkhud"><span class="lkcnt"><b>${E.i+1}</b>/${E.P.length}</span><span class="exclk" id="exclk">${exMMSS(E.lim-(Date.now()-E.t0))}</span><button type="button" class="exstop" data-exend>Abgeben</button></div>
   <div class="ckbar">${E.P.map((p,j)=>`<i class="${j<E.i?'c':j===E.i?'c':''}"></i>`).join('')}</div>
-  <div class="lkcard in"><small>${TNAME[c.id]||''}</small><b>${esc(c.q[0])}</b></div>
-  <div class="ckopts lkopts${c.ord.length%2?'':' lk2'}">${c.ord.map((j,n)=>`<button data-exa="${j}" class="in" style="--d:${n*.05}s"><i>${'ABCDE'[n]}</i><span>${esc(c.q[1][j])}</span></button>`).join('')}</div>
+  <div class="lkcard in"><small>${TNAME[c.id]||''}</small><b>${esc(c.q[0])}</b>${mu?`<span class="lkmu">Mehrere Antworten sind richtig – wähle alle passenden.</span>`:''}</div>
+  <div class="ckopts lkopts${c.ord.length%2?'':' lk2'}${mu?' lkm':''}">${c.ord.map((j,n)=>`<button ${mu?`data-exm="${j}" aria-pressed="${sel.includes(j)}"`:`data-exa="${j}"`} class="in${mu&&sel.includes(j)?' sel':''}" style="--d:${n*.05}s"><i>${'ABCDE'[n]}</i><span>${esc(c.q[1][j])}</span></button>`).join('')}</div>${mu?`<div class="btns"><button class="main" data-exnx${sel.length?'':' disabled'}>Weiter</button></div>`:''}
   <p class="lkkey lkkh">Keine Lösung zwischendurch – die Auswertung kommt am Schluss.</p></div>`;const bx=ov.querySelector('.lvbox');if(bx)bx.scrollTop=0}
 function exEnd(timeUp){const E=EXM;if(!E||E.end)return;E.end=1;clearInterval(E.tk);const n=E.P.length;let k=0;
- E.P.forEach((c,j)=>{const a=E.a[j];if(a===undefined)return;const ok=a===c.q[2];if(ok)k++;try{lkSave(c.id,c.q,ok,a)}catch(x){}});
- const note=exNote(k,n),W=E.P.map((c,j)=>({c,a:E.a[j]})).filter(x=>x.a!==x.c.q[2]),used=Math.min(E.lim,Date.now()-E.t0);
+ E.P.forEach((c,j)=>{const a=E.a[j];if(a===undefined)return;const ok=qOk(c.q,a);if(ok)k++;try{lkSave(c.id,c.q,ok,a)}catch(x){}});
+ const note=exNote(k,n),W=E.P.map((c,j)=>({c,a:E.a[j]})).filter(x=>!qOk(x.c.q,x.a)),used=Math.min(E.lim,Date.now()-E.t0);
  try{const H=exHist();H.push({d:Date.now(),sc:E.sc,n,k,note});localStorage.setItem('oxivo-exh',JSON.stringify(H.slice(-20)))}catch(x){}
  E.W=W;const ov=lkOv('lkex');
  ov.innerHTML=`<div class="lvbox lkexb">${exTop('Auswertung')}<div class="exres"><div class="exnote ${note>=4?'ok':'no'}"><b>${note.toFixed(1)}</b><span>${note>=4?'Bestanden':'Nicht bestanden'}</span></div>
   <p class="exsum">${k} von ${n} richtig · ${exName(E.sc)} · Zeit ${exMMSS(used)}${timeUp?' (Zeit abgelaufen)':''}</p>
   ${W.length?`<div class="btns"><button class="main" data-exw>${W.length===1?'Den Fehler üben':'Fehler üben ('+W.length+')'}</button></div>`:'<p class="exsum">Alles richtig – stark!</p>'}
   <div class="btns"><button data-exgo="${esc(E.sc)}">Neue Probeprüfung</button></div>
-  ${W.length?`<p class="exh">Das war falsch</p>${W.map(x=>`<details class="exw"><summary><b>${esc(x.c.q[0])}</b><small>${x.a===undefined?'Nicht beantwortet':'Deine Antwort: '+esc(x.c.q[1][x.a])}</small></summary><p><b>Richtig: ${esc(x.c.q[1][x.c.q[2]])}</b>${x.c.q[3]?' '+esc(x.c.q[3]):''}</p></details>`).join('')}`:''}</div></div>`}
+  ${W.length?`<p class="exh">Das war falsch</p>${W.map(x=>`<details class="exw"><summary><b>${esc(x.c.q[0])}</b><small>${x.a===undefined?'Nicht beantwortet':'Deine Antwort: '+esc(Array.isArray(x.a)?x.a.map(k=>x.c.q[1][k]).join(' · '):x.c.q[1][x.a])}</small></summary><p><b>Richtig: ${esc(qAns(x.c.q))}</b>${x.c.q[3]?' '+esc(x.c.q[3]):''}</p></details>`).join('')}`:''}</div></div>`}
 function exClose(){if(EXM)clearInterval(EXM.tk);EXM=null;const o=$('lkex');if(o){o.hidden=true;o.innerHTML=''}if(![...document.querySelectorAll('.lvov')].some(x=>!x.hidden))document.documentElement.classList.remove('lvon')}
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-exopen]');if(!x)return;const c=$('cards');if(c){c.hidden=true;c.innerHTML=''}window.lkExamOpen(x.dataset.exopen)});
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#lkex'))return;
  const sc=t.closest('[data-exsc]');if(sc){document.querySelectorAll('#lkex [data-exsc]').forEach(b=>{const on=b===sc;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});const g=document.querySelector('#lkex [data-exgo]');if(g)g.dataset.exgo=sc.dataset.exsc;return}
  const go=t.closest('[data-exgo]');if(go){exStart(go.dataset.exgo);return}
+ const m=t.closest('[data-exm]');if(m&&EXM&&!EXM.end){const j=+m.dataset.exm,S=EXM.sel||(EXM.sel=[]),k=S.indexOf(j);if(k<0)S.push(j);else S.splice(k,1);m.classList.toggle('sel',k<0);m.setAttribute('aria-pressed',k<0);const nx=document.querySelector('#lkex [data-exnx]');if(nx)nx.disabled=!S.length;return}
+ const nx=t.closest('[data-exnx]');if(nx&&EXM&&!EXM.end&&(EXM.sel||[]).length){EXM.a[EXM.i]=EXM.sel.slice().sort((x,y)=>x-y);EXM.sel=[];if(EXM.i+1<EXM.P.length){EXM.i++;exShow()}else exEnd(false);return}
  const a=t.closest('[data-exa]');if(a&&EXM&&!EXM.end){EXM.a[EXM.i]=+a.dataset.exa;if(EXM.i+1<EXM.P.length){EXM.i++;exShow()}else exEnd(false);return}
  if(t.closest('[data-exend]')){if(EXM&&!EXM.end){const b=t.closest('[data-exend]');if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Wirklich abgeben?';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='Abgeben'}},3500);return}exEnd(false)}return}
  if(t.closest('[data-exw]')&&EXM&&EXM.W){const W=EXM.W.map(x=>({id:x.c.id,q:x.c.q,ord:exShuf(x.c.q[1].map((_,k)=>k))}));exClose();LK={t:'exw',pool:W,i:0,ans:null,known:0,res:[]};cardsShow();return}
  if(t.closest('[data-exhome]')){if(EXM&&!EXM.end){const b=t.closest('[data-exhome]');if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Prüfung abbrechen?';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent='‹ Zurück'}},3500);return}}const s0=EXM?EXM.sc:'';exClose();cardsHome(s0&&s0.startsWith('f:')?s0.slice(2):undefined);return}
  if(t.closest('[data-exx]')){if(EXM&&!EXM.end){const b=t.closest('[data-exx]');if(!b.classList.contains('arm')){b.classList.add('arm');b.setAttribute('aria-label','Prüfung abbrechen?');toastEx('Nochmals tippen beendet die Prüfung ohne Note.');setTimeout(()=>b.classList.remove('arm'),3500);return}}exClose();const c=$('cards');if(c&&!c.hidden){c.hidden=true;c.innerHTML=''}document.documentElement.classList.remove('lvon');return}});
 function toastEx(m){try{if(typeof oxToast==='function'){oxToast(m);return}}catch(e){}}
-document.addEventListener('keydown',e=>{const o=$('lkex');if(!o||o.hidden)return;if(e.key==='Escape'){if(EXM&&!EXM.end)return;e.stopPropagation();exClose();return}if(EXM&&!EXM.end&&/^[1-5]$/.test(e.key)){const b=o.querySelectorAll('[data-exa]')[+e.key-1];if(b)b.click()}},true);
+document.addEventListener('keydown',e=>{const o=$('lkex');if(!o||o.hidden)return;if(e.key==='Escape'){if(EXM&&!EXM.end)return;e.stopPropagation();exClose();return}if(EXM&&!EXM.end&&/^[1-5]$/.test(e.key)){const b=o.querySelectorAll('[data-exa],[data-exm]')[+e.key-1];if(b)b.click()}if(EXM&&!EXM.end&&e.key==='Enter'){const n=o.querySelector('[data-exnx]:not([disabled])');if(n){e.preventDefault();n.click()}}},true);
 window.lkPlanInfo=function(){try{const X=window.ueExams?window.ueExams():[];if(!X.length)return null;const e=X[0],td=new Date();td.setHours(0,0,0,0);const days=Math.round((new Date(e.d+'T00:00')-td)/864e5),ids=exIds(e.lt||''),Tp=lkTopics().filter(x=>ids.includes(x.id)),rem=Tp.reduce((a,x)=>a+Math.max(0,x.n-x.m),0),S=lkS(),t0=td.getTime();let done=0;for(const k in S){const o=S[k];if(o&&o.t>=t0&&ids.includes(k.split('|')[0]))done++}const tgt=days>0?Math.min(40,Math.max(rem?5:0,Math.ceil(rem/days))):0;return {id:e.id,title:e.t,d:e.d,days,sc:e.lt||'',rem,tgt,done,left:Math.max(0,tgt-done),scn:exName(e.lt||'')}}catch(x){return null}};
 window.lkPlanOpen=function(){const P=window.lkPlanInfo();cardsOpen(P&&P.sc?P.sc:'')};
 window.oxLk=()=>({LK,QUIZ,QUIZ2,SCI,SCIX,axBuild,bqPool});
@@ -16508,7 +16510,7 @@ window.oxVbClose=close;
  if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',function(){run()});
 })();
 /*<RLG*/</script>
-<script>/*LKNJS>*/(function(){var l=(document.documentElement.lang||'de').slice(0,2);if(!/^(en|fr)$/.test(l))l='de';var s=document.createElement('script');s.src='media/lkn/lkn-'+l+'.js?v=87c49272';s.async=true;document.head.appendChild(s)})();/*<LKNJS*/</script>
+<script>/*LKNJS>*/(function(){var l=(document.documentElement.lang||'de').slice(0,2);if(!/^(en|fr)$/.test(l))l='de';var s=document.createElement('script');s.src='media/lkn/lkn-'+l+'.js?v=5b46a366';s.async=true;document.head.appendChild(s)})();/*<LKNJS*/</script>
 <script>/*BQSJS>*/(function(){
  const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const SV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M10 8.5l4 1.8-4 1.8z" fill="currentColor"/></svg>';
@@ -16717,7 +16719,7 @@ window.oxVbClose=close;
 })();
 /*<EWL*/
 </script>
-<script>/*ADKJS>*/(function(){var L=0;function ld(){if(L)return;L=1;var l=(document.documentElement.lang||'de').slice(0,2);if(!/^(en|fr)$/.test(l))l='de';var c=document.createElement('link');c.rel='stylesheet';c.href='media/adk/adk.css?v=f2bdafd2';document.head.appendChild(c);var s=document.createElement('script');s.src='media/adk/adk-'+l+'.js?v=f2bdafd2';s.async=true;document.head.appendChild(s)}var n=0;function ck(){var a=null;try{a=window.oxAcc&&window.oxAcc()}catch(e){}if(a&&(a.r==='admin'||a.s==='admin')){ld();return}if(++n<40)setTimeout(ck,1500)}setTimeout(ck,800);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#adbox,[data-ckopen],#mdadmin'))ld()},true)})();/*<ADKJS*/</script><script>/*FGJS>*/(function(){var P,A=window.oxFgOn=function(){try{return!!window.OXFGALL||oxAcc().r=='admin'}catch(e){return!1}};function L(){return P||(P=new Promise(function(r){var s=document.createElement('script'),l=(window.oxLang?oxLang():'de').slice(0,2);s.src='media/fg/fg-'+(/^(en|fr)$/.test(l)?l:'de')+'.js?v=de522b90';s.onload=function(){r(1)};s.onerror=function(){P=0;r(0)};document.head.appendChild(s)}))}var o=window.fgOpen=function(){A()&&L().then(function(k){k&&fgOpen!=o&&fgOpen()})};document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fgopen]');b&&(e.preventDefault(),fgOpen())});addEventListener('load',function(){setTimeout(function(){A()&&L()},1200)})})();/*<FGJS*/</script>
+<script>/*ADKJS>*/(function(){var L=0;function ld(){if(L)return;L=1;var l=(document.documentElement.lang||'de').slice(0,2);if(!/^(en|fr)$/.test(l))l='de';var c=document.createElement('link');c.rel='stylesheet';c.href='media/adk/adk.css?v=a31015f6';document.head.appendChild(c);var s=document.createElement('script');s.src='media/adk/adk-'+l+'.js?v=a31015f6';s.async=true;document.head.appendChild(s)}var n=0;function ck(){var a=null;try{a=window.oxAcc&&window.oxAcc()}catch(e){}if(a&&(a.r==='admin'||a.s==='admin')){ld();return}if(++n<40)setTimeout(ck,1500)}setTimeout(ck,800);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#adbox,[data-ckopen],#mdadmin'))ld()},true)})();/*<ADKJS*/</script><script>/*FGJS>*/(function(){var P,A=window.oxFgOn=function(){try{return!!window.OXFGALL||oxAcc().r=='admin'}catch(e){return!1}};function L(){return P||(P=new Promise(function(r){var s=document.createElement('script'),l=(window.oxLang?oxLang():'de').slice(0,2);s.src='media/fg/fg-'+(/^(en|fr)$/.test(l)?l:'de')+'.js?v=de522b90';s.onload=function(){r(1)};s.onerror=function(){P=0;r(0)};document.head.appendChild(s)}))}var o=window.fgOpen=function(){A()&&L().then(function(k){k&&fgOpen!=o&&fgOpen()})};document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fgopen]');b&&(e.preventDefault(),fgOpen())});addEventListener('load',function(){setTimeout(function(){A()&&L()},1200)})})();/*<FGJS*/</script>
 <div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:9px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Installieren</button>

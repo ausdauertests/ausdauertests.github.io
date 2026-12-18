@@ -31,7 +31,7 @@ function ini(l){var k=/^Klasse\s+(.+)$/i.exec(String(l||'').trim());if(k){var t=
 function lnk(c){return 'https://oxivo.app/#code='+encodeURIComponent(c)}
 function dt(v){return String(v||'').split('-').reverse().join('.')}
 function first(x){var l=String(x.label||'').replace(/\(.*?\)/g,'').trim();if(x.role==='stud'&&/^Klasse\s/i.test(l))return '';return l.split(/\s+/)[0]||''}
-function msg(x,L){var n=first(x),t=x.role==='stud'&&x.class?TPK[L].replace('{k}',x.class):TPL[L].replace('{g}',n?HI[L][0].replace('{n}',n):HI[L][1]);return t.replace('{c}',x.code).replace('{u}',lnk(x.code)).replace('{d}',dt(x.valid_until))}
+function msg(x,L){var n=first(x),t=x.role==='stud'&&x.class?TPK[L].replace('{k}',x.class):TPL[L].replace('{g}',n?HI[L][0].replace('{n}',n):HI[L][1]);if(!x.valid_until)t=t.replace(/\n[^\n]*\{d\}[^\n]*$/,'');return t.replace('{c}',x.code).replace('{u}',lnk(x.code)).replace('{d}',dt(x.valid_until))}
 function rowsEnh(){var out=document.getElementById('adout'),w=document.getElementById('admcodes');if(!out||!w)return;
  w.classList.add('adkg');
  w.querySelectorAll('.adh').forEach(function(h){var n=h.nextElementSibling;while(n&&!n.classList.contains('adrow2'))n=n.nextElementSibling;var r=n&&n.dataset.r;if(r&&RC[r]){h.style.setProperty('--rc',RC[r][0]);h.classList.add('adkh')}});
@@ -92,7 +92,12 @@ function tabsEnh(){var out=document.getElementById('adout');if(!out)return;
  out.querySelectorAll('.adseen:not(.adk)').forEach(function(e){var b=e.querySelector('b'),sm=e.querySelector('small');e.classList.add('adk');var r=roleOf(sm?sm.textContent:''),c=RC[r]||RC.all;e.style.setProperty('--rc',c[0]);e.insertBefore(avEl(ini(b?b.textContent:''),c),e.firstChild)});
  out.querySelectorAll('.adtm:not(.adk)').forEach(function(e){var b=e.querySelector('.adtmh b');e.classList.add('adk');var h=e.querySelector('.adtmh');if(h)h.insertBefore(avEl(ini(b?b.textContent:''),['#b3243f','#6e1023']),h.firstChild)});
  out.querySelectorAll('[data-oxprev]:not(.adk)').forEach(function(e){var c=RC[e.dataset.oxprev];e.classList.add('adk');if(c){e.style.setProperty('--rc',c[0]);e.style.setProperty('--rc2',c[1])}});
- out.querySelectorAll(':scope>details.adnew').forEach(function(d){d.querySelectorAll('p.adnote').forEach(function(p){var par=p.parentElement;if(par!==d&&par.children.length===1&&!p.classList.contains('adkempty'))p.classList.add('adkempty')})})}
+ out.querySelectorAll(':scope>details.adnew').forEach(function(d){d.querySelectorAll('p.adnote').forEach(function(p){var par=p.parentElement;if(par!==d&&par.children.length===1&&!p.classList.contains('adkempty'))p.classList.add('adkempty')})})
+ var ABC={'ab-p':'#2f9e5a','ab-t':'#2f5fb3','ab-l':'#b8891c','ab-e':'#d99a1e','ab-d':'#b3243f','ab-o':'#4a4e56'};
+ out.querySelectorAll('.abrow:not(.adk)').forEach(function(e){var b=e.querySelector('.abm b'),st=e.querySelector('.abst');e.classList.add('adk');var c='#4a4e56';if(st)Object.keys(ABC).forEach(function(k){if(st.classList.contains(k))c=ABC[k]});e.style.setProperty('--rc',c);e.insertBefore(avEl(ini(b?b.textContent:''),[c,'color-mix(in srgb,'+c+' 60%,#000)']),e.firstChild);
+  var cp=e.querySelector('[data-abcp]');if(cp&&!e.querySelector('[data-adksend]')){var code=cp.dataset.abcp,id='a:'+code;DATA[id]={id:id,label:b?b.textContent.trim():code,code:code,role:'coach',class:'',valid_until:'',last:false,note:''};var s=document.createElement('button');s.type='button';s.className='abcp adkp';s.dataset.adksend=id;s.innerHTML=IC.send+'<span>Code schicken</span>';cp.parentNode.appendChild(s)}});
+ out.querySelectorAll('.orgcard:not(.adk)').forEach(function(e){var av=e.querySelector('.orgav');e.classList.add('adk');var c=av&&av.classList.contains('schule')?RC.stud:av&&av.classList.contains('studio')?RC.coach:RC.all;e.style.setProperty('--rc',c[0]);e.style.setProperty('--rc2',c[1])});
+ [['.orgtop>div',['#2f5fb3','#d99a1e','#2f9e5a']],['.abtop>div',['#2f9e5a','#2f5fb3','#b8891c','#b3243f']]].forEach(function(z){out.querySelectorAll(z[0]+':not(.adk)').forEach(function(e,i){e.classList.add('adk');e.style.setProperty('--kc',e.classList.contains('warn')?(z[0][1]==='a'?'#b3243f':'#d99a1e'):z[1][i%z[1].length])})})}
 var tq=0;var mo2=new MutationObserver(function(){if(tq)return;tq=setTimeout(function(){tq=0;var v=document.getElementById('admv');if(v&&!v.hidden)try{tabsEnh()}catch(e){}},60)});
 (function w3(){var o=document.getElementById('adout');if(o){mo2.observe(o,{childList:true,subtree:true});try{tabsEnh()}catch(e){}}else setTimeout(w3,500)})();
 try{rowsEnh()}catch(e){}
