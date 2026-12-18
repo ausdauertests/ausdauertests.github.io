@@ -5726,7 +5726,43 @@ html.pkanim #st2 .uegrid>.lycol:nth-child(2),html.pkanim #swbox .sw:nth-child(2)
 #st2 .uegrid .uert b,#st2 .uegrid .st2tx b,#st2 .mkn b{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;display:block!important}
 #st2 .uegrid .uert,#st2 .uegrid .st2tx{overflow:hidden!important}
 #swbox .mkw .mkar{min-height:0!important;min-width:0!important;width:30px!important;height:30px!important;padding:0!important}
-#swbox .mkw .mkd,#swbox .mkw .mkn{min-height:0!important}/*<PK*/</style>
+#swbox .mkw .mkd,#swbox .mkw .mkn{min-height:0!important}/*<PK*/
+/*LKKT>*/
+.lkhome .lkhero{background:var(--ktbg);border:1px solid var(--ktbd);border-radius:22px;box-shadow:var(--ktsh);padding:18px;gap:20px}
+.lkhome .lkring{width:112px;height:112px;background:conic-gradient(#2f9e5a calc(var(--p)*1%),var(--ktrbd,var(--line)) 0)}
+.lkhome .lkring:before{inset:10px;background:var(--ktbg)}
+.lkhome .lkring b{font-size:28px;letter-spacing:-.02em}
+.lkhome .lkhero>div:last-child{flex:1;min-width:0}
+.lkhome .lkhero>div>b{font-size:19px;line-height:1.25}
+.lkhome .lkst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 2px}
+.lkhome .lkst span{background:var(--ktrow);border:1px solid var(--ktrbd);border-radius:12px;padding:6px 8px;font-size:11.5px;color:var(--ktsub);line-height:1.25}
+.lkhome .lkst b{display:block;font-size:17px!important;color:var(--ktink)}
+.lkhome .lkhero .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lkhome .lkhero .btns button{flex:1 1 auto;min-height:44px;border-radius:14px}
+.lkhome.lkhome .lkhero .btns button.main{flex:1 1 100%;background:#141414!important;background-image:none!important;color:#fff!important;border-color:#141414!important;box-shadow:0 6px 16px rgba(20,20,20,.18)!important}
+html.oxdark .lkhome.lkhome .lkhero .btns button.main{background:#f2f2f2!important;color:#141414!important;border-color:#f2f2f2!important}
+.lkhome.lkhome .lklink>.ic-chev{opacity:1!important;color:var(--ktink)!important}
+.lkhome .lkh{margin:18px 2px 8px}
+.lkhome .lkgrid{display:grid;gap:10px}
+.lkhome .scifold{position:relative;margin:0;min-height:76px;padding:12px 14px;background:var(--ktbg);border:1px solid var(--ktbd);border-radius:18px;box-shadow:0 4px 12px rgba(58,61,67,.07);transition:transform .12s,box-shadow .12s}
+.lkhome .scifold:hover{border-color:var(--ktbd);transform:translateY(-1px);box-shadow:0 10px 22px rgba(58,61,67,.14)}
+.lkhome .scifold>.sico,.lkhome .scifold>span:first-child:not(.lkn){width:52px;height:52px;border-radius:14px;flex:none;background:linear-gradient(145deg,color-mix(in srgb,var(--mc) 82%,#fff),var(--mc));color:#fff;box-shadow:0 4px 10px color-mix(in srgb,var(--mc) 35%,transparent)}
+.lkhome .scifold .lkn{flex:1;min-width:0}
+.lkhome .scifold .lkn b{font-size:16.5px;line-height:1.25}
+.lkhome .scifold .lkn small{font-size:13px;color:var(--ktsub);margin:2px 0 7px}
+.lkhome .scifold .lkb{height:6px;background:var(--ktrbd,var(--line))}
+.lkhome .scifold .lkb i{background:var(--mc)}
+.lkhome .lkpc{font-style:normal;font-weight:800;font-size:14px;color:var(--ktink);min-width:40px;text-align:right}
+.lkhome .scifold>.ic-chev{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ktrow);box-shadow:var(--ktring);opacity:1}
+.lkhome .lkmore{display:grid;gap:10px;margin-top:14px}
+.lkhome .lklink{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:62px;padding:10px 14px;background:var(--ktbg);border:1px solid var(--ktbd);border-radius:16px;font:inherit;color:var(--ktink);cursor:pointer;text-decoration:none}
+.lkhome .lklink>span:nth-child(2){flex:1;min-width:0}.lkhome .lklink b{display:block;font-size:15px}.lkhome .lklink small{display:block;font-size:12.5px;color:var(--ktsub)}
+.lkhome .lkmi{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--ktmet);box-shadow:var(--ktring);color:var(--ktic);flex:none}
+.lkhome .lklink>.ic-chev{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ktrow);box-shadow:var(--ktring)}
+@media (max-width:520px){.lkhome .lkhero{flex-direction:column;align-items:stretch;text-align:left}.lkhome .lkring{align-self:center}}
+@media (min-width:900px){.lkhome .lkgrid,.lkhome .lkmore{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/*<LKKT*/
+</style>
 <style>/*SPL2>*/#oxsp{flex-direction:column;gap:46px;overflow:hidden}#oxsp .spr{display:none}
 #oxsp .spl{position:relative;width:132px;height:132px}#oxsp svg.spg{position:relative;z-index:1;display:block;width:132px;height:132px;border-radius:0;opacity:1;overflow:visible}
 #oxsp .sprp{position:absolute;left:0;top:0;width:132px;height:132px;border-radius:50%;border:1.5px solid #141414;opacity:0;pointer-events:none}html[data-theme=dark] #oxsp .sprp{border-color:#fff}
@@ -7602,12 +7638,12 @@ function cardsHome(fold){LK={t:'home',pool:[],i:0};const ov=lkOv('cards'),X=lkTo
  const weak=X.filter(x=>x.a&&x.pm<.8).sort((a,b)=>a.pm-b.pm).slice(0,3),strong=X.filter(x=>lkStat(x)[0]==='ok');
  let tip='';if(weak.length)tip=`<div class="lktip no"><b>You should practise these again</b><p>${weak.map(x=>`<button data-ckt="weak:${x.id}">${esc(sn(x))} · ${Math.round(x.pm*100)} %</button>`).join('')}</p><span class="swkhb"><button class="main" data-ckt="weak">Practise weak spots (10 questions)</button><button data-ckweak>See all weak spots</button></span></div>`;
  if(strong.length)tip+=`<div class="lktip ok"><b>You’re confident here</b><p>${strong.map(x=>`<span>${esc(sn(x))}</span>`).join('')}</p></div>`;
- ov.innerHTML=`<div class="lvbox">${top('Learning','Flashcards')}
- <div class="lkhero">${lkRing(pa,'done')}<div><b>${M} of ${N} cards confident</b><small>${A?pm+' % of your answers correct':'No card answered yet'}</small><div class="btns"><button class="main" data-ckt="">Mixed round</button><button data-exopen="">Practice exam</button>${(document.documentElement.dataset.role||'')==='stud'?'<button data-aufz>Practise a case</button>':''}</div></div></div>
+ ov.innerHTML=`<div class="lvbox lkhome">${top('Learning','Flashcards')}
+ <div class="lkhero">${lkRing(pa,'done')}<div><b>${M} of ${N} cards confident</b><small>${A?pm+' % of your answers correct':'No card answered yet'}</small><div class="lkst"><span><b>${A}</b>answered</span><span><b>${M}</b>confident</span><span><b>${A?pm+' %':'–'}</b>correct</span></div><div class="btns"><button class="main" data-ckt="">Mixed round</button><button data-exopen="">Practice exam</button>${(document.documentElement.dataset.role||'')==='stud'?'<button data-aufz>Practise a case</button>':''}</div></div></div>
  ${(()=>{const P=window.lkPlanInfo();if(!P)return '';return `<div class="lktip due lkplan"><b>${P.days===0?'Today: '+esc(P.title):esc(P.title)+' in '+P.days+(P.days===1?' Day':' days')}</b><p class="lkdp">${P.days===0?'Good luck! A short round to warm up?':'Study plan '+esc(P.scn)+': today '+P.tgt+(P.tgt===1?' Card':' cards')+(P.done?' · '+Math.min(P.done,P.tgt)+' done':'')+'. Still '+P.rem+(P.rem===1?' Card':' cards')+' not yet mastered.'}</p><button class="main" data-ckt="${esc(P.sc)}">${P.left?'Study plan round':'Keep practising'}</button></div>`})()}
  ${(()=>{const dn=window.lkDueN();return dn?`<div class="lktip due"><b>Review today</b><p class="lkdp">${dn===1?'One card you got wrong is due again.':dn+' cards you got wrong are due again.'} Repeated after 1, 3 and 7 days – that’s how it sticks.</p><button class="main" data-ckt="due">Review now (${dn})</button></div>`:''})()}
- <h4 class="lkh">Topics</h4>${SCIX().map(f=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);return `<button class="scifold" data-ckf="${f.id}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} cards · ${m} mastered${a?'':' · new'}</small><span class="lkb"><i style="width:${Math.round(m/n*100)}%"></i></span></span><i class="ic ic-chev"></i></button>`}).join('')}${tip}
- <button class="lklink" data-sci>To the learning videos ›</button> <button class="lklink" data-gatex>Exercise: risk check ›</button></div>`}
+ <h4 class="lkh">Topics</h4><div class="lkgrid">${SCIX().map((f,j)=>{const I=X.filter(x=>fo(x)===f.id),n=I.reduce((s,x)=>s+x.n,0),a=I.reduce((s,x)=>s+x.a,0),m=I.reduce((s,x)=>s+x.m,0);if(!n)return '';const pc=Math.round(m/n*100),mc={kurs:'#7a5cd6',tests:'#d64563',bp:'#e0782f',more:'#16897e',kraft:'#4f86e8',ls:'#2f9e5a'}[f.id]||['#4f86e8','#16897e','#e0782f','#7a5cd6'][j%4];return `<button class="scifold" data-ckf="${f.id}" style="--mc:${mc}">${sIco(f.ico,'big')}<span class="lkn"><b>${esc(f.n)}</b><small>${n} cards · ${m} mastered${a?'':' · new'}</small><span class="lkb"><i style="width:${pc}%"></i></span></span><em class="lkpc">${pc}%</em><i class="ic ic-chev"></i></button>`}).join('')}</div>${tip}
+ <div class="lkmore"><button class="lklink" data-sci><span class="lkmi"><i class="ic ic-play"></i></span><span><b>Learning videos</b><small>Tests explained step by step</small></span><i class="ic ic-chev"></i></button><button class="lklink" data-gatex><span class="lkmi"><i class="ic ic-heart"></i></span><span><b>Exercise: risk check</b><small>May I test? – judge cases</small></span><i class="ic ic-chev"></i></button></div></div>`}
 
 
 
