@@ -948,8 +948,14 @@ html.gv2 #oxgate#oxgate#oxgate .gstud,html #oxgate .gstud{color:#5f5f68!importan
 /* Master-Test 18.12. (th_check): Live-Test «Draussen» wieder Schwarz auf Weiss mit grosser Zahl – LVKT (17.12. 14:53) setzte 52 px + --ktink auch im Draussen-Modus */
 html.lvsun body #lv#lv#lv .lvclock #lv-time{font-size:clamp(64px,19vw,120px)!important;color:#000!important}
 html.lvsun body #lv#lv#lv .lvclock>div:first-child>b{color:#000!important}
+/* Master-Test 18.12. (neu.py W): Handy-Widget Kalender – Wochentage mind. 11,5 px wie alle Widget-Texte (waren 11 px) */
+html body #swbox .mkg>span{font-size:11.5px!important}
 /* Master-Test 18.12. (neu.py M): Karte «Profil ergänzen» am Handy unter den Widgets sichtbar – war seit kachel-plus (17.12. 20:24) durch «#ox-start>*:not(#st2)» versteckt */
 html.sw-on:not(.oxtop) body #ox-start>.sacard:not(#st2){display:flex!important}
+/* Master-Test 18.12. (optik.py CLS 0,26 Lernende Handy): Karte erst zeigen, wenn die Widgets stehen – vorher kurz in #st2, dann unter die Widgets verschoben (Startseite sprang) */
+html:not(.oxtop):not(.sw-on) #st2>.sacard{display:none!important}
+/* Master-Test 18.12. (optik.py Flackern «Chat» PC): Nachrichten-Fenster beim Laden schon gross – sprang von «Lade …» (klein, dunkler Hintergrund sichtbar) auf volle Höhe */
+.chbox #chl:has(>p.btnote:only-child){min-height:min(50vh,420px)}
 /* Master-Test 17.12. (optik.py): Eingabefelder im Admin-Formular am Handy mind. 16 px (iPhone zoomt sonst beim Antippen), Etikett Startseite mind. 11 px */
 @media (max-width:760px){.adform input,.adform select,.adform textarea{font-size:16px!important}}
 html #oxgate .gabo .ga\62 e{font-size:11.5px!important}
