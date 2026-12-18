@@ -7619,7 +7619,13 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-tomenu]'))retu
 const PUSHK='oxivo-push';function pushSt(){try{return JSON.parse(localStorage.getItem(PUSHK)||'{}')}catch(e){return{}}}function pushPut(o){try{localStorage.setItem(PUSHK,JSON.stringify(o))}catch(e){}}
 const PUSHT={asg:['Nouveau devoir','stud'],due:['Rendu bientôt dû','stud'],fb:['Retour de l’enseignant·e','stud'],sub:['Nouveaux rendus','doz'],end:['Devoir terminé','doz'],rt:['Retest d’un·e client·e à faire','coach'],chat:['Messages','coach'],team:['Équipe et client·e·s transmis·es','coach'],bt:['Battles et tournois',['stud','doz']],nud:['Nouvelles fonctions et rappels','coach']};
 function pushRoles(){const r=document.documentElement.dataset.role||'all';return r==='stud'?['stud','coach']:r==='doz'?['doz','coach']:r==='coach'?['coach']:['stud','doz','coach']}
-function pushOk(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+function pushOk(){return pushNat()||'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+/*PNAT*/
+function pushNat(){try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins&&Capacitor.Plugins.PushNotifications)}catch(e){return false}}
+const PNK='oxivo-apns';function pushNatTok(){try{return localStorage.getItem(PNK)||''}catch(e){return''}}
+function pushNatReg(){const P=Capacitor.Plugins.PushNotifications;return new Promise((res,rej)=>{let done=0;const fin=(f,v)=>{if(done)return;done=1;f(v)};P.addListener('registration',t=>{try{localStorage.setItem(PNK,t.value)}catch(e){}fin(res,t.value)});P.addListener('registrationError',e=>fin(rej,new Error(e&&e.error||'registration')));Promise.resolve(P.register()).catch(e=>fin(rej,e));setTimeout(()=>fin(rej,new Error('timeout')),15000)})}
+(function(){if(!pushNat())return;const P=Capacitor.Plugins.PushNotifications;try{P.addListener('pushNotificationActionPerformed',a=>{const d=a&&a.notification&&a.notification.data||{},u=d.url;if(u&&typeof u==='string'){try{const x=new URL(u,location.origin);if(x.origin===location.origin){if(x.hash&&/^\/(index\.html|en\.html|fr\.html)?$/.test(x.pathname))location.hash=x.hash;else location.href=x.href}}catch(e){}}})}catch(e){}
+ setTimeout(async()=>{try{const st=pushSt();if(!st.on)return;const pm=await P.checkPermissions();if(pm.receive!=='granted')return;await pushNatReg();await pushSave()}catch(e){}},3000)})();
 function oxNative(){try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(x){return false}}
 (function(){try{if(/^android-app:\/\//.test(document.referrer||''))localStorage.setItem('oxivo-twa','1');if(localStorage.getItem('oxivo-twa')==='1')document.documentElement.classList.add('oxtwa')}catch(x){}})();
 
@@ -7650,20 +7656,21 @@ if(location.hash==='#abo')setTimeout(()=>{if(aboIsMine())aboOpen()},800);
 (function(){if(!oxNative())return;document.documentElement.classList.add('oxnat');try{const m=document.querySelector('meta[name=viewport]');if(m)m.content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no'}catch(x){}const b=document.getElementById('instb');if(b){b.hidden=true;b.style.display='none'}})();
 function pushIOS(){if(oxNative())return false;return /iPhone|iPad|iPod/.test(navigator.userAgent)&&!(matchMedia('(display-mode: standalone)').matches||navigator.standalone)}
 function pushB64(b){const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))}
-async function pushSub(){const reg=await navigator.serviceWorker.ready;return reg.pushManager.getSubscription()}
+async function pushSub(){if(pushNat()){const t=pushNatTok();return t?{endpoint:'apns:'+t,toJSON(){return {endpoint:'apns:'+t,apns:t}},unsubscribe:async()=>{try{localStorage.removeItem(PNK)}catch(e){}}}:null}const reg=await navigator.serviceWorker.ready;return reg.pushManager.getSubscription()}
 async function pushSave(){const st=pushSt(),A=window.oxAcc&&window.oxAcc();if(!st.on||!A||!window.oxDB||!pushOk())return;const sub=await pushSub();if(!sub)return;await window.oxDB('push_save',{p:A.c,sub:sub.toJSON(),prefs:Object.assign({},st.prefs||{},{lang:(document.documentElement.lang||'de').slice(0,2)}),student:(typeof rkName==='function'?rkName():'')||null});pushRetests()}
 async function pushOn(){const say=t=>{document.querySelectorAll('#pu-fb,.punfb').forEach(x=>x.innerHTML=t)};
  if(pushIOS()){say('Sur l’iPhone, ajoute d’abord Oxivo à l’écran d’accueil (Partager → «Sur l’écran d’accueil») et ouvre-le depuis là.');return}
  if(!pushOk()){say('Ce navigateur ne prend pas en charge les notifications push.');return}
  const A=window.oxAcc&&window.oxAcc();if(!A||!window.oxDB){say('Les notifications push ne fonctionnent qu’avec un code d’accès et Internet.');return}
+ if(pushNat()){try{const P=Capacitor.Plugins.PushNotifications;let pm=await P.checkPermissions();if(pm.receive!=='granted')pm=await P.requestPermissions();if(pm.receive!=='granted'){say('Les notifications sont bloquées. Autorise-les pour Oxivo dans les réglages de l’iPhone.');return}await pushNatReg();const st=pushSt();st.on=1;st.prefs=st.prefs||{};pushPut(st);await pushSave();pushUI();say('✓ Les notifications sont activées.')}catch(e){say('Cela n’a pas fonctionné : '+esc(e&&e.message||'inconnu'))}return}
  try{const pm=await Notification.requestPermission();if(pm!=='granted'){say('Les notifications sont bloquées. Autorise-les pour Oxivo dans les réglages de l’appareil.');return}
   const key=await window.oxDB('push_pubkey',{});const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushB64(key)});
   const st=pushSt();st.on=1;st.prefs=st.prefs||{};pushPut(st);await pushSave();pushUI();say('✓ Les notifications push sont activées.')}catch(e){say('Cela n’a pas fonctionné : '+esc(e&&e.message||'inconnu'))}}
 async function pushOff(){const st=pushSt();st.on=0;pushPut(st);try{const sub=await pushSub();if(sub){if(window.oxDB)await window.oxDB('push_delete',{endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe()}}catch(e){}pushUI()}
-function pushUI(){try{pushNudge()}catch(x){}const o=$('mdpush');if(!o)return;if(oxNative()){o.innerHTML='<div class="purow"><span><b>Notifications push</b><small>Dans l’app, elles arriveront avec une prochaine mise à jour. Tu vois les devoirs en ouvrant l’app.</small></span></div>';return}const st=pushSt(),on=!!st.on&&pushOk()&&Notification.permission==='granted',rs=pushRoles(),P=st.prefs||{};
+function pushUI(){try{pushNudge()}catch(x){}const o=$('mdpush');if(!o)return;if(oxNative()&&!pushNat()){o.innerHTML='<div class="purow"><span><b>Notifications push</b><small>Mets à jour l’app dans l’App Store – les notifications fonctionneront aussi ici.</small></span></div>';return}const st=pushSt(),on=!!st.on&&pushOk()&&(pushNat()?!!pushNatTok():Notification.permission==='granted'),rs=pushRoles(),P=st.prefs||{};
  o.innerHTML=`<div class="purow"><span><b>Notifications push</b><small>${on?'Activées sur cet appareil':'Rappels directement sur le mobile'}</small></span><button class="${on?'':'main'}" data-pu="${on?'off':'on'}">${on?'Désactiver':'Activer'}</button></div>
  ${on?`<div class="pulist">${Object.entries(PUSHT).filter(([k,[l,r]])=>[].concat(r).some(x=>rs.includes(x))).map(([k,[l]])=>`<label class="pusw"><span>${l}</span><input type="checkbox" data-pup="${k}"${P[k]==='0'?'':' checked'}></label>`).join('')}</div>`:''}<p class="fb" id="pu-fb" aria-live="polite"></p>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pu]');if(!b)return;if(b.dataset.pu==='on')pushOn();else pushOff()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pu]');if(!b)return;if(b.dataset.pu==='on')pushOn();else pushOff()});window.pushOn=pushOn;
 document.addEventListener('change',e=>{const t=e.target.closest('[data-pup]');if(!t)return;const st=pushSt();st.prefs=st.prefs||{};st.prefs[t.dataset.pup]=t.checked?'1':'0';pushPut(st);pushSave().catch(()=>{})});
 async function pushRetests(){const st=pushSt();if(!st.on||(st.prefs||{}).rt==='0'||!window.oxDB)return;let sub;try{sub=await pushSub()}catch(e){return}if(!sub)return;
  const by={},td=new Date().toISOString().slice(0,10);try{const M=msAll(),last={};M.forEach(m=>{const n=(m.p||'').trim().toLowerCase();if(!n)return;if(!last[n]||(m.d||'')>(last[n].d||''))last[n]=m});Object.values(last).forEach(m=>{const r=retestOf(m);if(r&&r>=td)by[r]=(by[r]||0)+1})}catch(e){return}
@@ -9531,8 +9538,8 @@ function auAsg(){const A=window.oxAcc&&window.oxAcc(),b=$('au-asg'),nl=$('au-nl'
  auFb();rkLoad()}
 
 function pushNudge(){const stud=(document.documentElement.dataset.role||'')==='stud';let n=$('punudge');
- if(oxNative()){if(n)n.remove();return}
- let on=false;try{on=!!pushSt().on&&pushOk()&&Notification.permission==='granted'}catch(x){}
+ if(oxNative()&&!pushNat()){if(n)n.remove();return}
+ let on=false;try{on=!!pushSt().on&&pushOk()&&(pushNat()?!!pushNatTok():Notification.permission==='granted')}catch(x){}
  let dis=0;try{dis=+localStorage.getItem('oxivo-punudge')||0}catch(x){}
  if(!stud||on||Date.now()-dis<5*864e5){if(n)n.remove();return}
  const g=document.querySelector('.st-def .stc[href="#auftrag"]');const grid=g&&g.parentNode;if(!grid)return;
