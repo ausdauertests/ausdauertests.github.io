@@ -948,6 +948,8 @@ html.gv2 #oxgate#oxgate#oxgate .gstud,html #oxgate .gstud{color:#5f5f68!importan
 /* Master-Test 18.12. (th_check): Live-Test «Draussen» wieder Schwarz auf Weiss mit grosser Zahl – LVKT (17.12. 14:53) setzte 52 px + --ktink auch im Draussen-Modus */
 html.lvsun body #lv#lv#lv .lvclock #lv-time{font-size:clamp(64px,19vw,120px)!important;color:#000!important}
 html.lvsun body #lv#lv#lv .lvclock>div:first-child>b{color:#000!important}
+/* Master-Test 18.12. (a11y): PC-Hauptreiter (nicht aktiv) Kontrast 4,33:1 → voll deckend (--ktsub ohne opacity .82) */
+html body #oxtop#oxtop .oxtt>.oxtab{opacity:1}
 /* Master-Test 18.12. (geraet_check): Schalter «Gemeinsames Gerät» in der iPhone-App wieder ausgeblendet – menu-kacheln (#mdrawer#mdrawer … label.mdkraft display:flex) überdeckte die Regel */
 html.iosapp body #mdrawer#mdrawer#mdrawer .mdp label:has([data-mshared]),html body #mdrawer#mdrawer#mdrawer label.gdhid{display:none!important}
 /* Master-Test 18.12. (neu.py W): Handy-Widget Kalender – Wochentage mind. 11,5 px wie alle Widget-Texte (waren 11 px) */
