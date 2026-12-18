@@ -8429,7 +8429,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 
 const NEWS=[
- {id:'n261218l1',d:'2026-12-18',r:['stud','doz','admin'],go:'cards',ic:'card',t:['New flashcards with multiple answers','New flashcards with multiple answers'],x:['Which endurance test for whom, training principles and machine-based training. Sometimes several answers are correct.','Which endurance test for whom, training principles and machine-based training. Sometimes several answers are correct.']},
+ {id:'n261218d5',d:'2026-12-18',r:['coach','doz','admin'],go:'',ic:'task',t:['Get consent signed via link','Get consent signed via link'],x:['In the client profile, «Sign via link»: the person signs on their own phone and the signature reaches you automatically.','In the client profile, «Sign via link»: the person signs on their own phone and the signature reaches you automatically.']},
+{id:'n261218l1',d:'2026-12-18',r:['stud','doz','admin'],go:'cards',ic:'card',t:['New flashcards with multiple answers','New flashcards with multiple answers'],x:['Which endurance test for whom, training principles and machine-based training. Sometimes several answers are correct.','Which endurance test for whom, training principles and machine-based training. Sometimes several answers are correct.']},
  {id:'n261218b2',d:'2026-12-18',r:['stud','doz'],go:'',ic:'task',t:['Calculator with formulas','Calculator with formulas'],x:['Next to search at the top: calculate or pick a formula (HRmax, Karvonen, VO₂max …) – with the working shown and straight into the field.','Next to search at the top: calculate or pick a formula (HRmax, Karvonen, VO₂max …) – with the working shown and straight into the field.']},
  {id:'n261218q4',d:'2026-12-18',r:['doz','admin'],go:'',ic:'stat',t:['Beamer quiz: award ceremony with points','Beamer quiz: award ceremony with points'],x:['When you end the quiz, places 1–3 are honoured and get rank points: +100, +60, +30 and +5 per correct answer.','When you end the quiz, places 1–3 are honoured and get rank points: +100, +60, +30 and +5 per correct answer.']},
 {id:'n261218q6',d:'2026-12-18',r:['stud'],go:'',ic:'stat',t:['More points in every game','More points in every game'],x:['Duel win +30, learning video +20, double flashcard points – and +10 for every day you open Oxivo.','Duel win +30, learning video +20, double flashcard points – and +10 for every day you open Oxivo.']},
@@ -16760,6 +16761,102 @@ window.oxVbClose=close;
  addEventListener('hashchange',function(){setTimeout(run,300)});setInterval(run,700);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();
 /*<MDTKJS*/</script>
+<link rel="stylesheet" href="media/ewl/ewl.css?v=1">
+<script>/*EWL>*/
+(function(){
+ var H=document.documentElement;
+ function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function db(fn,a){return typeof window.oxDB==='function'?window.oxDB(fn,a):Promise.reject(0)}
+ function first(n){return String(n||'').trim().split(/\s+/)[0]||''}
+ var LOGO='<svg viewBox="0 0 512 512" width="44" height="44" aria-hidden="true"><circle cx="256" cy="256" r="232" fill="#fff"/><circle cx="256" cy="256" r="227" fill="none" stroke="#9a9da5" stroke-width="14"/><circle cx="256" cy="256" r="166" fill="#141414"/><polyline points="92,262 200,262 226,198 254,330 286,166 312,262 420,262" fill="none" stroke="#fff" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+
+
+ var m=/[#&]einw=(E-[A-Z0-9]{8})/i.exec(location.hash||'');
+ if(m){var TK=m[1].toUpperCase();H.classList.add('ewlon');
+  var o=document.createElement('div');o.id='ewl';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML='<div class="ewlb"><div class="ewlh">'+LOGO+'<div><small>Oxivo</small><b>Consent to data processing</b></div></div><div id="ewlc"><p class="ewls">Loading …</p></div></div>';
+  var put=function(){if(!document.body){setTimeout(put,30);return}document.body.appendChild(o);load()};
+  var msg=function(t,s){document.getElementById('ewlc').innerHTML='<div class="ewlmsg"><b>'+t+'</b><p>'+s+'</p></div>'};
+  var load=function(n){n=n||0;if(typeof window.oxDB!=='function'){if(n<100)setTimeout(function(){load(n+1)},100);return}
+   db('cons_link_get',{t:TK}).then(function(r){
+    if(!r||!r.ok){msg('Link no longer valid','This link has expired or was replaced. Please ask for a new link.');return}
+    if(r.signed){msg('Already signed','Thank you – your consent has already arrived.');return}
+    form(r)}).catch(function(){msg('No connection','Please check your internet connection and reload the page.')})};
+  var form=function(r){var who=r.studio?E(r.studio):'';
+   document.getElementById('ewlc').innerHTML='<p class="ewln">'+E(r.name)+'</p>'+(who?'<p class="ewls">Requested by '+who+'</p>':'')+
+    '<p class="ewlt">I expressly consent to my personal and health data being processed and stored securely online for endurance tests, training planning and progress monitoring'+(who?' – responsible: '+who.replace(/\.$/,''):'')+'.</p>'+
+    '<details class="ewld"><summary>Details on data processing</summary><ul><li><b>Data:</b> Personal details, contact, body measurements, heart rate, test results, health-related information, training plans.</li><li><b>Storage:</b> encrypted, stored in Switzerland, access only by the responsible person.</li><li><b>Confidentiality:</b> no disclosure to third parties, no advertising.</li><li><b>Your rights:</b> voluntary, can be withdrawn at any time; the data is then deleted.</li></ul></details>'+
+    '<div class="ewlpad"><canvas id="ewlcv" aria-label="Signature field"></canvas><span class="ewlph">Sign here with your finger</span><span class="ewlln"></span><button type="button" class="ewlclr" data-ewlclr>Delete</button></div>'+
+    '<label class="ewlort">Place<input id="ewl-ort" autocomplete="address-level2" placeholder="z. B. Basel"></label>'+
+    '<p class="ewlerr" id="ewlerr"></p><button type="button" class="ewlok" data-ewlok disabled>Sign and send</button>';
+   pad()};
+  var drawn=false,cv=null;
+  var pad=function(){cv=document.getElementById('ewlcv');var p=cv.parentElement,q=p.getBoundingClientRect(),dp=Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(10,q.width*dp);cv.height=Math.max(10,q.height*dp);var x=cv.getContext('2d');x.scale(dp,dp);x.lineWidth=2.4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#111';x.fillStyle='#111';
+   var dn=false,lx=0,ly=0,P=function(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+   cv.onpointerdown=function(e){dn=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}var a=P(e);lx=a[0];ly=a[1];x.beginPath();x.arc(lx,ly,1.1,0,7);x.fill();e.preventDefault()};
+   cv.onpointermove=function(e){if(!dn)return;var a=P(e);x.beginPath();x.moveTo(lx,ly);x.lineTo(a[0],a[1]);x.stroke();lx=a[0];ly=a[1];if(!drawn){drawn=true;p.classList.add('on');o.querySelector('[data-ewlok]').disabled=false}e.preventDefault()};
+   cv.onpointerup=cv.onpointercancel=function(){dn=false};
+   o._clr=function(){x.clearRect(0,0,cv.width,cv.height);drawn=false;p.classList.remove('on');o.querySelector('[data-ewlok]').disabled=true}};
+  o.addEventListener('click',function(e){var t=e.target;
+   if(t.closest('[data-ewlclr]')){o._clr&&o._clr();return}
+   if(t.closest('[data-ewlok]')){if(!drawn||!cv)return;var b=t.closest('[data-ewlok]');b.disabled=true;
+    var w=Math.min(600,cv.width),h=Math.round(cv.height*w/cv.width),c2=document.createElement('canvas');c2.width=w;c2.height=h;c2.getContext('2d').drawImage(cv,0,0,w,h);
+    var ort=(document.getElementById('ewl-ort').value||'').trim().slice(0,40);
+    db('cons_link_sign',{t:TK,sig:c2.toDataURL('image/png'),ort:ort}).then(function(r){
+     if(r&&r.ok){msg('Thank you!','Your signature has arrived. You can close this window.');try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}return}
+     if(r&&r.err==='done'){msg('Already signed','Thank you – your consent has already arrived.');return}
+     if(r&&r.err==='gone'){msg('Link no longer valid','This link has expired or was replaced. Please ask for a new link.');return}
+     document.getElementById('ewlerr').textContent='That did not work. Please try again.';b.disabled=false}).catch(function(){document.getElementById('ewlerr').textContent='No connection. Please try again.';b.disabled=false})}});
+  put();return}
+
+
+ function acc(){var A=window.oxAcc&&window.oxAcc();return A&&A.c&&(A.s==='admin'||A.s==='doz'||(A.s==='coach'&&!/^B-/i.test(String(A.c||''))))?A:null}
+ function all(){try{return typeof kdAll==='function'?kdAll():[]}catch(e){return []}}
+ function profKd(){var pv=document.getElementById('prof'),nk=pv&&String(pv.dataset.name||'').trim().toLowerCase();if(!nk)return null;return all().filter(function(x){return String(x.n||'').trim().toLowerCase()===nk})[0]||null}
+ function close(){var x=document.getElementById('ewlm');if(x)x.remove()}
+ function url(t){return (typeof APPURL==='string'?APPURL:'https://oxivo.app/')+(/^en\b/.test(H.lang)?'en.html':/^fr\b/.test(H.lang)?'fr.html':'')+'#einw='+t}
+ function text(C,u){return 'Hi '+first(C.n)+', please read and sign the consent for your test data. You can do it right on your phone:  '+u}
+ function sheet(C){var A=acc();if(!A||!C)return;close();var o=document.createElement('div');o.id='ewlm';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML='<div class="ewlmbg" data-ewlmx></div><div class="ewlmb"><div class="ewlmh"><div><small>Consent via link</small><h3>'+E(C.n)+'</h3></div><button class="ewlmx" data-ewlmx aria-label="Close">×</button></div><div id="ewlmc"><p class="ewls">Creating link …</p></div></div>';
+  document.body.appendChild(o);
+  if(!C.id){C.id=Date.now().toString(36);try{var L=all(),k=L.filter(function(x){return x.n===C.n})[0];if(k){k.id=C.id;kdPut(L)}}catch(e){}}
+  db('cons_link_new',{p:A.c,kd_id:C.id,name:C.n}).then(function(r){var el=document.getElementById('ewlmc');if(!el)return;
+   if(!r||!r.ok){el.innerHTML='<p class="ewlerr">'+(r&&r.err==='role'?'Consent via link is part of Oxivo Pro.':'That did not work. Please try again.')+'</p>';return}
+   var u=url(r.token),t=text(C,u),tel=String(C.tel||'').replace(/[^\d+]/g,''),wa=tel.replace(/^\+/,'').replace(/^0(?=\d{9}$)/,'41');
+   el.innerHTML='<p class="ewls">'+E(first(C.n))+' opens the link on their own phone, reads the consent and signs with a finger. The signature arrives in this profile automatically. The link is valid for 14 days.</p>'+
+    (typeof qrSVG==='function'?'<div class="ewlqr">'+qrSVG(u)+'</div>':'')+
+    '<div class="ewlsend"><a class="ewlsb" target="_blank" rel="noopener" href="https://wa.me/'+(wa||'')+'?text='+encodeURIComponent(t)+'">WhatsApp</a><a class="ewlsb" href="sms:'+(tel||'')+'?&body='+encodeURIComponent(t)+'">SMS</a><a class="ewlsb" href="mailto:'+E(C.mail||'')+'?subject='+encodeURIComponent('Oxivo consent')+'&body='+encodeURIComponent(t)+'">E-Mail</a><button type="button" class="ewlsb" data-ewlcopy="'+E(u)+'">Copy link</button></div>'+
+    '<p class="ewlurl">'+E(u)+'</p>';
+   ewlOpen(1)}).catch(function(){var el=document.getElementById('ewlmc');if(el)el.innerHTML='<p class="ewlerr">No connection. Please try again.</p>'})}
+ var OK='oxivo-ewl-open';function ewlOpen(v){try{if(v===undefined)return +localStorage.getItem(OK)||0;localStorage.setItem(OK,String(v))}catch(e){return 0}}
+ var busy=false;
+ function check(){var A=acc();if(!A||busy||typeof window.oxDB!=='function')return Promise.resolve();busy=true;
+  return db('cons_link_check',{p:A.c}).then(function(r){busy=false;if(!r||!r.ok)return;ewlOpen(r.open||0);var S=r.signed||[];if(!S.length)return;
+   var L=all(),got=[];S.forEach(function(s){var k=L.filter(function(x){return x.id===s.kd_id})[0]||L.filter(function(x){return String(x.n||'').trim().toLowerCase()===String(s.name||'').trim().toLowerCase()})[0];
+    if(!k){k={n:s.name,id:s.kd_id};L.push(k)}
+    if(k.cons)k.consLog=(k.consLog||[]).concat([{ev:'g',d:k.cons.d,how:k.cons.how||''}]).slice(-20);
+    k.cons={d:String(s.at||'').slice(0,10)||(typeof msNow==='function'?msNow():''),how:'sign',sig:s.sig,ort:s.ort||'',via:'link'};k.u=typeof msNow==='function'?msNow():k.u;got.push(s)});
+   if(typeof kdPut==='function'&&!kdPut(L))return;try{if(typeof synSoon==='function')synSoon()}catch(e){}
+   got.forEach(function(s){db('cons_link_done',{p:A.c,t:s.token}).catch(function(){})});
+   try{if(window.oxToast)oxToast(got.length===1?'Consent from '+got[0].name+' has arrived signed.':got.length+' signed consents have arrived.','Consent')}catch(e){}
+   try{var pv=document.getElementById('prof');if(pv&&!pv.hidden&&typeof profOpen==='function'&&got.some(function(s){return String(s.name||'').trim().toLowerCase()===String(pv.dataset.name||'').trim().toLowerCase()}))profOpen(pv.dataset.name)}catch(e){}
+  }).catch(function(){busy=false})}
+ window.oxEwlCheck=check;window.oxEwlSheet=function(n){var C=all().filter(function(x){return String(x.n||'').trim().toLowerCase()===String(n||'').trim().toLowerCase()})[0];if(C)sheet(C)};
+ function slot(){var pv=document.getElementById('prof');if(!pv||pv.hidden||!acc())return;var cs=pv.querySelector('.kdcs');if(!cs||cs.querySelector('[data-ewlnew]'))return;var C=profKd();if(!C)return;
+  if(C.cons&&!cs.classList.contains('old'))return;
+  var row=cs.querySelector('.kdcsb')||cs;var b=document.createElement('button');b.type='button';b.className='ewlbtn';b.setAttribute('data-ewlnew','');b.textContent='Sign via link';row.appendChild(b)}
+ var tm=0;new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(slot,60)}).observe(document.documentElement,{childList:true,subtree:true});
+ document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+  if(t.closest('[data-ewlnew]')){e.preventDefault();sheet(profKd());return}
+  if(t.closest('[data-ewlmx]')){close();return}
+  var cp=t.closest('[data-ewlcopy]');if(cp){var u=cp.getAttribute('data-ewlcopy');try{navigator.clipboard.writeText(u).then(function(){cp.textContent='Copied'},function(){cp.textContent='Copied'})}catch(x){cp.textContent='Copied'}return}});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('ewlm')){e.stopPropagation();close()}},true);
+ setTimeout(check,4000);
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
+ setInterval(function(){if(ewlOpen()>0&&document.visibilityState==='visible')check()},60000);
+})();
+/*<EWL*/
+</script>
 <script>/*ADKJS>*/(function(){var L=0;function ld(){if(L)return;L=1;var l=(document.documentElement.lang||'de').slice(0,2);if(!/^(en|fr)$/.test(l))l='de';var c=document.createElement('link');c.rel='stylesheet';c.href='media/adk/adk.css?v=f2bdafd2';document.head.appendChild(c);var s=document.createElement('script');s.src='media/adk/adk-'+l+'.js?v=f2bdafd2';s.async=true;document.head.appendChild(s)}var n=0;function ck(){var a=null;try{a=window.oxAcc&&window.oxAcc()}catch(e){}if(a&&(a.r==='admin'||a.s==='admin')){ld();return}if(++n<40)setTimeout(ck,1500)}setTimeout(ck,800);document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#adbox,[data-ckopen],#mdadmin'))ld()},true)})();/*<ADKJS*/</script><div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:9px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Install</button>

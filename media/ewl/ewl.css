@@ -1,0 +1,37 @@
+/*EWLC>*/
+html.ewlon,html.ewlon body{overflow:hidden!important}
+html.ewlon.oxs0::after,html.ewlon #oxsp{display:none!important}
+#ewl{position:fixed;inset:0;z-index:2147483600;background:#f4f4f2;color:#141414;overflow:auto;-webkit-overflow-scrolling:touch;font-family:inherit;color-scheme:light}
+#ewl .ewlb{max-width:520px;margin:0 auto;padding:22px 18px calc(28px + env(safe-area-inset-bottom))}
+#ewl .ewlh{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+#ewl .ewlh small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+#ewl .ewlh b{font-size:19px;line-height:1.25}
+#ewl #ewlc{background:#fff;border:1px solid #e4e4e0;border-radius:20px;padding:18px;box-shadow:0 6px 20px rgb(0 0 0/.06)}
+#ewl .ewln{font-size:22px;font-weight:700;margin:0 0 2px}
+#ewl .ewls{font-size:14px;color:#555;margin:0 0 12px;line-height:1.45}
+#ewl .ewlt{font-size:15.5px;line-height:1.5;margin:10px 0}
+#ewl .ewld{font-size:14px;line-height:1.5;margin:0 0 14px}#ewl .ewld summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}#ewl .ewld ul{padding-left:18px;margin:6px 0}
+#ewl .ewlpad{position:relative;height:190px;border:1.5px dashed #b9b9b4;border-radius:16px;background:#fcfcfb;touch-action:none}
+#ewl .ewlpad.on{border-style:solid;border-color:#141414}
+#ewl .ewlpad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#ewl .ewlph{position:absolute;left:0;right:0;top:42%;text-align:center;color:#9a9a95;font-size:14px;pointer-events:none}#ewl .ewlpad.on .ewlph{display:none}
+#ewl .ewlln{position:absolute;left:18px;right:18px;bottom:44px;border-bottom:1px solid #d6d6d1;pointer-events:none}
+#ewl .ewlclr{position:absolute;right:8px;bottom:6px;background:none;border:0;color:#555;text-decoration:underline;font:inherit;font-size:14px;min-height:36px;padding:0 8px;cursor:pointer}
+#ewl .ewlort{display:block;margin:14px 0 6px;font-size:14px;font-weight:600}#ewl .ewlort input{display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:46px;border:1px solid #d6d6d1;border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:#141414}
+#ewl .ewlerr{color:#b3243f;font-size:14px;min-height:1px;margin:8px 0}
+#ewl .ewlok{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#141414;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}#ewl .ewlok:disabled{opacity:.35;cursor:default}
+#ewl .ewlmsg{text-align:center;padding:18px 4px}#ewl .ewlmsg b{display:block;font-size:21px;margin-bottom:8px}#ewl .ewlmsg p{margin:0;font-size:15px;line-height:1.5;color:#444}
+#ewlm{position:fixed;inset:0;z-index:100060;display:flex;align-items:flex-end;justify-content:center}
+#ewlm .ewlmbg{position:absolute;inset:0;background:rgb(0 0 0/.45)}
+#ewlm .ewlmb{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--bg,#fff);color:var(--ink,#141414);border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgb(0 0 0/.25)}
+@media(min-width:700px){#ewlm{align-items:center}#ewlm .ewlmb{border-radius:22px}}
+#ewlm .ewlmh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}#ewlm .ewlmh small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}#ewlm .ewlmh h3{margin:2px 0 0;font-size:20px}
+#ewlm .ewlmx{width:44px;height:44px;border-radius:50%;border:1px solid rgb(127 127 127/.3);background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer;flex:none;padding:0}
+#ewlm .ewls{font-size:14px;line-height:1.5;opacity:.85;margin:0 0 12px}
+#ewlm .ewlqr{width:180px;margin:4px auto 12px;background:#fff;padding:10px;border-radius:14px}#ewlm .ewlqr svg{display:block;width:100%;height:auto}
+#ewlm .ewlsend{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#ewlm .ewlsb{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;border:1px solid rgb(127 127 127/.3);background:transparent;color:inherit;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+#ewlm .ewlurl{font-size:12.5px;opacity:.7;word-break:break-all;margin:12px 0 0;text-align:center}
+#ewlm .ewlerr{color:#b3243f}
+#prof .ewlbtn{min-height:40px}
+/*<EWLC*/
