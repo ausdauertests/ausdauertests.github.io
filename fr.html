@@ -57,6 +57,8 @@
 
 
 
+
+
 </head>
 <body><script>
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -3878,7 +3880,7 @@ function bdIcon(b,l,big){const c=l?BDLV[l-1][1]:'#c9c9c4';return `<span class="a
 function bdHTML(){const S=bdS();return `<div class="axbl">${BDG.map(b=>{const v=bdVal(S,b.id),l=bdLvl(b,v),nx=b.lv[l];return `<div class="axbi" data-bdi="${b.id}" data-bdl="${l}" role="button" tabindex="0">${bdIcon(b,l)}<span><b>${esc(bdN(b))}</b><small>${l?BDLV[l-1][0]+' · ':''}${esc(b.d)}</small><i class="axbb"><i style="width:${nx?Math.min(100,v/nx*100):100}%"></i></i><small>${nx?`${Math.min(v,nx)} / ${nx} ${esc(b.u)}`:'Niveau le plus élevé atteint'}</small></span></div>`}).join('')}</div>`}
 function bdToast(b,l){{const st=document.getElementById('oxr-stage');if((st&&st.classList.contains('on'))||document.querySelector('.rkfly')){setTimeout(()=>bdToast(b,l),900);return}}try{rkSfx('abzeichen');rkVib('m')}catch(e){}const o=document.createElement('div');o.className='bdtoast';o.innerHTML=`${bdIcon(b,l,1)}<span><small>Nouveau badge</small><b>${esc(bdN(b))} · ${BDLV[l-1][0]}</b></span>`;o.style.top=(18+document.querySelectorAll('.bdtoast').length*84)+'px';document.body.appendChild(o);setTimeout(()=>o.classList.add('out'),3800);setTimeout(()=>o.remove(),4400)}
 /*BDI*/function bdInfo(id,l,sx){const b=BDG.find(x=>x.id===id);if(!b)return;l=+l||0;const o=document.createElement('div');o.id='bdinfo';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
- o.innerHTML=`<div class="bdib">${bdIcon(b,l,1)}<b>${esc(bdN(b,sx))}</b>${l?`<small>${BDLV[l-1][0]}</small>`:''}<p>${esc(b.d)}</p><h5>Comment obtenir ce badge</h5><ul>${b.lv.map((n,i)=>`<li class="${i<l?'on':''}"><span style="--bc:${BDLV[i][1]}">${['I','II','III','IV'][i]}</span><b>${BDLV[i][0]}</b><em>${n} ${esc(b.u)}</em>${i<l?'<i>✓</i>':''}</li>`).join('')}</ul><button type="button" class="main" data-bdix aria-label="Fermer">OK</button></div>`;
+ o.innerHTML=`<div class="bdib">${bdIcon(b,l,1)}<b>${esc(bdN(b,sx))}</b>${l?`<small>${BDLV[l-1][0]}</small>`:''}<p>${esc(b.d)}</p><h5>Comment obtenir ce badge</h5><ul>${b.lv.map((n,i)=>`<li class="${i<l?'on':''}"><span style="--bc:${BDLV[i][1]}">${['I','II','III','IV'][i]}</span><b>${BDLV[i][0]}</b><em>${n} ${esc(b.u)}</em>${i<l?'<i>✓</i>':''}</li>`).reverse().join('')}</ul><button type="button" class="main" data-bdix aria-label="Fermer">OK</button></div>`;
  document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-bdix]'))o.remove()})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-bdi]');if(t){e.preventDefault();bdInfo(t.dataset.bdi,t.dataset.bdl,t.dataset.bdx);}},true);
 window.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.getElementById('bdinfo');if(o){o.remove();e.preventDefault();e.stopImmediatePropagation()}}},true);
