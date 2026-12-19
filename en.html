@@ -176,6 +176,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -7819,8 +7822,8 @@ function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains
   unt:['Teaching','Hand out assignments, check submissions and start the projector quiz.'],
   kun:['Clients','Your client records with history and due retests.'],
   kraft:['Strength',(window.krTourText&&window.krTourText())||'The strength tests are coming soon – you will find them here, set up just like the endurance tests.'],
-  tests:['Tests','The 7 endurance tests with calculator, quiz, video and test with a person.'+(document.documentElement.classList.contains('oxnat')||document.documentElement.classList.contains('kraft-on')?'':' Strength tests are coming soon.')],
-  ern:['Lifestyle','The lifestyle check is coming soon – a questionnaire on activity, nutrition, sleep and stress with traffic lights, logs and progress tracking, linked to endurance and strength.'],
+  tests:['Tests',(document.documentElement.classList.contains('kraft-on')?'The 7 endurance tests and the strength tests with calculator, quiz, video and testing a person.':'The 7 endurance tests with calculator, quiz, video and test with a person.')+(document.documentElement.classList.contains('oxnat')||document.documentElement.classList.contains('kraft-on')?'':document.documentElement.classList.contains('kraft-lock')?' Strength tests are included with Pro.':' Strength tests are coming soon.')],
+  ern:['Lifestyle',(typeof oxKrPub==='function'&&oxKrPub())?'The lifestyle check: questionnaire on activity, nutrition, sleep and stress with traffic light, reports and history, linked to endurance and strength.':'The lifestyle check is coming soon – a questionnaire on activity, nutrition, sleep and stress with traffic lights, logs and progress tracking, linked to endurance and strength.'],
   mein:['My area','Clients, measurements, test protocols, team and messages.'],
   mehr:['Menu','The button in the middle opens the menu with profile, settings and help. Search and notifications are at the top'+(document.querySelector('.oxcalcb')?', next to them the calculator':'')+'.'],
   prof:['Your profile',st?'Your rank, your colour, your profile and sign-out – all in one place at the top.':'Your code and sign-out – always at the top of the sidebar.'],
@@ -7837,16 +7840,16 @@ function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains
   cal:['Calendar','Submissions, retests, class dates and your own dates. With “Connect to phone calendar” they appear in your phone or computer calendar by themselves.'],
   meh:['Your profile','Your picture or crest opens the menu with your profile. There you also choose the “Overview layout”: Card or Stage.'],
   help:['Help','Explains the page you are on.'],dkhome:['Start','Back to the overview. Press and hold a button in the bar to customize it.'],kla:['Class','Assignments, ranking, code and teacher in one place.'],klas:['Classes','Your classes with submissions, review and live class.'],prof2:['Profile','Your progress and the gear for all settings: account, notifications, language, appearance and help.'],akt:['Activity','The bell shows everything new: open assignments, submissions, retests, appointments and news.'],
-  day:['Your overview','Your progress, «To do today» and upcoming dates – tap a number to go straight there.'+(tp?' Right-click to customise the overview.':ph?' Long-press to customise the overview.':'')],
+  day:['Your overview','Your progress, «To do today» and upcoming dates – tap a number to go straight there.'+(tp?' Right-click to customise the overview.':ph?(H.classList.contains('nav2')?' Long-press to customise the overview; long-press a button at the bottom to customise the bar.':' Long-press to customise the overview.'):'')],
   ov:['Overview','Come back to your overview here at any time.'],
-  tsel:['Tests','One click opens the selection with all endurance tests.'+(document.documentElement.classList.contains('oxnat')||document.documentElement.classList.contains('kraft-on')?'':' Strength tests are coming soon.')],
+  tsel:['Tests',(document.documentElement.classList.contains('kraft-on')?'One click opens the selection with all endurance and strength tests.':'One click opens the selection with all endurance tests.')+(document.documentElement.classList.contains('oxnat')||document.documentElement.classList.contains('kraft-on')?'':document.documentElement.classList.contains('kraft-lock')?' Strength tests are included with Pro.':' Strength tests are coming soon.')],
   chat:['Chat','Messages with your class, your teacher or your team.'],
   team:['Team','Share clients and work together with colleagues.'],
   adm:['Administration','The admin cockpit: usage, codes, announcements, feedback and errors.'],
   me:['Profile and menu','Your name opens the menu with profile, settings and help. Search and notifications are next to it.'+(st?' Your crest shows your rank.':'')]};
  const S=(k,sel,box)=>({k,t:T[k][0],x:T[k][1],sel,box});let L=[];
- if(tp){const q=k=>'#oxtop [data-oxt='+k+']';L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta'),S('tsel',q('tests'))];[['lern','lern'],['auf','auf'],['unt','unt'],['kun','kun']].forEach(([k,t])=>{if(document.querySelector(q(k)))L.push(S(t,q(k)))});L.push(S('me','#oxtop .oxtme'));return H.classList.contains('oxfree')?bsKeep(L):L}
- if(ph&&H.classList.contains('nav2')){L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta')];document.querySelectorAll('#oxdock [data-nv]').forEach(b=>{const k=b.dataset.nv,m={home:'dkhome',tests:'tests',lern:'lern',kla:R==='stud'?'kla':'klas',kun:'kun',unt:'unt',team:'team',ern:'ern',verw:'adm',prof:'prof2'}[k];if(m&&T[m])L.push(S(m,'#oxdock [data-nv="'+k+'"]'))});const bl=[...document.querySelectorAll('.lybell')].find(x=>x.offsetParent);if(bl)L.push(S('akt','#'+bl.id));return H.classList.contains('oxfree')?bsKeep(L).filter(x=>x.k!=='akt'):L}
+ if(tp){const q=k=>'#oxtop [data-oxt='+k+']';L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta'),S('tsel',q('tests'))];if(H.classList.contains('nav2')){const ad2=R==='all';[['lern','lern'],['kla',R==='stud'?'kla':'klas'],['kun','kun'],['unt','unt'],['team','team'],['ern','ern'],['verw','adm']].forEach(([k,t])=>{if(ad2&&k==='unt')return;if(document.querySelector(q(k)))L.push(S(t,q(k)))});if(!ad2&&document.querySelector('#oxtop [data-uecal]'))L.push(S('cal','#oxtop [data-uecal]'))}else[['lern','lern'],['auf','auf'],['unt','unt'],['kun','kun']].forEach(([k,t])=>{if(document.querySelector(q(k)))L.push(S(t,q(k)))});L.push(S('me','#oxtop .oxtme'));return H.classList.contains('oxfree')?bsKeep(L):L}
+ if(ph&&H.classList.contains('nav2')){L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta')];document.querySelectorAll('#oxdock [data-nv]').forEach(b=>{const k=b.dataset.nv,m={tests:'tests',lern:'lern',kla:R==='stud'?'kla':'klas',kun:'kun',unt:'unt',team:'team',ern:'ern',verw:'adm',prof:'prof2'}[k];if(m&&T[m])L.push(S(m,'#oxdock [data-nv="'+k+'"]'))});const bl=[...document.querySelectorAll('.lybell')].find(x=>x.offsetParent);if(bl)L.push(S('akt','#'+bl.id));return H.classList.contains('oxfree')?bsKeep(L).filter(x=>x.k!=='akt'):L}
  if(ph){L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta'),S('tests','#oxdock [data-dk=tests]')];if(!co&&R!=='doz')L.push(S('lern','#oxdock [data-dk=lern]'));if(st)L.push(S('auf','#oxdock [data-dk=auf]'));if(dz)L.push(S('unt','#oxdock [data-dk=unt]'));if(co)L.push(S('kun','#oxdock [data-dk=kun]'));L.push(S('mehr','#oxdock [data-dk=mehr]'))}
  else if(pc){L=[S('prof','#mdacc .mdacc',1)];if(ad)L.push(S('role','#mdacc .mdrole',1));L.push(S('start','.oxtab[data-oxt=home]',1),S('aus','.md-nav [data-ng=aus]',1));if(!document.documentElement.classList.contains('oxnat'))L.push(S('kraft','.md-nav [data-ng=kraft]',1),S('ern','.md-nav [data-ng=ern]',1));if(!co&&R!=='doz')L.push(S('lern','.mdp .md-lern',1));if(dz)L.push(S('unt','.mdp .md-unt',1));if(co)L.push(S('mein','.mdp .md-mein',1));L.push(S('tog','#mdtog'))}
  else{L=[{t:'Tests',x:'In the bar at the top you choose Start, the test selection and the 7 endurance tests.',sel:'#nav'},{t:'Menu',x:'Profile, learning, teaching, clients, settings and help.',sel:'#menubtn'}]}
@@ -7859,7 +7862,7 @@ function tour(o){o=o||{};const R=H.dataset.role||'all';try{if(window.oxVeil)wind
  if(H.classList.contains('oxtop')&&!H.classList.contains('mdcol')){try{mdCol(true)}catch(e){}}
  try{mdOpen(false)}catch(e){}if(location.hash&&location.hash!=='#')location.hash='';scrollTo(0,0);
  setTimeout(()=>{const W=({stud:'Students',doz:'Lecturers',coach:'Trainers',all:'Admin'})[R]||'';
-  const L=[{k:'hi',t:'Finding your way around',x:'A quick look at where to find what'+(W?' – for '+W:'')+'.',c:1}].concat(steps(R).filter(s=>vis(document.querySelector(s.sel))||s.box)).concat([{k:'end',t:'All set!',x:'You can open this introduction any time in the menu under Help › «Watch introduction».',c:1,end:1}]);
+  const L=[{k:'hi',t:'Finding your way around',x:'A quick look at where to find what'+(W?' – for '+W:'')+'.',c:1}].concat(steps(R).filter(s=>vis(document.querySelector(s.sel))||s.box)).concat([{k:'end',t:'All set!',x:H.classList.contains('nav2')?'You can find this tour any time under Profile › Settings › “Getting started”.':'You can open this introduction any time in the menu under Help › «Watch introduction».',c:1,end:1}]);
   let d=$('oxtour');if(d)d.remove();d=document.createElement('div');d.id='oxtour';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Introduction');
   d.innerHTML='<div class="otr"></div><div class="otc" aria-live="polite"><span class="oti" aria-hidden="true"><i class="ic"></i></span><small class="otn"></small><b class="ott"></b><p class="otx"></p><div class="otd"></div><div class="otb"><button type="button" class="otk">Skip</button><span></span><button type="button" class="otp">Back</button><button type="button" class="otg main">Continue</button></div></div>';
   document.body.appendChild(d);H.classList.add('otOn');

@@ -176,6 +176,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -7819,8 +7822,8 @@ function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains
   unt:['Unterricht','Aufträge verteilen, Abgaben kontrollieren und das Beamer-Quiz starten.'],
   kun:['Kunden','Deine Kundenkartei mit Verlauf und fälligen Retests.'],
   kraft:['Kraft',(window.krTourText&&window.krTourText())||'Die Krafttests kommen bald – hier findest du sie dann, gleich aufgebaut wie die Ausdauertests.'],
-  tests:['Tests','Die 7 Ausdauertests mit Rechner, Quiz, Video und Test mit Person.'+(document.documentElement.classList.contains('oxnat')||document.documentElement.classList.contains('kraft-on')?'':' Die Krafttests kommen bald dazu.')],
-  ern:['Lebensstil','Der Lebensstil-Check kommt bald – Fragebogen zu Bewegung, Ernährung, Schlaf und Stress mit Ampel, Protokollen und Verlauf, verknüpft mit Ausdauer und Kraft.'],
+  tests:['Tests',(document.documentElement.classList.contains('kraft-on')?'Die 7 Ausdauertests und die Krafttests mit Rechner, Quiz, Video und Test mit Person.':'Die 7 Ausdauertests mit Rechner, Quiz, Video und Test mit Person.')+(document.documentElement.classList.contains('oxnat')||document.documentElement.classList.contains('kraft-on')?'':document.documentElement.classList.contains('kraft-lock')?' Die Krafttests gibt es mit Pro.':' Die Krafttests kommen bald dazu.')],
+  ern:['Lebensstil',(typeof oxKrPub==='function'&&oxKrPub())?'Der Lebensstil-Check: Fragebogen zu Bewegung, Ernährung, Schlaf und Stress mit Ampel, Protokollen und Verlauf, verknüpft mit Ausdauer und Kraft.':'Der Lebensstil-Check kommt bald – Fragebogen zu Bewegung, Ernährung, Schlaf und Stress mit Ampel, Protokollen und Verlauf, verknüpft mit Ausdauer und Kraft.'],
   mein:['Mein Bereich','Kunden, Messungen, Testprotokolle, Team und Nachrichten.'],
   mehr:['Menü','Der Knopf in der Mitte öffnet das Menü mit Profil, Einstellungen und Hilfe. Suche und Mitteilungen findest du oben'+(document.querySelector('.oxcalcb')?', daneben den Rechner':'')+'.'],
   prof:['Dein Profil',st?'Dein Rang, deine Farbe, dein Profil und Abmelden – alles oben an einem Ort.':'Dein Code und Abmelden – immer oben in der Leiste.'],
@@ -7837,16 +7840,16 @@ function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains
   cal:['Kalender','Abgaben, Retests, Klassentermine und eigene Termine. Mit «Mit Handy-Kalender verbinden» erscheinen sie von selbst im Kalender auf deinem Handy oder PC.'],
   meh:['Dein Profil','Dein Bild bzw. dein Wappen öffnet das Menü mit Profil. Dort wählst du auch die «Ansicht der Übersicht»: Karte oder Bühne.'],
   help:['Hilfe','Erklärt die Seite, auf der du gerade bist.'],dkhome:['Start','Zurück zur Übersicht. Einen Knopf in der Leiste lange drücken: Leiste anpassen.'],kla:['Klasse','Aufträge, Rangliste, Code und Lehrperson an einem Ort.'],klas:['Klassen','Deine Klassen mit Abgaben, Kontrolle und Klasse live.'],prof2:['Profil','Dein Stand und das Zahnrad für alle Einstellungen: Konto, Mitteilungen, Sprache, Darstellung und Hilfe.'],akt:['Aktivität','Die Glocke zeigt alles Neue: offene Aufträge, Abgaben, Retests, Termine und Neuigkeiten.'],
-  day:['Deine Übersicht','Dein Stand, «Heute zu tun» und die nächsten Termine – tippe auf eine Zahl, um direkt hinzugehen.'+(tp?' Mit Rechtsklick passt du die Übersicht an.':ph?' Lange drücken passt die Übersicht an.':'')],
+  day:['Deine Übersicht','Dein Stand, «Heute zu tun» und die nächsten Termine – tippe auf eine Zahl, um direkt hinzugehen.'+(tp?' Mit Rechtsklick passt du die Übersicht an.':ph?(H.classList.contains('nav2')?' Lange drücken passt die Übersicht an, ein langer Druck auf einen Knopf unten die Leiste.':' Lange drücken passt die Übersicht an.'):'')],
   ov:['Übersicht','Hier kommst du jederzeit zurück zur Übersicht.'],
-  tsel:['Tests','Ein Klick öffnet die Auswahl mit allen Ausdauertests.'+(document.documentElement.classList.contains('oxnat')||document.documentElement.classList.contains('kraft-on')?'':' Die Krafttests kommen bald dazu.')],
+  tsel:['Tests',(document.documentElement.classList.contains('kraft-on')?'Ein Klick öffnet die Auswahl mit allen Ausdauer- und Krafttests.':'Ein Klick öffnet die Auswahl mit allen Ausdauertests.')+(document.documentElement.classList.contains('oxnat')||document.documentElement.classList.contains('kraft-on')?'':document.documentElement.classList.contains('kraft-lock')?' Die Krafttests gibt es mit Pro.':' Die Krafttests kommen bald dazu.')],
   chat:['Chat','Nachrichten mit deiner Klasse, deiner Lehrperson oder deinem Team.'],
   team:['Team','Mit Kolleginnen und Kollegen Kunden teilen und zusammenarbeiten.'],
   adm:['Verwaltung','Das Admin-Cockpit: Nutzung, Codes, Ankündigungen, Rückmeldungen und Fehler.'],
   me:['Profil und Menü','Dein Name öffnet das Menü mit Profil, Einstellungen und Hilfe. Daneben findest du Suche und Mitteilungen.'+(st?' Dein Wappen zeigt deinen Rang.':'')]};
  const S=(k,sel,box)=>({k,t:T[k][0],x:T[k][1],sel,box});let L=[];
- if(tp){const q=k=>'#oxtop [data-oxt='+k+']';L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta'),S('tsel',q('tests'))];[['lern','lern'],['auf','auf'],['unt','unt'],['kun','kun']].forEach(([k,t])=>{if(document.querySelector(q(k)))L.push(S(t,q(k)))});L.push(S('me','#oxtop .oxtme'));return H.classList.contains('oxfree')?bsKeep(L):L}
- if(ph&&H.classList.contains('nav2')){L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta')];document.querySelectorAll('#oxdock [data-nv]').forEach(b=>{const k=b.dataset.nv,m={home:'dkhome',tests:'tests',lern:'lern',kla:R==='stud'?'kla':'klas',kun:'kun',unt:'unt',team:'team',ern:'ern',verw:'adm',prof:'prof2'}[k];if(m&&T[m])L.push(S(m,'#oxdock [data-nv="'+k+'"]'))});const bl=[...document.querySelectorAll('.lybell')].find(x=>x.offsetParent);if(bl)L.push(S('akt','#'+bl.id));return H.classList.contains('oxfree')?bsKeep(L).filter(x=>x.k!=='akt'):L}
+ if(tp){const q=k=>'#oxtop [data-oxt='+k+']';L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta'),S('tsel',q('tests'))];if(H.classList.contains('nav2')){const ad2=R==='all';[['lern','lern'],['kla',R==='stud'?'kla':'klas'],['kun','kun'],['unt','unt'],['team','team'],['ern','ern'],['verw','adm']].forEach(([k,t])=>{if(ad2&&k==='unt')return;if(document.querySelector(q(k)))L.push(S(t,q(k)))});if(!ad2&&document.querySelector('#oxtop [data-uecal]'))L.push(S('cal','#oxtop [data-uecal]'))}else[['lern','lern'],['auf','auf'],['unt','unt'],['kun','kun']].forEach(([k,t])=>{if(document.querySelector(q(k)))L.push(S(t,q(k)))});L.push(S('me','#oxtop .oxtme'));return H.classList.contains('oxfree')?bsKeep(L):L}
+ if(ph&&H.classList.contains('nav2')){L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta')];document.querySelectorAll('#oxdock [data-nv]').forEach(b=>{const k=b.dataset.nv,m={tests:'tests',lern:'lern',kla:R==='stud'?'kla':'klas',kun:'kun',unt:'unt',team:'team',ern:'ern',verw:'adm',prof:'prof2'}[k];if(m&&T[m])L.push(S(m,'#oxdock [data-nv="'+k+'"]'))});const bl=[...document.querySelectorAll('.lybell')].find(x=>x.offsetParent);if(bl)L.push(S('akt','#'+bl.id));return H.classList.contains('oxfree')?bsKeep(L).filter(x=>x.k!=='akt'):L}
  if(ph){L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta'),S('tests','#oxdock [data-dk=tests]')];if(!co&&R!=='doz')L.push(S('lern','#oxdock [data-dk=lern]'));if(st)L.push(S('auf','#oxdock [data-dk=auf]'));if(dz)L.push(S('unt','#oxdock [data-dk=unt]'));if(co)L.push(S('kun','#oxdock [data-dk=kun]'));L.push(S('mehr','#oxdock [data-dk=mehr]'))}
  else if(pc){L=[S('prof','#mdacc .mdacc',1)];if(ad)L.push(S('role','#mdacc .mdrole',1));L.push(S('start','.oxtab[data-oxt=home]',1),S('aus','.md-nav [data-ng=aus]',1));if(!document.documentElement.classList.contains('oxnat'))L.push(S('kraft','.md-nav [data-ng=kraft]',1),S('ern','.md-nav [data-ng=ern]',1));if(!co&&R!=='doz')L.push(S('lern','.mdp .md-lern',1));if(dz)L.push(S('unt','.mdp .md-unt',1));if(co)L.push(S('mein','.mdp .md-mein',1));L.push(S('tog','#mdtog'))}
  else{L=[{t:'Tests',x:'Oben in der Leiste wählst du Start, die Testauswahl und die 7 Ausdauertests.',sel:'#nav'},{t:'Menü',x:'Profil, Lernen, Unterricht, Kunden, Einstellungen und Hilfe.',sel:'#menubtn'}]}
@@ -7859,7 +7862,7 @@ function tour(o){o=o||{};const R=H.dataset.role||'all';try{if(window.oxVeil)wind
  if(H.classList.contains('oxtop')&&!H.classList.contains('mdcol')){try{mdCol(true)}catch(e){}}
  try{mdOpen(false)}catch(e){}if(location.hash&&location.hash!=='#')location.hash='';scrollTo(0,0);
  setTimeout(()=>{const W=({stud:'Lernende',doz:'Dozierende',coach:'Trainer/innen',all:'Admin'})[R]||'';
-  const L=[{k:'hi',t:'So findest du dich zurecht',x:'Kurz gezeigt, wo du was findest'+(W?' – für '+W:'')+'.',c:1}].concat(steps(R).filter(s=>vis(document.querySelector(s.sel))||s.box)).concat([{k:'end',t:'Alles klar!',x:'Diese Einführung findest du jederzeit im Menü unter Hilfe › «Einführung ansehen».',c:1,end:1}]);
+  const L=[{k:'hi',t:'So findest du dich zurecht',x:'Kurz gezeigt, wo du was findest'+(W?' – für '+W:'')+'.',c:1}].concat(steps(R).filter(s=>vis(document.querySelector(s.sel))||s.box)).concat([{k:'end',t:'Alles klar!',x:H.classList.contains('nav2')?'Diese Einführung findest du jederzeit unter Profil › Einstellungen › «Erste Schritte».':'Diese Einführung findest du jederzeit im Menü unter Hilfe › «Einführung ansehen».',c:1,end:1}]);
   let d=$('oxtour');if(d)d.remove();d=document.createElement('div');d.id='oxtour';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Einführung');
   d.innerHTML='<div class="otr"></div><div class="otc" aria-live="polite"><span class="oti" aria-hidden="true"><i class="ic"></i></span><small class="otn"></small><b class="ott"></b><p class="otx"></p><div class="otd"></div><div class="otb"><button type="button" class="otk">Überspringen</button><span></span><button type="button" class="otp">Zurück</button><button type="button" class="otg main">Weiter</button></div></div>';
   document.body.appendChild(d);H.classList.add('otOn');
