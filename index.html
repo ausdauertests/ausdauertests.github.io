@@ -203,6 +203,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -7730,7 +7733,7 @@ view:()=>{const b=shell('Ansicht wechseln'),v=ls('oxivo-view')||'all';
  b.innerHTML=`<section class="nvgrp"><div class="nvl">${[['all','Alle'],['stud','Lernende'],['doz','Dozierende'],['coach','Trainer/in']].map(x=>`<button type="button" class="nvr nvsr" data-nvview="${x[0]}"><span class="nvt"><b>${x[1]}</b></span>${v===x[0]?`<span class="nvok">${sv(I.check)}</span>`:''}</button>`).join('')}</div><p class="nvnote">Die App lädt danach neu.</p></section>`}};
 function bdTxt(){try{const x=ls('oxivo-bday');if(!x)return'–';const m=String(x).match(/^(\d{1,2})\.(\d{1,2})/);if(m)return m[1]+'.'+m[2]+'.';return String(x).slice(0,10)}catch(e){return'–'}}
 function ver(){const set=t=>document.querySelectorAll('#nvpg [data-nvver]').forEach(e=>e.textContent=t);
- const P=window.Capacitor&&Capacitor.Plugins||{};if(P.OxInfo&&P.OxInfo.get)P.OxInfo.get().then(r=>set('Version '+r.version+' ('+r.build+')')).catch(()=>set('Web-App'));else set(nat()?'iPhone-App':'Web-App')}
+ const P=window.Capacitor&&Capacitor.Plugins||{};const fb=()=>set(nat()?'iPhone-App':'Web-App');if(P.OxInfo&&P.OxInfo.get)P.OxInfo.get().then(r=>{if(r&&r.version)set('Version '+r.version+(r.build?' ('+r.build+')':''));else fb()}).catch(fb);else fb()}
 function filt(q){const p=$('nvpg');if(!p)return;const all=p.querySelector('.nvsall'),res=p.querySelector('.nvsres');q=q.trim().toLowerCase();if(!q){all.hidden=false;res.hidden=true;return}
  const hits=[];TOP().forEach(g=>g[1].filter(Boolean).forEach(o=>{if((o.t+' '+(o.s||'')+' '+(o.k||'')+' '+g[0]).toLowerCase().includes(q))hits.push(o)}));
  all.hidden=true;res.hidden=false;res.innerHTML=hits.length?G('Treffer',hits):'<p class="nvempty">Nichts gefunden.</p>'}
