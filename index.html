@@ -111,6 +111,8 @@
 
 
 
+
+
 </head>
 <body><script>
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -2658,6 +2660,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 
 const NEWS=[
+ {id:'n261219v1',d:'2026-12-19',r:['stud','doz','coach','basis'],go:'',ic:'task',t:['Neu: Profil statt Menü','New: profile instead of menu'],x:['Unten findest du «Profil» mit allen Einstellungen, oben zeigt die Glocke alles Neue.','At the bottom you find «Profile» with all settings, at the top the bell shows everything new.']},
  {id:'n261218d5',d:'2026-12-18',r:['coach','doz','admin'],go:'',ic:'task',t:['Einwilligung per Link unterschreiben lassen','Get consent signed via link'],x:['Im Kundenprofil «Per Link unterschreiben»: Die Person unterschreibt am eigenen Handy, die Unterschrift kommt automatisch zu dir.','In the client profile, «Sign via link»: the person signs on their own phone and the signature reaches you automatically.']},
 {id:'n261218l1',d:'2026-12-18',r:['stud','doz','admin'],go:'cards',ic:'card',t:['Neue Lernkarten mit Mehrfachauswahl','New flashcards with multiple answers'],x:['Welcher Ausdauertest für wen, Trainingsprinzipien und Gerätegestütztes Training. Manchmal sind mehrere Antworten richtig.','Which endurance test for whom, training principles and machine-based training. Sometimes several answers are correct.']},
  {id:'n261218b2',d:'2026-12-18',r:['stud','doz'],go:'',ic:'task',t:['Rechner mit Formeln','Calculator with formulas'],x:['Oben neben der Suche: rechnen oder eine Formel wählen (HFmax, Karvonen, VO₂max …) – mit Rechenweg und direkt ins Feld übernehmen.','Next to search at the top: calculate or pick a formula (HRmax, Karvonen, VO₂max …) – with the working shown and straight into the field.']},
@@ -2903,7 +2906,7 @@ function srIndex(){const R=srRole(),I=[],tea=['doz','admin'].includes(R.s),coach
   ['Apple Watch','Puls über die Uhr','apple watch uhr puls',W.oxVbHas&&W.oxVbHas('OxHR'),()=>W.oxVb('watch')],
   ['Übersicht Einwilligungen','Alle Einwilligungen drucken','einwilligung einwilligungen datenschutz dsg drucken',cs&&W.oxConsAll,()=>W.oxConsAll()]];
   FN.forEach(f=>{if(f[3])I.push({g:'Funktionen',ic:'menu',t:f[0],s:f[1],k:f[2],go:()=>{srClose();setTimeout(f[4],60)}})})}catch(e){}
- I.forEach(x=>{x.nt=srN(x.t);x.ns=srN(x.s+' '+(x.k||''))});return I}
+ try{if(window.oxNvSrch)window.oxNvSrch().forEach(x=>I.push(x))}catch(e){}I.forEach(x=>{x.nt=srN(x.t);x.ns=srN(x.s+' '+(x.k||''))});return I}
 function srFind(q){const w=srN(q).split(/\s+/).filter(Boolean);if(!w.length)return[];const I=SRX||(SRX=srIndex());const R=[];
  I.forEach(x=>{let sc=0;for(const t of w){if(x.nt.startsWith(t))sc+=6;else if(x.nt.includes(t))sc+=4;else if(x.ns.includes(t))sc+=1;else return}if(srN(q)===x.nt)sc+=10;R.push([sc,x])});
  return R.sort((a,b)=>b[0]-a[0]).map(r=>r[1])}
@@ -7330,7 +7333,7 @@ const sv=(p,c)=>`<svg${c?` class="${c}"`:''} viewBox="0 0 24 24" width="20" heig
 const P={home:'<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',lern:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/>',tests:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',kla:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',kal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',unt:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',kun:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',team:'<circle cx="12" cy="7.5" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M7 20a5 5 0 0 1 10 0M1.8 18.5a3.5 3.5 0 0 1 5.2-3.1M22.2 18.5a3.5 3.5 0 0 0-5.2-3.1"/>',ern:'<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.8c0 5.8-7.5 10.4-7.5 10.4z"/><path d="M11.6 15.8c-.1-3 1.8-5 4.9-5.4-.1 3-2 5.1-4.9 5.4z"/><path d="M11.6 15.8 9.4 13.6"/>',verw:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',chat:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',chev:'<path d="M9 6l6 6-6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',back:'<path d="M15 5l-7 7 7 7"/>',task:'<rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 4V2.5h6V4M8.5 10l1.5 1.5 3-3M8.5 16h7"/>',beam:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',cards:'<rect x="3" y="6" width="14" height="15" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',vs:'<path d="M5 4l7 8-7 8M19 4l-7 8 7 8"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5M12 17h.01"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',chart:'<path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>'};
 const acc=()=>{try{return window.oxAcc&&window.oxAcc()}catch(e){return null}};
-function on(){const A=acc();if(!A)return false;if(A.s==='admin')return true;try{return localStorage.getItem('oxivo-nav2')==='1'}catch(e){return false}}
+function on(){const A=acc();if(!A)return false;try{if(localStorage.getItem('oxivo-nav2')==='0')return false}catch(e){}return true}
 function lsPub(){try{return typeof oxKrPub==='function'&&!!oxKrPub()}catch(e){return false}}
 function R(){const A=acc()||{},v=H.dataset.role||'';if(A.s==='admin'&&(v==='all'||!v))return 'admin';if(v==='coach')return H.classList.contains('oxfree')?'basis':'pro';if(v==='all')return 'doz';return v||'stud'}
 const L={home:'Start',lern:'Lernen',tests:'Tests',kal:'Kalender',unt:'Unterricht',kun:'Kunden',team:'Team',ern:'Lebensstil',verw:'Verwaltung',prof:'Profil'};
@@ -7406,7 +7409,7 @@ function pgProf(r){const g=pgShell('prof','Profil'),A=acc()||{},D=d(),t=document
  if(!n){try{n=(typeof spName==='function'&&spName())||A.l||''}catch(e){n=A.l||''}s={stud:'Lernende',doz:'Dozierende',basis:'Trainer/in · Basis',pro:'Trainer/in · Pro',admin:'Admin'}[r]||''}
  const st=(v,l)=>`<div class="nvstat"><b>${v}</b><small>${l}</small></div>`,f=v=>v==null||v===''?'–':v;
  const S=r==='stud'?st(D.wk!=null?'+'+D.wk:'–','Punkte diese Woche')+st(D.place?'#'+D.place:'–',D.of?'Rang von '+D.of:'Rang in der Klasse')+st(D.lkp!=null?D.lkp+' %':'–','Karten sicher'):r==='doz'||r==='admin'?st(f(D.cls),'Klassen')+st(f(D.subs7),'Abgaben 7 Tage')+st(+D.subs>9?'9+':f(D.subs),'neue Abgaben'):st(f(D.kd),'Kunden')+st(f(D.ms),'Messungen')+st((+D.rtToday||0)+(+D.rtOver||0),'Retests fällig');
- const tiles=(r==='stud'?row('chart','Mein Lernstand','Fortschritt pro Thema','','data-nvlern')+row('doc','Meine Messungen','Testpersonen und Verlauf','','data-nvfn="msOpen"'):r==='doz'||r==='admin'?row('chart','Kontrolle','Abgaben und Klassenstatistik','','data-nvgo="#kontrolle"'):row('doc','Meine Messungen','Verlauf aller Tests','','data-nvfn="msOpen"')+row('user','Kunden','Kartei und Verlauf','','data-nvkun'))+row('kal','Kalender','Termine, Abgaben, Retests','','data-nvkal');
+ const tiles=(r==='stud'?row('chart','Mein Lernstand','Fortschritt pro Thema','','data-nvlern')+row('doc','Meine Messungen','Testpersonen und Verlauf','','data-nvfn="msOpen"'):r==='doz'||r==='admin'?row('chart','Kontrolle','Abgaben und Klassenstatistik','','data-nvgo="#kontrolle"'):row('doc','Meine Messungen','Verlauf aller Tests','','data-nvfn="msOpen"')+row('user','Kunden','Kartei und Verlauf','','data-nvkun'))+row('kal','Kalender','Termine, Abgaben, Retests','','data-nvkal')+row('chart','Statistik','Verlauf und Kennzahlen','','data-nvstat');
  g.innerHTML=`<div style="display:flex;flex-direction:column;gap:16px"><div class="nvdark" style="flex-direction:row;align-items:center;gap:14px"><span class="nvav2" style="width:64px;height:64px;border-radius:50%;background:#fff;color:#16171a;display:grid;place-items:center;font-weight:800;font-size:22px;border:3px solid ${r==='pro'?'#c9971a':'#fff'}">${esc(ownIni())}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:22px">${esc(n)}${r==='pro'?'<i class="nvpro">PRO</i>':''}</b><small style="font-size:13.5px;opacity:.72">${esc(s)}</small></span></div><div class="nvstats">${S}</div></div>
  <div style="display:flex;flex-direction:column;gap:16px">${grp('Mein Bereich','',tiles)}${grp('Konto','',row('gear','Einstellungen','Konto, Darstellung, Sprache, Verbindungen','','data-nvset')+(r==='basis'?row('crown','Pro freischalten','Kraft, Lebensstil, Team und mehr','','data-nvpro',true):'')+row('help','Hilfe und Anleitungen','Erste Schritte, Häufige Fragen','','data-nvhelp')+row('out','Abmelden','','','data-nvout'))}</div>`}
 document.addEventListener('click',e=>{if(!H.classList.contains('nav2'))return;const T=e.target;
@@ -7424,7 +7427,7 @@ document.addEventListener('click',e=>{if(!H.classList.contains('nav2'))return;co
  if(T.closest('[data-nvcls]')){close();if(typeof clsOpen==='function')clsOpen();return}
  if((b=T.closest('[data-nvfn]'))){const f=window[b.dataset.nvfn];close();if(typeof f==='function')f();return}
  if(T.closest('[data-nvlern]')){close();dk('lern');return}if(T.closest('[data-nvkun]')){go('kun');return}if(T.closest('[data-nvkal]')){if(window.ueCal)window.ueCal();return}
- if(T.closest('[data-nvset]')){if(window.oxNvSet){window.oxNvSet();return}close();try{mdOpen(true)}catch(x){}return}if(T.closest('[data-nvhelp]')){close();if(!drawerBtn('#mdguide'))try{mdOpen(true)}catch(x){}return}if(T.closest('[data-nvout]')){drawerBtn('#mdrawer [data-mlogout]');return}},true);
+ if(T.closest('[data-nvstat]')){if(window.oxNvStat)window.oxNvStat();return}if(T.closest('[data-nvset]')){if(window.oxNvSet){window.oxNvSet();return}close();try{mdOpen(true)}catch(x){}return}if(T.closest('[data-nvhelp]')){close();if(!drawerBtn('#mdguide'))try{mdOpen(true)}catch(x){}return}if(T.closest('[data-nvout]')){drawerBtn('#mdrawer [data-mlogout]');return}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(dd)ddClose();else{const p=$('nvpg');if(p&&!p.hidden&&H.classList.contains('nav2'))close()}}});
 addEventListener('hashchange',()=>{if(H.classList.contains('nav2'))close()});addEventListener('resize',ddClose);
 function tick(){const o=on();if(o!==H.classList.contains('nav2')){H.classList.toggle('nav2',o);if(!o){close();ddClose();const pb=$('nvprob');if(pb)pb.remove()}try{if(window.oxTopBuild)window.oxTopBuild()}catch(e){}}
@@ -7489,6 +7492,16 @@ html.oxtop #nvpg .nvsh{padding-top:12px}
 .nvwkd.past{opacity:.45}.nvwkd.td{background:#16171a;color:#fff}.nvwkd.td small{color:rgb(255 255 255/.7)}
 .nvwkl{display:flex;flex-direction:column;gap:6px}.nvwke{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:0;border-radius:14px;background:var(--ktrow,var(--card));color:var(--ink);font:inherit;padding:10px 12px;cursor:pointer;min-height:48px}
 .nvwke b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nvwke small{flex:none;font-size:12.5px;color:var(--sub)}.nvwk0{margin:0;font-size:13.5px;color:var(--sub)}
+#nvpg .nvkpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#nvpg .nvkpi>div{border-radius:18px;background:var(--ktbg,var(--card));border:1px solid var(--ktbd,var(--line));padding:12px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+#nvpg .nvkpi b{font-size:22px;line-height:1.1}#nvpg .nvkpi b small{font-size:13px;color:var(--sub);font-weight:600}#nvpg .nvkpi>div>small{font-size:12px;color:var(--sub);line-height:1.3}
+#nvpg .nvbar3{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px;margin:4px 0 8px}#nvpg .nvbar3 i{display:block;min-width:0}
+#nvpg .up{background:#2e9d5b}#nvpg .eq{background:#b9bcc3}#nvpg .dn{background:#d33b3b}
+#nvpg .nvleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sub)}#nvpg .nvleg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+#nvpg .nvst1{cursor:default}#nvpg .nvpct{flex:none;font-weight:800;font-size:14px;background:none!important}#nvpg .nvpct.up{color:#2e9d5b}#nvpg .nvpct.dn{color:#d33b3b}#nvpg .nvpct.eq{color:var(--sub)}
+#nvpg .nvst2{margin:0 6px;font-size:15px}
+#nvpg .nvcl{display:grid;grid-template-columns:minmax(0,40%) 1fr auto;align-items:center;gap:10px;padding:6px 6px;font-size:14px}#nvpg .nvcl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nvpg .nvcl i{display:block;height:10px;border-radius:99px;background:rgb(128 128 128/.15)}#nvpg .nvcl u{display:block;height:100%;border-radius:99px;background:#16171a;text-decoration:none}
+html[data-theme=dark] #nvpg .nvcl u{background:#fff}
+html.nav2:not(.oxtop) #st2:has(.sw[data-swi="kal"]) .sw[data-swi="nx"]{display:none}
 #nvpg .nvhost:empty{display:none}
 #nvpg label.nvr,#nvpg label.nvsearch,#nvpg label.nvfld{display:flex!important;flex-direction:row!important;align-items:center!important;text-align:left!important;margin:0!important;font-weight:inherit}
 #nvpg label.nvr .nvt,#nvpg label.nvfld>span:first-child{text-align:left}
@@ -7527,12 +7540,12 @@ const TOP=()=>{const r=R(),A=acc()||{},adm=A.s==='admin',co=r==='basis'||r==='pr
 let ST=[],HOST=[];
 function host(node,slot){if(!node||!slot)return;const ph=document.createElement('i');ph.hidden=true;node.before(ph);HOST.push([node,ph]);slot.appendChild(node)}
 function unhost(){HOST.forEach(([n,ph])=>{if(ph.parentNode){ph.after(n);ph.remove()}});HOST=[]}
-function shell(title,sub){let p=$('nvpg');if(!p){p=document.createElement('div');p.id='nvpg';p.setAttribute('role','region');document.body.appendChild(p)}unhost();try{mdOpen(false)}catch(e){}p.dataset.k=ST[0]==='nvak'?'nvak':'set';p.hidden=false;H.classList.add('nvpgon');
+function shell(title,sub){let p=$('nvpg');if(!p){p=document.createElement('div');p.id='nvpg';p.setAttribute('role','region');document.body.appendChild(p)}unhost();try{mdOpen(false)}catch(e){}p.dataset.k=ST[0]&&ST[0]!==''?ST[0]:'set';p.hidden=false;H.classList.add('nvpgon');
  p.innerHTML=`<div class="nvw nvset"><div class="nvsh"><button type="button" class="nvx" data-nvsback aria-label="Zurück">${sv(I.back)}</button><h1>${title}</h1>${sub||'<span class="nvsp"></span>'}</div><div class="nvsb"></div></div>`;p.scrollTop=0;return p.querySelector('.nvsb')}
-function render(){const k=ST[ST.length-1]||'';const P=PAGES[k]||PAGES[''];P()}
+function render(){const k=ST[ST.length-1]||'';try{if(window.oxTrack)window.oxTrack('nav2/'+(ST.filter(Boolean).join('/')||'einstellungen'),'NAV2 '+(k||'einstellungen'),true)}catch(e){}const P=PAGES[k]||PAGES[''];P()}
 function open(k){ST=k?['',k]:[''];render()}
 function push(k){ST.push(k);render()}
-function back(){unhost();if(ST.length===1&&ST[0]==='nvak'){ST=[];const p=$('nvpg');if(p){p.hidden=true;H.classList.remove('nvpgon')}return}if(ST.length>1){ST.pop();render()}else{ST=[];const p=$('nvpg');if(p){p.hidden=true;H.classList.remove('nvpgon')}try{window.oxNav2&&window.oxNav2.open('prof')}catch(e){}}}
+function back(){unhost();if(ST.length===1&&ST[0]!==''){ST=[];const p=$('nvpg');if(p){p.hidden=true;H.classList.remove('nvpgon')}return}if(ST.length>1){ST.pop();render()}else{ST=[];const p=$('nvpg');if(p){p.hidden=true;H.classList.remove('nvpgon')}try{window.oxNav2&&window.oxNav2.open('prof')}catch(e){}}}
 function leave(){unhost();ST=[]}
 const PAGES={
 '':()=>{const b=shell('Einstellungen');const T=TOP();
@@ -7607,7 +7620,7 @@ function act(id,el){const r=R();
  case 'del':click('[data-medel]');return;
  case 'upsell':case 'aboman':try{if(window.oxFreeWall&&r!=='pro'){window.oxFreeWall('pro');return}}catch(e){}if(!click('[data-myabo]'))click('[data-abo]');return;
  case 'restore':try{const P=window.Capacitor&&Capacitor.Plugins;if(P&&P.OxStore&&P.OxStore.restore)P.OxStore.restore().then(()=>{try{oxToast('Käufe geprüft')}catch(e){}}).catch(()=>{})}catch(e){}return;
- case 'rem':click('[data-remopen]');return;
+ case 'rem':click('[data-remopen]');return;case 'lkdue':leave();{const p=$('nvpg');if(p){p.hidden=true;H.classList.remove('nvpgon')}}if(window.lkDueOpen)window.lkDueOpen();return;
  case 'consent':click('[data-consall]');return;
  case 'pal':click('#palbtn');return;
  case 'intro':away();click('[data-mintro]');return;
@@ -7653,8 +7666,40 @@ function weekHTML(){const td=new Date();td.setHours(0,0,0,0);const mo=new Date(t
 window.oxNvWeek=weekHTML;
 document.addEventListener('click',e=>{if(!H.classList.contains('nav2'))return;const bl=e.target.closest&&e.target.closest('.lybell');if(bl){e.preventDefault();e.stopImmediatePropagation();window.oxNvAkt();return}
  const a=e.target.closest&&e.target.closest('#nvpg [data-nvakt]');if(a){e.preventDefault();e.stopImmediatePropagation();const o=AK[+a.dataset.nvakt];if(o)aktGo(o)}},true);
+function dec1(v){const t=v.toFixed(1);return /^en/.test(H.lang)?t:t.replace('.',',')}
+function num(v){const m=String(v||'').replace(',','.').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):null}
+function vo2(m){try{const r=(m.snap.rows||[]).find(x=>/VO/.test(x[0]));return r?num(r[1]):null}catch(e){return null}}
+function msL(){try{return (typeof msAll==='function'?msAll():[]).filter(m=>m&&m.d&&m.snap)}catch(e){return []}}
+function trStat(){const L=msL(),now=Date.now(),D=D2(),cut=new Date(now-90*864e5).toISOString().slice(0,10);
+ const last={},by={};L.forEach(m=>{if(!last[m.p]||m.d>last[m.p])last[m.p]=m.d;const k=m.p+'|'+m.t;(by[k]=by[k]||[]).push(m)});
+ const act=Object.keys(last).filter(p=>last[p]>=cut),old=Object.keys(last).filter(p=>last[p]<cut);
+ const cmp=[];Object.values(by).forEach(a=>{if(a.length<2)return;a.sort((x,y)=>x.d.localeCompare(y.d));const n=a[a.length-1],o=a[a.length-2];let pv=vo2(o),nv=vo2(n),dir=0,pct=null;
+  if(pv&&nv){pct=(nv-pv)/pv*100;dir=pct>3?1:pct<-3?-1:0}else if(n.snap.catI!=null&&o.snap.catI!=null){dir=Math.sign(n.snap.catI-o.snap.catI)}
+  cmp.push({p:n.p,t:n.snap.title,a:pv!=null?dec1(pv):(o.snap.cat||''),b:nv!=null?dec1(nv):(n.snap.cat||''),pct,dir,d:n.d})});
+ const per={};cmp.forEach(c=>{if(!per[c.p]||c.d>per[c.p].d)per[c.p]=c});const P=Object.values(per),up=P.filter(c=>c.dir>0).length,eq=P.filter(c=>c.dir===0).length,dn=P.filter(c=>c.dir<0).length;
+ const cnt={};L.filter(m=>m.d>=cut).forEach(m=>{const t=String(m.snap.title||'').replace(/\s*\(.*?\)/,'');cnt[t]=(cnt[t]||0)+1});const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ return {act:act.length,tot:Math.max(+D.kd||0,Object.keys(last).length),rt:(+D.rtToday||0)+(+D.rtOver||0),P,up,eq,dn,top,old}}
+const kpi=L=>`<div class="nvkpi">${L.map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`;
+PAGES.nvst=()=>{const b=shell('Statistik'),r=R(),D=D2();let h='';
+ if(r==='basis'||r==='pro'){const S=trStat(),pc=S.P.length?Math.round(S.up/S.P.length*100):null,tot=Math.max(1,S.up+S.eq+S.dn);
+  h=kpi([[S.act+'<small> / '+S.tot+'</small>','Aktive Kunden (90 Tage)'],[S.rt,'Retests fällig'],[pc==null?'–':pc+' %','Besser beim letzten Retest']])+
+  `<section class="nvgrp"><h2>Fortschritt beim letzten Retest</h2>${S.P.length?`<div class="nvbar3"><i class="up" style="flex:${S.up}"></i><i class="eq" style="flex:${S.eq}"></i><i class="dn" style="flex:${S.dn}"></i></div><div class="nvleg"><span><i class="up"></i>besser <b>${S.up}</b></span><span><i class="eq"></i>gleich <b>${S.eq}</b></span><span><i class="dn"></i>schlechter <b>${S.dn}</b></span></div><p class="nvnote">Gleich heisst: innerhalb von ±3 %, also Messschwankung.</p>`:'<p class="nvempty">Sobald eine Person den gleichen Test zweimal gemacht hat, siehst du hier den Fortschritt.</p>'}</section>
+  <section class="nvgrp"><h2>Verbesserung pro Kunde</h2><div class="nvl">${S.P.sort((x,y)=>(y.pct||0)-(x.pct||0)).slice(0,6).map(c=>`<div class="nvr nvst1"><span class="nvt"><b>${esc(c.p)}</b><small>${esc(String(c.t).replace(/\s*\(.*?\)/,''))} · ${esc(c.a)} → ${esc(c.b)}</small></span><span class="nvpct ${c.dir>0?'up':c.dir<0?'dn':'eq'}">${c.pct!=null?(c.pct>0?'+':'')+c.pct.toFixed(0)+' %':c.dir>0?'besser':c.dir<0?'schlechter':'gleich'}</span></div>`).join('')||'<p class="nvempty">Noch keine Vergleiche.</p>'}</div></section>
+  <section class="nvgrp"><h2>Häufigste Tests (90 Tage)</h2><div class="nvl">${S.top.map(x=>`<div class="nvr nvst1"><span class="nvt"><b>${esc(x[0])}</b></span><span class="nvval">${x[1]}×</span></div>`).join('')||'<p class="nvempty">In den letzten 90 Tagen kein Test.</p>'}</div></section>
+  ${S.old.length?`<section class="nvgrp"><h2>Seit 90 Tagen kein Test</h2><div class="nvl">${S.old.slice(0,6).map(p=>`<div class="nvr nvst1"><span class="nvt"><b>${esc(p)}</b><small>Zeit für einen Retest</small></span></div>`).join('')}</div></section>`:''}`}
+ else if(r==='stud'){h=kpi([[D.pts!=null?D.pts:'–','Punkte gesamt'],[D.place?'#'+D.place:'–',D.of?'Rang von '+D.of:'Rang'],[D.lkp!=null?D.lkp+' %':'–','Karten sicher']])+
+  (D.next&&D.toNext?`<section class="nvgrp"><h2>Nächster Rang</h2><p class="nvst2"><b>${esc(D.next)}</b> – noch ${+D.toNext} Punkte</p></section>`:'')+
+  `<section class="nvgrp"><h2>Lernstand pro Thema</h2><div class="nvhost" data-host="ls"></div></section>`+G('Wiederholen',[{id:'lkdue',ic:'book',t:+D.lkDue>0?(D.lkDue===1?'1 Karte fällig':D.lkDue+' Karten fällig'):'Nichts fällig',s:'Lernkarten nach dem Vergessen-Plan'}])}
+ else{h=kpi([[D.cls!=null?D.cls:'–','Klassen'],[D.subs7!=null?D.subs7:'–','Abgaben 7 Tage'],[D.subs!=null?D.subs:'–','Neue Abgaben']])+`<section class="nvgrp"><h2>Klassen im Vergleich</h2><div class="nvcmp"><p class="nvempty">Klassen werden geladen …</p></div></section>`}
+ b.innerHTML=h;
+ if(r==='stud'){const ls=$('lsbox');if(ls){ls.open=true;host(ls,b.querySelector('[data-host=ls]'))}}
+ if(r!=='stud'&&r!=='basis'&&r!=='pro'){const box=b.querySelector('.nvcmp');try{clsClasses().then(L=>{if(!box.isConnected)return;L=L||[];const mx=Math.max(1,...L.map(x=>+x.n||+x.students||0));box.innerHTML=L.length?L.map(x=>{const n=+x.n||+x.students||0;return `<div class="nvcl"><span>${esc(x.name)}</span><i><u style="width:${Math.round(n/mx*100)}%"></u></i><b>${n}</b></div>`}).join('')+'<p class="nvnote">Anzahl Lernende pro Klasse.</p>':'<p class="nvempty">Noch keine Klasse.</p>'}).catch(()=>{box.innerHTML='<p class="nvempty">Konnte nicht geladen werden.</p>'})}catch(e){box.innerHTML='<p class="nvempty">Konnte nicht geladen werden.</p>'}}};
+window.oxNvStat=()=>{ST=['nvst'];render()};
+window.oxNvSrch=()=>{if(!H.classList.contains('nav2'))return [];const O=[];TOP().forEach(g=>g[1].filter(Boolean).forEach(o=>{if(o.dis)return;O.push({g:'Menü',ic:'step',t:o.t,s:g[0]+' · Einstellungen',k:(o.s||'')+' '+(o.k||''),go:()=>{try{srClose()}catch(e){}if(PAGES[o.id])open(o.id);else{open();setTimeout(()=>act(o.id),60)}}})}));return O};
+window.oxBellCount=()=>{let n=0;try{n=window.nwCount?window.nwCount():0}catch(e){}if(!H.classList.contains('nav2'))return n;try{return n+aktItems()[0].filter(o=>o.hot).length}catch(e){return n}};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#oxdock [data-nv],#oxtop [data-oxt]');if(b&&H.classList.contains('nav2'))try{window.oxTrack&&oxTrack('nav2/leiste/'+(b.dataset.nv||b.dataset.oxt),'NAV2 Leiste',true)}catch(x){}},true);
 window.oxNvSet=open;window.oxNvSetBack=back;
-document.addEventListener('click',e=>{const p=$('nvpg');if(!p||p.hidden||(p.dataset.k!=='set'&&p.dataset.k!=='nvak'))return;const T=e.target;let b;
+document.addEventListener('click',e=>{const p=$('nvpg');if(!p||p.hidden||!['set','nvak','nvst'].includes(p.dataset.k))return;const T=e.target;let b;
  if(T.closest('[data-nvsback]')){e.preventDefault();e.stopImmediatePropagation();back();return}
  if((b=T.closest('[data-nvsw]'))){e.stopImmediatePropagation();setTimeout(()=>swSet(b.dataset.nvsw,b.checked),0);return}
  if(T.closest('label.nvsr'))return;
@@ -7665,8 +7710,8 @@ document.addEventListener('click',e=>{const p=$('nvpg');if(!p||p.hidden||(p.data
  if((b=T.closest('[data-nvview]'))){e.stopImmediatePropagation();const v=b.dataset.nvview;if(v==='all')ls('oxivo-view',null);else ls('oxivo-view',v);location.reload();return}
  if((b=T.closest('[data-nvsex]'))){e.stopImmediatePropagation();const v=b.dataset.nvsex,m=me();meSet('sex',m.sex===v?'':v);render();return}},true);
 document.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('#nvpg [data-nvsq]'))filt(t.value);else if(t.matches&&t.matches('#nvpg [data-nvme]'))meSet(t.dataset.nvme,t.value.trim())});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;const p=$('nvpg');if(!p||p.hidden||(p.dataset.k!=='set'&&p.dataset.k!=='nvak'))return;if(document.querySelector('#medel,#fbov,#spov,.lvov:not([hidden])'))return;e.stopImmediatePropagation();e.preventDefault();back()},true);
-new MutationObserver(()=>{const p=$('nvpg');if(HOST.length&&(!p||p.hidden||p.dataset.k!=='set')){unhost();ST=[]}}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const p=$('nvpg');if(!p||p.hidden||!['set','nvak','nvst'].includes(p.dataset.k))return;if(document.querySelector('#medel,#fbov,#spov,.lvov:not([hidden])'))return;e.stopImmediatePropagation();e.preventDefault();back()},true);
+new MutationObserver(()=>{const p=$('nvpg');if(HOST.length&&(!p||p.hidden||!['set','nvak','nvst'].includes(p.dataset.k))){unhost();ST=[]}}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
 })();
 /*<NVSET*/</script>
 
@@ -7700,7 +7745,7 @@ function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains
   cta:['Test starten','Der wichtigste Knopf: Test wählen und los.'],
   cal:['Kalender','Abgaben, Retests, Klassentermine und eigene Termine. Mit «Mit Handy-Kalender verbinden» erscheinen sie von selbst im Kalender auf deinem Handy oder PC.'],
   meh:['Dein Profil','Dein Bild bzw. dein Wappen öffnet das Menü mit Profil. Dort wählst du auch die «Ansicht der Übersicht»: Karte oder Bühne.'],
-  help:['Hilfe','Erklärt die Seite, auf der du gerade bist.'],
+  help:['Hilfe','Erklärt die Seite, auf der du gerade bist.'],kla:['Klasse','Aufträge, Rangliste, Code und Lehrperson an einem Ort.'],klas:['Klassen','Deine Klassen mit Abgaben, Kontrolle und Klasse live.'],prof2:['Profil','Dein Stand und das Zahnrad für alle Einstellungen: Konto, Mitteilungen, Sprache, Darstellung und Hilfe.'],akt:['Aktivität','Die Glocke zeigt alles Neue: offene Aufträge, Abgaben, Retests, Termine und Neuigkeiten.'],
   day:['Deine Übersicht','Dein Stand, «Heute zu tun» und die nächsten Termine – tippe auf eine Zahl, um direkt hinzugehen.'+(tp?' Mit Rechtsklick passt du die Übersicht an.':ph?' Lange drücken passt die Übersicht an.':'')],
   ov:['Übersicht','Hier kommst du jederzeit zurück zur Übersicht.'],
   tsel:['Tests','Ein Klick öffnet die Auswahl mit allen Ausdauertests.'+(document.documentElement.classList.contains('oxnat')||document.documentElement.classList.contains('kraft-on')?'':' Die Krafttests kommen bald dazu.')],
@@ -7710,13 +7755,14 @@ function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains
   me:['Profil und Menü','Dein Name öffnet das Menü mit Profil, Einstellungen und Hilfe. Daneben findest du Suche und Mitteilungen.'+(st?' Dein Wappen zeigt deinen Rang.':'')]};
  const S=(k,sel,box)=>({k,t:T[k][0],x:T[k][1],sel,box});let L=[];
  if(tp){const q=k=>'#oxtop [data-oxt='+k+']';L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta'),S('tsel',q('tests'))];[['lern','lern'],['auf','auf'],['unt','unt'],['kun','kun']].forEach(([k,t])=>{if(document.querySelector(q(k)))L.push(S(t,q(k)))});L.push(S('me','#oxtop .oxtme'));return H.classList.contains('oxfree')?bsKeep(L):L}
+ if(ph&&H.classList.contains('nav2')){L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta')];document.querySelectorAll('#oxdock [data-nv]').forEach(b=>{const k=b.dataset.nv,m={tests:'tests',lern:'lern',kla:R==='stud'?'kla':'klas',kun:'kun',unt:'unt',team:'team',ern:'ern',verw:'adm',prof:'prof2'}[k];if(m&&T[m])L.push(S(m,'#oxdock [data-nv="'+k+'"]'))});const bl=[...document.querySelectorAll('.lybell')].find(x=>x.offsetParent);if(bl)L.push(S('akt','#'+bl.id));return H.classList.contains('oxfree')?bsKeep(L):L}
  if(ph){L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta'),S('tests','#oxdock [data-dk=tests]')];if(!co&&R!=='doz')L.push(S('lern','#oxdock [data-dk=lern]'));if(st)L.push(S('auf','#oxdock [data-dk=auf]'));if(dz)L.push(S('unt','#oxdock [data-dk=unt]'));if(co)L.push(S('kun','#oxdock [data-dk=kun]'));L.push(S('mehr','#oxdock [data-dk=mehr]'))}
  else if(pc){L=[S('prof','#mdacc .mdacc',1)];if(ad)L.push(S('role','#mdacc .mdrole',1));L.push(S('start','.oxtab[data-oxt=home]',1),S('aus','.md-nav [data-ng=aus]',1));if(!document.documentElement.classList.contains('oxnat'))L.push(S('kraft','.md-nav [data-ng=kraft]',1),S('ern','.md-nav [data-ng=ern]',1));if(!co&&R!=='doz')L.push(S('lern','.mdp .md-lern',1));if(dz)L.push(S('unt','.mdp .md-unt',1));if(co)L.push(S('mein','.mdp .md-mein',1));L.push(S('tog','#mdtog'))}
  else{L=[{t:'Tests',x:'Oben in der Leiste wählst du Start, die Testauswahl und die 7 Ausdauertests.',sel:'#nav'},{t:'Menü',x:'Profil, Lernen, Unterricht, Kunden, Einstellungen und Hilfe.',sel:'#menubtn'}]}
  if(!ph){L.push(S('search','.srbtn[data-srch]'));const bh=document.getElementById('lybellh');if(bh&&bh.offsetParent)L.push(S('bell','#lybellh'));L.push(S('meh','#uemeh'))}try{const A=window.oxAcc&&window.oxAcc();if(A&&A.s==='admin'&&!window.__asView)L.push({t:'Admin-Cockpit',k:'adm',x:'Menü › Verwaltung › «Admin-Cockpit»: Nutzung, Codes, Ankündigungen und Fehler – mit «Ansicht als …» siehst du die App wie eine bestimmte Person.',c:1,box:1})}catch(e){}
  if(H.classList.contains('oxfree'))L=bsKeep(L);
  return L}
-function bsKeep(L){const K=['day','cta','tsel','tests','kun','mehr','me'];return L.filter(function(x){return K.indexOf(x.k)!==-1})}
+function bsKeep(L){const K=['day','cta','tsel','tests','kun','mehr','me','prof2','akt'];return L.filter(function(x){return K.indexOf(x.k)!==-1})}
 function tour(o){o=o||{};const R=H.dataset.role||'all';try{if(window.oxVeil)window.oxVeil(0)}catch(e){}
  if(H.classList.contains('mddock')&&H.classList.contains('mdcol')&&!H.classList.contains('oxtop')){try{mdCol(false)}catch(e){}}
  if(H.classList.contains('oxtop')&&!H.classList.contains('mdcol')){try{mdCol(true)}catch(e){}}
@@ -8100,7 +8146,7 @@ html.kraft-on #oxdock [data-dk=kraft]{opacity:1}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){const x=document.querySelector('#kzapp .kzmx');if(x)x.click()}});
  
  const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
- function bellN(){let n=0;try{n=window.nwCount?window.nwCount():0}catch(e){}document.querySelectorAll('.lybell').forEach(b=>{let e=b.querySelector('.lybd');if(n>0){if(!e){e=document.createElement('span');e.className='lybd';b.appendChild(e)}e.textContent=n>9?'9+':n;b.setAttribute('aria-label','Mitteilungen')}else{if(e)e.remove();b.setAttribute('aria-label','Mitteilungen')}})}
+ function bellN(){let n=0;try{n=window.oxBellCount?window.oxBellCount():(window.nwCount?window.nwCount():0)}catch(e){}document.querySelectorAll('.lybell').forEach(b=>{let e=b.querySelector('.lybd');if(n>0){if(!e){e=document.createElement('span');e.className='lybd';b.appendChild(e)}e.textContent=n>9?'9+':n;b.setAttribute('aria-label','Mitteilungen')}else{if(e)e.remove();b.setAttribute('aria-label','Mitteilungen')}})}
  function bells(){if(!(window.oxAcc&&window.oxAcc()))return;const s=document.querySelector('header .srbtn');if(s&&!document.getElementById('lybellh')){s.insertAdjacentHTML('beforebegin','<button type="button" class="lybell srbtn" id="lybellh" data-news aria-label="Mitteilungen">'+BELL+'</button>')}
   const p=document.querySelector('#oxtop [data-srch]');if(p&&!document.getElementById('lybellp')){p.insertAdjacentHTML('afterend','<button type="button" class="lybell oxtic" id="lybellp" data-news aria-label="Mitteilungen">'+BELL+'</button>')}bellN()}
  (function bl(n){if(n>120)return;setTimeout(()=>{bells();if(!document.getElementById('lybellh')&&!document.getElementById('lybellp'))return bl(n+1);const t=document.getElementById('oxtop');if(t)new MutationObserver(()=>{if(!document.getElementById('lybellp'))bells()}).observe(t,{childList:true,subtree:true});setInterval(bellN,20000)},500)})(0);
@@ -9538,7 +9584,7 @@ window.wgTop=top;window.wgIsCard=()=>{const w=top();return !!(w&&isCard(w,panel(
  function save(L){try{localStorage.setItem(KEY(),JSON.stringify(L));localStorage.setItem(KEY()+'-bq','1')}catch(e){}}
  let ED=false,busy=false,dyk=null,D_=null,LP=null,LPK=null,raf=0,noClick=0,SH=null;
  
- function wHTML(x,i){const t=T[x[0]],sz=x[1],cat=t[0],ti=x[0]==='nx'&&sz==='w'?'Nächste Termine':t[1];let body;
+ function wHTML(x,i){const t=T[x[0]],sz=x[1],cat=t[0],ti=x[0]==='nx'&&sz==='w'?'Nächste Termine':x[0]==='kal'&&H.classList.contains('nav2')&&!isPC()?'Diese Woche':t[1];let body;
   if(sz==='w'&&!t[3]&&!t[5]){body=t[6]()}else if(sz==='w'){body=`<span class="sw-h">${String(cat).toLowerCase()===String(ti).toLowerCase()?'':`<span class="sw-c">${esc(cat)}</span>`}<b>${esc(ti)}</b>${t[3]?`<i class="sw-go">${IC.chev}</i>`:''}</span>${t[6]()}`}
   else{const v=t[5]();body=`<span class="sw-c">${esc(cat)}</span><span class="sw-ic">${ic(t[2])}</span>${v[0]!==''?`<b class="sw-n">${esc(String(v[0]))}</b><span class="sw-t">${esc(v[1])}</span>`:`<b class="sw-n sw-nt">${esc(ti)}</b><span class="sw-t">${esc(v[1])}</span>`}`}
   const nb=/<(button|a|input|select)\b/.test(body);
