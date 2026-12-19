@@ -106,7 +106,7 @@ const CSS=`#ernov{position:fixed;inset:0;z-index:9000;background:var(--bg,#fff);
 #ernov .ebtn{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--ink,#141414);color:var(--bg,#fff);font-weight:700;cursor:pointer}
 #ernov .ebtn.sec{background:none;color:inherit;border:1px solid var(--line,#ccc)}
 #ernov .ebox{border-radius:14px;padding:12px 14px;margin:0 0 12px;border:1px solid var(--line,#ddd)}
-#ernov .ebox.r{border-color:#c0392b;background:color-mix(in srgb,#c0392b 8%,transparent)}#ernov .ebox.y{border-color:#b7791f;background:color-mix(in srgb,#d69e2e 10%,transparent)}#ernov .ebox.g{border-color:#2f855a;background:color-mix(in srgb,#2f855a 8%,transparent)}
+#ernov .ebox.r{border-color:#e35d52;background:color-mix(in srgb,#e35d52 8%,transparent)}#ernov .ebox.y{border-color:#e9a943;background:color-mix(in srgb,#e9a943 10%,transparent)}#ernov .ebox.g{border-color:#2f855a;background:color-mix(in srgb,#2f855a 8%,transparent)}
 #ernov .ebig{font-size:26px;font-weight:800;margin:4px 0}#ernov .esub{font-size:12.5px;opacity:.75}
 #ernov span,#ernov label{overflow-wrap:anywhere}#ernov table{width:100%;border-collapse:collapse;font-size:14px}#ernov td,#ernov th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line,#e5e5e5);vertical-align:top}
 #ernov .ekpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 12px}

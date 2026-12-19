@@ -87,6 +87,8 @@
 
 
 
+
+
 </head>
 <body><script>
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -6533,7 +6535,7 @@ function kzKname(k){var t=(window.KRT||[]).filter(function(x){return x.id===k})[
 function kzKdue(){var L=kzKms();if(!L.length)return null;var x=new Date(L[L.length-1].d+'T12:00:00');x.setDate(x.getDate()+56);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
 function kzKdelta(s){if(s.length<2)return '';var a=+s[0].x,b=+s[s.length-1].x;if(!(a>0)||!isFinite(b))return '';var d=(b-a)/a*100;if(s[0].k==='k_sts')d=-d;if(Math.abs(d)<.5)return '';return '<em class="kzd '+(d>0?'up':'dn')+'">'+(d>0?'▲ +':'▼ ')+Math.round(d)+' %</em>'}
 function kzLs(){var L=KZ.d&&KZ.d.lss;return L&&L.a&&typeof L.a==='object'&&Object.keys(L.a).length?L:null}
-function kzLsBox(full){var L=kzLs();if(!L)return '';var N={bew:'Bewegung',ern:'Ernährung',gen:'Genussmittel',sch:'Schlaf',str:'Stress',wob:'Wohlbefinden'},S={g:'im grünen Bereich',y:'ausbaufähig',r:'Fokus'},C={g:'#2f9e5a',y:'#e0a21f',r:'#d64545'},td=kzToday();
+function kzLsBox(full){var L=kzLs();if(!L)return '';var N={bew:'Bewegung',ern:'Ernährung',gen:'Genussmittel',sch:'Schlaf',str:'Stress',wob:'Wohlbefinden'},S={g:'im grünen Bereich',y:'ausbaufähig',r:'Fokus'},C={g:'#5fb85a',y:'#e9a943',r:'#e35d52'},td=kzToday();
  var t=['bew','ern','gen','sch','str','wob'].filter(function(k){return L.a[k]}).map(function(k){return '<div class="kzlsa" style="--c:'+C[L.a[k]]+'"><i></i><b>'+N[k]+'</b><small>'+S[L.a[k]]+'</small></div>'}).join('');
  var pl=(L.plan||[]).filter(Boolean);
  return '<section class="kzp kzlsp"><div class="kzph"><h3>Lebensstil</h3>'+(L.d?'<span class="kzpill">'+kzDate(L.d)+'</span>':'')+'</div><div class="kzlsg">'+t+'</div>'+
