@@ -227,6 +227,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -11522,7 +11525,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   try{for(const x of C)await window.oxDB('admin_save_code',{p:a.c,id:x.id,code:null,label:null,role:null,valid_until:v,class_name:k,active:true,note:null});const d=await window.oxDB('admin_overview',{p:a.c});if(AX())AX().d=d;if(typeof adRender==='function')adRender()}catch(er){b.disabled=false;b.textContent='Error – try again';}}
 
  let LC=null,LCt=0,busy=0;const PN={};
- async function stats(){const E=[...document.querySelectorAll('[data-kst]:not([data-ld])')].filter(x=>x.offsetParent);if(!E.length||busy)return;const a=A();if(!a)return;busy=1;
+ async function stats(){const E=[...document.querySelectorAll('.adkls[data-kst]:not([data-ld])')].filter(x=>x.offsetParent);if(!E.length||busy)return;const a=A();if(!a)return;busy=1;
   try{if(!LC||Date.now()-LCt>6e4){LC=await window.oxDB('list_classes',{p:a.c}).catch(()=>[]);LCt=Date.now()}
    for(const el of E){const k=el.dataset.kst;el.dataset.ld=1;let P=PN[k];if(!P){P=await window.oxDB('pin_list',{p:a.c,class_name:k}).catch(()=>null);if(P)PN[k]=P}
     const L=(LC||[]).find(x=>x.name===k)||{},n=P?P.filter(x=>x.has_pin).length:null,w=+L.week||0,td=+L.today||0;
