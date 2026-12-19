@@ -59,6 +59,8 @@
 
 
 
+
+
 </head>
 <body><script>
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -8496,6 +8498,34 @@ window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div')
 })();/*<PKJS*/</script>
 
 
+<script>/*WGJS>*/(function(){
+
+const NATIVE=(()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())||matchMedia('(display-mode: standalone)').matches||navigator.standalone}catch(e){return false}})();
+const SKIP='input,textarea,select,[contenteditable],[data-noswipe],canvas,.oxbdsc,.oxbk,#oxtour,#mdrawer,.ucgrid,.sciw,video,.lkcard,.btgame,.bqbuehne';
+const vis=x=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(x).visibility!=='hidden'&&getComputedStyle(x).display!=='none'};
+function top(){const L=[...document.body.children].filter(x=>x.nodeType===1&&x.id!=='oxdock'&&!x.classList.contains('bkpill')&&x.id!=='mdrawer'&&getComputedStyle(x).position==='fixed'&&vis(x)&&x.getBoundingClientRect().height>innerHeight*.4);return L[L.length-1]||null}
+function panel(w){const k=[...w.children].filter(vis);return k.length===1?k[0]:null}
+function isCard(w,p){return !!p&&!w.classList.contains('lvov')}
+function close(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}))}
+function scrolledUp(t,stop){for(let x=t;x&&x!==stop.parentElement;x=x.parentElement){if(x.scrollTop>2&&x.scrollHeight>x.clientHeight+2)return false}return true}
+function hScroll(t,stop){for(let x=t;x&&x!==stop;x=x.parentElement){if(x.scrollWidth>x.clientWidth+4){const o=getComputedStyle(x).overflowX;if(o==='auto'||o==='scroll')return true}}return false}
+let G=null;
+document.addEventListener('touchstart',e=>{G=null;if(e.touches.length!==1)return;const t=e.target;if(!t||!t.closest||t.closest(SKIP))return;const w=top();if(!w||!w.contains(t))return;const p=panel(w),q=e.touches[0];
+ if(NATIVE&&q.clientX<28&&!hScroll(t,w)){G={m:'x',w,p:p||w,x:q.clientX,y:q.clientY,t:Date.now(),d:0};return}
+ if(isCard(w,p)){if(!p.contains(t)||!scrolledUp(t,w))return;G={m:'y',w,p,x:q.clientX,y:q.clientY,t:Date.now(),d:0}}},{passive:true,capture:true});
+document.addEventListener('touchmove',e=>{if(!G)return;const q=e.touches[0],dx=q.clientX-G.x,dy=q.clientY-G.y;
+ if(!G.on){if(G.m==='y'){if(dy<8||Math.abs(dx)>dy){if(Math.abs(dx)>10||dy<-6)G=null;return}}else{if(dx<10||Math.abs(dy)>dx){if(Math.abs(dy)>10)G=null;return}}G.on=1;G.p.style.transition='none';G.p.style.willChange='transform'}
+ G.d=G.m==='y'?Math.max(0,dy):Math.max(0,dx);G.p.style.transform=G.m==='y'?`translateY(${G.d}px)`:`translateX(${G.d}px)`;G.p.style.opacity=String(Math.max(.55,1-G.d/(G.m==='y'?600:900)));if(e.cancelable)e.preventDefault()},{passive:false,capture:true});
+function end(){if(!G)return;const g=G;G=null;if(!g.on)return;const v=g.d/Math.max(1,Date.now()-g.t),lim=g.m==='y'?Math.min(120,g.p.getBoundingClientRect().height*.25):Math.min(110,innerWidth*.3);
+ const go=g.d>lim||(v>.6&&g.d>40);g.p.style.transition='transform .22s ease, opacity .22s ease';
+ if(go){g.p.style.transform=g.m==='y'?`translateY(${innerHeight}px)`:`translateX(${innerWidth}px)`;g.p.style.opacity='0';setTimeout(()=>{close();setTimeout(()=>{if(document.body.contains(g.w)&&vis(g.w)){g.p.style.transform='';g.p.style.opacity=''}g.p.style.transition='';g.p.style.willChange=''},60)},200)}
+ else{g.p.style.transform='';g.p.style.opacity='';setTimeout(()=>{g.p.style.transition='';g.p.style.willChange=''},240)}}
+document.addEventListener('touchend',end,{capture:true});document.addEventListener('touchcancel',end,{capture:true});
+
+const mark=()=>{if(!matchMedia('(hover: none)').matches)return;const w=top();if(!w)return;const p=panel(w);if(p&&isCard(w,p)&&!p.querySelector(':scope>.wggrip')){if(getComputedStyle(p).position==='static')p.style.position='relative';const g=document.createElement('span');g.className='wggrip';g.setAttribute('aria-hidden','true');p.prepend(g)}};
+new MutationObserver(()=>{clearTimeout(mark.t);mark.t=setTimeout(mark,60)}).observe(document.body,{childList:true});
+window.wgTop=top;window.wgIsCard=()=>{const w=top();return !!(w&&isCard(w,panel(w)))};
+})();/*<WGJS*/</script><style>.wggrip{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:36px;height:5px;border-radius:3px;background:currentColor;opacity:.2;pointer-events:none;z-index:1}</style>
 <script>/*BKJS>*/(function(){
  const OV=[
   ['uecal','Kalender',()=>window.ueCal&&window.ueCal()],
