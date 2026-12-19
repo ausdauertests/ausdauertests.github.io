@@ -167,8 +167,10 @@ ${P.next?`<h2>${esc('So übst du weiter')}</h2><p>${esc(P.next)}</p>`:''}
  function stopRec(){if(REC){try{REC.stop()}catch(e){}}recOn=false;const b=$('fg-mic');if(b){b.classList.remove('on');b.querySelector('span').textContent=S&&S.tree?'Erst laut antworten':'Sprechen'}}
  function stopAll(){stopSpeak();stopRec()}
  function ring(on){const r=$('fg-ring');if(r)r.classList.toggle('talk',!!on)}
+ function fnv(t){let h=0x811c9dc5;for(const c of t){h^=c.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(16)}
+ function clipFor(t){return `media/fg/a/${lang()}${S.lvl}-${fnv(String(t).trim())}.mp3`}
  async function speak(t){if(!S||!S.snd||!t)return;stopSpeak();
-  if(S.tree&&S.clip){try{AU=new Audio(S.clip);S.clip=null;AU.onplay=()=>ring(true);AU.onended=()=>{ring(false);spokeEnd()};AU.onpause=()=>ring(false);let ok=true;AU.onerror=()=>{ok=false};await AU.play();if(ok)return}catch(e){AU=null}}
+  if(S.tree){try{AU=new Audio(clipFor(t));AU.onplay=()=>ring(true);AU.onended=()=>{ring(false);spokeEnd()};AU.onpause=()=>ring(false);let ok=true;AU.onerror=()=>{ok=false};await AU.play();if(ok)return}catch(e){AU=null}}
   if(isTeach()&&KION()&&!S.demo&&!S.noVoice){try{const A=acc();const r=await fetch(FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:'tts',p:A.c,text:t,lang:lang(),lvl:S.lvl})});
     if(r.ok&&(r.headers.get('content-type')||'').includes('audio')){const u=URL.createObjectURL(await r.blob());AU=new Audio(u);AU.onplay=()=>ring(true);AU.onpause=()=>ring(false);AU.onended=()=>{ring(false);spokeEnd()};await AU.play();return}S.noVoice=true}catch(e){S.noVoice=true}}
   try{const u=new SpeechSynthesisUtterance(t),L=lang(),V=speechSynthesis.getVoices();u.lang=L==='fr'?'fr-CH':L==='en'?'en-GB':'de-CH';
@@ -231,7 +233,7 @@ ${P.next?`<h2>${esc('So übst du weiter')}</h2><p>${esc(P.next)}</p>`:''}
   const sub=!S.lv.main.includes(S.node);setSay(N.s,sub?'nachfrage':/^Ein|^Eine|^Ihre|^Zwei/.test(N.s)?'fall':'frage');const t=$('fg-txt');if(t)t.value='';const fb=$('fg-fb');if(fb)fb.innerHTML='';
   phase('hear');const lv=$('fg-live');if(lv)lv.textContent='';const q=document.querySelector('#fg .fgq');if(q){q.classList.remove('fgin');void q.offsetWidth;q.classList.add('fgin')}
   $('fg-opts').innerHTML=S.ord.map((k,i)=>`<button type="button" class="fgopt" data-fgopt="${k}"><i>${'ABCDE'[i]}</i><span>${esc(N.o[k][1])}</span></button>`).join('');
-  noter('hört zu');S.clip=lang()==='de'?`media/fg/${S.tk}_${S.lvl}_${S.node}.mp3`:null;speak(N.s);dots();
+  noter('hört zu');speak(N.s);dots();
   if(S.exam){clearInterval(S.tm);const t0=Date.now(),T=60000,bar=$('fg-time');S.tm=setInterval(()=>{const k=Math.max(0,1-(Date.now()-t0)/T);if(bar){bar.style.width=(k*100)+'%';bar.classList.toggle('low',k<.25)}if(k<=0||!S||S.done1)clearInterval(S&&S.tm)},250)}}
  function dots(){const d=$('fg-dots');if(!d||!S)return;d.innerHTML=S.ans.map(a=>`<i class="${S.exam?'n':a.v}"></i>`).join('')}
  function KW(o){return lang()==='de'?(o&&o[2])||[]:[...new Set(norm(o&&o[1]).split(/[^a-z0-9]+/).filter(w=>w.length>4))]}
