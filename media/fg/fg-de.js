@@ -233,6 +233,7 @@ ${P.next?`<h2>${esc('So übst du weiter')}</h2><p>${esc(P.next)}</p>`:''}
 <h2>${esc('Gesprächsverlauf')}</h2>${S.hist.map(x=>`<p><b>${x.r==='x'?esc(e.n):x.r==='k'?esc('Klasse'):esc('Antwort')}:</b> ${esc(x.t)}</p>`).join('')}
 <p class="meta" style="margin-top:8mm">oxivo.app</p></body></html>`;
   const nm=('Oxivo '+S.tl+' '+d).replace(/[^A-Za-z0-9 ._-]+/g,' ').replace(/\s+/g,' ').trim();
+  if(typeof window.pvOpen==='function'){window.pvOpen(h,nm);return}
   if(window.oxNatPrint){window.oxNatPrint(h,nm);return}
   let f=document.getElementById('fg-pf');if(f)f.remove();f=document.createElement('iframe');f.id='fg-pf';f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
   const dd=f.contentWindow.document;dd.open();dd.write(h);dd.close();setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(x){const w=window.open('','_blank');if(w){w.document.write(h);w.document.close();w.print()}}},250)}
