@@ -1013,6 +1013,7 @@ html[data-theme=dark] #lsov fieldset.lfs .lsc button:not([aria-pressed=true]){co
 @media (prefers-reduced-motion:reduce){#lsov .lwheel .lwa,#lsov .lwheel .lwpoly{animation:none}}
 #lsov .lwheel figcaption{display:block}#lsov .lwheel figcaption .lwl{display:inline-block;margin:0 1px 6px;padding:4px 7px;border-radius:7px;font-size:11px;font-weight:700;color:#fff;background:#5fb85a}#lsov .lwheel figcaption .lwl.y{background:#e9a943}#lsov .lwheel figcaption .lwl.r{background:#e35d52}
 /*LSRAD*/#lsov .amp.g{background:linear-gradient(180deg,#84cf76,#5fb85a)!important}#lsov .amp.y{background:linear-gradient(180deg,#f4c879,#e9a943)!important}#lsov .amp.r{background:linear-gradient(180deg,#ef8478,#e35d52)!important}#lsov .lwheel figcaption .lwl{background:linear-gradient(180deg,#84cf76,#5fb85a)!important;box-shadow:0 2px 6px rgba(95,184,90,.25)}#lsov .lwheel figcaption .lwl.y{background:linear-gradient(180deg,#f4c879,#e9a943)!important;box-shadow:0 2px 6px rgba(233,169,67,.25)}#lsov .lwheel figcaption .lwl.r{background:linear-gradient(180deg,#ef8478,#e35d52)!important;box-shadow:0 2px 6px rgba(227,93,82,.25)}
+#lsov .lwheel figcaption .lwl,.lwheel figcaption .lwl{color:#1d1f22!important;font-size:12px;text-shadow:none}
 body:has(#lsov:not([hidden])) .bdtoast{top:auto!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
 #lsov .lfin{padding:16px 14px 18px!important;border-radius:22px}
 #lsov .lfinh{gap:10px!important;margin:0 0 12px!important}#lsov .lfinh>div{min-width:0;flex:1}

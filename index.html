@@ -179,6 +179,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -6770,6 +6773,7 @@ function kzmOpen(){var A=kzmAcc(),C=kzmKd();if(!A||!C)return;kzmClose();var o=do
  o.innerHTML='<div class="kzmb"><div class="kzmh"><div><small>Kunden-App</small><h3>'+kzE(C.n)+'</h3></div><button class="kzx" data-kzmx aria-label="Schliessen"><i class="ic ic-close"></i></button></div><div id="kzmc"><p class="kzsub">Lade …</p></div></div>';document.body.appendChild(o);
  if(!C.cons){document.getElementById('kzmc').innerHTML=kzmSteps(0)+'<p class="kzsub">Zuerst braucht es die Einwilligung von '+kzE(kzFirst(C.n))+'. Das dauert eine Minute – danach erstellst du den Code mit einem Tipp.</p><button class="kzbtn dk wide" data-kzmcons>Einwilligung jetzt erfassen</button>';return}
  kzmLoad()}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('[data-sigx]')){window.__kzNext=0;return}if(!t.closest('[data-sigok]')||!window.__kzNext)return;setTimeout(function(){var C=kzmKd();if(C&&C.cons&&!document.getElementById('kzm')){window.__kzNext=0;kzmOpen()}},700)});
 function kzmSteps(n){return '<ol class="kzmstp">'+['Einwilligung','Code erstellen','Schicken'].map(function(t,i){return '<li class="'+(i<n?'ok':i===n?'on':'')+'"><span>'+(i<n?'✓':i+1)+'</span>'+t+'</li>'}).join('')+'</ol>'}
 function kzmLoad(){var A=kzmAcc(),C=kzmKd(),el=document.getElementById('kzmc');if(!A||!C||!el)return;
  window.oxDB('kz_info',{p:A.c,kd_id:C.id}).then(function(r){if(!r||!r.ok){el.innerHTML='<p class="kzsub">Konnte nicht geladen werden. Bitte später nochmals versuchen.</p>';return}
@@ -6800,9 +6804,9 @@ function kzmDeco(){var cu=document.getElementById('cuout');if(!cu||!kzmAcc())ret
  cu.querySelectorAll('.cuc[data-prof]').forEach(function(c){if(c.querySelector('.kzapp-chip'))return;var m=K[c.dataset.prof.trim().toLowerCase()];if(!m)return;var t=c.querySelector('.cui b')||c.querySelector('b');if(t)t.insertAdjacentHTML('afterend',' <span class="kzapp-chip'+(m.a?'':' off')+'">'+(m.a?'App':'App gesperrt')+'</span>')})}
 var KZMT=0;try{new MutationObserver(function(){clearTimeout(KZMT);KZMT=setTimeout(function(){kzmSlotLoad();kzmDeco()},150)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kzmcons],[data-kzmprint],[data-kzpk]');if(!b)return;
- if(b.hasAttribute('data-kzmcons')){kzmClose();var s=document.querySelector('#prof [data-kdsign]');if(s){s.scrollIntoView({block:'center'});s.click()}return}
+ if(b.hasAttribute('data-kzmcons')){kzmClose();var s=document.querySelector('#prof [data-kdsign]');if(s){window.__kzNext=1;s.scrollIntoView({block:'center'});s.click()}return}
  if(b.hasAttribute('data-kzmprint')){var el=document.getElementById('kzmc'),C=kzmKd();if(el&&el._r&&C)kzmPrint(C,el._r);return}
- if(b.dataset.kzpk){var n=b.dataset.kzpk;kzmClose();try{profOpen(n)}catch(x){}setTimeout(function(){var C=kzmKd(),s=document.querySelector('#prof [data-kdsign]');if(C&&!C.cons&&s){s.scrollIntoView({block:'center'});s.click();return}kzmOpen()},350);return}});
+ if(b.dataset.kzpk){var n=b.dataset.kzpk;kzmClose();try{profOpen(n)}catch(x){}setTimeout(function(){var C=kzmKd(),s=document.querySelector('#prof [data-kdsign]');if(C&&!C.cons&&s){window.__kzNext=1;s.scrollIntoView({block:'center'});s.click();return}kzmOpen()},350);return}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-kzopen],[data-kzmx],[data-kzmnew],[data-kzmrenew],[data-kzmset],[data-kzmcopy],[data-kzmshare]');if(!b)return;
  if(b.hasAttribute('data-kzopen')){kzmOpen();return}
  if(b.hasAttribute('data-kzmx')){kzmClose();return}
@@ -8153,6 +8157,9 @@ table.krtab.kcard td[data-l]:not(:first-child)::before{content:attr(data-l);flex
 
 
 .krall2:not([open])>:not(summary){display:none!important}
+
+
+@media(max-width:600px){.krsvg g.slide>.tv{transform:translateY(12px)}}
 
 
 .krfcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:8px 0 4px}
@@ -11153,7 +11160,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',hint);els
  document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
   if(t.closest('[data-nvkz]')){e.preventDefault();e.stopImmediatePropagation();pick();return}
   if(t.closest('[data-kzpx]')||t.id==='kzpick'){const o=document.getElementById('kzpick');if(o)o.remove();return}
-  const k=t.closest('[data-kzpk]');if(k){start(k.dataset.kzpk);return}
+  const k=t.closest('#kzpick [data-kzpk]');if(k){start(k.dataset.kzpk);return}
   if(t.closest('[data-kzpend]')){e.stopImmediatePropagation();end();return}},true);
 
  function cal(){document.querySelectorAll('.oxwh:not([data-cal])').forEach(h=>{h.dataset.cal='1';const ny=new Date(),mx=ny.toISOString().slice(0,10),mn=(ny.getFullYear()-105)+'-01-01';
