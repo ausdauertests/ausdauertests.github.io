@@ -99,6 +99,8 @@
 
 
 
+
+
 </head>
 <body><script>
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -7463,6 +7465,13 @@ html.oxtop #nvpg .nvsh{padding-top:12px}
 #nvpg .nvver{font-size:12px;color:var(--sub)}
 #nvpg .nvab2ut{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:8px 0}
 #nvpg .nvab2ut img{border-radius:18px;box-shadow:0 8px 22px rgb(0 0 0/.18)}#nvpg .nvab2ut b{font-size:24px;letter-spacing:-.01em}#nvpg .nvab2ut small{color:var(--sub);max-width:300px}
+#nvpg .nvakr.hot .nvt b{font-weight:800}#nvpg .nvdot{flex:none;width:9px;height:9px;border-radius:50%;background:#d33b3b}
+.nvwk{display:flex;flex-direction:column;gap:10px}.nvwkr{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr 1fr 1fr;gap:4px}
+.nvwkd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;border:0;border-radius:13px;background:none;color:var(--ink);font:inherit;cursor:pointer;min-height:58px}
+.nvwkd small{font-size:11px;color:var(--sub);font-weight:600}.nvwkd b{font-size:17px}.nvwkd i{width:5px;height:5px;border-radius:50%;background:currentColor}.nvwkd i[hidden]{visibility:hidden;display:block}
+.nvwkd.past{opacity:.45}.nvwkd.td{background:#16171a;color:#fff}.nvwkd.td small{color:rgb(255 255 255/.7)}
+.nvwkl{display:flex;flex-direction:column;gap:6px}.nvwke{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:0;border-radius:14px;background:var(--ktrow,var(--card));color:var(--ink);font:inherit;padding:10px 12px;cursor:pointer;min-height:48px}
+.nvwke b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nvwke small{flex:none;font-size:12.5px;color:var(--sub)}.nvwk0{margin:0;font-size:13.5px;color:var(--sub)}
 #nvpg .nvhost:empty{display:none}
 #nvpg label.nvr,#nvpg label.nvsearch,#nvpg label.nvfld{display:flex!important;flex-direction:row!important;align-items:center!important;text-align:left!important;margin:0!important;font-weight:inherit}
 #nvpg label.nvr .nvt,#nvpg label.nvfld>span:first-child{text-align:left}
@@ -7501,12 +7510,12 @@ const TOP=()=>{const r=R(),A=acc()||{},adm=A.s==='admin',co=r==='basis'||r==='pr
 let ST=[],HOST=[];
 function host(node,slot){if(!node||!slot)return;const ph=document.createElement('i');ph.hidden=true;node.before(ph);HOST.push([node,ph]);slot.appendChild(node)}
 function unhost(){HOST.forEach(([n,ph])=>{if(ph.parentNode){ph.after(n);ph.remove()}});HOST=[]}
-function shell(title,sub){let p=$('nvpg');if(!p){p=document.createElement('div');p.id='nvpg';p.setAttribute('role','region');document.body.appendChild(p)}unhost();try{mdOpen(false)}catch(e){}p.dataset.k='set';p.hidden=false;H.classList.add('nvpgon');
+function shell(title,sub){let p=$('nvpg');if(!p){p=document.createElement('div');p.id='nvpg';p.setAttribute('role','region');document.body.appendChild(p)}unhost();try{mdOpen(false)}catch(e){}p.dataset.k=ST[0]==='nvak'?'nvak':'set';p.hidden=false;H.classList.add('nvpgon');
  p.innerHTML=`<div class="nvw nvset"><div class="nvsh"><button type="button" class="nvx" data-nvsback aria-label="Retour">${sv(I.back)}</button><h1>${title}</h1>${sub||'<span class="nvsp"></span>'}</div><div class="nvsb"></div></div>`;p.scrollTop=0;return p.querySelector('.nvsb')}
 function render(){const k=ST[ST.length-1]||'';const P=PAGES[k]||PAGES[''];P()}
 function open(k){ST=k?['',k]:[''];render()}
 function push(k){ST.push(k);render()}
-function back(){unhost();if(ST.length>1){ST.pop();render()}else{ST=[];const p=$('nvpg');if(p){p.hidden=true;H.classList.remove('nvpgon')}try{window.oxNav2&&window.oxNav2.open('prof')}catch(e){}}}
+function back(){unhost();if(ST.length===1&&ST[0]==='nvak'){ST=[];const p=$('nvpg');if(p){p.hidden=true;H.classList.remove('nvpgon')}return}if(ST.length>1){ST.pop();render()}else{ST=[];const p=$('nvpg');if(p){p.hidden=true;H.classList.remove('nvpgon')}try{window.oxNav2&&window.oxNav2.open('prof')}catch(e){}}}
 function leave(){unhost();ST=[]}
 const PAGES={
 '':()=>{const b=shell('Paramètres');const T=TOP();
@@ -7598,8 +7607,37 @@ function shOn(){const i=shIn();return !!(i&&i.checked)}
 function swSet(id,on){if(id==='shared'){const i=shIn();if(i&&i.checked!==on)i.click();return}if(id==='snd')ls('oxivo-mute',on?'0':'1');else if(id==='hap')ls('oxivo-nohap',on?null:'1');else if(id==='wake'){ls('oxivo-wake',on?null:'0');wake()}}
 let WL=null;function wake(){try{const want=ls('oxivo-wake')!=='0'&&!!H.dataset.tab&&H.dataset.tab!=='start'&&document.visibilityState==='visible';if(want&&!WL&&navigator.wakeLock){navigator.wakeLock.request('screen').then(l=>{WL=l;l.addEventListener('release',()=>{WL=null})}).catch(()=>{})}else if(!want&&WL){WL.release().catch(()=>{});WL=null}}catch(e){}}
 new MutationObserver(wake).observe(H,{attributes:true,attributeFilter:['data-tab']});document.addEventListener('visibilitychange',wake);
+function D2(){try{return (typeof ST2!=='undefined'&&ST2.d)||{}}catch(e){return {}}}
+function dTxt(v){try{if(typeof dueTxt==='function')return dueTxt(v)}catch(e){}return String(v).slice(0,10)}
+function dmy(v){const m=String(v).match(/^\d{4}-(\d\d)-(\d\d)/);return m?m[2]+'.'+m[1]+'.':''}
+function rtPush(A,RT){RT.slice(0,6).forEach(x=>A.push({ic:'pulse',t:'Retest prévu : '+(x.n||''),s:(x.t||'')+(x.d?' · '+dmy(x.d):''),kun:1,hot:x.d&&String(x.d)<new Date().toISOString().slice(0,10)}))}
+function aktItems(){const r=R(),D=D2(),A=[],T=[],N=[],RT=Array.isArray(D.rt)?D.rt:[],co=r==='basis'||r==='pro';
+ if(r==='stud'){(D.asg||[]).forEach(a=>{const late=a.due&&Date.parse(a.due)<Date.now();A.push({ic:'doc',t:a.t,s:a.due?(late?'En retard · ':'Rendu ')+dTxt(a.due):'Devoir ouvert',go:'#auftrag',hot:late})});
+  if(+D.lkDue>0)A.push({ic:'book',t:D.lkDue===1?'1 carte à revoir':D.lkDue+' cartes à revoir',s:'Révision rapide',fn:'lkDueOpen'});
+  if(D.place)N.push({ic:'star',t:'Place '+D.place+(D.of?' sur '+D.of:'')+' dans la classe',s:D.toNext&&D.next?'Encore '+D.toNext+' points jusqu’à '+D.next:'',fn:'rkPop'})}
+ if((r==='doz'||r==='admin')&&+D.subs>0)A.push({ic:'doc',t:D.subs===1?'1 nouveau rendu':D.subs+' nouveaux rendus',s:'À évaluer dans le contrôle',go:'#kontrolle',hot:1});
+ if(co)rtPush(A,RT);
+ try{(window.ueCalNext?window.ueCalNext(3):[]).forEach(e=>T.push({ic:'clock',t:e.t,s:window.ueWhen?window.ueWhen(e):e.d,cal:e.d}))}catch(e){}
+ let n=0;try{n=window.nwCount?window.nwCount():0}catch(e){}N.unshift({ic:'spark',t:'Nouveautés dans Oxivo',s:n?(n===1?'1 nouveauté':n+' Nouveautés'):'Voir toutes les nouveautés',news:1,hot:n>0});
+ return [A,T,N]}
+function aktRow(o,i){return `<button type="button" class="nvr nvsr nvakr${o.hot?' hot':''}" data-nvakt="${i}"><span class="nvic">${sv(I[o.ic]||I.info)}</span><span class="nvt"><b>${esc(o.t)}</b>${o.s?`<small>${esc(o.s)}</small>`:''}</span>${o.hot?'<i class="nvdot" aria-label="neu"></i>':''}${sv(I.chev)}</button>`}
+let AK=[];
+PAGES.nvak=()=>{const b=shell('Activité'),[A,T,N]=aktItems();AK=A.concat(T,N);let i=0;const sec=(h,L,empty)=>`<section class="nvgrp"><h2>${h}</h2><div class="nvl">${L.length?L.map(o=>aktRow(o,i++)).join(''):`<p class="nvempty">${empty}</p>`}</div></section>`;
+ b.innerHTML=sec('À faire',A,'Tout est fait. Les nouveaux devoirs, rendus et retests apparaissent ici.')+sec('Prochains rendez-vous',T,'Aucun rendez-vous ces prochains jours.')+sec('Nouveautés',N,'')};
+function aktGo(o){const p=$('nvpg');const away=()=>{leave();if(p){p.hidden=true;H.classList.remove('nvpgon')}};
+ if(o.news){click('[data-news]');return}if(o.cal){if(window.ueCal)window.ueCal(o.cal);return}
+ away();if(o.go){location.hash=o.go;return}if(o.fn&&typeof window[o.fn]==='function'){window[o.fn]();return}if(o.kun&&window.oxNav2)window.oxNav2.go('kun')}
+window.oxNvAkt=()=>{ST=['nvak'];render()};
+function weekHTML(){const td=new Date();td.setHours(0,0,0,0);const mo=new Date(td);mo.setDate(td.getDate()-((td.getDay()+6)%7));const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+ let E=[];try{E=window.ueCalNext?window.ueCalNext(40):[]}catch(e){}const has={};E.forEach(e=>{has[e.d]=(has[e.d]||0)+1});const WD=['Mo','Di','Mi','Do','Fr','Sa','So'],ti=iso(td);
+ const days=WD.map((w,k)=>{const d=new Date(mo);d.setDate(mo.getDate()+k);const s=iso(d);return `<button type="button" class="nvwkd${s===ti?' td':''}${s<ti?' past':''}" data-uecd="${s}" aria-label="${w} ${d.getDate()}."><small>${w}</small><b>${d.getDate()}</b><i${has[s]?'':' hidden'}></i></button>`}).join('');
+ const nx=E.slice(0,3).map(e=>`<button type="button" class="nvwke" data-uecd="${esc(e.d)}"><b>${esc(e.t)}</b><small>${esc(window.ueWhen?window.ueWhen(e):e.d)}</small></button>`).join('')||'<p class="nvwk0">Aucun rendez-vous ces prochains jours.</p>';
+ return `<div class="nvwk"><div class="nvwkr">${days}</div><div class="nvwkl">${nx}</div></div>`}
+window.oxNvWeek=weekHTML;
+document.addEventListener('click',e=>{if(!H.classList.contains('nav2'))return;const bl=e.target.closest&&e.target.closest('.lybell');if(bl){e.preventDefault();e.stopImmediatePropagation();window.oxNvAkt();return}
+ const a=e.target.closest&&e.target.closest('#nvpg [data-nvakt]');if(a){e.preventDefault();e.stopImmediatePropagation();const o=AK[+a.dataset.nvakt];if(o)aktGo(o)}},true);
 window.oxNvSet=open;window.oxNvSetBack=back;
-document.addEventListener('click',e=>{const p=$('nvpg');if(!p||p.hidden||p.dataset.k!=='set')return;const T=e.target;let b;
+document.addEventListener('click',e=>{const p=$('nvpg');if(!p||p.hidden||(p.dataset.k!=='set'&&p.dataset.k!=='nvak'))return;const T=e.target;let b;
  if(T.closest('[data-nvsback]')){e.preventDefault();e.stopImmediatePropagation();back();return}
  if((b=T.closest('[data-nvsw]'))){e.stopImmediatePropagation();setTimeout(()=>swSet(b.dataset.nvsw,b.checked),0);return}
  if(T.closest('label.nvsr'))return;
@@ -7610,7 +7648,7 @@ document.addEventListener('click',e=>{const p=$('nvpg');if(!p||p.hidden||p.datas
  if((b=T.closest('[data-nvview]'))){e.stopImmediatePropagation();const v=b.dataset.nvview;if(v==='all')ls('oxivo-view',null);else ls('oxivo-view',v);location.reload();return}
  if((b=T.closest('[data-nvsex]'))){e.stopImmediatePropagation();const v=b.dataset.nvsex,m=me();meSet('sex',m.sex===v?'':v);render();return}},true);
 document.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('#nvpg [data-nvsq]'))filt(t.value);else if(t.matches&&t.matches('#nvpg [data-nvme]'))meSet(t.dataset.nvme,t.value.trim())});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;const p=$('nvpg');if(!p||p.hidden||p.dataset.k!=='set')return;if(document.querySelector('#medel,#fbov,#spov,.lvov:not([hidden])'))return;e.stopImmediatePropagation();e.preventDefault();back()},true);
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const p=$('nvpg');if(!p||p.hidden||(p.dataset.k!=='set'&&p.dataset.k!=='nvak'))return;if(document.querySelector('#medel,#fbov,#spov,.lvov:not([hidden])'))return;e.stopImmediatePropagation();e.preventDefault();back()},true);
 new MutationObserver(()=>{const p=$('nvpg');if(HOST.length&&(!p||p.hidden||p.dataset.k!=='set')){unhost();ST=[]}}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});
 })();
 /*<NVSET*/</script>
@@ -9427,7 +9465,7 @@ window.wgTop=top;window.wgIsCard=()=>{const w=top();return !!(w&&isCard(w,panel(
   nx:['Planification','Prochain rendez-vous','cal','fn:ueCal','sw',()=>{const E=calL(1)[0];return E?[+E.d.slice(8,10)+'. '+(window.ueMon?ueMon(E.d):''),E.t]:['–','Aucun rendez-vous']},()=>rows(calL(3).map(e=>({a:e.t,b:(window.ueWhen?ueWhen(e):e.d),go:'fn:ueCal'})),'Aucun rendez-vous ces prochains jours. Touche pour en ajouter.')],
   td:['Planification','À faire aujourd’hui','todo','fn:ueCal','sw',()=>{const L=todoL();return[L.length,L.length===1?'tâche aujourd’hui':'tâches aujourd’hui']},()=>rows(todoL().slice(0,3).map(x=>({a:x.t,b:x.s,go:x.go})),'Tout est traité.')],
   kl:['Planification','Calendrier','cal','fn:ueCal','s',()=>['','Rendez-vous et retests']],
-  kal:['Planification','Calendrier','cal','fn:ueCal','w',null,()=>window.oxPkMk?window.oxPkMk():''],
+  kal:['Planification','Calendrier','cal','fn:ueCal','w',null,()=>(window.oxNvWeek&&H.classList.contains('nav2')&&!isPC())?window.oxNvWeek():(window.oxPkMk?window.oxPkMk():'')],
   wi:['Connaissances','Le savoir du jour','bulb','','w',null,()=>'<span class="sw-dyk"></span>'],
   lv:['Connaissances','Vidéos d’apprentissage','play','fn:sciOpen','s',()=>['','expliqué en bref']],
   ch:['Team','Messages','chat','fn:chOpen','s',()=>['','Ouvrir le chat']],
