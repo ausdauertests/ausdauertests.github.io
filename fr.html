@@ -133,6 +133,9 @@
 
 
 
+
+
+
 </head>
 <body><script>
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -7607,6 +7610,7 @@ lg:()=>{const b=shell('Langue'),l=(H.lang||'de').slice(0,2);
  b.innerHTML=`<section class="nvgrp"><div class="nvl">${[['de','Deutsch'],['en','English'],['fr','Français']].map(x=>`<button type="button" class="nvr nvsr" data-nvlang="${x[0]}"><span class="nvt"><b>${x[1]}</b></span>${l===x[0]?`<span class="nvok">${sv(I.check)}</span>`:''}</button>`).join('')}</div></section>`},
 look:()=>{const b=shell('Apparence'),t=thNm();
  b.innerHTML=`<section class="nvgrp"><h2>Apparence</h2><div class="nvl">${[['light','Clair','sun'],['dark','Sombre','moon'],['auto','Automatique','phone']].map(x=>`<button type="button" class="nvr nvsr" data-nvth="${x[0]}"><span class="nvic">${sv(I[x[2]])}</span><span class="nvt"><b>${x[1]}</b>${x[0]==='auto'?'<small>Comme l’appareil</small>':''}</span>${t===x[1]?`<span class="nvok">${sv(I.check)}</span>`:''}</button>`).join('')}</div></section>
+ ${window.ueLook?(()=>{const v=window.ueLook();return `<section class="nvgrp"><h2>Affichage de l’aperçu</h2><div class="nvl">${[['k','Carte','doc','Aperçu sous forme de carte avec chiffres clés'],['b','Scène','spark','Grand accueil avec ECG']].map(x=>`<button type="button" class="nvr nvsr" data-nvlook="${x[0]}"><span class="nvic">${sv(I[x[2]])}</span><span class="nvt"><b>${x[1]}</b><small>${x[3]}</small></span>${v===x[0]?`<span class="nvok">${sv(I.check)}</span>`:''}</button>`).join('')}</div></section>`})():''}
  ${G('Couleur',[document.getElementById('palbtn')?{id:'pal',ic:'spark',t:'Couleur du rang',s:'Couleur de ton badge'}:null])}`},
 logo:()=>{const b=shell('En-tête et logo');b.innerHTML='<section class="nvgrp nvhost" data-host="logo"></section>';const d=[...document.querySelectorAll('#mdrawer details')].find(x=>/Logo/.test((x.querySelector('summary')||{}).textContent||''));if(d){d.open=true;host(d,b.querySelector('[data-host=logo]'))}},
 dat:()=>{const b=shell('Données');b.innerHTML='<section class="nvgrp nvhost" data-host="bk"></section><section class="nvgrp"><h2>Hors ligne</h2><div class="nvhost" data-host="off"></div></section>';const d=$('bkbox')||[...document.querySelectorAll('#mdrawer details')].find(x=>/sichern/i.test((x.querySelector('summary')||{}).textContent||''));if(d){d.open=true;host(d,b.querySelector('[data-host=bk]'))}host($('mdoff'),b.querySelector('[data-host=off]'))},
@@ -7729,7 +7733,7 @@ document.addEventListener('click',e=>{const p=$('nvpg');if(!p||p.hidden||!['set'
  if((b=T.closest('[data-nvs]'))){e.preventDefault();e.stopImmediatePropagation();if(b.getAttribute('aria-disabled'))return;act(b.dataset.nvs,b);return}
  if((b=T.closest('[data-nvlang]'))){e.stopImmediatePropagation();(()=>{try{if(typeof mdFill==='function')mdFill()}catch(x){}const L=b.dataset.nvlang,x=[...document.querySelectorAll('#mdrawer a[data-lang]')].find(y=>y.dataset.lang===L);if(x)x.click()})();return}
  if((b=T.closest('[data-nvth]'))){e.stopImmediatePropagation();click(`#mdrawer [data-th="${b.dataset.nvth}"]`);setTimeout(render,150);return}
- if((b=T.closest('[data-nvlook]'))){e.stopImmediatePropagation();click(`#mdrawer [data-uelook="${b.dataset.nvlook}"]`);setTimeout(render,150);return}
+ if((b=T.closest('[data-nvlook]'))){e.stopImmediatePropagation();if(window.ueSetLook)window.ueSetLook(b.dataset.nvlook);else click(`#mdrawer [data-uelook="${b.dataset.nvlook}"]`);setTimeout(render,150);return}
  if((b=T.closest('[data-nvview]'))){e.stopImmediatePropagation();const v=b.dataset.nvview;if(v==='all')ls('oxivo-view',null);else ls('oxivo-view',v);location.reload();return}
  if((b=T.closest('[data-nvsex]'))){e.stopImmediatePropagation();const v=b.dataset.nvsex,m=me();meSet('sex',m.sex===v?'':v);render();return}},true);
 document.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('#nvpg [data-nvsq]'))filt(t.value);else if(t.matches&&t.matches('#nvpg [data-nvme]'))meSet(t.dataset.nvme,t.value.trim())});
@@ -8839,7 +8843,7 @@ window.ueCal=function(d){let o=$('uecal');if(!o){o=document.createElement('div')
  const SV=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
  const IC={cal:SV('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17.5h2"/>'),doc:SV('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>'),test:SV('<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>'),kraft:SV('<path d="M6.5 7v10M17.5 7v10M3.8 9.5v5M20.2 9.5v5M6.5 12h11"/>'),leb:SV('<path d="M12 8.2c-1.5-1.1-4.4-1.5-6.1.4-2.1 2.3-1.6 6.6.4 9.5 1.2 1.8 2.6 3 4 2.6.6-.2 1.1-.4 1.7-.4s1.1.2 1.7.4c1.4.4 2.8-.8 4-2.6 2-2.9 2.5-7.2.4-9.5-1.7-1.9-4.6-1.5-6.1-.4z"/><path d="M12 8.2c0-2.1.7-3.6 2.2-4.7"/><path d="M12.4 6.1c1.5-1.6 3.6-1.9 5.1-1.1-.7 1.6-2.7 2.5-5.1 1.1z"/>'),pers:SV('<circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 12.5-4.3M18 14v6M15 17h6"/>')};
  const ic=k=>IC[k]||(typeof st2Svg==='function'?st2Svg(k):'');
- window.ueLook=function(){try{return localStorage.getItem('oxivo-uelook')==='b'?'b':'k'}catch(e){return'k'}};
+ window.ueLook=function(){try{return localStorage.getItem('oxivo-uelook')==='b'?'b':'k'}catch(e){return'k'}};window.ueSetLook=function(v){setLook(v==='b'?'b':'k')};
  function setLook(v){try{localStorage.setItem('oxivo-uelook',v)}catch(e){}render();document.querySelectorAll('[data-uelook]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.uelook===v?'true':'false'))}
  const role=()=>typeof st2Role==='function'?st2Role():(H.dataset.role||'');
  const pc=()=>H.classList.contains('oxtop');
