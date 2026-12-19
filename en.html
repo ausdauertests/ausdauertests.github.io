@@ -81,6 +81,8 @@
 
 
 
+
+
 </head>
 <body><script>
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -3463,7 +3465,7 @@ function rkVib(k){try{const P=window.Capacitor&&Capacitor.Plugins,o=P&&P.OxHapti
 function rkRed(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}}
 /*OXTONE*/let OXAC=null;const TY=String.fromCharCode(116,114,105,97,110,103,108,101),SI=String.fromCharCode(115,105,110,101);function oxTone(k){try{if(window.__oxtl)window.__oxtl.push(k);if(typeof rkMuted==='function'&&rkMuted())return;const C=OXAC||(OXAC=new (window.AudioContext||window.webkitAudioContext)());if(C.state==='suspended')C.resume();const t=C.currentTime+.01,g=C.createGain();g.connect(C.destination);
  const nt=(f,f2,s,d,v,ty)=>{const o=C.createOscillator(),e=C.createGain();o.type=ty?TY:SI;o.frequency.setValueAtTime(f,t+s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+s+d);e.gain.setValueAtTime(0,t+s);e.gain.linearRampToValueAtTime(v,t+s+.012);e.gain.exponentialRampToValueAtTime(.0008,t+s+d);o.connect(e);e.connect(g);o.start(t+s);o.stop(t+s+d+.05)};
- (OXTN[k]||[]).forEach(x=>nt.apply(null,x))}catch(e){}}const OXTN={1:[[988,0,0,.13,.16],[1319,0,.085,.22,.15]],2:[[330,196,0,.26,.13,1],[165,0,.02,.22,.07]],3:[[520,1040,0,.09,.05]]};window.oxTone=oxTone;
+ (OXTN[k]||[]).forEach(x=>nt.apply(null,x))}catch(e){}}const OXTN={1:[[600,1400,0,.12,.17],[2093,0,.06,.1,.05],[2637,0,.095,.1,.05],[3136,0,.13,.1,.05],[4186,0,.165,.12,.045]],2:[[520,180,0,.3,.15]],3:[[400,900,0,.11,.07]]};window.oxTone=oxTone;
 let OXHT=0;document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button,[role="button"],a[href],summary,label,.scifold,[data-ckt],[data-bdi]');if(!b||b.closest('[data-nohap]')||b.disabled)return;const n=Date.now();if(n-OXHT<45)return;OXHT=n;rkVib('l')},true);
 function rkFly(src){return new Promise(res=>{try{const im=src&&src.querySelector('img');const r=im&&im.getBoundingClientRect();if(!r||!r.width){res(null);return}const red=rkRed(),f=document.createElement('div');f.className='rkfly';f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;f.appendChild(im.cloneNode());document.body.appendChild(f);im.style.visibility='hidden';const bg=document.createElement('div');bg.className='rkflybg';document.body.appendChild(bg);
  const cx=innerWidth/2-r.left-r.width/2,cy=innerHeight*.42-r.top-r.height/2,s=Math.min(230/r.width,6);rkVib('m');rkSfx('levelup');
