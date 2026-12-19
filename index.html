@@ -170,6 +170,9 @@
 
 
 
+
+
+
 </head>
 
 </head>
@@ -752,7 +755,7 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
  function oxAktion(){return OXL?'Launch-Aktion bis 31.03.2027: 1 Monat gratis testen':OXF?'Gründer-Lifetime: einmal CHF 129.– statt 199.– · nur bis 31.07.2027':''}window.oxAktion=oxAktion;
  (function(){var e=document.querySelector('.frbar .frak'),t=OXL?['Launch-Aktion · bis 31.03.2027','1 Monat gratis, dann CHF 9.90 pro Monat']:OXF?['Gründer-Lifetime · bis 31.07.2027','Einmal CHF 129.– statt 199.–, für immer Pro']:null;if(e&&t){e.querySelector('small').textContent=t[0];var sg=e.querySelector('strong'),pp=t[1].split(', ');sg.textContent=pp[0];if(pp.length>1){var sp=document.createElement('span');sp.textContent=pp.slice(1).join(', ');sg.appendChild(document.createElement('br'));sg.appendChild(sp)}e.hidden=false;var bb=document.querySelector('.frbar [data-abo]');if(bb)bb.textContent=OXL?'1 Monat gratis testen':'Lifetime sichern'}try{if(+localStorage.getItem('oxivo-frhide')>Date.now())document.documentElement.classList.add('frhide')}catch(x){}})();
  document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-frx]');if(!x)return;var bar=x.closest('.frbar');try{localStorage.setItem('oxivo-frhide',String(Date.now()+14*864e5))}catch(z){}if(bar)bar.classList.add('frout');setTimeout(function(){document.documentElement.classList.add('frhide');if(bar)bar.classList.remove('frout')},280);try{oxToast('Das Angebot findest du jederzeit im Menü unter «Pro».','Ausgeblendet')}catch(z){}});
- var FWT=0;window.oxFreeWall=function(k){if(Date.now()-FWT<120000)return;FWT=Date.now();var o=document.getElementById('frwall');if(o)o.remove();o=document.createElement('div');o.id='frwall';o.className='aboov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+ var FWT=0;window.oxFreeWall=function(k,force){if(!force&&Date.now()-FWT<120000)return;FWT=Date.now();var o=document.getElementById('frwall');if(o)o.remove();o=document.createElement('div');o.id='frwall';o.className='aboov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
   var T={kd:['Mehr Kund/innen mit Pro','Die Basis-Version speichert ein Kundenprofil. Mit Pro begleitest du beliebig viele Kund/innen mit Verlauf und Vergleich – und deine Berichte tragen dein eigenes Logo statt des Oxivo-Wasserzeichens.'],kraft:['Kraftdiagnostik mit Pro','11 Krafttests mit Ergebnis, Kraftprofil, Trainingsplan und Kraftbericht als PDF – dazu Lebensstil und Ernährung. Alles mit Pro.'],logo:['Deine Marke auf jedem Bericht','Mit Pro trägst du dein Logo und deinen Studionamen ein. Testbericht und Trainingsplan erscheinen in deinem Auftritt – ohne Oxivo-Wasserzeichen.'],end:['Dein Pro-Abo ist beendet','Du nutzt jetzt die Basis-Version. Deine Kund/innen und Tests bleiben gespeichert – Pro kannst du jederzeit wieder aktivieren.']}[k]||['Pro freischalten','Diese Funktion gibt es mit Pro.'];var NT=(document.documentElement.classList.contains('oxnat')&&!document.documentElement.classList.contains('oxiap'))||document.documentElement.classList.contains('oxtwa');if(NT)T=({kd:['Ein Kundenprofil','In der Basis-Version speicherst du ein Kundenprofil.'],kraft:['Kraftdiagnostik','Kraft und Lebensstil sind in der Basis-Version nicht verfügbar.'],logo:['Eigenes Logo','In der Basis-Version tragen Ausdrucke ein Oxivo-Wasserzeichen, ein eigenes Logo ist nicht verfügbar.'],end:['Pro-Zugang beendet','Du nutzt jetzt die Basis-Version. Deine Kund/innen und Tests bleiben gespeichert.']})[k]||['Basis-Version','Diese Funktion ist in der Basis-Version nicht verfügbar.'];
   o.innerHTML='<div class="abobox"><button class="abox" aria-label="Schliessen" data-abox>×</button><p class="aboey">'+(NT?'Basis-Version':'Oxivo Pro')+'</p><h2>'+T[0]+'</h2><p class="abosub">'+T[1]+'</p>'+(!NT&&oxAktion()?'<p class="frak">'+oxAktion()+'</p>':'')+'<button class="main" data-abo>'+(k==='end'?'Pro wieder aktivieren':(OXL||document.documentElement.classList.contains('oxiap'))?'1 Monat gratis testen':'14 Tage gratis testen')+'</button>'+(k==='end'?'<button class="frok" data-abox>Weiter mit der Basis-Version</button>':'')+'</div>';
   document.body.appendChild(o);o.addEventListener('click',function(e){if(e.target===o||e.target.closest('[data-abox]'))o.remove()})};
@@ -7434,7 +7437,7 @@ function ddOpen(b){if(dd){ddClose();return}const r=R(),W=who(),it=(k,ic,t,s,c)=>
  dd=document.createElement('div');dd.id='nvdd';dd.setAttribute('role','menu');
  dd.innerHTML=`<div class="nvddh"><b>${esc(W.n)}</b><small>${esc(W.s)}</small></div>${it('prof','user','Profil','Kennzahlen und Verlauf')}${it('set','gear','Einstellungen','Konto, Mitteilungen, Verbindungen')}${r==='basis'&&(typeof nwBuy!=='function'||nwBuy())?it('pro','crown','Pro freischalten','Kraft, Lebensstil und mehr'):''}${(acc()||{}).s==='admin'?it('view','eye','Ansicht wechseln','Lernende, Dozierende, Trainer/in'):''}${it('help','help','Hilfe und Anleitungen','')}<hr>${it('out','out','Abmelden','','nvout')}`;
  const q=b.getBoundingClientRect();dd.style.top=(q.bottom+8)+'px';dd.style.right=Math.max(12,innerWidth-q.right)+'px';document.body.appendChild(dd)}
-function upsell(){try{if(window.oxFreeWall){window.oxFreeWall('pro');return}}catch(e){}const x=document.querySelector('[data-myabo]');if(x)x.click()}
+function upsell(){try{if(window.oxFreeWall){window.oxFreeWall('pro',true);return}}catch(e){}const x=document.querySelector('[data-myabo]');if(x)x.click()}
 function drawerBtn(sel){try{if(typeof mdFill==='function')mdFill()}catch(e){}const x=document.querySelector(sel);if(x)x.click();return !!x}
 function ddAct(k){ddClose();if(k==='prof')pg('prof');else if(k==='set'){if(window.oxNvSet){window.oxNvSet();return}close();try{mdOpen(true)}catch(e){}}else if(k==='pro')upsell();else if(k==='view'){if(window.oxNvSet){window.oxNvSet('view');return}close();try{mdOpen(true)}catch(e){}}else if(k==='help'){if(!drawerBtn('#mdguide'))try{mdOpen(true)}catch(e){}}else if(k==='out')drawerBtn('#mdrawer [data-mlogout]')}
 function dock(){const D=$('oxdock');if(!D)return;const r=R(),ks=list(r,true),sig=r+ks.join();if(D.dataset.nv!==sig){D.querySelectorAll('[data-nv]').forEach(x=>x.remove());D.dataset.nv=sig;
@@ -7577,6 +7580,9 @@ html.oxtop #nvpg .nvsh{padding-top:12px}
 #nvpg .nvcl{display:grid;grid-template-columns:minmax(0,40%) 1fr auto;align-items:center;gap:10px;padding:6px 6px;font-size:14px}#nvpg .nvcl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nvpg .nvcl i{display:block;height:10px;border-radius:99px;background:rgb(128 128 128/.15)}#nvpg .nvcl u{display:block;height:100%;border-radius:99px;background:#16171a;text-decoration:none}
 html[data-theme=dark] #nvpg .nvcl u{background:#fff}
 html.nav2:not(.oxtop) #st2:has(.sw[data-swi="kal"]) .sw[data-swi="nx"]{display:none}
+html.nvpgon #helppanel{z-index:2000}
+html.oxtop #nvpg{z-index:45}
+#nvpg div.nvro{cursor:default}
 #nvpg .nvhost:empty{display:none}
 #nvpg label.nvr,#nvpg label.nvsearch,#nvpg label.nvfld{display:flex!important;flex-direction:row!important;align-items:center!important;text-align:left!important;margin:0!important;font-weight:inherit}
 #nvpg label.nvr .nvt,#nvpg label.nvfld>span:first-child{text-align:left}
@@ -7599,7 +7605,7 @@ function langNm(){const l=(H.lang||'de').slice(0,2);return {de:'Deutsch',en:'Eng
 function thNm(){const t=ls('oxivo-thauto')==='1'?'auto':(H.dataset.theme||ls('oxivo-th')||'light');return t==='auto'?'Automatisch':t==='dark'?'Dunkel':'Hell'}
 function pushNm(){try{return typeof pushIsOn==='function'&&pushIsOn()?'An':'Aus'}catch(e){return ''}}
 const sw=(id,on)=>`<span class="nvsw"><input type="checkbox" data-nvsw="${id}"${on?' checked':''} aria-label="ein/aus"><i></i></span>`;
-function rw(o){const right=o.sw!=null?sw(o.id,o.sw):(o.val!=null?`<span class="nvval">${esc(o.val)}</span>`:'')+(o.ext?'':sv(I.chev));const tag=o.sw!=null?'label':'button';
+function rw(o){const right=o.sw!=null?sw(o.id,o.sw):(o.val!=null?`<span class="nvval">${esc(o.val)}</span>`:'')+(o.ext?'':sv(I.chev));const tag=o.sw!=null?'label':(o.ext&&o.val!=null?'div':'button');
  return `<${tag}${tag==='button'?' type="button"':''} class="nvr nvsr${o.cls?' '+o.cls:''}" data-nvs="${o.id}"${o.dis?' aria-disabled="true"':''}><span class="nvic${o.blk?' blk':''}">${o.ico||sv(I[o.ic]||I.info)}</span><span class="nvt"><b>${o.t}</b>${o.s?`<small>${o.s}</small>`:''}</span>${right}</${tag}>`}
 function G(t,rows,note){rows=rows.filter(Boolean);if(!rows.length)return'';return `<section class="nvgrp"><h2>${t}</h2><div class="nvl">${rows.map(rw).join('')}</div>${note?`<p class="nvnote">${note}</p>`:''}</section>`}
 function vbIco(k){const b=document.querySelector(`#mdvb [data-vb="${k}"]`),x=b&&b.querySelector('img,svg');return x?`<span class="nvvb">${x.outerHTML}</span>`:''}
@@ -7639,7 +7645,7 @@ pe:()=>{const b=shell('Profil bearbeiten'),m=me(),r=R(),st=r==='stud',co=r==='ba
  <label class="nvr nvsr nvin"><span class="nvic">${sv(RU)}</span><span class="nvt"><b>Grösse</b></span><span class="nvunit"><input data-nvme="cm" type="number" inputmode="numeric" min="100" max="230" placeholder="–" value="${esc(m.cm||'')}"><em>cm</em></span></label></div></section>`},
 acc:()=>{const b=shell('Zugang und Code'),A=acc()||{},c=String(A.c||'');
  b.innerHTML=`<section class="nvgrp"><h2>Dein Code</h2><div class="nvcode"><b>${esc(c||'–')}</b><button type="button" data-nvs="copy">Kopieren</button></div><p class="nvnote">Mit diesem Code meldest du dich auf einem anderen Gerät an.</p></section>
- ${G('Zugang',[{id:'wel',ic:'key',t:'Anderen Code eingeben',s:'Klasse oder Zugang wechseln'},{id:'role',ic:'user',t:'Rolle',val:{stud:'Lernende',doz:'Dozierende',basis:'Trainer/in · Basis',pro:'Trainer/in · Pro',admin:'Admin'}[R()]||'',ext:1}])}
+ ${G('Zugang',[{id:'wel',ic:'key',t:'Anderen Code eingeben',s:'Klasse oder Zugang wechseln'},{id:'role',ic:'user',cls:'nvro',t:'Rolle',val:{stud:'Lernende',doz:'Dozierende',basis:'Trainer/in · Basis',pro:'Trainer/in · Pro',admin:'Admin'}[R()]||'',ext:1}])}
  ${G('Gerät',[{id:'shared',ic:'lock',t:'Gemeinsames Gerät',s:'Nach 30 Min. ohne Aktivität abmelden',sw:shOn()}])}
  ${G('Konto löschen',[{id:'del',ic:'trash',t:'Meine Daten löschen',cls:'nvdanger'}])}`;},
 abo:()=>{const b=shell('Abo verwalten'),r=R(),isp=r==='pro',T2=(a,c)=>[a,c][+isp],UP=(typeof nwBuy!=='function'||nwBuy())?'<button type="button" class="main nvwide" data-nvs="upsell">Pro freischalten</button>':'';
@@ -7680,7 +7686,8 @@ function ver(){const set=t=>document.querySelectorAll('#nvpg [data-nvver]').forE
 function filt(q){const p=$('nvpg');if(!p)return;const all=p.querySelector('.nvsall'),res=p.querySelector('.nvsres');q=q.trim().toLowerCase();if(!q){all.hidden=false;res.hidden=true;return}
  const hits=[];TOP().forEach(g=>g[1].filter(Boolean).forEach(o=>{if((o.t+' '+(o.s||'')+' '+(o.k||'')+' '+g[0]).toLowerCase().includes(q))hits.push(o)}));
  all.hidden=true;res.hidden=false;res.innerHTML=hits.length?G('Treffer',hits):'<p class="nvempty">Nichts gefunden.</p>'}
-function share(){const u='https://oxivo.app/',t='Oxivo – Ausdauer, Kraft und Lebensstil testen und lernen';try{if(navigator.share){navigator.share({title:'Oxivo',text:t,url:u}).catch(()=>{});return}}catch(e){}try{navigator.clipboard.writeText(u);if(window.oxToast)oxToast('Link kopiert')}catch(e){}}
+function fire(a){const t=document.createElement('button');t.type='button';t.hidden=true;t.setAttribute('data-'+a,'');document.body.appendChild(t);try{t.click()}finally{t.remove()}}
+function share(){const u='https://oxivo.app/',t='Oxivo – Ausdauer, Kraft und Lebensstil testen und lernen';try{if(navigator.share){navigator.share({title:'Oxivo',text:t,url:u}).catch(()=>{});return}}catch(e){}try{navigator.clipboard.writeText(u).catch(()=>{})}catch(e){}try{oxToast('Link kopiert')}catch(e){}}
 function rate(){try{const P=window.Capacitor&&Capacitor.Plugins;if(P&&P.OxReview&&P.OxReview.request){P.OxReview.request().catch(()=>{});return}}catch(e){}window.open('https://apps.apple.com/ch/app/oxivo/id6846186784?action=write-review','_blank')}
 function act(id,el){const r=R();
  if(PAGES[id]){push(id);return}
@@ -7689,23 +7696,23 @@ function act(id,el){const r=R();
  if(id.indexOf('url:')===0){window.open(id.slice(4),'_blank');return}
  const away=()=>{leave();const p=$('nvpg');if(p){p.hidden=true;H.classList.remove('nvpgon')}};
  switch(id){
- case 'name':if(r==='stud'){away();if(typeof spOpen==='function')spOpen()}else if(!click('[data-sprof]'))click('[data-mnkonto]');return;
- case 'rkname':away();if(typeof spOpen==='function')spOpen();return;
+ case 'name':if(typeof spOpen==='function')spOpen();else click('[data-mnkonto]');return;
+ case 'rkname':if(typeof spOpen==='function')spOpen();return;
  case 'bday':click('[data-bdset]');return;
  case 'privq':{const n=document.querySelector('#nvpg .nvprivq');if(n)n.hidden=!n.hidden;return}
- case 'copy':{const c=String((acc()||{}).c||'');try{navigator.clipboard.writeText(c)}catch(e){}try{oxToast('Code kopiert')}catch(e){}return}
+ case 'copy':{const c=String((acc()||{}).c||'');try{navigator.clipboard.writeText(c).catch(()=>{})}catch(e){}try{oxToast('Code kopiert')}catch(e){}return}
  case 'wel':away();if(window.oxWelcome)window.oxWelcome();return;
  case 'del':click('[data-medel]');return;
- case 'upsell':case 'aboman':try{if(window.oxFreeWall&&r!=='pro'){window.oxFreeWall('pro');return}}catch(e){}if(!click('[data-myabo]'))click('[data-abo]');return;
+ case 'upsell':case 'aboman':try{if(window.oxFreeWall&&r!=='pro'){window.oxFreeWall('pro',true);return}}catch(e){}if(!click('[data-myabo]'))click('[data-abo]');return;
  case 'restore':try{const P=window.Capacitor&&Capacitor.Plugins;if(P&&P.OxStore&&P.OxStore.restore)P.OxStore.restore().then(()=>{try{oxToast('Käufe geprüft')}catch(e){}}).catch(()=>{})}catch(e){}return;
  case 'rem':click('[data-remopen]');return;case 'lkdue':leave();{const p=$('nvpg');if(p){p.hidden=true;H.classList.remove('nvpgon')}}if(window.lkDueOpen)window.lkDueOpen();return;
  case 'consent':click('[data-consall]');return;
  case 'pal':if(typeof window.skinOpen==='function')window.skinOpen();else click('[data-skin]');return;
  case 'intro':away();click('[data-mintro]');return;
  case 'guide':away();click('#mdguide');return;
- case 'faq':click('[data-mhelp]');return;
+ case 'faq':{const h=document.getElementById('helpbtn');if(h)h.click();else click('[data-mhelp]')}return;
  case 'fb':if(window.fbOpen)window.fbOpen();else click('[data-fb]');return;
- case 'news':click('[data-news]');return;
+ case 'news':fire('news');return;
  case 'rate':rate();return;case 'empf':share();return;
  case 'mailto':location.href='mailto:info@oxivo.app';return;
  case 'verw':away();if(window.ckOpen)window.ckOpen();return;
@@ -7733,7 +7740,7 @@ let AK=[];
 PAGES.nvak=()=>{const b=shell('Aktivität'),[A,T,N]=aktItems();AK=A.concat(T,N);let i=0;const sec=(h,L,empty)=>`<section class="nvgrp"><h2>${h}</h2><div class="nvl">${L.length?L.map(o=>aktRow(o,i++)).join(''):`<p class="nvempty">${empty}</p>`}</div></section>`;
  b.innerHTML=sec('Zu tun',A,'Alles erledigt. Neue Aufträge, Abgaben und Retests erscheinen hier.')+sec('Nächste Termine',T,'Keine Termine in den nächsten Tagen.')+sec('Neuigkeiten',N,'')};
 function aktGo(o){const p=$('nvpg');const away=()=>{leave();if(p){p.hidden=true;H.classList.remove('nvpgon')}};
- if(o.news){click('[data-news]');return}if(o.cal){if(window.ueCal)window.ueCal(o.cal);return}
+ if(o.news){fire('news');return}if(o.cal){if(window.ueCal)window.ueCal(o.cal);return}
  away();if(o.go){location.hash=o.go;return}if(o.fn&&typeof window[o.fn]==='function'){window[o.fn]();return}if(o.kun&&window.oxNav2)window.oxNav2.go('kun')}
 window.oxNvAkt=()=>{ST=['nvak'];render()};
 function weekHTML(){const td=new Date();td.setHours(0,0,0,0);const mo=new Date(td);mo.setDate(td.getDate()-((td.getDay()+6)%7));const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
@@ -7776,6 +7783,7 @@ window.oxNvStat=()=>{ST=['nvst'];render()};
 window.oxNvSrch=()=>{if(!H.classList.contains('nav2'))return [];const O=[];TOP().forEach(g=>g[1].filter(Boolean).forEach(o=>{if(o.dis)return;O.push({g:'Menü',ic:'step',t:o.t,s:g[0]+' · Einstellungen',k:(o.s||'')+' '+(o.k||''),go:()=>{try{srClose()}catch(e){}if(PAGES[o.id])open(o.id);else{open();setTimeout(()=>act(o.id),60)}}})}));return O};
 window.oxBellCount=()=>{let n=0;try{n=window.nwCount?window.nwCount():0}catch(e){}if(!H.classList.contains('nav2'))return n;try{return n+aktItems()[0].filter(o=>o.hot).length}catch(e){return n}};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#oxdock [data-nv],#oxtop [data-oxt]');if(b&&H.classList.contains('nav2'))try{window.oxTrack&&oxTrack('nav2/leiste/'+(b.dataset.nv||b.dataset.oxt),'NAV2 Leiste',true)}catch(x){}},true);
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('#st2 .uetwg');if(!g)return;const x=[...g.querySelectorAll('.uetwb:disabled,.uetwb[aria-disabled=true]')].find(q=>{const r=q.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});if(x&&window.oxFreeWall){e.preventDefault();window.oxFreeWall('kraft',true)}},true);
 window.oxNvSet=open;window.oxNvSetBack=back;
 document.addEventListener('click',e=>{const p=$('nvpg');if(!p||p.hidden||!['set','nvak','nvst'].includes(p.dataset.k))return;const T=e.target;let b;
  if(T.closest('[data-nvsback]')){e.preventDefault();e.stopImmediatePropagation();back();return}
