@@ -837,6 +837,7 @@ const CSS=`#lsov{position:fixed;inset:0;z-index:9050;background:var(--bg,#fff);c
 .lamr.g{border-left-color:#2f9e5a}.lamr.y{border-left-color:#e8b21f}.lamr.r{border-left-color:#d64545}.lamr .amp{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:0}.lamr .amp.g{background:#2f9e5a}.lamr .amp.y{background:#e8b21f}.lamr .amp.r{background:#d64545}
 .lres{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:14px}
 .lprev{display:block;margin-top:3px;font-size:12px;font-weight:500;color:var(--muted,#8a8984)}.lq>span .lprev{margin-top:2px}
+#lsov .lprev{display:inline-block!important;width:auto!important;align-self:flex-start;justify-self:start;max-width:100%;margin:4px 0 2px;padding:2px 10px;border-radius:999px;background:var(--kb2,rgba(0,0,0,.05));border:0;box-shadow:none;color:var(--muted,#8a8984)}
 .lbadm{display:block;margin-top:4px;font-size:13px;font-weight:600;color:#c0392b}.lbadm[hidden]{display:none}
 .lkmb{display:flex;align-items:center;gap:10px;margin:10px 0 4px}.lkmb small{font-size:12.5px;color:var(--muted,#74736f);line-height:1.35}.lkmb .lb{flex:none}
 #lsov.lkm .ltabs,#lsov.lkm .lhead,#lsov.lkm .lbody>fieldset:not(.lfs),#lsov.lkm .lamp,#lsov.lkm .lres,#lsov.lkm .lprev{display:none!important}
@@ -878,7 +879,7 @@ const CSS=`#lsov{position:fixed;inset:0;z-index:9050;background:var(--bg,#fff);c
 #lsov .ltabs .lts{display:none}@media(max-width:600px){#lsov .ltabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible}#lsov .ltabs button{padding:0 4px;font-size:13.5px;min-width:0}#lsov .ltabs .ltl{display:none}#lsov .ltabs .lts{display:inline}}
 /* B 17.12. 17:02: Kachel-Stil wie Live-Test/Übersicht (KTSW-Variablen), Text nie abgeschnitten */
 #lsov{--kb:var(--ktbg,var(--card,#f4f4f2));--kbd:var(--ktbd,#e2e4e8);--ksh:var(--ktsh,none);--kr:var(--ktrow,#fff);--krb:var(--ktrbd,#e7e9ec);--ki:var(--ktink,#16171a);--ks:var(--ktsub,#6a6e75)}
-#lsov fieldset.lfs,#lsov .lcard,#lsov .lfin,#lsov .lres,#lsov .lprev{background:var(--kb);border:1px solid var(--kbd);box-shadow:var(--ksh);color:var(--ki);border-radius:20px}
+#lsov fieldset.lfs,#lsov .lcard,#lsov .lfin,#lsov .lres{background:var(--kb);border:1px solid var(--kbd);box-shadow:var(--ksh);color:var(--ki);border-radius:20px}
 #lsov fieldset.lfs{padding:4px 14px 14px}
 #lsov fieldset.lfs>legend{border-bottom:0;padding:14px 2px 6px;font-size:17px;font-weight:800}
 #lsov .lsn{background:var(--ktmet,#fff);color:var(--ktic,#16171a);box-shadow:var(--ktring,0 0 0 1px rgb(22 23 26/.14),0 2px 6px rgb(22 23 26/.1));border-radius:11px;width:32px;height:32px}
