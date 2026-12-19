@@ -105,6 +105,8 @@
 
 
 
+
+
 </head>
 <body><script>
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -4462,7 +4464,7 @@ function spSave2(P,old,A,fb){if(old.pinok&&!P.pinok)P.pinok=old.pinok;if(old.tok
  spDone(P)}
 function spDone(P){const first=!spGet();try{localStorage.setItem('oxivo-sprof',JSON.stringify(P));localStorage.setItem('oxivo-rkname',P.vn+' '+P.nn)}catch(e){}
  try{if(P.pinok&&window.oxStudIn)window.oxStudIn(P.vn+' '+P.nn)}catch(e){}
- const an=$('au-name');if(an&&!(AU&&AU.name))an.value=P.vn+' '+P.nn;$('spov').remove();RKC=null;rkLoad(false);const dr=$('mdrawer');if(dr&&!dr.hidden&&typeof mdFill==='function')mdFill();let sd='';try{sd=localStorage.getItem('oxivo-stin')||''}catch(x){}if(first&&!sd&&(document.documentElement.dataset.role||'')==='stud')setTimeout(()=>stIntro(0),400)}
+ const an=$('au-name');if(an&&!(AU&&AU.name))an.value=P.vn+' '+P.nn;$('spov').remove();RKC=null;rkLoad(false);const dr=$('mdrawer');if(dr&&!dr.hidden&&typeof mdFill==='function')mdFill();let sd='';try{sd=localStorage.getItem('oxivo-stin')||''}catch(x){}if(first&&!sd&&(document.documentElement.dataset.role||'')==='stud')setTimeout(()=>stIntro(0),400);/*STWE 19.12.: Startseite sofort auf die neue Person*/try{if(window.ST2){ST2.d={};ST2.t=0;ST2.busy=0}if(window.st2Render)window.st2Render();if(typeof st2Load==='function')st2Load()}catch(x){}}
 document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-sprof]')){spOpen();return}if(t.closest('[data-spsave]')){spSave();return}if(t.closest('[data-spx]')){const o=$('spov');if(o)o.remove();try{sessionStorage.setItem('oxivo-splater','1')}catch(x){}}});
 
 
