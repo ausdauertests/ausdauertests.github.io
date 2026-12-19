@@ -188,6 +188,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -11028,61 +11031,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closes
 function hint(){css();if($('nvdkhint'))return;const b=document.createElement('button');b.type='button';b.id='nvdkhint';b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16"/></svg><span>Personnaliser la barre</span>';document.body.appendChild(b)}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',hint);else hint();
 })();/*<NVDOCKJS*/</script>
-<script>/*HAPJS>*/(function(){
-var LK='oxivo-vib',last=0,lastAny=0;
-function off(){try{return localStorage.getItem(LK)==='0'}catch(e){return false}}
-window.oxHapOff=off;
-var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-var VB={tap:6,sel:6,l:10,ok:12,m:18,h:30,err:[25, 60, 25]};
-function hap(k){k=k||'l';if(off())return;var n=Date.now(),weak=k==='sel'||k==='tap';if(weak){if(n-lastAny<60)return}else{if(n-last<40)return;last=n}lastAny=n;
- try{var P=window.Capacitor&&Capacitor.Plugins,o=P&&P.OxHaptic,h=P&&P.Haptics;
-  if(o&&o.impact){if(weak&&o.select){o.select();return}
-   if(k==='err'){o.impact({style:'medium'});setTimeout(function(){try{o.impact({style:'medium'})}catch(e){}},110);return}
-   o.impact({style:k==='h'?'heavy':k==='m'?'medium':'light'});return}
-  if(h&&h.impact){if(weak&&h.selectionChanged){h.selectionStart&&h.selectionStart();h.selectionChanged();return}
-   if(k==='err'&&h.notification){h.notification({type:'ERROR'});return}
-   h.impact({style:k==='h'?'HEAVY':k==='m'?'MEDIUM':'LIGHT'});return}
-  if(navigator.vibrate&&!IOS)navigator.vibrate(VB[k]||10)}catch(e){}}
-window.oxHap=hap;
-
-
-
-var PSEL=['button','[role=button]','[role=tab]','[role=switch]','[role=radio]','[role=option]','[role=menuitem]','a[href]','summary','label','.mdb'].join(','),cur=null,t0=0,x0=0,y0=0;
-function pick(t){if(!t||!t.closest)return null;if(t.closest('input:not([type=checkbox]):not([type=radio]),select,textarea,[contenteditable=true],[data-nopress],canvas,video'))return null;
- var el=t.closest(PSEL);if(!el){var n=t;for(var i=0;i<5&&n&&n!==document.body;i++,n=n.parentElement){try{if(getComputedStyle(n).cursor==='pointer'){el=n;break}}catch(e){}}}
- if(!el||el===document.body||el===document.documentElement||el.disabled||el.getAttribute('aria-disabled')==='true')return null;return el}
-function rel(){var el=cur;if(!el)return;cur=null;var w=Math.max(0,90-(Date.now()-t0));setTimeout(function(){el.classList.remove('oxpr');el.classList.add('oxrl');setTimeout(function(){el.classList.remove('oxrl')},260)},w)}
-document.addEventListener('pointerdown',function(e){if(e.button>0||e.isPrimary===false)return;rel();var el=pick(e.target);if(!el)return;
- var r=el.getBoundingClientRect();if(r.width<1||r.width*r.height>500000)return;
- el.style.setProperty('--oxps',(r.width>420||r.height>200)?'.99':(r.width>200||r.height>90)?'.98':'.955');
- el.classList.remove('oxrl');el.classList.add('oxpr');cur=el;t0=Date.now();x0=e.clientX;y0=e.clientY},{capture:true,passive:true});
-document.addEventListener('pointermove',function(e){if(cur&&(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10))rel()},{capture:true,passive:true});
-['pointerup','pointercancel','dragstart'].forEach(function(n){document.addEventListener(n,rel,{capture:true,passive:true})});
-window.addEventListener('scroll',rel,{capture:true,passive:true});window.addEventListener('blur',rel);
-
-
-var SSEL='[aria-pressed],[role=tab],[role=switch],[role=radio],[role=option],.mdseg a,.pseg button,.wseg button,[data-yn] button,.chip,.lchip';
-document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('[data-vib]'))return;if(t.closest(SSEL))hap('sel')},true);
-document.addEventListener('change',function(e){var t=e.target;if(t&&t.matches&&t.matches('input[type=checkbox],input[type=radio],select'))hap('sel')},true);
-var rv={};document.addEventListener('input',function(e){var t=e.target;if(t&&t.type==='range'){if(rv[t.name||t.id]!==t.value){rv[t.name||t.id]=t.value;hap('sel')}}},true);
-
-document.addEventListener('invalid',function(){hap('err')},true);
-
-function isToast(n){return n&&n.nodeType===1&&(/toast/i.test(n.id||'')||/toast/i.test(typeof n.className==='string'?n.className:''))}
-function isAlert(n){return n&&n.nodeType===1&&n.getAttribute&&n.getAttribute('role')==='alert'&&(n.textContent||'').trim().length>1&&n.getClientRects().length>0}
-var ua=0;['pointerdown','keydown'].forEach(function(n){document.addEventListener(n,function(){ua=Date.now()},{capture:true,passive:true})});
-var Q=[],qd=0;function flush(){qd=0;if(Date.now()-ua>4000){Q=[];return}var ok=0,er=0;Q.forEach(function(m){if(m.type==='attributes'){if(isToast(m.target)&&/\bon\b/.test(m.target.className))ok=1;return}
-  if(isAlert(m.target))er=1;m.addedNodes&&[].forEach.call(m.addedNodes,function(n){if(isToast(n))ok=1;else if(isAlert(n)||(n.querySelector&&isAlert(n.querySelector('[role=alert]'))))er=1})});Q=[];if(er)hap('err');else if(ok)hap('ok')}
-try{new MutationObserver(function(ms){[].push.apply(Q,ms);if(!qd){qd=1;requestAnimationFrame(flush)}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:false})}catch(e){}
-
-
-function row(){var s=document.querySelector('#mdrawer .mdset');if(!s)return;var r=s.querySelector('#mdvib');
- if(!r){r=document.createElement('div');r.className='mdrow';r.id='mdvib';r.innerHTML='<span class="mnic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3.5" width="8" height="17" rx="2"/><path d="M4.5 8.5v7M19.5 8.5v7M2 10.5v3M22 10.5v3"/></svg></span><span class="mnlb">'+'Vibration'+'</span><span class="mdseg"><a href="#" role="button" data-vib="1">'+'Activé'+'</a><a href="#" role="button" data-vib="0">'+'Désactivé'+'</a></span>';
-  s.insertBefore(r,s.querySelector('#mdoff')||null)}
- var o=off();r.querySelectorAll('[data-vib]').forEach(function(a){var on=(a.dataset.vib==='0')===o;a.classList.toggle('on',on);a.setAttribute('aria-pressed',on?'true':'false')})}
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-vib]');if(!a)return;e.preventDefault();try{localStorage.setItem(LK,a.dataset.vib==='0'?'0':'1')}catch(x){}row();if(a.dataset.vib==='1')hap('m')});
-row();try{var d=document.getElementById('mdrawer');d&&new MutationObserver(function(){if(!document.getElementById('mdvib'))row()}).observe(d,{childList:true,subtree:true})}catch(e){}
-})();/*<HAPJS*/</script><script>/*NAVFIXJS>*/(function(){const H=document.documentElement,$=id=>document.getElementById(id);
+<script>/*NAVFIXJS>*/(function(){const H=document.documentElement,$=id=>document.getElementById(id);
 const acc=()=>{try{return window.oxAcc&&window.oxAcc()}catch(e){return null}};
 const KEY=()=>'oxivo-koseen-'+String((acc()||{}).c||'');
 const seen=()=>{try{return localStorage.getItem(KEY())||''}catch(e){return''}};
