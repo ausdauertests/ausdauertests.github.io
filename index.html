@@ -121,6 +121,9 @@
 
 
 
+
+
+
 </head>
 <body><script>
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -7562,7 +7565,7 @@ const PAGES={
  b.innerHTML=`<label class="nvsearch">${sv(I.search)}<input type="search" data-nvsq placeholder="Einstellungen durchsuchen" aria-label="Einstellungen durchsuchen" autocomplete="off"></label><div class="nvsall">${T.map(g=>G(g[0],g[1])).join('')}</div><div class="nvsres" hidden></div>
  <div class="nvfoot"><small>Folge uns @oxivo.app</small><div class="nvsoc">${SOC.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener" aria-label="${s[0]}" style="${s[2]}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${s[3]}</svg></a>`).join('')}</div><button type="button" class="nvlogout" data-nvs="logout">Abmelden</button><small class="nvver" data-nvver></small></div>`;ver()},
 pe:()=>{const b=shell('Profil bearbeiten'),m=me(),r=R(),st=r==='stud',co=r==='basis'||r==='pro';let n='';try{n=(typeof spName==='function'&&spName())||((window.oxNav2&&document.querySelector('#oxtop .oxtnm b'))||{}).textContent||''}catch(e){}
- b.innerHTML=`<div class="nvpav"><span>${esc((n||'?').split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase())}</span><small>Foto folgt bald</small></div>
+ b.innerHTML=`<div class="nvpav"><span>${esc((n||'?').split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase())}</span></div>
  <section class="nvgrp"><h2>Öffentlich</h2><div class="nvl">${rw({id:'name',ic:'user',t:'Name',val:n||'–',k:''})}${st?rw({id:'rkname',ic:'user',t:'Name in der Rangliste',s:'So sehen dich andere in der Klasse'}):''}
  ${!st?`<label class="nvfld"><span>Funktion</span><input data-nvme="bio" maxlength="80" placeholder="${co?'z. B. Trainer · Studio':'z. B. Dozent · Schule'}" value="${esc(m.bio||'')}"></label>`:''}${co?`<label class="nvfld"><span>Link</span><input data-nvme="link" type="url" inputmode="url" maxlength="200" placeholder="https://" value="${esc(m.link||'')}"></label>`:''}</div></section>
  <section class="nvgrp"><h2>Privat <button type="button" class="nvq" data-nvs="privq" aria-label="Was heisst privat?">?</button></h2><p class="nvnote nvprivq" hidden>Diese Angaben bleiben nur auf diesem Gerät. Oxivo nutzt sie, um Formulare bei Tests vorzufüllen.</p><div class="nvl">
@@ -7582,7 +7585,7 @@ abo:()=>{const b=shell('Abo verwalten'),r=R(),isp=r==='pro',T2=(a,c)=>[a,c][+isp
 mitt:()=>{const b=shell('Mitteilungen');
  b.innerHTML=`<section class="nvgrp"><h2>Push-Mitteilungen</h2><div class="nvhost" data-host="push"></div></section>
  ${G('Erinnerungen',[{id:'rem',ic:'clock',t:'Meine Erinnerungen',s:'Aufträge, Abgaben, Retests'}])}
- <section class="nvgrp"><h2>Pro Art</h2><p class="nvnote">Bald kannst du hier jede Art einzeln ein- und ausschalten (neue Aufträge, fällige Lernkarten, Battle, Nachrichten, Retests) und eine Ruhezeit festlegen.</p></section>`;
+ <p class="nvnote">Sind Mitteilungen eingeschaltet, kannst du oben jede Art einzeln ein- und ausschalten.</p>`;
  host($('mdpush'),b.querySelector('[data-host=push]'));try{pushUI()}catch(e){}},
 tests:()=>{const b=shell('Tests und Rechner'),look=ls('oxivo-uelook')||'';
  b.innerHTML=`<section class="nvgrp"><h2>Ansicht der Übersicht</h2><div class="nvseg nvsegw">${[['k','Karte'],['b','Bühne']].map(x=>`<button type="button" data-nvlook="${x[0]}" class="${(look||'b')===x[0]?'on':''}">${x[1]}</button>`).join('')}</div></section>
