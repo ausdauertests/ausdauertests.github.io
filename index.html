@@ -148,6 +148,10 @@
 
 
 
+
+
+
+
 </head>
 <body><script>
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -7403,7 +7407,7 @@ let dd=null;function ddClose(){if(dd){dd.remove();dd=null}}
 function who(){const t=document.querySelector('#oxtop .oxtnm');return{n:t&&t.querySelector('b')?t.querySelector('b').firstChild.textContent:'',s:t&&t.querySelector('small')?t.querySelector('small').textContent:''}}
 function ddOpen(b){if(dd){ddClose();return}const r=R(),W=who(),it=(k,ic,t,s,c)=>`<button type="button" data-nvdd="${k}"${c?` class="${c}"`:''}><span class="nvic">${sv(P[ic])}</span><span>${t}${s?`<small>${s}</small>`:''}</span></button>`;
  dd=document.createElement('div');dd.id='nvdd';dd.setAttribute('role','menu');
- dd.innerHTML=`<div class="nvddh"><b>${esc(W.n)}</b><small>${esc(W.s)}</small></div>${it('prof','user','Profil','Kennzahlen und Verlauf')}${it('set','gear','Einstellungen','Konto, Mitteilungen, Verbindungen')}${r==='basis'?it('pro','crown','Pro freischalten','Kraft, Lebensstil und mehr'):''}${(acc()||{}).s==='admin'?it('view','eye','Ansicht wechseln','Lernende, Dozierende, Trainer/in'):''}${it('help','help','Hilfe und Anleitungen','')}<hr>${it('out','out','Abmelden','','nvout')}`;
+ dd.innerHTML=`<div class="nvddh"><b>${esc(W.n)}</b><small>${esc(W.s)}</small></div>${it('prof','user','Profil','Kennzahlen und Verlauf')}${it('set','gear','Einstellungen','Konto, Mitteilungen, Verbindungen')}${r==='basis'&&(typeof nwBuy!=='function'||nwBuy())?it('pro','crown','Pro freischalten','Kraft, Lebensstil und mehr'):''}${(acc()||{}).s==='admin'?it('view','eye','Ansicht wechseln','Lernende, Dozierende, Trainer/in'):''}${it('help','help','Hilfe und Anleitungen','')}<hr>${it('out','out','Abmelden','','nvout')}`;
  const q=b.getBoundingClientRect();dd.style.top=(q.bottom+8)+'px';dd.style.right=Math.max(12,innerWidth-q.right)+'px';document.body.appendChild(dd)}
 function upsell(){try{if(window.oxFreeWall){window.oxFreeWall('pro');return}}catch(e){}const x=document.querySelector('[data-myabo]');if(x)x.click()}
 function drawerBtn(sel){try{if(typeof mdFill==='function')mdFill()}catch(e){}const x=document.querySelector(sel);if(x)x.click();return !!x}
@@ -7420,9 +7424,9 @@ function mark(){const c=curK(),r=R();document.querySelectorAll('#oxdock [data-nv
 function top(){const t=$('oxtop');if(!t)return;const r=R(),me=t.querySelector('.oxtme');H.classList.toggle('nvadm',r==='admin');H.classList.toggle('nvprox',r==='pro');
  if(me&&!me.querySelector('.nvchv')){me.insertAdjacentHTML('beforeend',`<span class="nvchv">${sv(P.down)}</span>`);me.setAttribute('aria-label','Profil-Menü öffnen');me.setAttribute('aria-haspopup','menu')}
  const nm=me&&me.querySelector('.oxtnm');if(nm){const has=me.querySelector(':scope>.nvpro');if(r==='pro'&&!has)nm.insertAdjacentHTML('afterend','<i class="nvpro">PRO</i>');if(r!=='pro'&&has)has.remove()}
- let pb=$('nvprob');if(r==='basis'&&!pb&&me){pb=document.createElement('button');pb.id='nvprob';pb.type='button';pb.innerHTML=sv(P.crown)+'Pro freischalten';const bell=t.querySelector('.lybell');(bell||me).before(pb)}if(r!=='basis'&&pb)pb.remove();
+ let pb=$('nvprob');if(r==='basis'&&(typeof nwBuy!=='function'||nwBuy())&&!pb&&me){pb=document.createElement('button');pb.id='nvprob';pb.type='button';pb.innerHTML=sv(P.crown)+'Pro freischalten';const bell=t.querySelector('.lybell');(bell||me).before(pb)}if((r!=='basis'||!(typeof nwBuy!=='function'||nwBuy()))&&pb)pb.remove();
  const s=t.querySelector('.uesf');if(s&&!s.querySelector('.nvkbd')){s.insertAdjacentHTML('beforeend','<span class="nvkbd">Ctrl K</span>')}if(s){const sp=s.querySelector('span:not(.nvkbd)');if(sp&&r==='admin'&&sp.textContent!=='Suchen')sp.textContent='Suchen'}
- const n=r==='basis'&&document.querySelector('#st2 .uetwn');if(n&&!n.classList.contains('nvpm')){n.classList.add('nvpm');n.setAttribute('role','button');n.tabIndex=0;n.innerHTML='Kraft und Lebensstil testen: <b>mit Pro freischalten ›</b>'}}
+ const n=r==='basis'&&(typeof nwBuy!=='function'||nwBuy())&&document.querySelector('#st2 .uetwn');if(n&&!n.classList.contains('nvpm')){n.classList.add('nvpm');n.setAttribute('role','button');n.tabIndex=0;n.innerHTML='Kraft und Lebensstil testen: <b>mit Pro freischalten ›</b>'}}
 let RK=null;function restore(){const b=$('rkbox');if(RK&&b&&RK.parentNode){RK.after(b);RK.remove();RK=null}}
 function row(ic,t,s,right,attr,blk){return `<button type="button" class="nvr" ${attr||''}><span class="nvic${blk?' blk':''}">${sv(P[ic])}</span><span class="nvt"><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${right||sv(P.chev)}</button>`}
 function grp(t,small,body){return `<section class="nvgrp"><h2>${t}${small?`<small>${small}</small>`:''}</h2><div class="nvl">${body}</div></section>`}
@@ -7457,7 +7461,7 @@ function pgProf(r){const g=pgShell('prof','Profil'),A=acc()||{},D=d(),t=document
  const S=r==='stud'?st(D.wk!=null?'+'+D.wk:'–','Punkte diese Woche')+st(D.place?'#'+D.place:'–',D.of?'Rang von '+D.of:'Rang in der Klasse')+st(D.lkp!=null?D.lkp+' %':'–','Karten sicher'):r==='doz'||r==='admin'?st(f(D.cls),'Klassen')+st(f(D.subs7),'Abgaben 7 Tage')+st(+D.subs>9?'9+':f(D.subs),'neue Abgaben'):st(f(D.kd),'Kunden')+st(f(D.ms),'Messungen')+st((+D.rtToday||0)+(+D.rtOver||0),'Retests fällig');
  const tiles=(r==='stud'?row('chart','Mein Lernstand','Fortschritt pro Thema','','data-nvlern')+row('doc','Meine Messungen','Testpersonen und Verlauf','','data-nvfn="msOpen"'):r==='doz'||r==='admin'?row('chart','Kontrolle','Abgaben und Klassenstatistik','','data-nvgo="#kontrolle"'):row('doc','Meine Messungen','Verlauf aller Tests','','data-nvfn="msOpen"')+row('user','Kunden','Kartei und Verlauf','','data-nvkun'))+row('kal','Kalender','Termine, Abgaben, Retests','','data-nvkal')+row('chart','Statistik','Verlauf und Kennzahlen','','data-nvstat');
  g.innerHTML=`<div style="display:flex;flex-direction:column;gap:16px"><div class="nvdark" style="flex-direction:row;align-items:center;gap:14px"><span class="nvav2" style="width:64px;height:64px;border-radius:50%;background:#fff;color:#16171a;display:grid;place-items:center;font-weight:800;font-size:22px;border:3px solid ${r==='pro'?'#c9971a':'#fff'}">${esc(ownIni())}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:22px">${esc(n)}${r==='pro'?'<i class="nvpro">PRO</i>':''}</b><small style="font-size:13.5px;opacity:.72">${esc(s)}</small></span></div><div class="nvstats">${S}</div></div>
- <div style="display:flex;flex-direction:column;gap:16px">${grp('Mein Bereich','',tiles)}${grp('Konto','',row('gear','Einstellungen','Konto, Darstellung, Sprache, Verbindungen','','data-nvset')+(matchMedia('(min-width:900px)').matches?'':row('gear','Leiste anpassen','Knöpfe unten verschieben, weg oder dazu','','data-nvdock'))+(r==='basis'?row('crown','Pro freischalten','Kraft, Lebensstil, Team und mehr','','data-nvpro',true):'')+row('help','Hilfe und Anleitungen','Erste Schritte, Häufige Fragen','','data-nvhelp')+row('out','Abmelden','','','data-nvout'))}</div>`}
+ <div style="display:flex;flex-direction:column;gap:16px">${grp('Mein Bereich','',tiles)}${grp('Konto','',row('gear','Einstellungen','Konto, Darstellung, Sprache, Verbindungen','','data-nvset')+(matchMedia('(min-width:900px)').matches?'':row('gear','Leiste anpassen','Knöpfe unten verschieben, weg oder dazu','','data-nvdock'))+(r==='basis'&&(typeof nwBuy!=='function'||nwBuy())?row('crown','Pro freischalten','Kraft, Lebensstil, Team und mehr','','data-nvpro',true):'')+row('help','Hilfe und Anleitungen','Erste Schritte, Häufige Fragen','','data-nvhelp')+row('out','Abmelden','','','data-nvout'))}</div>`}
 document.addEventListener('click',e=>{if(!H.classList.contains('nav2'))return;const T=e.target;
  const nv=T.closest('#oxdock [data-nv]');if(nv){e.preventDefault();e.stopPropagation();go(nv.dataset.nv,nv);return}
  const me=T.closest('#oxtop .oxtme');if(me){e.preventDefault();e.stopImmediatePropagation();ddOpen(me);return}
@@ -7610,11 +7614,11 @@ acc:()=>{const b=shell('Zugang und Code'),A=acc()||{},c=String(A.c||'');
  ${G('Zugang',[{id:'wel',ic:'key',t:'Anderen Code eingeben',s:'Klasse oder Zugang wechseln'},{id:'role',ic:'user',t:'Rolle',val:{stud:'Lernende',doz:'Dozierende',basis:'Trainer/in · Basis',pro:'Trainer/in · Pro',admin:'Admin'}[R()]||'',ext:1}])}
  ${G('Gerät',[{id:'shared',ic:'lock',t:'Gemeinsames Gerät',s:'Nach 30 Min. ohne Aktivität abmelden',sw:shOn()}])}
  ${G('Konto löschen',[{id:'del',ic:'trash',t:'Meine Daten löschen',cls:'nvdanger'}])}`;},
-abo:()=>{const b=shell('Abo verwalten'),r=R(),isp=r==='pro',T2=(a,c)=>[a,c][+isp],UP='<button type="button" class="main nvwide" data-nvs="upsell">Pro freischalten</button>';
+abo:()=>{const b=shell('Abo verwalten'),r=R(),isp=r==='pro',T2=(a,c)=>[a,c][+isp],UP=(typeof nwBuy!=='function'||nwBuy())?'<button type="button" class="main nvwide" data-nvs="upsell">Pro freischalten</button>':'';
  b.innerHTML=`<section class="nvgrp nvab2${T2('',' isp')}"><h2>Aktuelles Abo</h2><div class="nvab2k"><b>${T2('Oxivo Basis','Oxivo Pro')}</b><small>${T2('Ausdauertests, Kunden und Team.','Alle Funktionen sind freigeschaltet.')}</small></div>
  <ul class="nvchk">${['Kraft: 11 Tests mit Auswertung','Lebensstil-Check mit Ampel','Selbsttest und Trainingsplan','Berichte mit eigenem Logo'].map(x=>`<li>${sv(I.check)}${x}</li>`).join('')}</ul>
  ${T2(UP,'')}</section>
- ${G('',[{id:'aboman',ic:'crown',t:T2('Angebote ansehen','Abo-Details')},nat()?{id:'restore',ic:'data',t:'Käufe wiederherstellen'}:null,{id:'ct',ic:'mail',t:'Probleme mit dem Abo?',s:'Schreib uns'}])}`},
+ ${G('',[(isp||(typeof nwBuy!=='function'||nwBuy()))?{id:'aboman',ic:'crown',t:T2('Angebote ansehen','Abo-Details')}:null,nat()?{id:'restore',ic:'data',t:'Käufe wiederherstellen'}:null,{id:'ct',ic:'mail',t:'Probleme mit dem Abo?',s:'Schreib uns'}])}`},
 mitt:()=>{const b=shell('Mitteilungen');
  b.innerHTML=`<section class="nvgrp"><h2>Push-Mitteilungen</h2><div class="nvhost" data-host="push"></div></section>
  ${G('Erinnerungen',[{id:'rem',ic:'clock',t:'Meine Erinnerungen',s:'Aufträge, Abgaben, Retests'}])}

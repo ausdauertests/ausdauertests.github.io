@@ -148,6 +148,10 @@
 
 
 
+
+
+
+
 </head>
 <body><script>
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -7403,7 +7407,7 @@ let dd=null;function ddClose(){if(dd){dd.remove();dd=null}}
 function who(){const t=document.querySelector('#oxtop .oxtnm');return{n:t&&t.querySelector('b')?t.querySelector('b').firstChild.textContent:'',s:t&&t.querySelector('small')?t.querySelector('small').textContent:''}}
 function ddOpen(b){if(dd){ddClose();return}const r=R(),W=who(),it=(k,ic,t,s,c)=>`<button type="button" data-nvdd="${k}"${c?` class="${c}"`:''}><span class="nvic">${sv(P[ic])}</span><span>${t}${s?`<small>${s}</small>`:''}</span></button>`;
  dd=document.createElement('div');dd.id='nvdd';dd.setAttribute('role','menu');
- dd.innerHTML=`<div class="nvddh"><b>${esc(W.n)}</b><small>${esc(W.s)}</small></div>${it('prof','user','Profile','Key figures and history')}${it('set','gear','Settings','Account, notifications, connections')}${r==='basis'?it('pro','crown','Unlock Pro','Strength, lifestyle and more'):''}${(acc()||{}).s==='admin'?it('view','eye','Switch view','Students, teachers, trainer'):''}${it('help','help','Help and guides','')}<hr>${it('out','out','Sign out','','nvout')}`;
+ dd.innerHTML=`<div class="nvddh"><b>${esc(W.n)}</b><small>${esc(W.s)}</small></div>${it('prof','user','Profile','Key figures and history')}${it('set','gear','Settings','Account, notifications, connections')}${r==='basis'&&(typeof nwBuy!=='function'||nwBuy())?it('pro','crown','Unlock Pro','Strength, lifestyle and more'):''}${(acc()||{}).s==='admin'?it('view','eye','Switch view','Students, teachers, trainer'):''}${it('help','help','Help and guides','')}<hr>${it('out','out','Sign out','','nvout')}`;
  const q=b.getBoundingClientRect();dd.style.top=(q.bottom+8)+'px';dd.style.right=Math.max(12,innerWidth-q.right)+'px';document.body.appendChild(dd)}
 function upsell(){try{if(window.oxFreeWall){window.oxFreeWall('pro');return}}catch(e){}const x=document.querySelector('[data-myabo]');if(x)x.click()}
 function drawerBtn(sel){try{if(typeof mdFill==='function')mdFill()}catch(e){}const x=document.querySelector(sel);if(x)x.click();return !!x}
@@ -7420,9 +7424,9 @@ function mark(){const c=curK(),r=R();document.querySelectorAll('#oxdock [data-nv
 function top(){const t=$('oxtop');if(!t)return;const r=R(),me=t.querySelector('.oxtme');H.classList.toggle('nvadm',r==='admin');H.classList.toggle('nvprox',r==='pro');
  if(me&&!me.querySelector('.nvchv')){me.insertAdjacentHTML('beforeend',`<span class="nvchv">${sv(P.down)}</span>`);me.setAttribute('aria-label','Open profile menu');me.setAttribute('aria-haspopup','menu')}
  const nm=me&&me.querySelector('.oxtnm');if(nm){const has=me.querySelector(':scope>.nvpro');if(r==='pro'&&!has)nm.insertAdjacentHTML('afterend','<i class="nvpro">PRO</i>');if(r!=='pro'&&has)has.remove()}
- let pb=$('nvprob');if(r==='basis'&&!pb&&me){pb=document.createElement('button');pb.id='nvprob';pb.type='button';pb.innerHTML=sv(P.crown)+'Unlock Pro';const bell=t.querySelector('.lybell');(bell||me).before(pb)}if(r!=='basis'&&pb)pb.remove();
+ let pb=$('nvprob');if(r==='basis'&&(typeof nwBuy!=='function'||nwBuy())&&!pb&&me){pb=document.createElement('button');pb.id='nvprob';pb.type='button';pb.innerHTML=sv(P.crown)+'Unlock Pro';const bell=t.querySelector('.lybell');(bell||me).before(pb)}if((r!=='basis'||!(typeof nwBuy!=='function'||nwBuy()))&&pb)pb.remove();
  const s=t.querySelector('.uesf');if(s&&!s.querySelector('.nvkbd')){s.insertAdjacentHTML('beforeend','<span class="nvkbd">Ctrl K</span>')}if(s){const sp=s.querySelector('span:not(.nvkbd)');if(sp&&r==='admin'&&sp.textContent!=='Search')sp.textContent='Search'}
- const n=r==='basis'&&document.querySelector('#st2 .uetwn');if(n&&!n.classList.contains('nvpm')){n.classList.add('nvpm');n.setAttribute('role','button');n.tabIndex=0;n.innerHTML='Test strength and lifestyle: <b>unlock with Pro ›</b>'}}
+ const n=r==='basis'&&(typeof nwBuy!=='function'||nwBuy())&&document.querySelector('#st2 .uetwn');if(n&&!n.classList.contains('nvpm')){n.classList.add('nvpm');n.setAttribute('role','button');n.tabIndex=0;n.innerHTML='Test strength and lifestyle: <b>unlock with Pro ›</b>'}}
 let RK=null;function restore(){const b=$('rkbox');if(RK&&b&&RK.parentNode){RK.after(b);RK.remove();RK=null}}
 function row(ic,t,s,right,attr,blk){return `<button type="button" class="nvr" ${attr||''}><span class="nvic${blk?' blk':''}">${sv(P[ic])}</span><span class="nvt"><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${right||sv(P.chev)}</button>`}
 function grp(t,small,body){return `<section class="nvgrp"><h2>${t}${small?`<small>${small}</small>`:''}</h2><div class="nvl">${body}</div></section>`}
@@ -7457,7 +7461,7 @@ function pgProf(r){const g=pgShell('prof','Profile'),A=acc()||{},D=d(),t=documen
  const S=r==='stud'?st(D.wk!=null?'+'+D.wk:'–','Points this week')+st(D.place?'#'+D.place:'–',D.of?'Rank of '+D.of:'Rank in the class')+st(D.lkp!=null?D.lkp+' %':'–','cards confident'):r==='doz'||r==='admin'?st(f(D.cls),'Classes')+st(f(D.subs7),'Submissions 7 days')+st(+D.subs>9?'9+':f(D.subs),'new submissions'):st(f(D.kd),'Clients')+st(f(D.ms),'Measurements')+st((+D.rtToday||0)+(+D.rtOver||0),'retests due');
  const tiles=(r==='stud'?row('chart','My progress','Progress per topic','','data-nvlern')+row('doc','My measurements','Test persons and history','','data-nvfn="msOpen"'):r==='doz'||r==='admin'?row('chart','Check','Submissions and class statistics','','data-nvgo="#kontrolle"'):row('doc','My measurements','History of all tests','','data-nvfn="msOpen"')+row('user','Clients','Records and history','','data-nvkun'))+row('kal','Calendar','Dates, submissions, retests','','data-nvkal')+row('chart','Statistics','History and key figures','','data-nvstat');
  g.innerHTML=`<div style="display:flex;flex-direction:column;gap:16px"><div class="nvdark" style="flex-direction:row;align-items:center;gap:14px"><span class="nvav2" style="width:64px;height:64px;border-radius:50%;background:#fff;color:#16171a;display:grid;place-items:center;font-weight:800;font-size:22px;border:3px solid ${r==='pro'?'#c9971a':'#fff'}">${esc(ownIni())}</span><span style="flex:1;min-width:0"><b style="display:block;font-size:22px">${esc(n)}${r==='pro'?'<i class="nvpro">PRO</i>':''}</b><small style="font-size:13.5px;opacity:.72">${esc(s)}</small></span></div><div class="nvstats">${S}</div></div>
- <div style="display:flex;flex-direction:column;gap:16px">${grp('My area','',tiles)}${grp('Account','',row('gear','Settings','Account, appearance, language, connections','','data-nvset')+(matchMedia('(min-width:900px)').matches?'':row('gear','Customize bar','Move, remove or add the buttons at the bottom','','data-nvdock'))+(r==='basis'?row('crown','Unlock Pro','Strength, lifestyle, team and more','','data-nvpro',true):'')+row('help','Help and guides','First steps, FAQ','','data-nvhelp')+row('out','Sign out','','','data-nvout'))}</div>`}
+ <div style="display:flex;flex-direction:column;gap:16px">${grp('My area','',tiles)}${grp('Account','',row('gear','Settings','Account, appearance, language, connections','','data-nvset')+(matchMedia('(min-width:900px)').matches?'':row('gear','Customize bar','Move, remove or add the buttons at the bottom','','data-nvdock'))+(r==='basis'&&(typeof nwBuy!=='function'||nwBuy())?row('crown','Unlock Pro','Strength, lifestyle, team and more','','data-nvpro',true):'')+row('help','Help and guides','First steps, FAQ','','data-nvhelp')+row('out','Sign out','','','data-nvout'))}</div>`}
 document.addEventListener('click',e=>{if(!H.classList.contains('nav2'))return;const T=e.target;
  const nv=T.closest('#oxdock [data-nv]');if(nv){e.preventDefault();e.stopPropagation();go(nv.dataset.nv,nv);return}
  const me=T.closest('#oxtop .oxtme');if(me){e.preventDefault();e.stopImmediatePropagation();ddOpen(me);return}
@@ -7610,11 +7614,11 @@ acc:()=>{const b=shell('Access and code'),A=acc()||{},c=String(A.c||'');
  ${G('Access',[{id:'wel',ic:'key',t:'Enter another code',s:'Change class or access'},{id:'role',ic:'user',t:'Role',val:{stud:'Students',doz:'Lecturers',basis:'Trainer · Basic',pro:'Trainer · Pro',admin:'Admin'}[R()]||'',ext:1}])}
  ${G('Equipment',[{id:'shared',ic:'lock',t:'Shared device',s:'Sign out after 30 min of inactivity',sw:shOn()}])}
  ${G('Delete account',[{id:'del',ic:'trash',t:'Delete my data',cls:'nvdanger'}])}`;},
-abo:()=>{const b=shell('Manage subscription'),r=R(),isp=r==='pro',T2=(a,c)=>[a,c][+isp],UP='<button type="button" class="main nvwide" data-nvs="upsell">Unlock Pro</button>';
+abo:()=>{const b=shell('Manage subscription'),r=R(),isp=r==='pro',T2=(a,c)=>[a,c][+isp],UP=(typeof nwBuy!=='function'||nwBuy())?'<button type="button" class="main nvwide" data-nvs="upsell">Unlock Pro</button>':'';
  b.innerHTML=`<section class="nvgrp nvab2${T2('',' isp')}"><h2>Current subscription</h2><div class="nvab2k"><b>${T2('Oxivo Basic','Oxivo Pro')}</b><small>${T2('Endurance tests, clients and team.','All features are unlocked.')}</small></div>
  <ul class="nvchk">${['Strength: 11 tests with evaluation','Lifestyle check with traffic light','Self-test and training plan','Reports with your own logo'].map(x=>`<li>${sv(I.check)}${x}</li>`).join('')}</ul>
  ${T2(UP,'')}</section>
- ${G('',[{id:'aboman',ic:'crown',t:T2('See plans','Subscription details')},nat()?{id:'restore',ic:'data',t:'Restore purchases'}:null,{id:'ct',ic:'mail',t:'Problems with your subscription?',s:'Write to us'}])}`},
+ ${G('',[(isp||(typeof nwBuy!=='function'||nwBuy()))?{id:'aboman',ic:'crown',t:T2('See plans','Subscription details')}:null,nat()?{id:'restore',ic:'data',t:'Restore purchases'}:null,{id:'ct',ic:'mail',t:'Problems with your subscription?',s:'Write to us'}])}`},
 mitt:()=>{const b=shell('Notifications');
  b.innerHTML=`<section class="nvgrp"><h2>Push notifications</h2><div class="nvhost" data-host="push"></div></section>
  ${G('Reminders',[{id:'rem',ic:'clock',t:'My reminders',s:'Assignments, submissions, retests'}])}
