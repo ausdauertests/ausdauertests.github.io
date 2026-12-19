@@ -152,6 +152,10 @@
 
 
 
+
+
+
+
 </head>
 <body><script>
 (function(){var C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return;
@@ -2839,7 +2843,7 @@ function admFlag(){const A=window.oxAcc&&window.oxAcc();document.documentElement
 admFlag();setInterval(admFlag,3000);addEventListener('hashchange',admFlag);
 
 
-function tmOK(){const A=window.oxAcc&&window.oxAcc();return !!(A&&window.oxDB&&A.c)}
+function tmOK(){const A=window.oxAcc&&window.oxAcc();if(document.documentElement.classList.contains('oxfree'))return false;return !!(A&&window.oxDB&&A.c)}
 function tmMe(){return rkName()||((typeof spName==='function'&&spName())||'')}
 function tmCall(fn,b){const A=window.oxAcc();return window.oxDB(fn,Object.assign({p:A.c,me:tmMe()||null,tok:(typeof spTok==='function'&&spTok())||null},b||{}))}
 const TMR={stud:'Students',doz:'Teacher',coach:'Coach',admin:'Admin',all:''};
@@ -7246,7 +7250,7 @@ const PGF=['kun','lern','unt','tests'];function pg(){const dr=$('mdrawer'),on=H.
 function who(){const A=window.oxAcc&&window.oxAcc()||{},r=role();let n='',s='',img='';
  if(r==='stud'){try{n=rkName()||(typeof spName==='function'&&spName())||''}catch(e){}let t=-1;try{t=window.__rkTier==null?-1:+window.__rkTier}catch(e){}
   if(t>=0&&window.OXR){s=window.OXR.T[t].n;try{if(!rkHide())img=`media/rank/r${t}.webp`}catch(e){}}else s='Students'}
- else{n=A.l||'';s=r==='admin'?'Admin':r==='coach'?'Coach':r==='doz'||r==='all'?'Lecturers':'';if(r==='coach'&&(H.classList.contains('oxfree')||/^B-/.test(String(A.c||'')))){try{const P=window.oxProf&&window.oxProf();if(P&&P.n){n=String(P.n).trim();s='Basic version'}}catch(e){}}}
+ else{n=A.l||'';s=r==='admin'?'Admin':r==='coach'?'Coach':r==='doz'||r==='all'?'Lecturers':'';if(r==='coach'&&(H.classList.contains('oxfree')||/^B-/.test(String(A.c||'')))){s='Basic version';try{const P=window.oxProf&&window.oxProf();if(P&&P.n)n=String(P.n).trim()}catch(e){}}}
  if(!n)n=A.l||'oxivo';const ini=n.split(/[^A-Za-z0-9\u00C0-\u024F]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();return{n,s,img,ini}}
 let bar=null,dd=null,R0='';
 function build(){const r=role();R0=r;if(!bar){bar=document.createElement('div');bar.id='oxtop';bar.setAttribute('role','navigation');bar.setAttribute('aria-label','Main sections');document.body.prepend(bar)}
@@ -7322,7 +7326,7 @@ html.nav2 #st2 .ueband .uetwn.nvpm{display:flex;width:max-content;max-width:100%
 html.nav2 #st2 .ueband .uetwn.nvpm b{color:#f8e9b6}
 html.nav2.oxtop #rkgain{left:auto;right:24px;top:auto;bottom:24px;transform:translate(0,12px) scale(.92)}
 html.nav2.oxtop #rkgain.on{transform:none}
-html.nav2 #oxdock>[data-dk]{display:none!important}
+html.nav2 #oxdock>[data-dk],html.nav2.oxfree[data-role] #oxdock>[data-dk]{display:none!important}
 html.nav2 #oxdock>[data-nv]{display:flex}
 #oxdock>[data-nv]{display:none;position:relative;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:inherit;font:inherit;padding:0}
 #oxdock>[data-nv] .nvav{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--card);border:2px solid var(--nvring,#16171a);color:var(--ink);box-sizing:border-box;overflow:hidden}
@@ -7381,7 +7385,7 @@ function lsPub(){try{return typeof oxKrPub==='function'&&!!oxKrPub()}catch(e){re
 function R(){const A=acc()||{},v=H.dataset.role||'';if(A.s==='admin'&&(v==='all'||!v))return 'admin';if(v==='coach')return H.classList.contains('oxfree')?'basis':'pro';if(v==='all')return 'doz';return v||'stud'}
 const L={home:'Start',lern:'Learning',tests:'Tests',kal:'Calendar',unt:'Teaching',kun:'Clients',team:'Team',ern:'Lifestyle',verw:'Administration',prof:'Profile'};
 function lab(k,r){return k==='kla'?(r==='stud'?'Class':'Classes'):L[k]}
-function list(r,dock){const x=r==='stud'?['home','lern','tests','kla','kal']:r==='doz'?['home','kla','unt','tests','kal']:r==='basis'?['home','kun','tests','team','kal']:r==='pro'?['home','kun','tests',lsPub()?'ern':'team','kal']:['home','kla','kun','unt','tests','verw','kal'];
+function list(r,dock){const x=r==='stud'?['home','lern','tests','kla','kal']:r==='doz'?['home','kla','unt','tests','kal']:r==='basis'?['home','kun','tests','kal']:r==='pro'?['home','kun','tests',lsPub()?'ern':'team','kal']:['home','kla','kun','unt','tests','verw','kal'];
  if(!dock)return x;const df=mid(r==='admin'?['home','kla','kun','tests','verw']:x.filter(k=>k!=='kal').concat('prof'));return dkOrd(r,df,x)}
 /*NVDOCK 19.12.*/
 function mid(a){const b=a.filter(k=>k!=='home');b.splice(Math.floor(b.length/2),0,'home');return b}
@@ -7401,7 +7405,7 @@ function go(k,b){ddClose();if(k!=='tests'&&k!=='kal')close();const top=H.classLi
  if(k==='home'){try{mdOpen(false)}catch(e){}location.hash='';try{scrollTo(0,0)}catch(e){}}
  else if(k==='kla'||k==='prof')pg(k);else if(k==='kal'){if(window.ueCal)window.ueCal()}
  else if(k==='lern')dk('lern');else if(k==='tests'){if(!top)dk('tests')}else if(k==='unt')pg('unt');else if(k==='kun'){if(!top)dk('kun')}
- else if(k==='team'){if(typeof tmOpen==='function')tmOpen()}else if(k==='ern'){if(window.oxErnGo)window.oxErnGo()}else if(k==='verw'){if(window.ckOpen)window.ckOpen()}
+ else if(k==='team'){if(H.classList.contains('oxfree'))upsell();else if(typeof tmOpen==='function')tmOpen()}else if(k==='ern'){if(window.oxErnGo)window.oxErnGo()}else if(k==='verw'){if(window.ckOpen)window.ckOpen()}
  mark()}
 let dd=null;function ddClose(){if(dd){dd.remove();dd=null}}
 function who(){const t=document.querySelector('#oxtop .oxtnm');return{n:t&&t.querySelector('b')?t.querySelector('b').firstChild.textContent:'',s:t&&t.querySelector('small')?t.querySelector('small').textContent:''}}
@@ -7615,7 +7619,7 @@ acc:()=>{const b=shell('Access and code'),A=acc()||{},c=String(A.c||'');
  ${G('Equipment',[{id:'shared',ic:'lock',t:'Shared device',s:'Sign out after 30 min of inactivity',sw:shOn()}])}
  ${G('Delete account',[{id:'del',ic:'trash',t:'Delete my data',cls:'nvdanger'}])}`;},
 abo:()=>{const b=shell('Manage subscription'),r=R(),isp=r==='pro',T2=(a,c)=>[a,c][+isp],UP=(typeof nwBuy!=='function'||nwBuy())?'<button type="button" class="main nvwide" data-nvs="upsell">Unlock Pro</button>':'';
- b.innerHTML=`<section class="nvgrp nvab2${T2('',' isp')}"><h2>Current subscription</h2><div class="nvab2k"><b>${T2('Oxivo Basic','Oxivo Pro')}</b><small>${T2('Endurance tests, clients and team.','All features are unlocked.')}</small></div>
+ b.innerHTML=`<section class="nvgrp nvab2${T2('',' isp')}"><h2>Current subscription</h2><div class="nvab2k"><b>${T2('Oxivo Basic','Oxivo Pro')}</b><small>${T2('Endurance tests and one client profile.','All features are unlocked.')}</small></div>
  <ul class="nvchk">${['Strength: 11 tests with evaluation','Lifestyle check with traffic light','Self-test and training plan','Reports with your own logo'].map(x=>`<li>${sv(I.check)}${x}</li>`).join('')}</ul>
  ${T2(UP,'')}</section>
  ${G('',[(isp||(typeof nwBuy!=='function'||nwBuy()))?{id:'aboman',ic:'crown',t:T2('See plans','Subscription details')}:null,nat()?{id:'restore',ic:'data',t:'Restore purchases'}:null,{id:'ct',ic:'mail',t:'Problems with your subscription?',s:'Write to us'}])}`},
@@ -7636,7 +7640,7 @@ look:()=>{const b=shell('Appearance'),t=thNm();
  b.innerHTML=`<section class="nvgrp"><h2>Appearance</h2><div class="nvl">${[['light','Light','sun'],['dark','Dark','moon'],['auto','Automatic','phone']].map(x=>`<button type="button" class="nvr nvsr" data-nvth="${x[0]}"><span class="nvic">${sv(I[x[2]])}</span><span class="nvt"><b>${x[1]}</b>${x[0]==='auto'?'<small>Same as device</small>':''}</span>${t===x[1]?`<span class="nvok">${sv(I.check)}</span>`:''}</button>`).join('')}</div></section>
  ${window.ueLook?(()=>{const v=window.ueLook();return `<section class="nvgrp"><h2>Overview layout</h2><div class="nvl">${[['k','Card','doc','Overview as a card with key figures'],['b','Stage','spark','Large welcome with ECG']].map(x=>`<button type="button" class="nvr nvsr" data-nvlook="${x[0]}"><span class="nvic">${sv(I[x[2]])}</span><span class="nvt"><b>${x[1]}</b><small>${x[3]}</small></span>${v===x[0]?`<span class="nvok">${sv(I.check)}</span>`:''}</button>`).join('')}</div></section>`})():''}
  ${G('Colour',[document.getElementById('palbtn')?{id:'pal',ic:'spark',t:'Rank colour',s:'Colour of your badge'}:null])}`},
-logo:()=>{const b=shell('Letterhead and logo');b.innerHTML='<section class="nvgrp nvhost" data-host="logo"></section>';const d=[...document.querySelectorAll('#mdrawer details')].find(x=>/Logo/.test((x.querySelector('summary')||{}).textContent||''));if(d){d.open=true;host(d,b.querySelector('[data-host=logo]'))}},
+logo:()=>{if(document.documentElement.classList.contains('oxfree')){try{if(typeof mdFill==='function')mdFill()}catch(e){}const sm=document.querySelector('.brset>summary');if(sm)sm.click();else try{window.oxFreeWall&&window.oxFreeWall('logo')}catch(e){}return}const b=shell('Letterhead and logo');b.innerHTML='<section class="nvgrp nvhost" data-host="logo"></section>';const d=[...document.querySelectorAll('#mdrawer details')].find(x=>/Logo/.test((x.querySelector('summary')||{}).textContent||''));if(d){d.open=true;host(d,b.querySelector('[data-host=logo]'))}},
 dat:()=>{const b=shell('Data');b.innerHTML='<section class="nvgrp nvhost" data-host="bk"></section><section class="nvgrp"><h2>Offline</h2><div class="nvhost" data-host="off"></div></section>';const d=$('bkbox')||[...document.querySelectorAll('#mdrawer details')].find(x=>/sichern/i.test((x.querySelector('summary')||{}).textContent||''));if(d){d.open=true;host(d,b.querySelector('[data-host=bk]'))}host($('mdoff'),b.querySelector('[data-host=off]'))},
 ct:()=>{const b=shell('Contact');
  b.innerHTML=G('What would you like to do?',[{id:'fb',ic:'idea',t:'Share an idea',s:'What would make Oxivo better for you?'},{id:'fb',ic:'bug',t:'Report a bug',s:'App version and device are included'},{id:'fb',ic:'ques',t:'Ask a question',s:'We reply by email'}])+G('Faster',[{id:'faq',ic:'help',t:'FAQ',s:'Instant answer'},{id:'mailto',ic:'mail',t:'Write an email',val:'info@oxivo.app'}])},
@@ -7806,7 +7810,7 @@ function steps(R){const tp=H.classList.contains('oxtop'),ph=H.classList.contains
   me:['Profile and menu','Your name opens the menu with profile, settings and help. Search and notifications are next to it.'+(st?' Your crest shows your rank.':'')]};
  const S=(k,sel,box)=>({k,t:T[k][0],x:T[k][1],sel,box});let L=[];
  if(tp){const q=k=>'#oxtop [data-oxt='+k+']';L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta'),S('tsel',q('tests'))];[['lern','lern'],['auf','auf'],['unt','unt'],['kun','kun']].forEach(([k,t])=>{if(document.querySelector(q(k)))L.push(S(t,q(k)))});L.push(S('me','#oxtop .oxtme'));return H.classList.contains('oxfree')?bsKeep(L):L}
- if(ph&&H.classList.contains('nav2')){L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta')];document.querySelectorAll('#oxdock [data-nv]').forEach(b=>{const k=b.dataset.nv,m={home:'dkhome',tests:'tests',lern:'lern',kla:R==='stud'?'kla':'klas',kun:'kun',unt:'unt',team:'team',ern:'ern',verw:'adm',prof:'prof2'}[k];if(m&&T[m])L.push(S(m,'#oxdock [data-nv="'+k+'"]'))});const bl=[...document.querySelectorAll('.lybell')].find(x=>x.offsetParent);if(bl)L.push(S('akt','#'+bl.id));return H.classList.contains('oxfree')?bsKeep(L):L}
+ if(ph&&H.classList.contains('nav2')){L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta')];document.querySelectorAll('#oxdock [data-nv]').forEach(b=>{const k=b.dataset.nv,m={home:'dkhome',tests:'tests',lern:'lern',kla:R==='stud'?'kla':'klas',kun:'kun',unt:'unt',team:'team',ern:'ern',verw:'adm',prof:'prof2'}[k];if(m&&T[m])L.push(S(m,'#oxdock [data-nv="'+k+'"]'))});const bl=[...document.querySelectorAll('.lybell')].find(x=>x.offsetParent);if(bl)L.push(S('akt','#'+bl.id));return H.classList.contains('oxfree')?bsKeep(L).filter(x=>x.k!=='akt'):L}
  if(ph){L=[S('day','#st2 .lyband'),S('cta','#st2 .uecta'),S('tests','#oxdock [data-dk=tests]')];if(!co&&R!=='doz')L.push(S('lern','#oxdock [data-dk=lern]'));if(st)L.push(S('auf','#oxdock [data-dk=auf]'));if(dz)L.push(S('unt','#oxdock [data-dk=unt]'));if(co)L.push(S('kun','#oxdock [data-dk=kun]'));L.push(S('mehr','#oxdock [data-dk=mehr]'))}
  else if(pc){L=[S('prof','#mdacc .mdacc',1)];if(ad)L.push(S('role','#mdacc .mdrole',1));L.push(S('start','.oxtab[data-oxt=home]',1),S('aus','.md-nav [data-ng=aus]',1));if(!document.documentElement.classList.contains('oxnat'))L.push(S('kraft','.md-nav [data-ng=kraft]',1),S('ern','.md-nav [data-ng=ern]',1));if(!co&&R!=='doz')L.push(S('lern','.mdp .md-lern',1));if(dz)L.push(S('unt','.mdp .md-unt',1));if(co)L.push(S('mein','.mdp .md-mein',1));L.push(S('tog','#mdtog'))}
  else{L=[{t:'Tests',x:'In the bar at the top you choose Start, the test selection and the 7 endurance tests.',sel:'#nav'},{t:'Menu',x:'Profile, learning, teaching, clients, settings and help.',sel:'#menubtn'}]}
