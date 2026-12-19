@@ -558,7 +558,22 @@ const L10={
  "achten":["watch", "à surveiller"],
  "handeln":["act", "agir"],
  "Ampel":["Traffic light", "Feu"],
- "Bereich":["Area", "Domaine"]
+ "Bereich":["Area", "Domaine"],
+'1 Glas = 3 dl Bier, 1 dl Wein oder 2 cl Schnaps':['1 glass = 3 dl beer, 1 dl wine or 2 cl spirits','1 verre = 3 dl de bière, 1 dl de vin ou 2 cl d’eau-de-vie'],
+'1 Portion = 100–120 g · Richtwert höchstens 2–3 pro Woche':['1 portion = 100–120 g · guideline at most 2–3 per week','1 portion = 100–120 g · repère : 2–3 par semaine au maximum'],
+'1–2 min nach der 1. Messung, gleicher Arm':['1–2 min after the 1st reading, same arm','1–2 min après la 1re mesure, même bras'],
+'Arbeit, Auto und Freizeit zusammen':['work, car and leisure combined','travail, voiture et loisirs ensemble'],
+'Oxivo rechnet mit dem Mittelwert':['Oxivo uses the average','Oxivo utilise la moyenne'],
+'mit allen grossen Muskelgruppen':['with all major muscle groups','avec tous les grands groupes musculaires'],
+'morgens oder nach 5 min Sitzen, 60 s zählen':['in the morning or after 5 min sitting, count for 60 s','le matin ou après 5 min assis, compter 60 s'],
+'morgens, leichte Kleidung':['in the morning, light clothing','le matin, vêtements légers'],
+'mässig anstrengend, z. B. zügig gehen, Velo fahren – Sprechen geht, Singen nicht':['moderately hard, e.g. brisk walking, cycling – you can talk but not sing','modérément intense, p. ex. marche rapide, vélo – on peut parler, mais pas chanter'],
+'oberer Wert · 1. Messung nach 5 min ruhig sitzen':['upper value · 1st reading after 5 min sitting quietly','valeur haute · 1re mesure après 5 min assis au calme'],
+'pflanzliche Öle bevorzugen · Richtwert 2 Esslöffel':['prefer plant oils · guideline 2 tablespoons','privilégier les huiles végétales · repère : 2 cuillères à soupe'],
+'sehr anstrengend, z. B. Joggen, Spinning – nur noch kurze Sätze möglich':['very hard, e.g. jogging, spinning – only short sentences possible','très intense, p. ex. jogging, spinning – seules de courtes phrases sont possibles'],
+'stehend, ausgeatmet, Mitte zwischen unterster Rippe und Beckenkamm':['standing, after breathing out, midway between lowest rib and iliac crest','debout, après expiration, à mi-chemin entre la dernière côte et la crête iliaque'],
+'unterer Wert · 1. Messung':['lower value · 1st reading','valeur basse · 1re mesure'],
+'z. B. Einbeinstand, Tai-Chi – empfohlen ab 65 Jahren':['e.g. standing on one leg, tai chi – recommended from age 65','p. ex. équilibre sur une jambe, tai-chi – recommandé dès 65 ans'],
 };
 const LG=()=>{try{return window.oxLang?window.oxLang():'de'}catch(e){return 'de'}};
 const T=(s,...a)=>{const l=LG();let r=l==='de'?s:((L10[s]||[])[l==='en'?0:1]);if(r==null)r=s;return a.length?r.replace(/\{(\d)\}/g,(_,i)=>a[i]):r};
@@ -572,7 +587,12 @@ const today=()=>new Date().toISOString().slice(0,10);
 const dch=d=>d?String(d).slice(8,10)+'.'+String(d).slice(5,7)+'.'+String(d).slice(0,4):'';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const load=()=>{try{const o=JSON.parse(localStorage.getItem(K)||'{}');o.c=o.c||{};o.nx=o.nx||100001;return o}catch(e){return {c:{},nx:100001}}};
-const save=o=>{try{localStorage.setItem(K,JSON.stringify(o));return true}catch(e){toast(T('Speichern nicht möglich (Speicher voll?)'));return false}};
+const save=o=>{try{localStorage.setItem(K,JSON.stringify(o));lssUpd(o);return true}catch(e){toast(T('Speichern nicht möglich (Speicher voll?)'));return false}};
+
+/* 19.12. (Chat 11): Kurz-Zusammenfassung pro Person für die Kunden-App (oxivo-lss): nur Ampel je Bereich (ohne Gesundheit/Körper), «Meine 3 Schritte», Retest – keine Antworten, keine Messwerte. */
+function lssUpd(o){try{const M={};Object.values((o||load()).c||{}).forEach(c=>{if(!c||!c.n||!c.ls||!c.ls.length)return;const r=c.ls.slice().sort((x,y)=>String(y.d).localeCompare(String(x.d)))[0];let R=[];try{R=lsEval(r.A||{})}catch(e){}const a={};R.forEach(x=>{if(x&&x.k&&/^[gyr]$/.test(x.a||'')&&x.k!=='ges'&&x.k!=='kor')a[x.k]=x.a});
+ M[String(c.n).trim().toLowerCase().slice(0,70)]={p:String(c.n).trim(),d:String(r.d||'').slice(0,10),a,plan:(r.plan||[]).filter(Boolean).map(t=>String(t).slice(0,200)).slice(0,5),rt:String(r.rt||(r.A&&r.A.rt)||'').slice(0,10)}});
+ const j=JSON.stringify(M);if(localStorage.getItem('oxivo-lss')!==j){localStorage.setItem('oxivo-lss',j);try{window.synSoon&&window.synSoon()}catch(e){}}}catch(e){}}
 function toast(t){try{window.oxToast?window.oxToast(t):alert(t)}catch(e){}}
 
 /* ---------- Fotos (IndexedDB) ---------- */
@@ -749,6 +769,10 @@ const CSS=`#lsov{position:fixed;inset:0;z-index:9050;background:var(--bg,#fff);c
 #lsov .lsc button[aria-pressed=true]{background:var(--ink,#141414);color:var(--bg,#fff)}
 #lsov .lb{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--ink,#141414);color:var(--bg,#fff);font-weight:700;cursor:pointer}#lsov .lb.s{background:none;color:inherit;border:1px solid var(--line,#ccc)}#lsov .lb.sm{min-height:40px;padding:0 12px;font-size:13px}
 #lsov .lrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#lsov .lrow:has(>[data-lci]){display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}#lsov .lrow:has(>[data-lci])>.lb{min-height:58px;border-radius:16px;background:var(--ktbg,var(--card,#fff));border:1px solid var(--ktbd,var(--line,#e3e2de));box-shadow:0 3px 10px rgba(58,61,67,.06);white-space:normal;line-height:1.25;padding:8px 12px}
+@media(min-width:1280px){#lsov .lw{max-width:1080px}}
+#lsov .lw .lcards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+@media(max-width:599px){#lsov .lg:has(.lnewr){grid-template-columns:1fr!important;display:grid}#lsov .lnewr{display:flex;gap:8px}#lsov .lnewr input{flex:1;min-width:0}}
 #lsov .lbox{border-radius:14px;padding:12px 14px;margin:0 0 12px;border:1px solid var(--line,#ddd)}
 #lsov .lplan{display:grid;gap:8px;margin:6px 0 10px}
 .lcil{margin:4px 0 12px;padding-left:18px;font-size:14px;line-height:1.6}
@@ -1303,5 +1327,5 @@ function prof(ov,name){if(!ov||!ov.isConnected||ov.dataset.name!==name)return;co
  const ft=$('.prfoot',box);if(ft)box.insertBefore(el,ft);else box.appendChild(el)}
 window.oxLsProf=prof;
 function lsSum(n){const D=load(),q=String(n||'').trim().toLowerCase();const P=Object.values(D.c).find(c=>String(c.n||'').trim().toLowerCase()===q);if(!P||!P.ls||!P.ls.length)return null;const r=P.ls.slice().sort((a,b)=>b.d.localeCompare(a.d))[0],R=lsEval(r.A);return {d:r.d,dch:dch(r.d),rows:R.map(x=>({l:x.l,a:x.a})),plan:(r.plan||[]).filter(Boolean),rt:r.rt||r.A.rt||'',rtch:dch(r.rt||r.A.rt||''),pid:Object.keys(D.c).find(k=>D.c[k]===P)}}
-window.oxLs={openFor,open,close,lsEval,epEval,spEval,stEval,paperHTML,LS1,PYR,T,lsSum};
+window.oxLs={openFor,open,close,lsEval,epEval,spEval,stEval,paperHTML,LS1,PYR,T,lsSum};setTimeout(()=>lssUpd(),0);
 })();
