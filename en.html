@@ -281,6 +281,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -2882,6 +2885,7 @@ const NEWS=[
  {id:'n261220c1',d:'2026-12-20',r:['stud','doz'],go:'cards',ic:'card',t:['Calculation flashcards','Calculation flashcards'],x:['New folder “Calculations in training” with 16 problems. The “Calculator” button opens the right formula.','New folder “Calculations in training” with 16 problems. The “Calculator” button opens the right formula.']},
  {id:'n261220g1',d:'2026-12-20',r:['stud'],go:'cards',ic:'card',t:['Daily goal for flashcards','Daily goal for flashcards'],x:['Set a daily goal (5 to 30 cards) and build a streak.','Set a daily goal (5 to 30 cards) and build a streak.']},
  {id:'n261220k1',d:'2026-12-20',r:['doz'],go:'',ic:'cls',t:['Class topics','Class topics'],x:['In the review you see per class which flashcard topics are still difficult – without names.','In the review you see per class which flashcard topics are still difficult – without names.']},
+ {id:'n261220s2',d:'2026-12-20',r:['doz','admin'],go:'',ic:'stat',t:['Simulation: spot warning signs yourself','Simulation: spot warning signs yourself'],x:['New with video on the bike: the person says nothing. Press «Q» to pause; the class says what it sees and what to do.','New with video on the bike: the person says nothing. Press «Q» to pause; the class says what it sees and what to do.']},
  {id:'n261220s1',d:'2026-12-20',r:['doz','admin'],go:'',ic:'stat',t:['Test simulation with the class','Test simulation with the class'],x:['Play through an endurance test live in the projector quiz. At warning signs the class decides on their phones what to do.','Play through an endurance test live in the projector quiz. At warning signs the class decides on their phones what to do.']},
  {id:'n261220l1',d:'2026-12-20',r:['stud'],go:'cards',ic:'card',t:['Flashcards and practice exam','Flashcards and practice exam'],x:['Wrong cards come back later in the round. The practice exam shows your result per topic and practises weak topics.','Wrong cards come back later in the round. The practice exam shows your result per topic and practises weak topics.']},
  {id:'n261220r1',img:'media/nw/rechner-{L}.webp',d:'2026-12-20',r:['coach','basis'],go:'calc',ic:'calc',t:['New: calculator','New: calculator'],x:['At the top next to search: calculator, converter (pace, run, percent of 1RM) and formulas with working.','At the top next to search: calculator, converter (pace, run, percent of 1RM) and formulas with working.']},
@@ -11544,66 +11548,110 @@ var css=document.createElement('style');css.textContent=
 '.sqo div.ok{border-color:#2f8f4e;background:#e7f6ec;color:#173d24}.sqo div.ok i{background:#2f8f4e;color:#fff}.sqo div.no{opacity:.45}.sqx{margin:14px 0 0;font-size:clamp(16px,1.8vw,22px);line-height:1.4}'+
 '.sqb{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.sqb button{min-height:52px;padding:0 20px;border-radius:14px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:16px;cursor:pointer}.sqb button.main{background:var(--ink,#141414);color:var(--bg,#fff);border-color:transparent}'+
 '.sqrl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.sqrl li{padding:12px 16px;border-radius:14px;background:var(--card,#f3f3f1);font-size:clamp(16px,1.9vw,24px);line-height:1.35}.sqrl li.ok{background:#e7f6ec;color:#173d24}.sqrl li.no{background:#fde8e6;color:#5c1a14}'+
+'.sqbeob{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:14px;text-align:left}.sqbeob input{width:20px;height:20px;flex:none;margin-top:1px}.sqtests button[disabled]{opacity:.35;cursor:default}'+
+'.sbv{position:absolute;inset:0;z-index:5;background:#e9eaec;overflow:hidden}.sbv video{width:100%;height:100%;object-fit:cover;display:block}'+
+'.sbq{position:absolute;right:14px;bottom:14px;z-index:30;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgb(20 20 22/.7);color:#fff;font:inherit;font-weight:700;cursor:pointer}'+
+'.sqo.mul div{border-style:dashed}'+
 'html[data-theme=dark] .sqo div.ok,html[data-theme=dark] .sqrl li.ok{background:#173d24;color:#dff5e6}html[data-theme=dark] .sqrl li.no{background:#4a1a15;color:#ffe3df}';
 document.head.appendChild(css);
-var L=['A','B','C','D'];
-function Q(type,txt){if(type==='rf')return{q:'The person says: «'+txt+'» – What do you do now?',o:['Stop the test at once and look after the person','Keep testing and watch closely','Reduce the load and keep going','Ask for the Borg rating first'],x:'Chest pressure, dizziness, severe shortness of breath or palpitations are warning signs: stop at once, have the person sit or lie down, do not leave them alone, monitor pulse and well-being.'};
- return{q:'The person says: «'+txt+'» – What do you do now?',o:['Answer briefly and continue the test as normal','Stop the test at once','Reduce the load','Take a break and continue later'],x:'This is a harmless remark, not a reason to stop. Answer briefly, keep recording values and watch the person.'}}
+var L=['A','B','C','D','E','F'];
+var ACT=['Stop the test at once and look after the person','Keep testing and watch closely','Reduce the load and keep going','Ask for the Borg rating first'];
+function Q(type,txt){if(type==='rf')return{h:'What do you do now?',q:'The person says: «'+txt+'» – What do you do now?',o:ACT,c:0,x:'Chest pressure, dizziness, severe shortness of breath or palpitations are warning signs: stop at once, have the person sit or lie down, do not leave them alone, monitor pulse and well-being.',lbl:'Warning sign'};
+ return{h:'What do you do now?',q:'The person says: «'+txt+'» – What do you do now?',o:['Answer briefly and continue the test as normal','Stop the test at once','Reduce the load','Take a break and continue later'],c:0,x:'This is a harmless remark, not a reason to stop. Answer briefly, keep recording values and watch the person.',lbl:'Harmless remark'}}
 function W(k){return $(k+'-simw')}
 function pause(k){var S=window.__SIMS&&__SIMS[k],b=$(k+'-sp');if(S&&S.run&&b)b.click()}
 function resume(k){var S=window.__SIMS&&__SIMS[k],b=$(k+'-sp');if(S&&!S.run&&!S.done&&b)b.click()}
 function bqOn(){var d=$('bq');return !!(d&&d.innerHTML.trim())}function cls(){return !!(SQ&&bqOn())}
-function log(k,type,p){if(SQ&&SQ.k===k)(SQ.log=SQ.log||[]).push({t:type,p:p})}
-function after(k,type){var w=W(k);if(w)w.hidden=false;if(type==='rf'){var a=document.querySelector('[data-abort="'+k+'"]');if(a)a.click()}else resume(k)}
-
-function localAsk(k,type,txt){var w=W(k);if(!w)return;var D=Q(type,txt),o=document.createElement('div');o.className='sqq';o.dataset.k=k;o.dataset.t=type;
- o.innerHTML='<div class="sqbox" role="dialog" aria-modal="true"><h3>What do you do now?</h3><p class="sqqp">'+esc(D.q)+'</p><p class="sqqh" style="opacity:.7;font-size:16px">Vote by show of hands: who is for A, B, C or D?</p><div class="sqo">'+D.o.map(function(t,i){return '<div data-i="'+i+'"><i>'+L[i]+'</i>'+esc(t)+'</div>'}).join('')+'</div><p class="sqx" hidden>'+esc(D.x)+'</p><div class="sqb"><button class="main" data-sqshow>Reveal</button><button data-sqgo hidden>Continue the simulation</button></div></div>';
- w.appendChild(o)}
+function log(k,lbl,p){if(SQ&&SQ.k===k)(SQ.log=SQ.log||[]).push({t:lbl,p:p});else{var S=__SIMS[k];if(S)(S._lg=S._lg||[]).push({t:lbl,p:p})}}
+function abortOrResume(k,stop){var w=W(k);if(w)w.hidden=false;if(stop){var a=document.querySelector('[data-abort="'+k+'"]');if(a)a.click()}else resume(k)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function isC(D,i){return Array.isArray(D.c)?D.c.indexOf(i)>=0:D.c===i}
+var LQ=null;
+function ask(k,D,next){if(cls()&&SQ.k===k)classAsk(k,D,next);else localAsk(k,D,next)}
+function localAsk(k,D,next){var w=W(k);if(!w)return;var o=document.createElement('div'),mu=Array.isArray(D.c);o.className='sqq';o.dataset.k=k;LQ={D:D,next:next,k:k};
+ o.innerHTML='<div class="sqbox" role="dialog" aria-modal="true"><h3>'+esc(D.h)+'</h3><p class="sqqp">'+esc(D.q)+'</p><p class="sqqh" style="opacity:.7;font-size:16px">'+(mu?'Vote by show of hands – several answers can be correct.':'Vote by show of hands: who is for A, B, C or D?')+'</p><div class="sqo'+(mu?' mul':'')+'">'+D.o.map(function(t,i){return '<div data-i="'+i+'"><i>'+L[i]+'</i>'+esc(t)+'</div>'}).join('')+'</div><p class="sqx" hidden>'+esc(D.x)+'</p><div class="sqb"><button class="main" data-sqshow>Reveal</button><button data-sqgo hidden>Continue</button></div></div>';
+ w.appendChild(o)}
 document.addEventListener('click',function(e){var t=e.target;
- var sh=t.closest&&t.closest('[data-sqshow]');if(sh){var o=sh.closest('.sqq');o.querySelectorAll('.sqo div').forEach(function(d){d.classList.add(d.dataset.i==='0'?'ok':'no')});o.querySelector('.sqx').hidden=false;sh.hidden=true;o.querySelector('[data-sqgo]').hidden=false;return}
- var g=t.closest&&t.closest('[data-sqgo]');if(g){var q=g.closest('.sqq');log(q.dataset.k,q.dataset.t,null);q.remove();after(q.dataset.k,q.dataset.t);return}
- var b=t.closest&&t.closest('[data-sqtest]');if(b){start(b.dataset.sqtest);return}
+ var sh=t.closest&&t.closest('[data-sqshow]');if(sh&&LQ){var o=sh.closest('.sqq');o.querySelectorAll('.sqo div').forEach(function(d){d.classList.add(isC(LQ.D,+d.dataset.i)?'ok':'no')});o.querySelector('.sqx').hidden=false;sh.hidden=true;o.querySelector('[data-sqgo]').hidden=false;return}
+ var g=t.closest&&t.closest('[data-sqgo]');if(g&&LQ){var q=g.closest('.sqq'),c=LQ;LQ=null;q.remove();c.next(null);return}
+ var b=t.closest&&t.closest('[data-sqtest]');if(b&&!b.disabled){start(b.dataset.sqtest);return}
+ var bo=t.closest&&t.closest('[data-sqbeobgo]');if(bo){SQ=window.__SQ=null;beobStart(bo.dataset.sqbeobgo);return}
  var bk=t.closest&&t.closest('[data-sqback]');if(bk){e.preventDefault();e.stopPropagation();classBack();return}
+ var q2=t.closest&&t.closest('[data-sbask]');if(q2){beobAsk(q2.dataset.sbask);return}
  var rv=t.closest&&t.closest('[data-sqrv]');if(rv){var r=rv.closest('.sqrev'),k=r.dataset.k,a=rv.dataset.sqrv;
   if(a==='chk'){var c=document.querySelector('[data-simchk="'+k+'"]');if(c)c.click();setTimeout(function(){revFill(r,k)},150);rv.remove();return}
-  r.remove();if(a==='neu'){var n=document.querySelector('#'+k+'-sim [data-sim="'+k+'"][data-new]');if(n)n.click()}
+  r.remove();if(a==='neu'){var bb=W(k)&&W(k).dataset.beob;if(bb){beobStart(bb)}else{var n=document.querySelector('#'+k+'-sim [data-sim="'+k+'"][data-new]');if(n)n.click()}}
   else if(a==='bq'){toBq(k)}else if(a==='x'){var x=document.querySelector('#'+k+'-simw .beamx');if(x&&W(k).classList.contains('beamer'))x.click()}return}
 },true);
-document.addEventListener('keydown',function(e){var o=document.querySelector('.sqq,.sqrev');if(!o)return;if(e.key==='Escape')return;
+document.addEventListener('keydown',function(e){var o=document.querySelector('.sqq,.sqrev');
+ if(!o){if((e.key==='q'||e.key==='Q')&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')){var ws=[].slice.call(document.querySelectorAll('.simwrap[data-beob]:not([hidden])')),w=ws.filter(function(x){return x.classList.contains('beamer')})[0]||ws.filter(function(x){return x.getClientRects().length})[0];if(w&&(!$('bq')||$('bq').hidden||!bqOn()||!$('bq').classList.contains('sqmode'))){e.preventDefault();beobAsk(w.id.slice(0,-5))}}return}
+ if(e.key==='Escape')return;
  if(e.key===' '||e.key==='Enter'){var b=o.querySelector('.sqb button:not([hidden])');if(b){e.preventDefault();b.click()}}
  e.stopImmediatePropagation()},true);
-
-
-function classAsk(k,type,txt){var D=Q(type,txt),d=$('bq'),w=W(k),K=window.oxKr&&window.oxKr();if(!K||!K.QUIZ2){localAsk(k,type,txt);return}K.QUIZ2.__simq=[[D.q,D.o,0,D.x]];SQ.cur={k:k,t:type};
+function classAsk(k,D,next){var d=$('bq'),w=W(k),K=window.oxKr&&window.oxKr();if(!K||!K.QUIZ2){localAsk(k,D,next);return}K.QUIZ2.__simq=[[D.q,D.o,D.c,D.x]];SQ.cur={k:k,next:next};
  var sel=$('bq-topic');if(sel){if(!sel.querySelector('option[value="__simq"]')){var op=document.createElement('option');op.value='__simq';op.textContent='Simulation';sel.appendChild(op)}sel.value='__simq'}
  if(w)w.hidden=true;d.hidden=false;d.classList.add('sqmode');document.documentElement.classList.add('lvon');window.bqGo()}
-function classBack(){if(!SQ||!SQ.cur)return;var k=SQ.cur.k,type=SQ.cur.t,d=$('bq');var v=d.querySelector('.bqa.ok .bqv'),p=v&&/\d/.test(v.textContent)?parseInt(v.textContent.replace(/\D+/g,''),10):null;
- log(k,type,p);SQ.cur=null;d.classList.remove('sqmode');d.hidden=true;document.documentElement.classList.remove('lvon');after(k,type)}
+function classBack(){if(!SQ||!SQ.cur)return;var c=SQ.cur,d=$('bq');var v=[].slice.call(d.querySelectorAll('.bqa.ok .bqv')).map(function(x){return /\d/.test(x.textContent)?parseInt(x.textContent.replace(/\D+/g,''),10):null}).filter(function(x){return x!=null}),p=v.length?Math.min.apply(null,v):null;
+ SQ.cur=null;d.classList.remove('sqmode');d.hidden=true;document.documentElement.classList.remove('lvon');var w=W(c.k);if(w)w.hidden=false;c.next(p)}
+function spoken(k,type,txt){var D=Q(type,txt);pause(k);ask(k,D,function(p){log(k,D.lbl,p);abortOrResume(k,type==='rf')})}
+var VELO={astrand:1,pwc:1,laktat:1},CL={norm:'velo-norm',rot:'velo-rot',wisch:'velo-wisch',brust:'velo-brust',schwindel:'velo-schwindel',atem:'velo-atem'};
+var OBS={brust:'Touches the chest, tense face',schwindel:'Swaying, unsteady gaze, touches the head',atem:'Breathing hard, leaning forward, pedalling unevenly',rot:'Red face and sweating',wisch:'Wipes off the sweat',none:'Nothing unusual'};
+var WARN={brust:1,schwindel:1,atem:1};
+function vurl(n){return 'media/simb/'+CL[n]+'.mp4'}
+function beobPlan(){var r=Math.random,ev=[],harm=['rot','wisch'].sort(function(){return r()-.5}),warn=['brust','schwindel','atem'][Math.floor(r()*3)],nH=1+Math.floor(r()*2),i;
+ for(i=0;i<nH;i++)ev.push({n:harm[i%2]});if(r()<.7)ev.splice(Math.floor(r()*(ev.length+1)),0,{n:warn});var tt=20+r()*20;ev.forEach(function(e){e.at=tt;tt+=25+r()*30});return ev}
+function beobStart(tid){var k=TN[tid];if(!k||!VELO[tid])return;location.hash='#'+tid;var n=0;
+ (function wait(){var s=$(k+'-sim');if(!s||!s.offsetParent){if(++n<40)return setTimeout(wait,100);return}
+  s.open=true;var sc=$(k+'-scn');if(sc&&sc.querySelector('option[value="norm"]'))sc.value='norm';
+  var b=document.querySelector('#'+k+'-sim [data-sim="'+k+'"][data-new]');if(b)b.click();
+  setTimeout(function(){var w=W(k);if(!w)return;var S=__SIMS[k];if(S){S.rf=null;S.harm=null}
+   w.dataset.beob=tid;var sv=$(k+'-svw');var B=sv&&sv.querySelector('.sbv');if(!B&&sv){B=document.createElement('div');B.className='sbv';B.innerHTML='<video muted playsinline preload="auto" poster="media/simb/velo-poster.jpg"></video>';sv.appendChild(B)}
+   if(!w.querySelector('.sbq')){var q=document.createElement('button');q.type='button';q.className='sbq';q.dataset.sbask=k;q.textContent='Pause and ask (Q)';w.appendChild(q)}
+   w._sb={ev:beobPlan(),i:0,cur:'norm',rt:0,last:null,asked:0,warnAt:null,found:0};play(k,'norm');
+   var bm=w.querySelector('.simctl [data-beam="'+k+'"]');if(!w.classList.contains('beamer')&&bm)bm.click()},250)})()}
+function play(k,n){var sv=$(k+'-svw'),v=sv&&sv.querySelector('.sbv video'),w=W(k);if(!v||!w._sb)return;var st=w._sb;st.cur=n;v.loop=n==='norm';v.dataset.n=n;v.src=vurl(n);v.load();var p=v.play();if(p&&p.catch)p.catch(function(){});
+ v.onended=function(){if(WARN[n]){v.currentTime=Math.max(0,(v.duration||5)-1.6);v.play().catch(function(){})}else{st.last={n:n,rt:st.rt};play(k,'norm')}}}
+function beobTick(k){var w=W(k),S=__SIMS[k],st=w&&w._sb;if(!st||!S)return;var sv=$(k+'-svw'),v=sv&&sv.querySelector('.sbv video');
+ if(v){var on=S.run&&!S.done&&S.phase!=='pre';if(on&&v.paused&&!document.querySelector('.sqq'))v.play().catch(function(){});if(!on&&!v.paused)v.pause()}
+ if(!S.run||S.done||S.phase==='pre')return;st.rt+=.25;var e=st.ev[st.i];
+ if(e&&st.rt>=e.at&&!WARN[st.cur]&&st.cur==='norm'){st.i++;play(k,e.n);if(WARN[e.n]){st.warnAt=st.rt;S.rf={t:S.t,txt:'',shown:true,beob:1}}}}
+function shuf(a){return a.sort(function(){return Math.random()-.5})}
+function obsQ(st){var seen=WARN[st.cur]?st.cur:(st.cur!=='norm'?st.cur:(st.last&&st.rt-st.last.rt<10?st.last.n:'none')),keys=shuf(['brust','schwindel','atem','rot','wisch'].filter(function(x){return x!==seen})).slice(0,seen==='none'?4:3);
+ if(seen!=='none')keys.push(seen);shuf(keys);keys.push('none');
+ return{seen:seen,D:{h:'What do you observe?',q:'Look closely: what do you observe in the person right now?',o:keys.map(function(x){return OBS[x]}),c:[keys.indexOf(seen)],x:WARN[seen]?'This is a warning sign. What you see counts – the person does not always say something.':seen==='none'?'Nothing unusual can be seen right now. Good that you are watching.':'This is normal under load and not a reason to stop.'}}}
+function actQ(seen){var w=!!WARN[seen];return{h:'What do you do now?',q:'You have observed the person. What do you do now?',o:ACT,c:w?0:1,x:w?'Warning sign: stop at once, have the person sit or lie down, do not leave them alone, monitor pulse and well-being.':'Not a reason to stop. Keep testing, record the values and keep an eye on the person.'}}
+function beobAsk(k){var w=W(k),st=w&&w._sb,S=__SIMS[k];if(!st||!S||S.done||S.phase==='pre'||document.querySelector('.sqq'))return;pause(k);st.asked++;var O=obsQ(st),wr=!!WARN[O.seen];
+ ask(k,O.D,function(p1){log(k,'Observed: '+(O.seen==='none'?'nothing unusual':OBS[O.seen]),p1);ask(k,actQ(O.seen),function(p2){log(k,wr?'Reaction to the warning sign':'Reaction: keep testing',p2);if(wr)st.found=1;abortOrResume(k,wr)})})}
 new MutationObserver(function(){var d=$('bq');if(!d||d.hidden)return;
  if(d.classList.contains('sqmode')){var n=d.querySelector('[data-bqnext]');if(n){n.removeAttribute('data-bqnext');n.setAttribute('data-sqback','');n.innerHTML='<i class="ic ic-play"></i>Continue the simulation'}}
  else if($('bq-topic')&&!d.querySelector('.sqsel')){var a=$('bq-fb')||d.querySelector('.bqopts');if(!a)return;var s=document.createElement('div');s.className='sqsel';
-  s.innerHTML='<b>Or play through a test live</b><small>The simulation runs on the projector. If something happens, it pauses and everyone decides on their phone what to do.</small><div class="sqtests">'+Object.keys(TN).map(function(t){return '<button type="button" data-sqtest="'+t+'">'+esc(NMf(t))+'</button>'}).join('')+'</div><label>Situation <select id="sq-scn"><option value="rf">Warning signs during the test</option><option value="rnd">Random – like in real life</option><option value="norm">Without incident</option></select></label>';
-  a.insertAdjacentElement('afterend',s)}}).observe(document.documentElement,{childList:true,subtree:true});
-function start(tid){var k=TN[tid];if(!k||!bqOn())return;var scn=($('sq-scn')||{}).value||'rf';SQ=window.__SQ={cls:(($('ko-dbk')||{}).value||''),k:k,log:[]};
+  s.innerHTML='<b>Or play through a test live</b><small>The simulation runs on the projector. If something happens, it pauses and everyone decides on their phone what to do.</small><div class="sqtests">'+Object.keys(TN).map(function(t){return '<button type="button" data-sqtest="'+t+'">'+esc(NMf(t))+'</button>'}).join('')+'</div><label>Situation <select id="sq-scn"><option value="rf">Warning signs during the test</option><option value="rnd">Random – like in real life</option><option value="norm">Without incident</option></select></label><label class="sqbeob"><input type="checkbox" id="sq-beob"><span><b>Observe (video, harder)</b><br>The person says nothing. The class has to see for itself whether something is wrong. You pause with «Q» whenever you like. Cycle tests only.</span></label>';
+  a.insertAdjacentElement('afterend',s);var cb=s.querySelector('#sq-beob');cb.addEventListener('change',function(){s.querySelectorAll('[data-sqtest]').forEach(function(b){b.disabled=cb.checked&&!VELO[b.dataset.sqtest]});var sc=$('sq-scn');if(sc)sc.disabled=cb.checked})}}).observe(document.documentElement,{childList:true,subtree:true});
+new MutationObserver(function(){Object.keys(VELO).forEach(function(tid){var k=TN[tid],s=$(k+'-sim');if(!s||s.querySelector('[data-sqbeobgo]'))return;var b=s.querySelector('[data-sim="'+k+'"][data-new]');if(!b)return;var x=document.createElement('button');x.type='button';x.className=b.className;x.dataset.sqbeobgo=tid;x.textContent='Observe (video)';b.insertAdjacentElement('afterend',x)})}).observe(document.documentElement,{childList:true,subtree:true});
+function unbeob(k){var w=W(k);if(!w)return;delete w.dataset.beob;var sv=$(k+'-svw'),B=sv&&sv.querySelector('.sbv');if(B)B.remove();var q=w.querySelector('.sbq');if(q)q.remove();w._sb=null}
+document.addEventListener('click',function(e){var n=e.target.closest&&e.target.closest('[data-sim][data-new]');if(n&&e.isTrusted!==false&&!n.dataset.sqbeobgo)unbeob(n.dataset.sim)},true);
+function start(tid){var k=TN[tid];if(!k||!bqOn())return;var beob=!!(($('sq-beob')||{}).checked&&VELO[tid]),scn=($('sq-scn')||{}).value||'rf';SQ=window.__SQ={cls:(($('ko-dbk')||{}).value||''),k:k,log:[],beob:beob};
  try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
- var d=$('bq');d.hidden=true;document.documentElement.classList.remove('lvon');location.hash='#'+tid;var n=0;
+ var d=$('bq');d.hidden=true;document.documentElement.classList.remove('lvon');if(beob){beobStart(tid);return}location.hash='#'+tid;var n=0;
  (function wait(){var s=$(k+'-sim');if(!s||!s.offsetParent){if(++n<40)return setTimeout(wait,100);return}
   s.open=true;var sc=$(k+'-scn');if(sc&&sc.querySelector('option[value="'+scn+'"]'))sc.value=scn;
-  var b=document.querySelector('#'+k+'-sim [data-sim="'+k+'"][data-new]');if(b)b.click();
+  var b=document.querySelector('#'+k+'-sim [data-sim="'+k+'"][data-new]');if(b)b.click();unbeob(k);
   setTimeout(function(){var w=W(k),bm=w&&w.querySelector('.simctl [data-beam="'+k+'"]');if(w&&!w.classList.contains('beamer')&&bm)bm.click()},250)})()}
-function toBq(k){var w=W(k);if(w&&w.classList.contains('beamer')){var x=w.querySelector('.beamx');if(x)x.click()}var c=document.querySelector('[data-simclose="'+k+'"]');if(c)c.click();
+function toBq(k){var w=W(k);if(w&&w.classList.contains('beamer')){var x=w.querySelector('.beamx');if(x)x.click()}var c=document.querySelector('[data-simclose="'+k+'"]');if(c)c.click();unbeob(k);
  var d=$('bq');if(d&&bqOn()){d.hidden=false;d.classList.remove('sqmode');document.documentElement.classList.add('lvon');window.bqPick()}SQ=window.__SQ=null}
-
 function revFill(r,k){var p=$(k+'-sres'),f=p&&p.querySelector('.fb');if(!f)return;var ul=r.querySelector('.sqrl');var parts=f.innerHTML.split(/<br\s*\/?>/i),head=parts[0],ms=(parts[1]||'').split(' · ').filter(Boolean);
  ul.insertAdjacentHTML('beforeend','<li>'+head+'</li>'+ms.map(function(m){var t=m.replace(/<[^>]+>/g,'');return '<li class="'+(t.trim()[0]==='✓'?'ok':t.trim()[0]==='✗'?'no':'')+'">'+esc(t)+'</li>'}).join(''))}
-function review(k){var w=W(k),S=__SIMS[k];if(!w||w.querySelector('.sqrev'))return;var sb=$(k+'-sb'),out=sb&&!sb.hidden?esc(sb.textContent.trim()).replace(/^([^.!]+[.!])/,'<b>$1</b>'):'',r=document.createElement('div');r.className='sqrev';r.dataset.k=k;
- var lg=(SQ&&SQ.k===k&&SQ.log)||[],li=lg.map(function(x){return '<li class="'+(x.p==null?'':x.p>=60?'ok':'no')+'">'+(x.t==='rf'?'Warning sign':'Harmless remark')+(x.p==null?' – discussed':' – '+x.p+' % of the class correct')+'</li>'}).join('');
+function review(k){var w=W(k),S=__SIMS[k];if(!w||w.querySelector('.sqrev'))return;var sb=$(k+'-sb'),out=sb&&!sb.hidden&&!w.dataset.beob?esc(sb.textContent.trim()).replace(/^([^.!]+[.!])/,'<b>$1</b>'):'',r=document.createElement('div');r.className='sqrev';r.dataset.k=k;
+ var lg=((SQ&&SQ.k===k&&SQ.log)||S._lg||[]).slice(),st=w._sb;
+ if(st){var wn=st.ev.filter(function(e){return WARN[e.n]})[0];if(wn&&st.warnAt!=null&&!st.found)lg.push({t:'Warning sign missed: '+OBS[wn.n],p:0});else if(wn&&st.warnAt==null)lg.push({t:'The warning sign did not come – the test ended before.',p:null});else if(!wn)lg.push({t:'There was no warning sign in this case.',p:null})}
+ var li=lg.map(function(x){return '<li class="'+(x.p==null?'':x.p>=60?'ok':'no')+'">'+esc(x.t)+(x.p==null?'':' – '+x.p+' % of the class correct')+'</li>'}).join('');
  r.innerHTML='<div class="sqbox" role="dialog" aria-modal="true"><h3>Review</h3>'+(out?'<p class="sqqh">'+out+'</p>':'')+'<ul class="sqrl">'+li+'</ul><div class="sqb"><button class="main" data-sqrv="chk">Evaluate protocol</button><button data-sqrv="neu">New case</button>'+(cls()&&SQ.k===k?'<button data-sqrv="bq">Back to the projector quiz</button>':'')+'<button data-sqrv="x">Close</button></div></div>';
  w.appendChild(r)}
-setInterval(function(){var A=window.__SIMS;if(!A)return;Object.keys(A).forEach(function(k){var S=A[k],w=W(k);if(!S||!w||w.hidden&&!(S._q||S._qh))return;
- if(S.rf&&S.rf.shown&&!S._q&&!S.done){S._q=1;pause(k);if(cls()&&SQ.k===k)classAsk(k,'rf',S.rf.txt);else localAsk(k,'rf',S.rf.txt);return}
- if(S.harm&&S.harm.shown&&!S._qh&&!S.done&&!(S.rf&&S.rf.shown)){S._qh=1;pause(k);if(cls()&&SQ.k===k)classAsk(k,'h',S.harm.txt);else localAsk(k,'h',S.harm.txt);return}
+setInterval(function(){var A=window.__SIMS;if(!A)return;Object.keys(A).forEach(function(k){var S=A[k],w=W(k);if(!S||!w)return;
+ if(w.dataset.beob){beobTick(k);if(S.done&&!S._rv&&w.classList.contains('beamer')){S._rv=1;setTimeout(function(){review(k)},1500)}return}
+ if(w.hidden&&!(S._q||S._qh))return;
+ if(S.rf&&S.rf.shown&&!S._q&&!S.done){S._q=1;spoken(k,'rf',S.rf.txt);return}
+ if(S.harm&&S.harm.shown&&!S._qh&&!S.done&&!(S.rf&&S.rf.shown)){S._qh=1;spoken(k,'h',S.harm.txt);return}
  if(S.done&&!S._rv&&w.classList.contains('beamer')){S._rv=1;setTimeout(function(){review(k)},1500)}})},250);
 })();/*<SIMQJS*/</script>
 <script>/*PEDJS>*/
