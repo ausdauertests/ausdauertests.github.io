@@ -317,6 +317,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -2922,6 +2925,8 @@ const NEWS=[
  {id:'n261220c1',d:'2026-12-20',r:['stud','doz'],go:'cards',ic:'card',t:['Calculation flashcards','Calculation flashcards'],x:['New folder “Calculations in training” with 16 problems. The “Calculator” button opens the right formula.','New folder “Calculations in training” with 16 problems. The “Calculator” button opens the right formula.']},
  {id:'n261220g1',d:'2026-12-20',r:['stud'],go:'cards',ic:'card',t:['Daily goal for flashcards','Daily goal for flashcards'],x:['Set a daily goal (5 to 30 cards) and build a streak.','Set a daily goal (5 to 30 cards) and build a streak.']},
  {id:'n261220k1',d:'2026-12-20',r:['doz'],go:'',ic:'cls',t:['Class topics','Class topics'],x:['In the review you see per class which flashcard topics are still difficult – without names.','In the review you see per class which flashcard topics are still difficult – without names.']},
+ {id:'n261220s4',d:'2026-12-20',r:['doz','admin'],go:'',ic:'stat',t:['Simulation: class reports on phones','Simulation: class reports on phones'],x:['Alarm button on phones, roles, log and calculation questions at the end, fast-forward and award ceremony.','Alarm button on phones, roles, log and calculation questions at the end, fast-forward and award ceremony.']},
+ {id:'n261220s5',d:'2026-12-20',r:['stud'],go:'',ic:'stat',t:['Alarm button in the test simulation','Alarm button in the test simulation'],x:['If you see a warning sign on the projector, press «Stop» on your phone. You only have one try.','If you see a warning sign on the projector, press «Stop» on your phone. You only have one try.']},
  {id:'n261220s3',d:'2026-12-20',r:['doz','admin'],go:'',ic:'stat',t:['Observe now in all 7 tests','Observe now in all 7 tests'],x:['The video simulation is now also available on the treadmill, on the track and for walking.','The video simulation is now also available on the treadmill, on the track and for walking.']},
  {id:'n261220s2',d:'2026-12-20',r:['doz','admin'],go:'',ic:'stat',t:['Simulation: spot warning signs yourself','Simulation: spot warning signs yourself'],x:['New with video on the bike: the person says nothing. Press «Q» to pause; the class says what it sees and what to do.','New with video on the bike: the person says nothing. Press «Q» to pause; the class says what it sees and what to do.']},
  {id:'n261220s1',d:'2026-12-20',r:['doz','admin'],go:'',ic:'stat',t:['Test simulation with the class','Test simulation with the class'],x:['Play through an endurance test live in the projector quiz. At warning signs the class decides on their phones what to do.','Play through an endurance test live in the projector quiz. At warning signs the class decides on their phones what to do.']},
@@ -11663,6 +11668,16 @@ var css=document.createElement('style');css.textContent=
 '.sbv{position:absolute;inset:0;z-index:5;background:#e9eaec;overflow:hidden}.sbv video{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}.sbv video.on{opacity:1}.sbv video{width:100%;height:100%;object-fit:cover;display:block}'+
 '.sbq{position:absolute;right:14px;bottom:14px;z-index:30;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgb(20 20 22/.7);color:#fff;font:inherit;font-weight:700;cursor:pointer}'+
 '.sqo.mul div{border-style:dashed}'+
+'.simwrap.beamer .spark svg{height:9vh;margin-top:1vh}.simwrap.beamer .spark path{stroke-width:3;stroke:#c0392b}'+
+'.sbtr{position:absolute;left:14px;top:14px;z-index:6;padding:6px 14px;border-radius:999px;background:rgb(20 20 22/.72);color:#fff;font-size:clamp(14px,1.3vw,20px);font-weight:800;letter-spacing:.02em;pointer-events:none}.sbtr[hidden]{display:none}'+
+'.simwrap.beamer .sbal{font-size:clamp(15px,1.3vw,20px);min-height:48px;padding:0 18px}.simwrap.beamer .sbal b{font-size:clamp(20px,1.8vw,28px)}'+
+'.sqrol .sqrg b{font-size:clamp(20px,1.9vw,30px)}.sqrol .sqrg small{font-size:clamp(14px,1.15vw,18px)}.sqrol .sqrg p{font-size:clamp(18px,1.6vw,26px);font-weight:700}.sqrol .sqqh{font-size:clamp(16px,1.4vw,22px)}'+
+'html body #sq.sqal h3{font-size:clamp(19px,5.2vw,24px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.3!important}'+
+'.simwrap.beamer .sqrev .sqrl{max-height:56vh;overflow:auto}'+
+'@media(min-width:901px){.simwrap.beamer[data-beob] .simctl{padding-left:230px;padding-right:230px}}'+
+'.sbal{position:absolute;left:14px;bottom:14px;z-index:30;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;background:rgb(20 20 22/.7);color:#fff;font-size:15px}.sbal b{font-size:20px}'+
+'.sqrol .sqbox{max-width:980px}.sqrg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0;text-align:left}.sqrg div{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card,#fff)}.sqrg b{display:block;font-size:20px}.sqrg small{display:block;color:var(--sub);margin:2px 0 8px}.sqrg p{margin:0;font-size:17px;line-height:1.4}'+
+'html body #sq.sqal .sqo button[data-sqa]{min-height:110px!important;font-size:22px!important;font-weight:800!important;justify-content:center!important;background:#c62828!important;color:#fff!important;border-color:#c62828!important}html body #sq.sqal .sqo button .bql{display:none!important}#sq.sqal .sqald{display:flex;gap:10px;align-items:center;font-size:17px;font-weight:700;padding:18px;border-radius:16px;background:var(--card,#f4f4f2);margin:12px 0}'+
 '@media(min-width:901px){.simwrap.beamer .simstage{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-areas:"scene disp" "scene stg" "cue cue" "bub bub" "phr phr" "ctl ctl";align-items:start;column-gap:2vw;row-gap:1.4vh}'+
 '.simwrap.beamer .simdisp{grid-template-columns:minmax(0,1fr);gap:1vh;margin-top:52px}.simwrap.beamer .simdisp>div:not(.spark){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:1vh 1.2vw}'+
 '.simwrap.beamer .simdisp small{font-size:clamp(15px,1.3vw,24px)}.simwrap.beamer .simdisp b{font-size:clamp(34px,4vw,76px);white-space:nowrap}'+
@@ -11699,7 +11714,7 @@ document.addEventListener('click',function(e){var t=e.target;
  var rv=t.closest&&t.closest('[data-sqrv]');if(rv){var r=rv.closest('.sqrev'),k=r.dataset.k,a=rv.dataset.sqrv;
   if(a==='chk'){var c=document.querySelector('[data-simchk="'+k+'"]');if(c)c.click();setTimeout(function(){revFill(r,k)},150);rv.remove();return}
   r.remove();if(a==='neu'){var bb=W(k)&&W(k).dataset.beob;if(bb){beobStart(bb)}else{var n=document.querySelector('#'+k+'-sim [data-sim="'+k+'"][data-new]');if(n)n.click()}}
-  else if(a==='bq'){toBq(k)}else if(a==='x'){var x=document.querySelector('#'+k+'-simw .beamx');if(x&&W(k).classList.contains('beamer'))x.click()}return}
+  else if(a==='bq'){toBq(k)}else if(a==='aw'){toBq(k);setTimeout(function(){if(typeof window.bqAward==='function')window.bqAward()},700)}else if(a==='x'){var x=document.querySelector('#'+k+'-simw .beamx');if(x&&W(k).classList.contains('beamer'))x.click()}return}
 },true);
 document.addEventListener('keydown',function(e){var o=document.querySelector('.sqq,.sqrev');
  if(!o){if((e.key==='q'||e.key==='Q')&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')){var ws=[].slice.call(document.querySelectorAll('.simwrap[data-beob]:not([hidden])')),w=ws.filter(function(x){return x.classList.contains('beamer')})[0]||ws.filter(function(x){return x.getClientRects().length})[0];if(w&&(!$('bq')||$('bq').hidden||!bqOn()||!$('bq').classList.contains('sqmode'))){e.preventDefault();beobAsk(w.id.slice(0,-5))}}return}
@@ -11717,38 +11732,44 @@ var OBS={brust:'Touches the chest, tense face',schwindel:'Swaying, unsteady gaze
 var WARN={brust:1,schwindel:1,atem:1};
 var HOLD={'bahn-schwindel':[1.8,3.4],'bahn-brust':[2.6,4.4],'geh-brust':[2.4,4.4]};
 function vurl(n,set){return 'media/simb/'+(set||'velo')+CL[n].slice(4)+'.mp4'}
-function beobPlan(){var r=Math.random,ev=[],harm=['rot','wisch'].sort(function(){return r()-.5}),warn=['brust','schwindel','atem'][Math.floor(r()*3)],nH=1+Math.floor(r()*2),i;
- for(i=0;i<nH;i++)ev.push({n:harm[i%2]});if(r()<.7)ev.splice(Math.floor(r()*(ev.length+1)),0,{n:warn});var tt=20+r()*20;ev.forEach(function(e){e.at=tt;tt+=25+r()*30});return ev}
+function beobPlan(S){var r=Math.random,D=Math.max(120,+(S&&S.dur)||360),ev=[],harm=shuf(['rot','wisch']),warn=['brust','schwindel','atem'][Math.floor(r()*3)],nH=1+Math.floor(r()*2),nm=[],i,t=D*(.12+r()*.1),gap=Math.max(20,D*.1);
+ for(i=0;i<nH;i++)nm.push(harm[i%2]);if(r()<.7)nm.splice(Math.floor(r()*(nH+1)),0,warn);
+ for(i=0;i<nm.length&&t<D*.88;i++){ev.push({n:nm[i],at:t});if(WARN[nm[i]])break;t+=gap+r()*D*.15}return ev}
+function setOf(tid,k){if(tid==='gehtest'||tid==='ukk')return 'geh';var S=window.__SIMS&&__SIMS[k],kd=S&&S.kind;return kd==='velo'?'velo':kd==='band'?'lauf':kd==='bahn'?'bahn':SET[tid]}
 function beobStart(tid){var k=TN[tid];if(!k||!VELO[tid])return;location.hash='#'+tid;var n=0;
  (function wait(){var s=$(k+'-sim');if(!s||!s.offsetParent){if(++n<40)return setTimeout(wait,100);return}
   s.open=true;var sc=$(k+'-scn');if(sc&&sc.querySelector('option[value="norm"]'))sc.value='norm';
   var b=document.querySelector('#'+k+'-sim [data-sim="'+k+'"][data-new]');if(b)b.click();
   setTimeout(function(){var w=W(k);if(!w)return;var S=__SIMS[k];if(S){S.rf=null;S.harm=null}
-   w.dataset.beob=tid;var sv=$(k+'-svw');var B=sv&&sv.querySelector('.sbv');if(!B&&sv){B=document.createElement('div');B.className='sbv';var se=SET[tid];if(tid==='conconi'){var S0=__SIMS[k];se=S0&&S0.kind==='bahn'?'bahn':'lauf'}B.dataset.set=se;B.innerHTML=Object.keys(CL).map(function(n){return '<video muted playsinline preload="auto" data-n="'+n+'" src="'+vurl(n,se)+'"'+(n==='norm'?' poster="media/simb/'+se+'-poster.jpg"':'')+'></video>'}).join('');sv.appendChild(B)}
+   w.dataset.beob=tid;var sv=$(k+'-svw');var B0=sv&&sv.querySelector('.sbv');if(B0)B0.remove();var B=null;if(!B&&sv){B=document.createElement('div');B.className='sbv';var se=setOf(tid,k);B.dataset.set=se;B.innerHTML=Object.keys(CL).map(function(n){return '<video muted playsinline preload="auto" data-n="'+n+'" src="'+vurl(n,se)+'"'+(n==='norm'?' poster="media/simb/'+se+'-poster.jpg"':'')+'></video>'}).join('');sv.appendChild(B)}
    if(!w.querySelector('.sbq')){var q=document.createElement('button');q.type='button';q.className='sbq';q.dataset.sbask=k;q.textContent='Pause and ask (Q)';w.appendChild(q)}
-   w._sb={ev:beobPlan(),i:0,cur:'norm',rt:0,last:null,asked:0,warnAt:null,found:0};play(k,'norm');
+   var fx=$('sq-fast');w._sb={ev:beobPlan(S),i:0,cur:'norm',rt:0,last:null,asked:0,warnAt:null,found:0,slow:0,fast:fx?fx.checked:true,al:(SQ&&SQ.k===k&&SQ.beob&&cls())?{sid:alId(Math.floor(Math.random()*1048575)),n:0,ids:[],cor:{},cnt:{}}:null};play(k,'norm');if(SQ&&SQ.k===k&&cls())roles(k);
    var bm=w.querySelector('.simctl [data-beam="'+k+'"]');if(!w.classList.contains('beamer')&&bm)bm.click()},250)})()}
 function play(k,n){var sv=$(k+'-svw'),B=sv&&sv.querySelector('.sbv'),w=W(k);if(!B||!w._sb)return;var v=B.querySelector('video[data-n="'+n+'"]');if(!v)return;var st=w._sb;st.cur=n;v.loop=n==='norm';v.onended=null;try{v.currentTime=0}catch(e){}
  var show=function(){[].forEach.call(B.querySelectorAll('video.on'),function(o){if(o===v)return;o.classList.remove('on');setTimeout(function(){if(!o.classList.contains('on'))o.pause()},500)});v.classList.add('on')};
  var p=v.play();if(p&&p.then)p.then(show,show);else show();
  var hw=WARN[n]&&HOLD[B.dataset.set+'-'+n];v.ontimeupdate=hw?function(){if(v.currentTime>=hw[1]){v.currentTime=hw[0]}}:null;
  v.onended=function(){if(WARN[n]){v.currentTime=hw?hw[0]:Math.max(0,(v.duration||5)-1.6);v.play().catch(function(){})}else{st.last={n:n,rt:st.rt};play(k,'norm')}}}
+function tempo(k,x){var S=__SIMS[k];if(!S||S.x===x)return;var b=document.querySelector('[data-sims="'+k+'"][data-x="'+x+'"]');if(b)b.click()}
 function beobTick(k){var w=W(k),S=__SIMS[k],st=w&&w._sb;if(!st||!S)return;var sv=$(k+'-svw'),v=sv&&sv.querySelector('.sbv video.on');
  if(v){var on=S.run&&!S.done&&S.phase!=='pre';if(on&&v.paused&&!document.querySelector('.sqq'))v.play().catch(function(){});if(!on&&!v.paused)v.pause()}
+ if(st.al)alTick(k,st,S);
  if(!S.run||S.done||S.phase==='pre')return;st.rt+=.25;var e=st.ev[st.i];
- if(e&&st.rt>=e.at&&!WARN[st.cur]&&st.cur==='norm'){st.i++;play(k,e.n);if(WARN[e.n]){st.warnAt=st.rt;S.rf={t:S.t,txt:'',shown:true,beob:1}}}}
+ if(e&&S.t>=e.at&&!WARN[st.cur]&&st.cur==='norm'){st.i++;st.slow=Date.now()+(WARN[e.n]?0:9000);play(k,e.n);if(WARN[e.n]){st.warnAt=st.rt;S.rf={t:S.t,txt:'',shown:true,beob:1}}if(st.al)alStart(k)}
+ if(st.fast){var nx=st.ev[st.i];tempo(k,WARN[st.cur]?2:(Date.now()<st.slow||(nx&&nx.at-S.t<20))?1:(nx?6:3))}
+ var sv2=$(k+'-svw'),tb=sv2&&sv2.querySelector('.sbtr');if(sv2&&!tb){tb=document.createElement('div');tb.className='sbtr';tb.hidden=true;sv2.appendChild(tb)}if(tb){var fx=st.fast&&S.x>=3;if(tb.hidden===fx)tb.hidden=!fx;var tt='Fast-forward '+S.x+'×';if(fx&&tb.textContent!==tt)tb.textContent=tt}}
 function shuf(a){return a.sort(function(){return Math.random()-.5})}
 function obsQ(st){var seen=WARN[st.cur]?st.cur:(st.cur!=='norm'?st.cur:(st.last&&st.rt-st.last.rt<10?st.last.n:'none')),keys=shuf(['brust','schwindel','atem','rot','wisch'].filter(function(x){return x!==seen})).slice(0,seen==='none'?4:3);
  if(seen!=='none')keys.push(seen);shuf(keys);keys.push('none');
  return{seen:seen,D:{h:'What do you observe?',q:'Look closely: what do you observe in the person right now?',o:keys.map(function(x){return OBS[x]}),c:[keys.indexOf(seen)],x:WARN[seen]?'This is a warning sign. What you see counts – the person does not always say something.':seen==='none'?'Nothing unusual can be seen right now. Good that you are watching.':'This is normal under load and not a reason to stop.'}}}
 function actQ(seen){var w=!!WARN[seen];return{h:'What do you do now?',q:'You have observed the person. What do you do now?',o:ACT,c:w?0:1,x:w?'Warning sign: stop at once, have the person sit or lie down, do not leave them alone, monitor pulse and well-being.':'Not a reason to stop. Keep testing, record the values and keep an eye on the person.'}}
 function beobAsk(k){var w=W(k),st=w&&w._sb,S=__SIMS[k];if(!st||!S||S.done||S.phase==='pre'||document.querySelector('.sqq'))return;pause(k);st.asked++;var O=obsQ(st),wr=!!WARN[O.seen];
- ask(k,O.D,function(p1){log(k,'Observed: '+(O.seen==='none'?'nothing unusual':OBS[O.seen]),p1);ask(k,actQ(O.seen),function(p2){log(k,wr?'Reaction to the warning sign':'Reaction: keep testing',p2);if(wr)st.found=1;abortOrResume(k,wr)})})}
+ ask(k,O.D,function(p1){log(k,'Observed: '+(O.seen==='none'?'nothing unusual':OBS[O.seen]),p1);ask(k,actQ(O.seen),function(p2){log(k,wr?'Reaction to the warning sign':'Reaction: keep testing',p2);if(wr)st.found=1;abortOrResume(k,wr);if(!wr&&st.al)alStart(k)})})}
 new MutationObserver(function(){var d=$('bq');if(!d||d.hidden)return;
  if(d.classList.contains('sqmode')){var n=d.querySelector('[data-bqnext]');if(n){n.removeAttribute('data-bqnext');n.setAttribute('data-sqback','');n.innerHTML='<i class="ic ic-play"></i>Continue the simulation'}}
  else if($('bq-topic')&&!d.querySelector('.sqsel')){var a=$('bq-fb')||d.querySelector('.bqopts');if(!a)return;var s=document.createElement('div');s.className='sqsel';
-  s.innerHTML='<b>Or play through a test live</b><small>The simulation runs on the projector. If something happens, it pauses and everyone decides on their phone what to do.</small><div class="sqtests">'+Object.keys(TN).map(function(t){return '<button type="button" data-sqtest="'+t+'">'+esc(NMf(t))+'</button>'}).join('')+'</div><label>Situation <select id="sq-scn"><option value="rf">Warning signs during the test</option><option value="rnd">Random – like in real life</option><option value="norm">Without incident</option></select></label><label class="sqbeob"><input type="checkbox" id="sq-beob"><span><b>Observe (video, harder)</b><br>The person says nothing. The class has to see for itself whether something is wrong. You pause with «Q» whenever you like.</span></label>';
-  a.insertAdjacentElement('afterend',s);var cb=s.querySelector('#sq-beob');cb.addEventListener('change',function(){s.querySelectorAll('[data-sqtest]').forEach(function(b){b.disabled=cb.checked&&!VELO[b.dataset.sqtest]});var sc=$('sq-scn');if(sc)sc.disabled=cb.checked})}}).observe(document.documentElement,{childList:true,subtree:true});
+  s.innerHTML='<b>Or play through a test live</b><small>The simulation runs on the projector. If something happens, it pauses and everyone decides on their phone what to do.</small><div class="sqtests">'+Object.keys(TN).map(function(t){return '<button type="button" data-sqtest="'+t+'">'+esc(NMf(t))+'</button>'}).join('')+'</div><label>Situation <select id="sq-scn"><option value="rf">Warning signs during the test</option><option value="rnd">Random – like in real life</option><option value="norm">Without incident</option></select></label><label class="sqbeob"><input type="checkbox" id="sq-beob"><span><b>Observe (video, harder)</b><br>The person says nothing. The class has to see for itself whether something is wrong. You pause with «Q» whenever you like.</span></label><label class="sqbeob"><input type="checkbox" id="sq-fast" checked><span><b>Fast-forward</b><br>Between events the test runs 6× faster, then normal again just before.</span></label>';
+  a.insertAdjacentElement('afterend',s);var cb=s.querySelector('#sq-beob');cb.addEventListener('change',function(){s.querySelectorAll('[data-sqtest]').forEach(function(b){b.disabled=cb.checked&&!VELO[b.dataset.sqtest]});var sc=$('sq-scn');if(sc)sc.disabled=cb.checked;var fx=$('sq-fast');if(fx)fx.closest('label').hidden=!cb.checked});var fl=$('sq-fast');if(fl)fl.closest('label').hidden=true}}).observe(document.documentElement,{childList:true,subtree:true});
 new MutationObserver(function(){Object.keys(VELO).forEach(function(tid){var k=TN[tid],s=$(k+'-sim');if(!s||s.querySelector('[data-sqbeobgo]'))return;var b=s.querySelector('[data-sim="'+k+'"][data-new]');if(!b)return;var x=document.createElement('button');x.type='button';x.className=b.className;x.dataset.sqbeobgo=tid;x.textContent='Observe (video)';b.insertAdjacentElement('afterend',x)})}).observe(document.documentElement,{childList:true,subtree:true});
 function unbeob(k){var w=W(k);if(!w)return;delete w.dataset.beob;var sv=$(k+'-svw'),B=sv&&sv.querySelector('.sbv');if(B)B.remove();var q=w.querySelector('.sbq');if(q)q.remove();w._sb=null}
 document.addEventListener('click',function(e){var n=e.target.closest&&e.target.closest('[data-sim][data-new]');if(n&&e.isTrusted!==false&&!n.dataset.sqbeobgo)unbeob(n.dataset.sim)},true);
@@ -11759,22 +11780,63 @@ function start(tid){var k=TN[tid];if(!k||!bqOn())return;var beob=!!(($('sq-beob'
   s.open=true;var sc=$(k+'-scn');if(sc&&sc.querySelector('option[value="'+scn+'"]'))sc.value=scn;
   var b=document.querySelector('#'+k+'-sim [data-sim="'+k+'"][data-new]');if(b)b.click();unbeob(k);
   setTimeout(function(){var w=W(k),bm=w&&w.querySelector('.simctl [data-beam="'+k+'"]');if(w&&!w.classList.contains('beamer')&&bm)bm.click()},250)})()}
-function toBq(k){var w=W(k);if(w&&w.classList.contains('beamer')){var x=w.querySelector('.beamx');if(x)x.click()}var c=document.querySelector('[data-simclose="'+k+'"]');if(c)c.click();unbeob(k);
+function toBq(k){alStop(k);var w=W(k);if(w&&w.classList.contains('beamer')){var x=w.querySelector('.beamx');if(x)x.click()}var c=document.querySelector('[data-simclose="'+k+'"]');if(c)c.click();unbeob(k);
  var d=$('bq');if(d&&bqOn()){d.hidden=false;d.classList.remove('sqmode');document.documentElement.classList.add('lvon');window.bqPick()}SQ=window.__SQ=null}
 function revFill(r,k){var p=$(k+'-sres'),f=p&&p.querySelector('.fb');if(!f)return;var ul=r.querySelector('.sqrl');var parts=f.innerHTML.split(/<br\s*\/?>/i),head=parts[0],ms=(parts[1]||'').split(' · ').filter(Boolean);
  ul.insertAdjacentHTML('beforeend','<li>'+head+'</li>'+ms.map(function(m){var t=m.replace(/<[^>]+>/g,'');return '<li class="'+(t.trim()[0]==='✓'?'ok':t.trim()[0]==='✗'?'no':'')+'">'+esc(t)+'</li>'}).join(''))}
 function review(k){var w=W(k),S=__SIMS[k];if(!w||w.querySelector('.sqrev'))return;var sb=$(k+'-sb'),out=sb&&!sb.hidden&&!w.dataset.beob?esc(sb.textContent.trim()).replace(/^([^.!]+[.!])/,'<b>$1</b>'):'',r=document.createElement('div');r.className='sqrev';r.dataset.k=k;
  var lg=((SQ&&SQ.k===k&&SQ.log)||S._lg||[]).slice(),st=w._sb;
  if(st){var wn=st.ev.filter(function(e){return WARN[e.n]})[0];if(wn&&st.warnAt!=null&&!st.found)lg.push({t:'Warning sign missed: '+OBS[wn.n],p:0});else if(wn&&st.warnAt==null)lg.push({t:'The warning sign did not come – the test ended before.',p:null});else if(!wn)lg.push({t:'There was no warning sign in this case.',p:null})}
+ if(st&&st.al){var ok=0,fa=0;st.al.ids.forEach(function(id){var n=+st.al.cnt[id]||0;if(st.al.cor[id])ok+=n;else fa+=n});lg.push({t:'Alarm on phones: '+ok+' correctly reported, '+fa+' '+(fa===1?'false alarm':'false alarms'),p:null})}
  var li=lg.map(function(x){return '<li class="'+(x.p==null?'':x.p>=60?'ok':'no')+'">'+esc(x.t)+(x.p==null?'':' – '+x.p+' % of the class correct')+'</li>'}).join('');
- r.innerHTML='<div class="sqbox" role="dialog" aria-modal="true"><h3>Review</h3>'+(out?'<p class="sqqh">'+out+'</p>':'')+'<ul class="sqrl">'+li+'</ul><div class="sqb"><button class="main" data-sqrv="chk">Evaluate protocol</button><button data-sqrv="neu">New case</button>'+(cls()&&SQ.k===k?'<button data-sqrv="bq">Back to the projector quiz</button>':'')+'<button data-sqrv="x">Close</button></div></div>';
+ r.innerHTML='<div class="sqbox" role="dialog" aria-modal="true"><h3>Review</h3>'+(out?'<p class="sqqh">'+out+'</p>':'')+'<ul class="sqrl">'+li+'</ul><div class="sqb"><button class="main" data-sqrv="chk">Evaluate protocol</button><button data-sqrv="neu">New case</button>'+(cls()&&SQ.k===k?'<button data-sqrv="aw">Award ceremony</button><button data-sqrv="bq">Back to the projector quiz</button>':'')+'<button data-sqrv="x">Close</button></div></div>';
  w.appendChild(r)}
 setInterval(function(){var A=window.__SIMS;if(!A)return;Object.keys(A).forEach(function(k){var S=A[k],w=W(k);if(!S||!w)return;
- if(w.dataset.beob){beobTick(k);if(S.done&&!S._rv&&w.classList.contains('beamer')){S._rv=1;setTimeout(function(){review(k)},1500)}return}
+ if(w.dataset.beob){beobTick(k);if(S.done&&!S._rv&&w.classList.contains('beamer')){S._rv=1;setTimeout(function(){endQs(k)},1500)}return}
  if(w.hidden&&!(S._q||S._qh))return;
  if(S.rf&&S.rf.shown&&!S._q&&!S.done){S._q=1;spoken(k,'rf',S.rf.txt);return}
  if(S.harm&&S.harm.shown&&!S._qh&&!S.done&&!(S.rf&&S.rf.shown)){S._qh=1;spoken(k,'h',S.harm.txt);return}
- if(S.done&&!S._rv&&w.classList.contains('beamer')){S._rv=1;setTimeout(function(){review(k)},1500)}})},250);
+ if(S.done&&!S._rv&&w.classList.contains('beamer')){S._rv=1;setTimeout(function(){endQs(k)},1500)}})},250);
+var AL='\u2064';
+function alId(n){var s='';for(var i=0;i<20;i++)s+=(n>>i)&1?'\u200c':'\u200b';return s}
+function alStart(k){var w=W(k),st=w&&w._sb,S=__SIMS[k],A=window.oxAcc&&window.oxAcc();if(!st||!st.al||!S||S.done||!A||!window.oxDB||!SQ||SQ.k!==k)return;var wa=!!WARN[st.cur],my=++st.al.n;
+ window.oxDB('quiz_start',{p:A.c,class_name:SQ.cls,q:AL+st.al.sid+'Do you see a warning sign? Then press «Stop». Only one try!',opts:['Stop – warning sign!'],correct:wa?0:-1}).then(function(id){if(!id||!w._sb||w._sb.al!==st.al)return;st.al.ids.push(id);st.al.cor[id]=wa;if(st.al.n===my)st.al.rid=id}).catch(function(){})}
+function alStop(k){var w=W(k),st=w&&w._sb,A=window.oxAcc&&window.oxAcc();if(!st||!st.al||!st.al.rid||!A||!window.oxDB)return;var id=st.al.rid;st.al.rid=null;window.oxDB('quiz_close',{p:A.c,rid:id}).catch(function(){})}
+function alTick(k,st,S){var A=window.oxAcc&&window.oxAcc();if(!st.al.go&&S.run&&S.phase!=='pre'&&!S.done){st.al.go=1;alStart(k)}
+ if(!A||!window.oxDB||Date.now()-(st.al.pt||0)<3000)return;st.al.pt=Date.now();
+ st.al.ids.slice(-8).forEach(function(id){if(st.al.cnt[id]!=null&&id!==st.al.rid)return;window.oxDB('quiz_results',{p:A.c,rid:id}).then(function(r){if(r&&r.id===id){st.al.cnt[id]=+r.n||0;alShow(k,st)}}).catch(function(){})})}
+function alShow(k,st){var w=W(k);if(!w)return;var b=w.querySelector('.sbal');if(!b){b=document.createElement('div');b.className='sbal';w.appendChild(b)}var n=0;st.al.ids.forEach(function(id){n+=+st.al.cnt[id]||0});var h='<i class="ic ic-bell"></i><b>'+n+'</b> '+(n===1?'Message':'Reports')+' on phones';if(b.innerHTML!==h)b.innerHTML=h}
+var ROL=[['Tester','decides with you whether to pause or stop'],['Protocol','writes down every HR and Borg value'],['Observation','watches only the person'],['Time and values','announces when to write values down']];
+function roles(k){var A=window.oxAcc&&window.oxAcc();if(!A||!window.oxDB||!SQ)return;window.oxDB('quiz_invitees',{p:A.c,class_name:SQ.cls,since:new Date(Date.now()-3*3600e3).toISOString()}).then(function(L){var w=W(k);if(!w||!Array.isArray(L))return;
+ var nm=shuf(L.filter(function(x){return x&&x.name&&(x.here===undefined||x.here)}).map(function(x){return String(x.name)}));if(nm.length<2)return;var g=ROL.map(function(){return []});nm.forEach(function(n,i){g[i%ROL.length].push(n)});
+ var o=document.createElement('div');o.className='sqq sqrol';o.dataset.k=k;o.innerHTML='<div class="sqbox" role="dialog" aria-modal="true"><h3>Your roles</h3><p class="sqqh">Each role has a task. Everyone has an alarm button on their phone.</p><div class="sqrg">'+ROL.map(function(r,i){return '<div><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small><p>'+g[i].map(esc).join(', ')+'</p></div>'}).join('')+'</div><div class="sqb"><button class="main" data-sqrol>Let’s go</button></div></div>';w.appendChild(o)}).catch(function(){})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sqrol]');if(b){var o=b.closest('.sqrol');if(o)o.remove()}},true);
+function fmt(v,d){return (d?v.toFixed(d):String(Math.round(v)))}
+function numQ(h,q,v,step,d,u,x){var r=Math.random,off=shuf([-2,-1,1,2]).slice(0,3),o=[v].concat(off.map(function(f){return Math.round((v+f*step)*Math.pow(10,d||0))/Math.pow(10,d||0)})).filter(function(z,i,a){return z>=0&&a.indexOf(z)===i});o=shuf(o);
+ return{h:h,q:q,o:o.map(function(z){return fmt(z,d)+(u?' '+u:'')}),c:o.indexOf(v),x:x}}
+function protQs(S){var c=(S.cells||[]).filter(function(x){return x&&typeof x.v==='number'&&x.due!=null&&x.due>0&&x.due<=S.t+1&&!x.chk&&!x.post});if(!c.length)return [];
+ var late=c.slice(Math.floor(c.length/2)),pick=shuf(late.slice()).slice(0,2);if(pick.length<2&&c.length>1)pick=shuf(c.slice()).slice(0,2);
+ return pick.map(function(x){var sc=/–/.test(x.u||''),tl=+x.tol||1,d=tl<1?1:0,st=tl<1?Math.max(.2,tl*3):tl>=4?5:tl>=2?3:1;
+  var D=numQ('Your log','What did you write down for «'+x.l+'»?',x.v,st,d,sc?'':x.u,'The correct answer is '+fmt(x.v,d)+(sc?'':' '+x.u)+'. Always write values down right at the recording time.');D.lb='Log «'+x.l+'»';return D})}
+function calcQ(k,S){if(S.why)return null;var C=(S.cells||[]).filter(function(x){return x&&typeof x.v==='number'&&x.due!=null&&x.due>0&&x.due<=S.t+6}),U=function(u){return C.filter(function(x){return x.u===u}).sort(function(p,q){return p.due-q.due})},at=function(u,d){return U(u).filter(function(x){return Math.abs(x.due-d)<.5})[0]},a,b,h='Evaluate',ST='Stage';
+ if(k==='a'){a=at('/min',300);b=at('/min',360);if(!a||!b)return null;a=a.v;b=b.v;var m=Math.round((a+b)/2);return numQ(h,'Which HR do you use to evaluate the Åstrand? (mean of minutes 5 and 6)',m,3,0,'/min','('+a+' + '+b+') ÷ 2 = '+m+' /min. If minutes 5 and 6 differ by more than 5 beats, add one minute.')}
+ if(k==='p'){a=at('/min',360);b=at('/min',540);if(!a||!b)return null;a=a.v;b=b.v;return numQ(h,'By how many beats did the HR rise from stage 2 to stage 3 (end of each stage)?',b-a,3,0,'/min',b+' − '+a+' = '+(b-a)+' /min.')}
+ if(k==='c'){var H=U('/min');if(H.length<2)return null;a=H[0].v;b=H[H.length-1].v;return numQ(h,'By how many beats did the HR rise from the first to the last section?',b-a,3,0,'/min',b+' − '+a+' = '+(b-a)+' /min.')}
+ if(k==='l'){var La=U('mmol/L');if(La.length<3)return null;var f=null;La.forEach(function(x,i){if(f==null&&x.v>4)f=i+1});var o=[2,3,4,5].map(function(n){return ST+' '+n}).concat(['never']),c=f==null?4:o.indexOf(ST+' '+f);if(c<0){o[3]=ST+' '+f;c=3}return{h:h,q:'From which stage is lactate above 4 mmol/L for the first time?',o:o,c:c,x:f==null?'Lactate stayed below 4 mmol/L in all stages.':ST+' '+f+': here lactate was above 4 mmol/L for the first time.'}}
+ var P=(S.cells||[]).filter(function(x){return x&&x.post&&typeof x.v==='number'}),rd=P.filter(function(x){return x.tol===0&&x.v<60&&x.u!=='min'})[0],rm=P.filter(function(x){return x.u==='m'})[0];
+ if(k==='g'){if(!rd||!rm)return null;a=rd.v;b=rm.v;return numQ(h,'How far did the person walk? (60 m laps + remaining metres)',a*60+b,30,0,'m',a+' × 60 m + '+b+' m = '+(a*60+b)+' m.')}
+ if(k==='k'){if(!rd||!rm)return null;a=rd.v;b=rm.v;return numQ(h,'How far did the person run? (400 m laps + remaining metres)',a*400+b,100,0,'m',a+' × 400 m + '+b+' m = '+(a*400+b)+' m.')}
+ if(k==='u'){var mi=P.filter(function(x){return x.u==='min'})[0],se=P.filter(function(x){return x.u==='s'})[0];if(!mi||!se)return null;var t=mi.v*60+se.v,ms=function(z){return Math.floor(z/60)+':'+('0'+z%60).slice(-2)},oo=shuf([t,t-30,t+30,t+60]);return{h:h,q:'How long did the person need for the 2 km?',o:oo.map(function(z){return ms(z)+' min'}),c:oo.indexOf(t),x:'The walking time was '+ms(t)+' min.'}}
+ return null}
+function endQs(k){var S=__SIMS[k],w=W(k);if(!S||!w){review(k);return}alStop(k);var L=protQs(S),c=calcQ(k,S);if(c){c.lb='Results';L.push(c)}var i=0;
+ (function nx(){if(i>=L.length){review(k);return}var D=L[i++];ask(k,D,function(p){log(k,(D.lb||D.h)+': '+D.o[D.c],p);nx()})})()}
+(function(){var ob=window.sqBuzz;if(typeof ob==='function'&&!ob._al){window.sqBuzz=function(){var d=$('sq');if(d&&d.classList.contains('sqal'))return;return ob.apply(this,arguments)};window.sqBuzz._al=1}})();
+function alPhone(){var d=$('sq');if(!d)return;var h=d.querySelector('h3');if(!h)return;if(h.dataset.al)return;var t=h.textContent;if(t.charAt(0)!==AL){d.classList.remove('sqal');return}
+ var sid=t.slice(1,21);d.classList.add('sqal');d.dataset.al=sid;h.dataset.al='1';h.textContent=t.slice(21);var bx=d.querySelector('.sqbox');if(bx)bx.classList.remove('sqin','sqno');
+ var mine=false;try{mine=localStorage.getItem('oxivo-sqal')===sid}catch(e){}var o=d.querySelector('.sqo'),f=d.querySelector('.sqf');
+ if(mine){if(o)o.outerHTML='<p class="sqald"><i class="ic ic-bell"></i>You have reported. Keep watching – the answer comes on the projector.</p>';if(f)f.remove()}else if(f)f.textContent='Only tap if you really see a warning sign.'}
+new MutationObserver(alPhone).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#sq.sqal [data-sqa]');if(b){try{localStorage.setItem('oxivo-sqal',$('sq').dataset.al||'')}catch(x){}}},true);
 })();/*<SIMQJS*/</script>
 <script>/*PEDJS>*/
 (function(){var $=function(i){return document.getElementById(i)},v=function(i){var e=$(i);return e?String(e.value||'').trim():''},n=function(i){var x=parseFloat(v(i).replace(',','.'));return isFinite(x)?x:0};
