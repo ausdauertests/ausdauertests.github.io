@@ -46,8 +46,25 @@
 ['Why is the seated leg curl often more effective for the hamstrings than the lying one?',['The hip is flexed – the muscle is pre-stretched and there is less active insufficiency','Seated, the hip is extended – the muscle is shorter and therefore stronger','Lying down, the hamstrings only work eccentrically'],0,'A pre-stretched muscle can produce more force.'],
 ['What does the first B in IAABBS stand for?',['Load design (weight, tempo, reps)','Supervising','Movement idea'],0,'IAABBS: information, starting position, execution, load design, supervising, closing remark.'],
 ['What belongs to the starting position (A) in IAABBS?',['Setting up the machine','Getting into the starting position','Eye contact with the member','Setting weight and reps'],[0,1,2],'Weight and reps belong to load design (B).'],
-['Which strength curve does the biceps curl typically have?',['Bell-shaped – strongest at mid-range (about 90°)','Ascending','Flat'],0,'At mid-range the muscle has its best leverage.']]}];
-var ICO={tw_wahl:'<path d="M4 12h3l2-5 3 10 2-5h6"/>',tw_prinz:'<path d="M4 18c3 0 4-6 8-6s5 4 8 4"/><path d="M4 6h16"/>',tw_ggt:'<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>'};
+['Which strength curve does the biceps curl typically have?',['Bell-shaped – strongest at mid-range (about 90°)','Ascending','Flat'],0,'At mid-range the muscle has its best leverage.']]},
+{id:'tw_rech',f:'trech',n:'Calculations in training',fs:'With the calculator: 1RM, heart rate, VO₂max, pace and more',c:[
+Object.assign(['A person manages 80 kg 6 times to failure. What is the estimated 1RM (Brzycki)?',['approx. 93 kg','approx. 86 kg','approx. 101 kg','approx. 96 kg'],0,'1RM = weight × 36 ÷ (37 − reps) = 80 × 36 ÷ 31 = 92.9 kg.'],{cf:'rmb'}),
+Object.assign(['Someone manages 60 kg 10 times. What is the 1RM according to Epley?',['80 kg','70 kg','90 kg','75 kg'],0,'1RM = weight × (1 + reps ÷ 30) = 60 × (1 + 10 ÷ 30) = 80 kg.'],{cf:'rme'}),
+Object.assign(['The 1RM is 120 kg. Which weight does the person use at 75 %?',['90 kg','85 kg','95 kg','80 kg'],0,'Load = 1RM × intensity = 120 × 0.75 = 90 kg.'],{cf:'last'}),
+Object.assign(['About how many repetitions are possible at 85 % of 1RM?',['approx. 6','approx. 4','approx. 9','approx. 12'],0,'Reps ≈ 37 − 36 × 0.85 = 6.4 – so about 6 repetitions.'],{cf:'rpp'}),
+Object.assign(['4 sets of 8 repetitions with 50 kg. How large is the training volume?',['1600 kg','1200 kg','2000 kg','400 kg'],0,'Volume = sets × reps × weight = 4 × 8 × 50 = 1600 kg.'],{cf:'vol'}),
+Object.assign(['What is the HRmax of a 40-year-old using the rule of thumb 220 − age?',['180/min','190/min','170/min','200/min'],0,'HRmax = 220 − 40 = 180 beats per minute.'],{cf:'k220'}),
+Object.assign(['What is the HRmax of a 50-year-old according to Tanaka?',['173/min','170/min','180/min','158/min'],0,'HRmax = 208 − 0.7 × 50 = 173 beats per minute.'],{cf:'tan'}),
+Object.assign(['HRmax is 180/min. Which heart rate equals 75 % of HRmax?',['135/min','125/min','145/min','150/min'],0,'Training heart rate = 180 × 0.75 = 135 beats per minute.'],{cf:'pct'}),
+Object.assign(['HRmax 190/min, resting heart rate 60/min. Which training heart rate results at 70 % (Karvonen)?',['151/min','133/min','143/min','160/min'],0,'HR = resting HR + (HRmax − resting HR) × 0.7 = 60 + 130 × 0.7 = 151 beats per minute.'],{cf:'kar'}),
+Object.assign(['Someone runs 2800 m in the Cooper test. What is the estimated VO₂max?',['approx. 51 ml/kg/min','approx. 46 ml/kg/min','approx. 56 ml/kg/min','approx. 63 ml/kg/min'],0,'VO₂max = (2800 − 504.9) ÷ 44.73 = 51.3 ml/kg/min.'],{cf:'coop'}),
+Object.assign(['VO₂max is 3.5 L/min, body weight 70 kg. What is the relative VO₂max?',['50 ml/kg/min','35 ml/kg/min','45 ml/kg/min','24.5 ml/kg/min'],0,'Relative = 3.5 × 1000 ÷ 70 = 50 ml/kg/min.'],{cf:'vo2'}),
+Object.assign(['In the PWC test, a person weighing 80 kg produces 240 W. How much is that per kilo?',['3.0 W/kg','2.5 W/kg','3.5 W/kg','1.9 W/kg'],0,'Power per kilo = 240 ÷ 80 = 3.0 W/kg.'],{cf:'wkg'}),
+Object.assign(['A person weighs 81 kg and is 1.80 m tall. What is their BMI?',['25.0','22.5','27.8','45.0'],0,'BMI = weight ÷ height² = 81 ÷ 1.8² = 81 ÷ 3.24 = 25.0.'],{cf:'bmi'}),
+Object.assign(['Woman, 60 kg, 165 cm, 30 years. What is her basal metabolic rate (Mifflin)?',['approx. 1320 kcal','approx. 1490 kcal','approx. 1160 kcal','approx. 1650 kcal'],0,'10 × 60 + 6.25 × 165 − 5 × 30 − 161 = 1320 kcal per day.'],{cf:'guf'}),
+Object.assign(['Someone runs 10 km in 50 minutes. What is the pace?',['5:00 min/km','5:30 min/km','4:30 min/km','6:00 min/km'],0,'Pace = time ÷ distance = 50 min ÷ 10 km = 5:00 min per km.'],{cf:'cv:run'}),
+Object.assign(['The treadmill shows 12 km/h. Which pace is that?',['5:00 min/km','6:00 min/km','4:12 min/km','5:30 min/km'],0,'Pace = 60 ÷ km/h = 60 ÷ 12 = 5 minutes per km.'],{cf:'cv:pace'})]}];
+var ICO={tw_wahl:'<path d="M4 12h3l2-5 3 10 2-5h6"/>',tw_prinz:'<path d="M4 18c3 0 4-6 8-6s5 4 8 4"/><path d="M4 6h16"/>',tw_ggt:'<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>',tw_rech:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 11h1M11.5 11h1M14.5 11h1M8.5 14h1M11.5 14h1M14.5 14h1M8.5 17h1M11.5 17h4"/>'};
 function K(){try{return window.oxKr?window.oxKr():null}catch(e){return null}}
 var FO=D.map(function(d){return {id:d.f,n:d.n,s:d.fs,ids:[d.id],ico:d.id}});
 window.oxLkNIds=function(){return D.map(function(d){return 'sci_'+d.id})};

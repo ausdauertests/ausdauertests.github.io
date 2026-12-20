@@ -46,8 +46,25 @@
 ['Warum ist der Leg Curl im Sitzen für die Ischios oft wirksamer als im Liegen?',['Die Hüfte ist gebeugt – der Muskel ist vorgedehnt, es gibt weniger aktive Insuffizienz','Im Sitzen ist die Hüfte gestreckt – der Muskel ist kürzer und darum stärker','Im Liegen arbeiten die Ischios nur exzentrisch'],0,'Ein vorgedehnter Muskel kann mehr Kraft entwickeln.'],
 ['Wofür steht das erste B in IAABBS?',['Belastungsgestaltung (Gewicht, Tempo, Wiederholungen)','Betreuen','Bewegungsidee'],0,'IAABBS: Information, Ausgangsstellung, Ausführung, Belastungsgestaltung, Betreuen, Schlussbemerkung.'],
 ['Was gehört in IAABBS zur Ausgangsstellung (A)?',['Gerät einstellen','Ausgangsposition einnehmen','Blickkontakt zum Mitglied','Gewicht und Wiederholungen festlegen'],[0,1,2],'Gewicht und Wiederholungen gehören zur Belastungsgestaltung (B).'],
-['Welche Kraftkurve hat der Bizepscurl typischerweise?',['Glockenförmig – am stärksten im mittleren Winkel (etwa 90°)','Aufsteigend','Gleichbleibend'],0,'In der Mitte ist der Hebel des Muskels am günstigsten.']]}];
-var ICO={tw_wahl:'<path d="M4 12h3l2-5 3 10 2-5h6"/>',tw_prinz:'<path d="M4 18c3 0 4-6 8-6s5 4 8 4"/><path d="M4 6h16"/>',tw_ggt:'<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>'};
+['Welche Kraftkurve hat der Bizepscurl typischerweise?',['Glockenförmig – am stärksten im mittleren Winkel (etwa 90°)','Aufsteigend','Gleichbleibend'],0,'In der Mitte ist der Hebel des Muskels am günstigsten.']]},
+{id:'tw_rech',f:'trech',n:'Rechnen im Training',fs:'Mit dem Rechner: 1RM, Puls, VO₂max, Pace und mehr',c:[
+Object.assign(['Eine Person schafft 80 kg 6-mal bis zur Erschöpfung. Wie hoch ist das geschätzte 1RM nach Brzycki?',['ca. 93 kg','ca. 86 kg','ca. 101 kg','ca. 96 kg'],0,'1RM = Gewicht × 36 ÷ (37 − Wdh) = 80 × 36 ÷ 31 = 92,9 kg.'],{cf:'rmb'}),
+Object.assign(['60 kg schafft jemand 10-mal. Wie hoch ist das 1RM nach Epley?',['80 kg','70 kg','90 kg','75 kg'],0,'1RM = Gewicht × (1 + Wdh ÷ 30) = 60 × (1 + 10 ÷ 30) = 80 kg.'],{cf:'rme'}),
+Object.assign(['Das 1RM liegt bei 120 kg. Mit welchem Gewicht trainiert die Person bei 75 %?',['90 kg','85 kg','95 kg','80 kg'],0,'Last = 1RM × Intensität = 120 × 0,75 = 90 kg.'],{cf:'last'}),
+Object.assign(['Wie viele Wiederholungen sind bei 85 % des 1RM etwa möglich?',['ca. 6','ca. 4','ca. 9','ca. 12'],0,'Wdh ≈ 37 − 36 × 0,85 = 6,4 – also etwa 6 Wiederholungen.'],{cf:'rpp'}),
+Object.assign(['4 Sätze à 8 Wiederholungen mit 50 kg. Wie gross ist das Trainingsvolumen?',['1600 kg','1200 kg','2000 kg','400 kg'],0,'Volumen = Sätze × Wdh × Gewicht = 4 × 8 × 50 = 1600 kg.'],{cf:'vol'}),
+Object.assign(['Wie hoch ist die HFmax einer 40-jährigen Person nach der Faustformel 220 − Alter?',['180/min','190/min','170/min','200/min'],0,'HFmax = 220 − 40 = 180 Schläge pro Minute.'],{cf:'k220'}),
+Object.assign(['Wie hoch ist die HFmax einer 50-jährigen Person nach Tanaka?',['173/min','170/min','180/min','158/min'],0,'HFmax = 208 − 0,7 × 50 = 173 Schläge pro Minute.'],{cf:'tan'}),
+Object.assign(['Die HFmax liegt bei 180/min. Welcher Puls entspricht 75 % der HFmax?',['135/min','125/min','145/min','150/min'],0,'Trainingspuls = 180 × 0,75 = 135 Schläge pro Minute.'],{cf:'pct'}),
+Object.assign(['HFmax 190/min, Ruhepuls 60/min. Welcher Trainingspuls ergibt sich bei 70 % nach Karvonen?',['151/min','133/min','143/min','160/min'],0,'Puls = Ruhepuls + (HFmax − Ruhepuls) × 0,7 = 60 + 130 × 0,7 = 151 Schläge pro Minute.'],{cf:'kar'}),
+Object.assign(['Im Cooper-Test läuft jemand 2800 m. Wie hoch ist die geschätzte VO₂max?',['ca. 51 ml/kg/min','ca. 46 ml/kg/min','ca. 56 ml/kg/min','ca. 63 ml/kg/min'],0,'VO₂max = (2800 − 504,9) ÷ 44,73 = 51,3 ml/kg/min.'],{cf:'coop'}),
+Object.assign(['Die VO₂max beträgt 3,5 L/min, das Körpergewicht 70 kg. Wie hoch ist die relative VO₂max?',['50 ml/kg/min','35 ml/kg/min','45 ml/kg/min','24,5 ml/kg/min'],0,'Relativ = 3,5 × 1000 ÷ 70 = 50 ml/kg/min.'],{cf:'vo2'}),
+Object.assign(['Im PWC-Test leistet eine 80 kg schwere Person 240 W. Wie viel ist das pro Kilo?',['3,0 W/kg','2,5 W/kg','3,5 W/kg','1,9 W/kg'],0,'Leistung pro Kilo = 240 ÷ 80 = 3,0 W/kg.'],{cf:'wkg'}),
+Object.assign(['Eine Person wiegt 81 kg und ist 1,80 m gross. Wie hoch ist ihr BMI?',['25,0','22,5','27,8','45,0'],0,'BMI = Gewicht ÷ Grösse² = 81 ÷ 1,8² = 81 ÷ 3,24 = 25,0.'],{cf:'bmi'}),
+Object.assign(['Frau, 60 kg, 165 cm, 30 Jahre. Wie hoch ist ihr Grundumsatz nach Mifflin?',['ca. 1320 kcal','ca. 1490 kcal','ca. 1160 kcal','ca. 1650 kcal'],0,'10 × 60 + 6,25 × 165 − 5 × 30 − 161 = 1320 kcal pro Tag.'],{cf:'guf'}),
+Object.assign(['Jemand läuft 10 km in 50 Minuten. Wie hoch ist die Pace?',['5:00 min/km','5:30 min/km','4:30 min/km','6:00 min/km'],0,'Pace = Zeit ÷ Distanz = 50 min ÷ 10 km = 5:00 min pro km.'],{cf:'cv:run'}),
+Object.assign(['Auf dem Laufband stehen 12 km/h. Welcher Pace entspricht das?',['5:00 min/km','6:00 min/km','4:12 min/km','5:30 min/km'],0,'Pace = 60 ÷ km/h = 60 ÷ 12 = 5 Minuten pro km.'],{cf:'cv:pace'})]}];
+var ICO={tw_wahl:'<path d="M4 12h3l2-5 3 10 2-5h6"/>',tw_prinz:'<path d="M4 18c3 0 4-6 8-6s5 4 8 4"/><path d="M4 6h16"/>',tw_ggt:'<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>',tw_rech:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 11h1M11.5 11h1M14.5 11h1M8.5 14h1M11.5 14h1M14.5 14h1M8.5 17h1M11.5 17h4"/>'};
 function K(){try{return window.oxKr?window.oxKr():null}catch(e){return null}}
 var FO=D.map(function(d){return {id:d.f,n:d.n,s:d.fs,ids:[d.id],ico:d.id}});
 window.oxLkNIds=function(){return D.map(function(d){return 'sci_'+d.id})};
