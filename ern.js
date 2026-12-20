@@ -89,7 +89,10 @@ function checkEval(rec){
  return o}
 
 /* ---------- Oberfläche ---------- */
-const CSS=`#ernov{position:fixed;inset:0;z-index:9000;background:var(--bg,#fff);color:var(--ink,#141414);overflow:auto;font:15px/1.45 inherit}
+const CSS=`#ernov{--ink:var(--t,#2c2e33)}#ernov.emb{position:static;inset:auto;z-index:auto;overflow:visible;background:none}#ernov.emb .ewrap{max-width:none;padding:0 0 24px}#ernov.emb .ehd,#ernov.emb.epid .epers{display:none}
+#ernov.emb .etabs{margin:4px 0 14px;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line,#ddd);padding-bottom:10px}#ernov.emb .etabs button{flex:none;min-height:36px;font-size:13px;padding:0 12px}
+#ernov.emb .etabs button[aria-pressed=true]{background:color-mix(in srgb,var(--t,#2c2e33) 12%,transparent);color:inherit;border-color:var(--t,#2c2e33)}
+#ernov{position:fixed;inset:0;z-index:9000;background:var(--bg,#fff);color:var(--ink,#141414);overflow:auto;font:15px/1.45 inherit}
 #ernov .ewrap{max-width:860px;margin:0 auto;padding:16px 16px 120px}
 #ernov .ehd{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg,#fff);padding:10px 0;z-index:2;border-bottom:1px solid var(--line,#ddd)}
 #ernov .ehd h2{margin:0;font-size:20px;flex:1}#ernov .ex{min-width:44px;min-height:44px;border:0;background:none;font-size:26px;color:inherit;cursor:pointer}
@@ -130,7 +133,7 @@ function yn(k,v){return `<span class="eyn" data-yn="${k}"><button type="button" 
 function inp(k,l,ph,t='text',x=''){return `<label>${E(l)}<input data-k="${k}" type="${t}" inputmode="${t==='text'?'text':'decimal'}" value="${E(ST.A[k]??'')}" placeholder="${E(ph||'')}" ${x}></label>`}
 
 function vFrage(){const A=ST.A,P=people();
- return `<fieldset><legend>Person</legend><div class="eg"><label>Aus der Kundenkartei<select data-pick><option value="">– frei erfassen –</option>${P.map(p=>`<option value="${E(p.id)}"${p.id===ST.pid?' selected':''}>${E(p.n)}</option>`).join('')}</select></label>${inp('name','Name / Kürzel','z. B. M. Muster')}</div></fieldset>
+ return `<fieldset class="epers"><legend>Person</legend><div class="eg"><label>Aus der Kundenkartei<select data-pick><option value="">– frei erfassen –</option>${P.map(p=>`<option value="${E(p.id)}"${p.id===ST.pid?' selected':''}>${E(p.n)}</option>`).join('')}</select></label>${inp('name','Name / Kürzel','z. B. M. Muster')}</div></fieldset>
 <fieldset><legend>1 · Risiko-Check</legend>
 <div class="eq"><span>Schwanger oder stillend?</span>${yn('preg',A.preg)}</div>
 <div class="eq"><span>Krankheit mit Ernährungsvorgabe (z. B. Diabetes, Niere, Darm)?</span>${yn('dis',A.dis)}</div>
@@ -221,8 +224,12 @@ function open(){
   ov.addEventListener('input',e=>{const k=e.target.dataset.k;if(k)ST.A[k]=e.target.value});
   ov.addEventListener('change',e=>{const k=e.target.dataset.k;if(k)ST.A[k]=e.target.value;
    if(e.target.matches('[data-pick]')){const id=e.target.value;ST.pid=id;const D=load();if(D[id])ST.A=Object.assign({},D[id].A);else{const p=people().find(x=>x.id===id);ST.A={};if(p){ST.A.name=p.n;if(p.sex)ST.A.sex=p.sex;if(p.cm)ST.A.cm=p.cm;if(p.kg)ST.A.kg=p.kg;if(p.age)ST.A.age=p.age}}render()}});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ernov')&&!$('#ernov').hidden)close()})}
+  document.addEventListener('keydown',e=>{const o=$('#ernov');if(e.key==='Escape'&&o&&!o.hidden&&!o.classList.contains('emb'))close()})}
  ov.hidden=false;document.documentElement.classList.add('ernon');render()}
+/*LSERN 20.12. (A): Ernährung als Reiter im Lebensstil – eingebettet, Person kommt vom Lebensstil*/
+function mount(host,pid,n){if(!host)return;open();const ov=$('#ernov');ov.classList.add('emb');document.documentElement.classList.remove('ernon');if(ov.parentNode!==host)host.appendChild(ov);
+ if(pid&&ST.pid!==pid){ST.pid=pid;const D=load();if(D[pid])ST.A=Object.assign({},D[pid].A);else{const p=people().find(x=>x.id===pid||x.n===n);ST.A={name:n||''};if(p){if(p.sex)ST.A.sex=p.sex;if(p.cm)ST.A.cm=p.cm;if(p.kg)ST.A.kg=p.kg;if(p.age)ST.A.age=p.age}}ST.tab='frage'}
+ ov.classList.toggle('epid',!!pid);ov.hidden=false;render()}
 function close(){const ov=$('#ernov');if(ov)ov.hidden=true;document.documentElement.classList.remove('ernon')}
-window.oxErn={open,close,calc,checkEval};
+window.oxErn={open,close,calc,checkEval,mount};
 })();
