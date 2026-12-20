@@ -994,29 +994,29 @@ html[data-theme=dark] #lsov.lwizon .lnav button.full:not(.cur) em{color:#7fd6a2}
 #lsov .lbody fieldset.lfs:nth-of-type(10n+1),#lsov .lnav button:nth-child(10n+1){--la:#2b6cb0}#lsov .lbody fieldset.lfs:nth-of-type(10n+2),#lsov .lnav button:nth-child(10n+2){--la:#2a7d4a}#lsov .lbody fieldset.lfs:nth-of-type(10n+3),#lsov .lnav button:nth-child(10n+3){--la:#c05621}#lsov .lbody fieldset.lfs:nth-of-type(10n+4),#lsov .lnav button:nth-child(10n+4){--la:#975a16}#lsov .lbody fieldset.lfs:nth-of-type(10n+5),#lsov .lnav button:nth-child(10n+5){--la:#4c51bf}#lsov .lbody fieldset.lfs:nth-of-type(10n+6),#lsov .lnav button:nth-child(10n+6){--la:#c53030}#lsov .lbody fieldset.lfs:nth-of-type(10n+7),#lsov .lnav button:nth-child(10n+7){--la:#b83280}#lsov .lbody fieldset.lfs:nth-of-type(10n+8),#lsov .lnav button:nth-child(10n+8){--la:#744210}#lsov .lbody fieldset.lfs:nth-of-type(10n+9),#lsov .lnav button:nth-child(10n+9){--la:#6b46c1}#lsov .lbody fieldset.lfs:nth-of-type(10n+10),#lsov .lnav button:nth-child(10n+10){--la:#0f766e}
 #lsov .lprog b{background:var(--la,#141414)!important}#lsov .lprog.full b{background:#5fb85a!important}
 #lsov .lbody fieldset.lfs{box-shadow:inset 0 4px 0 var(--la),var(--ktsh,0 1px 2px rgb(0 0 0/.05))}
-#lsov fieldset.lfs .lsn{background:var(--la)!important;color:#fff!important;box-shadow:0 2px 6px color-mix(in srgb,var(--la) 35%,transparent)!important}
+#lsov fieldset.lfs .lsn{background:var(--la)!important;color:#fff!important;box-shadow:0 2px 6px transparent!important;box-shadow:0 2px 6px color-mix(in srgb,var(--la) 35%,transparent)!important}
 #lsov fieldset.lfs legend .lst{color:var(--la)}
-#lsov .lnav button em{background:color-mix(in srgb,var(--la) 14%,var(--bg,#fff))!important;color:var(--la)!important}
-#lsov .lnav button.part em{background:color-mix(in srgb,var(--la) 34%,var(--bg,#fff))!important;color:var(--la)!important}
+#lsov .lnav button em{background:var(--bg,#fff)!important;background:color-mix(in srgb,var(--la) 14%,var(--bg,#fff))!important;color:var(--la)!important}
+#lsov .lnav button.part em{background:var(--bg,#fff)!important;background:color-mix(in srgb,var(--la) 34%,var(--bg,#fff))!important;color:var(--la)!important}
 #lsov .lnav button.full em{background:var(--la)!important;color:#fff!important}
 #lsov .lnav button.cur{background:var(--la)!important;border-color:var(--la)!important;color:#fff!important}#lsov .lnav button.cur em{background:#fff!important;color:var(--la)!important}
-#lsov fieldset.lfs :is(.lyn,.lsc,.lchips) button[aria-pressed=true],#lsov fieldset.lfs .lqk .lyn button[aria-pressed=true]{background:var(--la)!important;border-color:var(--la)!important;color:#fff!important;box-shadow:0 3px 10px color-mix(in srgb,var(--la) 30%,transparent)!important}
+#lsov fieldset.lfs :is(.lyn,.lsc,.lchips) button[aria-pressed=true],#lsov fieldset.lfs .lqk .lyn button[aria-pressed=true]{background:var(--la)!important;border-color:var(--la)!important;color:#fff!important;box-shadow:0 3px 10px transparent!important;box-shadow:0 3px 10px color-mix(in srgb,var(--la) 30%,transparent)!important}
 #lsov fieldset.lfs .lqk .lyn button[aria-pressed=true]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.3l3 3 6-6.3' fill='none' stroke='%23333' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-color:#fff!important}
 #lsov fieldset.lfs .lq.done>span:first-child::before{background-color:var(--la)!important}
-#lsov fieldset.lfs input[data-k].done{border-color:color-mix(in srgb,var(--la) 55%,transparent)!important}
+#lsov fieldset.lfs input[data-k].done{border-color:var(--la)!important;border-color:color-mix(in srgb,var(--la) 55%,transparent)!important}
 #lsov .lg:has([data-newn]){grid-template-columns:minmax(0,1fr)!important}#lsov .lnewr{display:flex;gap:8px}#lsov .lnewr input{flex:1;min-width:0}
 #lsov .lsum2{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0!important}
 #lsov .lsum2 .ls2{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;font-size:12px;font-weight:600;line-height:1.25}
 #lsov .lsum2 .ls2 b{font-size:26px;line-height:1.1;font-weight:800}#lsov .lsum2 .ls2 .amp{display:none}
 #lsov .ls2.g{background:#e3f4ea;color:#1f6b40}#lsov .ls2.y{background:#fbf0d2;color:#7a5a06}#lsov .ls2.r{background:#fbe1e1;color:#9b2424}
 #lsov .lfgrid .lamr,#lsov .lamp .lamr{border-left-width:5px!important;border-left-style:solid!important}
-#lsov .lamr.g{border-left-color:#5fb85a!important;background:color-mix(in srgb,#5fb85a 7%,var(--kr,#fff))!important}
-#lsov .lamr.y{border-left-color:#e9a943!important;background:color-mix(in srgb,#e9a943 10%,var(--kr,#fff))!important}
-#lsov .lamr.r{border-left-color:#e35d52!important;background:color-mix(in srgb,#e35d52 8%,var(--kr,#fff))!important}
-#lsov .lamr .lnx{margin-top:6px!important;padding-top:6px;border-top:1px dashed color-mix(in srgb,var(--ki,#16171a) 18%,transparent);font-weight:600}
+#lsov .lamr.g{border-left-color:#5fb85a!important;background:var(--kr,#fff)!important;background:color-mix(in srgb,#5fb85a 7%,var(--kr,#fff))!important}
+#lsov .lamr.y{border-left-color:#e9a943!important;background:var(--kr,#fff)!important;background:color-mix(in srgb,#e9a943 10%,var(--kr,#fff))!important}
+#lsov .lamr.r{border-left-color:#e35d52!important;background:var(--kr,#fff)!important;background:color-mix(in srgb,#e35d52 8%,var(--kr,#fff))!important}
+#lsov .lamr .lnx{margin-top:6px!important;padding-top:6px;border-top:1px dashed rgba(127,127,127,.25);border-top:1px dashed color-mix(in srgb,var(--ki,#16171a) 18%,transparent);font-weight:600}
 #lsov .lamr .lnx::before{content:'→ ';font-weight:800}
 #lsov .lfok{background:#5fb85a!important;color:#fff!important}
-#lsov table.rt tr:has(.amp.g){box-shadow:inset 5px 0 0 #5fb85a}#lsov table.rt tr:has(.amp.y){box-shadow:inset 5px 0 0 #e9a943;background:color-mix(in srgb,#e9a943 7%,transparent)}#lsov table.rt tr:has(.amp.r){box-shadow:inset 5px 0 0 #e35d52;background:color-mix(in srgb,#e35d52 7%,transparent)}
+#lsov table.rt tr:has(.amp.g){box-shadow:inset 5px 0 0 #5fb85a}#lsov table.rt tr:has(.amp.y){box-shadow:inset 5px 0 0 #e9a943;background:transparent;background:color-mix(in srgb,#e9a943 7%,transparent)}#lsov table.rt tr:has(.amp.r){box-shadow:inset 5px 0 0 #e35d52;background:transparent;background:color-mix(in srgb,#e35d52 7%,transparent)}
 html[data-theme=dark] #lsov .ls2.g{background:#173a27;color:#9fe0b8}html[data-theme=dark] #lsov .ls2.y{background:#3d3210;color:#f3d77e}html[data-theme=dark] #lsov .ls2.r{background:#3f1a1a;color:#f3a6a6}
 #lsov.lwizon:not(.lwz0) .lbody :is(.lhead,.lkmb,.lres,.lintro),#lsov.lwizon:not(.lwz0) .lbody fieldset:has(.lsrc){display:none!important}
 #lsov.lwizon .lbody .lhead{display:none!important}
@@ -1025,11 +1025,11 @@ html[data-theme=dark] #lsov .ls2.g{background:#173a27;color:#9fe0b8}html[data-th
 #lsov.lwizon .lkmb{display:flex;align-items:center;gap:8px;margin:0 0 8px!important}#lsov.lwizon .lkmb small{display:none}
 #lsov.lwizon .lintro{margin:0 0 6px!important;font-size:12.5px}
 #lsov fieldset.lfs .lsc button:nth-child(1){--sc:#a52626}#lsov fieldset.lfs .lsc button:nth-child(2){--sc:#a54226}#lsov fieldset.lfs .lsc button:nth-child(3){--sc:#8c4f20}#lsov fieldset.lfs .lsc button:nth-child(4){--sc:#8c6620}#lsov fieldset.lfs .lsc button:nth-child(5){--sc:#8c7e20}#lsov fieldset.lfs .lsc button:nth-child(6){--sc:#838c20}#lsov fieldset.lfs .lsc button:nth-child(7){--sc:#6c8c20}#lsov fieldset.lfs .lsc button:nth-child(8){--sc:#548c20}#lsov fieldset.lfs .lsc button:nth-child(9){--sc:#48a526}#lsov fieldset.lfs .lsc button:nth-child(10){--sc:#2da526}#lsov fieldset.lfs .lsc button:nth-child(11){--sc:#26a53b}
-#lsov fieldset.lfs .lsc button{background:color-mix(in srgb,var(--sc) 11%,var(--kr,#fff))!important;border-color:color-mix(in srgb,var(--sc) 35%,transparent)!important;color:var(--sc)!important;font-weight:800}
-#lsov fieldset.lfs .lsc button[aria-pressed=true]{background:var(--sc)!important;border-color:var(--sc)!important;color:#fff!important;box-shadow:0 3px 10px color-mix(in srgb,var(--sc) 35%,transparent)!important;transform:scale(1.04)}
-html[data-theme=dark] #lsov fieldset.lfs .lsc button:not([aria-pressed=true]){color:color-mix(in srgb,var(--sc) 55%,#fff)!important}
+#lsov fieldset.lfs .lsc button{background:var(--kr,#fff)!important;background:color-mix(in srgb,var(--sc) 11%,var(--kr,#fff))!important;border-color:rgba(127,127,127,.25)!important;border-color:color-mix(in srgb,var(--sc) 35%,transparent)!important;color:var(--sc)!important;font-weight:800}
+#lsov fieldset.lfs .lsc button[aria-pressed=true]{background:var(--sc)!important;border-color:var(--sc)!important;color:#fff!important;box-shadow:0 3px 10px transparent!important;box-shadow:0 3px 10px color-mix(in srgb,var(--sc) 35%,transparent)!important;transform:scale(1.04)}
+html[data-theme=dark] #lsov fieldset.lfs .lsc button:not([aria-pressed=true]){color:var(--sc)!important;color:color-mix(in srgb,var(--sc) 55%,#fff)!important}
 #lsov .lgoal{margin:8px 0 12px;background:var(--kr,#fff);border:1px solid var(--krb,#e6e6e3);border-radius:18px;padding:12px 14px}#lsov .lgoal>label{display:flex}#lsov .lgdr{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;margin-top:8px}#lsov .lgdd{flex:0 0 120px;min-width:0}#lsov .lgdd input{width:100%}#lsov .lgdq{display:flex;gap:5px;flex-wrap:wrap;padding-bottom:4px}#lsov .lgdq .lb{min-height:40px;padding:4px 9px;font-size:12.5px;white-space:nowrap}
-#lsov .lwz .lb.lgo{animation:lsgo .75s ease}@keyframes lsgo{0%,100%{transform:none}50%{transform:scale(1.06);box-shadow:0 0 0 6px color-mix(in srgb,#5fb85a 30%,transparent)}}
+#lsov .lwz .lb.lgo{animation:lsgo .75s ease}@keyframes lsgo{0%,100%{transform:none}50%{transform:scale(1.06);box-shadow:0 0 0 6px transparent;box-shadow:0 0 0 6px color-mix(in srgb,#5fb85a 30%,transparent)}}
 @media (prefers-reduced-motion:reduce){#lsov .lwz .lb.lgo{animation:none}}
 #lsov .lwheel{margin:10px auto 6px;max-width:440px;text-align:center}#lsov .lwheel svg{width:100%;height:auto;display:block;color:var(--ki,#16171a)}#lsov .lwheel figcaption{font-size:12px;color:var(--muted,#74736f);margin-top:2px}
 #lsov .lwheel .lwa{transform-box:fill-box;transform-origin:center;animation:lswh .45s .35s cubic-bezier(.2,.8,.2,1.4) both}@keyframes lswh{from{transform:scale(0)}}#lsov .lwheel .lwpoly{stroke-dasharray:1400;animation:lswp .9s ease both}@keyframes lswp{from{stroke-dashoffset:1400;fill-opacity:0}}
@@ -1051,8 +1051,8 @@ html[data-theme=dark] #lsov .lwheel circle[r="26"],html[data-theme=dark] #lsov .
 #lsov .lsum2{gap:8px!important;margin:10px 0 10px!important}
 #lsov .lsum2 .ls2{background:var(--ktbg)!important;border:1px solid var(--ktbd);border-radius:14px!important;min-height:58px;padding:8px 10px!important;color:var(--ktsub,#55585c)!important;font-size:11.5px!important;position:relative;box-shadow:0 4px 12px rgba(58,61,67,.08)}
 #lsov .lsum2 .ls2 b{font-size:22px!important;color:var(--ktink,#16171a);display:flex;align-items:center;gap:6px}
-#lsov .lsum2 .ls2 b::before{content:'';width:10px;height:10px;border-radius:50%;background:#5fb85a;box-shadow:0 0 0 3px color-mix(in srgb,#5fb85a 22%,transparent)}
-#lsov .lsum2 .ls2.y b::before{background:#e9a943;box-shadow:0 0 0 3px color-mix(in srgb,#e9a943 22%,transparent)}#lsov .lsum2 .ls2.r b::before{background:#e35d52;box-shadow:0 0 0 3px color-mix(in srgb,#e35d52 22%,transparent)}
+#lsov .lsum2 .ls2 b::before{content:'';width:10px;height:10px;border-radius:50%;background:#5fb85a;box-shadow:0 0 0 3px transparent;box-shadow:0 0 0 3px color-mix(in srgb,#5fb85a 22%,transparent)}
+#lsov .lsum2 .ls2.y b::before{background:#e9a943;box-shadow:0 0 0 3px transparent;box-shadow:0 0 0 3px color-mix(in srgb,#e9a943 22%,transparent)}#lsov .lsum2 .ls2.r b::before{background:#e35d52;box-shadow:0 0 0 3px transparent;box-shadow:0 0 0 3px color-mix(in srgb,#e35d52 22%,transparent)}
 #lsov .lwheel{background:var(--ktbg);border:1px solid var(--ktbd);border-radius:22px;box-shadow:var(--ktsh);padding:12px 8px 10px;max-width:none!important;margin:0 0 12px!important}
 #lsov .lwheel svg{max-width:400px;margin:0 auto;color:var(--ktink,#16171a)!important}
 #lsov .lfgrid{gap:10px!important}
