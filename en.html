@@ -320,6 +320,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -11727,43 +11730,49 @@ function classAsk(k,D,next){var d=$('bq'),w=W(k),K=window.oxKr&&window.oxKr();if
 function classBack(){if(!SQ||!SQ.cur)return;var c=SQ.cur,d=$('bq');var v=[].slice.call(d.querySelectorAll('.bqa.ok .bqv')).map(function(x){return /\d/.test(x.textContent)?parseInt(x.textContent.replace(/\D+/g,''),10):null}).filter(function(x){return x!=null}),p=v.length?Math.min.apply(null,v):null;
  SQ.cur=null;d.classList.remove('sqmode');d.hidden=true;document.documentElement.classList.remove('lvon');var w=W(c.k);if(w)w.hidden=false;c.next(p)}
 function spoken(k,type,txt){var D=Q(type,txt);pause(k);ask(k,D,function(p){log(k,D.lbl,p);abortOrResume(k,type==='rf')})}
-var SET={astrand:'velo',pwc:'velo',laktat:'velo',conconi:'lauf',cooper:'bahn',gehtest:'geh',ukk:'geh'},VELO=SET,CL={norm:'velo-norm',rot:'velo-rot',wisch:'velo-wisch',brust:'velo-brust',schwindel:'velo-schwindel',atem:'velo-atem'};
-var OBS={brust:'Touches the chest, tense face',schwindel:'Swaying, unsteady gaze, touches the head',atem:'Breathing hard, leaning forward, moving unevenly',rot:'Red face and sweating',wisch:'Wipes off the sweat',none:'Nothing unusual'};
+var SET={astrand:'velo',pwc:'velo',laktat:'velo',conconi:'lauf',cooper:'bahn',gehtest:'geh',ukk:'geh'},VELO=SET,CL={norm:'velo-norm',rot:'velo-rot',wisch:'velo-wisch',brust:'velo-brust',schwindel:'velo-schwindel',atem:'velo-atem',schulter:'velo-schulter',uhr:'velo-uhr'},HAS={geh:['norm','rot','wisch','brust','schwindel','atem']};
+function clips(se){return HAS[se]||Object.keys(CL)}function harmOf(se){return clips(se).filter(function(n){return n!=='norm'&&!WARN[n]})}
+var OBS={brust:'Touches the chest, tense face',schwindel:'Swaying, unsteady gaze, touches the head',atem:'Breathing hard, leaning forward, moving unevenly',rot:'Red face and sweating',wisch:'Wipes off the sweat',schulter:'Loosens the shoulders, shakes out one arm',uhr:'Briefly checks the watch or the display',none:'Nothing unusual'};
 var WARN={brust:1,schwindel:1,atem:1};
 var HOLD={'bahn-schwindel':[1.8,3.4],'bahn-brust':[2.6,4.4],'geh-brust':[2.4,4.4]};
 function vurl(n,set){return 'media/simb/'+(set||'velo')+CL[n].slice(4)+'.mp4'}
-function beobPlan(S){var r=Math.random,D=Math.max(120,+(S&&S.dur)||360),ev=[],harm=shuf(['rot','wisch']),warn=['brust','schwindel','atem'][Math.floor(r()*3)],nH=1+Math.floor(r()*2),nm=[],i,t=D*(.12+r()*.1),gap=Math.max(20,D*.1);
- for(i=0;i<nH;i++)nm.push(harm[i%2]);if(r()<.7)nm.splice(Math.floor(r()*(nH+1)),0,warn);
- for(i=0;i<nm.length&&t<D*.88;i++){ev.push({n:nm[i],at:t});if(WARN[nm[i]])break;t+=gap+r()*D*.15}return ev}
+function beobPlan(S,se){var r=Math.random,D=Math.max(120,+(S&&S.dur)||360),ev=[],hp=harmOf(se||'velo'),warn=['brust','schwindel','atem'][Math.floor(r()*3)],nH=2+Math.floor(r()*3),nm=[],i,t=D*(.08+r()*.08),gap=Math.max(16,D*.07);
+ for(i=0;i<nH;i++)nm.push(hp[Math.floor(r()*hp.length)]);if(r()<.7)nm.splice(1+Math.floor(r()*nH),0,warn);
+ for(i=0;i<nm.length&&t<D*.9;i++){ev.push({n:nm[i],at:t});t+=gap+r()*D*.1}return ev}
 function setOf(tid,k){if(tid==='gehtest'||tid==='ukk')return 'geh';var S=window.__SIMS&&__SIMS[k],kd=S&&S.kind;return kd==='velo'?'velo':kd==='band'?'lauf':kd==='bahn'?'bahn':SET[tid]}
 function beobStart(tid){var k=TN[tid];if(!k||!VELO[tid])return;location.hash='#'+tid;var n=0;
  (function wait(){var s=$(k+'-sim');if(!s||!s.offsetParent){if(++n<40)return setTimeout(wait,100);return}
   s.open=true;var sc=$(k+'-scn');if(sc&&sc.querySelector('option[value="norm"]'))sc.value='norm';
   var b=document.querySelector('#'+k+'-sim [data-sim="'+k+'"][data-new]');if(b)b.click();
   setTimeout(function(){var w=W(k);if(!w)return;var S=__SIMS[k];if(S){S.rf=null;S.harm=null}
-   w.dataset.beob=tid;var sv=$(k+'-svw');var B0=sv&&sv.querySelector('.sbv');if(B0)B0.remove();var B=null;if(!B&&sv){B=document.createElement('div');B.className='sbv';var se=setOf(tid,k);B.dataset.set=se;B.innerHTML=Object.keys(CL).map(function(n){return '<video muted playsinline preload="auto" data-n="'+n+'" src="'+vurl(n,se)+'"'+(n==='norm'?' poster="media/simb/'+se+'-poster.jpg"':'')+'></video>'}).join('');sv.appendChild(B)}
+   w.dataset.beob=tid;var sv=$(k+'-svw');var B0=sv&&sv.querySelector('.sbv');if(B0)B0.remove();var B=null;if(!B&&sv){B=document.createElement('div');B.className='sbv';var se=setOf(tid,k);B.dataset.set=se;B.innerHTML=clips(se).map(function(n){return '<video muted playsinline preload="auto" data-n="'+n+'" src="'+vurl(n,se)+'"'+(n==='norm'?' poster="media/simb/'+se+'-poster.jpg"':'')+'></video>'}).join('');sv.appendChild(B)}
    if(!w.querySelector('.sbq')){var q=document.createElement('button');q.type='button';q.className='sbq';q.dataset.sbask=k;q.textContent='Pause and ask (Q)';w.appendChild(q)}
-   var fx=$('sq-fast');w._sb={ev:beobPlan(S),i:0,cur:'norm',rt:0,last:null,asked:0,warnAt:null,found:0,slow:0,fast:fx?fx.checked:true,al:(SQ&&SQ.k===k&&SQ.beob&&cls())?{sid:alId(Math.floor(Math.random()*1048575)),n:0,ids:[],cor:{},cnt:{}}:null};play(k,'norm');if(SQ&&SQ.k===k&&cls())roles(k);
+   var fx=$('sq-fast');w._sb={ev:beobPlan(S,B&&B.dataset.set),gAt:null,warnOn:null,i:0,cur:'norm',rt:0,last:null,asked:0,warnAt:null,found:0,slow:0,fast:fx?fx.checked:true,al:(SQ&&SQ.k===k&&SQ.beob&&cls())?{sid:alId(Math.floor(Math.random()*1048575)),n:0,ids:[],cor:{},cnt:{}}:null};play(k,'norm');if(SQ&&SQ.k===k&&cls())roles(k);
    var bm=w.querySelector('.simctl [data-beam="'+k+'"]');if(!w.classList.contains('beamer')&&bm)bm.click()},250)})()}
-function play(k,n){var sv=$(k+'-svw'),B=sv&&sv.querySelector('.sbv'),w=W(k);if(!B||!w._sb)return;var v=B.querySelector('video[data-n="'+n+'"]');if(!v)return;var st=w._sb;st.cur=n;v.loop=n==='norm';v.onended=null;try{v.currentTime=0}catch(e){}
+function seg(B,n,v){var h=HOLD[B.dataset.set+'-'+n],d=v.duration||5;return h||[Math.max(0,d-1.9),d-.05]}
+function play(k,n,glimpse){var sv=$(k+'-svw'),B=sv&&sv.querySelector('.sbv'),w=W(k);if(!B||!w._sb)return;var v=B.querySelector('video[data-n="'+n+'"]');if(!v)return;var st=w._sb;st.cur=n;v.loop=n==='norm';v.onended=null;v.ontimeupdate=null;
+ var g=WARN[n]?seg(B,n,v):null;try{v.currentTime=g?g[0]:0}catch(e){}
  var show=function(){[].forEach.call(B.querySelectorAll('video.on'),function(o){if(o===v)return;o.classList.remove('on');setTimeout(function(){if(!o.classList.contains('on'))o.pause()},500)});v.classList.add('on')};
  var p=v.play();if(p&&p.then)p.then(show,show);else show();
- var hw=WARN[n]&&HOLD[B.dataset.set+'-'+n];v.ontimeupdate=hw?function(){if(v.currentTime>=hw[1]){v.currentTime=hw[0]}}:null;
- v.onended=function(){if(WARN[n]){v.currentTime=hw?hw[0]:Math.max(0,(v.duration||5)-1.6);v.play().catch(function(){})}else{st.last={n:n,rt:st.rt};play(k,'norm')}}}
+ st.until=n==='norm'?null:st.rt+(g?g[1]-g[0]:(v.duration||5))+.4;
+ var back=function(){if(st.cur!==n)return;v.ontimeupdate=null;st.last={n:n,rt:st.rt};play(k,'norm')};st.back=back;
+ if(g)v.ontimeupdate=function(){if(v.currentTime>=g[1])back()};v.onended=back}
+function gGap(S){return 30+Math.random()*45}
 function tempo(k,x){var S=__SIMS[k];if(!S||S.x===x)return;var b=document.querySelector('[data-sims="'+k+'"][data-x="'+x+'"]');if(b)b.click()}
 function beobTick(k){var w=W(k),S=__SIMS[k],st=w&&w._sb;if(!st||!S)return;var sv=$(k+'-svw'),v=sv&&sv.querySelector('.sbv video.on');
  if(v){var on=S.run&&!S.done&&S.phase!=='pre';if(on&&v.paused&&!document.querySelector('.sqq'))v.play().catch(function(){});if(!on&&!v.paused)v.pause()}
  if(st.al)alTick(k,st,S);
- if(!S.run||S.done||S.phase==='pre')return;st.rt+=.25;var e=st.ev[st.i];
- if(e&&S.t>=e.at&&!WARN[st.cur]&&st.cur==='norm'){st.i++;st.slow=Date.now()+(WARN[e.n]?0:9000);play(k,e.n);if(WARN[e.n]){st.warnAt=st.rt;S.rf={t:S.t,txt:'',shown:true,beob:1}}if(st.al)alStart(k)}
- if(st.fast){var nx=st.ev[st.i];tempo(k,WARN[st.cur]?2:(Date.now()<st.slow||(nx&&nx.at-S.t<20))?1:(nx?6:3))}
+ if(!S.run||S.done||S.phase==='pre')return;st.rt+=.25;if(st.cur!=='norm'&&st.until!=null&&st.rt>=st.until&&st.back)st.back();var e=st.ev[st.i];
+ if(e&&S.t>=e.at&&st.cur==='norm'){st.i++;st.slow=Date.now()+7000;play(k,e.n);if(WARN[e.n]){st.warnOn=e.n;st.warnAt=st.rt;st.gAt=S.t+gGap(S);S.rf={t:S.t,txt:'',shown:true,beob:1}}if(st.al)alStart(k)}
+ else if(st.warnOn&&st.gAt!=null&&S.t>=st.gAt&&st.cur==='norm'){st.gAt=S.t+gGap(S);st.slow=Date.now()+5000;play(k,st.warnOn)}
+ if(st.fast){var nx=st.ev[st.i],na=Math.min(nx?nx.at:1e9,st.gAt!=null?st.gAt:1e9);tempo(k,(Date.now()<st.slow||na-S.t<20)?1:(na<1e9?6:3))}
  var sv2=$(k+'-svw'),tb=sv2&&sv2.querySelector('.sbtr');if(sv2&&!tb){tb=document.createElement('div');tb.className='sbtr';tb.hidden=true;sv2.appendChild(tb)}if(tb){var fx=st.fast&&S.x>=3;if(tb.hidden===fx)tb.hidden=!fx;var tt='Fast-forward '+S.x+'×';if(fx&&tb.textContent!==tt)tb.textContent=tt}}
 function shuf(a){return a.sort(function(){return Math.random()-.5})}
-function obsQ(st){var seen=WARN[st.cur]?st.cur:(st.cur!=='norm'?st.cur:(st.last&&st.rt-st.last.rt<10?st.last.n:'none')),keys=shuf(['brust','schwindel','atem','rot','wisch'].filter(function(x){return x!==seen})).slice(0,seen==='none'?4:3);
+function obsQ(st,se){var seen=st.warnOn||(st.cur!=='norm'?st.cur:(st.last&&st.rt-st.last.rt<10?st.last.n:'none')),keys=shuf(['brust','schwindel','atem'].concat(harmOf(se||'velo')).filter(function(x){return x!==seen})).slice(0,seen==='none'?4:3);
  if(seen!=='none')keys.push(seen);shuf(keys);keys.push('none');
- return{seen:seen,D:{h:'What do you observe?',q:'Look closely: what do you observe in the person right now?',o:keys.map(function(x){return OBS[x]}),c:[keys.indexOf(seen)],x:WARN[seen]?'This is a warning sign. What you see counts – the person does not always say something.':seen==='none'?'Nothing unusual can be seen right now. Good that you are watching.':'This is normal under load and not a reason to stop.'}}}
+ return{seen:seen,D:{h:'What do you observe?',q:'What did you observe in the person?',o:keys.map(function(x){return OBS[x]}),c:[keys.indexOf(seen)],x:WARN[seen]?'That was a warning sign. It appeared only briefly and kept coming back – the person says nothing. Watching closely pays off.':seen==='none'?'Nothing unusual can be seen right now. Good that you are watching.':'This is normal under load and not a reason to stop.'}}}
 function actQ(seen){var w=!!WARN[seen];return{h:'What do you do now?',q:'You have observed the person. What do you do now?',o:ACT,c:w?0:1,x:w?'Warning sign: stop at once, have the person sit or lie down, do not leave them alone, monitor pulse and well-being.':'Not a reason to stop. Keep testing, record the values and keep an eye on the person.'}}
-function beobAsk(k){var w=W(k),st=w&&w._sb,S=__SIMS[k];if(!st||!S||S.done||S.phase==='pre'||document.querySelector('.sqq'))return;pause(k);st.asked++;var O=obsQ(st),wr=!!WARN[O.seen];
+function beobAsk(k){var w=W(k),st=w&&w._sb,S=__SIMS[k];if(!st||!S||S.done||S.phase==='pre'||document.querySelector('.sqq'))return;pause(k);st.asked++;var sb0=$(k+'-svw'),B1=sb0&&sb0.querySelector('.sbv'),O=obsQ(st,B1&&B1.dataset.set),wr=!!WARN[O.seen];
  ask(k,O.D,function(p1){log(k,'Observed: '+(O.seen==='none'?'nothing unusual':OBS[O.seen]),p1);ask(k,actQ(O.seen),function(p2){log(k,wr?'Reaction to the warning sign':'Reaction: keep testing',p2);if(wr)st.found=1;abortOrResume(k,wr);if(!wr&&st.al)alStart(k)})})}
 new MutationObserver(function(){var d=$('bq');if(!d||d.hidden)return;
  if(d.classList.contains('sqmode')){var n=d.querySelector('[data-bqnext]');if(n){n.removeAttribute('data-bqnext');n.setAttribute('data-sqback','');n.innerHTML='<i class="ic ic-play"></i>Continue the simulation'}}
@@ -11799,7 +11808,7 @@ setInterval(function(){var A=window.__SIMS;if(!A)return;Object.keys(A).forEach(f
  if(S.done&&!S._rv&&w.classList.contains('beamer')){S._rv=1;setTimeout(function(){endQs(k)},1500)}})},250);
 var AL='\u2064';
 function alId(n){var s='';for(var i=0;i<20;i++)s+=(n>>i)&1?'\u200c':'\u200b';return s}
-function alStart(k){var w=W(k),st=w&&w._sb,S=__SIMS[k],A=window.oxAcc&&window.oxAcc();if(!st||!st.al||!S||S.done||!A||!window.oxDB||!SQ||SQ.k!==k)return;var wa=!!WARN[st.cur],my=++st.al.n;
+function alStart(k){var w=W(k),st=w&&w._sb,S=__SIMS[k],A=window.oxAcc&&window.oxAcc();if(!st||!st.al||!S||S.done||!A||!window.oxDB||!SQ||SQ.k!==k)return;var wa=!!st.warnOn,my=++st.al.n;
  window.oxDB('quiz_start',{p:A.c,class_name:SQ.cls,q:AL+st.al.sid+'Do you see a warning sign? Then press «Stop». Only one try!',opts:['Stop – warning sign!'],correct:wa?0:-1}).then(function(id){if(!id||!w._sb||w._sb.al!==st.al)return;st.al.ids.push(id);st.al.cor[id]=wa;if(st.al.n===my)st.al.rid=id}).catch(function(){})}
 function alStop(k){var w=W(k),st=w&&w._sb,A=window.oxAcc&&window.oxAcc();if(!st||!st.al||!st.al.rid||!A||!window.oxDB)return;var id=st.al.rid;st.al.rid=null;window.oxDB('quiz_close',{p:A.c,rid:id}).catch(function(){})}
 function alTick(k,st,S){var A=window.oxAcc&&window.oxAcc();if(!st.al.go&&S.run&&S.phase!=='pre'&&!S.done){st.al.go=1;alStart(k)}
