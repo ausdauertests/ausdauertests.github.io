@@ -260,6 +260,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -2858,6 +2861,7 @@ const NEWS=[
  {id:'n261220c1',d:'2026-12-20',r:['stud','doz'],go:'cards',ic:'card',t:['Rechnen mit Lernkarten','Calculation flashcards'],x:['Neuer Ordner «Rechnen im Training» mit 16 Rechenaufgaben. Der Knopf «Rechner» öffnet gleich die passende Formel.','New folder “Calculations in training” with 16 problems. The “Calculator” button opens the right formula.']},
  {id:'n261220g1',d:'2026-12-20',r:['stud'],go:'cards',ic:'card',t:['Tagesziel für Lernkarten','Daily goal for flashcards'],x:['Setze dir ein Tagesziel (5 bis 30 Karten) und sammle Tage am Stück.','Set a daily goal (5 to 30 cards) and build a streak.']},
  {id:'n261220k1',d:'2026-12-20',r:['doz'],go:'',ic:'task',t:['Themen der Klasse','Class topics'],x:['In der Kontrolle siehst du pro Klasse, welche Lernkarten-Themen noch Mühe machen – ohne Namen.','In the review you see per class which flashcard topics are still difficult – without names.']},
+ {id:'n261220s1',d:'2026-12-20',r:['doz','admin'],go:'',ic:'stat',t:['Test-Simulation mit der Klasse','Test simulation with the class'],x:['Im Beamer-Quiz einen Ausdauertest live durchspielen. Bei Warnzeichen entscheidet die Klasse am Handy, was zu tun ist.','Play through an endurance test live in the projector quiz. At warning signs the class decides on their phones what to do.']},
  {id:'n261220l1',d:'2026-12-20',r:['stud'],go:'',ic:'task',t:['Lernkarten und Probeprüfung','Flashcards and practice exam'],x:['Falsche Karten kommen in der Runde nochmals. Die Probeprüfung zeigt dein Ergebnis pro Thema und übt schwache Themen.','Wrong cards come back later in the round. The practice exam shows your result per topic and practises weak topics.']},
  {id:'n261220r1',d:'2026-12-20',r:['coach','basis'],go:'',ic:'task',t:['Neu: Rechner','New: calculator'],x:['Oben neben der Suche: Taschenrechner, Umrechner (Pace, Lauf, Prozent von 1RM) und Formeln mit Rechenweg.','At the top next to search: calculator, converter (pace, run, percent of 1RM) and formulas with working.']},
  {id:'n261219r1',d:'2026-12-19',r:['stud','doz'],go:'',ic:'task',t:['Rechner: Verlauf, Umrechner, x²','Calculator: history, converter, x²'],x:['Neu mit x², Wurzel, Verlauf und Umrechner für Pace, Prozent von 1RM oder HFmax, kcal/kJ, kg/lb und W/kg.','New with x², square root, history and converter for pace, percent of 1RM or HRmax, kcal/kJ, kg/lb and W/kg.']},
@@ -7682,6 +7686,7 @@ function pgUnt(){const g=pgShell('unt','Unterricht'),D=d();g.classList.add('nvut
  g.innerHTML=t('task','Auftrag für die Klasse','Fall, Lernkarten-Test, Risiko-Check oder Grafik als Auftrag schicken – mit Abgabedatum. Die Lernenden bekommen eine Mitteilung.','Auftrag erstellen','data-nvgo="#auftrag"')
  +t('chart','Kontrolle','Abgaben ansehen und bewerten, sehen, welche Themen der Klasse schwerfallen, Rangliste und Punkte verwalten.','Abgaben ansehen','data-nvgo="#kontrolle"',D.subs?`<em class="nvbd">${+D.subs>9?'9+':+D.subs}</em>`:'')
  +t('beam','Klasse live','Beamer-Quiz, Battle oder Fachgespräch mit der ganzen Klasse – alle machen mit dem eigenen Handy mit.','Live starten','data-nvcls')
+ +t('tests','Test-Simulation am Beamer','Einen Ausdauertest live durchspielen. Passiert etwas, entscheidet die Klasse am Handy, was zu tun ist.','Klasse wählen','data-nvfn="bqStart"')
  +t('doc','Eigene Lernkarten','PDF, PowerPoint oder Word hochladen – Oxivo macht daraus Lernkarten für deine Klassen.','Unterlage hochladen','data-kdopen')
  +t('cards','Lernkarten und Lernvideos','Alle Karten, Videos und die Probeprüfung so ansehen, wie die Lernenden sie sehen.','Ansehen','data-nvfn="cardsHome"')}
 function code(){const A=acc()||{};return String(A.c||'')}
@@ -11956,6 +11961,85 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(t.closest('[data-vwrcp]')){const u=($('vwru')||{}).textContent||'';try{navigator.clipboard.writeText(u)}catch(x){}const c=t.closest('[data-vwrcp]');c.textContent='Kopiert';setTimeout(()=>c.textContent='Kopieren',1500)}},true);
  document.addEventListener('input',e=>{if(e.target.id==='vwrc'){const u=$('vwru');if(u)u.textContent=redeemUrl(String(e.target.value||'').trim().toUpperCase())}})})();
 /*<MDTKJS*/</script>
+<script>/*SIMQJS>*/(function(){
+
+var $=function(i){return document.getElementById(i)},SQ=window.__SQ=null,TN={astrand:'a',pwc:'p',conconi:'c',gehtest:'g',laktat:'l',ukk:'u',cooper:'k'};
+var NM={astrand:'Åstrand-Ryhming-Test',pwc:'PWC-Test',conconi:'Conconi-Test',gehtest:'6-Minuten-Gehtest',laktat:'Laktatstufentest',ukk:'UKK-Walkingtest (2 km)',cooper:'Cooper-Test (12 min)'};function NMf(t){return NM[t]||t}
+var css=document.createElement('style');css.textContent=
+'.simwrap.beamer .keys{display:none!important}'+
+'.sqsel{margin:18px 0 4px;padding:16px;border-radius:18px;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.14)}.sqsel>b{display:block;font-size:18px}.sqsel>small{display:block;opacity:.75;margin:4px 0 12px;font-size:14px}'+
+'.sqtests{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.sqtests button{min-height:48px;border-radius:14px;border:1px solid rgb(255 255 255/.25);background:rgb(255 255 255/.08);color:inherit;font:inherit;font-weight:700;font-size:14px;cursor:pointer;padding:6px 10px}.sqtests button:hover{background:rgb(255 255 255/.16)}'+
+'.sqsel label{display:flex;justify-content:flex-start;text-align:left;gap:8px;align-items:center;margin-top:10px;font-size:14px}.sqsel select{font:inherit;min-height:40px;border-radius:10px;padding:0 8px}'+
+'#bq.sqmode [data-bqtopic],#bq.sqmode .bqkey{display:none!important}'+
+'.sqq,.sqrev{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;background:rgb(10 10 12/.78)}.simwrap:not(.beamer) .sqq,.simwrap:not(.beamer) .sqrev{position:fixed;z-index:9000}'+
+'.sqbox{width:min(980px,100%);max-height:100%;overflow:auto;background:var(--bg,#fff);color:var(--ink,#141414);border-radius:24px;padding:clamp(18px,3vw,36px);box-shadow:0 20px 60px rgb(0 0 0/.4)}'+
+'.sqbox h3{margin:0 0 6px;font-size:clamp(14px,1.6vw,18px);text-transform:uppercase;letter-spacing:.06em;opacity:.6}.sqbox .sqqp{margin:0 0 6px;font-size:clamp(20px,2.6vw,34px);font-weight:700;line-height:1.25}.sqbox .sqqh{margin:0 0 16px;font-size:clamp(18px,2.2vw,28px)}'+
+'.sqo{display:grid;grid-template-columns:repeat(2,minmax(0px,1fr));gap:10px}@media(max-width:620px){.sqo{grid-template-columns:1fr}}.sqo div{display:flex;gap:12px;align-items:center;min-height:64px;padding:12px 16px;border-radius:16px;border:2px solid var(--line,#ddd);font-size:clamp(16px,1.9vw,24px);font-weight:600}.sqo i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink,#141414);color:var(--bg,#fff);font-style:normal;font-weight:800}'+
+'.sqo div.ok{border-color:#2f8f4e;background:#e7f6ec;color:#173d24}.sqo div.ok i{background:#2f8f4e;color:#fff}.sqo div.no{opacity:.45}.sqx{margin:14px 0 0;font-size:clamp(16px,1.8vw,22px);line-height:1.4}'+
+'.sqb{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.sqb button{min-height:52px;padding:0 20px;border-radius:14px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:16px;cursor:pointer}.sqb button.main{background:var(--ink,#141414);color:var(--bg,#fff);border-color:transparent}'+
+'.sqrl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.sqrl li{padding:12px 16px;border-radius:14px;background:var(--card,#f3f3f1);font-size:clamp(16px,1.9vw,24px);line-height:1.35}.sqrl li.ok{background:#e7f6ec;color:#173d24}.sqrl li.no{background:#fde8e6;color:#5c1a14}'+
+'html[data-theme=dark] .sqo div.ok,html[data-theme=dark] .sqrl li.ok{background:#173d24;color:#dff5e6}html[data-theme=dark] .sqrl li.no{background:#4a1a15;color:#ffe3df}';
+document.head.appendChild(css);
+var L=['A','B','C','D'];
+function Q(type,txt){if(type==='rf')return{q:'Die Person sagt: «'+txt+'» – Was tust du jetzt?',o:['Test sofort abbrechen und die Person betreuen','Weiter testen und genau beobachten','Last senken und weiterfahren','Erst den Borg-Wert erfragen'],x:'Brustdruck, Schwindel, starke Atemnot oder Herzstolpern sind Warnzeichen: sofort abbrechen, Person hinsetzen bzw. hinlegen, nicht allein lassen, Puls und Befinden überwachen.'};
+ return{q:'Die Person sagt: «'+txt+'» – Was tust du jetzt?',o:['Kurz antworten und normal weiter testen','Test sofort abbrechen','Last senken','Pause machen und später weiter'],x:'Das ist eine harmlose Aussage, kein Abbruchgrund. Kurz antworten, Werte weiter notieren und die Person beobachten.'}}
+function W(k){return $(k+'-simw')}
+function pause(k){var S=window.__SIMS&&__SIMS[k],b=$(k+'-sp');if(S&&S.run&&b)b.click()}
+function resume(k){var S=window.__SIMS&&__SIMS[k],b=$(k+'-sp');if(S&&!S.run&&!S.done&&b)b.click()}
+function bqOn(){var d=$('bq');return !!(d&&d.innerHTML.trim())}function cls(){return !!(SQ&&bqOn())}
+function log(k,type,p){if(SQ&&SQ.k===k)(SQ.log=SQ.log||[]).push({t:type,p:p})}
+function after(k,type){var w=W(k);if(w)w.hidden=false;if(type==='rf'){var a=document.querySelector('[data-abort="'+k+'"]');if(a)a.click()}else resume(k)}
+
+function localAsk(k,type,txt){var w=W(k);if(!w)return;var D=Q(type,txt),o=document.createElement('div');o.className='sqq';o.dataset.k=k;o.dataset.t=type;
+ o.innerHTML='<div class="sqbox" role="dialog" aria-modal="true"><h3>Was tust du jetzt?</h3><p class="sqqp">'+esc(D.q)+'</p><p class="sqqh" style="opacity:.7;font-size:16px">Abstimmen per Hand: Wer ist für A, B, C oder D?</p><div class="sqo">'+D.o.map(function(t,i){return '<div data-i="'+i+'"><i>'+L[i]+'</i>'+esc(t)+'</div>'}).join('')+'</div><p class="sqx" hidden>'+esc(D.x)+'</p><div class="sqb"><button class="main" data-sqshow>Auflösen</button><button data-sqgo hidden>Weiter mit der Simulation</button></div></div>';
+ w.appendChild(o)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.addEventListener('click',function(e){var t=e.target;
+ var sh=t.closest&&t.closest('[data-sqshow]');if(sh){var o=sh.closest('.sqq');o.querySelectorAll('.sqo div').forEach(function(d){d.classList.add(d.dataset.i==='0'?'ok':'no')});o.querySelector('.sqx').hidden=false;sh.hidden=true;o.querySelector('[data-sqgo]').hidden=false;return}
+ var g=t.closest&&t.closest('[data-sqgo]');if(g){var q=g.closest('.sqq');log(q.dataset.k,q.dataset.t,null);q.remove();after(q.dataset.k,q.dataset.t);return}
+ var b=t.closest&&t.closest('[data-sqtest]');if(b){start(b.dataset.sqtest);return}
+ var bk=t.closest&&t.closest('[data-sqback]');if(bk){e.preventDefault();e.stopPropagation();classBack();return}
+ var rv=t.closest&&t.closest('[data-sqrv]');if(rv){var r=rv.closest('.sqrev'),k=r.dataset.k,a=rv.dataset.sqrv;
+  if(a==='chk'){var c=document.querySelector('[data-simchk="'+k+'"]');if(c)c.click();setTimeout(function(){revFill(r,k)},150);rv.remove();return}
+  r.remove();if(a==='neu'){var n=document.querySelector('#'+k+'-sim [data-sim="'+k+'"][data-new]');if(n)n.click()}
+  else if(a==='bq'){toBq(k)}else if(a==='x'){var x=document.querySelector('#'+k+'-simw .beamx');if(x&&W(k).classList.contains('beamer'))x.click()}return}
+},true);
+document.addEventListener('keydown',function(e){var o=document.querySelector('.sqq,.sqrev');if(!o)return;if(e.key==='Escape')return;
+ if(e.key===' '||e.key==='Enter'){var b=o.querySelector('.sqb button:not([hidden])');if(b){e.preventDefault();b.click()}}
+ e.stopImmediatePropagation()},true);
+
+
+function classAsk(k,type,txt){var D=Q(type,txt),d=$('bq'),w=W(k),K=window.oxKr&&window.oxKr();if(!K||!K.QUIZ2){localAsk(k,type,txt);return}K.QUIZ2.__simq=[[D.q,D.o,0,D.x]];SQ.cur={k:k,t:type};
+ var sel=$('bq-topic');if(sel){if(!sel.querySelector('option[value="__simq"]')){var op=document.createElement('option');op.value='__simq';op.textContent='Simulation';sel.appendChild(op)}sel.value='__simq'}
+ if(w)w.hidden=true;d.hidden=false;d.classList.add('sqmode');document.documentElement.classList.add('lvon');window.bqGo()}
+function classBack(){if(!SQ||!SQ.cur)return;var k=SQ.cur.k,type=SQ.cur.t,d=$('bq');var v=d.querySelector('.bqa.ok .bqv'),p=v&&/\d/.test(v.textContent)?parseInt(v.textContent.replace(/\D+/g,''),10):null;
+ log(k,type,p);SQ.cur=null;d.classList.remove('sqmode');d.hidden=true;document.documentElement.classList.remove('lvon');after(k,type)}
+new MutationObserver(function(){var d=$('bq');if(!d||d.hidden)return;
+ if(d.classList.contains('sqmode')){var n=d.querySelector('[data-bqnext]');if(n){n.removeAttribute('data-bqnext');n.setAttribute('data-sqback','');n.innerHTML='<i class="ic ic-play"></i>Weiter mit der Simulation'}}
+ else if($('bq-topic')&&!d.querySelector('.sqsel')){var a=$('bq-fb')||d.querySelector('.bqopts');if(!a)return;var s=document.createElement('div');s.className='sqsel';
+  s.innerHTML='<b>Oder einen Test live durchspielen</b><small>Die Simulation läuft am Beamer. Passiert etwas, hält sie an und alle entscheiden am Handy, was zu tun ist.</small><div class="sqtests">'+Object.keys(TN).map(function(t){return '<button type="button" data-sqtest="'+t+'">'+esc(NMf(t))+'</button>'}).join('')+'</div><label>Situation <select id="sq-scn"><option value="rf">Warnzeichen während des Tests</option><option value="rnd">Zufall – wie im Alltag</option><option value="norm">Ohne Zwischenfall</option></select></label>';
+  a.insertAdjacentElement('afterend',s)}}).observe(document.documentElement,{childList:true,subtree:true});
+function start(tid){var k=TN[tid];if(!k||!bqOn())return;var scn=($('sq-scn')||{}).value||'rf';SQ=window.__SQ={cls:(($('ko-dbk')||{}).value||''),k:k,log:[]};
+ try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+ var d=$('bq');d.hidden=true;document.documentElement.classList.remove('lvon');location.hash='#'+tid;var n=0;
+ (function wait(){var s=$(k+'-sim');if(!s||!s.offsetParent){if(++n<40)return setTimeout(wait,100);return}
+  s.open=true;var sc=$(k+'-scn');if(sc&&sc.querySelector('option[value="'+scn+'"]'))sc.value=scn;
+  var b=document.querySelector('#'+k+'-sim [data-sim="'+k+'"][data-new]');if(b)b.click();
+  setTimeout(function(){var w=W(k),bm=w&&w.querySelector('.simctl [data-beam="'+k+'"]');if(w&&!w.classList.contains('beamer')&&bm)bm.click()},250)})()}
+function toBq(k){var w=W(k);if(w&&w.classList.contains('beamer')){var x=w.querySelector('.beamx');if(x)x.click()}var c=document.querySelector('[data-simclose="'+k+'"]');if(c)c.click();
+ var d=$('bq');if(d&&bqOn()){d.hidden=false;d.classList.remove('sqmode');document.documentElement.classList.add('lvon');window.bqPick()}SQ=window.__SQ=null}
+
+function revFill(r,k){var p=$(k+'-sres'),f=p&&p.querySelector('.fb');if(!f)return;var ul=r.querySelector('.sqrl');var parts=f.innerHTML.split(/<br\s*\/?>/i),head=parts[0],ms=(parts[1]||'').split(' · ').filter(Boolean);
+ ul.insertAdjacentHTML('beforeend','<li>'+head+'</li>'+ms.map(function(m){var t=m.replace(/<[^>]+>/g,'');return '<li class="'+(t.trim()[0]==='✓'?'ok':t.trim()[0]==='✗'?'no':'')+'">'+esc(t)+'</li>'}).join(''))}
+function review(k){var w=W(k),S=__SIMS[k];if(!w||w.querySelector('.sqrev'))return;var sb=$(k+'-sb'),out=sb&&!sb.hidden?esc(sb.textContent.trim()).replace(/^([^.!]+[.!])/,'<b>$1</b>'):'',r=document.createElement('div');r.className='sqrev';r.dataset.k=k;
+ var lg=(SQ&&SQ.k===k&&SQ.log)||[],li=lg.map(function(x){return '<li class="'+(x.p==null?'':x.p>=60?'ok':'no')+'">'+(x.t==='rf'?'Warnzeichen':'Harmlose Aussage')+(x.p==null?' – besprochen':' – '+x.p+' % der Klasse richtig')+'</li>'}).join('');
+ r.innerHTML='<div class="sqbox" role="dialog" aria-modal="true"><h3>Nachbesprechung</h3>'+(out?'<p class="sqqh">'+out+'</p>':'')+'<ul class="sqrl">'+li+'</ul><div class="sqb"><button class="main" data-sqrv="chk">Protokoll auswerten</button><button data-sqrv="neu">Neuer Fall</button>'+(cls()&&SQ.k===k?'<button data-sqrv="bq">Zurück zum Beamer-Quiz</button>':'')+'<button data-sqrv="x">Schliessen</button></div></div>';
+ w.appendChild(r)}
+setInterval(function(){var A=window.__SIMS;if(!A)return;Object.keys(A).forEach(function(k){var S=A[k],w=W(k);if(!S||!w||w.hidden&&!(S._q||S._qh))return;
+ if(S.rf&&S.rf.shown&&!S._q&&!S.done){S._q=1;pause(k);if(cls()&&SQ.k===k)classAsk(k,'rf',S.rf.txt);else localAsk(k,'rf',S.rf.txt);return}
+ if(S.harm&&S.harm.shown&&!S._qh&&!S.done&&!(S.rf&&S.rf.shown)){S._qh=1;pause(k);if(cls()&&SQ.k===k)classAsk(k,'h',S.harm.txt);else localAsk(k,'h',S.harm.txt);return}
+ if(S.done&&!S._rv&&w.classList.contains('beamer')){S._rv=1;setTimeout(function(){review(k)},1500)}})},250);
+})();/*<SIMQJS*/</script>
 <script>/*PEDJS>*/
 (function(){var $=function(i){return document.getElementById(i)},v=function(i){var e=$(i);return e?String(e.value||'').trim():''},n=function(i){var x=parseFloat(v(i).replace(',','.'));return isFinite(x)?x:0};
  function upd(){var ov=$('prof');if(!ov||!ov.querySelector('.pedit'))return;
