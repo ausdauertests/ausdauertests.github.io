@@ -338,6 +338,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -5451,7 +5454,7 @@ ${S.res?`<p>Résultat : ${S.res.ok} sur ${S.res.n} correct · erreurs : ${E(derr
 
 const MSK='ausdauer-messungen-v1',MTID=k=>Object.keys(T).find(t=>T[t].k===k);
 let MCOL=null,MON=false,MSEL=new Set(),MSQ='';
-function msAll(){try{const a=JSON.parse(localStorage.getItem(MSK)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object'):[]}catch(e){return[]}}/* Master-Test 15.12. kaputte Eintraege */
+function msAll(){try{const a=JSON.parse(localStorage.getItem(MSK)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object').map(x=>{if(!x.snap||typeof x.snap!=='object')x.snap={title:String(x.title||x.tl||x.t||'Mesure'),big:'',rows:[]};else if(x.snap.title==null)x.snap.title='Mesure';return x}):[]}catch(e){return[]}}/* Master-Test 15.12. kaputte Eintraege */
 function msPut(L){try{localStorage.setItem(MSK,JSON.stringify(L));return true}catch(e){return false}}
 const msTxt=el=>{if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('button.ti,.sr,small').forEach(x=>x.remove());return c.innerText.replace(/\s+\n/g,'\n').replace(/[ \t]+/g,' ').trim()};
 const msNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
