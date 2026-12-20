@@ -350,6 +350,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -2948,7 +2951,7 @@ const NEWS=[
 {id:'n261220p1',d:'2026-12-20',r:['doz','admin'],go:'',ic:'chat',t:['Klasse einladen und erinnern','Invite and remind your class'],x:['Unter Klassen › Klasse: Einladung per WhatsApp, Teams oder E-Mail schicken und Inaktive mit einer Nachricht erinnern.','Under Classes › class: send the invitation via WhatsApp, Teams or email and remind inactive learners with a message.']},
  {id:'n261219d1',img:'media/nw/leiste-{L}.webp',d:'2026-12-19',r:['stud','doz','coach','basis'],go:'',ic:'dock',t:['Leiste unten selbst anordnen','Arrange the bottom bar yourself'],x:['Start steht jetzt in der Mitte. Einen Knopf unten lange drücken: verschieben, weg oder dazu.','Start is now in the middle. Press and hold a button at the bottom: move, remove or add.']},{id:'n261219t7',img:'media/nw/tests-{L}.webp',d:'2026-12-19',r:['coach','basis'],go:'tests',ic:'test',t:['Tests schneller finden','Find tests faster'],x:['Unter Tests: Ausdauer, Kraft und Lebensstil umschalten oder wischen. Lange drücken zeigt eine Kurzinfo, passende Tests sind grün.','In Tests: switch or swipe between endurance, strength and lifestyle. Press and hold for a quick info; suitable tests are green.']},
  {id:'n261220c2',d:'2026-12-20',r:['doz','coach','admin'],go:'',ic:'task',t:['Kunden-App: Codes für alle auf einmal','Client app: codes for everyone at once'],x:['Kunde antippen und der Code ist da – oder mit «Codes für alle» alle erstellen und per WhatsApp oder als Karten schicken.','Tap a client and the code is ready – or create all with “Codes for everyone” and send them via WhatsApp or as cards.']},
- {id:'n261220v1',d:'2026-12-20',r:['coach','basis','admin'],go:'',ic:'test',t:['Live-Test: Sattelhöhe merken, Live-Grafik','Live test: saved saddle height, live chart'],x:['Sattel und Lenker werden gespeichert und beim Retest eingetragen. Die Grafik wächst live mit, Notizen stehen als Zeilen.','Saddle and handlebar are saved and filled in at the retest. The chart grows live, notes appear as rows.']},
+ {id:'n261220a3',d:'2026-12-20',r:['coach','basis','admin'],go:'',ic:'test',t:['Live-Test: Lastansage und automatisches Ende','Live test: load prompts and auto end'],x:['Die App zeigt die nächste Last mit Countdown, PWC endet nach der Stufe mit Ziel-HF, Åstrand startet und endet von selbst.','The app shows the next load with a countdown, PWC ends after the stage with target HR, Åstrand starts and ends by itself.']},{id:'n261220a4',d:'2026-12-20',r:['stud','doz','coach','basis','admin'],go:'',ic:'card',t:['Mein Profil mit Visitenkarte','My profile with business card'],x:['Tippe auf deine Profilkarte: Profilbild, Angaben und eine Visitenkarte mit QR zum direkten Speichern.','Tap your profile card: profile photo, details and a business card with a QR code to save directly.']},{id:'n261220v1',d:'2026-12-20',r:['coach','basis','admin'],go:'',ic:'test',t:['Live-Test: Sattelhöhe merken, Live-Grafik','Live test: saved saddle height, live chart'],x:['Sattel und Lenker werden gespeichert und beim Retest eingetragen. Die Grafik wächst live mit, Notizen stehen als Zeilen.','Saddle and handlebar are saved and filled in at the retest. The chart grows live, notes appear as rows.']},
  {id:'n261220k2',d:'2026-12-20',r:['stud'],go:'cards',ic:'card',t:['Lernkarten neu: umdrehen, wischen, merken','Flashcards: flip, swipe, save'],x:['Die Karte dreht sich zur Lösung, du wischst weiter, merkst Karten mit dem Stern und sagst, wie sicher du warst.','The card flips to the solution, you swipe on, save cards with the star and say how sure you were.']},
  {id:'n261220f1',d:'2026-12-20',r:['stud'],go:'cards',ic:'card',t:['Fehlerheft und Rechnen mit Eingabe','Mistake log and typed answers'],x:['Das Fehlerheft sammelt alle Karten, die du falsch hattest. Bei Rechenkarten tippst du dein Ergebnis selbst ein.','The mistake log collects all cards you got wrong. On calculation cards you type in your own result.']},
  {id:'n261220a1',d:'2026-12-20',r:['doz'],go:'',ic:'doc',t:['Auftrag mit Rechenaufgaben','Assignment with calculations'],x:['Im Lernkarten-Test kannst du das Thema «Rechnen im Training» wählen. Lernende haben dabei den Rechner.','In the flashcard test you can choose “Calculations in training”. Learners get the calculator.']},
@@ -6381,10 +6384,10 @@ function synS(){try{return JSON.parse(localStorage.getItem(SYK)||'{}')}catch(e){
 function synW(o){try{localStorage.setItem(SYK,JSON.stringify(o))}catch(e){}}
 function synH(v){const t=JSON.stringify(v);let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)+t.length.toString(36)}
 function synCons(){const K=kdAll(),M={};K.forEach(c=>{if(c.cons)M[String(c.n||'').trim().toLowerCase()]=1});return M}
-function synLocal(){const out={},M=synCons(),b=BR();if(b&&(b.name||b.logo||b.line))out['brand:main']=b;kdAll().forEach(c=>{if(c.cons&&c.id)out['kd:'+c.id]=c});msAll().forEach(m=>{if(m.id&&M[String(m.p||'').trim().toLowerCase()])out['ms:'+m.id]=m});synKms().forEach(m=>{if(m&&m.id&&M[String(m.p||'').trim().toLowerCase()])out['kms:'+m.id]=m});try{const LS=JSON.parse(localStorage.getItem('oxivo-lss')||'{}');Object.keys(LS).forEach(k=>{if(LS[k]&&M[k])out['lss:'+k]=LS[k]})}catch(e){}try{const g=window.oxGdLocal&&window.oxGdLocal();if(g)out['set:intro']=g}catch(e){}return out}
+function synLocal(){const out={},M=synCons(),b=BR();if(b&&(b.name||b.logo||b.line))out['brand:main']=b;kdAll().forEach(c=>{if(c.cons&&c.id)out['kd:'+c.id]=c});msAll().forEach(m=>{if(m.id&&M[String(m.p||'').trim().toLowerCase()])out['ms:'+m.id]=m});synKms().forEach(m=>{if(m&&m.id&&M[String(m.p||'').trim().toLowerCase()])out['kms:'+m.id]=m});try{const LS=JSON.parse(localStorage.getItem('oxivo-lss')||'{}');Object.keys(LS).forEach(k=>{if(LS[k]&&M[k])out['lss:'+k]=LS[k]})}catch(e){}try{const g=window.oxGdLocal&&window.oxGdLocal();if(g)out['set:intro']=g}catch(e){}try{const me=window.oxMe&&window.oxMe.local();if(me)out['set:me']=me}catch(e){}return out}
 function synKms(){try{const a=JSON.parse(localStorage.getItem('oxivo-kraft-ms')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
 function synApply(rows,S){rows=(rows||[]).filter(r=>r&&r.k!=='lss');if(!rows.length)return 0;let K=kdAll(),M=msAll(),KM=synKms(),ch=0,brand=false,kch=false;const L=synLocal();
- rows.forEach(r=>{const key=r.k+':'+r.id,loc=L[key],dirty=loc&&S.h[key]&&synH(loc)!==S.h[key];if(r.k==='set'){try{window.oxGdApply&&window.oxGdApply(r)}catch(e){}if(!dirty){if(r.x)delete S.h[key];else S.h[key]=synH(r.d)}return}
+ rows.forEach(r=>{const key=r.k+':'+r.id,loc=L[key],dirty=loc&&S.h[key]&&synH(loc)!==S.h[key];if(r.k==='set'){try{window.oxGdApply&&window.oxGdApply(r)}catch(e){}if(r.id==='me'){try{window.oxMe&&window.oxMe.apply(r)}catch(e){}}if(!dirty){if(r.x)delete S.h[key];else S.h[key]=synH(r.d)}return}
   if(dirty)return;
   if(r.k==='brand'){if(r.x){try{localStorage.removeItem('oxivo-brand')}catch(e){}}else{try{localStorage.setItem('oxivo-brand',JSON.stringify(r.d||{}))}catch(e){}}brand=true}
   else{if(r.k==='kms')kch=true;const A=r.k==='kd'?K:r.k==='kms'?KM:M,i=A.findIndex(x=>x.id===r.id);if(r.x){if(i>=0)A.splice(i,1)}else if(r.d){if(i>=0)A[i]=r.d;else A.push(r.d)}}
@@ -13390,7 +13393,136 @@ setInterval(run,800);run()})();/*<GRFXJS*/</script><script>/*MDTKJS>*/
     .catch(err=>{y.disabled=false;y.textContent=lab;const m=String(err&&err.message||'');if(m){const p=document.createElement('p');p.className='xmerr';p.textContent=m;r.querySelector('.xmrb').before(p)}else{try{typeof window.oxNvSet==='function'&&window.oxNvSet('abo')}catch(x){}}})}},true);
 })();
 /*<MDTKJS*/</script>
-<div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
+<style id="meprof">/*MEPROF>*/#nvpg .nvdark.mecard{cursor:pointer;position:relative;padding-right:46px;transition:transform .12s ease}
+#nvpg .nvdark.mecard:active{transform:scale(.985)}
+#nvpg .nvdark.mecard .mechev{position:absolute;right:16px;top:50%;width:22px;height:22px;margin-top:-11px;opacity:.55}
+#nvpg .nvdark.mecard .nvav2{position:relative;overflow:visible}
+.mecam{position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:var(--t,#2c2e33);color:var(--bg,#fff);display:grid;place-items:center;border:2px solid var(--bg,#fff)}
+.mecam svg{width:14px;height:14px}
+.mefoto{background-size:cover!important;background-position:center!important;color:transparent!important}
+#nvpg .nvdark.mecard .nvpro{cursor:pointer}
+#nvpg .nvstat[data-melink]{cursor:pointer;position:relative}
+#nvpg .nvstat[data-melink]:active{transform:scale(.97)}
+#nvpg .nvstat[data-melink]::after{content:attr(data-nox);position:absolute;right:10px;top:10px;width:7px;height:7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);opacity:.35}
+#meov,#mecv{position:fixed;inset:0;z-index:9200;background:rgb(0 0 0/.42);display:grid;place-items:center;padding:16px}
+#meov .mew,#mecv .mew{width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg,#fff);color:var(--ink);border-radius:24px;box-shadow:0 24px 60px rgb(0 0 0/.3);padding:18px}
+.mehd{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.mehd .meav{width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:26px;background:var(--ktrow,#f4f5f7);border:3px solid var(--line,#dcdee1);position:relative;cursor:pointer;padding:0;color:var(--ink)}
+.mehd .meav.gold{border-color:#c9971a}
+.mehd b{display:block;font-size:21px;line-height:1.2}
+.mehd small{display:block;opacity:.7;font-size:13.5px;margin-top:2px}
+.mehd .mex{margin-left:auto;align-self:flex-start;width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#dcdee1);background:none;color:inherit;display:grid;place-items:center;cursor:pointer;flex:none}
+.mehd .mex svg,.merow svg{width:20px;height:20px}
+.mesec{border:1px solid var(--line,#dcdee1);border-radius:18px;padding:12px 14px;margin:0 0 12px}
+.mesec h3{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.mef{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mef label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;min-width:0}
+.mef label.w{grid-column:1/-1}
+.mef input{min-height:44px;border-radius:12px;border:1px solid var(--line,#ccc);padding:0 12px;font:inherit;font-size:15px;background:var(--card,#fff);color:inherit;min-width:0}
+.menote{font-size:12px;opacity:.65;margin:8px 0 0}
+.merow{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 4px;border:0;border-top:1px solid var(--line,#e3e4e6);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.merow:first-of-type{border-top:0}
+.merow span{flex:1;min-width:0}.merow span b{display:block;font-size:15px}.merow span small{display:block;opacity:.65;font-size:12.5px}
+.mebtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.mebtns button{flex:1 1 140px;white-space:nowrap;padding:0 12px;min-height:48px;border-radius:14px;border:1px solid var(--t,#2c2e33);background:none;color:inherit;font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.mebtns button.main{background:var(--t,#2c2e33);color:var(--bg,#fff)}
+.mebtns button svg{width:18px;height:18px}
+.mevk{border-radius:20px;padding:18px;background:linear-gradient(160deg,#2b2d32,#121316 70%);color:#fff;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-bottom:14px}
+.mevk .vav{width:56px;height:56px;border-radius:50%;background:#fff;color:#16171a;display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:10px;border:2px solid #fff}
+.mevk .vav.gold{border-color:#c9971a}
+.mevk b{display:block;font-size:19px}.mevk .vfn{font-size:13px;opacity:.78;margin-top:2px}
+.mevk ul{list-style:none;margin:10px 0 0;padding:0;font-size:13px;display:grid;gap:4px;word-break:break-word}
+.mevk .vqr{background:#fff;border-radius:12px;padding:6px;width:118px}
+.mevk .vqr svg{display:block;width:100%;height:auto}
+.mevk .vlg{grid-column:1/-1;font-size:11px;opacity:.6;letter-spacing:.06em}
+@media (max-width:400px){.mef{grid-template-columns:1fr}.mevk{grid-template-columns:1fr}.mevk .vqr{width:132px}}/*<MEPROF*/</style><script>/*MEPROFJS>*/(function(){
+const LS='oxivo-me',LF='oxivo-mefoto',$=s=>document.querySelector(s),H=document.documentElement;
+const sv=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const I={chev:'<path d="M9 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',card:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.6-1.6 1.7-2.3 3-2.3s2.4.7 3 2.3M14 10h4M14 13h4"/>',crown:'<path d="M4 17h16l-1.5-9-4.5 4-2-6-2 6-4.5-4z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',share:'<path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/>',print:'<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){return {}}};
+const BM={st:'name',loc:'city',mail:'mail',tel:'tel',web:'web'};
+const free=()=>H.classList.contains('oxfree');
+const brand=()=>{if(free())return {};try{return JSON.parse(localStorage.getItem('oxivo-brand')||'{}')||{}}catch(e){return {}}};
+const val=k=>{const g=get();if(g[k])return g[k];const b=brand();return BM[k]&&b[BM[k]]?String(b[BM[k]]):''};
+const syn=()=>{try{window.synSoon&&window.synSoon()}catch(e){}};
+const put=o=>{o.u=Date.now();try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}syn()};
+const foto=()=>{try{return localStorage.getItem(LF)||''}catch(e){return ''}};
+const role=()=>{try{return window.oxNav2&&window.oxNav2.R?window.oxNav2.R():''}catch(e){return ''}};
+const trainer=r=>r==='pro'||r==='basis'||r==='coach';
+const T=window.F?((t,o)=>window.F(t,o)):((t,o)=>o?t.replace(/\{(\w+)\}/g,(m,k)=>o[k]):t);
+function acc(){try{return (window.oxAcc&&window.oxAcc())||{}}catch(e){return {}}}
+function baseName(){const t=$('#oxtop .oxtnm b');let n=t&&t.firstChild?t.firstChild.textContent:'';if(!n){try{n=(typeof spName==='function'&&spName())||acc().l||''}catch(e){n=acc().l||''}}return String(n).trim()}
+function name(){return (get().n||baseName()||'').trim()}
+function ini(n){const a=String(n||'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(/\s+/).filter(Boolean).slice(0,2);return a.map(w=>w[0]).join('').toUpperCase()||'?'}
+function rlTxt(r){return ({stud:'Lernende',doz:'Dozierende',basis:'Trainer/in · Basis',pro:'Trainer/in · Pro',coach:'Trainer/in',admin:'Admin'})[r]||''}
+function paint(){const f=foto(),sig=f?String(f.length)+f.slice(-24):'';
+ document.querySelectorAll('#nvpg .nvdark.mecard .nvav2,#oxdock [data-nv="prof"] .nvav,#oxtop .oxtav,.st2pt .st2av,#meov .meav,#mecv .vav').forEach(el=>{if((el.dataset.mef||'')===sig)return;el.dataset.mef=sig;
+  if(f){el.style.backgroundImage='url("'+f+'")';el.classList.add('mefoto')}else{el.style.backgroundImage='';el.classList.remove('mefoto')}})}
+function pick(){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const fl=i.files&&i.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const S=320,z=0,c=document.createElement('canvas');c.width=c.height=S;const k=Math.min(img.width,img.height),x=c.getContext('2d');x.drawImage(img,(img.width-k)/2,(img.height-k)/2,k,k,z,z,S,S);
+  try{localStorage.setItem(LF,c.toDataURL('image/jpeg',.82))}catch(e){toast(T('Foto zu gross – bitte ein anderes wählen'));return}put(get());paint();if($('#meov'))meOpen();toast(T('Profilbild gespeichert'))};img.src=r.result};r.readAsDataURL(fl)};i.click()}
+function toast(t){try{if(window.oxToast)window.oxToast(t)}catch(e){}}
+function mark(){const p=$('#nvpg');if(!p||p.hidden||p.dataset.k!=='prof')return;const c=p.querySelector('.nvgrid .nvdark');if(!c||c.querySelector('.nvlb'))return;
+ if(!c.classList.contains('mecard')){c.classList.add('mecard');c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-label',T('Mein Profil öffnen'));c.insertAdjacentHTML('beforeend','<span class="mechev">'+sv(I.chev)+'</span>');
+  const a=c.querySelector('.nvav2');if(a&&!a.querySelector('.mecam')){a.insertAdjacentHTML('beforeend','<span class="mecam" data-mepic aria-label="'+esc(T('Profilbild ändern'))+'">'+sv(I.cam)+'</span>')}
+  const pr=c.querySelector('.nvpro');if(pr){pr.dataset.meabo='1';pr.setAttribute('role','button');pr.setAttribute('aria-label',T('Abo ansehen'))}
+  const g=get(),nb=c.querySelector('b');if(g.n&&nb&&nb.firstChild&&nb.firstChild.nodeType===3)nb.firstChild.textContent=g.n}
+ const r=role();{const S=p.querySelectorAll('.nvstats .nvstat');const L=trainer(r)?['lyku','ms','lyrt']:r==='stud'?['lern','rang','lern']:['kla','ko','ko'];S.forEach((s,i)=>{if(s.dataset.melink||!L[i])return;s.dataset.melink=L[i];s.dataset.nox='';s.setAttribute('role','button');s.tabIndex=0})}
+ paint()}
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;mark();paint()})}).observe(document.body,{childList:true,subtree:true});
+function meOpen(){const r=role(),A=acc(),g=get(),n=name(),f=foto(),isP=r==='pro';let o=$('#meov');if(o)o.remove();o=document.createElement('div');o.id='meov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',T('Mein Profil'));
+ const fld=(k,l,ph,w,ty)=>'<label'+(w?' class="w"':'')+'>'+l+'<input data-mek="'+k+'" type="'+(ty||'text')+'" value="'+esc(val(k))+'" placeholder="'+esc(ph)+'" autocomplete="off"></label>';
+ const tr=true,st=r==='stud',pb=isP?'<i class="nvpro" data-meabo>PRO</i>':'';
+ o.innerHTML='<div class="mew"><div class="mehd"><button type="button" class="meav'+(isP?' gold':'')+'" data-mepic aria-label="'+esc(T('Profilbild ändern'))+'">'+esc(ini(n))+'<span class="mecam">'+sv(I.cam)+'</span></button><div style="min-width:0"><b>'+esc(n||T('Mein Profil'))+pb+'</b><small>'+esc(rlTxt(r))+'</small></div><button type="button" class="mex" data-mex aria-label="'+esc(T('Schliessen'))+'">'+sv(I.x)+'</button></div>'+
+ (tr?'<section class="mesec"><h3>'+T('Angaben für Visitenkarte')+'</h3><div class="mef">'+(st?'':fld('n',T('Name'),baseName()||T('Vorname Nachname'),1))+fld('fn',T('Funktion'),T('z. B. Personal Trainer'),1)+fld('st',T(st?'Lehrbetrieb':'Studio oder Betrieb'),T('z. B. Fitnessstudio'))+fld('loc',T('Ort'),T('z. B. Basel'))+fld('mail',T('E-Mail'),'name@example.com',0,'email')+fld('tel',T('Telefon'),'+41 …',0,'tel')+(st?'':fld('web',T('Webseite'),'www.example.ch',1,'url'))+'</div><p class="menote">'+T(st?'Wird nur auf diesem Gerät gespeichert.':'Gilt auch für den Briefkopf deiner Berichte und wird mit deinem Konto gesichert.')+'</p></section>':'')+
+ '<section class="mesec"><h3>'+T('Konto')+'</h3>'+
+ (tr?'<button type="button" class="merow" data-mevk>'+sv(I.card)+'<span><b>'+T('Visitenkarte mit QR')+'</b><small>'+T(trainer(r)?'Kunden scannen und speichern deinen Kontakt':'Andere scannen und speichern deinen Kontakt')+'</small></span>'+sv(I.chev)+'</button>':'')+
+ (r==='pro'||r==='basis'?'<button type="button" class="merow" data-meabo>'+sv(I.crown)+'<span><b>'+T(isP?'Abo Pro':'Pro freischalten')+'</b><small>'+T(isP?'Status, Inhalt und Verwaltung':'Kraft, Lebensstil, Team und mehr')+'</small></span>'+sv(I.chev)+'</button>':'')+
+ (r==='stud'&&typeof spOpen==='function'?'<button type="button" class="merow" data-mesp>'+sv(I.user)+'<span><b>'+T('Name und PIN')+'</b><small>'+T('Profil einrichten oder ändern')+'</small></span>'+sv(I.chev)+'</button>':'')+
+ '<button type="button" class="merow" data-meset>'+sv(I.gear)+'<span><b>'+T('Einstellungen')+'</b><small>'+T('Konto, Darstellung, Sprache')+'</small></span>'+sv(I.chev)+'</button>'+
+ (f?'<button type="button" class="merow" data-mefdel>'+sv(I.trash)+'<span><b>'+T('Profilbild entfernen')+'</b><small>'+T('Wieder mit Initialen')+'</small></span></button>':'')+'</section>'+
+ (tr?'<div class="mebtns"><button type="button" class="main" data-mevk>'+sv(I.card)+T('Visitenkarte')+'</button></div>':'')+'</div>';
+ document.body.appendChild(o);paint();(o.querySelector('[data-mex]')||o).focus()}
+function cur(){const o={};['fn','st','loc','mail','tel','web'].forEach(k=>{const v=val(k);if(v)o[k]=v});return o}
+function vcard(g,n){const e=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,' ');const p=String(n||'').trim().split(/\s+/),nn=p.length>1?p.pop():'',vn=p.join(' ')||n;
+ return ['BEGIN:VCARD','VERSION:3.0','N:'+e(nn)+';'+e(vn)+';;;','FN:'+e(n),g.st?'ORG:'+e(g.st):'',g.fn?'TITLE:'+e(g.fn):'',g.tel?'TEL;TYPE=CELL:'+e(g.tel):'',g.mail?'EMAIL:'+e(g.mail):'',g.loc?'ADR;TYPE=WORK:;;;'+e(g.loc)+';;;':'',g.web?'URL:'+e(g.web):'','END:VCARD'].filter(Boolean).join('\n')}
+function vkHTML(){const g=cur(),n=name(),r=role(),f=foto();const L=[g.st,g.loc,g.tel,g.mail,g.web].filter(Boolean);
+ return '<div class="mevk"><div><div class="vav'+(r==='pro'?' gold':'')+'">'+esc(ini(n))+'</div><b>'+esc(n)+'</b><div class="vfn">'+esc(g.fn||rlTxt(r))+'</div>'+(L.length?'<ul>'+L.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div><div class="vqr">'+(typeof qrSVG==='function'?qrSVG(vcard(g,n)):'')+'</div><div class="vlg">OXIVO · '+T('Kontakt speichern: Kamera aufs Bild halten')+'</div></div>'}
+function vkOpen(){const g=cur();if(!g.tel&&!g.mail){toast(T('Trag zuerst Telefon oder E-Mail ein'));const i=$('#meov [data-mek="tel"]');if(i)i.focus();if($('#meov'))return}
+ let o=$('#mecv');if(o)o.remove();o=document.createElement('div');o.id='mecv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',T('Visitenkarte'));
+ o.innerHTML='<div class="mew"><div class="mehd"><div style="min-width:0"><b>'+T('Visitenkarte')+'</b><small>'+T('Zeigen, teilen oder drucken')+'</small></div><button type="button" class="mex" data-mecx aria-label="'+esc(T('Schliessen'))+'">'+sv(I.x)+'</button></div>'+vkHTML()+
+ '<div class="mebtns"><button type="button" class="main" data-meshare>'+sv(I.share)+T('Kontakt teilen')+'</button><button type="button" data-meprint>'+sv(I.print)+T('Drucken')+'</button></div></div>';document.body.appendChild(o);paint()}
+async function share(){const g=cur(),n=name(),v=vcard(g,n);try{const fl=new File([v],(n||'contact').replace(/[^\w\u00C0-\u024F-]+/g,'_')+'.vcf',{type:'text/vcard'});if(navigator.canShare&&navigator.canShare({files:[fl]})){await navigator.share({files:[fl],title:n});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const t=[n,g.fn,g.st,g.loc,g.tel,g.mail,g.web].filter(Boolean).join('\n');try{if(navigator.share){await navigator.share({title:n,text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(t);toast(T('Kontakt kopiert'))}catch(e){}}
+function prn(){const css=[...document.querySelectorAll('style')].map(s=>s.textContent).filter(t=>t.includes('.mevk')).join('');const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.appendChild(f);
+ const fo=foto(),av=fo?'.vav{background:url("'+fo+'") center/cover;color:transparent!important}':'';
+ f.srcdoc='<!doctype html><html><head><meta charset="utf-8"><style>'+css+av+'body{font-family:system-ui,sans-serif;margin:16mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}.mevk{width:85mm;box-sizing:border-box;font-size:11px}.mevk .vqr{width:28mm}</style></head><body>'+vkHTML()+'</body></html>';
+ f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(()=>f.remove(),1500)}}
+function saveField(i){const g=get(),k=i.dataset.mek,v=i.value.trim();if(v)g[k]=v;else delete g[k];put(g);
+ if(BM[k]&&!free()){const b=brand();if(v)b[BM[k]]=v;else delete b[BM[k]];b.v2=1;try{localStorage.setItem('oxivo-brand',JSON.stringify(b));typeof brRefresh==='function'&&brRefresh(true)}catch(e){}}if(i.dataset.mek==='n'){const b=$('#meov .mehd b');if(b&&b.firstChild)b.firstChild.textContent=v||baseName()}}
+document.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('#meov [data-mek]');if(i)saveField(i)});
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+ if(t.closest('#meov [data-mex]')||t.id==='meov'){$('#meov').remove();const p=$('#nvpg');if(p&&p.dataset.k==='prof'&&!p.hidden&&window.oxNav2)try{window.oxNav2.go('prof')}catch(x){}return}
+ if(t.closest('#mecv [data-mecx]')||t.id==='mecv'){$('#mecv').remove();return}
+ if(t.closest('#mecv [data-meshare]')){share();return}if(t.closest('#mecv [data-meprint]')){prn();return}
+ if(t.closest('#meov [data-mevk]')){vkOpen();return}
+ if(t.closest('#meov [data-meset]')){$('#meov').remove();if(window.oxNvSet)window.oxNvSet('');return}
+ if(t.closest('#meov [data-mesp]')){$('#meov').remove();spOpen();return}
+ if(t.closest('#meov [data-mefdel]')){try{localStorage.removeItem(LF)}catch(x){}put(get());paint();meOpen();return}
+ const c=t.closest('#nvpg .nvdark.mecard,#meov');
+ if(c&&t.closest('[data-mepic]')){e.preventDefault();e.stopPropagation();pick();return}
+ if(c&&t.closest('[data-meabo]')){e.preventDefault();e.stopPropagation();if(typeof aboOpen==='function'&&role()==='pro')aboOpen();else{const b=document.querySelector('[data-nvpro]');if(b)b.click();else if(typeof aboOpen==='function')aboOpen()}return}
+ if(t.closest('#nvpg .nvdark.mecard')){e.preventDefault();e.stopPropagation();meOpen();return}
+ const s=t.closest('#nvpg .nvstat[data-melink]');if(s){e.preventDefault();e.stopPropagation();const k=s.dataset.melink;const cl=x=>{const b=document.querySelector('#nvpg '+x);if(b)b.click();return !!b};
+ if(k==='ms')cl('[data-nvms]');else if(k==='lern')cl('[data-nvlern]');else if(k==='rang'){if(typeof rkPop==='function')rkPop()}else if(k==='kla'){try{window.oxNav2.go('kla')}catch(x){}}else if(k==='ko'){if(!cl('[data-nvgo="#kontrolle"]'))location.hash='#kontrolle'}else{const x=document.createElement('button');x.dataset.lygo=k;x.hidden=true;document.body.appendChild(x);x.click();x.remove()}}
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const v=$('#mecv');if(v){v.remove();e.stopPropagation();return}const o=$('#meov');if(o){o.remove();e.stopPropagation();return}}
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#nvpg .nvdark.mecard,#nvpg .nvstat[data-melink]')){e.preventDefault();e.target.click()}},true);
+function local(){const g=get(),f=foto();if(!g.u&&!f)return null;const o=Object.assign({},g);if(f)o.f=f;return o}
+function apply(r){if(!r||r.x||!r.d)return;const d=r.d,g=get();if((+d.u||0)<=(+g.u||0))return;const o=Object.assign({},d);delete o.f;try{localStorage.setItem(LS,JSON.stringify(o));if(d.f)localStorage.setItem(LF,d.f);else localStorage.removeItem(LF)}catch(e){}paint();const p=$('#nvpg');if(p&&!p.hidden&&p.dataset.k==='prof'&&!$('#meov'))try{window.oxNav2.go('prof')}catch(e){}}
+window.oxMe={open:meOpen,card:vkOpen,paint,vcard,local,apply};
+})();/*<MEPROFJS*/</script><div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:9px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Installieren</button>
 <button id="instx" aria-label="Schliessen" style="background:none;border:0;color:#141414;font-size:22px;min-height:40px;padding:0 6px">×</button></div>
