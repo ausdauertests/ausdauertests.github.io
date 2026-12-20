@@ -326,6 +326,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -2931,6 +2934,7 @@ const NEWS=[
  {id:'n261220c1',d:'2026-12-20',r:['stud','doz'],go:'cards',ic:'card',t:['Cartes de calcul','Cartes de calcul'],x:['Nouveau dossier « Calculs à l’entraînement » avec 16 exercices. Le bouton « Calculatrice » ouvre directement la bonne formule.','Nouveau dossier « Calculs à l’entraînement » avec 16 exercices. Le bouton « Calculatrice » ouvre directement la bonne formule.']},
  {id:'n261220g1',d:'2026-12-20',r:['stud'],go:'cards',ic:'card',t:['Objectif du jour pour les cartes','Objectif du jour pour les cartes'],x:['Fixe-toi un objectif du jour (5 à 30 cartes) et enchaîne les jours.','Set a daily goal (5 to 30 cards) and build a streak.']},
  {id:'n261220k1',d:'2026-12-20',r:['doz'],go:'',ic:'cls',t:['Thèmes de la classe','Thèmes de la classe'],x:['Dans le contrôle, tu vois par classe quels thèmes des cartes posent encore problème – sans noms.','Dans le contrôle, tu vois par classe quels thèmes des cartes posent encore problème – sans noms.']},
+ {id:'n261220s6',d:'2026-12-20',r:['doz','admin'],go:'',ic:'stat',t:['Simulation : ralenti et temps de réaction','Simulation: slow motion and reaction time'],x:['Débriefing avec une frise de tous les moments, le temps de réaction de la classe et le signe d’alerte au ralenti.','Débriefing avec une frise de tous les moments, le temps de réaction de la classe et le signe d’alerte au ralenti.']},
  {id:'n261220s4',d:'2026-12-20',r:['doz','admin'],go:'',ic:'stat',t:['Simulation : la classe signale au téléphone','Simulation: class reports on phones'],x:['Bouton d’alarme sur le téléphone, rôles, questions de protocole et de calcul à la fin, accéléré et remise des prix.','Alarm button on phones, roles, log and calculation questions at the end, fast-forward and award ceremony.']},
  {id:'n261220s5',d:'2026-12-20',r:['stud'],go:'',ic:'stat',t:['Bouton d’alarme dans la simulation','Bouton d’alarme dans la simulation'],x:['Si tu vois un signe d’alerte au projecteur, appuie sur «Stop» sur ton téléphone. Tu n’as qu’un essai.','If you see a warning sign on the projector, press «Stop» on your phone. You only have one try.']},
  {id:'n261220s3',d:'2026-12-20',r:['doz','admin'],go:'',ic:'stat',t:['Observer : désormais dans les 7 tests','Observer : désormais dans les 7 tests'],x:['La simulation vidéo existe désormais aussi sur tapis roulant, sur piste et à la marche.','The video simulation is now also available on the treadmill, on the track and for walking.']},
@@ -11682,6 +11686,8 @@ var css=document.createElement('style');css.textContent=
 '.sqrol .sqrg b{font-size:clamp(20px,1.9vw,30px)}.sqrol .sqrg small{font-size:clamp(14px,1.15vw,18px)}.sqrol .sqrg p{font-size:clamp(18px,1.6vw,26px);font-weight:700}.sqrol .sqqh{font-size:clamp(16px,1.4vw,22px)}'+
 'html body #sq.sqal h3{font-size:clamp(19px,5.2vw,24px)!important;text-transform:none!important;letter-spacing:0!important;line-height:1.3!important}'+
 '.simwrap.beamer .sqrev .sqrl{max-height:56vh;overflow:auto}'+
+'.sqtl{margin:12px 0 0;padding:12px 14px 8px;border-radius:14px;background:var(--card,#f3f3f1)}.sqtl svg{display:block;width:100%;height:auto}.sqtl .ta{stroke:#8a8a8a;stroke-width:3;stroke-linecap:round}.sqtl .tk{stroke:#8a8a8a;stroke-width:2}.sqtl .tt{font-size:15px;fill:currentColor;opacity:.75}.sqtl .th,.sqtg i.th{fill:#9a9a9a;background:#9a9a9a}.sqtl .tw,.sqtg i.tw{fill:var(--bad,#d64563);background:var(--bad,#d64563)}.sqtl .tq{fill:currentColor}.sqtg i.tq{background:currentColor;border-radius:2px}.sqtl .tr,.sqtg i.tr{fill:#2f9e5a;background:#2f9e5a}.sqtl .tf,.sqtg i.tf{fill:#e0782f;background:#e0782f}.sqtg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;font-size:clamp(13px,1.2vw,17px)}.sqtg span{display:inline-flex;align-items:center;gap:6px}.sqtg i{width:12px;height:12px;border-radius:50%;display:inline-block}.sqzl{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgb(10 10 12/.82)}.sqzl .sqbox{max-width:min(960px,96vw)}.sqzv{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}.sqzv video{width:100%;height:100%;object-fit:cover;display:block}.sqzr{position:absolute;inset:0;border-radius:14px;pointer-events:none;box-shadow:inset 0 0 0 4px #9a9a9a}.sqzl.zw .sqzr{box-shadow:inset 0 0 0 5px #d64563;animation:sqzp 1.2s ease-in-out infinite}.sqzl .sqqh small{white-space:nowrap}@keyframes sqzp{50%{box-shadow:inset 0 0 0 11px rgb(214 69 99/.55)}}@media (prefers-reduced-motion:reduce){.sqzl.zw .sqzr{animation:none}}'+
+'.simwrap.beamer .sqrev .sqrl{max-height:38vh}'+
 '@media(min-width:901px){.simwrap.beamer[data-beob] .simctl{padding-left:230px;padding-right:230px}}'+
 '.sbal{position:absolute;left:14px;bottom:14px;z-index:30;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;background:rgb(20 20 22/.7);color:#fff;font-size:15px}.sbal b{font-size:20px}'+
 '.sqrol .sqbox{max-width:980px}.sqrg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0;text-align:left}.sqrg div{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card,#fff)}.sqrg b{display:block;font-size:20px}.sqrg small{display:block;color:var(--sub);margin:2px 0 8px}.sqrg p{margin:0;font-size:17px;line-height:1.4}'+
@@ -11719,12 +11725,14 @@ document.addEventListener('click',function(e){var t=e.target;
  var bo=t.closest&&t.closest('[data-sqbeobgo]');if(bo){SQ=window.__SQ=null;beobStart(bo.dataset.sqbeobgo);return}
  var bk=t.closest&&t.closest('[data-sqback]');if(bk){e.preventDefault();e.stopPropagation();classBack();return}
  var q2=t.closest&&t.closest('[data-sbask]');if(q2){beobAsk(q2.dataset.sbask);return}
+ var zx=t.closest&&t.closest('[data-sqzl]');if(zx){var zo=zx.closest('.sqzl');if(zx.dataset.sqzl==='x'){zo.remove()}else{zlPlay(zo,zx.dataset.sqzl)}return}
  var rv=t.closest&&t.closest('[data-sqrv]');if(rv){var r=rv.closest('.sqrev'),k=r.dataset.k,a=rv.dataset.sqrv;
+  if(a==='zl'){slow(k,r);return}
   if(a==='chk'){var c=document.querySelector('[data-simchk="'+k+'"]');if(c)c.click();setTimeout(function(){revFill(r,k)},150);rv.remove();return}
   r.remove();if(a==='neu'){var bb=W(k)&&W(k).dataset.beob;if(bb){beobStart(bb)}else{var n=document.querySelector('#'+k+'-sim [data-sim="'+k+'"][data-new]');if(n)n.click()}}
   else if(a==='bq'){toBq(k)}else if(a==='aw'){toBq(k);setTimeout(function(){if(typeof window.bqAward==='function')window.bqAward()},700)}else if(a==='x'){var x=document.querySelector('#'+k+'-simw .beamx');if(x&&W(k).classList.contains('beamer'))x.click()}return}
 },true);
-document.addEventListener('keydown',function(e){var o=document.querySelector('.sqq,.sqrev');
+document.addEventListener('keydown',function(e){var o=document.querySelector('.sqzl')||document.querySelector('.sqq,.sqrev');
  if(!o){if((e.key==='q'||e.key==='Q')&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')){var ws=[].slice.call(document.querySelectorAll('.simwrap[data-beob]:not([hidden])')),w=ws.filter(function(x){return x.classList.contains('beamer')})[0]||ws.filter(function(x){return x.getClientRects().length})[0];if(w&&(!$('bq')||$('bq').hidden||!bqOn()||!$('bq').classList.contains('sqmode'))){e.preventDefault();beobAsk(w.id.slice(0,-5))}}return}
  if(e.key==='Escape')return;
  if(e.key===' '||e.key==='Enter'){var b=o.querySelector('.sqb button:not([hidden])');if(b){e.preventDefault();b.click()}}
@@ -11752,10 +11760,10 @@ function beobStart(tid){var k=TN[tid];if(!k||!VELO[tid])return;location.hash='#'
   setTimeout(function(){var w=W(k);if(!w)return;var S=__SIMS[k];if(S){S.rf=null;S.harm=null}
    w.dataset.beob=tid;var sv=$(k+'-svw');var B0=sv&&sv.querySelector('.sbv');if(B0)B0.remove();var B=null;if(!B&&sv){B=document.createElement('div');B.className='sbv';var se=setOf(tid,k);B.dataset.set=se;B.innerHTML=clips(se).map(function(n){return '<video muted playsinline preload="auto" data-n="'+n+'" src="'+vurl(n,se)+'"'+(n==='norm'?' poster="media/simb/'+se+'-poster.jpg"':'')+'></video>'}).join('');sv.appendChild(B)}
    if(!w.querySelector('.sbq')){var q=document.createElement('button');q.type='button';q.className='sbq';q.dataset.sbask=k;q.textContent='Arrêter et demander (Q)';w.appendChild(q)}
-   var fx=$('sq-fast');w._sb={ev:beobPlan(S,B&&B.dataset.set),gAt:null,warnOn:null,i:0,cur:'norm',rt:0,last:null,asked:0,warnAt:null,found:0,slow:0,fast:fx?fx.checked:true,al:(SQ&&SQ.k===k&&SQ.beob&&cls())?{sid:alId(Math.floor(Math.random()*1048575)),n:0,ids:[],cor:{},cnt:{}}:null};play(k,'norm');if(SQ&&SQ.k===k&&cls())roles(k);
+   var fx=$('sq-fast');w._sb={ev:beobPlan(S,B&&B.dataset.set),gAt:null,warnOn:null,i:0,cur:'norm',rt:0,last:null,asked:0,warnAt:null,found:0,slow:0,tl:[],rep:[],fast:fx?fx.checked:true,al:(SQ&&SQ.k===k&&SQ.beob&&cls())?{sid:alId(Math.floor(Math.random()*1048575)),n:0,ids:[],cor:{},cnt:{}}:null};play(k,'norm');if(SQ&&SQ.k===k&&cls())roles(k);
    var bm=w.querySelector('.simctl [data-beam="'+k+'"]');if(!w.classList.contains('beamer')&&bm)bm.click()},250)})()}
 function seg(B,n,v){var h=HOLD[B.dataset.set+'-'+n],d=v.duration||5;return h||[Math.max(0,d-1.9),d-.05]}
-function play(k,n,glimpse){var sv=$(k+'-svw'),B=sv&&sv.querySelector('.sbv'),w=W(k);if(!B||!w._sb)return;var v=B.querySelector('video[data-n="'+n+'"]');if(!v)return;var st=w._sb;st.cur=n;v.loop=n==='norm';v.onended=null;v.ontimeupdate=null;
+function play(k,n,glimpse){var sv=$(k+'-svw'),B=sv&&sv.querySelector('.sbv'),w=W(k);if(!B||!w._sb)return;var v=B.querySelector('video[data-n="'+n+'"]');if(!v)return;var st=w._sb;st.cur=n;if(n!=='norm')st.tl.push({rt:st.rt,n:n});v.loop=n==='norm';v.onended=null;v.ontimeupdate=null;
  var g=WARN[n]?seg(B,n,v):null;try{v.currentTime=g?g[0]:0}catch(e){}
  var show=function(){[].forEach.call(B.querySelectorAll('video.on'),function(o){if(o===v)return;o.classList.remove('on');setTimeout(function(){if(!o.classList.contains('on'))o.pause()},500)});v.classList.add('on')};
  var p=v.play();if(p&&p.then)p.then(show,show);else show();
@@ -11777,7 +11785,7 @@ function obsQ(st,se){var seen=st.warnOn||(st.cur!=='norm'?st.cur:(st.last&&st.rt
  if(seen!=='none')keys.push(seen);shuf(keys);keys.push('none');
  return{seen:seen,D:{h:'Qu’observes-tu ?',q:'Qu’as-tu observé chez la personne ?',o:keys.map(function(x){return OBS[x]}),c:[keys.indexOf(seen)],x:WARN[seen]?'C’était un signe d’alerte. Il n’est apparu que brièvement et revenait sans cesse – la personne ne dit rien. Bien observer en vaut la peine.':seen==='none'?'Rien d’inhabituel pour le moment. Bien de regarder attentivement.':'C’est normal à l’effort et ce n’est pas une raison d’arrêter.'}}}
 function actQ(seen){var w=!!WARN[seen];return{h:'Que fais-tu maintenant ?',q:'Tu as observé la personne. Que fais-tu maintenant ?',o:ACT,c:w?0:1,x:w?'Signe d’alerte : arrêter immédiatement, faire asseoir ou allonger la personne, ne pas la laisser seule, surveiller le pouls et l’état général.':'Pas de raison d’arrêter. Continuer le test, noter les valeurs et garder la personne à l’œil.'}}
-function beobAsk(k){var w=W(k),st=w&&w._sb,S=__SIMS[k];if(!st||!S||S.done||S.phase==='pre'||document.querySelector('.sqq'))return;pause(k);st.asked++;var sb0=$(k+'-svw'),B1=sb0&&sb0.querySelector('.sbv'),O=obsQ(st,B1&&B1.dataset.set),wr=!!WARN[O.seen];
+function beobAsk(k){var w=W(k),st=w&&w._sb,S=__SIMS[k];if(!st||!S||S.done||S.phase==='pre'||document.querySelector('.sqq'))return;pause(k);st.asked++;st.rep.push({rt:st.rt,ok:!!st.warnOn,h:1});var sb0=$(k+'-svw'),B1=sb0&&sb0.querySelector('.sbv'),O=obsQ(st,B1&&B1.dataset.set),wr=!!WARN[O.seen];
  ask(k,O.D,function(p1){log(k,'Observé : '+(O.seen==='none'?'rien d’inhabituel':OBS[O.seen]),p1);ask(k,actQ(O.seen),function(p2){log(k,wr?'Réaction au signe d’alerte':'Réaction : continuer le test',p2);if(wr)st.found=1;abortOrResume(k,wr);if(!wr&&st.al)alStart(k)})})}
 new MutationObserver(function(){var d=$('bq');if(!d||d.hidden)return;
  if(d.classList.contains('sqmode')){var n=d.querySelector('[data-bqnext]');if(n){n.removeAttribute('data-bqnext');n.setAttribute('data-sqback','');n.innerHTML='<i class="ic ic-play"></i>Continuer la simulation'}}
@@ -11798,12 +11806,33 @@ function toBq(k){alStop(k);var w=W(k);if(w&&w.classList.contains('beamer')){var 
  var d=$('bq');if(d&&bqOn()){d.hidden=false;d.classList.remove('sqmode');document.documentElement.classList.add('lvon');window.bqPick()}SQ=window.__SQ=null}
 function revFill(r,k){var p=$(k+'-sres'),f=p&&p.querySelector('.fb');if(!f)return;var ul=r.querySelector('.sqrl');var parts=f.innerHTML.split(/<br\s*\/?>/i),head=parts[0],ms=(parts[1]||'').split(' · ').filter(Boolean);
  ul.insertAdjacentHTML('beforeend','<li>'+head+'</li>'+ms.map(function(m){var t=m.replace(/<[^>]+>/g,'');return '<li class="'+(t.trim()[0]==='✓'?'ok':t.trim()[0]==='✗'?'no':'')+'">'+esc(t)+'</li>'}).join(''))}
+function warnTimes(st){return st.tl.filter(function(e){return WARN[e.n]}).map(function(e){return e.rt})}
+function react(st){var wt=warnTimes(st);if(!wt.length)return '';var d=[];st.rep.forEach(function(r){if(!r.ok)return;var w0=null;wt.forEach(function(t){if(t<=r.rt)w0=t});if(w0!=null)d.push(Math.max(0,r.rt-w0))});
+ if(!d.length)return 'Temps de réaction : personne n’a signalé après le signe d’alerte.';d.sort(function(a,b){return a-b});var av=d.reduce(function(a,b){return a+b},0)/d.length;
+ if(d.length===1)return 'Temps de réaction : signalé env. '+Math.round(d[0])+' s après le signe d’alerte.';
+ return 'Temps de réaction : signalement le plus rapide env. '+Math.round(d[0])+' s, en moyenne env. '+Math.round(av)+' s après le signe d’alerte.'}
+function tline(st){var end=Math.max(st.rt,1),X=function(t){return Math.round(20+960*Math.min(1,t/end))},o='';
+ for(var m=60;m<end;m+=60)o+='<line x1="'+X(m)+'" y1="40" x2="'+X(m)+'" y2="48" class="tk"/>';
+ st.tl.forEach(function(e){var w=!!WARN[e.n];o+='<circle cx="'+X(e.rt)+'" cy="34" r="'+(w?9:7)+'" class="'+(w?'tw':'th')+'"><title>'+esc(OBS[e.n]||e.n)+'</title></circle>'});
+ st.rep.forEach(function(r){var x=X(r.rt);o+=r.h?'<rect x="'+(x-6)+'" y="56" width="12" height="12" rx="2" class="tq"/>':'<path d="M'+(x-7)+' 70L'+x+' 57L'+(x+7)+' 70Z" class="'+(r.ok?'tr':'tf')+'"/>'});
+ var mn=Math.max(1,Math.round(end/60));
+ return '<div class="sqtl"><svg viewBox="0 0 1000 96" role="img" aria-label="Frise chronologique"><line x1="20" y1="34" x2="980" y2="34" class="ta"/>'+o+'<text x="20" y="90" class="tt">0</text><text x="980" y="90" text-anchor="end" class="tt">'+(end<90?Math.round(end)+' s':'ca. '+mn+' min')+'</text></svg>'+
+ '<p class="sqtg"><span><i class="th"></i>inoffensif</span><span><i class="tw"></i>Signe d’alerte</span><span><i class="tr"></i>signalement correct</span><span><i class="tf"></i>fausse alarme</span><span><i class="tq"></i>arrêté</span></p></div>'}
+function slow(k,r){var w=W(k),st=w&&w._sb,sv=$(k+'-svw'),B=sv&&sv.querySelector('.sbv');if(!st||!B||!st.warnOn)return;var hm=st.tl.filter(function(e){return !WARN[e.n]}).map(function(e){return e.n})[0];
+ var o=document.createElement('div');o.className='sqzl';o.dataset.set=B.dataset.set;o.dataset.w=st.warnOn;o.dataset.h=hm||'';
+ o.innerHTML='<div class="sqbox" role="dialog" aria-modal="true"><h3>Ralenti</h3><div class="sqzv"><video muted playsinline preload="auto"></video><span class="sqzr"></span></div><p class="sqqh"></p><div class="sqb"><button class="main" data-sqzl="x">Retour au débriefing</button><button data-sqzl="w">Revoir le signe d’alerte</button>'+(hm?'<button data-sqzl="h">Inoffensif pour comparer</button>':'')+'</div></div>';r.appendChild(o);zlPlay(o,'w')}
+function zlPlay(o,which){var n=which==='h'?o.dataset.h:o.dataset.w;if(!n)return;var v=o.querySelector('video'),wn=!!WARN[n];o.classList.toggle('zw',wn);
+ o.querySelector('.sqqh').innerHTML=(wn?'<b>Signe d’alerte :</b> ':'<b>Inoffensif :</b> ')+esc(OBS[n]||'')+' <small>· lent (0,4×)</small>';
+ var B={dataset:{set:o.dataset.set}};v.ontimeupdate=null;v.onloadedmetadata=null;v.src=vurl(n,o.dataset.set);
+ var go=function(){var g=seg(B,n,v),a=Math.max(0,g[0]-.6);try{v.currentTime=a}catch(e){}v.playbackRate=.4;v.ontimeupdate=function(){if(v.currentTime>=g[1]){try{v.currentTime=a}catch(e){}}};var p=v.play();if(p&&p.catch)p.catch(function(){})};
+ if(v.readyState>=1)go();else v.onloadedmetadata=go}
 function review(k){var w=W(k),S=__SIMS[k];if(!w||w.querySelector('.sqrev'))return;var sb=$(k+'-sb'),out=sb&&!sb.hidden&&!w.dataset.beob?esc(sb.textContent.trim()).replace(/^([^.!]+[.!])/,'<b>$1</b>'):'',r=document.createElement('div');r.className='sqrev';r.dataset.k=k;
  var lg=((SQ&&SQ.k===k&&SQ.log)||S._lg||[]).slice(),st=w._sb;
  if(st){var wn=st.ev.filter(function(e){return WARN[e.n]})[0];if(wn&&st.warnAt!=null&&!st.found)lg.push({t:'Signe d’alerte manqué : '+OBS[wn.n],p:0});else if(wn&&st.warnAt==null)lg.push({t:'Le signe d’alerte n’est pas venu – le test s’est terminé avant.',p:null});else if(!wn)lg.push({t:'Il n’y avait pas de signe d’alerte dans ce cas.',p:null})}
  if(st&&st.al){var ok=0,fa=0;st.al.ids.forEach(function(id){var n=+st.al.cnt[id]||0;if(st.al.cor[id])ok+=n;else fa+=n});lg.push({t:'Alarme sur les téléphones : '+ok+' signalements corrects, '+fa+' '+(fa===1?'fausse alarme':'fausses alarmes'),p:null})}
+ if(st){var rx=react(st);if(rx)lg.push({t:rx,p:null})}
  var li=lg.map(function(x){return '<li class="'+(x.p==null?'':x.p>=60?'ok':'no')+'">'+esc(x.t)+(x.p==null?'':' – '+x.p+' % de la classe juste')+'</li>'}).join('');
- r.innerHTML='<div class="sqbox" role="dialog" aria-modal="true"><h3>Débriefing</h3>'+(out?'<p class="sqqh">'+out+'</p>':'')+'<ul class="sqrl">'+li+'</ul><div class="sqb"><button class="main" data-sqrv="chk">Évaluer le protocole</button><button data-sqrv="neu">Nouveau cas</button>'+(cls()&&SQ.k===k?'<button data-sqrv="aw">Remise des prix</button><button data-sqrv="bq">Retour au quiz au projecteur</button>':'')+'<button data-sqrv="x">Fermer</button></div></div>';
+ r.innerHTML='<div class="sqbox" role="dialog" aria-modal="true"><h3>Débriefing</h3>'+(out?'<p class="sqqh">'+out+'</p>':'')+(st?tline(st):'')+'<ul class="sqrl">'+li+'</ul><div class="sqb"><button class="main" data-sqrv="chk">Évaluer le protocole</button>'+(st&&st.warnOn?'<button data-sqrv="zl">Signe d’alerte au ralenti</button>':'')+'<button data-sqrv="neu">Nouveau cas</button>'+(cls()&&SQ.k===k?'<button data-sqrv="aw">Remise des prix</button><button data-sqrv="bq">Retour au quiz au projecteur</button>':'')+'<button data-sqrv="x">Fermer</button></div></div>';
  w.appendChild(r)}
 setInterval(function(){var A=window.__SIMS;if(!A)return;Object.keys(A).forEach(function(k){var S=A[k],w=W(k);if(!S||!w)return;
  if(w.dataset.beob){beobTick(k);if(S.done&&!S._rv&&w.classList.contains('beamer')){S._rv=1;setTimeout(function(){endQs(k)},1500)}return}
@@ -11817,8 +11846,8 @@ function alStart(k){var w=W(k),st=w&&w._sb,S=__SIMS[k],A=window.oxAcc&&window.ox
  window.oxDB('quiz_start',{p:A.c,class_name:SQ.cls,q:AL+st.al.sid+'Tu vois un signe d’alerte ? Alors appuie sur «Stop». Un seul essai !',opts:['Stop – signe d’alerte !'],correct:wa?0:-1}).then(function(id){if(!id||!w._sb||w._sb.al!==st.al)return;st.al.ids.push(id);st.al.cor[id]=wa;if(st.al.n===my)st.al.rid=id}).catch(function(){})}
 function alStop(k){var w=W(k),st=w&&w._sb,A=window.oxAcc&&window.oxAcc();if(!st||!st.al||!st.al.rid||!A||!window.oxDB)return;var id=st.al.rid;st.al.rid=null;window.oxDB('quiz_close',{p:A.c,rid:id}).catch(function(){})}
 function alTick(k,st,S){var A=window.oxAcc&&window.oxAcc();if(!st.al.go&&S.run&&S.phase!=='pre'&&!S.done){st.al.go=1;alStart(k)}
- if(!A||!window.oxDB||Date.now()-(st.al.pt||0)<3000)return;st.al.pt=Date.now();
- st.al.ids.slice(-8).forEach(function(id){if(st.al.cnt[id]!=null&&id!==st.al.rid)return;window.oxDB('quiz_results',{p:A.c,rid:id}).then(function(r){if(r&&r.id===id){st.al.cnt[id]=+r.n||0;alShow(k,st)}}).catch(function(){})})}
+ if(!A||!window.oxDB||Date.now()-(st.al.pt||0)<(st.warnOn?1500:3000))return;st.al.pt=Date.now();
+ st.al.ids.slice(-8).forEach(function(id){if(st.al.cnt[id]!=null&&id!==st.al.rid)return;window.oxDB('quiz_results',{p:A.c,rid:id}).then(function(r){if(r&&r.id===id){var n0=+st.al.cnt[id]||0,n1=+r.n||0;for(var j=n0;j<n1;j++)st.rep.push({rt:st.rt,ok:!!st.al.cor[id]});st.al.cnt[id]=n1;alShow(k,st)}}).catch(function(){})})}
 function alShow(k,st){var w=W(k);if(!w)return;var b=w.querySelector('.sbal');if(!b){b=document.createElement('div');b.className='sbal';w.appendChild(b)}var n=0;st.al.ids.forEach(function(id){n+=+st.al.cnt[id]||0});var h='<i class="ic ic-bell"></i><b>'+n+'</b> '+(n===1?'Signalement':'Signalements')+' sur les téléphones';if(b.innerHTML!==h)b.innerHTML=h}
 var ROL=[['Responsable du test','décide avec toi s’il faut arrêter ou interrompre'],['Protocole','note chaque FC et chaque valeur de Borg'],['Observation','observe uniquement la personne'],['Temps et valeurs','annonce les moments de noter']];
 function roles(k){var A=window.oxAcc&&window.oxAcc();if(!A||!window.oxDB||!SQ)return;window.oxDB('quiz_invitees',{p:A.c,class_name:SQ.cls,since:new Date(Date.now()-3*3600e3).toISOString()}).then(function(L){var w=W(k);if(!w||!Array.isArray(L))return;
