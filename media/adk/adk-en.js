@@ -42,6 +42,7 @@ function rowsEnh(){var out=document.getElementById('adout'),w=document.getElemen
   if(nm&&!main.querySelector('.adkrole')){var rl=document.createElement('span');rl.className='adkrole';rl.textContent=RN[r]||'';nm.insertAdjacentElement('afterend',rl)}
   var B=e.querySelector('.adbtns');if(!B||!x.id)return;var old=B.innerHTML;
   B.className='adbtns adkb';
+  if(main.querySelector('.ad-w,.ad-x')&&!e.classList.contains('adoff')&&!main.querySelector('.adkx')){var st=main.querySelector('.adst')||main;st.insertAdjacentHTML('beforeend','<button type="button" class="adkx" data-adext="'+E(x.id)+'" title="Extend expiry by one year">+1 year</button>')}
   B.innerHTML=(x.code?'<button type="button" class="adkp" data-adksend="'+E(x.id)+'">'+IC.send+'<span>Send code</span></button>':'')
    +(x.last&&x.role!=='stud'?'<button type="button" class="adks" data-adkprof="'+E(x.id)+'">'+IC.user+'<span>Profile</span></button>':'')
    +(x.code?'<button type="button" class="adki" data-adqr="'+E(x.code)+'" data-k="'+E(x.class||x.label||'')+'" title="Login QR" aria-label="Login QR">'+IC.qr+'</button>':'')
