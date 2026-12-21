@@ -410,6 +410,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -1035,7 +1038,7 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
  try{if(localStorage.getItem('oxivo-aboend')){localStorage.removeItem('oxivo-aboend');setTimeout(function(){FWT=0;window.oxFreeWall('end')},900)}}catch(e){}
  document.addEventListener('click',function(e){if(!document.documentElement.classList.contains('oxfree'))return;var b=e.target.closest&&e.target.closest('.brset>summary');if(b){e.preventDefault();e.stopPropagation();FWT=0;window.oxFreeWall('logo')}},true);
 
- try{if(document.documentElement.classList.contains('iosapp'))localStorage.removeItem('oxivo-shared');if(localStorage.getItem('oxivo-shared')==='1'&&localStorage.getItem(K)){var la0=+localStorage.getItem('oxivo-act')||0;if(la0&&Date.now()-la0>18e5){window.oxLock();localStorage.removeItem(K);try{sessionStorage.setItem('oxivo-autoout','1')}catch(e){}}}}catch(e){}
+ try{if(!localStorage.getItem('oxivo-shmig2112')){localStorage.removeItem('oxivo-shared');localStorage.setItem('oxivo-shmig2112','1')}}catch(e){}try{if(document.documentElement.classList.contains('iosapp'))localStorage.removeItem('oxivo-shared');if(localStorage.getItem('oxivo-shared')==='1'&&localStorage.getItem(K)){var la0=+localStorage.getItem('oxivo-act')||0;if(la0&&Date.now()-la0>18e5){window.oxLock();localStorage.removeItem(K);try{sessionStorage.setItem('oxivo-autoout','1')}catch(e){}}}}catch(e){}
  try{var kzs=JSON.parse(localStorage.getItem('oxivo-kunde')||'null');if(kzs&&kzs.c){document.documentElement.classList.remove('oxs','oxs0');document.documentElement.classList.add('oxkz');(function kw(n){if(window.kzStart)window.kzStart();else if(n<100)setTimeout(function(){kw(n+1)},50)})(0);return}}catch(e){}
  var s=null;try{s=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
  if(s&&ok(s.c)){setTimeout(window.oxCheck,0);var sr=ok(s.c),seen=null;try{seen=localStorage.getItem('oxivo-wel1')}catch(e){}if(!seen&&GN[sr[3]]){document.documentElement.classList.remove('oxs','oxs0');setTimeout(function(){window.oxWelcome(flow)},300)}else oxSplash(function(){setTimeout(flow,200)});return}
@@ -8413,12 +8416,12 @@ function tour(o){o=o||{};const R=H.dataset.role||'all';try{if(window.oxVeil)wind
    card.querySelector('.otd').innerHTML='<b style="width:'+Math.round((i+1)/L.length*100)+'%"></b>';{const IC={};"hi=play day=stat cta=play tests=timer tsel=timer lern=list auf=task unt=doc kun=heart mehr=menu me=menu search=search bell=bell meh=menu adm=stat end=task prof=menu role=vs start=stat aus=timer kraft=timer ern=heart mein=heart tog=menu".split(" ").forEach(z=>{const y=z.split("=");IC[y[0]]=y[1]});card.querySelector(".oti i").className="ic ic-"+(IC[s.k]||"task")}card.classList.remove('otan');void card.offsetWidth;card.classList.add('otan');card.querySelector('.otp').style.visibility=i?'visible':'hidden';card.querySelector('.otg').textContent=s.end?'Let\'s':'Continue';card.querySelector('.otk').style.visibility=s.end?'hidden':'visible';
    const vw=innerWidth,vh=innerHeight,cw=Math.min(360,vw-24);card.style.width=cw+'px';
    if(!e||s.c){ring.style.opacity=0;d.classList.add('otc0');card.style.left=Math.round((vw-cw)/2)+'px';card.style.top=Math.round(vh/2-card.offsetHeight/2)+'px';return}
-   d.classList.remove('otc0');try{e.scrollIntoView({block:'nearest',inline:'nearest'})}catch(x){}
+   d.classList.remove('otc0');try{const rr=e.getBoundingClientRect();e.scrollIntoView({block:rr.height>innerHeight*0.55?'start':'nearest',inline:'nearest'})}catch(x){}
    requestAnimationFrame(()=>{const r=e.getBoundingClientRect(),p=8;ring.style.opacity=1;ring.style.left=(r.left-p)+'px';ring.style.top=(r.top-p)+'px';ring.style.width=(r.width+2*p)+'px';ring.style.height=(r.height+2*p)+'px';
     const ch=card.offsetHeight;let top,left;
     if(r.right+16+cw<=vw-8&&r.left<vw*0.45&&r.height>vh*0.25){left=r.right+20;top=Math.max(12,Math.min(vh-ch-12,r.top))}
     else if(r.bottom+16+ch<=vh-8){top=r.bottom+18;left=Math.max(12,Math.min(vw-cw-12,r.left+r.width/2-cw/2))}
-    else{top=Math.max(12,r.top-18-ch);left=Math.max(12,Math.min(vw-cw-12,r.left+r.width/2-cw/2))}
+    else if(r.top-18-ch>=12){top=r.top-18-ch;left=Math.max(12,Math.min(vw-cw-12,r.left+r.width/2-cw/2))}else{/*TOURFIT 21.12. chat7: target too tall - card at the bottom, top of target stays visible*/top=Math.max(12,vh-ch-12);left=Math.max(12,Math.min(vw-cw-12,r.left+r.width/2-cw/2))}
     if(r.width<vw*0.5&&r.right+16+cw<=vw-8&&r.left<vw*0.3&&!(r.bottom+16+ch<=vh-8&&r.width>200)){left=r.right+20;top=Math.max(12,Math.min(vh-ch-12,r.top+r.height/2-ch/2))}
     card.style.left=Math.round(left)+'px';card.style.top=Math.round(top)+'px'})}
   function end(){d.remove();H.classList.remove('otOn');try{const mp=document.querySelector('#mdrawer .mdp');if(mp&&H.classList.contains('mddock'))mp.scrollTop=0}catch(e){}removeEventListener('resize',place);removeEventListener('keydown',kd);try{localStorage.setItem('oxivo-intro','1');localStorage.setItem('oxivo-intro2','1');localStorage.setItem('oxivo-rintro-'+R,'1');if(o.ver)localStorage.setItem('oxivo-ver',o.ver)}catch(e){}}
