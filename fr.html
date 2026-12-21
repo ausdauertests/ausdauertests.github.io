@@ -440,6 +440,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -1030,8 +1033,8 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
    var h='';if(m)h+='<label><input type="radio" name="abopl" value="'+M+'" checked><span class="pl">'+(tr?'<i class="plb">'+tr+' · Gratuit</i>':'')+'<b class="plt">Mensuel</b><span class="plp"><strong>'+m.price+'</strong><small>/ mois</small></span><em class="pld">résiliable chaque mois</em></span></label>';
    if(y)h+='<label><input type="radio" name="abopl" value="'+Y+'"'+(m?'':' checked')+'><span class="pl"><i class="plb plg">−25 %</i><b class="plt">Annuel</b><span class="plp"><strong>'+y.price+'</strong><small>/ an</small></span><em class="pld">'+(tr?'Essai gratuit, puis annuel':'résiliable chaque année')+'</em></span></label>';
    if(l)h+='<label class="pllife"><input type="radio" name="abopl" value="'+lid+'"><span class="pl"><i class="plb plgold">'+(fo?(+a[1].founder_left<=20?a[1].founder_left+' places libres':'Seulement 50 places'):'Payer une fois')+'</i><b class="plt">'+(fo?'Lifetime fondateur':'Lifetime')+'</b><span class="plp">'+(fo&&P[L]?'<s>'+P[L].price+'</s>':'')+'<strong>'+l.price+'</strong><small>unique</small></span><em class="pld">'+(fo?'Utilisation illimitée · seulement jusqu’au 31.07.2027':'Payer une fois, utiliser pour toujours')+'</em></span></label>';
-   o.querySelector('#iapl').innerHTML=h||'<p class="gerr">Les offres ne sont pas disponibles pour le moment. Réessaie plus tard.</p>';
-   o.querySelectorAll('input[name=abopl]').forEach(function(x){x.onchange=upd});upd()}).catch(function(e){o.querySelector('#iapl').innerHTML='';fail(e)});
+   if(!o.querySelector('#iapl'))return;o.querySelector('#iapl').innerHTML=h||'<p class="gerr">Les offres ne sont pas disponibles pour le moment. Réessaie plus tard.</p>';
+   o.querySelectorAll('input[name=abopl]').forEach(function(x){x.onchange=upd});upd()}).catch(function(e){if(!o.querySelector('#iapl'))return;o.querySelector('#iapl').innerHTML='';fail(e)});
   go.onclick=function(){var id=sel();busy('Un instant …');IAPC('buy',{id:id}).then(function(r){if(r&&r.jws)return finish([r.jws]);upd();if(r&&r.pending)er.textContent='L’achat attend encore une confirmation (p. ex. partage familial). Ensuite, touche « Restaurer les achats » ici.'}).catch(fail)};
   o.querySelector('#iaprest').onclick=function(){var q=window.__iapQuiet;window.__iapQuiet=0;busy(q?'Activation de l’abonnement …':'Recherche des achats …');(q?IAPC('current',{}).then(function(r){return r&&r.items&&r.items.length?r:IAPC('restore',{})},function(){return IAPC('restore',{})}):IAPC('restore',{})).then(function(r){var it=(r&&r.items)||[];if(!it.length){upd();er.textContent='Aucun achat n’a été trouvé pour ton identifiant Apple.';return}return finish(it)}).catch(fail)}};
  if(window.oxIap()){document.documentElement.classList.add('oxiap');window.oxAboForm=window.oxIapForm;

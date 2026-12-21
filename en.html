@@ -440,6 +440,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -1030,8 +1033,8 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
    var h='';if(m)h+='<label><input type="radio" name="abopl" value="'+M+'" checked><span class="pl">'+(tr?'<i class="plb">'+tr+' · Free</i>':'')+'<b class="plt">Monthly</b><span class="plp"><strong>'+m.price+'</strong><small>/ month</small></span><em class="pld">cancel monthly</em></span></label>';
    if(y)h+='<label><input type="radio" name="abopl" value="'+Y+'"'+(m?'':' checked')+'><span class="pl"><i class="plb plg">−25 %</i><b class="plt">Yearly</b><span class="plp"><strong>'+y.price+'</strong><small>/ year</small></span><em class="pld">'+(tr?'Free trial, then yearly':'cancel yearly')+'</em></span></label>';
    if(l)h+='<label class="pllife"><input type="radio" name="abopl" value="'+lid+'"><span class="pl"><i class="plb plgold">'+(fo?(+a[1].founder_left<=20?a[1].founder_left+' spots left':'Only 50 spots'):'Pay once')+'</i><b class="plt">'+(fo?'Founder lifetime':'Lifetime')+'</b><span class="plp">'+(fo&&P[L]?'<s>'+P[L].price+'</s>':'')+'<strong>'+l.price+'</strong><small>one-time</small></span><em class="pld">'+(fo?'Use forever · only until 31.07.2027':'Pay once, use forever')+'</em></span></label>';
-   o.querySelector('#iapl').innerHTML=h||'<p class="gerr">The offers are not available right now. Please try again later.</p>';
-   o.querySelectorAll('input[name=abopl]').forEach(function(x){x.onchange=upd});upd()}).catch(function(e){o.querySelector('#iapl').innerHTML='';fail(e)});
+   if(!o.querySelector('#iapl'))return;o.querySelector('#iapl').innerHTML=h||'<p class="gerr">The offers are not available right now. Please try again later.</p>';
+   o.querySelectorAll('input[name=abopl]').forEach(function(x){x.onchange=upd});upd()}).catch(function(e){if(!o.querySelector('#iapl'))return;o.querySelector('#iapl').innerHTML='';fail(e)});
   go.onclick=function(){var id=sel();busy('One moment …');IAPC('buy',{id:id}).then(function(r){if(r&&r.jws)return finish([r.jws]);upd();if(r&&r.pending)er.textContent='The purchase is still waiting for approval (e.g. Family Sharing). Afterwards tap «Restore purchases» here.'}).catch(fail)};
   o.querySelector('#iaprest').onclick=function(){var q=window.__iapQuiet;window.__iapQuiet=0;busy(q?'Activating subscription …':'Looking for purchases …');(q?IAPC('current',{}).then(function(r){return r&&r.items&&r.items.length?r:IAPC('restore',{})},function(){return IAPC('restore',{})}):IAPC('restore',{})).then(function(r){var it=(r&&r.items)||[];if(!it.length){upd();er.textContent='No purchases were found for your Apple ID.';return}return finish(it)}).catch(fail)}};
  if(window.oxIap()){document.documentElement.classList.add('oxiap');window.oxAboForm=window.oxIapForm;
