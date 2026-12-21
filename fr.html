@@ -464,6 +464,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -3746,7 +3749,7 @@ function admTabs(){const out=$('adout');if(!out)return;const det=[...out.querySe
  const groups=GR.map(([g,c,ks])=>{const L=(ks.length?ks.map(n=>T2.find(([k,t])=>(n==='codes'?k==='codes':t===n))).filter(Boolean):T2.filter(([k])=>!used.has(k)));return L.length?`<div class="admgrp"><h6>${g}</h6><div class="admgrid">${g==='Accès'?`<button type="button" class="admt admkc" data-adkcq="" style="--gc:${c}"><i class="admti">${sv('<rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 21v-3"/>')}</i><b>Code de classe</b><small>en 1 étape</small></button>`:''}${L.map(x=>tile(x,c)).join('')}</div></div>`:''});
  const cur=(T2.find(([k])=>k===ADM.tab)||[0,''])[1];
  bar.innerHTML=`<div class="admnav"><button type="button" class="admback" data-admtab="home" aria-label="Retour à l’administration">‹ Administration</button><b class="admcur">${esc(cur)}</b></div><div class="admhome" role="tablist">${groups.join('')}</div>`;bar.dataset.n=det.length;try{if(typeof ORG!=='undefined'&&!ORG.d&&!ORG.ld&&typeof orgLoad==='function'&&$('orgw')){ORG.ld=1;orgLoad()}if(typeof orgBadge==='function')orgBadge()}catch(e){}}
-let ADMO=null;function admWatch(){const out=$('adout');if(!out||ADMO)return;ADMO=new MutationObserver(()=>{const o=$('admv');if(!o||o.hidden)return;const bar=out.querySelector(':scope>.admbar');if(!bar)return;const n=out.querySelectorAll(':scope>details.adnew').length;if(+bar.dataset.n!==n){admTabs();admTab(ADM.tab)}});ADMO.observe(out,{childList:true})}
+let ADMO=null;function admWatch(){const out=$('adout');if(!out||ADMO)return;ADMO=new MutationObserver(()=>{const o=$('admv');if(!o||o.hidden)return;const bar=out.querySelector(':scope>.admbar');if(!bar)return;const n=out.querySelectorAll(':scope>details.adnew').length;if(+bar.dataset.n!==n){/*MT2112B admtab*/const lab=((bar.querySelector('.admcur')||{}).textContent||'').trim();admTabs();let k=ADM.tab;if(lab&&k!=='codes'&&k!=='home'){const t=[...out.querySelectorAll(':scope>.admbar [data-admtab]:not(.admback)')].find(x=>((x.querySelector('b')||x).textContent||'').trim()===lab);if(t)k=t.dataset.admtab}admTab(k)}});ADMO.observe(out,{childList:true})}
 function admFilter(){const w=$('admcodes');if(!w)return;let vis=0;
  w.querySelectorAll('.adrow2').forEach(e=>{const s=ADM.s,ok=(!ADM.r||e.dataset.r===ADM.r)&&(!ADM.q||e.dataset.q.includes(ADM.q))&&(!s||(s==='in'?e.dataset.n==='0'&&e.dataset.s!=='off':s==='never'?e.dataset.n==='1'&&e.dataset.s!=='off':s==='off'?['off','exp'].includes(e.dataset.s):e.dataset.s===s));e.hidden=!ok;if(ok)vis++});
  w.querySelectorAll('.adh').forEach(h=>{let n=h.nextElementSibling,c=0;while(n&&!n.classList.contains('adh')){if(n.classList.contains('adrow2')&&!n.hidden)c++;n=n.nextElementSibling}h.hidden=!c});
