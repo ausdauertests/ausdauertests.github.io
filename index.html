@@ -434,6 +434,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -8250,7 +8253,7 @@ about:()=>{const b=shell('Über Oxivo');
  ${G('Kontakt',[{id:'mailto',ic:'mail',t:'E-Mail',val:'info@oxivo.app'}])}
  ${G('Rechtliches',[{id:'legal:lg-ds',ic:'shield',t:'Datenschutz'},{id:'legal:lg-nb',ic:'doc',t:'Nutzungsbedingungen'},{id:'legal:lg-imp',ic:'info',t:'Impressum'}])}`;ver()},
 view:()=>{const b=shell('Ansicht wechseln'),v=ls('oxivo-view')||'all';
- b.innerHTML=`<section class="nvgrp"><div class="nvl">${[['all','Alle'],['stud','Lernende'],['doz','Dozierende'],['coach','Trainer/in']].map(x=>`<button type="button" class="nvr nvsr" data-nvview="${x[0]}"><span class="nvt"><b>${x[1]}</b></span>${v===x[0]?`<span class="nvok">${sv(I.check)}</span>`:''}</button>`).join('')}</div><p class="nvnote">Die App lädt danach neu.</p></section>`}};
+ b.innerHTML=`<section class="nvgrp"><div class="nvl">${[['all','Alle'],['stud','Lernende'],['doz','Dozierende'],['coach','Trainer/in'],['kunde','Kunde']].map(x=>`<button type="button" class="nvr nvsr" ${x[0]==='kunde'?'data-nvkz':`data-nvview="${x[0]}"`}><span class="nvt"><b>${x[1]}</b></span>${v===x[0]?`<span class="nvok">${sv(I.check)}</span>`:''}</button>`).join('')}</div><p class="nvnote">Die App lädt danach neu. «Kunde» zeigt die Kunden-App wie deine Kundin oder dein Kunde – nur ansehen, nichts wird gespeichert.</p></section>`}};
 function bdTxt(){try{const x=ls('oxivo-bday');if(!x)return'–';const m=String(x).match(/^(\d{1,2})\.(\d{1,2})/);return String(x).slice(0,10)}catch(e){return'–'}}
 function ver(){const set=t=>document.querySelectorAll('#nvpg [data-nvver]').forEach(e=>e.textContent=t);
  const P=window.Capacitor&&Capacitor.Plugins||{};const fb=()=>set(nat()?'iPhone-App':'Web-App');if(P.OxInfo&&P.OxInfo.get)P.OxInfo.get().then(r=>{if(r&&r.version)set('Version '+r.version+(r.build?' ('+r.build+')':''));else fb()}).catch(fb);else fb()}
