@@ -99,7 +99,24 @@ function tabsEnh(){var out=document.getElementById('adout');if(!out)return;
   var cp=e.querySelector('[data-abcp]');if(cp&&!e.querySelector('[data-adksend]')){var code=cp.dataset.abcp,id='a:'+code;DATA[id]={id:id,label:b?b.textContent.trim():code,code:code,role:'coach',class:'',valid_until:'',last:false,note:''};var s=document.createElement('button');s.type='button';s.className='abcp adkp';s.dataset.adksend=id;s.innerHTML=IC.send+'<span>Send code</span>';cp.parentNode.appendChild(s)}});
  out.querySelectorAll('.orgcard:not(.adk)').forEach(function(e){var av=e.querySelector('.orgav');e.classList.add('adk');var c=av&&av.classList.contains('schule')?RC.stud:av&&av.classList.contains('studio')?RC.coach:RC.all;e.style.setProperty('--rc',c[0]);e.style.setProperty('--rc2',c[1])});
  [['.orgtop>div',['#2f5fb3','#d99a1e','#2f9e5a']],['.abtop>div',['#2f9e5a','#2f5fb3','#b8891c','#b3243f']]].forEach(function(z){out.querySelectorAll(z[0]+':not(.adk)').forEach(function(e,i){e.classList.add('adk');e.style.setProperty('--kc',e.classList.contains('warn')?(z[0][1]==='a'?'#b3243f':'#d99a1e'):z[1][i%z[1].length])})})}
-var tq=0;var mo2=new MutationObserver(function(){if(tq)return;tq=setTimeout(function(){tq=0;var v=document.getElementById('admv');if(v&&!v.hidden)try{tabsEnh()}catch(e){}},60)});
+
+function klEnh(){var out=document.getElementById('adout');if(!out)return;
+ out.querySelectorAll('.adrow2.adkl.adk:not(.adk3)').forEach(function(e){e.classList.add('adk3');
+  var par=e.parentNode;if(par&&!par.classList.contains('adklg')){var g=document.createElement('div');g.className='adklg';par.insertBefore(g,e);par.querySelectorAll(':scope>.adrow2.adkl').forEach(function(x){g.appendChild(x)})}
+  var h=e.querySelector('.adklh'),nm=h&&h.querySelector('b');if(nm&&!h.querySelector('.adkrole')){var rl=document.createElement('span');rl.className='adkrole';rl.textContent=RN.stud;nm.insertAdjacentElement('afterend',rl)}
+  if(h&&!e.querySelector('.adkmt')){var mt=document.createElement('div');mt.className='adkmt';mt.innerHTML='<div class="adkmtl"><b>–</b><span>active in 7 days</span><em></em></div><i><s></s></i>';h.insertAdjacentElement('afterend',mt)}
+  var c=e.querySelector('.adklc'),bb=e.querySelector('.adklb'),dm=e.querySelector('.adkld');if(!c||!bb)return;
+  var qr=bb.querySelector('[data-adqr]');if(qr){var q=document.createElement('button');q.type='button';q.className='adki';q.setAttribute('data-adqr',qr.getAttribute('data-adqr'));q.setAttribute('data-k',qr.getAttribute('data-k')||'');q.title='Login QR';q.setAttribute('aria-label','Login QR');q.innerHTML=IC.qr;c.appendChild(q)}
+  var md=document.createElement('details');md.className='adkm';md.innerHTML='<summary class="adki" aria-label="More actions" title="More actions">'+IC.more+'</summary><div class="adkmp"></div>';var mp=md.lastChild;
+  if(qr){qr.textContent=qr.textContent;mp.appendChild(qr)}
+  [].slice.call(bb.querySelectorAll('button')).forEach(function(x){mp.appendChild(x)});
+  if(dm)[].slice.call(dm.querySelectorAll('button')).forEach(function(x){mp.appendChild(x)});
+  c.appendChild(md);bb.hidden=true;if(dm)dm.hidden=true;
+  var v=e.querySelector('.adklv');if(v&&/ad-w|ad-x/.test(v.className)){var ex=mp.querySelector('[data-adkext]');if(ex){var x2=document.createElement('button');x2.type='button';x2.className='adkx';x2.setAttribute('data-adkext',ex.getAttribute('data-adkext'));x2.textContent=ex.textContent;c.appendChild(x2)}}});
+ out.querySelectorAll('.adrow2.adkl.adk3').forEach(function(e){var K=e.querySelectorAll('.adkls .kst b');if(K.length<3)return;var n=parseInt(K[0].textContent,10),w=parseInt(K[2].textContent,10),a=isNaN(n)||n<1?'':(w/n>=.8?'g':w/n>=.5?'o':'r'),pc=a?Math.round(Math.min(1,w/n)*100):0;
+  var key=a+'|'+w+'|'+n;if(e.dataset.amp===key)return;e.dataset.amp=key;e.classList.remove('ampg','ampo','ampr');if(a)e.classList.add('amp'+a);
+  var mt=e.querySelector('.adkmt');if(!mt)return;mt.querySelector('b').textContent=a?w+' / '+n:'–';mt.querySelector('em').textContent=a?pc+' %':'';mt.querySelector('s').style.width=pc+'%'})}
+var tq=0;var mo2=new MutationObserver(function(){if(tq)return;tq=setTimeout(function(){tq=0;var v=document.getElementById('admv');if(v&&!v.hidden)try{tabsEnh()}catch(e){}try{klEnh()}catch(e){}},60)});
 (function w3(){var o=document.getElementById('adout');if(o){mo2.observe(o,{childList:true,subtree:true});try{tabsEnh()}catch(e){}}else setTimeout(w3,500)})();
 try{rowsEnh()}catch(e){}
 window.oxAdk={tabs:tabsEnh,rows:rowsEnh,sheet:sheet,msg:function(id,L){var x=byId(id);return x?msg(x,L||'de'):''}};
