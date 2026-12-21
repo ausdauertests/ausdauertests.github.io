@@ -428,6 +428,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -13832,7 +13835,68 @@ run();[300,1000,2500].forEach(function(t){setTimeout(run,t)});setInterval(run,70
 addEventListener('scroll',bar,{passive:true,capture:true});addEventListener('resize',bar);
 })();
 /*<GV3JS*/</script>
-<style>/*NAT10CSS>*/#oxgate .oxfidgo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:10px 0 0;padding:0 18px;border:1px solid var(--ktbd,rgb(0 0 0/.12));border-radius:999px;background:var(--ktbg,#fff);color:inherit;font:inherit;font-weight:600;font-size:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}#oxgate .oxfidgo svg{width:22px;height:22px;flex:none}#oxgate .oxfidgo:disabled{opacity:.6}html[data-theme=dark] #oxgate .oxfidgo{background:rgb(255 255 255/.06);border-color:rgb(255 255 255/.14)}#nvpg .oxfidt{display:block!important;padding:12px 14px 14px!important;cursor:default}#nvpg .oxfidt>b{display:block;font-weight:700;font-size:15px;margin:0 0 10px}#nvpg .oxfidp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#nvpg .oxfidp button{min-height:44px!important;height:44px;box-sizing:border-box;padding:0 4px;border-radius:999px;border:1px solid var(--ktbd,rgb(0 0 0/.12));background:var(--ktbg,#fff);color:inherit;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}#nvpg .oxfidp button.on{background:var(--t,#141414);border-color:var(--t,#141414);color:var(--bg,#fff)}/*<NAT10CSS*/</style><script>/*NAT10>*/
+<script>/*DATJS>*/
+(function(){var $=function(i){return document.getElementById(i)};
+ function fmt(t){try{var d=new Date(+t);return d.toLocaleDateString('fr-CH',{day:'2-digit',month:'2-digit',year:'numeric'})}catch(e){return ''}}
+ function st(){var el=$('datoffst');if(!el)return;var ok=false,t='';try{ok=!!localStorage.getItem('offv');t=localStorage.getItem('oxivo-offd')||''}catch(e){}
+  var sec=el.closest('.dat3');if(sec)sec.classList.toggle('ok',ok);
+  el.innerHTML=ok?'<i class="datdot g"></i>'+(t?'<span>Enregistré le </span><b>'+fmt(t)+'</b>':'<span>Enregistré sur cet appareil</span>'):'<i class="datdot"></i><span>Pas encore enregistré</span>'}
+ window.oxDatSt=st;
+ try{if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='precache'&&d.n>=d.total&&!d.fail){try{localStorage.setItem('oxivo-offd',String(Date.now()))}catch(x){}setTimeout(st,50)}})}catch(e){}
+})();
+
+
+(function(){var $=function(i){return document.getElementById(i)},H=document.documentElement;
+ var nosw=function(){return H.classList.contains('oxnat')&&!navigator.serviceWorker};
+ var wifi=function(){try{var n=window.oxNet;if(n)return n.type==='wifi'&&n.cheap!==false;var c=navigator.connection;return !!(c&&c.type==='wifi'&&!c.saveData)}catch(e){return false}};
+ var st0=window.oxDatSt;window.oxDatSt=function(){try{st0&&st0()}catch(e){}var sec=document.querySelector('#nvpg .dat3');if(!sec)return;var n=nosw();sec.classList.toggle('nosw',n);
+  var io=sec.querySelector('.datios'),au=sec.querySelector('.datauto');if(io)io.hidden=!n;if(au)au.hidden=n||!wifi();
+  if(n){var el=$('datoffst');if(el)el.innerHTML='<i class="datdot"></i><span>Non disponible dans l’app iPhone</span>'}};
+ function auto(){try{if(nosw()||!wifi()||localStorage.getItem('offv'))return;if(sessionStorage.getItem('oxoffauto'))return;sessionStorage.setItem('oxoffauto','1');var b=$('offbtn');if(b&&!b.disabled)b.click()}catch(e){}}
+ addEventListener('load',function(){setTimeout(auto,12000)});
+})();
+
+(function(){var $=function(i){return document.getElementById(i)},DAY=864e5;
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-bkout]'))try{localStorage.setItem('oxivo-bkfile',String(Date.now()))}catch(x){}},true);
+ function st(){try{return typeof opsBkSt==='function'?opsBkSt():{}}catch(e){return{}}}
+ function last(){var s=st(),a=s.at?Date.parse(s.at):0,f=+(localStorage.getItem('oxivo-bkfile')||0);return Math.max(a||0,f||0)}
+ function kind(){try{var r=typeof st2Role==='function'?st2Role():'';if(r!=='coach'&&r!=='admin')return '';if(typeof opsBC==='function'&&opsBC())return '';if(!window.oxDB||!(typeof kdAll==='function'&&kdAll().length))return '';
+  var s=st(),now=Date.now(),sn=+(localStorage.getItem('oxivo-bkremind')||0);if(sn&&now<sn)return '';
+  if(!s.on&&!localStorage.getItem('oxivo-cloudask'))return 'on';
+  var l=last(),ch=typeof opsBkHash==='function'?opsBkHash()!==s.h:true;if(ch&&(!l||now-l>30*DAY))return 'save';return ''}catch(e){return ''}}
+ function days(){var l=last();return l?Math.floor((Date.now()-l)/DAY):0}
+ window.oxBkRem=function(){var k=kind();if(k==='on'){var s=st();s.on=true;try{opsBkPut(s)}catch(e){}try{localStorage.setItem('oxivo-cloudask','1')}catch(e){}try{opsBkSave(false)}catch(e){}tip('La sauvegarde cloud est activée')}
+  else if(k==='save'){var s2=st();if(s2.on||window.oxDB){try{opsBkSave(false).then(function(R){tip(R&&R.ok?'C’est fait':'Ça n’a pas marché')})}catch(e){}}else{try{window.oxNvSet&&oxNvSet('dat')}catch(e){}}}
+  setTimeout(render,400)};
+ function tip(t){try{if(typeof toast==='function'){toast(t);return}}catch(e){}var d=document.createElement('div');d.className='bkremt';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+ function later(){try{if(kind()==='on')localStorage.setItem('oxivo-cloudask','later');else localStorage.setItem('oxivo-bkremind',String(Date.now()+7*DAY))}catch(e){}render()}
+
+ try{var i0=window.st2Items;if(typeof i0==='function')window.st2Items=function(){var L=i0.apply(this,arguments);try{var k=kind();if(k&&Array.isArray(L)&&!L.some(function(x){return x&&x.bkr}))L.push(k==='on'?{ic:'task',t:'Activer la sauvegarde cloud',s:'Sauvegarder automatiquement clients et mesures',b:'Activer',go:'fn:oxBkRem',k:5,bkr:1}:{ic:'task',t:'Sauvegarder les données',s:days()?'Dernière sauvegarde il y a '+days()+' jours':'Jamais sauvegardé',b:'Sauvegarder maintenant',go:'fn:oxBkRem',k:5,bkr:1})}catch(e){}return L}}catch(e){}
+
+ function render(){var box=$('swbox');if(!box)return;var el=box.querySelector('.bkremg'),k=kind();if(!k){if(el)el.remove();return}
+  var h='<div class="sw sw-w bkrem" role="group" aria-label="Sauvegarder les données"><span class="sw-h"><span class="sw-c bkremc"><i class="bkremi" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9H7z"/></svg></i>'+(k==='on'?'Sauvegarde cloud':'Sauvegarder les données')+'</span></span><p class="bkremt2">'+(k==='on'?'Sauvegarder automatiquement clients et mesures – utile en cas de nouveau téléphone. Uniquement avec le consentement de tes clients.':(days()?'Dernière sauvegarde il y a <b>'+days()+'</b> jours.':'Jamais sauvegardé.'))+'</p><span class="bkremb"><button type="button" class="main" data-bkremgo>'+(k==='on'?'Activer':'Sauvegarder maintenant')+'</button><button type="button" data-bkremx>'+(k==='on'?'Plus tard':'Dans 7 jours')+'</button></span></div>';
+  if(!el){el=document.createElement('div');el.className='swx bkremg';var w=box.querySelector('.kpvswg');if(w)w.after(el);else box.insertBefore(el,box.firstChild)}if(el.innerHTML!==h)el.innerHTML=h}
+ window.oxBkRemR=render;
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-bkremgo]')){e.preventDefault();e.stopPropagation();window.oxBkRem()}else if(e.target.closest&&e.target.closest('[data-bkremx]')){e.preventDefault();e.stopPropagation();later()}},true);
+ var tm=0,run=function(){clearTimeout(tm);tm=setTimeout(render,200)},ob=null,cur=null,hook=function(){var b=$('swbox');if(b&&b!==cur){cur=b;if(ob)ob.disconnect();ob=new MutationObserver(function(m){if(m.some(function(x){return [].slice.call(x.addedNodes).concat([].slice.call(x.removedNodes)).some(function(n){return n.nodeType===1&&!(n.classList&&(n.classList.contains('bkremg')||n.classList.contains('kpvswg')))})}))run()});ob.observe(b,{childList:true});run()}};
+ hook();new MutationObserver(hook).observe(document.body,{childList:true});setTimeout(hook,900);
+})();
+
+(function(){var $=function(i){return document.getElementById(i)};
+ function fmt(d){try{return new Date(d).toLocaleDateString('fr-CH',{day:'2-digit',month:'2-digit',year:'numeric'})}catch(e){return ''}}
+ window.addEventListener('change',function(e){var t=e.target;if(!t||t.id!=='bk-in'||!t.files||!t.files[0]||t.dataset.ok)return;e.stopImmediatePropagation();var file=t.files[0];t.value='';
+  var r=new FileReader();r.onload=function(){var J=null;try{J=JSON.parse(r.result)}catch(x){}if(!J||J.app!=='oxivo'||!J.data){try{bkIn(file)}catch(x){}return}
+   var D=J.data||{},K=[],M=[];try{K=JSON.parse(D['oxivo-kunden-v1']||'[]')}catch(x){}try{M=JSON.parse(D['ausdauer-messungen-v1']||'[]')}catch(x){}
+   var ks=new Set(kdAll().map(function(x){return (x.n||'').toLowerCase()})),ms=new Set(msAll().map(function(x){return x.id}));
+   var nk=K.filter(function(x){return !ks.has((x.n||'').toLowerCase())}).length,nm=M.filter(function(x){return !ms.has(x.id)}).length;
+   var ov=document.createElement('div');ov.id='bkpv';ov.className='kpvgate';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','bkpvt');
+   ov.innerHTML='<div class="kpvgbox"><h3 id="bkpvt"><i aria-hidden="true" class="bkpvi"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg></i>Charger la sauvegarde ?</h3><div class="bkpvg"><span><small>Date</small><b>'+(J.d?fmt(J.d):'–')+'</b></span><span><small>Clients</small><b>'+K.length+'</b><em>'+nk+' nouveaux</em></span><span><small>Mesures</small><b>'+M.length+'</b><em>'+nm+' nouveaux</em></span></div><p>Les données existantes sont conservées – seules les nouveautés s’ajoutent.</p><div class="kpvgbtn"><button type="button" class="main" data-bkpv="ok">Charger</button><button type="button" data-bkpv="x">Annuler</button></div></div>';
+   document.body.appendChild(ov);var f=ov.querySelector('[data-bkpv=ok]');setTimeout(function(){try{f.focus()}catch(x){}},50);
+   var done=function(a){ov.remove();document.removeEventListener('keydown',ek,true);if(a==='ok'){try{bkIn(file)}catch(x){}}};
+   var ek=function(ev){if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();done('x')}};document.addEventListener('keydown',ek,true);
+   ov.addEventListener('click',function(ev){var b=ev.target.closest('[data-bkpv]');if(b)done(b.dataset.bkpv);else if(ev.target===ov)done('x')})};r.readAsText(file)},true);
+})();
+/*<DATJS*/</script><style>/*NAT10CSS>*/#oxgate .oxfidgo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:10px 0 0;padding:0 18px;border:1px solid var(--ktbd,rgb(0 0 0/.12));border-radius:999px;background:var(--ktbg,#fff);color:inherit;font:inherit;font-weight:600;font-size:16px;cursor:pointer;-webkit-tap-highlight-color:transparent}#oxgate .oxfidgo svg{width:22px;height:22px;flex:none}#oxgate .oxfidgo:disabled{opacity:.6}html[data-theme=dark] #oxgate .oxfidgo{background:rgb(255 255 255/.06);border-color:rgb(255 255 255/.14)}#nvpg .oxfidt{display:block!important;padding:12px 14px 14px!important;cursor:default}#nvpg .oxfidt>b{display:block;font-weight:700;font-size:15px;margin:0 0 10px}#nvpg .oxfidp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#nvpg .oxfidp button{min-height:44px!important;height:44px;box-sizing:border-box;padding:0 4px;border-radius:999px;border:1px solid var(--ktbd,rgb(0 0 0/.12));background:var(--ktbg,#fff);color:inherit;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}#nvpg .oxfidp button.on{background:var(--t,#141414);border-color:var(--t,#141414);color:var(--bg,#fff)}html #prof :is(.kpvt,.kpvc,.prhero,.kdcs,.prfoot),html #prof .kdcs.ok,html #prof .kdcs.no,html #prof .prfoot.prdz{border-left:1px solid var(--ktbd,rgb(0 0 0/.08))!important}/*<NAT10CSS*/</style><script>/*NAT10>*/
 (function(){
  var C=window.Capacitor,P=null;
  try{if(C&&C.isPluginAvailable&&C.isPluginAvailable('OxNative'))P=C.Plugins.OxNative}catch(e){}
