@@ -404,6 +404,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -3296,6 +3299,10 @@ function srIndex(){const R=srRole(),I=[],tea=['doz','admin'].includes(R.s),coach
   ['Apple Santé','Valeurs, historique, enregistrement','apple santé santé poids pouls au repos pas',W.oxVbHas&&W.oxVbHas('OxHealth'),()=>W.oxVb('health')],
   ['Connecter la ceinture','Fréquence cardiaque Bluetooth','pouls ceinture cardio bluetooth fréquence cardiaque',W.oxVb,()=>W.oxVb('strap')],
   ['Apple Watch','Pouls via la montre','apple watch montre pouls',W.oxVbHas&&W.oxVbHas('OxHR'),()=>W.oxVb('watch')],
+  ['Mon profil','Nom, photo, infos, abonnement','profil mon profil photo image infos compte nom abonnement',W.oxMe,()=>W.oxMe.open()],
+  ['Carte de visite','Montrer, partager ou imprimer ton contact avec QR','carte de visite carte contact qr partager imprimer airdrop logo',W.oxMe,()=>W.oxMe.cardKontakt()],
+  ['Story Insta','Visuel Instagram avec ton propre texte','instagram insta story pub publicité image partager social',W.oxMe,()=>W.oxMe.cardKontakt()],
+  ['Accès client','Envoyer l’accès à l’app client par QR, AirDrop ou WhatsApp','login connexion client clients accès app client code envoyer airdrop inviter',cs&&W.oxMe,()=>W.oxMe.cardCust()],
   ['Aperçu des consentements','Imprimer tous les consentements','consentement consentements protection des données lpd imprimer einwilligung',cs&&W.oxConsAll,()=>W.oxConsAll()]];
   FN.forEach(f=>{if(f[3])I.push({g:'Fonctions',ic:'menu',t:f[0],s:f[1],k:f[2],go:()=>{srClose();setTimeout(f[4],60)}})})}catch(e){}
  try{if(window.oxNvSrch)window.oxNvSrch().forEach(x=>I.push(x))}catch(e){}I.forEach(x=>{x.nt=srN(x.t);x.ns=srN(x.s+' '+(x.k||''))});return I}
@@ -13062,7 +13069,7 @@ window.oxLeadHTML=()=>{const L=lead();let h='';if(L.f)h+='<img alt="" src="'+L.f
 {const o=window.oxCond;if(typeof o==='function'&&!o.__me){window.oxCond=function(m){const C=o(m)||{kv:[]};const n=name();if(n&&!C.kv.some(x=>x[0]==='Responsable du test'))C.kv=C.kv.concat([['Responsable du test',n+(val('fn')?' · '+val('fn'):'')]]);return C};window.oxCond.__me=1}}
 function local(){const g=get(),f=foto();if(!g.u&&!f)return null;const o=Object.assign({},g);if(f)o.f=f;return o}
 function apply(r){if(!r||r.x||!r.d)return;const d=r.d,g=get();if((+d.u||0)<=(+g.u||0))return;const o=Object.assign({},d);delete o.f;try{localStorage.setItem(LS,JSON.stringify(o));if(d.f)localStorage.setItem(LF,d.f);else localStorage.removeItem(LF)}catch(e){}paint();const p=$('#nvpg');if(p&&!p.hidden&&p.dataset.k==='prof'&&!$('#meov'))try{window.oxNav2.go('prof')}catch(e){}}
-window.oxMe={storyCanvas,cardCanvas,saveImg,prn,vkPick,custMsg,curVk,open:meOpen,card:vkOpen,paint,vcard,local,apply,pull:stPull,push:stPush,lead};
+window.oxMe={cardCust:()=>{vkPut('m','c');vkOpen()},cardKontakt:()=>{vkPut('m','k');vkOpen()},storyCanvas,cardCanvas,saveImg,prn,vkPick,custMsg,curVk,open:meOpen,card:vkOpen,paint,vcard,local,apply,pull:stPull,push:stPush,lead};
 })();/*<MEPROFJS*/</script><script>/*MDTKJS>*/
 (function(){var G={astrand:'Ergomètre vélo',conconi:'Course',gehtest:'Marche',laktat:'Laboratoire',k_xrm:'Force maximale',k_chair:'Jambes au quotidien',k_cmj:'Détente',k_sor:'Tronc et haut du corps'};
  var I={wahl:'Quel test convient ?',kwahl:'Quel test convient ?',astrand:'6 min · submaximal',pwc:'Paliers de 3 min',conconi:'jusqu’à épuisement',cooper:'Course de 12 min',gehtest:'6 min à son rythme',ukk:'2 km rapide',laktat:'avec prise de sang',

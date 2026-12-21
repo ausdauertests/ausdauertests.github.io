@@ -404,6 +404,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -3296,6 +3299,10 @@ function srIndex(){const R=srRole(),I=[],tea=['doz','admin'].includes(R.s),coach
   ['Apple Health','Values, history, saving','apple health weight resting heart rate steps',W.oxVbHas&&W.oxVbHas('OxHealth'),()=>W.oxVb('health')],
   ['Connect strap','Bluetooth heart rate','heart rate strap chest strap bluetooth pulse',W.oxVb,()=>W.oxVb('strap')],
   ['Apple Watch','Heart rate via the watch','apple watch heart rate',W.oxVbHas&&W.oxVbHas('OxHR'),()=>W.oxVb('watch')],
+  ['My profile','Name, photo, details, subscription','profile my profile photo picture details account name subscription profil',W.oxMe,()=>W.oxMe.open()],
+  ['Business card','Show, share or print your contact with QR','business card card contact qr share print airdrop logo visitenkarte',W.oxMe,()=>W.oxMe.cardKontakt()],
+  ['Insta story','Promo image for Instagram with your own text','instagram insta story promo advert image share social',W.oxMe,()=>W.oxMe.cardKontakt()],
+  ['Client login','Send client app access by QR, AirDrop or WhatsApp','login client clients access client app code send airdrop invite kunde',cs&&W.oxMe,()=>W.oxMe.cardCust()],
   ['Consent overview','Print all consents','consent consents data protection fadp print einwilligung',cs&&W.oxConsAll,()=>W.oxConsAll()]];
   FN.forEach(f=>{if(f[3])I.push({g:'Features',ic:'menu',t:f[0],s:f[1],k:f[2],go:()=>{srClose();setTimeout(f[4],60)}})})}catch(e){}
  try{if(window.oxNvSrch)window.oxNvSrch().forEach(x=>I.push(x))}catch(e){}I.forEach(x=>{x.nt=srN(x.t);x.ns=srN(x.s+' '+(x.k||''))});return I}
@@ -13062,7 +13069,7 @@ window.oxLeadHTML=()=>{const L=lead();let h='';if(L.f)h+='<img alt="" src="'+L.f
 {const o=window.oxCond;if(typeof o==='function'&&!o.__me){window.oxCond=function(m){const C=o(m)||{kv:[]};const n=name();if(n&&!C.kv.some(x=>x[0]==='Tester'))C.kv=C.kv.concat([['Tester',n+(val('fn')?' · '+val('fn'):'')]]);return C};window.oxCond.__me=1}}
 function local(){const g=get(),f=foto();if(!g.u&&!f)return null;const o=Object.assign({},g);if(f)o.f=f;return o}
 function apply(r){if(!r||r.x||!r.d)return;const d=r.d,g=get();if((+d.u||0)<=(+g.u||0))return;const o=Object.assign({},d);delete o.f;try{localStorage.setItem(LS,JSON.stringify(o));if(d.f)localStorage.setItem(LF,d.f);else localStorage.removeItem(LF)}catch(e){}paint();const p=$('#nvpg');if(p&&!p.hidden&&p.dataset.k==='prof'&&!$('#meov'))try{window.oxNav2.go('prof')}catch(e){}}
-window.oxMe={storyCanvas,cardCanvas,saveImg,prn,vkPick,custMsg,curVk,open:meOpen,card:vkOpen,paint,vcard,local,apply,pull:stPull,push:stPush,lead};
+window.oxMe={cardCust:()=>{vkPut('m','c');vkOpen()},cardKontakt:()=>{vkPut('m','k');vkOpen()},storyCanvas,cardCanvas,saveImg,prn,vkPick,custMsg,curVk,open:meOpen,card:vkOpen,paint,vcard,local,apply,pull:stPull,push:stPush,lead};
 })();/*<MEPROFJS*/</script><script>/*MDTKJS>*/
 (function(){var G={astrand:'Cycle ergometer',conconi:'Running',gehtest:'Walking',laktat:'Lab',k_xrm:'Maximal strength',k_chair:'Legs in daily life',k_cmj:'Jumping power',k_sor:'Trunk and upper body'};
  var I={wahl:'Which test fits?',kwahl:'Which test fits?',astrand:'6 min · submaximal',pwc:'3-min stages',conconi:'to exhaustion',cooper:'12-min run',gehtest:'6 min own pace',ukk:'2 km brisk',laktat:'with blood sample',
