@@ -2,13 +2,37 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["56C7YU5CZ8.app.oxivo"],
+        "appIDs": [
+          "56C7YU5CZ8.app.oxivo"
+        ],
         "components": [
-          { "/": "/", "#": "code=*", "comment": "Klassen- und Zugangscode" },
-          { "/": "/index.html", "#": "code=*" },
-          { "/": "/en.html", "#": "code=*" },
-          { "/": "/fr.html", "#": "code=*" },
-          { "/": "/", "#": "team=*", "comment": "Team-Einladung" }
+          {
+            "/": "/",
+            "#": "code=*",
+            "comment": "Klassen- und Zugangscode"
+          },
+          {
+            "/": "/index.html",
+            "#": "code=*"
+          },
+          {
+            "/": "/",
+            "#": "kz=*",
+            "comment": "Kunden-Zugang (Kunden-App)"
+          },
+          {
+            "/": "/en.html",
+            "#": "code=*"
+          },
+          {
+            "/": "/fr.html",
+            "#": "code=*"
+          },
+          {
+            "/": "/",
+            "#": "team=*",
+            "comment": "Team-Einladung"
+          }
         ]
       }
     ]

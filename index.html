@@ -380,6 +380,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -12812,7 +12815,19 @@ setInterval(run,800);run()})();/*<GRFXJS*/</script><style id="meprof">/*MEPROF>*
 .metg i{width:46px;height:28px;border-radius:99px;background:rgb(127 127 127/.3);position:relative;flex:none;transition:background .15s}
 .metg i::after{content:attr(data-nox);position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.3);transition:transform .15s}
 .metg input:checked+i{background:var(--t,#2c2e33)}.metg input:checked+i::after{transform:translateX(18px)}
-.metg input:focus-visible+i{outline:2px solid var(--t,#2c2e33);outline-offset:2px}/*<MEPROF*/</style><script>/*MEPROFJS>*/(function(){
+.metg input:focus-visible+i{outline:2px solid var(--t,#2c2e33);outline-offset:2px}
+.meseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:rgb(127 127 127/.12);margin:0 0 12px}
+.meseg .mechip{border:0;min-height:44px;border-radius:11px;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.meseg .mechip[aria-pressed=true]{background:var(--bg,#fff);box-shadow:0 1px 4px rgb(0 0 0/.15)}
+.mechips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.mechips>span{width:100%;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.mechips .mechip{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line,#ccc);background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.mechips .mechip[aria-pressed=true]{background:var(--t,#2c2e33);border-color:var(--t,#2c2e33);color:var(--bg,#fff)}
+.mechips .mechip:disabled{opacity:.4;cursor:default}
+.mesel{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;margin:0 0 12px}
+.mesel select{min-height:48px;border-radius:12px;border:1px solid var(--line,#ccc);padding:0 12px;font:inherit;font-size:15px;background:var(--card,#fff);color:inherit}
+.mevk .vcode{margin-top:10px;font-size:13px;opacity:.85}.mevk .vcode b{letter-spacing:.06em}
+.mevk .vqr.empty{min-height:118px;background:rgb(255 255 255/.12)}/*<MEPROF*/</style><script>/*MEPROFJS>*/(function(){
 const LS='oxivo-me',LF='oxivo-mefoto',$=s=>document.querySelector(s),H=document.documentElement;
 const sv=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 const I={chev:'<path d="M9 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',card:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.6-1.6 1.7-2.3 3-2.3s2.4.7 3 2.3M14 10h4M14 13h4"/>',crown:'<path d="M4 17h16l-1.5-9-4.5 4-2-6-2 6-4.5-4z"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',share:'<path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/>',print:'<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
@@ -12871,13 +12886,37 @@ function meOpen(){stPull();const r=role(),A=acc(),g=get(),n=name(),f=foto(),isP=
 function cur(){const o={};['fn','st','loc','mail','tel','web'].forEach(k=>{const v=val(k);if(v)o[k]=v});return o}
 function vcard(g,n){const e=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,' ');const p=String(n||'').trim().split(/\s+/),nn=p.length>1?p.pop():'',vn=p.join(' ')||n;
  return ['BEGIN:VCARD','VERSION:3.0','N:'+e(nn)+';'+e(vn)+';;;','FN:'+e(n),g.st?'ORG:'+e(g.st):'',g.fn?'TITLE:'+e(g.fn):'',g.tel?'TEL;TYPE=CELL:'+e(g.tel):'',g.mail?'EMAIL:'+e(g.mail):'',g.loc?'ADR;TYPE=WORK:;;;'+e(g.loc)+';;;':'',g.web?'URL:'+e(g.web):'','END:VCARD'].filter(Boolean).join('\n')}
-function vkHTML(){const g=cur(),n=name(),r=role(),f=foto();const L=[g.st,g.loc,g.tel,g.mail,g.web].filter(Boolean);
- return '<div class="mevk"><div><div class="vav'+(r==='pro'?' gold':'')+'">'+esc(ini(n))+'</div><b>'+esc(n)+'</b><div class="vfn">'+esc(g.fn||rlTxt(r))+'</div>'+(L.length?'<ul>'+L.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div><div class="vqr">'+(typeof qrSVG==='function'?qrSVG(vcard(g,n)):'')+'</div><div class="vlg">OXIVO · '+T('Kontakt speichern: Kamera aufs Bild halten')+'</div></div>'}
-function vkOpen(){const g=cur();if(!g.tel&&!g.mail){toast(T('Trag zuerst Telefon oder E-Mail ein'));const i=$('#meov [data-mek="tel"]');if(i)i.focus();if($('#meov'))return}
- let o=$('#mecv');if(o)o.remove();o=document.createElement('div');o.id='mecv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',T('Visitenkarte'));
- o.innerHTML='<div class="mew"><div class="mehd"><div style="min-width:0"><b>'+T('Visitenkarte')+'</b><small>'+T('Zeigen, teilen oder drucken')+'</small></div><button type="button" class="mex" data-mecx aria-label="'+esc(T('Schliessen'))+'">'+sv(I.x)+'</button></div>'+vkHTML()+
- '<div class="mebtns"><button type="button" class="main" data-meshare>'+sv(I.share)+T('Kontakt teilen')+'</button><button type="button" data-meprint>'+sv(I.print)+T('Drucken')+'</button></div></div>';document.body.appendChild(o);paint()}
-async function share(){const g=cur(),n=name(),v=vcard(g,n);try{const fl=new File([v],(n||'contact').replace(/[^\w\u00C0-\u024F-]+/g,'_')+'.vcf',{type:'text/vcard'});if(navigator.canShare&&navigator.canShare({files:[fl]})){await navigator.share({files:[fl],title:n});return}}catch(e){if(e&&e.name==='AbortError')return}
+const VK={kd:'',code:'',err:'',busy:0};
+function vkS(){return Object.assign({m:'k',tel:0,mail:0,loc:1,web:1},get().vk||{})}
+function vkPut(k,v){const g=get(),o=Object.assign({},g.vk||{});o[k]=v;g.vk=o;put(g)}
+function curVk(){const g=cur(),V=vkS();['tel','mail','loc','web'].forEach(k=>{if(!V[k])delete g[k]});return g}
+function kdList(){try{return (typeof kdAll==='function'?kdAll():[]).filter(x=>x&&x.id&&x.n).sort((a,b)=>String(a.n).localeCompare(String(b.n)))}catch(e){return []}}
+const kzUrl=c=>'https://oxivo.app/#kz='+c;
+const APPST='https://apps.apple.com/ch/app/oxivo/id6846186784';
+function kdOf(id){return kdList().find(x=>x.id===id)||null}
+function custMode(){return trainer(role())&&vkS().m==='c'}
+function vkHTML(){const n=name(),r=role(),cm=custMode(),g=cm?{fn:val('fn'),st:val('st')}:curVk();const L=cm?[g.st].filter(Boolean):[g.st,g.loc,g.tel,g.mail,g.web].filter(Boolean);
+ const C=cm&&VK.kd?kdOf(VK.kd):null,qr=cm?(VK.code&&typeof qrSVG==='function'?qrSVG(kzUrl(VK.code)):''):(typeof qrSVG==='function'?qrSVG(vcard(g,n)):'');
+ const lg=cm?(C?T('Für {a}',{a:C.n})+' · '+T('Scannen = deine Testergebnisse'):T('Person wählen')):T('Kontakt speichern: Kamera aufs Bild halten');
+ return '<div class="mevk'+(cm?' cust':'')+'"><div><div class="vav'+(r==='pro'?' gold':'')+'">'+esc(ini(n))+'</div><b>'+esc(n)+'</b><div class="vfn">'+esc(g.fn||rlTxt(r))+'</div>'+(L.length?'<ul>'+L.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(cm&&VK.code?'<div class="vcode">'+T('Code')+' <b>'+esc(VK.code)+'</b></div>':'')+'</div><div class="vqr'+(qr?'':' empty')+'">'+qr+'</div><div class="vlg">OXIVO · '+esc(lg)+'</div></div>'}
+function chip(k,l,on,a){return '<button type="button" class="mechip" '+a+'="'+k+'" aria-pressed="'+(on?'true':'false')+'">'+l+'</button>'}
+function vkBody(){const V=vkS(),cm=custMode(),tr=trainer(role());let h='';
+ if(tr)h+='<div class="meseg" role="tablist">'+chip('k',T('Kontakt'),!cm,'data-vkm')+chip('c',T('Login für Kunde'),cm,'data-vkm')+'</div>';
+ if(!cm)h+='<div class="mechips"><span>'+T('Auf der Karte')+'</span>'+[['tel',T('Telefon')],['mail',T('E-Mail')],['loc',T('Ort')],['web',T('Webseite')]].map(x=>chip(x[0],x[1],!!V[x[0]]&&!!val(x[0]),'data-vkf'+(val(x[0])?'':' disabled data-x'))).join('')+'</div>';
+ else{const K=kdList();h+='<label class="mesel">'+T('Person')+'<select data-vkkd><option value="">'+T('Person wählen')+'</option>'+K.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===VK.kd?' selected':'')+(x.cons?'':' disabled')+'>'+esc(x.n)+(x.cons?'':' – '+T('ohne Einwilligung'))+'</option>').join('')+'</select></label>'+(VK.err?'<p class="menote" style="color:var(--bad)">'+esc(VK.err)+'</p>':'')+(VK.busy?'<p class="menote">'+T('Zugang wird vorbereitet …')+'</p>':'')}
+ h+=vkHTML();
+ const ok=!cm||!!VK.code;h+='<div class="mebtns"><button type="button" class="main" data-meshare'+(ok?'':' disabled')+'>'+sv(I.share)+T(cm?'Zugang senden':'Kontakt teilen')+'</button><button type="button" data-meprint'+(ok?'':' disabled')+'>'+sv(I.print)+T('Drucken')+'</button></div><p class="menote">'+T(cm?'Senden öffnet AirDrop, Nachrichten oder WhatsApp. Mit dem Link öffnet sich die Oxivo-App oder der Browser, der Code ist schon eingetragen.':'Telefon und E-Mail sind nur drauf, wenn du sie einschaltest.')+'</p>';
+ return h}
+function vkRender(){const o=$('#mecv .mevkb');if(o){o.innerHTML=vkBody();paint()}}
+function vkOpen(){let o=$('#mecv');if(o)o.remove();o=document.createElement('div');o.id='mecv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',T('Visitenkarte'));
+ o.innerHTML='<div class="mew"><div class="mehd"><div style="min-width:0"><b>'+T('Visitenkarte')+'</b><small>'+T('Zeigen, teilen oder drucken')+'</small></div><button type="button" class="mex" data-mecx aria-label="'+esc(T('Schliessen'))+'">'+sv(I.x)+'</button></div><div class="mevkb">'+vkBody()+'</div></div>';document.body.appendChild(o);paint()}
+async function vkPick(id){VK.kd=id;VK.code='';VK.err='';if(!id){vkRender();return}VK.busy=1;vkRender();const A=acc();
+ try{const r=await window.oxDB('kz_create',{p:A.c,kd_id:id,renew:false});if(r&&r.ok&&r.code){VK.code=r.code;if(r.active===false)VK.err=T('Zugang ist gesperrt – im Kundenprofil wieder aktivieren.')}else VK.err=r&&r.err==='sync'?T('Person ist noch nicht in der Cloud – gleich nochmals versuchen.'):r&&r.err==='role'?T('Login für Kunden gibt es mit Oxivo Pro.'):T('Hat nicht geklappt – nochmals versuchen.')}catch(e){VK.err=T('Keine Verbindung.')}
+ VK.busy=0;if(VK.kd===id)vkRender()}
+function custMsg(){const C=kdOf(VK.kd);let t='';try{t=typeof kzmMsg==='function'?kzmMsg(C,VK.code):''}catch(e){}if(!t)t=kzUrl(VK.code);return t+'\n\n'+T('App fürs iPhone:')+' '+APPST}
+async function share(){const n=name();
+ if(custMode()){if(!VK.code)return;const t=custMsg();try{if(navigator.share){await navigator.share({title:'Oxivo',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);toast(T('Text kopiert'))}catch(e){}return}
+ const g=curVk(),v=vcard(g,n);try{const fl=new File([v],(n||'contact').replace(/[^\w\u00C0-\u024F-]+/g,'_')+'.vcf',{type:'text/vcard'});if(navigator.canShare&&navigator.canShare({files:[fl]})){await navigator.share({files:[fl],title:n});return}}catch(e){if(e&&e.name==='AbortError')return}
  const t=[n,g.fn,g.st,g.loc,g.tel,g.mail,g.web].filter(Boolean).join('\n');try{if(navigator.share){await navigator.share({title:n,text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(t);toast(T('Kontakt kopiert'))}catch(e){}}
 function prn(){const css=[...document.querySelectorAll('style')].map(s=>s.textContent).filter(t=>t.includes('.mevk')).join('');const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.appendChild(f);
@@ -12887,10 +12926,11 @@ function prn(){const css=[...document.querySelectorAll('style')].map(s=>s.textCo
 function saveField(i){const g=get(),k=i.dataset.mek,v=i.value.trim();if(v)g[k]=v;else delete g[k];put(g);
  if(BM[k]&&!free()){const b=brand();if(v)b[BM[k]]=v;else delete b[BM[k]];b.v2=1;try{localStorage.setItem('oxivo-brand',JSON.stringify(b));typeof brRefresh==='function'&&brRefresh(true)}catch(e){}}if(i.dataset.mek==='n'){const b=$('#meov .mehd b');if(b&&b.firstChild)b.firstChild.textContent=v||baseName()}}
 document.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('#meov [data-mek]');if(i)saveField(i)});
-document.addEventListener('change',e=>{const i=e.target.closest&&e.target.closest('#meov [data-meopt]');if(!i)return;const g=get();if(i.dataset.meopt==='pdf'){if(i.checked)g.pdf=1;else delete g.pdf}else{if(i.checked)delete g.qr;else g.qr=0}put(g)});
+document.addEventListener('change',e=>{const sk=e.target.closest&&e.target.closest('#mecv [data-vkkd]');if(sk){vkPick(sk.value);return}const i=e.target.closest&&e.target.closest('#meov [data-meopt]');if(!i)return;const g=get();if(i.dataset.meopt==='pdf'){if(i.checked)g.pdf=1;else delete g.pdf}else{if(i.checked)delete g.qr;else g.qr=0}put(g)});
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
  if(t.closest('#meov [data-mex]')||t.id==='meov'){$('#meov').remove();const p=$('#nvpg');if(p&&p.dataset.k==='prof'&&!p.hidden&&window.oxNav2)try{window.oxNav2.go('prof')}catch(x){}return}
  if(t.closest('#mecv [data-mecx]')||t.id==='mecv'){$('#mecv').remove();return}
+ const vm=t.closest('#mecv [data-vkm]');if(vm){vkPut('m',vm.dataset.vkm);vkRender();return}const vf=t.closest('#mecv [data-vkf]');if(vf&&!vf.disabled){const k=vf.dataset.vkf;vkPut(k,vkS()[k]?0:1);vkRender();return}
  if(t.closest('#mecv [data-meshare]')){share();return}if(t.closest('#mecv [data-meprint]')){prn();return}
  if(t.closest('#meov [data-mevk]')){vkOpen();return}
  if(t.closest('#meov [data-meset]')){$('#meov').remove();if(window.oxNvSet)window.oxNvSet('');return}
@@ -12907,7 +12947,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const v=$('#mecv');
  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#nvpg .nvdark.mecard,#nvpg .nvstat[data-melink]')){e.preventDefault();e.target.click()}},true);
 const FILL=['fn','st','loc','mail','tel'];
 function prog(){let n=foto()?1:0;FILL.forEach(k=>{if(val(k))n++});return n}
-function lead(){const g=get(),n=name(),o={n:n,fn:val('fn')};if(g.pdf&&foto())o.f=foto();if(g.qr!==0&&(val('tel')||val('mail')))o.qr=vcard(cur(),n);return o}
+function lead(){const g=get(),n=name(),o={n:n,fn:val('fn')};if(g.pdf&&foto())o.f=foto();if(g.qr!==0)o.qr=vcard(curVk(),n);return o}
 function qrPng(t){try{const q=qrcode(0,'M');q.addData(t);q.make();const N=q.getModuleCount(),S=8,c=document.createElement('canvas');c.width=c.height=(N+2)*S;const x=c.getContext('2d');x.fillStyle='#fff';const z=0;x.fillRect(z,z,c.width,c.height);x.fillStyle='#000';for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(q.isDark(i,j))x.fillRect((j+1)*S,(i+1)*S,S,S);return c.toDataURL('image/png')}catch(e){return ''}}
 window.oxLeadSuf=()=>{const n=name();return n?': '+n:''};
 window.oxLeadPDF=async(doc,M,y,gp)=>{if(gp<12)return;const L=lead(),qs=12,ps=10;let x=M+75;
@@ -12917,7 +12957,7 @@ window.oxLeadHTML=()=>{const L=lead();let h='';if(L.f)h+='<img alt="" src="'+L.f
 {const o=window.oxCond;if(typeof o==='function'&&!o.__me){window.oxCond=function(m){const C=o(m)||{kv:[]};const n=name();if(n&&!C.kv.some(x=>x[0]==='Testleitung'))C.kv=C.kv.concat([['Testleitung',n+(val('fn')?' · '+val('fn'):'')]]);return C};window.oxCond.__me=1}}
 function local(){const g=get(),f=foto();if(!g.u&&!f)return null;const o=Object.assign({},g);if(f)o.f=f;return o}
 function apply(r){if(!r||r.x||!r.d)return;const d=r.d,g=get();if((+d.u||0)<=(+g.u||0))return;const o=Object.assign({},d);delete o.f;try{localStorage.setItem(LS,JSON.stringify(o));if(d.f)localStorage.setItem(LF,d.f);else localStorage.removeItem(LF)}catch(e){}paint();const p=$('#nvpg');if(p&&!p.hidden&&p.dataset.k==='prof'&&!$('#meov'))try{window.oxNav2.go('prof')}catch(e){}}
-window.oxMe={open:meOpen,card:vkOpen,paint,vcard,local,apply,pull:stPull,push:stPush,lead};
+window.oxMe={vkPick,custMsg,curVk,open:meOpen,card:vkOpen,paint,vcard,local,apply,pull:stPull,push:stPush,lead};
 })();/*<MEPROFJS*/</script><script>/*MDTKJS>*/
 (function(){var G={astrand:'Velo-Ergometer',conconi:'Laufen',gehtest:'Gehen',laktat:'Labor',k_xrm:'Maximalkraft',k_chair:'Beine im Alltag',k_cmj:'Sprungkraft',k_sor:'Rumpf und Oberkörper'};
  var I={wahl:'Welcher Test passt?',kwahl:'Welcher Test passt?',astrand:'6 min · submaximal',pwc:'Stufen à 3 min',conconi:'bis Ausbelastung',cooper:'12 min Lauf',gehtest:'6 min eigenes Tempo',ukk:'2 km zügig',laktat:'mit Blutprobe',
