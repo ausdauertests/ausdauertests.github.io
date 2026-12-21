@@ -470,6 +470,9 @@
 
 
 
+
+
+
 </head>
 
 
@@ -13237,7 +13240,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
  var uiT=0;function ui(){setRow();setAft();setGate()}
  try{new MutationObserver(function(){if(uiT)return;uiT=setTimeout(function(){uiT=0;ui()},120)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 })();
-/*<NAT10*/</script><style id="rdfix">/*RDFIX>*/#oxgate .rdlink{display:block;width:100%;min-height:44px;margin:-6px 0 12px;padding:6px 8px;border:0;background:none;color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/*<NAT10*/</script><style id="rdfix">/*RDFIX>*/html #oxgate button.rdlink{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:56px!important;height:auto!important;margin:-4px 0 14px;padding:9px 16px!important;background:var(--ktbg,var(--card,#fff))!important;color:var(--ink)!important;border:1px solid var(--ktbd,var(--line,rgba(0,0,0,.12)))!important;border-radius:18px!important;box-shadow:var(--ktsh,none)!important;font:inherit;text-decoration:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}html #oxgate button.rdlink small{display:block;font-size:12.5px;font-weight:500;line-height:1.3;color:var(--sub,#6b6e75);text-decoration:none}html #oxgate button.rdlink b{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;line-height:1.3;color:var(--ink)}html #oxgate button.rdlink b::after{content:'\203A';font-size:18px;font-weight:600;line-height:1;opacity:.55}html #oxgate button.rdlink:active{transform:scale(.98)}
 html.rdauto #oxrdq{display:none!important}/*<RDFIX*/</style><script>/*RDFIXJS>*/(function(){
 var H=document.documentElement,K='oxivo-redeem-ts',$=function(i){return document.getElementById(i)};
 var IAP=function(){return H.classList.contains('oxiap')};
@@ -13252,7 +13255,7 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest)retur
 function chk(){if(!IAP()||!fresh()||$('oxrdq'))return;var f=null;try{f=sessionStorage.getItem('oxivo-redeem')}catch(e){}if(!f)ask()}
 window.addEventListener('pageshow',function(){setTimeout(chk,900)});setTimeout(chk,1500);
 function link(){if(!IAP())return;var g=$('oxgate');if(!g||!g.getClientRects().length||getComputedStyle(g).visibility==='hidden')return;var c=g.querySelector('.xmgate')||g.querySelector('#oxabo');if(!c||g.querySelector('.rdlink'))return;
- var b=document.createElement('button');b.type='button';b.className='rdlink';b.setAttribute('data-rdgo','');b.textContent='Déjà utilisé ou acheté chez Apple ? Activer Pro';c.insertAdjacentElement('afterend',b)}
+ var b=document.createElement('button');b.type='button';b.className='rdlink';b.setAttribute('data-rdgo','');var q=document.createElement('small');q.textContent='Déjà utilisé ou acheté chez Apple ?';var g2=document.createElement('b');g2.textContent='Activer Pro';b.appendChild(q);b.appendChild(g2);c.insertAdjacentElement('afterend',b)}
 setInterval(link,1500);link();
 function auto(){var q=$('oxrdq');if(!q||q.dataset.rdauto)return;q.dataset.rdauto='1';clr();var y=q.querySelector('[data-oxpact]');if(y)y.click()}
 H.classList.add('rdauto');new MutationObserver(auto).observe(document.body,{childList:true});
