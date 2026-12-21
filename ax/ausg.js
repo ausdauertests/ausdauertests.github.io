@@ -106,7 +106,7 @@
   const st=x.status||'',end=T(x.period_end||x.trial_end),start=T(x.created_at);
   if(st==='canceled'||st==='incomplete_expired'||(end&&end<now()&&st!=='past_due'))return{k:'off',end};
   if(st==='past_due'||st==='unpaid'||st==='incomplete')return{k:'due',end};
-  const offer=String(x.offer||''),offFree=/XMAS|GRATIS|FREE|3M/i.test(offer)&&end&&start&&end-start<100*DAY;
+  const offer=String(x.offer||''),offFree=(/XMAS|GRATIS|FREE|3M/i.test(offer)||(x.provider==='apple'&&x.plan==='month'&&!offer))&&end&&start&&end-start>40*DAY&&end-start<100*DAY; /* Apple speichert den Angebotscode nicht immer: Monatsabo mit 2–3 Monaten erster Periode = Gratis-Angebot (XMAS3) */
   const free=st==='trialing'||offFree,fEnd=st==='trialing'?T(x.trial_end||x.period_end):end;
   const off=!!x.cancel_at_end||(!!x.canceled_at&&x.provider==='apple');
   return{k:free?(off?'trialoff':'trial'):(off?'end':'paid'),end:free?fEnd:end,start,offer,free};}
