@@ -15,7 +15,7 @@
  function ausd(name){let L=[];try{L=msAll().filter(m=>nk(m.p||'–')===nk(name)).sort((a,b)=>(a.d||'').localeCompare(b.d||'')||(a.c||0)-(b.c||0))}catch(e){}const z=L[L.length-1],pv=z?L.slice(0,-1).reverse().find(m=>m.snap&&z.snap&&m.snap.title===z.snap.title):null;
   let rt='';try{rt=z&&typeof retestOf==='function'?retestOf(z)||'':''}catch(e){}return {n:L.length,z,pv,rt,L}}
  function kraft(name){let L=[];try{L=JSON.parse(localStorage.getItem('oxivo-kraft-ms')||'[]').filter(m=>m&&nk(m.p)===nk(name)&&/^\d{4}-\d\d-\d\d/.test(m.d||''))}catch(e){}
-  L.sort((a,b)=>a.d.localeCompare(b.d));const z=L[L.length-1],k=new Set(L.map(m=>m.k)).size,pv=z?L.slice(0,-1).reverse().find(m=>m.k===z.k):null;return {n:L.length,k,z,pv,rt:z?plus(z.d,56):'',L}}
+  L.sort((a,b)=>a.d.localeCompare(b.d));const z=L[L.length-1],k=new Set(L.map(m=>m.k)).size,ex=m=>/^k_(1rm|xrm)$/.test(m.k)?nk((m.v||{}).ex):'',pv=z?L.slice(0,-1).reverse().find(m=>m.k===z.k&&ex(m)===ex(z)):null;return {n:L.length,k,z,pv,rt:z?plus(z.d,56):'',L}}
  function lsRaw(name){try{const D=JSON.parse(localStorage.getItem('oxivo-ls-v1')||'{}');const P=Object.values(D.c||{}).find(c=>nk(c.n)===nk(name));if(!P||!P.ls||!P.ls.length)return null;return P.ls.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||''))}catch(e){return null}}
  function num(v){const x=parseFloat(String(v==null?'':v).replace(',','.'));return isFinite(x)?x:null}
  function val(b){const x=String(b||'').match(/-?[\d']+(?:[.,]\d+)?/);return x?num(x[0].replace(/'/g,'')):null}
@@ -43,7 +43,7 @@
   const A=ausd(name),on=kOn(),T=[];
   T.push(A.n?tile('a','Endurance',`<b>${esc(A.z.snap.big)}${A.pv?trend(val(A.z.snap.big),val(A.pv.snap.big),/zeit|time|temps|min\b/i.test(A.z.snap.title)&&!/ml\/kg/.test(A.z.snap.big)):''}</b><em>${esc(A.z.snap.title)} · ${esc(dch(A.z.d))}</em>${due(A.rt)}`,A.n===1?'1 Test':A.n+' Tests','sec'):tile('a','Endurance','<b class="kpv0">Pas encore de test d’endurance</b>','Lancer le test','new'));
   if(on){const K=kraft(name),S=ls(name);
-   T.push(K.n?tile('k','Force',`<b>${esc(K.z.big)}${K.pv?trend(val(K.z.big),val(K.pv.big),/ s$|sek|sec/i.test(K.z.big)&&/up|tug|gang/i.test(K.z.k)):''}</b><em>${esc(krName(K.z.k))} · ${esc(dch(K.z.d))}</em>${due(K.rt)}`,K.k===1?'1 Test':K.k+' Tests','sec'):tile('k','Force','<b class="kpv0">Pas encore de test de force</b>','Choisir le test','new'));
+   T.push(K.n?tile('k','Force',`<b>${esc(K.z.big)}${K.pv?trend(val(K.z.big),val(K.pv.big),K.z.k==='k_sts'):''}</b><em>${esc(krName(K.z.k))}${/^k_(1rm|xrm)$/.test(K.z.k)&&(K.z.v||{}).ex?' · '+esc(K.z.v.ex):''} · ${esc(dch(K.z.d))}</em>${due(K.rt)}`,K.k===1?'1 Test':K.k+' Tests','sec'):tile('k','Force','<b class="kpv0">Pas encore de test de force</b>','Choisir le test','new'));
    if(S){const c={g:0,y:0,r:0};(S.rows||[]).forEach(x=>{if(c[x.a]!=null)c[x.a]++});
     T.push(tile('l','Mode de vie',`<b class="kpvamp">${['g','y','r'].filter(a=>c[a]).map(a=>`<span><i class="amp ${a}"></i>${c[a]}</span>`).join('')||'–'}</b><em>Bilan du ${esc(S.dch)}</em>${due(S.rt)}`,'Ouvrir','ls'))}
    else T.push(tile('l','Mode de vie','<b class="kpv0">Pas encore de bilan mode de vie</b>','Saisir maintenant','ls'))}
