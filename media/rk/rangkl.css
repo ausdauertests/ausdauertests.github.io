@@ -16,12 +16,15 @@
 :is(#nvpg .nvrk .oxr,#rkdem) .lr.r5{--r0:#16367d;--r1:#2652b8;--r2:#7fb0ff;--r3:#e6f0ff;--rt:linear-gradient(60deg,rgb(230 240 255/.13) 0 14%,transparent 14% 34%,rgb(230 240 255/.09) 34% 48%,transparent 48% 72%,rgb(230 240 255/.14) 72% 82%,transparent 82%)}
 :is(#nvpg .nvrk .oxr,#rkdem) .lr.r6{--r0:#2f1863;--r1:#4d2a96;--r2:#a98cf0;--r3:#f1e9ff;--rt:radial-gradient(90% 180% at 92% 120%,rgb(169 140 240/.5),transparent 62%),repeating-linear-gradient(120deg,rgb(255 255 255/.045) 0 14px,transparent 14px 28px)}
 :is(#nvpg .nvrk .oxr,#rkdem) .lr.r7{--r0:#5e0d14;--r1:#8f1a24;--r2:#f0634f;--r3:#ffe0d8;--rt:radial-gradient(80% 170% at 88% 130%,rgb(240 99 79/.6),transparent 60%),radial-gradient(60% 140% at 20% -40%,rgb(255 160 80/.34),transparent 60%)}
+:is(#nvpg .nvrk .oxr,#rkdem) .lr.r8{--r0:#fff0c8;--r1:#ffffff;--r2:#c7a456;--r3:#6b4d0c;--rt:linear-gradient(100deg,transparent 22%,rgb(226 214 255/.75) 46%,rgb(208 234 255/.8) 68%,rgb(255 244 214/.7) 90%)}
 :is(#nvpg .nvrk .oxr,#rkdem) .lr{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--r2);border-radius:14px;background:linear-gradient(100deg,var(--r0),var(--r1) 78%);color:#fff;clip-path:none;filter:none;box-shadow:inset 0 1px 0 rgb(255 255 255/.28),0 3px 10px rgb(0 0 0/.14);min-height:58px;padding:6px 14px 6px 10px}
 :is(#nvpg .nvrk .oxr,#rkdem) .lr::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--rt);opacity:1;animation:none}
 :is(#nvpg .nvrk .oxr,#rkdem) .lr::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:28%;z-index:-1;background:linear-gradient(100deg,transparent,rgb(255 255 255/.26),transparent);animation:none;display:none}
-:is(#nvpg .nvrk .oxr,#rkdem) .lr:is(.r5,.r6,.r7)::after{display:block;animation:rkshn 5s ease-in-out infinite}
+:is(#nvpg .nvrk .oxr,#rkdem) .lr:is(.r5,.r6,.r7,.r8)::after{display:block;animation:rkshn 5s ease-in-out infinite}
 @keyframes rkshn{0%,60%{left:-40%}100%{left:115%}}
 #nvpg .nvrk .oxr .lr :is(b,small,.p,.pt){color:#fff!important;text-shadow:0 1px 2px rgb(0 0 0/.4)}
+#nvpg .nvrk .oxr .lr.r8 :is(b,small,.p,.pt),#rkdem .lr.r8 b{color:#2b2109!important;text-shadow:none!important}#nvpg .nvrk .oxr .lr.r8 .n small{color:#6b4d0c!important}
+:is(#nvpg .nvrk .oxr,#rkdem) .lr.r8{border-width:2px;box-shadow:inset 0 1px 0 #fff,0 0 0 3px rgb(243 224 174/.55),0 4px 14px rgb(150 110 30/.28)}:is(#nvpg .nvrk .oxr,#rkdem) .lr.r8::after{background:linear-gradient(100deg,transparent,rgb(255 255 255/.95),transparent)}
 #nvpg .nvrk .oxr .lr .n b{white-space:normal;overflow-wrap:anywhere;line-height:1.22;font-size:15.5px}
 #nvpg .nvrk .oxr .lr .n small{color:var(--r3)!important;font-weight:700;letter-spacing:.02em}
 #nvpg .nvrk .oxr .lr .bd{width:48px!important;height:48px!important;filter:drop-shadow(0 2px 4px rgb(0 0 0/.4))}
@@ -61,3 +64,5 @@
 @media (prefers-reduced-motion:reduce){:is(#nvpg .nvrk .oxr,#rkdem) .lr::after,.rkcp{animation:none!important;transition:none!important}}
 #nvpg .nvrk .rkpod .n :is(b,small){display:block;width:100%;text-align:center!important}
 .rkcp .rkcb{display:block}.rkcp .rkcb :is(img,svg){display:block;margin:0 auto 6px}
+#oxr-stage.on{z-index:9600!important}
+#rkpop .rkpb:has(.rkpbd .rkb.t8){background:radial-gradient(circle at 50% 17%,#ffdc92 0%,#d9a873 12%,#7d68b4 34%,#34439a 62%,#18215c 118%)}

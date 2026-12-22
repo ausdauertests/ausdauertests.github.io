@@ -129,3 +129,14 @@
 #oxr-stage{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #oxr-hint{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));z-index:5;text-align:center;font:500 12.5px 'DM Sans',Arial;color:#c9ced8;opacity:0;animation:oxrh 4s 1.2s ease-out forwards;pointer-events:none}
 @keyframes oxrh{15%,70%{opacity:.75}100%{opacity:0}}
+
+/* Gottheit */
+#oxr-gott{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}#oxr-stage.g8 #oxr-fx{display:none}
+.rkbar.t8{height:16px;border-radius:10px;background:#fff8e6;border:1px solid #c7a456;box-shadow:0 0 14px #f3e0ae99}.rkbar.t8 i{border-radius:9px;background:linear-gradient(90deg,#f3e0ae,#fff 22%,#e6dcff 44%,#d6ecff 62%,#fff 80%,#f3e0ae);background-size:200% 100%;animation:flow 3s linear infinite}.rkbar.t8 .tip{display:none}
+.lr.r8{border-color:#c7a456;box-shadow:0 0 16px #f3e0ae77}.lr.r8::before{background:linear-gradient(100deg,#fff3d2,#fff 30%,#efe6ff 52%,#e1f1ff 72%,#fff6dd);opacity:1}.lr.r8 .n small,.lr.r8 .pt,.lr.r8 .p{color:#6b4d0c!important}.lr.r8 .n b{color:#2b2109!important}
+.blw.w8 .bl{animation:fl3 3.6s ease-in-out infinite,gl8 2.6s ease-in-out infinite}@keyframes gl8{50%{filter:drop-shadow(0 0 18px #ffe9b0) brightness(1.05)}}
+.aura.a8{inset:-4%;background:repeating-conic-gradient(from 0deg,transparent 0 9deg,#ffe9b0 12deg,transparent 16deg 22.5deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation-duration:26s;opacity:.75;filter:none}
+.rk-lite .blw.w8 .bl{animation:fl3 3.6s ease-in-out infinite}.rk-lite .aura.a8{opacity:.6}
+.oxr .rktiers{grid-template-columns:repeat(3,1fr)}
+/* 22.12. Andrin: kein Knopf «Überspringen» oben rechts – zweimal tippen (oder Esc) genügt. Für Tastatur und Vorlesehilfe bleibt er da, sichtbar nur bei Tastatur-Fokus */
+#oxr-skip:not(:focus-visible){position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
