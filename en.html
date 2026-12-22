@@ -601,6 +601,11 @@
 
 
 
+
+
+
+
+
 </head>
 
 
@@ -1357,7 +1362,7 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
 <dt>Widget and Wi-Fi detection</dt><dd>For the Oxivo widget, the iPhone app stores a short “Due today” list (e.g. retests or assignments that are due) on your iPhone. If Face ID is turned on, the widget shows no names. So that videos are only downloaded over Wi-Fi, the app checks on the device whether you are on Wi-Fi. None of this is sent to Oxivo.</dd>
 <dt>Heart rate strap and Apple Watch</dt><dd>If you connect a heart rate strap or your Apple Watch, your heart rate is only shown during the test and saved with the measurement on your device. To do this, the Oxivo app on Apple Watch reads your heart rate via Apple Health (HealthKit) only while the measurement is running and sends it directly to Oxivo on your iPhone. The workout started for this is discarded afterwards and not saved to Health. Data from Health is not used for advertising and is not shared with third parties.</dd><dt>Apple Health</dt><dd>In the iPhone app, you can connect Apple Health in the menu under “Connections”. With your consent, Oxivo reads your date of birth, sex, weight, height, resting heart rate, VO₂max and steps from Apple Health, shows you your progress and, if you wish, fills your values into the form (“My values from Apple Health”). The history stays on your device, separately for each login, and can be deleted there at any time. Oxivo only writes to Apple Health when you tap “Save” on one of your own test results: your VO₂max is then added. Data from Apple Health is not transferred to our servers, not used for advertising and not passed on to third parties.</dd><dt>Health data</dt><dd>Processed only with the explicit consent of the person concerned and solely for testing and training. No advertising, no sale, no disclosure to third parties.</dd>
 <dt>Expert interview and speech recognition</dt><dd>In the expert interview you can say your answers out loud. Speech recognition is done by your browser or your device – depending on the device via Apple or Google. Oxivo only receives the recognised text, evaluates it on your device and stores no audio recordings. Result, grade and points are stored on your device; if you practise with a class code, your teachers see your grade, points and the questions you got wrong. The experts’ voices are pre-recorded.</dd>
-<dt>Voice control in the live test</dt><dd>If you switch on voice control in the live test, your device listens while it is switched on and the test is open. Recognition is done by your browser or your device – depending on the device via Apple or Google. Oxivo only receives the recognised text, enters values such as Borg or heart rate into the test and stores no audio recordings. The app’s questions are read aloud on your device.</dd>
+<dt>Voice control in the live test</dt><dd>If you switch on voice control in the live test, your device listens while it is switched on and the test is open. Recognition is done by your browser or your device – depending on the device via Apple or Google; in the iPhone app directly on the iPhone where possible, without audio leaving the device. Oxivo only receives the recognised text, enters values such as Borg or heart rate into the test and stores no audio recordings. The app’s questions are read aloud on your device.</dd>
 <dt>Trainer page and business card</dt><dd>If you publish a trainer page, the details on it (e.g. name, photo, studio, services, available test times) are visible to anyone with the link. We only count views per day and source, without personal data. You are responsible for the requests you receive through it.</dd>
 <dt>Request a test</dt><dd>If you request a test through a trainer page, we store your name, phone number or email, the chosen service, goal, preferred time and your message, plus the IP address to protect against misuse. The request goes to the trainer you selected and is only used to contact you and arrange the appointment. Information about health complaints is voluntary.</dd>
 <dt>Appointment and reminder</dt><dd>If your request is accepted, we store the date, duration and place. If you provided an email address, you may receive a confirmation with a calendar entry there and a reminder around 24 hours before. You can reschedule or cancel the appointment through your personal link. Do not share the link: anyone who has it can see the appointment.</dd>
@@ -3241,7 +3246,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-adsd]');if
 
 
 const NEWS=[
-{id:'n261222s1',d:'2026-12-22',r:['coach','basis'],go:'',ic:'bell',t:['Control the live test by voice','Control the live test by voice'],x:['Say “Borg 13”, “pulse 140”, “pause” or “continue” – ideal when you test yourself.','Say “Borg 13”, “pulse 140”, “pause” or “continue” – ideal when you test yourself.']},{id:'n261222t1',d:'2026-12-22',r:['coach'],go:'',ic:'card',t:['Appointments confirm themselves','Appointments confirm themselves'],x:['Clients get the appointment, calendar entry and reminder and can reschedule. Each card can have its own page.','Clients get the appointment, calendar entry and reminder and can reschedule. Each card can have its own page.']},{id:'n261222v2',d:'2026-12-22',r:['coach','admin'],go:'',ic:'card',t:['Several business cards','Several business cards'],x:['Save up to 4 cards, each with its own logo and QR target. Your trainer page and story match the style.','Save up to 4 cards, each with its own logo and QR target. Your trainer page and story match the style.']},{id:'n261222v1',d:'2026-12-22',r:['coach','admin'],go:'',ic:'card',t:['Business card: more designs and colours','Business card: more designs and colours'],x:['12 ready-made styles, 15 card colours, patterns and your own colour. One switch sets what the QR code opens.','12 ready-made styles, 15 card colours, patterns and your own colour. One switch sets what the QR code opens.']},{id:'n261222p1',d:'2026-12-22',r:['coach'],go:'',ic:'card',t:['Fixed test times and client reviews','Fixed test times and client reviews'],x:['Clients book a free slot directly. Show client reviews, your studio logo and your photo in the signature.','Clients book a free slot directly. Show client reviews, your studio logo and your photo in the signature.']},{id:'n261221p3',d:'2026-12-21',r:['coach'],go:'',ic:'card',t:['Get more from your requests','Get more from your requests'],x:['Clients get a confirmation, open requests remind you, and your signature and studio page bring new requests.','Clients get a confirmation, open requests remind you, and your signature and studio page bring new requests.']},{id:'n261222lo',d:'2026-12-22',r:['stud'],go:'rk',ic:'trophy',t:['Every rank brings a reward','Every rank brings a reward'],x:['Frame, battle entrance or victory cheer: open your rank to see what comes next.','Frame, battle entrance or victory cheer: open your rank to see what comes next.']},
+{id:'n261222s2',d:'2026-12-22',r:['coach','basis'],go:'',ic:'bell',t:['Warm-up and cool-down with exact load','Warm-up and cool-down with exact load'],x:['Oxivo gives the watts for warm-up and cool-down, reads out the result and stops the test when you say “dizzy” or “pain”.','Oxivo gives the watts for warm-up and cool-down, reads out the result and stops the test when you say “dizzy” or “pain”.']},{id:'n261222s1',d:'2026-12-22',r:['coach','basis'],go:'',ic:'bell',t:['Control the live test by voice','Control the live test by voice'],x:['Say “Borg 13”, “pulse 140”, “pause” or “continue” – ideal when you test yourself.','Say “Borg 13”, “pulse 140”, “pause” or “continue” – ideal when you test yourself.']},{id:'n261222t1',d:'2026-12-22',r:['coach'],go:'',ic:'card',t:['Appointments confirm themselves','Appointments confirm themselves'],x:['Clients get the appointment, calendar entry and reminder and can reschedule. Each card can have its own page.','Clients get the appointment, calendar entry and reminder and can reschedule. Each card can have its own page.']},{id:'n261222v2',d:'2026-12-22',r:['coach','admin'],go:'',ic:'card',t:['Several business cards','Several business cards'],x:['Save up to 4 cards, each with its own logo and QR target. Your trainer page and story match the style.','Save up to 4 cards, each with its own logo and QR target. Your trainer page and story match the style.']},{id:'n261222v1',d:'2026-12-22',r:['coach','admin'],go:'',ic:'card',t:['Business card: more designs and colours','Business card: more designs and colours'],x:['12 ready-made styles, 15 card colours, patterns and your own colour. One switch sets what the QR code opens.','12 ready-made styles, 15 card colours, patterns and your own colour. One switch sets what the QR code opens.']},{id:'n261222p1',d:'2026-12-22',r:['coach'],go:'',ic:'card',t:['Fixed test times and client reviews','Fixed test times and client reviews'],x:['Clients book a free slot directly. Show client reviews, your studio logo and your photo in the signature.','Clients book a free slot directly. Show client reviews, your studio logo and your photo in the signature.']},{id:'n261221p3',d:'2026-12-21',r:['coach'],go:'',ic:'card',t:['Get more from your requests','Get more from your requests'],x:['Clients get a confirmation, open requests remind you, and your signature and studio page bring new requests.','Clients get a confirmation, open requests remind you, and your signature and studio page bring new requests.']},{id:'n261222lo',d:'2026-12-22',r:['stud'],go:'rk',ic:'trophy',t:['Every rank brings a reward','Every rank brings a reward'],x:['Frame, battle entrance or victory cheer: open your rank to see what comes next.','Frame, battle entrance or victory cheer: open your rank to see what comes next.']},
  {id:'n261222dp',d:'2026-12-22',r:['stud'],go:'cards',ic:'card',t:['Double points for difficult cards','Double points for difficult cards'],x:['Cards you often got wrong now give double points when you get them right.','Cards you often got wrong now give double points when you get them right.']},
  {id:'n261222aw',d:'2026-12-22',r:['stud','doz','admin'],go:'rk',ic:'chart',t:['Climber of the week','Climber of the week'],x:['The leaderboard now shows who gained the most places in 7 days.','The leaderboard now shows who gained the most places in 7 days.']},
  {id:'n261222sa',d:'2026-12-22',r:['stud','doz','admin'],go:'rk',ic:'trophy',t:['Season and certificates','Seasons and certificates'],x:['A season lasts three months. See what you reached and when, and get your certificate at the end.','A season lasts three months. See what you reached and when, and get your certificate at the end.']},
@@ -12983,7 +12988,7 @@ setInterval(run,800);run()})();/*<GRFXJS*/</script><style id="meprof">/*MEPROF>*
 #mecv .vklo>div{display:grid;grid-template-columns:1fr 44px 44px;gap:6px;align-items:center;padding:4px 4px 4px 12px;border-radius:12px;background:rgba(20,22,28,.04)}
 #mecv .vklo span{font-size:14px;font-weight:600}
 #mecv .vklo .mechip{min-height:40px;padding:0;justify-content:center}
-#mecv .vklo .mechip:disabled{opacity:.3}/*<MEPROF*/</style><script defer src="kr-pf-en-cd328086.js"></script><script>/*DATJS>*/
+#mecv .vklo .mechip:disabled{opacity:.3}/*<MEPROF*/</style><script defer src="kr-pf-en-2a3c5ffe.js"></script><script>/*DATJS>*/
 (function(){var $=function(i){return document.getElementById(i)};
  function fmt(t){try{var d=new Date(+t);return d.toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'})}catch(e){return ''}}
  function st(){var el=$('datoffst');if(!el)return;var ok=false,t='';try{ok=!!localStorage.getItem('offv');t=localStorage.getItem('oxivo-offd')||''}catch(e){}
@@ -14263,8 +14268,8 @@ window.XEL=function(){var l=String(document.documentElement.lang||'').slice(0,2)
 (()=>{let d=0;const t=setInterval(()=>{if(d)return clearInterval(t);let a=null;try{a=window.oxAcc&&window.oxAcc()}catch(x){}if(!a||!/^(coach|doz|admin)$/.test(a.s==='admin'?'admin':a.r||a.s))return;d=1;const e=document.createElement('script');e.src='/ax/me.js?v=20261222a';document.head.appendChild(e)},900)})();
 /*<MEJS*/</script>
 
+<script>/*LVSTJS>*/(()=>{let d=0;const go=()=>{if(d)return;d=1;const e=document.createElement('script');e.src='/ax/lvst.js?v=96af4598';document.head.appendChild(e)};const H=document.documentElement,c=()=>/(^|\s)(lvon|krovon)(\s|$)/.test(H.className)&&go();new MutationObserver((m,ob)=>{c();if(d)ob.disconnect()}).observe(H,{attributes:true,attributeFilter:['class']});c()})();/*<LVSTJS*/</script>
 
-<script>/*LVSTJS>*/(()=>{let d=0;const go=()=>{if(d)return;d=1;const e=document.createElement('script');e.src='/ax/lvst.js?v=92cdf715';document.head.appendChild(e)};const H=document.documentElement,c=()=>/(^|\s)(lvon|krovon)(\s|$)/.test(H.className)&&go();new MutationObserver((m,ob)=>{c();if(d)ob.disconnect()}).observe(H,{attributes:true,attributeFilter:['class']});c()})();/*<LVSTJS*/</script>
 <div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:9px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Install</button>
@@ -15473,6 +15478,79 @@ html[data-theme=dark] #ck3sh .ck3w{border:1px solid var(--line)}html[data-theme=
 html[data-theme=dark] #admv .adroles .adrole.adrl2,html[data-theme=dark] #admv .adfv .adgq button{background:var(--kSh)!important;color:var(--ink)!important;border-color:var(--line)!important}
 html[data-theme=dark] #admv .adroles .adrole.adrl2.on{border-color:#fff!important;box-shadow:0 0 0 1.5px #fff!important}
 html[data-theme=dark] #admv .adfv .adgq button[aria-pressed=true]{background:#fff!important;border-color:#fff!important;color:#16171a!important}/*<CK3CSS*/</style></head>
+<style>
+html{--nvrc:#b3243f;--nvrt:#fbeef1;--nvrb:#e2a2b0}html[data-role=stud]{--nvrc:#2f5fb3;--nvrt:#eef3fc;--nvrb:#a3bce6}html[data-role=doz],html[data-role^=pr]{--nvrc:#8a6512;--nvrt:#faf3e2;--nvrb:#d9bd78}
+html[data-theme=dark]{--nvrc:#f39aab;--nvrt:#3a2228;--nvrb:#8c4a58}html[data-theme=dark][data-role=stud]{--nvrc:#9fbcf3;--nvrt:#1f2a3d;--nvrb:#46628f}html[data-theme=dark][data-role=doz],html[data-theme=dark][data-role^=pr]{--nvrc:#e8c56a;--nvrt:#352c17;--nvrb:#7d6530}
+html.nav2 body #oxtop .oxtt .oxtab[aria-current]{background:var(--nvrt)!important;color:var(--nvrc)!important;box-shadow:0 0 0 1.5px var(--nvrb),0 4px 12px rgb(0 0 0/.08)!important}
+html.nav2 body #oxtop .oxtt .oxtab[aria-current] svg{color:var(--nvrc)!important}
+html.nav2 body #oxdock#oxdock>[data-nv][aria-current]{color:var(--nvrc)!important}
+html.nav2 body #oxdock#oxdock>[data-nv][aria-current]:not(.lyfab) svg{background:var(--nvrt)!important;color:var(--nvrc)!important;box-shadow:inset 0 0 0 1.5px var(--nvrb)}
+html.nav2 body #oxdock#oxdock>[data-nv][aria-current] .nvav{box-shadow:0 0 0 2px var(--nvrc)}
+html:not([data-theme=dark]) body #st2 .ueband .uecta>i{background:#fff!important;color:var(--nvrc)!important;box-shadow:inset 0 0 0 1px var(--nvrb)!important}
+html:not([data-theme=dark]) body .nvwkd.td,html:not([data-theme=dark]) body #st2 .mkd.mkt{background:var(--nvrt)!important;color:var(--nvrc)!important;box-shadow:inset 0 0 0 1.5px var(--nvrb)}
+</style>
+<style>html[data-theme=dark] #nvpg .nvic{background:#fff!important;color:#111!important;box-shadow:none!important;border:0!important}html[data-theme=dark] #nvpg .nvic svg{color:#111!important;stroke:currentColor}</style><style>
+html body #mdrawer#mdrawer .md-tests .tkseg{display:flex;gap:4px;padding:4px;margin:0 0 12px;border-radius:999px;background:var(--ktrow,#f1f2f4);border:1px solid var(--ktrbd,#e3e5e8);position:sticky;top:0;z-index:3}
+html body #mdrawer#mdrawer .md-tests .tkseg button{flex:1 1 0;min-width:0;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--ktsub,#5b5f66);font:inherit;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+html body #mdrawer#mdrawer .md-tests .tkseg button small{font-size:11.5px;font-weight:700;opacity:.75}
+html body #mdrawer#mdrawer .md-tests .tkseg button[aria-pressed=true]{background:var(--nvrt,#fff);color:var(--nvrc,#16171a);box-shadow:inset 0 0 0 1.5px var(--nvrb,#d0d3d8),0 2px 6px rgb(0 0 0/.06)}
+html body #mdrawer#mdrawer .md-tests[data-tkseg] .mdtg[data-tkk]:not(.tkon){display:none!important}
+html body #mdrawer#mdrawer .md-tests[data-tkseg] div.mdtg[data-tkk]>.mdth{display:none}
+html body #mdrawer#mdrawer .md-tests[data-tkseg] .mdtg[data-tkk]{padding:10px 10px 10px;margin:0 0 10px}
+html body #mdrawer#mdrawer .md-tests[data-tkseg] .mdtl{margin-top:0;gap:7px}
+html body #mdrawer#mdrawer .md-tests[data-tkseg] .mdtl .mdtsub{display:none}
+html body #mdrawer#mdrawer .md-tests[data-tkseg] .mdtl a:is([href=}}</style><style id="cmfb">@supports not (color:color-mix(in srgb,red 50%,blue)){#ckv,#admv{--kSh:linear-gradient(180deg,var(--card,#fff) 0%,#f7f7f8 100%);--kBx:inset 0 1px 0 rgba(255,255,255,.75),0 1px 2px rgba(20,22,26,.06),0 8px 18px rgba(20,22,26,.07)}
+
+#ckv .vwt,#ckv .ckk,#ckv .vwwi,#ckv .gds,#ckv .ckwsum>div,#ckv .ckat,#ckv .ckbox,#ckbody>.ck3t,#admv .adrow2.adk,#admv .adkl.adk3,#admv .adkl.adk3 .adkls .kst,#admv [data-admst],#admv .adrl2,#admv .adf2,#admv .adsum{background:var(--kSh)!important;box-shadow:var(--kBx)!important;border:1px solid #e7e8ea!important}
+#ckv .vwt:hover,#ckv .ckat:hover,#admv .adrow2.adk:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 4px rgba(20,22,26,.08),0 12px 26px rgba(20,22,26,.1)!important}
+
+#ckv .vwt>i{background:var(--mGr)!important;color:#fff!important;border:0!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.3),0 2px 5px rgba(0,0,0,.18)!important}
+#ckv .vwt:nth-of-type(5n+1)>i{background:var(--mSa)!important}#ckv .vwt:nth-of-type(5n+2)>i{background:var(--mSm)!important}#ckv .vwt:nth-of-type(5n+3)>i{background:var(--mGo)!important}#ckv .vwt:nth-of-type(5n+4)>i{background:var(--mRu)!important}
+#ckv .vwt>i svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+
+#ckv [data-vwa]>svg{box-sizing:content-box;padding:6px;border-radius:11px;color:#fff;background:var(--mGr);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -2px 3px rgba(0,0,0,.3)}
+#ckv [data-vwa=heute]>svg{background:var(--mSa)}#ckv [data-vwa=zug]>svg{background:var(--mGo)}#ckv [data-vwa=geld]>svg{background:var(--mSm)}#ckv [data-vwa=sys]>svg{background:var(--mGr)}
+#ckv [data-vwa][aria-selected=true]>svg{box-shadow:0 0 0 2px rgba(255,255,255,.85),inset 0 -2px 3px rgba(0,0,0,.3)}
+
+#ckv .ckcl.ampg,#admv .adkl.ampg{--ampM:var(--mSm)}#ckv .ckcl.ampo,#admv .adkl.ampo{--ampM:var(--mOr)}#ckv .ckcl.ampr,#admv .adkl.ampr{--ampM:var(--mRu)}
+#ckv .ckcl.ampg .ckmeter i,#ckv .ckcl.ampo .ckmeter i,#ckv .ckcl.ampr .ckmeter i,#admv .adkl.ampg .adkmt s,#admv .adkl.ampo .adkmt s,#admv .adkl.ampr .adkmt s{background:var(--ampM)!important;background-size:200% 100%!important}
+#ckv .ckcl .ck3dot,#admv .adkl.adk3>.adkav::after{background:var(--ampM,#9a9da3)!important}
+#ckv .ck3wb i.ag{background:var(--mSm)}#ckv .ck3wb i.ao{background:var(--mOr)}#ckv .ck3wb i.ar{background:var(--mRu)}
+#ckv .ckwi .ckwup i{background:linear-gradient(to top,transparent calc(100% - var(--g)),rgba(255,255,255,.45) calc(100% - var(--g))),var(--mSm)!important}
+#ckv .ckwdn i{background:var(--mRu)!important}
+
+#admv .adkav,#admv .adrli,#admv .adpva{background:linear-gradient(135deg,#292b2f 0%,var(--rc,#4a4e56) 35%,#aeafb3 50%,var(--rc,#4a4e56) 65%,#292b2f 100%)!important;color:#fff!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.2)!important}
+
+#admv .adkb .adkp,#admv .adkl.adk3 .adklc [data-adksend]{background:var(--mSa)!important;background-size:180% 100%!important;background-position:30% 0!important;border:0!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 3px 8px rgba(12,37,82,.25)!important}
+
+#ckv .ckt3 li b,#ckv .ckt3 li:nth-child(n) b{-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;color:transparent!important;font-weight:800}
+#ckv .ckt3 li:nth-child(1) b{background-image:linear-gradient(135deg,#7a5300 0%,#b8891c 30%,#f3d26a 50%,#b8891c 70%,#7a5300 100%)}
+#ckv .ckt3 li:nth-child(2) b{background-image:linear-gradient(135deg,#5b5f66 0%,#8d929a 30%,#d7dae0 50%,#8d929a 70%,#5b5f66 100%)}
+#ckv .ckt3 li:nth-child(3) b{background-image:linear-gradient(135deg,#5e3214 0%,#9a5a2a 30%,#e0a678 50%,#9a5a2a 70%,#5e3214 100%)}
+#ckv .ckt3 li:nth-child(n+4) b{background-image:linear-gradient(var(--ink),var(--ink))}
+#ckv .ckrole b{-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;color:transparent!important;background-image:linear-gradient(135deg,#0d0e10 0%,var(--c,#16171a) 35%,#7f7f81 50%,var(--c,#16171a) 65%,#0d0e10 100%)}
+#ckv .ckrole>div::before{background:linear-gradient(135deg,var(--c),var(--c) 40%,var(--c) 55%,var(--c) 75%)!important}
+#ckv .cktop i,#ckv .ckfr i{background:linear-gradient(90deg,#45484e 0%,#8b8f97 calc(var(--w) * .5),#45484e var(--w),rgba(128,128,128,0.07) var(--w))!important}
+
+html[data-theme=dark] #ckv,html[data-theme=dark] #admv{--kBx:inset 0 1px 0 rgba(255,255,255,.07),0 8px 18px rgba(0,0,0,.35);--kSh:linear-gradient(180deg,var(--card) 0%,var(--card) 100%)}
+#ckbody .vwwi>.ck3wi{display:grid;place-items:center;width:34px;height:34px;margin:0 0 8px;border-radius:11px;color:#fff;background:var(--mSa);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.3),0 2px 5px rgba(0,0,0,.18)}
+#ckbody .vwwi[data-vwwd="1"]>.ck3wi{background:var(--mSm)}#ckbody .vwwi[data-vwwd="2"]>.ck3wi{background:var(--mGo)}#ckbody .vwwi[data-vwwd="3"]>.ck3wi{background:var(--mRu)}#ckbody .vwwi[data-vwwd="4"]>.ck3wi{background:var(--mOr)}#ckbody .vwwi[data-vwwd="5"]>.ck3wi{background:var(--mGr)}
+#ck3sh .ck3pl{max-height:26dvh}#ck3sh .ck3rc{padding:8px 12px;border-radius:12px;background:#fbf1e0;color:var(--ink,#16171a)}
+#ck3sh .ck3b button:disabled{opacity:.45;cursor:default}
+.ck3sw .ck3q1{color:#a8620a!important;font-weight:700}.ck3sw .ck3q1 b{font-size:12px}.ck3sw .ck3q1 span{display:inline}
+.ck3wb i.an{height:100%!important;background:none!important;border:1px dashed rgba(22,23,26,0.22);box-sizing:border-box}.ck3nd{margin:4px 0 0;font-size:11.5px;color:var(--sub,#6b6e73)}
+html[data-theme=dark] .ck3sw .ck3q1{color:#f0b35c!important}
+#ck3sh .ck3x{display:grid;place-items:center;padding:0;min-height:0;color:inherit}
+html[data-theme=dark] #ck3sh .ck3w{border:1px solid var(--line)}html[data-theme=dark] #ck3sh .ck3b .main{background:#fff;border-color:#fff;color:#16171a}
+html[data-theme=dark] #admv .adroles .adrole.adrl2,html[data-theme=dark] #admv .adfv .adgq button{background:var(--kSh)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-theme=dark] #admv .adroles .adrole.adrl2.on{border-color:#fff!important;box-shadow:0 0 0 1.5px #fff!important}
+html[data-theme=dark] #admv .adfv .adgq button[aria-pressed=true]{background:#fff!important;border-color:#fff!important;color:#16171a!important}/*<CK3CSS*/</style>
+<style>/*D2212CSS>*/html body #st2#st2 .ueband .uetile{width:96px!important;height:96px!important;border-radius:50%!important;animation:none!important;padding:0!important;background:none!important}
+html body #st2#st2 .ue-b .uetile{width:104px!important;height:104px!important}
+@media(min-width:900px){html body #st2#st2 .ueband .uetile{width:118px!important;height:118px!important}html body #st2#st2 .ue-b .uetile{width:128px!important;height:128px!important}}
+#st2 .ueband .uebk:not([data-d2]){visibility:hidden}
+html body nav#nav .navcat:not(.pccat){display:none!important}/*<D2212CSS*/</style>
+</head>
 <style>
 html{--nvrc:#b3243f;--nvrt:#fbeef1;--nvrb:#e2a2b0}html[data-role=stud]{--nvrc:#2f5fb3;--nvrt:#eef3fc;--nvrb:#a3bce6}html[data-role=doz],html[data-role^=pr]{--nvrc:#8a6512;--nvrt:#faf3e2;--nvrb:#d9bd78}
 html[data-theme=dark]{--nvrc:#f39aab;--nvrt:#3a2228;--nvrb:#8c4a58}html[data-theme=dark][data-role=stud]{--nvrc:#9fbcf3;--nvrt:#1f2a3d;--nvrb:#46628f}html[data-theme=dark][data-role=doz],html[data-theme=dark][data-role^=pr]{--nvrc:#e8c56a;--nvrt:#352c17;--nvrb:#7d6530}
