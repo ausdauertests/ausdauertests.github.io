@@ -681,12 +681,17 @@
 
 
 
+
+
+
+
+
 <script>/*JSOUT*/window.oxJsErr=function(){if(window.__oxJE)return;window.__oxJE=1;var n=0;try{n=+sessionStorage.getItem('oxivo-jserr')||0;sessionStorage.setItem('oxivo-jserr',n+1)}catch(e){n=9}
 if(n<2){setTimeout(function(){location.reload()},900+n*1600);return}
 var l=document.documentElement.lang||'de',T=l.indexOf('en')===0?['Connection too weak','The app could not load completely.','Try again']:l.indexOf('fr')===0?['Connexion trop faible','L\u2019app n\u2019a pas pu se charger enti\u00e8rement.','R\u00e9essayer']:['Verbindung zu schwach','Die App konnte nicht ganz geladen werden.','Nochmals versuchen'];
 var d=document.createElement('div');d.id='oxjserr';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:#fff;color:#111;font:16px/1.45 system-ui,sans-serif';
 d.innerHTML='<b style="font-size:20px">'+T[0]+'</b><span>'+T[1]+'</span><button type="button" style="min-height:48px;padding:0 22px;border:0;border-radius:14px;background:#111;color:#fff;font:600 16px system-ui,sans-serif">'+T[2]+'</button>';
-d.querySelector('button').onclick=function(){try{sessionStorage.removeItem('oxivo-jserr')}catch(e){}location.reload()};(document.body||document.documentElement).appendChild(d)}</script><script defer src="kr-ha-fr-3bc56390.js" onerror="oxJsErr()"></script><!--spaeter src="kr-nl-fr-e80c77b0.js"--><script defer src="kr-fr-a1ed9089.js"></script><script defer src="kr-pf-fr-1cd78269.js"></script></head>
+d.querySelector('button').onclick=function(){try{sessionStorage.removeItem('oxivo-jserr')}catch(e){}location.reload()};(document.body||document.documentElement).appendChild(d)}</script><script defer src="kr-ha-fr-3bc56390.js" onerror="oxJsErr()"></script><!--spaeter src="kr-nl-fr-e80c77b0.js"--><script defer src="kr-fr-a1ed9089.js"></script><script defer src="kr-pf-fr-1faf3113.js"></script></head>
 
 
 
@@ -1254,7 +1259,7 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
  try{var am=/[#&]abo-ok=(cs_[A-Za-z0-9_]+)/.exec(location.hash||'');if(am){history.replaceState(null,'',location.pathname+location.search);
   var aw=document.createElement('div');aw.id='oxgate';aw.className='gw';aw.setAttribute('role','dialog');aw.innerHTML='<div class="gbox abook"><h2>Ton abonnement est en cours d’activation …</h2><p class="gsub">Un instant, s’il te plaît.</p></div>';document.documentElement.classList.remove('oxs','oxs0');document.body.appendChild(aw);
   var tryc=function(n){window.oxAboFn('claim',{session_id:am[1]}).then(function(r){
-    return window.oxDB('check_code',{p:r.code,count_use:true}).then(function(d){if(d)dbcSet(r.code,d);localStorage.setItem(K,JSON.stringify({c:r.code,t:Date.now()}));localStorage.setItem('oxivo-abo',r.code);
+    return window.oxDB('check_code',{p:r.code,count_use:true}).then(function(d){if(d)dbcSet(r.code,d);localStorage.setItem(K,JSON.stringify({c:r.code,t:Date.now()}));localStorage.setItem('oxivo-abo',r.code);/*KWBUYN*/try{var kwb=JSON.parse(localStorage.getItem('oxivo-kwbuy')||'null');if(kwb){kwb.n=r.code;localStorage.setItem('oxivo-kwbuy',JSON.stringify(kwb))}}catch(e){}
      var dd=String(r.valid_until||'').split('-').reverse().join('.');
      var lf=/^life/.test(r.plan||'');aw.querySelector('.gbox').innerHTML='<h2>Bienvenue sur Oxivo</h2><p class="gsub">'+(lf?'Ta licence Lifetime est active. Ton code d’accès personnel – à noter pour d’autres appareils :':'Ta période gratuite est en cours. Ton code d’accès personnel – à noter pour d’autres appareils :')+'</p><p class="abocode">'+r.code+'</p><p class="gsub">'+(lf?'Débloqué sans limite de durée. Tout sur ta licence dans le menu sous «Mon abonnement».':'Débloqué jusqu’au '+dd+' (se renouvelle automatiquement). Résiliable à tout moment dans le menu sous «Mon abonnement».')+'</p><button id="aboGo">C’est parti</button>';
      aw.querySelector('#aboGo').onclick=function(){location.reload()}})}).catch(function(e){if(n<4){setTimeout(function(){tryc(n+1)},2500);return}
@@ -1284,7 +1289,7 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
 
  var IAPC=function(m,o){var C=window.Capacitor,x=C&&C.Plugins&&C.Plugins.OxStore;if(x&&typeof x[m]==='function')return x[m](o||{});if(C&&C.nativePromise)return C.nativePromise('OxStore',m,o||{});return Promise.reject(new Error('OxStore'))};
  window.oxIap=function(){try{var C=window.Capacitor;return !!(C&&C.isNativePlatform&&C.isNativePlatform()&&(C.isPluginAvailable?C.isPluginAvailable('OxStore'):C.Plugins&&C.Plugins.OxStore))}catch(e){return false}};
- var iapLogin=function(r,box){return window.oxDB('check_code',{p:r.code,count_use:true}).then(function(d){if(d)dbcSet(r.code,d);localStorage.setItem(K,JSON.stringify({c:r.code,t:Date.now()}));localStorage.setItem('oxivo-abo',r.code);localStorage.setItem('oxivo-abo-apple','1');
+ var iapLogin=function(r,box){return window.oxDB('check_code',{p:r.code,count_use:true}).then(function(d){if(d)dbcSet(r.code,d);localStorage.setItem(K,JSON.stringify({c:r.code,t:Date.now()}));localStorage.setItem('oxivo-abo',r.code);/*KWBUYN*/try{var kwb=JSON.parse(localStorage.getItem('oxivo-kwbuy')||'null');if(kwb){kwb.n=r.code;localStorage.setItem('oxivo-kwbuy',JSON.stringify(kwb))}}catch(e){}localStorage.setItem('oxivo-abo-apple','1');
   var lf=/^life/.test(r.plan||''),dd=String(r.valid_until||'').split('-').reverse().join('.');
   box.innerHTML='<h2>Bienvenue dans Oxivo Pro</h2><p class="abosub">'+(lf?'Ta licence Lifetime est active. Ton code d’accès personnel – à noter pour d’autres appareils :':'Ton abonnement est actif. Ton code d’accès personnel – à noter pour d’autres appareils :')+'</p><p class="abocode">'+r.code+'</p><p class="abofine">'+(lf?'Activé sans limite de durée.':'Débloqué jusqu’au '+dd+'. '+'Se renouvelle automatiquement via ton identifiant Apple.')+'</p><button id="aboGo" class="main">Los geht\'s</button>';
   box.querySelector('#aboGo').onclick=function(){location.reload()}})};
