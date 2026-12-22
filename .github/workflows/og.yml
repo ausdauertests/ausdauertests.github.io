@@ -1,0 +1,23 @@
+# 22.12. A6: Link-Vorschau der Trainer-Seiten (Quelle: oxivo-source tools/og/og.py)
+name: og
+on:
+  schedule: [{cron: '*/15 * * * *'}]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: {group: og, cancel-in-progress: false}
+jobs:
+  og:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/og.py .
+        env: {OG_KEY: '${{ secrets.OG_KEY }}'}
+      # Push mit GITHUB_TOKEN startet den Pages-Build nicht von selbst, darum am Ende pages/builds
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          git add -A t
+          git diff --cached --quiet && exit 0
+          git -c user.name=oxivo-og -c user.email=og@oxivo.app commit -qm "Link-Vorschau Trainer-Seiten"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && gh api -X POST repos/${{ github.repository }}/pages/builds && exit 0; sleep 7; done; exit 1
