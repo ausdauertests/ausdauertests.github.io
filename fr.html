@@ -586,6 +586,11 @@
 
 
 
+
+
+
+
+
 </head>
 
 
@@ -649,13 +654,13 @@
   var err=function(e,def){var m=String(e&&e.message||e||''),x=new Error(/cancel|chosen/i.test(m)?'User cancelled the requestDevice() chooser.':m);x.name=/cancel|chosen/i.test(m)?'NotFoundError':/permission/i.test(m)?'NotAllowedError':def||'NetworkError';return x};
   navigator.bluetooth={
    getAvailability:function(){return call('OxHR','isEnabled').then(function(r){return !!(r&&r.value)}).catch(function(){return false})},
-   requestDevice:function(){var la=null;try{la=JSON.parse(localStorage.getItem('oxivo-btlast')||'null')}catch(x){}return (window.__oxBtAuto&&la&&la.deviceId?Promise.resolve(la):call('OxHR','pick').then(function(r){try{localStorage.setItem('oxivo-btlast',JSON.stringify({deviceId:r.deviceId,name:r.name||''}))}catch(x){}return r})).catch(function(e){throw err(e)}).then(function(r){
-    var id=r.deviceId,L={},dev={id:id,name:r.name||'Ceinture cardio',addEventListener:function(t,f){(L[t]=L[t]||[]).push(f)}};
+   oxNat:1,/*MT2212W*/requestDevice:function(q){var la=null;try{la=JSON.parse(localStorage.getItem('oxivo-btlast')||'null')}catch(x){}return (q&&q.oxWatch?Promise.resolve({deviceId:'apple-watch',name:'Apple Watch'}):window.__oxBtAuto&&la&&la.deviceId?Promise.resolve(la):call('OxHR','pick').then(function(r){try{localStorage.setItem('oxivo-btlast',JSON.stringify({deviceId:r.deviceId,name:r.name||''}))}catch(x){}return r})).catch(function(e){throw err(e)}).then(function(r){
+    var id=r.deviceId,L={},dev={id:id,name:r.name||'Ceinture cardio',oxWatch:id==='apple-watch',addEventListener:function(t,f){(L[t]=L[t]||[]).push(f)}};
     var hr={value:null,_l:[],addEventListener:function(t,f){if(t==='characteristicvaluechanged')hr._l=[f]},startNotifications:function(){return Promise.resolve(hr)}};
     var bat={readValue:function(){return call('OxHR','battery').then(function(v){return dv(v&&v.value)})}};
     var srv={connected:false,device:dev,getPrimaryService:function(sid){return sid==='battery_service'?Promise.resolve({getCharacteristic:function(){return Promise.resolve(bat)}}):Promise.resolve({getCharacteristic:function(){return Promise.resolve(hr)}})}};
     dev.gatt={connect:function(){if(!dev._on){dev._on=1;on('OxHR','hr',function(ev){hr.value=dv(ev&&ev.value);hr._l.forEach(function(f){try{f({target:hr})}catch(x){}})});on('OxHR','disconnected',function(){srv.connected=false;(L.gattserverdisconnected||[]).forEach(function(f){try{f({target:dev})}catch(x){}})})}
-      return call('OxHR','connect',{deviceId:id}).then(function(){srv.connected=true;return srv}).catch(function(e){throw err(e)})},disconnect:function(){call('OxHR','disconnect').catch(function(){})}};
+      return call('OxHR','connect',{deviceId:id}).then(function(){srv.connected=true;try{localStorage.setItem('oxivo-hrdev',dev.oxWatch?'watch':'strap');if(dev.oxWatch)localStorage.setItem('oxivo-btlast',JSON.stringify({deviceId:id,name:dev.name}))}catch(x){}return srv}).catch(function(e){throw err(e)})},disconnect:function(){call('OxHR','disconnect').catch(function(){})}};
     return dev})}}}
 })();</script>
 
@@ -6628,19 +6633,20 @@ function hrDeco(v){if(!v||v.hidden)return;const n=performance.now(),hr=BT.hr,st=
  let lb='Toucher = retenir';if(LV.stage>=0){const el=$('lv')&&$('lv').querySelector(`[data-lr="${LV.stage}"][data-lc="hf"]`);const th=el&&el.closest('tr')&&el.closest('tr').querySelector('th');const rn=th?th.textContent.replace(/\s+/g,' ').trim():'';lb=el?'Toucher →'+' '+(rn||(LV.stage+1)):'Toucher = reprendre'}
  sm.textContent=lb}
 setInterval(()=>{if(BT.ch)hrDeco($('lv-hr'))},1000);window.oxBT=()=>BT;window.oxBtUI=()=>btUI();
-function btUI(){const b=document.querySelector('[data-btc]'),v=$('lv-hr');if(b){b.classList.toggle('on',!!BT.ch);b.querySelector('span').textContent=BT.ch?(BT.dev&&BT.dev.name?BT.dev.name:'Connecté'):'Connecter le pouls'}if(v){v.hidden=!BT.ch;v.querySelector('b').textContent=BT.hr!=null?BT.hr:'–';hrDeco(v)}const m=$('lv-btmsg');if(m)m.textContent=[BT.st,BT.warn,BT.bat!=null&&BT.bat<=20?`Batterie de la ceinture faible (${BT.bat} %).`:''].filter(Boolean).join(' ')}
+function btUI(){const b=document.querySelector('[data-btc]'),v=$('lv-hr');if(b){b.classList.toggle('on',!!BT.ch);b.querySelector('span').textContent=BT.ch?(BT.dev&&BT.dev.name?BT.dev.name:'Connecté'):'Connecter le pouls'}if(v){v.hidden=!BT.ch;v.querySelector('b').textContent=BT.hr!=null?BT.hr:'–';hrDeco(v)}const m=$('lv-btmsg');if(m)m.textContent=[BT.st,BT.warn,BT.bat!=null&&BT.bat<=20&&!(BT.dev&&BT.dev.oxWatch)?`Batterie de la ceinture faible (${BT.bat} %).`:''].filter(Boolean).join(' ')}
 async function btRe(){if(BT.rt>=10||!BT.dev){BT.st='Connexion perdue – touche à nouveau «Connecter le pouls».';btUI();return}BT.rt++;BT.st=`Connexion interrompue – reconnexion (${BT.rt}/10) …`;btUI();
  await new Promise(r=>setTimeout(r,800*BT.rt));try{const srv=await BT.dev.gatt.connect(),sv=await srv.getPrimaryService('heart_rate'),ch=await sv.getCharacteristic('heart_rate_measurement');await ch.startNotifications();ch.addEventListener('characteristicvaluechanged',btParse);BT.ch=ch;BT.rt=0;BT.last=performance.now();BT.st='Reconnecté.';btUI()}catch(e){btRe()}}
 async function btBat(srv){try{const s=await srv.getPrimaryService('battery_service'),c=await s.getCharacteristic('battery_level'),v=await c.readValue();BT.bat=v.getUint8(0);btUI()}catch(e){BT.bat=null}}
-setInterval(()=>{if(BT.ch&&BT.last&&performance.now()-BT.last>8000){BT.warn='Pas de signal depuis 8 s – humidifier la ceinture et la placer correctement.';btUI()}},4000);
-function btParse(e){const d=e.target.value,f=d.getUint8(0),hr=f&1?d.getUint16(1,true):d.getUint8(1);BT.last=performance.now();if(hr>20&&hr<240&&(!window.oxHrOk||window.oxHrOk(hr))){const pv=BT.hist[BT.hist.length-1];BT.warn=pv&&performance.now()-pv[0]<2500&&Math.abs(hr-pv[1])>30?'Les valeurs sautent – la ceinture n’est peut-être pas bien placée ou est trop sèche.':'';BT.hr=hr;BT.hist.push([performance.now(),hr]);if(BT.hist.length>600)BT.hist.splice(0,200)}btUI()}
+setInterval(()=>{if(BT.ch&&BT.last&&performance.now()-BT.last>8000){BT.warn=BT.dev&&BT.dev.oxWatch?'Pas de signal depuis 8 s – garde Oxivo ouvert sur l’Apple Watch et porte la montre bien serrée.':'Pas de signal depuis 8 s – humidifier la ceinture et la placer correctement.';btUI()}},4000);
+function btParse(e){const d=e.target.value,f=d.getUint8(0),hr=f&1?d.getUint16(1,true):d.getUint8(1);BT.last=performance.now();if(hr>20&&hr<240&&(!window.oxHrOk||window.oxHrOk(hr))){const pv=BT.hist[BT.hist.length-1];BT.warn=pv&&performance.now()-pv[0]<2500&&Math.abs(hr-pv[1])>30?(BT.dev&&BT.dev.oxWatch?'Les valeurs sautent – serre davantage l’Apple Watch au poignet.':'Les valeurs sautent – la ceinture n’est peut-être pas bien placée ou est trop sèche.'):'';BT.hr=hr;BT.hist.push([performance.now(),hr]);if(BT.hist.length>600)BT.hist.splice(0,200)}btUI()}
 function btAvg(sec){const t=performance.now()-sec*1000,a=BT.hist.filter(x=>x[0]>=t).map(x=>x[1]);return a.length?Math.round(a.reduce((p,c)=>p+c,0)/a.length):null}
 async function btConnect(){if(BT.ch){BT.man=true;try{BT.dev.gatt.disconnect()}catch(e){}BT.ch=null;BT.hr=null;BT.st='Déconnecté.';btUI();return}BT.man=false;
  if(!navigator.bluetooth){const E=hrEnv();BT.st=E.t+' '+E.s;btUI();return}
  try{if(navigator.bluetooth.getAvailability&&!(await navigator.bluetooth.getAvailability())){BT.st='Le Bluetooth est désactivé ou absent. Active le Bluetooth sur l’appareil et touche à nouveau.';btUI();return}}catch(e){}
- try{BT.st='Choisir un appareil …';btUI();const dev=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}],optionalServices:['battery_service']});BT.dev=dev;BT.rt=0;dev.addEventListener('gattserverdisconnected',()=>{BT.ch=null;BT.hr=null;if(BT.man){BT.st='Déconnecté.';btUI();return}btRe()});
+ let aw=false;try{aw=!!navigator.bluetooth.oxNat&&localStorage.getItem('oxivo-hrdev')==='watch'}catch(x){}/*MT2212W*/
+ try{BT.st=aw?'Connexion de l’Apple Watch …':'Choisir un appareil …';btUI();const dev=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}],optionalServices:['battery_service'],oxWatch:aw});BT.dev=dev;BT.rt=0;dev.addEventListener('gattserverdisconnected',()=>{BT.ch=null;BT.hr=null;if(BT.man){BT.st='Déconnecté.';btUI();return}btRe()});
   const srv=await dev.gatt.connect();const sv=await srv.getPrimaryService('heart_rate');const ch=await sv.getCharacteristic('heart_rate_measurement');await ch.startNotifications();ch.addEventListener('characteristicvaluechanged',btParse);BT.ch=ch;BT.last=performance.now();btBat(srv);BT.st=(typeof LV!=='undefined'&&['cooper','gehtest','ukk'].includes(LV.id))?'Connecté. La FC est saisie automatiquement à la fin du test. Toucher l’affichage de la FC la reprend immédiatement.':'Connecté. La FC est saisie automatiquement à la fin de chaque palier (moyenne des 15 dernières secondes).';btUI()}
- catch(e){const n=e&&e.name||'',m=String(e&&e.message||e);BT.st=/cancel|chosen/i.test(m)?'Aucun appareil choisi. Si ta ceinture n’apparaît pas dans la liste : humidifie-la et mets-la ; sur la montre, active «Diffuser la fréquence cardiaque».':n==='NotAllowedError'||n==='SecurityError'?'Le Bluetooth n’est pas autorisé pour cette page. Autorise le Bluetooth pour oxivo.app dans les réglages du navigateur (Android : aussi «Position» ou «Appareils à proximité»).':n==='NetworkError'?'Connexion interrompue. La ceinture est-elle encore connectée à une autre app (p. ex. Polar Flow, Garmin Connect, Zwift) ? Déconnecte-la là-bas et touche à nouveau.':'Connexion impossible. Mets la ceinture thoracique ou active «Diffuser la fréquence cardiaque» sur la montre et touche à nouveau.';btUI()}}
+ catch(e){const n=e&&e.name||'',m=String(e&&e.message||e);if(aw){try{localStorage.setItem('oxivo-hrdev','strap')}catch(x){}BT.st='Pas de connexion à l’Apple Watch. Ouvre Oxivo sur la montre et touche « Démarrer ». Touche à nouveau pour choisir une montre ou une ceinture cardio.';btUI();return}BT.st=/cancel|chosen/i.test(m)?'Aucun appareil choisi. Si ta ceinture n’apparaît pas dans la liste : humidifie-la et mets-la ; sur la montre, active «Diffuser la fréquence cardiaque».':n==='NotAllowedError'||n==='SecurityError'?'Le Bluetooth n’est pas autorisé pour cette page. Autorise le Bluetooth pour oxivo.app dans les réglages du navigateur (Android : aussi «Position» ou «Appareils à proximité»).':n==='NetworkError'?'Connexion interrompue. La ceinture est-elle encore connectée à une autre app (p. ex. Polar Flow, Garmin Connect, Zwift) ? Déconnecte-la là-bas et touche à nouveau.':'Connexion impossible. Mets la ceinture thoracique ou active «Diffuser la fréquence cardiaque» sur la montre et touche à nouveau.';btUI()}}
 function btFill(i,sec){if(!BT.ch)return;const v=btAvg(sec||15);if(v==null)return;const e=$('lv').querySelector(`[data-lr="${i}"][data-lc="hf"]`);if(e&&!e.value){e.value=v;e.classList.add('btf');setTimeout(()=>e.classList.remove('btf'),1500);if(LV.rows&&LV.rows[i])LV.rows[i].hf=String(v);lvHF()}}
 
 function logoTrim(c){const x=c.getContext('2d'),W=c.width,H=c.height,d=x.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1,lum=0,n=0;for(let y=0;y<H;y++)for(let i=0;i<W;i++){const k=(y*W+i)*4,a=d[k+3];if(a<16)continue;const l=(d[k]+d[k+1]+d[k+2])/3;if(l>246&&a>240)continue;if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y;lum+=l;n++}if(x1<0)return {c,light:false};const pad=Math.round(Math.max(x1-x0,y1-y0)*.02),X=Math.max(0,x0-pad),Y=Math.max(0,y0-pad),w=Math.min(W,x1+pad+1)-X,h=Math.min(H,y1+pad+1)-Y,o=document.createElement('canvas');o.width=w;o.height=h;o.getContext('2d').drawImage(c,X,Y,w,h,0,0,w,h);return {c:o,light:n>0&&lum/n>215}}
@@ -11193,6 +11199,7 @@ setTimeout(init,1500);
 #vbov :is(.vbtb,.vbrg) button:focus:not(:focus-visible),#vbov .vbsb:focus:not(:focus-visible){outline:none;box-shadow:none}#vbov .vbtb button[aria-selected=true]:focus:not(:focus-visible){box-shadow:0 1px 4px rgba(0,0,0,.1)}#vbov .vbpn{display:flex;flex-direction:column;gap:12px}#vbov .vbkg{display:grid;grid-template-columns:1fr 1fr;gap:10px}#vbov .vbk{background:var(--card,#fff);border:1px solid var(--line,#e3e3e8);border-radius:16px;padding:13px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
 #vbov .vbk small{font-size:12.5px;font-weight:700;color:var(--sub,#6b6b74)}#vbov .vbk b{font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.15}#vbov .vbk span{font-size:12.5px;color:var(--sub,#6b6b74)}
 #vbov .vbd{display:flex;align-items:center;gap:3px;font-style:normal;font-size:12px;font-weight:700;color:var(--sub,#6b6b74);margin-top:4px}#vbov .vbd svg{width:10px;height:10px;flex:none}
+/*MT2212H>*/#vbov{--vhrhf:#e5484d;--vhkg:#3e7bfa;--vhvo2:#12a26b;--vhsteps:#f08c00}html[data-theme=dark] #vbov{--vhrhf:#ff6b70;--vhkg:#7aa4ff;--vhvo2:#3ccf8e;--vhsteps:#ffad3b}#vbov [data-vk]{--vc:var(--vhrhf)}#vbov [data-vk=kg]{--vc:var(--vhkg)}#vbov [data-vk=vo2]{--vc:var(--vhvo2)}#vbov [data-vk=steps]{--vc:var(--vhsteps)}#vbov .vbk[data-vk]{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--vc) 30%,var(--line,#e3e3e8));background:linear-gradient(155deg,color-mix(in srgb,var(--vc) 14%,var(--card,#fff)) 0%,var(--card,#fff) 72%);animation:vbhin .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}#vbov .vbk[data-vk] small{display:flex;align-items:center;gap:7px}#vbov .vbki{width:24px;height:24px;border-radius:8px;background:var(--vc);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}#vbov .vbki svg{width:14px;height:14px}#vbov [data-vk=rhf] .vbki svg{animation:vbhbeat 1.1s ease-in-out infinite}#vbov .vbspk{display:block;width:100%;height:30px;margin-top:6px;color:var(--vc);overflow:visible}#vbov .vbspk polyline{stroke-dasharray:100;stroke-dashoffset:100;animation:vbhdraw 1s .3s ease-out forwards}#vbov .vbd.gd{color:var(--vhvo2)}#vbov .vbd.bd{color:var(--vhrhf)}#vbov .vbcc[data-vk] .vbsv,#vbov .vbcc[data-vk] .vbdot{color:var(--vc)}#vbov .vbcc[data-vk] .vbdot{background:var(--vc)}#vbov .vbcc[data-vk] .vbch b{display:flex;align-items:center;gap:7px}#vbov .vbcc[data-vk] .vbch b::before{content:'';width:10px;height:10px;border-radius:5px;background:var(--vc)}#vbov .vbsk .vbk{height:104px;border-color:transparent;background:linear-gradient(90deg,var(--line,#e3e3e8) 0%,var(--card,#fff) 50%,var(--line,#e3e3e8) 100%);background-size:200% 100%;animation:vbhsh 1.2s linear infinite}#vbov .vbgo.busy:disabled{opacity:.85}#vbov .vbgo.busy::before{content:'';display:inline-block;width:15px;height:15px;margin-right:9px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:vbhspin .7s linear infinite}@keyframes vbhin{from{opacity:0;transform:translateY(10px)}}@keyframes vbhdraw{to{stroke-dashoffset:0}}@keyframes vbhsh{to{background-position:-200% 0}}@keyframes vbhspin{to{transform:rotate(360deg)}}@keyframes vbhbeat{0%,60%,100%{transform:scale(1)}20%{transform:scale(1.2)}40%{transform:scale(.95)}}@media (prefers-reduced-motion:reduce){#vbov .vbk[data-vk],#vbov [data-vk] .vbki svg,#vbov .vbsk .vbk,#vbov .vbgo.busy::before{animation:none}#vbov .vbspk polyline{animation:none;stroke-dashoffset:0}}/*<MT2212H*/
 #vbov .vbrg{display:flex;gap:6px}#vbov .vbrg button{border:1px solid var(--line,#e3e3e8);background:var(--card,#fff);color:inherit;border-radius:999px;min-height:36px;padding:0 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}#vbov .vbrg button[aria-pressed=true]{background:var(--ink,#141414);color:var(--bg,#fff);border-color:transparent}
 #vbov .vbcc{position:relative;background:var(--card,#fff);border:1px solid var(--line,#e3e3e8);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}#vbov .vbch{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#vbov .vbch b{font-size:15px}#vbov .vbch span{font-size:15px;font-weight:800}
 #vbov .vbsv{display:block;width:100%;height:96px;color:var(--ink,#141414);overflow:visible}#vbov .vbbar rect{fill:var(--ink,#141414);opacity:.85}#vbov .vbpl .vbdot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--ink,#141414);box-shadow:0 0 0 3px var(--card,#fff);pointer-events:none}
@@ -11244,9 +11251,9 @@ function ser(k){var h=jget(hkK('hist'),null);if(h&&h[k]&&h[k].length>=2)return h
 function last(k){var s=ser(k);if(s.length)return s[s.length-1][1];var r=jget(hkK('last'),{}).r||{};return r[k]!=null?r[k]:null}
 function delta(k){var s=ser(k);if(s.length<2)return null;var t1=s[s.length-1][0],ref=null;for(var i=s.length-1;i>=0;i--){if(t1-s[i][0]>=28*864e5){ref=s[i];break}}if(!ref)ref=s[0];return{v:s[s.length-1][1]-ref[1],days:Math.max(1,Math.round((t1-ref[0])/864e5))}}
 var ARU='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5 10 8H2z" fill="currentColor"/></svg>',ARD='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5 2 4h8z" fill="currentColor"/></svg>';
-function dTxt(k){var d=delta(k);if(!d||!isFinite(d.v))return'';var z=Math.abs(d.v)<Math.pow(10,-MET[k].d)/2;return '<em class="vbd'+(z?'':d.v>0?' up':' dn')+'">'+(z?'':d.v>0?ARU:ARD)+(z?'inchangé':nf(Math.abs(d.v),MET[k].d)+' '+E(MET[k].u))+' · '+d.days+' jours</em>'}
+function dTxt(k){var d=delta(k);if(!d||!isFinite(d.v))return'';var z=Math.abs(d.v)<Math.pow(10,-MET[k].d)/2;var g=z?null:k==='vo2'?d.v>0:k==='rhf'?d.v<0:null;return '<em class="vbd'+(z?'':d.v>0?' up':' dn')+(g===null?'':g?' gd':' bd')+'">'+(z?'':d.v>0?ARU:ARD)+(z?'inchangé':nf(Math.abs(d.v),MET[k].d)+' '+E(MET[k].u))+' · '+d.days+' jours</em>'}
 function chart(k,rg){var s=ser(k);if(rg){var c=Date.now()-rg*864e5;s=s.filter(function(p){return p[0]>=c})}
- var m=MET[k],h='<div class="vbcc"><div class="vbch"><b>'+E(m.t)+'</b><span>'+(s.length?nf(s[s.length-1][1],m.d)+' '+E(m.u):'–')+'</span></div>';
+ var m=MET[k],h='<div class="vbcc" data-vk="'+k+'"><div class="vbch"><b>'+E(m.t)+'</b><span>'+(s.length?nf(s[s.length-1][1],m.d)+' '+E(m.u):'–')+'</span></div>';
  if(s.length<2)return h+'<p class="vbn">Pas encore d’historique. Il se construit à chaque synchronisation.</p></div>';
  var W=320,H=96,P=6,t0=s[0][0],t1=s[s.length-1][0]||t0+1,mn=Infinity,mx=-Infinity;s.forEach(function(p){mn=Math.min(mn,p[1]);mx=Math.max(mx,p[1])});var pad=(mx-mn)*.15||1;var lo=mn-pad,hi=mx+pad;
  function X(t){return P+(W-2*P)*((t-t0)/Math.max(1,t1-t0))}function Y(v){return P+(H-2*P)*(1-(v-lo)/(hi-lo))}
@@ -11257,7 +11264,11 @@ function chart(k,rg){var s=ser(k);if(rg){var c=Date.now()-rg*864e5;s=s.filter(fu
 function vo2Of(m){try{var R=(m.snap&&m.snap.rows)||[];for(var i=0;i<R.length;i++){if(/VO.{0,2}max/i.test(R[i][0])){var v=parseFloat(String(R[i][1]).replace(',','.'));if(v>=10&&v<=95)return v}}}catch(e){}return null}
 function msOwn(){var L=[];try{L=(typeof msAll==='function'?msAll():JSON.parse(localStorage.getItem('ausdauer-messungen-v1')||'[]'))}catch(e){}return L.filter(function(m){return m&&m.d&&m.snap&&vo2Of(m)!=null}).sort(function(a,b){return String(b.d).localeCompare(String(a.d))}).slice(0,12)}
 function tsOf(d){var t=Date.parse(String(d).slice(0,10)+'T12:00:00');return isFinite(t)?Math.min(t,Date.now()):Date.now()}
-function tabUe(){var r=jget(hkK('last'),{}),R=r.r||{},T=['rhf','kg','vo2','steps'].map(function(k){var v=last(k);return'<div class="vbk"><small>'+E(MET[k].t)+'</small><b>'+(v==null?'–':nf(v,k==='steps'?0:MET[k].d))+'</b><span>'+(v==null?'':E(k==='steps'?'Ø par jour':MET[k].u))+'</span>'+(k==='steps'?'':dTxt(k))+'</div>'}).join('');
+/*MT2212H*/var VICO={rhf:'<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z" fill="currentColor"/>',kg:'<rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.6 11a3.4 3.4 0 0 1 6.8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',vo2:'<path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6z" fill="currentColor"/>',steps:'<ellipse cx="8.3" cy="8.5" rx="2.7" ry="4.2" fill="currentColor"/><ellipse cx="15.7" cy="14.5" rx="2.7" ry="4.2" fill="currentColor"/>'};
+function spark(k){var s=ser(k).slice(k==='steps'?-30:-40);if(s.length<3)return'';var mn=Infinity,mx=-Infinity;s.forEach(function(p){mn=Math.min(mn,p[1]);mx=Math.max(mx,p[1])});var rg=(mx-mn)||1;
+ return'<svg class="vbspk" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline pathLength="100" points="'+s.map(function(p,i){return(i*100/(s.length-1)).toFixed(1)+','+(27-24*(p[1]-mn)/rg).toFixed(1)}).join(' ')+'" fill="none" stroke="currentColor" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>'}
+function vbAnim(x){try{if(!x||matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){return}x.querySelectorAll('[data-vbn]').forEach(function(e){var to=+e.dataset.vbn,d=+e.dataset.vbd,t0=0;if(!isFinite(to))return;function f(t){if(!t0)t0=t;var q=Math.min(1,(t-t0)/750),z=1-Math.pow(1-q,3);e.textContent=nf(to*z,d);if(q<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
+function tabUe(){var r=jget(hkK('last'),{}),R=r.r||{},T=['rhf','kg','vo2','steps'].map(function(k,i){var v=last(k),dd=k==='steps'?0:MET[k].d;return'<div class="vbk" data-vk="'+k+'" style="--i:'+i+'"><small><i class="vbki" aria-hidden="true"><svg viewBox="0 0 24 24">'+VICO[k]+'</svg></i>'+E(MET[k].t)+'</small><b'+(v==null?'':' data-vbn="'+v+'" data-vbd="'+dd+'"')+'>'+(v==null?'–':nf(v,dd))+'</b><span>'+(v==null?'':E(k==='steps'?'Ø par jour':MET[k].u))+'</span>'+(k==='steps'?'':dTxt(k))+spark(k)+'</div>'}).join('');
  var L=[];if(R.cm)L.push(['Taille (cm)',Math.round(R.cm)+' cm']);if(R.bd)L.push(['Date de naissance',R.bd.split('-').reverse().join('.')]);if(R.sex)L.push(['Sexe',R.sex==='w'?'Femme':'Homme']);
  return '<div class="vbkg">'+T+'</div>'+(L.length?'<div class="vbl">'+L.map(function(x){return'<div><span>'+E(x[0])+'</span><b>'+E(x[1])+'</b></div>'}).join('')+'</div>':'')+(r.t?'<p class="vbn"><span>Dernière synchronisation :</span> '+tf(r.t)+'</p><p class="vbn">Tu reprends ces valeurs lors de la saisie d’une personne avec « Mes valeurs d’Apple Santé ».</p>':'')}
 var RG=90;
@@ -11268,16 +11279,25 @@ function tabSv(){var S=jget(hkK('sv'),[]),L=msOwn(),can=hasM('saveVo2');
  h+=L.length?'<div class="vbl vbsl">'+L.map(function(m){var v=vo2Of(m),dn=S.indexOf(m.id)>=0;return'<div><span><b>'+E(m.p||'–')+'</b><small>'+E((m.snap.title||'').replace(/\s*\(.*\)$/,''))+' · '+E(String(m.d).slice(0,10).split('-').reverse().join('.'))+' · '+nf(v,1)+' ml/kg/min</small></span><button type="button" class="vbsb'+(dn?' ok':'')+'" data-vbsv="'+E(m.id)+'"'+(dn||!can?' disabled':'')+'>'+(dn?'Enregistré':'Enregistrer')+'</button></div>'}).join('')+'</div>':'<p class="vbn">Pas encore de mesure avec VO₂max.</p>';
  return h+'<div class="vbrw"><button type="button" class="vbg2" data-vbcsv>Exporter l’historique (CSV)</button><button type="button" class="vbg2 vbdel" data-vbclr>Supprimer l’historique dans Oxivo</button></div>'}
 var TAB='ue';
-function draw(o){var x=o.querySelector('.vbx2');if(!x)return;var ok=!!ls('oxivo-vb-health');
+function draw(o,an){var x=o.querySelector('.vbx2');if(!x)return;var ok=!!ls('oxivo-vb-health');
  if(!ok){x.innerHTML='<p class="vbn">Modifier l’accès : iPhone › Santé › Partage › Apps › Oxivo.</p>';return}
- x.innerHTML='<div class="vbtb" role="tablist">'+[['ue','Vue d’ensemble'],['vl','Historique'],['sv','Enregistrer']].map(function(t){return'<button type="button" role="tab" data-vbtab="'+t[0]+'" aria-selected="'+(TAB===t[0])+'">'+E(t[1])+'</button>'}).join('')+'</div><div class="vbpn" role="tabpanel">'+(TAB==='vl'?tabVl():TAB==='sv'?tabSv():tabUe())+'</div>'}
-function sync(o,quiet){var b=o&&o.querySelector('[data-vbgo]');if(b)b.disabled=true;
- return hc('read').then(function(r){r=r||{};var hp=hasM('history')?hc('history',{days:1095}).catch(function(){return null}):Promise.resolve(null);return hp.then(function(h){
-  if(!Object.keys(r).length&&!(h&&Object.keys(h).length)){if(o&&!quiet)o.querySelector('.vbx2').innerHTML='<p class="vbn">Aucune valeur trouvée. Autorise l’accès dans l’app Santé sous Partage › Apps › Oxivo.</p>';return}
-  if(h&&h.vo2&&h.vo2.length&&r.vo2==null)r.vo2=h.vo2[h.vo2.length-1][1];
-  ls('oxivo-vb-health','1');jset(hkK('last'),{t:Date.now(),r:r});if(h)jset(hkK('hist'),h);snapAdd(r,h);
-  if(o){var sm=o.querySelector('.vbs');sm.textContent='Connecté';sm.classList.add('ok');if(b)b.textContent='Recharger les valeurs';draw(o)}try{window.sawRender&&sawRender()}catch(e){}})})
- .catch(function(){if(o&&!quiet)o.querySelector('.vbx2').innerHTML='<p class="vbn">Apple Santé n’est pas disponible pour le moment.</p>'}).then(function(){if(b)b.disabled=false})}
+ x.innerHTML='<div class="vbtb" role="tablist">'+[['ue','Vue d’ensemble'],['vl','Historique'],['sv','Enregistrer']].map(function(t){return'<button type="button" role="tab" data-vbtab="'+t[0]+'" aria-selected="'+(TAB===t[0])+'">'+E(t[1])+'</button>'}).join('')+'</div><div class="vbpn" role="tabpanel">'+(TAB==='vl'?tabVl():TAB==='sv'?tabSv():tabUe())+'</div>';if(an&&TAB==='ue')vbAnim(x)}
+function sync(o,quiet){var b=o&&o.querySelector('[data-vbgo]'),sm=o&&o.querySelector('.vbs'),was=!!ls('oxivo-vb-health'),fin=0;/*MT2212H sync*/
+ if(b){b.disabled=true;b.classList.add('busy');b.textContent='Chargement …'}
+ if(o&&!was&&!quiet){var x0=o.querySelector('.vbx2');if(x0)x0.innerHTML='<div class="vbkg vbsk" aria-hidden="true"><div class="vbk"></div><div class="vbk"></div><div class="vbk"></div><div class="vbk"></div></div>'}
+ var sl=0,slow=setTimeout(function(){if(!fin&&sm&&!quiet){sl=1;sm.textContent='Apple Santé répond lentement – patiente un instant …';sm.classList.remove('ok')}},10000);
+ function done(){if(fin)return;fin=1;clearTimeout(slow);if(b){b.disabled=false;b.classList.remove('busy');b.textContent=ls('oxivo-vb-health')?'Recharger les valeurs':'Connecter à Apple Santé'}}
+ function none(){if(o&&!quiet)o.querySelector('.vbx2').innerHTML='<p class="vbn">Aucune valeur trouvée. Autorise l’accès dans l’app Santé sous Partage › Apps › Oxivo.</p>'}
+ function put(r,h,an,more){ls('oxivo-vb-health','1');jset(hkK('last'),{t:Date.now(),r:r});if(h)jset(hkK('hist'),h);snapAdd(r,h);
+  if(o){if(sm){sm.textContent=more?'Connecté · chargement de l’historique …':'Connecté';sm.classList.add('ok')}draw(o,an)}try{window.sawRender&&sawRender()}catch(e){}}
+ return hc('read').then(function(r){r=r||{};var got=Object.keys(r).length>0,hm=hasM('history');
+  if(got){put(r,null,!was||!quiet,hm);done()}
+  if(!hm){if(!got)none();return}
+  return Promise.race([hc('history',{days:1095}).catch(function(){return null}),new Promise(function(res){setTimeout(function(){res(null)},25000)})]).then(function(h){
+   if(!got&&!(h&&Object.keys(h).length)){none();return}
+   if(h&&h.vo2&&h.vo2.length&&r.vo2==null)r.vo2=h.vo2[h.vo2.length-1][1];
+   put(r,h,!got,false)})})
+ .catch(function(){if(o&&!quiet)o.querySelector('.vbx2').innerHTML='<p class="vbn">Apple Santé n’est pas disponible pour le moment.</p>'}).then(function(){done();if(sm&&sl){sl=0;sm.textContent=ls('oxivo-vb-health')?'Connecté':'Non connecté';sm.classList.toggle('ok',!!ls('oxivo-vb-health'))}})}
 function csv(){var K=['kg','rhf','vo2','steps'],M={};K.forEach(function(k){ser(k).forEach(function(p){var d=new Date(p[0]).toISOString().slice(0,10);(M[d]=M[d]||{})[k]=p[1]})});
  var rows=[['Date','Poids (kg)','Ruhepuls (/min)','VO2max (ml/kg/min)','Étapes']].concat(Object.keys(M).sort().map(function(d){return[d].concat(K.map(function(k){var v=M[d][k];return v==null?'':String(Math.round(v*10)/10)}))}));
  var txt=rows.map(function(r){return r.join(';')}).join('\n'),name='oxivo-apple-health-'+new Date().toISOString().slice(0,10)+'.csv';
@@ -11285,9 +11305,9 @@ function csv(){var K=['kg','rhf','vo2','steps'],M={};K.forEach(function(k){ser(k
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);toast('Export créé')}
 function toast(t){try{if(window.oxToast){oxToast(t);return}}catch(e){}}
 function health(){var o=shell('health','Apple Santé','<p>Oxivo lit tes valeurs dans Apple Santé, te montre ton évolution et les reprend lorsque tu te saisis toi-même. Oxivo n’ajoute ton VO₂max d’un de tes propres tests à Apple Santé que si tu le touches.</p><button type="button" class="vbgo" data-vbgo>'+(ls('oxivo-vb-health')?'Recharger les valeurs':'Connecter à Apple Santé')+'</button>');
- draw(o);o.querySelector('[data-vbgo]').onclick=function(){sync(o)};if(ls('oxivo-vb-health'))sync(o,true);
+ draw(o,1);o.querySelector('[data-vbgo]').onclick=function(){sync(o)};if(ls('oxivo-vb-health'))sync(o,true);
  o.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
-  if(t.dataset.vbtab){TAB=t.dataset.vbtab;draw(o);var nb=o.querySelector('[data-vbtab="'+TAB+'"]');if(nb&&e.detail===0)nb.focus();return}
+  if(t.dataset.vbtab){TAB=t.dataset.vbtab;draw(o,1);var nb=o.querySelector('[data-vbtab="'+TAB+'"]');if(nb&&e.detail===0)nb.focus();return}
   if(t.dataset.vbrg!=null){RG=+t.dataset.vbrg;draw(o);return}
   if(t.hasAttribute('data-vbcsv')){csv();return}
   if(t.hasAttribute('data-vbclr')){if(t.dataset.sure!=='1'){t.dataset.sure='1';t.textContent='Vraiment supprimer ? Toucher à nouveau';setTimeout(function(){if(t.isConnected){t.dataset.sure='';t.textContent='Supprimer l’historique dans Oxivo'}},4000);return}
@@ -11303,9 +11323,9 @@ function parse(dv){try{var f=dv.getUint8(0);return f&1?dv.getUint16(1,true):dv.g
 function test(o,k){var b=o.querySelector('[data-vbgo]'),bt=navigator.bluetooth;
  if(!bt){o.querySelector('.vbx2').innerHTML='<p class="vbn">Ce navigateur ne gère pas le Bluetooth. Utilise l’app Oxivo sur iPhone, ou Chrome ou Edge sur PC ou Android.</p>';return}
  b.disabled=true;stopHR();
- bt.requestDevice({filters:[{services:['heart_rate']}]}).then(function(d){dev=d;return d.gatt.connect()}).then(function(s){return s.getPrimaryService('heart_rate')}).then(function(sv){return sv.getCharacteristic('heart_rate_measurement')}).then(function(c){hrc=c;hrBox(o,k);var sm=o.querySelector('.vbs');sm.textContent='Connecté'+(dev&&dev.name?' · '+dev.name:'');sm.classList.add('ok');
-  c.addEventListener('characteristicvaluechanged',function(ev){var v=parse(ev.target.value);var e=o.querySelector('[data-vbpm]');if(e&&v)e.textContent=v});return c.startNotifications()}).then(function(){b.textContent='Reconnecter'}).catch(function(e){if(!/cancel/i.test(String(e&&e.message||e)))o.querySelector('.vbx2').innerHTML='<p class="vbn">Pas de connexion. Humidifie et mets la ceinture, ou lance Oxivo sur la montre, puis réessaie.</p>'}).then(function(){b.disabled=false})}
-function watch(){var o=shell('watch','Apple Watch','<p>Avec l’app Oxivo sur l’Apple Watch, ton pouls s’affiche en direct dans chaque test – comme avec une ceinture cardio.</p><ol><li>Ouvre Oxivo sur la montre et touche « Démarrer ».</li><li>Touche ici « Tester le pouls » et choisis « Apple Watch (Oxivo) ».</li></ol><button type="button" class="vbgo" data-vbgo>Tester le pouls</button>');
+ bt.requestDevice({filters:[{services:['heart_rate']}],oxWatch:k==='watch'&&!!bt.oxNat}).then(function(d){dev=d;return d.gatt.connect()}).then(function(s){return s.getPrimaryService('heart_rate')}).then(function(sv){return sv.getCharacteristic('heart_rate_measurement')}).then(function(c){hrc=c;hrBox(o,k);var sm=o.querySelector('.vbs');sm.textContent='Connecté'+(dev&&dev.name?' · '+dev.name:'');sm.classList.add('ok');
+  c.addEventListener('characteristicvaluechanged',function(ev){var v=parse(ev.target.value);var e=o.querySelector('[data-vbpm]');if(e&&v)e.textContent=v});return c.startNotifications()}).then(function(){b.textContent='Reconnecter'}).catch(function(e){if(!/cancel/i.test(String(e&&e.message||e)))o.querySelector('.vbx2').innerHTML=k==='watch'?'<p class="vbn">Pas de connexion. Ouvre Oxivo sur la montre et touche « Démarrer », puis réessaie.</p>':'<p class="vbn">Pas de connexion. Humidifie et mets la ceinture, ou lance Oxivo sur la montre, puis réessaie.</p>'}).then(function(){b.disabled=false})}
+function watch(){var o=shell('watch','Apple Watch','<p>Avec l’app Oxivo sur l’Apple Watch, ton pouls s’affiche en direct dans chaque test – comme avec une ceinture cardio.</p><ol><li>Ouvre Oxivo sur la montre et touche « Démarrer ».</li><li>Touche ici « Tester le pouls ».</li></ol><button type="button" class="vbgo" data-vbgo>Tester le pouls</button>');
  o.querySelector('.vbx2').innerHTML='<p class="vbn">Ça ne marche pas ? Déverrouille la montre, tiens-la près de l’iPhone et ouvre Oxivo sur les deux appareils.</p>';o.querySelector('[data-vbgo]').onclick=function(){test(o,'watch')}}
 function strap(){var o=shell('strap','Ceinture cardio','<p>Connecte une ceinture cardio Bluetooth, par exemple Polar, Garmin ou Wahoo. Le pouls s’affiche ensuite automatiquement dans le test en direct.</p><button type="button" class="vbgo" data-vbgo>Connecter la ceinture</button>');
  o.querySelector('.vbx2').innerHTML='<p class="vbn">Humidifie et mets la ceinture. Sur PC, cela fonctionne dans Chrome ou Edge, sur iPhone dans l’app Oxivo.</p>';o.querySelector('[data-vbgo]').onclick=function(){test(o,'strap')}}
@@ -14233,7 +14253,7 @@ window.XEL=function(){var l=String(document.documentElement.lang||'').slice(0,2)
 /*<MEJS*/</script>
 
 
-<script>/*LVSTJS>*/(()=>{let d=0;const go=()=>{if(d)return;d=1;const e=document.createElement('script');e.src='/ax/lvst.js?v=fbaeab3f';document.head.appendChild(e)};const H=document.documentElement,c=()=>/(^|\s)(lvon|krovon)(\s|$)/.test(H.className)&&go();new MutationObserver((m,ob)=>{c();if(d)ob.disconnect()}).observe(H,{attributes:true,attributeFilter:['class']});c()})();/*<LVSTJS*/</script>
+<script>/*LVSTJS>*/(()=>{let d=0;const go=()=>{if(d)return;d=1;const e=document.createElement('script');e.src='/ax/lvst.js?v=92cdf715';document.head.appendChild(e)};const H=document.documentElement,c=()=>/(^|\s)(lvon|krovon)(\s|$)/.test(H.className)&&go();new MutationObserver((m,ob)=>{c();if(d)ob.disconnect()}).observe(H,{attributes:true,attributeFilter:['class']});c()})();/*<LVSTJS*/</script>
 <div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:9px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Installer</button>
@@ -15442,6 +15462,79 @@ html[data-theme=dark] #ck3sh .ck3w{border:1px solid var(--line)}html[data-theme=
 html[data-theme=dark] #admv .adroles .adrole.adrl2,html[data-theme=dark] #admv .adfv .adgq button{background:var(--kSh)!important;color:var(--ink)!important;border-color:var(--line)!important}
 html[data-theme=dark] #admv .adroles .adrole.adrl2.on{border-color:#fff!important;box-shadow:0 0 0 1.5px #fff!important}
 html[data-theme=dark] #admv .adfv .adgq button[aria-pressed=true]{background:#fff!important;border-color:#fff!important;color:#16171a!important}/*<CK3CSS*/</style></head>
+<style>
+html{--nvrc:#b3243f;--nvrt:#fbeef1;--nvrb:#e2a2b0}html[data-role=stud]{--nvrc:#2f5fb3;--nvrt:#eef3fc;--nvrb:#a3bce6}html[data-role=doz],html[data-role^=pr]{--nvrc:#8a6512;--nvrt:#faf3e2;--nvrb:#d9bd78}
+html[data-theme=dark]{--nvrc:#f39aab;--nvrt:#3a2228;--nvrb:#8c4a58}html[data-theme=dark][data-role=stud]{--nvrc:#9fbcf3;--nvrt:#1f2a3d;--nvrb:#46628f}html[data-theme=dark][data-role=doz],html[data-theme=dark][data-role^=pr]{--nvrc:#e8c56a;--nvrt:#352c17;--nvrb:#7d6530}
+html.nav2 body #oxtop .oxtt .oxtab[aria-current]{background:var(--nvrt)!important;color:var(--nvrc)!important;box-shadow:0 0 0 1.5px var(--nvrb),0 4px 12px rgb(0 0 0/.08)!important}
+html.nav2 body #oxtop .oxtt .oxtab[aria-current] svg{color:var(--nvrc)!important}
+html.nav2 body #oxdock#oxdock>[data-nv][aria-current]{color:var(--nvrc)!important}
+html.nav2 body #oxdock#oxdock>[data-nv][aria-current]:not(.lyfab) svg{background:var(--nvrt)!important;color:var(--nvrc)!important;box-shadow:inset 0 0 0 1.5px var(--nvrb)}
+html.nav2 body #oxdock#oxdock>[data-nv][aria-current] .nvav{box-shadow:0 0 0 2px var(--nvrc)}
+html:not([data-theme=dark]) body #st2 .ueband .uecta>i{background:#fff!important;color:var(--nvrc)!important;box-shadow:inset 0 0 0 1px var(--nvrb)!important}
+html:not([data-theme=dark]) body .nvwkd.td,html:not([data-theme=dark]) body #st2 .mkd.mkt{background:var(--nvrt)!important;color:var(--nvrc)!important;box-shadow:inset 0 0 0 1.5px var(--nvrb)}
+</style>
+<style>html[data-theme=dark] #nvpg .nvic{background:#fff!important;color:#111!important;box-shadow:none!important;border:0!important}html[data-theme=dark] #nvpg .nvic svg{color:#111!important;stroke:currentColor}</style><style>
+html body #mdrawer#mdrawer .md-tests .tkseg{display:flex;gap:4px;padding:4px;margin:0 0 12px;border-radius:999px;background:var(--ktrow,#f1f2f4);border:1px solid var(--ktrbd,#e3e5e8);position:sticky;top:0;z-index:3}
+html body #mdrawer#mdrawer .md-tests .tkseg button{flex:1 1 0;min-width:0;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--ktsub,#5b5f66);font:inherit;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+html body #mdrawer#mdrawer .md-tests .tkseg button small{font-size:11.5px;font-weight:700;opacity:.75}
+html body #mdrawer#mdrawer .md-tests .tkseg button[aria-pressed=true]{background:var(--nvrt,#fff);color:var(--nvrc,#16171a);box-shadow:inset 0 0 0 1.5px var(--nvrb,#d0d3d8),0 2px 6px rgb(0 0 0/.06)}
+html body #mdrawer#mdrawer .md-tests[data-tkseg] .mdtg[data-tkk]:not(.tkon){display:none!important}
+html body #mdrawer#mdrawer .md-tests[data-tkseg] div.mdtg[data-tkk]>.mdth{display:none}
+html body #mdrawer#mdrawer .md-tests[data-tkseg] .mdtg[data-tkk]{padding:10px 10px 10px;margin:0 0 10px}
+html body #mdrawer#mdrawer .md-tests[data-tkseg] .mdtl{margin-top:0;gap:7px}
+html body #mdrawer#mdrawer .md-tests[data-tkseg] .mdtl .mdtsub{display:none}
+html body #mdrawer#mdrawer .md-tests[data-tkseg] .mdtl a:is([href=}}</style><style id="cmfb">@supports not (color:color-mix(in srgb,red 50%,blue)){#ckv,#admv{--kSh:linear-gradient(180deg,var(--card,#fff) 0%,#f7f7f8 100%);--kBx:inset 0 1px 0 rgba(255,255,255,.75),0 1px 2px rgba(20,22,26,.06),0 8px 18px rgba(20,22,26,.07)}
+
+#ckv .vwt,#ckv .ckk,#ckv .vwwi,#ckv .gds,#ckv .ckwsum>div,#ckv .ckat,#ckv .ckbox,#ckbody>.ck3t,#admv .adrow2.adk,#admv .adkl.adk3,#admv .adkl.adk3 .adkls .kst,#admv [data-admst],#admv .adrl2,#admv .adf2,#admv .adsum{background:var(--kSh)!important;box-shadow:var(--kBx)!important;border:1px solid #e7e8ea!important}
+#ckv .vwt:hover,#ckv .ckat:hover,#admv .adrow2.adk:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 4px rgba(20,22,26,.08),0 12px 26px rgba(20,22,26,.1)!important}
+
+#ckv .vwt>i{background:var(--mGr)!important;color:#fff!important;border:0!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.3),0 2px 5px rgba(0,0,0,.18)!important}
+#ckv .vwt:nth-of-type(5n+1)>i{background:var(--mSa)!important}#ckv .vwt:nth-of-type(5n+2)>i{background:var(--mSm)!important}#ckv .vwt:nth-of-type(5n+3)>i{background:var(--mGo)!important}#ckv .vwt:nth-of-type(5n+4)>i{background:var(--mRu)!important}
+#ckv .vwt>i svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+
+#ckv [data-vwa]>svg{box-sizing:content-box;padding:6px;border-radius:11px;color:#fff;background:var(--mGr);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -2px 3px rgba(0,0,0,.3)}
+#ckv [data-vwa=heute]>svg{background:var(--mSa)}#ckv [data-vwa=zug]>svg{background:var(--mGo)}#ckv [data-vwa=geld]>svg{background:var(--mSm)}#ckv [data-vwa=sys]>svg{background:var(--mGr)}
+#ckv [data-vwa][aria-selected=true]>svg{box-shadow:0 0 0 2px rgba(255,255,255,.85),inset 0 -2px 3px rgba(0,0,0,.3)}
+
+#ckv .ckcl.ampg,#admv .adkl.ampg{--ampM:var(--mSm)}#ckv .ckcl.ampo,#admv .adkl.ampo{--ampM:var(--mOr)}#ckv .ckcl.ampr,#admv .adkl.ampr{--ampM:var(--mRu)}
+#ckv .ckcl.ampg .ckmeter i,#ckv .ckcl.ampo .ckmeter i,#ckv .ckcl.ampr .ckmeter i,#admv .adkl.ampg .adkmt s,#admv .adkl.ampo .adkmt s,#admv .adkl.ampr .adkmt s{background:var(--ampM)!important;background-size:200% 100%!important}
+#ckv .ckcl .ck3dot,#admv .adkl.adk3>.adkav::after{background:var(--ampM,#9a9da3)!important}
+#ckv .ck3wb i.ag{background:var(--mSm)}#ckv .ck3wb i.ao{background:var(--mOr)}#ckv .ck3wb i.ar{background:var(--mRu)}
+#ckv .ckwi .ckwup i{background:linear-gradient(to top,transparent calc(100% - var(--g)),rgba(255,255,255,.45) calc(100% - var(--g))),var(--mSm)!important}
+#ckv .ckwdn i{background:var(--mRu)!important}
+
+#admv .adkav,#admv .adrli,#admv .adpva{background:linear-gradient(135deg,#292b2f 0%,var(--rc,#4a4e56) 35%,#aeafb3 50%,var(--rc,#4a4e56) 65%,#292b2f 100%)!important;color:#fff!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.2)!important}
+
+#admv .adkb .adkp,#admv .adkl.adk3 .adklc [data-adksend]{background:var(--mSa)!important;background-size:180% 100%!important;background-position:30% 0!important;border:0!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 3px 8px rgba(12,37,82,.25)!important}
+
+#ckv .ckt3 li b,#ckv .ckt3 li:nth-child(n) b{-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;color:transparent!important;font-weight:800}
+#ckv .ckt3 li:nth-child(1) b{background-image:linear-gradient(135deg,#7a5300 0%,#b8891c 30%,#f3d26a 50%,#b8891c 70%,#7a5300 100%)}
+#ckv .ckt3 li:nth-child(2) b{background-image:linear-gradient(135deg,#5b5f66 0%,#8d929a 30%,#d7dae0 50%,#8d929a 70%,#5b5f66 100%)}
+#ckv .ckt3 li:nth-child(3) b{background-image:linear-gradient(135deg,#5e3214 0%,#9a5a2a 30%,#e0a678 50%,#9a5a2a 70%,#5e3214 100%)}
+#ckv .ckt3 li:nth-child(n+4) b{background-image:linear-gradient(var(--ink),var(--ink))}
+#ckv .ckrole b{-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;color:transparent!important;background-image:linear-gradient(135deg,#0d0e10 0%,var(--c,#16171a) 35%,#7f7f81 50%,var(--c,#16171a) 65%,#0d0e10 100%)}
+#ckv .ckrole>div::before{background:linear-gradient(135deg,var(--c),var(--c) 40%,var(--c) 55%,var(--c) 75%)!important}
+#ckv .cktop i,#ckv .ckfr i{background:linear-gradient(90deg,#45484e 0%,#8b8f97 calc(var(--w) * .5),#45484e var(--w),rgba(128,128,128,0.07) var(--w))!important}
+
+html[data-theme=dark] #ckv,html[data-theme=dark] #admv{--kBx:inset 0 1px 0 rgba(255,255,255,.07),0 8px 18px rgba(0,0,0,.35);--kSh:linear-gradient(180deg,var(--card) 0%,var(--card) 100%)}
+#ckbody .vwwi>.ck3wi{display:grid;place-items:center;width:34px;height:34px;margin:0 0 8px;border-radius:11px;color:#fff;background:var(--mSa);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.3),0 2px 5px rgba(0,0,0,.18)}
+#ckbody .vwwi[data-vwwd="1"]>.ck3wi{background:var(--mSm)}#ckbody .vwwi[data-vwwd="2"]>.ck3wi{background:var(--mGo)}#ckbody .vwwi[data-vwwd="3"]>.ck3wi{background:var(--mRu)}#ckbody .vwwi[data-vwwd="4"]>.ck3wi{background:var(--mOr)}#ckbody .vwwi[data-vwwd="5"]>.ck3wi{background:var(--mGr)}
+#ck3sh .ck3pl{max-height:26dvh}#ck3sh .ck3rc{padding:8px 12px;border-radius:12px;background:#fbf1e0;color:var(--ink,#16171a)}
+#ck3sh .ck3b button:disabled{opacity:.45;cursor:default}
+.ck3sw .ck3q1{color:#a8620a!important;font-weight:700}.ck3sw .ck3q1 b{font-size:12px}.ck3sw .ck3q1 span{display:inline}
+.ck3wb i.an{height:100%!important;background:none!important;border:1px dashed rgba(22,23,26,0.22);box-sizing:border-box}.ck3nd{margin:4px 0 0;font-size:11.5px;color:var(--sub,#6b6e73)}
+html[data-theme=dark] .ck3sw .ck3q1{color:#f0b35c!important}
+#ck3sh .ck3x{display:grid;place-items:center;padding:0;min-height:0;color:inherit}
+html[data-theme=dark] #ck3sh .ck3w{border:1px solid var(--line)}html[data-theme=dark] #ck3sh .ck3b .main{background:#fff;border-color:#fff;color:#16171a}
+html[data-theme=dark] #admv .adroles .adrole.adrl2,html[data-theme=dark] #admv .adfv .adgq button{background:var(--kSh)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-theme=dark] #admv .adroles .adrole.adrl2.on{border-color:#fff!important;box-shadow:0 0 0 1.5px #fff!important}
+html[data-theme=dark] #admv .adfv .adgq button[aria-pressed=true]{background:#fff!important;border-color:#fff!important;color:#16171a!important}/*<CK3CSS*/</style>
+<style>/*D2212CSS>*/html body #st2#st2 .ueband .uetile{width:96px!important;height:96px!important;border-radius:50%!important;animation:none!important;padding:0!important;background:none!important}
+html body #st2#st2 .ue-b .uetile{width:104px!important;height:104px!important}
+@media(min-width:900px){html body #st2#st2 .ueband .uetile{width:118px!important;height:118px!important}html body #st2#st2 .ue-b .uetile{width:128px!important;height:128px!important}}
+#st2 .ueband .uebk:not([data-d2]){visibility:hidden}
+html body nav#nav .navcat:not(.pccat){display:none!important}/*<D2212CSS*/</style>
+</head>
 <style>
 html{--nvrc:#b3243f;--nvrt:#fbeef1;--nvrb:#e2a2b0}html[data-role=stud]{--nvrc:#2f5fb3;--nvrt:#eef3fc;--nvrb:#a3bce6}html[data-role=doz],html[data-role^=pr]{--nvrc:#8a6512;--nvrt:#faf3e2;--nvrb:#d9bd78}
 html[data-theme=dark]{--nvrc:#f39aab;--nvrt:#3a2228;--nvrb:#8c4a58}html[data-theme=dark][data-role=stud]{--nvrc:#9fbcf3;--nvrt:#1f2a3d;--nvrb:#46628f}html[data-theme=dark][data-role=doz],html[data-theme=dark][data-role^=pr]{--nvrc:#e8c56a;--nvrt:#352c17;--nvrb:#7d6530}
