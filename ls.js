@@ -1440,7 +1440,7 @@ function open(){
  ov.hidden=false;document.documentElement.classList.add('ernon');render()}
 function close(){const ov=$('#lsov');if(ov)ov.hidden=true;document.documentElement.classList.remove('ernon')}
 function ernMount(h){const P=P0(),go=()=>window.oxErn&&window.oxErn.mount&&window.oxErn.mount(h,ST.pid,P&&P.n);if(window.oxErn&&window.oxErn.mount){go();return}const s=document.createElement('script');s.src='ern.js?v=3';s.onload=go;document.head.appendChild(s)}
-function loadErn(){const go=()=>{close();window.oxErn&&window.oxErn.open()};if(window.oxErn){go();return}const s=document.createElement('script');s.src='ern.js?v=2';s.onload=go;document.head.appendChild(s)}
+function loadErn(){const go=()=>{close();window.oxErn&&window.oxErn.open()};if(window.oxErn){go();return}const s=document.createElement('script');s.src='ern.js?v=3';s.onload=go;document.head.appendChild(s)}
 /* ---------- Kundenprofil: Lebensstil-Karte (Haken window.oxLsProf am Ende von profOpen, nur Admin) ---------- */
 function openFor(pid,n){const D=load();ensure(D,pid,n);save(D);ST={pid,tab:'kunde',ed:null};open()}
 function prof(ov,name){if(!ov||!ov.isConnected||ov.dataset.name!==name)return;const box=$('.lvbox',ov);if(!box)return;const old=$('.prls',box);if(old)old.remove();
