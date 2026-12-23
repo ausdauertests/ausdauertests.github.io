@@ -821,12 +821,17 @@
 
 
 
+
+
+
+
+
 <script>/*JSOUT*/window.oxJsErr=function(){if(window.__oxJE)return;window.__oxJE=1;var n=0;try{n=+sessionStorage.getItem('oxivo-jserr')||0;sessionStorage.setItem('oxivo-jserr',n+1)}catch(e){n=9}
 if(n<2){setTimeout(function(){location.reload()},900+n*1600);return}
 var l=document.documentElement.lang||'de',T=l.indexOf('en')===0?['Connection too weak','The app could not load completely.','Try again']:l.indexOf('fr')===0?['Connexion trop faible','L\u2019app n\u2019a pas pu se charger enti\u00e8rement.','R\u00e9essayer']:['Verbindung zu schwach','Die App konnte nicht ganz geladen werden.','Nochmals versuchen'];
 var d=document.createElement('div');d.id='oxjserr';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:#fff;color:#111;font:16px/1.45 system-ui,sans-serif';
 d.innerHTML='<b style="font-size:20px">'+T[0]+'</b><span>'+T[1]+'</span><button type="button" style="min-height:48px;padding:0 22px;border:0;border-radius:14px;background:#111;color:#fff;font:600 16px system-ui,sans-serif">'+T[2]+'</button>';
-d.querySelector('button').onclick=function(){try{sessionStorage.removeItem('oxivo-jserr')}catch(e){}location.reload()};(document.body||document.documentElement).appendChild(d)}</script><script defer src="kr-ha-fr-f62df127.js" onerror="oxJsErr()"></script><!--spaeter src="kr-nl-fr-56886690.js"--><script defer src="kr-fr-9d5d1d96.js"></script><script defer src="kr-pf-fr-f9071fdd.js"></script></head>
+d.querySelector('button').onclick=function(){try{sessionStorage.removeItem('oxivo-jserr')}catch(e){}location.reload()};(document.body||document.documentElement).appendChild(d)}</script><script defer src="kr-ha-fr-2a658a90.js" onerror="oxJsErr()"></script><!--spaeter src="kr-nl-fr-56886690.js"--><script defer src="kr-fr-9d5d1d96.js"></script><script defer src="kr-pf-fr-759e1de5.js"></script></head>
 
 
 
@@ -1414,7 +1419,7 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
   '<p class="abofine" id="abofine"></p><button id="abogo" class="main"></button><p class="gerr" id="aboerr" role="alert"></p></div>';
   var FS='Après la période gratuite, l’abonnement se renouvelle automatiquement au prix choisi jusqu’à ta résiliation. Avant la fin de la période gratuite, tu reçois un rappel par e-mail.',FL='Paiement unique, pas d’abonnement. Valable sans limite de durée pour les tests d’endurance d’Oxivo, mises à jour comprises. Les nouveaux modules importants (p. ex. tests de force) peuvent être proposés séparément.';
   var BS=OXL?'Commencer 1 mois gratuit':'Commencer gratuitement',BL='Acheter maintenant';
-  var upd=function(){var l=((o.querySelector('input[name=abopl]:checked')||{}).value==='life');o.querySelector('#abofine').textContent=l?FL:FS;o.querySelector('#abogo').textContent=l?BL:BS;o.querySelector('#aboh').textContent=l?(OXF?'Lifetime de lancement':'Lifetime'):TR;o.querySelector('#abosub').textContent=l?'Tous les tests, client·e·s, rapports et plans d’entraînement – payé une fois, utilisable sans limite de durée.':'Tous les tests, client·e·s, rapports et plans d’entraînement. Résiliable à tout moment, même pendant la période gratuite.'};
+  var upd=function(){var l=((o.querySelector('input[name=abopl]:checked')||{}).value==='life');o.querySelector('#abofine').textContent=l?FL:FS;o.querySelector('#abogo').textContent=l?BL:BS;o.querySelector('#aboh').textContent=l?(OXF?'Lifetime de lancement':'Lifetime'):TR;o.querySelector('#abosub').textContent=l?'Tous les tests, client·e·s, rapports et plans d’entraînement – payé une fois, utilisable sans limite de durée.':'Tous les tests, clients, rapports et plans d’entraînement.'};
   o.querySelectorAll('input[name=abopl]').forEach(function(x){x.onchange=upd});upd();
   if(OXF)window.oxAboFn('info',{}).then(function(r){r=r||{};var f=o.querySelector('#abofl');if(!f)return;var n=+r.founder_left;if(n<=0){var L=o.querySelector('input[value=life]').closest('label');var ps=L.querySelector('.plp s');if(ps)ps.remove();o.querySelector('#aboflt').textContent='Lifetime';o.querySelector('#aboflp').textContent='CHF 199.00';o.querySelector('#aboflx').textContent='Payer une fois, utiliser pour toujours';f.textContent='Payer une fois';OXF=false;upd()}else if(n<=20)f.textContent=n+' places libres'}).catch(function(){});
   document.body.appendChild(o);try{var PF=localStorage.getItem('oxivo-zugang')?window.oxProf():{};if(PF.n)o.querySelector('#aboname').value=PF.n;if(PF.e)o.querySelector('#abomail').value=PF.e}catch(x){}o.querySelector(PF&&PF.n?'#abomail':'#aboname').focus();
