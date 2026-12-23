@@ -96,7 +96,7 @@ const CSS=`#ernov{--ink:var(--t,#2c2e33)}#ernov.emb{position:static;inset:auto;z
 #ernov .ewrap{max-width:860px;margin:0 auto;padding:16px 16px 120px}
 #ernov .ehd{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg,#fff);padding:10px 0;z-index:2;border-bottom:1px solid var(--line,#ddd)}
 #ernov .ehd h2{margin:0;font-size:20px;flex:1}#ernov .ex{min-width:44px;min-height:44px;border:0;background:none;font-size:26px;color:inherit;cursor:pointer}
-#ernov .epill{font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:99px;border:1px solid currentColor;opacity:.7}
+#ernov .epill{font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:99px;border:1px solid currentColor;opacity:.7}
 #ernov .etabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}#ernov .etabs button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line,#ccc);background:none;color:inherit;font-weight:600;cursor:pointer}
 #ernov .etabs button[aria-pressed=true]{background:var(--ink,#141414);color:var(--bg,#fff);border-color:var(--ink,#141414)}
 #ernov fieldset{border:1px solid var(--line,#ddd);border-radius:14px;padding:12px 14px;margin:0 0 14px}#ernov legend{font-weight:700;padding:0 6px}
