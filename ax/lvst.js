@@ -22,8 +22,8 @@
  /* ---------- Puls: beim Öffnen des Live-Tests automatisch mit dem letzten Gerät verbinden (iPhone-App) ---------- */
  const native=()=>{try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())}catch(e){return false}};
  let autoDone=0;
- async function autoBt(){const B=BTo();if(!B||B.ch||!native()||autoDone)return;const last=lsG('oxivo-btlast',null);if(!last||!last.deviceId)return;
-  const btn=$('#lv [data-btc]');if(!btn)return;autoDone=1;
+ async function autoBt(){const B=BTo();if(!B||B.ch||!native()||autoDone)return;const btn=$('#lv [data-btc]');if(!btn)return;autoDone=1;/* RHF 24.12.: Knopf gibt es ab «Vor dem Test» */
+  const last=lsG('oxivo-btlast',null);if(!last||!last.deviceId)return;
   window.__oxBtAuto=1;btn.click();B.st=(last.name||'')+' – '+TT.auto;ui();
   const w=ms=>new Promise(r=>setTimeout(r,ms)),lim=last.deviceId==='apple-watch'?48000:16000;let t=0;
   while(t<lim&&!B.ch&&!/nicht|not|Kein|No |pas|introuv|erlaubt|allowed|ausgeschaltet|off/i.test(B.st||'')){await w(400);t+=400;if(t>1500)window.__oxBtAuto=0}
@@ -179,7 +179,7 @@
   else{if(vis(field('rest')))Q.push({k:'rest'});if(ns&&field('ghf'))Q.push({k:'ghf'});if(field('cr'))Q.push({k:'cr'});if(field('fa'))Q.push({k:'fa'});if(field('bo')&&L.id!=='gehtest')Q.push({k:'bo',q:'askB1'});next()}
   V.endT=Date.now();V.rh={};Q.push({fn:()=>{const t=phTxt(1)||((($('#lvph1 .lvpht p')||{}).textContent)||'');say(TT.fin+' '+TT.cdNow+' '+t,next)}})}
  setInterval(()=>{const c=ctx();if(!c){if(V.rec)stopRec();V.stage=-1;V.wasRun=false;autoDone=0;V.endT=0;return}
-  inject();if(c==='kr'){if(V.on&&!V.rec&&!V.busy)startRec();return}const L=LVo();if(!L)return;
+  inject();if(c==='lv')autoBt();if(c==='kr'){if(V.on&&!V.rec&&!V.busy)startRec();return}const L=LVo();if(!L)return;
   if(V.tid!==L.id){V.tid=L.id;V.ask=null;Q.length=0;V.endT=0;V.stage=-1;V.wasRun=false;V.ph={};V.hfx=0;V.resd=0}
   phases(L);hfmax(L);result(L);
   if(V.on){if(L.rows&&L.run&&V.stage>=0&&L.stage>V.stage)plan(V.stage);
