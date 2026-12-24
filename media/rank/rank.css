@@ -207,4 +207,6 @@ html body .oxr .r3bo summary{font-size:14px;font-weight:700;color:var(--ink);mar
 @media(max-width:360px){html body .oxr .lr.r3z,html body #nvpg .nvrk .oxr .lr.r3z{grid-template-columns:24px 46px minmax(0,1fr) auto;gap:6px}html body .oxr .lr.r3z>.bd{display:none!important}html body .oxr .rkseg.r33 button{font-size:13px}.r3pod .r3a{zoom:.8}.r3bz,.r3hb{flex-wrap:wrap}.r3bt{flex:1 1 150px}.r3bo .r3go{width:100%}}
 @media(min-width:900px){.r3pod{max-width:560px;margin-inline:auto!important}}
 @media(prefers-reduced-motion:reduce){#r3to,#rkgain.r3k{transition:none}}
+/* Während des Aufstiegs die App dahinter nicht mitzeichnen (flüssig auf älteren Handys) */
+html.r3on body>*:not(#oxr-stage){visibility:hidden!important}html.r3on body>*:not(#oxr-stage),html.r3on body>*:not(#oxr-stage) *{animation-play-state:paused!important}
 /*<RANG3*/
