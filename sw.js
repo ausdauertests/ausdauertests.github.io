@@ -1,4 +1,4 @@
-const C='oxivo-2612241855',M='ausdauer-m-lvq261213b',F=['manifest.webmanifest','icon-192-v2.png','icon-512-v2.png','apple-touch-icon-v2.png','favicon-v2.png','dmsans-latin.woff2','dmsans-latin-ext.woff2','css/a-0190de670f.css','css/a-b768ecb02f.css','kr-de-885cd805.js','kr-en-9574f570.js','kr-fr-cbac037c.js','kr-nl-de-9f5755c2.js','kr-nl-en-8189b687.js','kr-nl-fr-5fb224ff.js','kr-pf-de-04210831.js','kr-pf-en-3a0226c6.js','kr-pf-fr-fca234b0.js'];
+const C='oxivo-2612242047',M='ausdauer-m-lvq261213b',F=['manifest.webmanifest','icon-192-v2.png','icon-512-v2.png','apple-touch-icon-v2.png','favicon-v2.png','dmsans-latin.woff2','dmsans-latin-ext.woff2','css/a-0190de670f.css','css/a-b768ecb02f.css','kr-de-885cd805.js','kr-en-9574f570.js','kr-fr-cbac037c.js','kr-nl-de-9f5755c2.js','kr-nl-en-8189b687.js','kr-nl-fr-5fb224ff.js','kr-pf-de-04210831.js','kr-pf-en-3a0226c6.js','kr-pf-fr-fca234b0.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 /*SWJS*/const HF=/\/(kr-[a-z-]*[0-9a-f]{8}\.js|css\/a-[0-9a-f]+\.css)$/;
 async function putPage(c,key,x){const h=await x.clone().text(),L=[...new Set([...h.matchAll(/(?:src|href)="((?:kr-[a-z-]*[0-9a-f]{8}\.js)|(?:css\/a-[0-9a-f]+\.css))"/g)].map(m=>new URL(m[1],self.registration.scope).href))];
@@ -11,7 +11,7 @@ const isMedia=u=>/\/media\//.test(new URL(u).pathname);
 async function fromMedia(req){const c=await caches.open(M);const hit=await c.match(req.url);if(!hit)return null;const rg=req.headers.get('range');if(!rg)return hit;
  const b=await hit.blob(),m=/bytes=(\d*)-(\d*)/.exec(rg)||[],s=m[1]?+m[1]:0,e=m[2]?Math.min(+m[2],b.size-1):b.size-1;
  return new Response(b.slice(s,e+1),{status:206,headers:{'Content-Type':hit.headers.get('Content-Type')||'video/mp4','Content-Range':`bytes ${s}-${e}/${b.size}`,'Content-Length':String(e-s+1),'Accept-Ranges':'bytes'}})}
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||/\/wartung\.json/.test(r.url))return;
  if(isMedia(r.url)){e.respondWith(fromMedia(r).then(x=>x||fetch(r)).catch(()=>fetch(r)));return}
  const nav=r.mode==='navigate'||/\/(index\.html|en\.html|fr\.html)?$/.test(new URL(r.url).pathname);
  if(nav){let sv=Promise.resolve();const net=fetch(r.url,{cache:'no-cache',credentials:'same-origin'}).then(x=>{if(x.status===200){const cp=x.clone();sv=caches.open(C).then(c=>putPage(c,r,cp)).catch(()=>{})}return x});e.waitUntil(net.then(()=>sv,()=>{}));
