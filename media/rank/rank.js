@@ -23,9 +23,14 @@ const V=B.replace(/rank\/$/,'rang/'),NT=[6.5,9.1,10.5,9.6,12.2,11.6,15.1,17.6,22
 const calm=()=>{try{return document.documentElement.hasAttribute('data-reduce-motion')||matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
 const wide=()=>innerWidth>innerHeight,src=i=>V+(wide()?'q':'h')+i;
 let PRE=null;function pre(i){if(!T[i]||PRE&&PRE.i===i&&PRE.w===wide())return;const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=src(i)+'.mp4';const a=new Audio();a.preload='auto';a.src=V+'t'+i+'.m4a';PRE={i,v,a,w:wide()};try{v.load();a.load()}catch(e){}}
+/* iPhone: Ton darf nur nach einem Tippen starten → vorgeladenen Ton beim nächsten Tippen stumm anspielen */
+function frei(a){if(a._f)return;a._f=1;try{a.muted=true;const z=()=>{if(a._go)return;a.pause();a.muted=false},q=a.play();if(q&&q.then)q.then(z,()=>{a._f=0;if(!a._go)a.muted=false});else z()}catch(e){a._f=0}}
+document.addEventListener('click',()=>{if(PRE&&!ton0())frei(PRE.a)},true);
+/* «Töne» immer frisch lesen: der Schalter in den Einstellungen wirkt sofort */
+const ton0=()=>{try{return localStorage.getItem('oxivo-mute')==='1'}catch(e){return MUTE}};
 let ST=null;
 function mount(){let o=$('stage');if(o)o.remove();document.body.insertAdjacentHTML('beforeend','<div id="oxr-stage" class="r3" role="dialog" aria-modal="true" aria-label="'+L.up+'"><div class="r3v" id="oxr-film"></div><button id="oxr-skip" type="button">'+L.skip+'</button><div id="oxr-hint">'+L.hint+'</div><div class="r3u"><div class="r3n" id="oxr-tt"><small id="oxr-tk"></small><b id="oxr-tn"></b></div><div class="r3p" id="oxr-tm"><div class="r3pz"><span><b id="oxr-pz"></b> '+L.pts+'</span><span id="oxr-pn"></span></div><div class="r3b"><i id="oxr-pb"></i></div></div><div class="r3l" id="oxr-loot"></div><button type="button" class="r3g" id="oxr-go">'+W2.go+'</button></div></div>');return $('stage')}
-function up2(from,to,p0,p1){busy=true;pre(to);const M=PRE;PRE=null;const o=mount(),n=T[to],nx=T[to+1],v=M.v,a=M.a,t0=performance.now(),S=ST={to,o,v,a,ph:0,dead:false};o.style.setProperty('--c0',n.c[0]);o.style.setProperty('--c1',n.c[1]);o.style.setProperty('--c2',n.c[2]);o.style.setProperty('--c3',n.c[3]);
+function up2(from,to,p0,p1){busy=true;MUTE=ton0();pre(to);const M=PRE;PRE=null;const o=mount(),n=T[to],nx=T[to+1],v=M.v,a=M.a,t0=performance.now(),S=ST={to,o,v,a,ph:0,dead:false};o.style.setProperty('--c0',n.c[0]);o.style.setProperty('--c1',n.c[1]);o.style.setProperty('--c2',n.c[2]);o.style.setProperty('--c3',n.c[3]);
  const F=$('film');F.style.backgroundImage='url('+src(to)+'.jpg)';$('tk').textContent=to?L.up:W2.first;$('tn').innerHTML=Array.from(n.n.toUpperCase()).map((c,k)=>'<i style="--k:'+k+'">'+esc(c)+'</i>').join('');
  $('tn').setAttribute('aria-label',n.n);
  /* Balken und Zahl immer aus demselben Wert */
@@ -34,15 +39,17 @@ function up2(from,to,p0,p1){busy=true;pre(to);const M=PRE;PRE=null;const o=mount
  S.name=()=>{if(S.ph>0)return;S.ph=1;o.classList.add('nm');S.tn=performance.now()};
  S.loot=()=>{if(S.ph>1)return;S.name();S.ph=2;S.set(1);o.classList.add('lt');const h=$('hint');if(h)h.remove();const k=$('skip');if(k)k.remove();let N=0;try{N=window.OXR.loot?window.OXR.loot(to,$('loot'))||0:0}catch(e){}const U=o.querySelector('.r3u'),pl=()=>{if(S.dead)return;const st=getComputedStyle(o);U.style.top=Math.max(8,innerHeight-U.offsetHeight-14-(parseFloat(st.paddingBottom)||0))+'px'};U.style.top=U.offsetTop+'px';void U.offsetHeight;pl();addEventListener('resize',pl);S.off=()=>removeEventListener('resize',pl);setTimeout(()=>{if(S.dead)return;o.classList.add('go');const g=$('go');try{g.focus({preventScroll:true})}catch(e){}},N*420+350)};
  S.still=()=>{S.film=0;F.style.backgroundSize='cover';F.classList.add('st')};
- S.sound=()=>{if(MUTE||S.snd||S.dead)return;S.snd=1;try{a.muted=false;a.volume=1;a.currentTime=v.currentTime||0;const q=a.play();if(q&&q.catch)q.catch(()=>{S.snd=0})}catch(e){}};
+ /* Ton führt, das Bild gleicht sich über das Tempo an. Den Ton nie laufend zurücksetzen: startet er verzögert (iPhone, Bluetooth), wäre er sonst nie zu hören */
+ S.sound=at=>{if(MUTE||S.snd||S.dead||S.ph>1)return;S.snd=1;S.sy=performance.now();a._go=1;try{a.muted=false;a.volume=1;const t=at==null?v.currentTime||0:at;if(Math.abs(a.currentTime-t)>.12)a.currentTime=t;const q=a.play();if(q&&q.catch)q.catch(()=>{S.snd=0;S.zu=1})}catch(e){S.snd=0}};
+ S.sync=(t,n)=>{if(!S.snd||a.paused||v.paused)return;if(v.readyState<3){S.wt=S.wt||n;if(n-S.wt>600){a.pause();S.snd=0}return}S.wt=0;if(a.seeking||n-S.sy<1500)return;const d=t-a.currentTime,r=Math.abs(d)<.06?1:Math.max(.88,Math.min(1.12,1-d*.5));if(Math.abs(d)>2){S.sy=n;try{a.currentTime=t}catch(e){}}else if(Math.abs(v.playbackRate-r)>.015||r===1&&v.playbackRate!==1)try{v.playbackRate=r}catch(e){}};
  const still=calm()||S.none;
- if(!still){/* Ton gleich beim Tippen freischalten (iPhone) */if(!MUTE)try{a.muted=true;const q=a.play();if(q&&q.then)q.then(()=>{if(!S.snd&&!S.dead){a.pause();a.muted=false}},()=>{a.muted=false})}catch(e){}
-  F.appendChild(v);S.film=1;v.addEventListener('playing',()=>{F.classList.add('ok');S.sound()});v.addEventListener('error',()=>{if(S.ph<1){S.still();S.name()}});const q=v.play();if(q&&q.catch)q.catch(()=>{if(!S.dead&&S.ph<1&&!v.currentTime){v.remove();S.still();S.name()}})}
+ if(!still){/* Ton gleich beim Tippen freischalten (iPhone) */if(!MUTE)frei(a);
+  F.appendChild(v);S.film=1;v.addEventListener('playing',()=>{F.classList.add('ok');S.sound()});v.addEventListener('error',()=>{if(S.ph<1){S.still();S.name()}});const q=v.play();if(q&&q.catch)q.catch(()=>{if(!S.dead&&S.ph<1&&!v.currentTime){v.remove();S.still();S.name();S.sound(Math.max(0,NT[to]-.2))}})}
  else{S.still();S.name()}
- (function f(){if(S.dead)return;const n=performance.now(),t=v.currentTime||0;if(S.film){if(S.ph<1){if(t>=NT[to])S.name();else if(!t&&n-t0>9000){v.remove();S.still();S.name()}}if(to===8&&t>=25.6&&!v.paused)v.pause();if(S.snd&&!a.paused&&!v.paused&&Math.abs(a.currentTime-t)>.25)try{a.currentTime=t}catch(e){}}
+ (function f(){if(S.dead)return;const n=performance.now(),t=v.currentTime||0;if(S.film){if(S.ph<1){if(t>=NT[to])S.name();else if(!t&&n-t0>9000){v.remove();S.still();S.name()}}if(to===8&&t>=25.6&&!v.paused)v.pause();S.sync(t,n)}
   if(S.ph===1){const k=Math.max(0,Math.min(1,(n-S.tn-1300)/1100));S.set(k);if(n-S.tn>3100)S.loot()}window.__r3t=t;requestAnimationFrame(f)})();
  const sk=()=>{if(S.dead)return;if(S.ph>1)return end();if(S.film){v.pause();F.classList.add('st')}fade(a,500);S.loot()};S.skip=sk;$('skip').onclick=e=>{e.stopPropagation();sk()};$('go').onclick=e=>{e.stopPropagation();end()};
- let lt=0;o.addEventListener('pointerup',e=>{if(e.target.closest('button,a,[role=switch]')||S.ph>1)return;const n=performance.now();if(n-lt<400){lt=0;sk()}else lt=n})}
+ let lt=0;o.addEventListener('click',()=>{if(S.zu&&!S.snd&&S.ph<2){S.zu=0;S.sound(S.film?null:Math.max(0,NT[to]-.2))}});o.addEventListener('pointerup',e=>{if(e.target.closest('button,a,[role=switch]')||S.ph>1)return;const n=performance.now();if(n-lt<400){lt=0;sk()}else lt=n})}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&busy&&ST){e.stopImmediatePropagation();ST.skip()}},true);
 function fade(a,ms){const v0=a.volume,t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/ms);try{a.volume=Math.max(0,v0*(1-k))}catch(x){}if(k<1)requestAnimationFrame(f);else try{a.pause()}catch(x){}})()}
 function end(){const S=ST;if(!S||S.dead)return;S.dead=true;S.off&&S.off();fade(S.a,600);S.o.classList.remove('in');setTimeout(()=>{try{S.v.pause();S.v.removeAttribute('src');S.v.load()}catch(e){}S.o.remove();ST=null;busy=false;if(DONE){const d=DONE;DONE=null;d()}},calm()?0:320)}
