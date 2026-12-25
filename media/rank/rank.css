@@ -139,7 +139,7 @@
 .rk-lite .blw.w8 .bl{animation:fl3 3.6s ease-in-out infinite}.rk-lite .aura.a8{opacity:.6}
 .oxr .rktiers{grid-template-columns:repeat(3,1fr)}
 /* 22.12. Andrin: kein Knopf «Überspringen» oben rechts – zweimal tippen (oder Esc) genügt. Für Tastatur und Vorlesehilfe bleibt er da, sichtbar nur bei Tastatur-Fokus */
-#oxr-skip:not(:focus-visible){position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}
+#oxr-skip:not(:focus-visible){position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap}html[data-role]:root body #rkgain#rkgain.r3k.r3pr{display:grid!important}html[data-role]:root body #rkgain#rkgain.r3k.r3pr{display:grid!important}html[data-role]:root body #rkgain#rkgain.r3k.r3pr{display:grid!important}
 /*RANG3>* 24.12.2026 Chat 0 */
 #oxr-stage.r3{display:block;padding-bottom:env(safe-area-inset-bottom);background:#07080c;opacity:0;transition:opacity .3s}#oxr-stage.r3.in{opacity:1}
 #oxr-stage .r3v{position:absolute;inset:0;background:#07080c center/cover no-repeat;background-size:0 0}#oxr-stage .r3v.st{background-size:cover}#oxr-stage .r3v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}#oxr-stage .r3v.ok video{opacity:1}#oxr-stage .r3v.st video{opacity:0}
@@ -210,3 +210,4 @@ html body .oxr .r3bo summary{font-size:14px;font-weight:700;color:var(--ink);mar
 /* Während des Aufstiegs die App dahinter nicht mitzeichnen (flüssig auf älteren Handys) */
 html.r3on body>*:not(#oxr-stage){visibility:hidden!important}html.r3on body>*:not(#oxr-stage),html.r3on body>*:not(#oxr-stage) *{animation-play-state:paused!important}
 /*<RANG3*/
+html[data-role]:root body #rkgain#rkgain.r3k.r3pr{display:grid!important}
