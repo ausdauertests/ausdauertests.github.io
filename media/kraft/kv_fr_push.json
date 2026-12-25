@@ -9,28 +9,28 @@
    "name": "Variante"
   },
   {
-   "t": 15.43,
+   "t": 16.94,
    "name": "Déroulement"
   },
   {
-   "t": 28.74,
+   "t": 30.25,
    "name": "Arrêt"
   },
   {
-   "t": 35.26,
+   "t": 36.85,
    "name": "Évaluation"
   },
   {
-   "t": 43.25,
+   "t": 50.62,
    "name": "Question"
   },
   {
-   "t": 61.39,
+   "t": 68.76,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 49.14,
+  "t": 56.51,
   "q": "Ta question : un homme fait 26 pompes. Aux deux dernières, le menton n’atteint plus le tapis. Combien comptent ?",
   "a": [
    "24",

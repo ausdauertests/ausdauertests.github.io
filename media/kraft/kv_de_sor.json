@@ -17,30 +17,30 @@
    "name": "Ablauf"
   },
   {
-   "t": 38.4,
+   "t": 38.57,
    "name": "Auswertung"
   },
   {
-   "t": 53.12,
+   "t": 56.92,
    "name": "Sicherheit"
   },
   {
-   "t": 60.86,
+   "t": 64.69,
    "name": "Frage"
   },
   {
-   "t": 80.66,
+   "t": 82.39,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 67.05,
-  "q": "Deine Frage: Eine Frau hält 160 Sekunden. Was sagt das über ihr Risiko für Rückenbeschwerden?",
+  "t": 72.69,
+  "q": "Deine Frage: Eine Frau hält im ersten Test 150 Sekunden und beim Retest 155. Wie ordnest du das ein?",
   "a": [
-   "Das Risiko ist erhöht",
-   "Das Risiko ist gering",
-   "Keine Aussage möglich"
+   "Deutlich besser",
+   "Praktisch gleich",
+   "Schlechter"
   ],
-  "ok": 2
+  "ok": 1
  }
 }

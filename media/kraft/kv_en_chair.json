@@ -5,40 +5,40 @@
    "name": "Intro"
   },
   {
-   "t": 10.0,
+   "t": 9.71,
    "name": "Equipment"
   },
   {
-   "t": 17.12,
+   "t": 16.83,
    "name": "Position"
   },
   {
-   "t": 22.96,
+   "t": 22.67,
    "name": "Procedure"
   },
   {
-   "t": 41.85,
+   "t": 41.56,
    "name": "Mistakes"
   },
   {
-   "t": 50.5,
+   "t": 50.1,
    "name": "Evaluation"
   },
   {
-   "t": 62.1,
+   "t": 61.06,
    "name": "Cut-off"
   },
   {
-   "t": 69.27,
+   "t": 68.23,
    "name": "Question"
   },
   {
-   "t": 87.54,
+   "t": 86.5,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 76.55,
+  "t": 75.51,
   "q": "Your question: A 70-year-old man stands up eleven times. Twice he pushed off with his hands. What do you record?",
   "a": [
    "0",

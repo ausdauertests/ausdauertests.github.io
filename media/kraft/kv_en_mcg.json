@@ -13,24 +13,24 @@
    "name": "Procedure"
   },
   {
-   "t": 29.2,
+   "t": 29.31,
    "name": "Ratios"
   },
   {
-   "t": 44.48,
+   "t": 48.29,
    "name": "Example"
   },
   {
-   "t": 56.22,
+   "t": 60.03,
    "name": "Question"
   },
   {
-   "t": 77.73,
+   "t": 81.54,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 64.64,
+  "t": 68.45,
   "q": "Your question: Someone holds the flexion for 130 seconds and the extension for 120 seconds. What is too weak in comparison?",
   "a": [
    "The abdominals",

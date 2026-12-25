@@ -5,40 +5,40 @@
    "name": "Einstieg"
   },
   {
-   "t": 9.92,
+   "t": 10.79,
    "name": "Material"
   },
   {
-   "t": 17.44,
+   "t": 18.31,
    "name": "Position"
   },
   {
-   "t": 23.92,
+   "t": 24.79,
    "name": "Ablauf"
   },
   {
-   "t": 42.39,
+   "t": 43.26,
    "name": "Fehler"
   },
   {
-   "t": 50.69,
+   "t": 51.71,
    "name": "Auswertung"
   },
   {
-   "t": 62.33,
+   "t": 63.52,
    "name": "Grenzwert"
   },
   {
-   "t": 69.06,
+   "t": 70.25,
    "name": "Frage"
   },
   {
-   "t": 87.96,
+   "t": 89.15,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 76.79,
+  "t": 77.98,
   "q": "Deine Frage: Ein 70-jähriger Mann steht elfmal auf. Zweimal hat er sich mit den Händen abgestossen. Was trägst du ein?",
   "a": [
    "0",

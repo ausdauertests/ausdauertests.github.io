@@ -25,17 +25,17 @@
    "name": "Limits"
   },
   {
-   "t": 77.38,
+   "t": 86.72,
    "name": "Question"
   },
   {
-   "t": 94.53,
+   "t": 104.74,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 82.43,
-  "q": "Your question: A client manages 14 clean reps in the test set. What do you do?",
+  "t": 92.67,
+  "q": "Your question: A client manages 14 clean reps on the bench press in the test set. What do you do?",
   "a": [
    "Calculate the 1RM anyway",
    "Repeat with less weight",

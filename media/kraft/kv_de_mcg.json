@@ -13,24 +13,24 @@
    "name": "Ablauf"
   },
   {
-   "t": 30.64,
+   "t": 30.65,
    "name": "Verhältnisse"
   },
   {
-   "t": 44.88,
+   "t": 49.98,
    "name": "Beispiel"
   },
   {
-   "t": 56.39,
+   "t": 61.49,
    "name": "Frage"
   },
   {
-   "t": 77.17,
+   "t": 82.27,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 64.48,
+  "t": 69.58,
   "q": "Deine Frage: Jemand hält die Flexion 130 Sekunden und die Extension 120 Sekunden. Was ist im Vergleich zu schwach?",
   "a": [
    "Die Bauchmuskeln",

@@ -5,37 +5,37 @@
    "name": "Einstieg"
   },
   {
-   "t": 11.4,
+   "t": 11.56,
    "name": "Material"
   },
   {
-   "t": 19.8,
+   "t": 20.1,
    "name": "Aufwärmen"
   },
   {
-   "t": 32.28,
+   "t": 32.58,
    "name": "Testsatz"
   },
   {
-   "t": 50.43,
+   "t": 50.73,
    "name": "Rechnen"
   },
   {
-   "t": 70.99,
+   "t": 71.29,
    "name": "Grenzen"
   },
   {
-   "t": 81.39,
+   "t": 91.3,
    "name": "Frage"
   },
   {
-   "t": 98.62,
+   "t": 109.23,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 86.96,
-  "q": "Deine Frage: Eine Kundin schafft im Testsatz 14 saubere Wiederholungen. Was machst du?",
+  "t": 97.72,
+  "q": "Deine Frage: Eine Kundin schafft beim Bankdrücken im Testsatz 14 saubere Wiederholungen. Was machst du?",
   "a": [
    "Das 1RM trotzdem ausrechnen",
    "Mit weniger Gewicht wiederholen",

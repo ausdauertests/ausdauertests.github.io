@@ -5,40 +5,40 @@
    "name": "Introduction"
   },
   {
-   "t": 8.48,
+   "t": 9.93,
    "name": "Matériel"
   },
   {
-   "t": 15.08,
+   "t": 16.53,
    "name": "Position"
   },
   {
-   "t": 20.96,
+   "t": 22.41,
    "name": "Déroulement"
   },
   {
-   "t": 39.07,
+   "t": 40.52,
    "name": "Erreurs"
   },
   {
-   "t": 47.15,
+   "t": 48.7,
    "name": "Évaluation"
   },
   {
-   "t": 57.83,
+   "t": 59.82,
    "name": "Seuil"
   },
   {
-   "t": 65.1,
+   "t": 67.09,
    "name": "Question"
   },
   {
-   "t": 81.93,
+   "t": 83.92,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 71.33,
+  "t": 73.31,
   "q": "Ta question : un homme de 70 ans se lève onze fois. Deux fois, il s’est poussé avec les mains. Que notes-tu ?",
   "a": [
    "0",

@@ -45,15 +45,18 @@ Important : au-delà de dix répétitions, l’estimation devient imprécise.
 00:01:14.060 --> 00:01:20.646
 Et même en dessous, elle peut se tromper de dix pour cent. Compare donc toujours le même exercice avec les mêmes réglages.
 
-00:01:20.880 --> 00:01:25.899
-Ta question : une cliente réussit 14 répétitions propres dans la série test. Que fais-tu ?
+00:01:21.000 --> 00:01:29.970
+Oxivo calcule avec un tableau issu de 269 études. La presse à cuisses fait exception : là, dix à quinze répétitions sont plus précises.
 
-00:01:31.790 --> 00:01:38.224
+00:01:30.430 --> 00:01:36.567
+Ta question : une cliente réussit 14 répétitions propres au développé couché dans la série test. Que fais-tu ?
+
+00:01:42.530 --> 00:01:49.350
 Tu refais le test avec plus de charge après une pause. Au-delà de dix répétitions, l’estimation devient imprécise.
 
-00:01:38.780 --> 00:01:45.808
+00:01:49.800 --> 00:01:56.828
 En résumé : bien s’échauffer, une série test jusqu’à dix répétitions, puis calculer avec l’une des deux formules.
 
-00:01:45.930 --> 00:01:49.256
+00:01:56.950 --> 00:02:00.276
 Et au retest, toujours le même exercice et les mêmes réglages.
 

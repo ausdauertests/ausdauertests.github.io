@@ -1,40 +1,40 @@
 {
  "chapters": [
   {
-   "t": 0.08,
+   "t": 0.14,
    "name": "Introduction"
   },
   {
-   "t": 7.78,
+   "t": 8.41,
    "name": "Matériel"
   },
   {
-   "t": 20.96,
+   "t": 21.59,
    "name": "Déroulement"
   },
   {
-   "t": 36.36,
+   "t": 36.99,
    "name": "Calcul"
   },
   {
-   "t": 49.04,
+   "t": 49.67,
    "name": "Erreurs"
   },
   {
-   "t": 57.56,
+   "t": 58.19,
    "name": "Évaluation"
   },
   {
-   "t": 66.88,
+   "t": 67.51,
    "name": "Question"
   },
   {
-   "t": 82.08,
+   "t": 82.71,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 71.88,
+  "t": 72.51,
   "q": "Ta question : une personne atterrit avec les genoux très fléchis. Qu’arrive-t-il à la hauteur calculée ?",
   "a": [
    "Elle devient trop basse",

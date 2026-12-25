@@ -9,28 +9,28 @@
    "name": "Variant"
   },
   {
-   "t": 15.57,
+   "t": 17.39,
    "name": "Procedure"
   },
   {
-   "t": 28.2,
+   "t": 30.02,
    "name": "Stopping"
   },
   {
-   "t": 34.68,
+   "t": 36.57,
    "name": "Evaluation"
   },
   {
-   "t": 44.43,
+   "t": 49.95,
    "name": "Question"
   },
   {
-   "t": 63.32,
+   "t": 68.84,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 51.44,
+  "t": 56.96,
   "q": "Your question: A man does 26 push-ups. In the last two, his chin no longer reaches the mat. How many count?",
   "a": [
    "24",
