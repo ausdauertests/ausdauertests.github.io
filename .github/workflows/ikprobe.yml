@@ -1,0 +1,14 @@
+name: ikprobe
+on:
+  push: {branches: [ikprobe]}
+permissions: {contents: read}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for n in oxivo.app www.oxivo.app; do echo "$n $(dig +short A $n | tr '\n' ' ') auth11 $(dig +short @ns11.infomaniak.ch A $n) auth12 $(dig +short @ns12.infomaniak.ch A $n)"; done
+          for h in oxivo.app www.oxivo.app test.oxivo.ch; do
+            for u in http://$h/.well-known/acme-challenge/probe http://$h/robots.txt; do echo "== $u"; curl -sS -m 15 -o /dev/null -D - --resolve $h:80:185.176.225.81 $u | head -12; done
+            echo | openssl s_client -connect 185.176.225.81:443 -servername $h 2>/dev/null | openssl x509 -noout -subject -enddate -ext subjectAltName
+          done
