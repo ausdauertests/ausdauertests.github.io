@@ -24,12 +24,14 @@ AddType image/webp .webp
 </IfModule>
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Zertifikatspruefung nie umleiten
+  RewriteRule ^\.well-known/acme-challenge/ - [L]
   RewriteCond %{HTTP_HOST} ^www\.oxivo\.app$ [NC]
   RewriteRule ^ https://oxivo.app%{REQUEST_URI} [R=301,L]
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-  RewriteCond %{HTTP_HOST} ^oxivo\.app$ [NC]
-  RewriteRule ^ https://oxivo.app%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^(oxivo\.app|test\.oxivo\.ch)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
   RewriteRule ^(CNAME|\.nojekyll|\.git|\.github)(/|$) - [R=404,L]
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME} !-f
