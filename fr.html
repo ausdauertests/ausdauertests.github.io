@@ -1266,13 +1266,18 @@
 
 
 
+
+
+
+
+
 <style id="swhold">/*SWHOLD>*/@media(max-width:760px){#swbox{visibility:hidden;opacity:0;animation:swshow 0s linear 2.8s forwards}}@keyframes swshow{to{visibility:visible;opacity:1}}/*<SWHOLD*/</style>
 <style id="lesbar">body{text-wrap-style:pretty}:where(h1,h2,h3,h4,h5,button,summary,th,legend,[role=button],[role=tab],td){text-wrap-style:balance}:where(p,li,small,dd,label){text-wrap-style:pretty}:where(p,li,dd,h1,h2,h3,h4){overflow-wrap:break-word}@media(max-width:345px){html body .tkgrp{letter-spacing:-.02em!important;text-transform:none!important}}#st2 .ueband .st2ks .lyk small{white-space:normal;hyphens:auto;overflow:visible}@media(max-width:899px){html body #lv#lv .lvclock .lvctl{grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr))!important}}html body #lv#lv .lvclock .lvctl>button.main{padding-left:4px!important;padding-right:4px!important;font-size:15px!important}html body #lv#lv .lvclock .lvctl>button:not(.main) span{font-size:12px;letter-spacing:-.015em;overflow-wrap:normal;hyphens:manual}#lv .cs>span{hyphens:auto;overflow-wrap:anywhere;line-height:1.2;font-size:12px}html.gv2 #oxgate#oxgate#oxgate .gv3t .gv3c small{-webkit-line-clamp:unset;display:block;overflow:visible}#aboov .kbk .kbxk{font-size:12px;letter-spacing:0;white-space:nowrap;margin-right:22px}@media(min-width:361px) and (max-width:959px){html body #aboov#aboov#aboov .kbk .abopro li{grid-template-columns:44px minmax(0,1fr)!important;gap:8px!important}#aboov#aboov#aboov .kbk .kbi{width:44px;height:42px}html body #aboov#aboov#aboov .kbk .abopro li small{font-size:12px;letter-spacing:-.01em;hyphens:auto}}</style><script>/*JSOUT*/window.oxJsErr=function(){if(window.__oxJE)return;window.__oxJE=1;var n=0;try{n=+sessionStorage.getItem('oxivo-jserr')||0;sessionStorage.setItem('oxivo-jserr',n+1)}catch(e){n=9}
 if(n<2){setTimeout(function(){location.reload()},900+n*1600);return}
 var l=document.documentElement.lang||'de',T=l.indexOf('en')===0?['Connection too weak','The app could not load completely.','Try again']:l.indexOf('fr')===0?['Connexion trop faible','L\u2019app n\u2019a pas pu se charger enti\u00e8rement.','R\u00e9essayer']:['Verbindung zu schwach','Die App konnte nicht ganz geladen werden.','Nochmals versuchen'];
 var d=document.createElement('div');d.id='oxjserr';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:#fff;color:#111;font:16px/1.45 system-ui,sans-serif';
 d.innerHTML='<b style="font-size:20px">'+T[0]+'</b><span>'+T[1]+'</span><button type="button" style="min-height:48px;padding:0 22px;border:0;border-radius:14px;background:#111;color:#fff;font:600 16px system-ui,sans-serif">'+T[2]+'</button>';
-d.querySelector('button').onclick=function(){try{sessionStorage.removeItem('oxivo-jserr')}catch(e){}location.reload()};(document.body||document.documentElement).appendChild(d)}</script><script defer src="kr-ha-fr-b87a53d5.js" onerror="oxJsErr()"></script><!--spaeter src="kr-nl-fr-98dbe099.js"--><script defer src="kr-fr-fe0c4d98.js"></script><script defer src="kr-pf-fr-9e7a8c63.js"></script></head>
+d.querySelector('button').onclick=function(){try{sessionStorage.removeItem('oxivo-jserr')}catch(e){}location.reload()};(document.body||document.documentElement).appendChild(d)}</script><script defer src="kr-ha-fr-977a57f0.js" onerror="oxJsErr()"></script><!--spaeter src="kr-nl-fr-98dbe099.js"--><script defer src="kr-fr-fe0c4d98.js"></script><script defer src="kr-pf-fr-9e7a8c63.js"></script></head>
 <link rel="stylesheet" href="css/a-b768ecb02f.css" onerror="oxCssErr(this)">
 
 
@@ -1645,7 +1650,7 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
   pushOff();vOut(own);var had=vHas(id);vIn(id,false);setO();if(!had)leg();return true}catch(e){try{window.__oxOwnErr=String(e)}catch(e2){}return false}};
  window.oxOwner();
  window.oxCheck=function(){var x=null;try{x=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(!x||!x.c||isB(x.c))return;var d=new Date().toISOString().slice(0,10);var cu=true;try{if(localStorage.getItem('oxivo-dbday')===d+x.c)cu=false}catch(e){}
-  window.oxDB('check_code',{p:x.c,count_use:cu}).then(function(r){try{localStorage.setItem('oxivo-dbday',d+x.c)}catch(e){}if(r){dbcSet(x.c,r);try{var b0=window.oxBase;window.oxRole();if(window.oxBase!==b0&&window.oxApplyRole)window.oxApplyRole()}catch(e){}}else{var pv=dbc()[String(x.c).trim().toUpperCase()];dbcSet(x.c,{off:1});if(pv&&/^abo-/.test(pv.slug||'')){try{var nb2=newB();localStorage.setItem(K,JSON.stringify({c:nb2,t:Date.now()}));localStorage.setItem('oxivo-owner','c'+h(nb2));localStorage.setItem('oxivo-ownb','1');localStorage.setItem('oxivo-bnew',nb2);localStorage.setItem('oxivo-aboend','1');localStorage.setItem('oxivo-intro2','1')}catch(e){}location.reload();return}try{localStorage.removeItem(K)}catch(e){}if(NEED)location.reload()}}).catch(function(){})};
+  window.oxDB('check_code',{p:x.c,count_use:cu}).then(function(r){try{localStorage.setItem('oxivo-dbday',d+x.c)}catch(e){}if(r){dbcSet(x.c,r);try{var b0=window.oxBase;window.oxRole();if(window.oxBase!==b0&&window.oxApplyRole)window.oxApplyRole()}catch(e){}}else{var pv=dbc()[String(x.c).trim().toUpperCase()];dbcSet(x.c,{off:1});if(pv&&/^abo-/.test(pv.slug||'')){try{var nb2=newB();localStorage.setItem(K,JSON.stringify({c:nb2,t:Date.now()}));localStorage.setItem('oxivo-owner','c'+h(nb2));localStorage.setItem('oxivo-ownb','1');localStorage.setItem('oxivo-bnew',nb2);localStorage.setItem('oxivo-aboend','1');localStorage.setItem('oxivo-intro2','1')}catch(e){}location.reload();return}try{localStorage.setItem('oxivo-codeaus',JSON.stringify({r:pv&&(pv.role||(pv.class?'stud':''))||'',d:pv&&pv.valid_until||''}))}catch(e){}try{localStorage.removeItem(K)}catch(e){}if(NEED)location.reload()}}).catch(function(){})};
 
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-legal]');if(!b)return;var so=document.getElementById('srov'),sx=so&&so.getClientRects().length&&so.querySelector('[data-srx]');if(sx)sx.click();var d=document.getElementById('lgbox');if(d){d.open=true;var t=document.getElementById(b.dataset.legal);(t||d).scrollIntoView({block:'start'})}});
  var GC='https://oxivo.goatcounter.com/count',SENT={};
@@ -2912,6 +2917,15 @@ html[data-theme=dark] body #lsov fieldset.lfs legend .lst,html[data-theme=dark] 
 
 
 <style id="nx3"></style>
+<style id="codeaus">/*CODEAUS>*/#oxgate .cdaus{display:flex;gap:12px;align-items:flex-start;text-align:left;margin:14px 16px 0;padding:16px;border:1px solid #e3e4e8;border-radius:20px;background:#fff;color:#141414}
+#oxgate .gv2c>.cdaus{margin:0 0 16px;background:#f7f7f8;padding:14px}
+#oxgate .cdaus>div{min-width:0;flex:1}
+#oxgate .cdi{flex:0 0 44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#f8e9ea;color:#a3122a}
+#oxgate .cdaus b{display:block;font-size:17px;line-height:1.3}
+#oxgate .cdaus p{margin:4px 0 0;font-size:15px;line-height:1.45;color:inherit;overflow-wrap:anywhere}
+#oxgate .cdaus .cds{color:#5c5c58}
+#oxgate#oxgate .cdaus .cdb{margin:12px 0 0;min-height:46px;width:100%;padding:0 16px;border:1px solid #cfd2d8;border-radius:14px;background:#fff;color:inherit;font-size:16px;font-weight:700}/*<CODEAUS*/</style>
+
 <div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:9px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Installer</button>
