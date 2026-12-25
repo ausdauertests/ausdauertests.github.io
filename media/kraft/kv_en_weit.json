@@ -1,36 +1,36 @@
 {
  "chapters": [
   {
-   "t": 0.08,
+   "t": 0.14,
    "name": "Intro"
   },
   {
-   "t": 8.48,
+   "t": 8.37,
    "name": "Equipment"
   },
   {
-   "t": 13.68,
+   "t": 13.57,
    "name": "Procedure"
   },
   {
-   "t": 24.24,
+   "t": 24.13,
    "name": "Measuring"
   },
   {
-   "t": 32.64,
+   "t": 32.53,
    "name": "Evaluation"
   },
   {
-   "t": 41.3,
+   "t": 41.19,
    "name": "Question"
   },
   {
-   "t": 61.2,
+   "t": 61.09,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 50.9,
+  "t": 50.79,
   "q": "Your question: A person jumps 2.30 metres but lands with one foot in front of the other. The back heel is at 2.05 metres. What do you record?",
   "a": [
    "2.30 m",

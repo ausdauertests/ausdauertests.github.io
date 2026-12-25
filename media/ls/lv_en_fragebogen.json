@@ -29,19 +29,19 @@
    "name": "Limits"
   },
   {
-   "t": 87.98,
+   "t": 88.05,
    "name": "Question"
   },
   {
-   "t": 104.04,
+   "t": 104.88,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 93.3,
+  "t": 93.72,
   "q": "Your question: A client's blood pressure is red and his sleep is yellow. What comes first?",
   "a": [
-   "The sleep log",
+   "The sleep diary",
    "The medical check",
    "An endurance test"
   ],

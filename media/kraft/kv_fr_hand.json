@@ -25,20 +25,20 @@
    "name": "Évaluation"
   },
   {
-   "t": 72.87,
+   "t": 72.36,
    "name": "Seuil"
   },
   {
-   "t": 83.02,
+   "t": 82.51,
    "name": "Question"
   },
   {
-   "t": 102.37,
+   "t": 101.86,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 90.42,
+  "t": 89.92,
   "q": "Ta question : une femme de 75 ans serre au maximum 17 kilos à droite et 15 kilos à gauche. Sa force est-elle trop faible ?",
   "a": [
    "Oui, à gauche sous 16 kg",

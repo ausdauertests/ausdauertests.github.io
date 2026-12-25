@@ -9,28 +9,28 @@
    "name": "Variante"
   },
   {
-   "t": 15.8,
+   "t": 18.05,
    "name": "Ablauf"
   },
   {
-   "t": 30.38,
+   "t": 32.63,
    "name": "Abbruch"
   },
   {
-   "t": 36.78,
+   "t": 39.2,
    "name": "Auswertung"
   },
   {
-   "t": 47.57,
+   "t": 53.94,
    "name": "Frage"
   },
   {
-   "t": 68.46,
+   "t": 74.83,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 55.33,
+  "t": 61.7,
   "q": "Deine Frage: Ein Mann macht 26 Liegestütze. Bei den letzten zwei kommt das Kinn nicht mehr bis zur Matte. Wie viele zählen?",
   "a": [
    "24",

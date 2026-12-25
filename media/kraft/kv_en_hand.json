@@ -25,20 +25,20 @@
    "name": "Evaluation"
   },
   {
-   "t": 72.6,
+   "t": 71.88,
    "name": "Cut-off"
   },
   {
-   "t": 83.06,
+   "t": 82.34,
    "name": "Question"
   },
   {
-   "t": 104.02,
+   "t": 103.3,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 92.02,
+  "t": 91.3,
   "q": "Your question: A 75-year-old woman squeezes at most 17 kilos on the right and at most 15 kilos on the left. Is her grip too weak?",
   "a": [
    "Yes, left is below 16 kg",

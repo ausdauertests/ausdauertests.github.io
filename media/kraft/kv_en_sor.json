@@ -17,30 +17,30 @@
    "name": "Procedure"
   },
   {
-   "t": 37.28,
+   "t": 37.35,
    "name": "Evaluation"
   },
   {
-   "t": 52.64,
+   "t": 55.11,
    "name": "Safety"
   },
   {
-   "t": 59.29,
+   "t": 61.79,
    "name": "Question"
   },
   {
-   "t": 79.63,
+   "t": 79.29,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 65.28,
-  "q": "Your question: A woman holds for 160 seconds. What does that say about her risk of back trouble?",
+  "t": 69.89,
+  "q": "Your question: A woman holds for 150 seconds in the first test and 155 at the retest. How do you rate that?",
   "a": [
-   "The risk is higher",
-   "The risk is low",
-   "No statement possible"
+   "Clearly better",
+   "Practically the same",
+   "Worse"
   ],
-  "ok": 2
+  "ok": 1
  }
 }

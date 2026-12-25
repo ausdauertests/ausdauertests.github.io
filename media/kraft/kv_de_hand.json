@@ -25,20 +25,20 @@
    "name": "Auswertung"
   },
   {
-   "t": 76.65,
+   "t": 75.39,
    "name": "Grenzwert"
   },
   {
-   "t": 88.61,
+   "t": 87.35,
    "name": "Frage"
   },
   {
-   "t": 110.26,
+   "t": 109.0,
    "name": "Zusammenfassung"
   }
  ],
  "quiz": {
-  "t": 97.79,
+  "t": 96.53,
   "q": "Deine Frage: Eine 75-jährige Frau drückt rechts höchstens 17 Kilo und links höchstens 15 Kilo. Ist ihre Handkraft zu schwach?",
   "a": [
    "Ja, links ist unter 16 kg",

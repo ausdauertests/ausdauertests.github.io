@@ -13,24 +13,24 @@
    "name": "Déroulement"
   },
   {
-   "t": 29.76,
+   "t": 29.89,
    "name": "Rapports"
   },
   {
-   "t": 46.6,
+   "t": 50.61,
    "name": "Exemple"
   },
   {
-   "t": 56.95,
+   "t": 60.96,
    "name": "Question"
   },
   {
-   "t": 76.58,
+   "t": 80.59,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 63.99,
+  "t": 68.0,
   "q": "Ta question : une personne tient la flexion 130 secondes et l’extension 120 secondes. Qu’est-ce qui est trop faible en comparaison ?",
   "a": [
    "Les abdominaux",

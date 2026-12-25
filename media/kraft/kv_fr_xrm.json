@@ -25,17 +25,17 @@
    "name": "Limites"
   },
   {
-   "t": 80.88,
+   "t": 90.43,
    "name": "Question"
   },
   {
-   "t": 98.78,
+   "t": 109.8,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 85.9,
-  "q": "Ta question : une cliente réussit 14 répétitions propres dans la série test. Que fais-tu ?",
+  "t": 96.57,
+  "q": "Ta question : une cliente réussit 14 répétitions propres au développé couché dans la série test. Que fais-tu ?",
   "a": [
    "Calculer quand même le 1RM",
    "Refaire avec moins de charge",
