@@ -1,0 +1,38 @@
+# Oxivo auf Infomaniak (Apache): gleiches Verhalten wie GitHub Pages
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+ErrorDocument 404 /404.html
+AddType application/manifest+json .webmanifest
+AddType text/javascript .js
+AddType font/woff2 .woff2
+AddType video/mp4 .mp4
+AddType audio/mp4 .m4a
+AddType image/webp .webp
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=600"
+  Header set Access-Control-Allow-Origin "*"
+  <FilesMatch "^(sw\.js|wartung\.json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<Files "apple-app-site-association">
+  ForceType application/json
+</Files>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.oxivo\.app$ [NC]
+  RewriteRule ^ https://oxivo.app%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} ^oxivo\.app$ [NC]
+  RewriteRule ^ https://oxivo.app%{REQUEST_URI} [R=301,L]
+  RewriteRule ^(CNAME|\.nojekyll|\.git|\.github)(/|$) - [R=404,L]
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>

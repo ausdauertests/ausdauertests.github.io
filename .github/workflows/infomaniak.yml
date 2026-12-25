@@ -1,0 +1,27 @@
+# Liefert jede Änderung an Infomaniak (Quelle: oxivo-source tools/infomaniak). Das Secret IK_PASS gibt nur Andrin ein.
+name: infomaniak
+on:
+  push: {branches: [main]}
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: infomaniak, cancel-in-progress: false}
+env:
+  HOST: m74uzz.ssh.infomaniak.com
+  NUTZER: m74uzz_oxivo
+  PFAD: sites/test.oxivo.ch
+jobs:
+  liefern:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - env:
+          SSHPASS: ${{ secrets.IK_PASS }}
+        run: |
+          if [ ! -s .github/ik_hostkey ]; then echo "Noch kein Serverschlüssel hinterlegt, nichts geliefert. Gefunden:"; ssh-keyscan -T 15 "$HOST" 2>&1 || true; exit 0; fi
+          if [ -z "$SSHPASS" ]; then echo "IK_PASS fehlt, nichts geliefert"; exit 0; fi
+          command -v sshpass >/dev/null || { sudo apt-get update -q; sudo apt-get install -y -q sshpass; }
+          mkdir -p ~/.ssh; cp .github/ik_hostkey ~/.ssh/known_hosts
+          export RSYNC_RSH="sshpass -e ssh -o StrictHostKeyChecking=yes"
+          for i in 1 2 3; do bash .github/liefern.sh . "$NUTZER@$HOST:$PFAD" && exit 0; sleep 20; done; exit 1

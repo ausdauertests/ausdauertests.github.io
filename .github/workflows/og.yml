@@ -6,6 +6,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: write
 concurrency: {group: og, cancel-in-progress: false}
 jobs:
   og:
@@ -20,4 +21,4 @@ jobs:
           git add -A t
           git diff --cached --quiet && exit 0
           git -c user.name=oxivo-og -c user.email=og@oxivo.app commit -qm "Link-Vorschau Trainer-Seiten"
-          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && gh api -X POST repos/${{ github.repository }}/pages/builds && exit 0; sleep 7; done; exit 1
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && gh api -X POST repos/${{ github.repository }}/pages/builds && gh workflow run infomaniak.yml && exit 0; sleep 7; done; exit 1
