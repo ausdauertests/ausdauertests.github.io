@@ -14,7 +14,7 @@
  function krName(id){const t=(window.KRT||[]).find(x=>x.id===id);return t?t.n:id}
  function ausd(name){let L=[];try{L=msAll().filter(m=>nk(m.p||'–')===nk(name)).sort((a,b)=>(a.d||'').localeCompare(b.d||'')||(a.c||0)-(b.c||0))}catch(e){}const z=L[L.length-1],pv=z?L.slice(0,-1).reverse().find(m=>m.snap&&z.snap&&m.snap.title===z.snap.title):null;
   let rt='';try{rt=z&&typeof retestOf==='function'?retestOf(z)||'':''}catch(e){}return {n:L.length,z,pv,rt,L}}
- function kraft(name){let L=[];try{L=JSON.parse(localStorage.getItem('oxivo-kraft-ms')||'[]').filter(m=>m&&nk(m.p)===nk(name)&&/^\d{4}-\d\d-\d\d/.test(m.d||''))}catch(e){}
+ function kraft(name){let L=[];try{L=(window.krKms?window.krKms():JSON.parse(localStorage.getItem('oxivo-kraft-ms')||'[]')).filter(m=>m&&nk(m.p)===nk(name)&&/^\d{4}-\d\d-\d\d/.test(m.d||''))}catch(e){}
   L.sort((a,b)=>a.d.localeCompare(b.d));const z=L[L.length-1],k=new Set(L.map(m=>m.k)).size,ex=m=>/^k_(1rm|xrm)$/.test(m.k)?nk((m.v||{}).ex):'',pv=z?L.slice(0,-1).reverse().find(m=>m.k===z.k&&ex(m)===ex(z)):null;return {n:L.length,k,z,pv,rt:z?plus(z.d,56):'',L}}
  function lsRaw(name){try{const D=JSON.parse(localStorage.getItem('oxivo-ls-v1')||'{}');const P=Object.values(D.c||{}).find(c=>nk(c.n)===nk(name));if(!P||!P.ls||!P.ls.length)return null;return P.ls.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||''))}catch(e){return null}}
  function num(v){const x=parseFloat(String(v==null?'':v).replace(',','.'));return isFinite(x)?x:null}
@@ -110,7 +110,7 @@
   const a=[...s.options].map(o=>`<option value="${esc(o.value)}">${esc(o.textContent)}</option>`).join('');let h=`<optgroup label="Endurance">${a}</optgroup>`;
   if(kOn()){h+=`<optgroup label="Strength">${(window.KRT||[]).map(t=>`<option value="${esc(t.id)}">${esc(t.n)}</option>`).join('')}</optgroup><optgroup label="Lifestyle"><option value="ls">Lifestyle check</option></optgroup>`}
   s.innerHTML=h;s.value=cur}
- function lsLoad(cb){if(window.oxLs&&window.oxLs.openFor){cb();return}const sc=document.createElement('script');sc.src='ls.js?v=2';sc.onload=cb;document.head.appendChild(sc)}
+ function lsLoad(cb){if(window.oxLs&&window.oxLs.openFor){cb();return}const sc=document.createElement('script');sc.src='ls.js?v=3';sc.onload=cb;document.head.appendChild(sc)}
  function startK(name,id){try{localStorage.setItem('oxivo-kr-person',name)}catch(e){}try{profClose()}catch(e){}location.hash=id;
   setTimeout(()=>{const i=document.querySelector('#v-'+id+' [data-kp]');if(i&&i.value!==name){i.value=name;i.dispatchEvent(new Event('input',{bubbles:true}))}},500)}
  function startLs(name){let pid=null;try{const D=JSON.parse(localStorage.getItem('oxivo-ls-v1')||'{}'),e0=Object.entries(D.c||{}).find(([k,p])=>p&&nk(p.n)===nk(name));if(e0)pid=e0[0];else{const c=card(name);if(c)pid='k:'+(c.id||nk(c.n))}}catch(e){}

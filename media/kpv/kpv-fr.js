@@ -14,7 +14,7 @@
  function krName(id){const t=(window.KRT||[]).find(x=>x.id===id);return t?t.n:id}
  function ausd(name){let L=[];try{L=msAll().filter(m=>nk(m.p||'–')===nk(name)).sort((a,b)=>(a.d||'').localeCompare(b.d||'')||(a.c||0)-(b.c||0))}catch(e){}const z=L[L.length-1],pv=z?L.slice(0,-1).reverse().find(m=>m.snap&&z.snap&&m.snap.title===z.snap.title):null;
   let rt='';try{rt=z&&typeof retestOf==='function'?retestOf(z)||'':''}catch(e){}return {n:L.length,z,pv,rt,L}}
- function kraft(name){let L=[];try{L=JSON.parse(localStorage.getItem('oxivo-kraft-ms')||'[]').filter(m=>m&&nk(m.p)===nk(name)&&/^\d{4}-\d\d-\d\d/.test(m.d||''))}catch(e){}
+ function kraft(name){let L=[];try{L=(window.krKms?window.krKms():JSON.parse(localStorage.getItem('oxivo-kraft-ms')||'[]')).filter(m=>m&&nk(m.p)===nk(name)&&/^\d{4}-\d\d-\d\d/.test(m.d||''))}catch(e){}
   L.sort((a,b)=>a.d.localeCompare(b.d));const z=L[L.length-1],k=new Set(L.map(m=>m.k)).size,ex=m=>/^k_(1rm|xrm)$/.test(m.k)?nk((m.v||{}).ex):'',pv=z?L.slice(0,-1).reverse().find(m=>m.k===z.k&&ex(m)===ex(z)):null;return {n:L.length,k,z,pv,rt:z?plus(z.d,56):'',L}}
  function lsRaw(name){try{const D=JSON.parse(localStorage.getItem('oxivo-ls-v1')||'{}');const P=Object.values(D.c||{}).find(c=>nk(c.n)===nk(name));if(!P||!P.ls||!P.ls.length)return null;return P.ls.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||''))}catch(e){return null}}
  function num(v){const x=parseFloat(String(v==null?'':v).replace(',','.'));return isFinite(x)?x:null}
@@ -78,7 +78,7 @@
  function swWarn(){const box=document.getElementById('swbox');if(!box)return;const r=typeof st2Role==='function'?st2Role():'';let el=box.querySelector('.kpvswg');
   let W=[];if(r==='coach'||r==='admin'){try{const on=kOn();W=(kdAll()||[]).map(c=>({n:c.n,R:risk(c.n,on)})).filter(x=>x.n&&x.R.length).slice(0,3)}catch(e){}}
   if(!W.length){if(el)el.remove();return}
-  const h=`<div class="sw sw-w kpvsw" role="group" aria-label="À vérifier avant le test"><span class="sw-h"><span class="sw-c kpvswc"><i class="kpvswi" aria-hidden="true">!</i>À vérifier avant le test</span></span><span class="sw-l">${W.map(x=>`<span class="sw-r" role="button" tabindex="0" data-st2go="prof:${esc(x.n)}"><b>${esc(x.n)}</b><em>${x.R[0].k==='bp'?'Tension '+esc(x.R[0].t):'Pouls au repos '+esc(x.R[0].t)+' /min'}</em></span>`).join('')}</span></div>`;
+  const h=`<div class="sw sw-w kpvsw" role="group" aria-label="À vérifier avant le test"><span class="sw-h"><span class="sw-c kpvswc"><i class="kpvswi" aria-hidden="true">!</i>À vérifier avant le test</span></span><span class="sw-l">${W.map(x=>`<span class="sw-r" role="button" tabindex="0" data-st2go="prof:${esc(x.n)}"><b>${esc(x.n)}</b><em>${x.R[0].k==='bp'?'Tension '+esc(x.R[0].t):'Fréquence cardiaque de repos '+esc(x.R[0].t)+' /min'}</em></span>`).join('')}</span></div>`;
   if(!el){el=document.createElement('div');el.className='swx kpvswg';box.insertBefore(el,box.firstChild)}else if(box.firstChild!==el)box.insertBefore(el,box.firstChild);
   if(el.innerHTML!==h)el.innerHTML=h}
  window.oxKpvSw=swWarn;
@@ -90,7 +90,7 @@
   if(kg)ch('Poids',String(kg.v).replace('.',',')+' kg',trend(kg.v,kg.p,'n'),'kg');else miss('Poids','kg');
   if(kg&&cm&&cm.v>90){const q=kg.v/((cm.v/100)**2);ch('BMI',q.toFixed(1).replace('.',','),'', 'cm',q<18.5||q>=30?'r':q>=25?'y':'g')}else if(!cm)miss('Tour de taille (cm)','cm');
   if(w){const sx=((card(name)||{}).sex)||'',L=sx==='m'?[94,102]:sx==='w'?[80,88]:null;ch('Tour de taille',String(w.v).replace('.',',')+' cm',trend(w.v,w.p,true),'waist',L?(w.v>=L[1]?'r':w.v>=L[0]?'y':'g'):'')}else miss('Tour de taille','waist');
-  if(hr)ch('Pouls au repos',hr.v+' /min',trend(hr.v,hr.p,true),'rhf');else miss('Pouls au repos','rhf');
+  if(hr)ch('Fréquence cardiaque de repos',hr.v+' /min',trend(hr.v,hr.p,true),'rhf');else miss('Fréquence cardiaque de repos','rhf');
   if(bp){const p=String(bp.t||'').split('/').map(num);ch('Tension',bp.t,trend(bp.v,bp.p,true),'bp',(p[0]>=140||p[1]>=90)?'r':(p[0]>=120||p[1]>=70)?'y':'g')}else miss('Tension','bp');
   let vo=null;try{const v=(A.L||[]).map(m=>({m,v:msVo(m)})).filter(x=>x.v!=null).pop();vo=v&&v.v}catch(e){}if(vo!=null)ch('VO₂max',String(vo).replace('.',',')+' ml/kg/min');
   const R=on?lsRaw(name):null,all=[...(A.L||[]).map(m=>m.d),...(on?kraft(name).L.map(m=>m.d):[]),...(R?R.map(r=>r.d):[])].filter(Boolean).sort();
@@ -110,7 +110,7 @@
   const a=[...s.options].map(o=>`<option value="${esc(o.value)}">${esc(o.textContent)}</option>`).join('');let h=`<optgroup label="Endurance">${a}</optgroup>`;
   if(kOn()){h+=`<optgroup label="Force">${(window.KRT||[]).map(t=>`<option value="${esc(t.id)}">${esc(t.n)}</option>`).join('')}</optgroup><optgroup label="Mode de vie"><option value="ls">Bilan mode de vie</option></optgroup>`}
   s.innerHTML=h;s.value=cur}
- function lsLoad(cb){if(window.oxLs&&window.oxLs.openFor){cb();return}const sc=document.createElement('script');sc.src='ls.js?v=2';sc.onload=cb;document.head.appendChild(sc)}
+ function lsLoad(cb){if(window.oxLs&&window.oxLs.openFor){cb();return}const sc=document.createElement('script');sc.src='ls.js?v=3';sc.onload=cb;document.head.appendChild(sc)}
  function startK(name,id){try{localStorage.setItem('oxivo-kr-person',name)}catch(e){}try{profClose()}catch(e){}location.hash=id;
   setTimeout(()=>{const i=document.querySelector('#v-'+id+' [data-kp]');if(i&&i.value!==name){i.value=name;i.dispatchEvent(new Event('input',{bubbles:true}))}},500)}
  function startLs(name){let pid=null;try{const D=JSON.parse(localStorage.getItem('oxivo-ls-v1')||'{}'),e0=Object.entries(D.c||{}).find(([k,p])=>p&&nk(p.n)===nk(name));if(e0)pid=e0[0];else{const c=card(name);if(c)pid='k:'+(c.id||nk(c.n))}}catch(e){}
