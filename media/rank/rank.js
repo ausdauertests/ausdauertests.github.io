@@ -244,7 +244,7 @@ function lauf(a,b,k,show,done){const nx=T[k+1],d=O.calm()?1:Math.max(550,Math.mi
 const pct=(k,p)=>{const nx=T[k+1];return nx?Math.max(0,Math.min(100,(p-T[k].p)/(nx.p-T[k].p)*100)):100};
 const miss=(k,p)=>{const nx=T[k+1];return nx?(p>=nx.p?w(E(nx.n)+' erreicht',E(nx.n)+' reached',E(nx.n)+' atteint'):w('Noch '+num(nx.p-p)+' bis '+E(nx.n),num(nx.p-p)+' to '+E(nx.n),'Encore '+num(nx.p-p)+' jusqu’à '+E(nx.n))):w('Höchster Rang','Highest rank','Rang le plus élevé')};
 FN.gain=function(force){const n=window.__rkG||0;if(!n)return;if(!stud()||!rkOn()||rkName().length<2){window.__rkG=0;return}
- if(!force&&(rkBusy()||$('oxr-stage'))||document.querySelector('#rkgain .r3gr')){clearTimeout(window.__rkGT);window.__rkGT=setTimeout(()=>{try{FN.gain()}catch(e){}},1200);return}window.__rkG=0;
+ if(!force&&(rkBusy()||$('oxr-stage'))||document.querySelector('#rkgain .r3gr')||window.oxBan&&oxBan.hold&&!oxBan.hold()){clearTimeout(window.__rkGT);window.__rkGT=setTimeout(()=>{try{FN.gain()}catch(e){}},1200);return}window.__rkG=0;
  const nm=rkName().toLowerCase();let off=0;rkGet().catch(()=>{off=1;return []}).then(async R=>{R=Array.isArray(R)?R:[];const me=R.find(x=>x.me)||R.find(x=>String(x.name||'').trim().toLowerCase()===nm),x=B&&(B.act||B.st)?await extra():0,g=n+x,P=Math.max(g,(me?+me.pts:0)+rkPend()),a=P-g,erst=a<=0&&!get('oxivo-r3h','')&&!off;zeig(a,P,x,erst)}).catch(e=>{try{console.warn('rkgain',e)}catch(x){}})};
 /* Punkte-Anzeige und Aufstieg; probe = Admin schaut es sich mit eigenen Testpunkten an, nichts wird gespeichert */
 function zeig(a,P,x,erst,probe,gru){return new Promise(res=>{const g=P-a,k0=O.tierOf(a),k=O.tierOf(P),up=k>k0;
