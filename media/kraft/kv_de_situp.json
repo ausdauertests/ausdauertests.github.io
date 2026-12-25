@@ -21,21 +21,21 @@
    "name": "Hinweis"
   },
   {
-   "t": 48.56,
+   "t": 48.67,
    "name": "Frage"
   },
   {
-   "t": 68.6,
+   "t": 66.86,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 55.92,
-  "q": "Deine Frage: Eine 40-jährige Kundin ohne Testbatterie will ihre Bauchmuskeln für die Gesundheit testen. Was empfiehlst du?",
+  "t": 55.96,
+  "q": "Deine Frage: Eine Kundin will ihre Bauchmuskeln für die Gesundheit testen, nicht für einen Eintrittstest. Welchen Test wählst du?",
   "a": [
-   "Voller Sit-up, 60 s",
-   "Curl-up mit Takt",
-   "Polizei-Norm"
+   "Den vollen Sit-up",
+   "Den Curl-up mit Takt",
+   "Den Eintrittstest der Polizei"
   ],
   "ok": 1
  }

@@ -25,22 +25,22 @@
    "name": "Auswertung"
   },
   {
-   "t": 69.88,
+   "t": 69.91,
    "name": "Frage"
   },
   {
-   "t": 92.08,
+   "t": 89.61,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 80.84,
-  "q": "Deine Frage: Ein Kunde mit 80 Kilo Körpergewicht hat in der Kniebeuge ein 1RM von 120 Kilo. Du planst mit 75 Prozent. Welche Werte stimmen?",
+  "t": 78.89,
+  "q": "Deine Frage: Ein Kunde hat in der Kniebeuge ein 1RM von 120 Kilo. Er soll mit 75 Prozent trainieren. Wie viel Gewicht nimmt er?",
   "a": [
-   "1,5 × KG · 90 kg",
-   "0,67 × KG · 90 kg",
-   "1,5 × KG · 75 kg"
+   "75 kg",
+   "90 kg",
+   "100 kg"
   ],
-  "ok": 0
+  "ok": 1
  }
 }

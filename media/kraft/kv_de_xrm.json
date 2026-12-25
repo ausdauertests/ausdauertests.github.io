@@ -5,42 +5,42 @@
    "name": "Einstieg"
   },
   {
-   "t": 11.28,
+   "t": 11.4,
    "name": "Material"
   },
   {
-   "t": 19.68,
+   "t": 19.8,
    "name": "Aufwärmen"
   },
   {
-   "t": 32.16,
+   "t": 32.28,
    "name": "Testsatz"
   },
   {
-   "t": 50.2,
+   "t": 50.43,
    "name": "Rechnen"
   },
   {
-   "t": 70.32,
+   "t": 70.99,
    "name": "Grenzen"
   },
   {
-   "t": 80.64,
+   "t": 81.39,
    "name": "Frage"
   },
   {
-   "t": 101.56,
+   "t": 98.62,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 86.48,
-  "q": "Deine Frage: Ein Kunde schafft mit 80 Kilo sieben Wiederholungen. Was ergibt Brzycki?",
+  "t": 86.96,
+  "q": "Deine Frage: Eine Kundin schafft im Testsatz 14 saubere Wiederholungen. Was machst du?",
   "a": [
-   "≈ 88 kg",
-   "≈ 96 kg",
-   "≈ 107 kg"
+   "Das 1RM trotzdem ausrechnen",
+   "Mit weniger Gewicht wiederholen",
+   "Mit mehr Gewicht wiederholen"
   ],
-  "ok": 1
+  "ok": 2
  }
 }

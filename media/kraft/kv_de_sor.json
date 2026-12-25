@@ -25,21 +25,21 @@
    "name": "Sicherheit"
   },
   {
-   "t": 60.8,
+   "t": 60.86,
    "name": "Frage"
   },
   {
-   "t": 79.08,
+   "t": 80.66,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 66.04,
-  "q": "Deine Frage: Eine Frau hält 160 Sekunden. Wie ordnest du das ein?",
+  "t": 67.05,
+  "q": "Deine Frage: Eine Frau hält 160 Sekunden. Was sagt das über ihr Risiko für Rückenbeschwerden?",
   "a": [
-   "Erhöhtes Risiko",
-   "Geringes Risiko",
-   "Nur für den Verlauf"
+   "Das Risiko ist erhöht",
+   "Das Risiko ist gering",
+   "Keine Aussage möglich"
   ],
   "ok": 2
  }

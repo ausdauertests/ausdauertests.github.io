@@ -38,12 +38,12 @@
   }
  ],
  "quiz": {
-  "t": 110.28,
+  "t": 105.11,
   "q": "Your question: a strength athlete has a BMI of 28 and a waist of 84 centimetres. What does that tell you?",
   "a": [
-   "Overweight – he must lose weight",
-   "Waist normal – probably lots of muscle",
-   "Obesity"
+   "He should lose weight",
+   "He probably has a lot of muscle",
+   "He is underweight"
   ],
   "ok": 1
  }

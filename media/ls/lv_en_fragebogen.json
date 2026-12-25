@@ -29,21 +29,21 @@
    "name": "Limits"
   },
   {
-   "t": 87.92,
+   "t": 87.98,
    "name": "Question"
   },
   {
-   "t": 105.32,
+   "t": 104.04,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 101.05,
-  "q": "Your question: a client sleeps five and a half hours a night and rates his stress 8 out of 10. What does Oxivo suggest?",
+  "t": 93.3,
+  "q": "Your question: A client's blood pressure is red and his sleep is yellow. What comes first?",
   "a": [
-   "Only a sleep diary",
-   "Sleep and stress diaries",
-   "A food diary"
+   "The sleep log",
+   "The medical check",
+   "An endurance test"
   ],
   "ok": 1
  }

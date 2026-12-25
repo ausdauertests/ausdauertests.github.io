@@ -9,41 +9,41 @@
    "name": "Equipment"
   },
   {
-   "t": 18.96,
+   "t": 18.91,
    "name": "Position"
   },
   {
-   "t": 30.64,
+   "t": 31.22,
    "name": "Procedure"
   },
   {
-   "t": 45.92,
+   "t": 46.31,
    "name": "Mistakes"
   },
   {
-   "t": 57.28,
+   "t": 57.88,
    "name": "Evaluation"
   },
   {
-   "t": 72.0,
+   "t": 72.6,
    "name": "Cut-off"
   },
   {
-   "t": 82.56,
+   "t": 83.06,
    "name": "Question"
   },
   {
-   "t": 106.04,
+   "t": 104.02,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 93.84,
-  "q": "Your question: A woman, 75, squeezes 15, 17 and 16 kilos on the right and 14, 15 and 15 on the left. What applies?",
+  "t": 92.02,
+  "q": "Your question: A 75-year-old woman squeezes at most 17 kilos on the right and at most 15 kilos on the left. Is her grip too weak?",
   "a": [
-   "Sign of sarcopenia",
-   "Fine, 17 kg counts",
-   "Average counts"
+   "Yes, left is below 16 kg",
+   "No, the best value counts",
+   "Yes, right is below 27 kg"
   ],
   "ok": 1
  }

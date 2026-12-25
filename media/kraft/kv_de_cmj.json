@@ -5,42 +5,42 @@
    "name": "Einstieg"
   },
   {
-   "t": 7.96,
+   "t": 8.03,
    "name": "Material"
   },
   {
-   "t": 19.0,
+   "t": 22.72,
    "name": "Ablauf"
   },
   {
-   "t": 34.4,
+   "t": 38.12,
    "name": "Rechnen"
   },
   {
-   "t": 47.52,
+   "t": 51.24,
    "name": "Fehler"
   },
   {
-   "t": 57.04,
+   "t": 60.76,
    "name": "Auswertung"
   },
   {
-   "t": 66.4,
+   "t": 70.15,
    "name": "Frage"
   },
   {
-   "t": 84.32,
+   "t": 86.61,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 74.32,
-  "q": "Deine Frage: Die Flugzeit beträgt 0,4 Sekunden. Wie hoch ist der Sprung etwa? Rechne mit g gleich 10.",
+  "t": 76.32,
+  "q": "Deine Frage: Eine Person landet mit stark gebeugten Knien. Was passiert mit der berechneten Sprunghöhe?",
   "a": [
-   "≈ 20 cm",
-   "≈ 30 cm",
-   "≈ 40 cm"
+   "Sie wird zu tief",
+   "Sie bleibt gleich",
+   "Sie wird zu hoch"
   ],
-  "ok": 0
+  "ok": 2
  }
 }

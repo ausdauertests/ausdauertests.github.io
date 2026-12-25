@@ -9,41 +9,41 @@
    "name": "Matériel"
   },
   {
-   "t": 20.04,
+   "t": 19.94,
    "name": "Position"
   },
   {
-   "t": 31.52,
+   "t": 33.11,
    "name": "Déroulement"
   },
   {
-   "t": 45.84,
+   "t": 47.49,
    "name": "Erreurs"
   },
   {
-   "t": 57.12,
+   "t": 59.07,
    "name": "Évaluation"
   },
   {
-   "t": 70.92,
+   "t": 72.87,
    "name": "Seuil"
   },
   {
-   "t": 81.04,
+   "t": 83.02,
    "name": "Question"
   },
   {
-   "t": 101.48,
+   "t": 102.37,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 90.0,
-  "q": "Ta question : une femme de 75 ans serre 15, 17 et 16 kilos à droite et 14, 15 et 15 à gauche. Qu’en conclus-tu ?",
+  "t": 90.42,
+  "q": "Ta question : une femme de 75 ans serre au maximum 17 kilos à droite et 15 kilos à gauche. Sa force est-elle trop faible ?",
   "a": [
-   "Signe de sarcopénie",
-   "Normal, 17 kg compte",
-   "La moyenne compte"
+   "Oui, à gauche sous 16 kg",
+   "Non, la meilleure valeur compte",
+   "Oui, à droite sous 27 kg"
   ],
   "ok": 1
  }

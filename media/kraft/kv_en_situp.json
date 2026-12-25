@@ -21,21 +21,21 @@
    "name": "Note"
   },
   {
-   "t": 44.32,
+   "t": 44.24,
    "name": "Question"
   },
   {
-   "t": 63.96,
+   "t": 61.05,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 51.56,
-  "q": "Your question: A 40-year-old client with no test battery wants to test her abdominal muscles for health. What do you recommend?",
+  "t": 50.66,
+  "q": "Your question: A client wants to test her abdominals for her health, not for an entrance test. Which test do you choose?",
   "a": [
-   "Full sit-up, 60 s",
-   "Cadenced curl-up",
-   "Police norm"
+   "The full sit-up",
+   "The curl-up with a set pace",
+   "The police entrance test"
   ],
   "ok": 1
  }

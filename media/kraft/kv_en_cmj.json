@@ -5,42 +5,42 @@
    "name": "Intro"
   },
   {
-   "t": 8.72,
+   "t": 8.58,
    "name": "Equipment"
   },
   {
-   "t": 18.72,
+   "t": 21.94,
    "name": "Procedure"
   },
   {
-   "t": 34.0,
+   "t": 37.22,
    "name": "Calculation"
   },
   {
-   "t": 46.24,
+   "t": 49.46,
    "name": "Mistakes"
   },
   {
-   "t": 55.2,
+   "t": 58.42,
    "name": "Evaluation"
   },
   {
-   "t": 64.16,
+   "t": 67.39,
    "name": "Question"
   },
   {
-   "t": 82.36,
+   "t": 83.31,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 71.68,
-  "q": "Your question: The flight time is 0.4 seconds. Roughly how high is the jump? Use g equals 10.",
+  "t": 72.95,
+  "q": "Your question: A person lands with strongly bent knees. What happens to the calculated jump height?",
   "a": [
-   "≈ 20 cm",
-   "≈ 30 cm",
-   "≈ 40 cm"
+   "It gets too low",
+   "It stays the same",
+   "It gets too high"
   ],
-  "ok": 0
+  "ok": 2
  }
 }

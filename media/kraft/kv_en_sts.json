@@ -25,20 +25,20 @@
    "name": "Cut-off"
   },
   {
-   "t": 67.84,
+   "t": 67.81,
    "name": "Question"
   },
   {
-   "t": 88.36,
+   "t": 86.23,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 73.68,
-  "q": "Your question: A 74-year-old woman needs 13.1 seconds. How do you rate that?",
+  "t": 72.94,
+  "q": "Your question: A 74-year-old woman needs 13 seconds. What does that mean for you?",
   "a": [
-   "Unremarkable",
-   "Check fall risk",
+   "Nothing unusual",
+   "Look closer at fall risk",
    "Sign of sarcopenia"
   ],
   "ok": 1

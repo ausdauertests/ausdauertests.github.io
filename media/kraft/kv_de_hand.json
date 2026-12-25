@@ -9,41 +9,41 @@
    "name": "Material"
   },
   {
-   "t": 21.52,
+   "t": 21.27,
    "name": "Position"
   },
   {
-   "t": 32.64,
+   "t": 35.17,
    "name": "Ablauf"
   },
   {
-   "t": 47.6,
+   "t": 50.21,
    "name": "Fehler"
   },
   {
-   "t": 58.48,
+   "t": 61.49,
    "name": "Auswertung"
   },
   {
-   "t": 73.64,
+   "t": 76.65,
    "name": "Grenzwert"
   },
   {
-   "t": 85.52,
+   "t": 88.61,
    "name": "Frage"
   },
   {
-   "t": 108.36,
+   "t": 110.26,
    "name": "Zusammenfassung"
   }
  ],
  "quiz": {
-  "t": 96.4,
-  "q": "Deine Frage: Eine Frau, 75 Jahre, drückt rechts 15, 17 und 16 Kilo, links 14, 15 und 15. Was gilt?",
+  "t": 97.79,
+  "q": "Deine Frage: Eine 75-jährige Frau drückt rechts höchstens 17 Kilo und links höchstens 15 Kilo. Ist ihre Handkraft zu schwach?",
   "a": [
-   "Hinweis auf Sarkopenie",
-   "Unauffällig, 17 kg zählt",
-   "Mittelwert zählt"
+   "Ja, links ist unter 16 kg",
+   "Nein, der beste Wert zählt",
+   "Ja, rechts ist unter 27 kg"
   ],
   "ok": 1
  }

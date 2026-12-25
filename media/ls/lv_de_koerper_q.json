@@ -41,9 +41,9 @@
   "t": 108.08,
   "q": "Deine Frage: Ein Kraftsportler hat einen BMI von 28 und eine Taille von 84 Zentimetern. Was sagt das?",
   "a": [
-   "Übergewicht – er muss abnehmen",
-   "Taille unauffällig – wohl viel Muskeln",
-   "Adipositas"
+   "Er sollte abnehmen",
+   "Er hat wohl viel Muskelmasse",
+   "Er hat Untergewicht"
   ],
   "ok": 1
  }

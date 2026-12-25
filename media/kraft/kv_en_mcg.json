@@ -21,21 +21,21 @@
    "name": "Example"
   },
   {
-   "t": 56.16,
+   "t": 56.22,
    "name": "Question"
   },
   {
-   "t": 79.4,
+   "t": 77.73,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 65.44,
-  "q": "Your question: Flexion 130, extension 120, side plank right 80 and left 78 seconds. What stands out?",
+  "t": 64.64,
+  "q": "Your question: Someone holds the flexion for 130 seconds and the extension for 120 seconds. What is too weak in comparison?",
   "a": [
-   "Sides uneven",
-   "Back too weak",
-   "All balanced"
+   "The abdominals",
+   "The back extensors",
+   "Nothing, all fine"
   ],
   "ok": 1
  }

@@ -21,21 +21,21 @@
    "name": "Beispiel"
   },
   {
-   "t": 56.32,
+   "t": 56.39,
    "name": "Frage"
   },
   {
-   "t": 79.88,
+   "t": 77.17,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 65.92,
-  "q": "Deine Frage: Flexion 130, Extension 120, Seitstütz rechts 80 und links 78 Sekunden. Was fällt auf?",
+  "t": 64.48,
+  "q": "Deine Frage: Jemand hält die Flexion 130 Sekunden und die Extension 120 Sekunden. Was ist im Vergleich zu schwach?",
   "a": [
-   "Seiten ungleich",
-   "Rückseite zu schwach",
-   "Alles ausgeglichen"
+   "Die Bauchmuskeln",
+   "Die Rückenstrecker",
+   "Nichts, alles passt"
   ],
   "ok": 1
  }

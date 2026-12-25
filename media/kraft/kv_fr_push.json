@@ -9,34 +9,34 @@
    "name": "Variante"
   },
   {
-   "t": 15.2,
+   "t": 15.43,
    "name": "Déroulement"
   },
   {
-   "t": 27.2,
+   "t": 28.74,
    "name": "Arrêt"
   },
   {
-   "t": 33.72,
+   "t": 35.26,
    "name": "Évaluation"
   },
   {
-   "t": 41.68,
+   "t": 43.25,
    "name": "Question"
   },
   {
-   "t": 61.0,
+   "t": 61.39,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 47.84,
-  "q": "Ta question : un homme de 25 ans fait 26 pompes, mais les deux dernières ne descendent qu’à mi-chemin. Que notes-tu ?",
+  "t": 49.14,
+  "q": "Ta question : un homme fait 26 pompes. Aux deux dernières, le menton n’atteint plus le tapis. Combien comptent ?",
   "a": [
-   "26, bien",
-   "24, bien",
-   "24, sous la norme"
+   "24",
+   "25",
+   "26"
   ],
-  "ok": 1
+  "ok": 0
  }
 }

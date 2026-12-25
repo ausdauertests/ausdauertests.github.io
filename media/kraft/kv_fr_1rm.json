@@ -25,22 +25,22 @@
    "name": "Évaluation"
   },
   {
-   "t": 67.92,
+   "t": 67.99,
    "name": "Question"
   },
   {
-   "t": 87.2,
+   "t": 86.02,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 75.84,
-  "q": "Ta question : un client de 80 kilos a un 1RM de 120 kilos au squat. Tu prévois 75 pour cent. Quelles valeurs sont justes ?",
+  "t": 75.44,
+  "q": "Ta question : un client a un 1RM de 120 kilos au squat. Il doit s’entraîner à 75 pour cent. Quelle charge prend-il ?",
   "a": [
-   "1,5 × PC · 90 kg",
-   "0,67 × PC · 90 kg",
-   "1,5 × PC · 75 kg"
+   "75 kg",
+   "90 kg",
+   "100 kg"
   ],
-  "ok": 0
+  "ok": 1
  }
 }

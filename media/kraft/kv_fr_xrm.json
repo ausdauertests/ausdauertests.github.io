@@ -17,30 +17,30 @@
    "name": "Série test"
   },
   {
-   "t": 48.96,
+   "t": 49.04,
    "name": "Calcul"
   },
   {
-   "t": 70.36,
+   "t": 69.54,
    "name": "Limites"
   },
   {
-   "t": 81.6,
+   "t": 80.88,
    "name": "Question"
   },
   {
-   "t": 102.28,
+   "t": 98.78,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 87.04,
-  "q": "Ta question : un client réussit sept répétitions avec 80 kilos. Que donne Brzycki ?",
+  "t": 85.9,
+  "q": "Ta question : une cliente réussit 14 répétitions propres dans la série test. Que fais-tu ?",
   "a": [
-   "≈ 88 kg",
-   "≈ 96 kg",
-   "≈ 107 kg"
+   "Calculer quand même le 1RM",
+   "Refaire avec moins de charge",
+   "Refaire avec plus de charge"
   ],
-  "ok": 1
+  "ok": 2
  }
 }

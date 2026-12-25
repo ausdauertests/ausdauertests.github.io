@@ -41,9 +41,9 @@
   "t": 101.2,
   "q": "À toi : un athlète de force a un IMC de 28 et un tour de taille de 84 centimètres. Qu’en conclus-tu ?",
   "a": [
-   "Surpoids – il doit maigrir",
-   "Taille normale – sans doute musclé",
-   "Obésité"
+   "Il devrait maigrir",
+   "Il a sans doute beaucoup de muscle",
+   "Il est en sous-poids"
   ],
   "ok": 1
  }

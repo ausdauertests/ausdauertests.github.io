@@ -21,21 +21,21 @@
    "name": "Exemple"
   },
   {
-   "t": 56.8,
+   "t": 56.95,
    "name": "Question"
   },
   {
-   "t": 79.24,
+   "t": 76.58,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 65.44,
-  "q": "Ta question : flexion 130, extension 120, gainage latéral droit 80 et gauche 78 secondes. Qu’est-ce qui ressort ?",
+  "t": 63.99,
+  "q": "Ta question : une personne tient la flexion 130 secondes et l’extension 120 secondes. Qu’est-ce qui est trop faible en comparaison ?",
   "a": [
-   "Côtés inégaux",
-   "Dos trop faible",
-   "Tout équilibré"
+   "Les abdominaux",
+   "Les extenseurs du dos",
+   "Rien, tout va bien"
   ],
   "ok": 1
  }
