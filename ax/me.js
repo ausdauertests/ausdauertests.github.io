@@ -184,4 +184,4 @@
  let HIDE=0;function wrap(){if(typeof window.kdAll==='function'&&!window.kdAll.__me){const o=window.kdAll,w=function(){const L=o.apply(this,arguments);if(!HIDE)return L;const me=ME();return me&&me.n?L.filter(c=>nk(c.n)!==nk(me.n)):L};w.__me=1;window.kdAll=w}
   if(typeof window.kdList==='function'&&!window.kdList.__me){const o=window.kdList,w=function(){HIDE=1;try{return o.apply(this,arguments)}finally{HIDE=0}};w.__me=1;window.kdList=w}}
  window.oxIch={data,rows,draw:redraw,me:ME,plan,zones,open:t=>view(1,t||'ue'),close:()=>view(0)};
- setInterval(()=>{if(!ok())return;wrap();draw()},600);wrap();draw()})();
+ (window.oxPgT=window.oxPgT||[]).push(()=>{if(ok()){wrap();draw()}});setInterval(()=>{if(!ok())return;wrap();draw()},600);wrap();draw()})();
