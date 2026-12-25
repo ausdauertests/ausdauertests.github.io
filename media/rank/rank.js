@@ -178,16 +178,18 @@ const own=(k,i)=>{const v=get(k,'auto');return v==='auto'?i===cur:v===String(i)}
 const LD={};function need(n){return LD[n]||(LD[n]=new Promise(r=>{const m=new Image();m.onload=()=>{K.IMG[n]=m;r(1);A.forEach(o=>{o.d=0})};m.onerror=()=>{delete LD[n];r(0)};m.src=V+n+'.webp'}))}
 /* ---------- Leinwände: nur sichtbare bewegen sich ---------- */
 let A=[],run=0;const DP=()=>Math.min(O.LITE?1.5:2,devicePixelRatio||1);
-function cv(k,W,Hh,f,live){const d=DP(),o={k,W,H:Hh,f,live,d:0,v:1};k.width=Math.round(W*d);k.height=Math.round(Hh*d);A=A.filter(q=>q.k!==k);A.push(o);k.__o=o;mal(o,2.4,0);kick();return o}
+/* Ruhig (Chat 4, 24.12.): Ringe (lz) erst zeichnen, wenn sie zu sehen sind, und in kleinen Portionen – vorher standen beim Öffnen von «Klassen» bis zu 2 s alle Bilder still */
+const IO=window.IntersectionObserver?new IntersectionObserver(L=>{L.forEach(e=>{const o=e.target.__o;if(o)o.se=e.isIntersecting?1:0});kick()},{rootMargin:'250px'}):null;
+function cv(k,W,Hh,f,live,lz){const d=DP(),o={k,W,H:Hh,f,live,d:0,v:1,lz:lz&&IO?1:0};k.width=Math.round(W*d);k.height=Math.round(Hh*d);A=A.filter(q=>q.k!==k);A.push(o);k.__o=o;if(o.lz)IO.observe(k);else mal(o,2.4,0);kick();return o}
 function mal(o,t,an){const x=o.k.getContext('2d'),d=o.k.width/o.W;x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,o.W,o.H);try{o.f(x,t,an)}catch(e){}o.d=1}
 let last=0;function loop(n){run=0;A=A.filter(o=>o.k.isConnected);if(!A.length)return;const m=move();let more=0;
- if(n-last>=(O.LITE?48:32)&&!document.hidden){last=n;const s=$('oxr-stage');for(const o of A){if(s&&!s.contains(o.k)&&s.classList.contains('in'))continue;if(o.live&&m){const r=o.k.getBoundingClientRect();if(r.width&&r.bottom>-10&&r.top<innerHeight+10)mal(o,n/1000,1)}else if(!o.d)mal(o,2.4,0)}}
- for(const o of A)if(o.live&&m||!o.d)more=1;if(more)kick()}
+ if(n-last>=(O.LITE?48:32)&&!document.hidden){last=n;const s=$('oxr-stage');const b0=performance.now();for(const o of A){if(o.lz&&(!o.se||!o.d&&performance.now()-b0>10))continue;if(s&&!s.contains(o.k)&&s.classList.contains('in'))continue;if(o.live&&m){const r=o.k.getBoundingClientRect();if(r.width&&r.bottom>-10&&r.top<innerHeight+10)mal(o,n/1000,1)}else if(!o.d)mal(o,2.4,0)}}
+ for(const o of A)if((o.live&&m||!o.d)&&!(o.lz&&!o.se))more=1;if(more)kick()}
 function kick(){if(!run){run=1;requestAnimationFrame(loop)}}
 setInterval(()=>{if(A.length&&!document.hidden)kick()},900);
 const ini=n=>{const p=String(n||'').trim().split(/\s+/);return ((p[0]||'?')[0]+(p[1]?p[1][0]:'')).toUpperCase()};
 /* ein Ring als Ersatz-Element: <span class="r3a" data-r data-n data-s data-l> */
-function rings(root){[].forEach.call((root||document).querySelectorAll('.r3a:empty'),s=>{const r=+s.dataset.r,S=+s.dataset.s,R=S*(S>70?.31:.34),k=document.createElement('canvas');k.setAttribute('aria-hidden','true');k.style.cssText='width:'+S+'px;height:'+S+'px;display:block';s.appendChild(k);const big=S>=56;if(big)need('o'+r);cv(k,S,S,(x,t,an)=>K.rahmen(x,r,S/2,S/2+(big?R*.14:0),R,t+r,an,big,ini(s.dataset.n)),s.dataset.l==='1')})}
+function rings(root){[].forEach.call((root||document).querySelectorAll('.r3a:empty'),s=>{const r=+s.dataset.r,S=+s.dataset.s,R=S*(S>70?.31:.34),k=document.createElement('canvas');k.setAttribute('aria-hidden','true');k.style.cssText='width:'+S+'px;height:'+S+'px;display:block';s.appendChild(k);const big=S>=56;if(big)need('o'+r);cv(k,S,S,(x,t,an)=>K.rahmen(x,r,S/2,S/2+(big?R*.14:0),R,t+r,an,big,ini(s.dataset.n)),s.dataset.l==='1',1)})}
 const ring=(r,n,s,l)=>'<span class="r3a" data-r="'+r+'" data-n="'+E(n)+'" data-s="'+s+'" data-l="'+(l?1:0)+'" style="width:'+s+'px;height:'+s+'px"></span>';
 /* ---------- Hintergrund auf Startband und Profilkarte ---------- */
 function back(el,i,mid){let k=el.querySelector(':scope>canvas.r3bg');if(i<0){if(k)k.remove();return}const W=el.clientWidth,Hh=el.clientHeight;if(!W||!Hh)return;need('p'+i);
