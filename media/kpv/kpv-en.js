@@ -38,6 +38,7 @@
   if(ch){c.u=r.d;kdPut(K)}}catch(e){}}
  function ls(name){try{return window.oxLs&&window.oxLs.lsSum?window.oxLs.lsSum(name):null}catch(e){return null}}
  function due(rt){if(!rt)return '';const t=today();return `<span class="kpvrt${rt<=t?' due':''}">${rt<=t?'Retest due':'Retest'} ${esc(dch(rt))}</span>`}
+ const KO=()=>/^en/.test(document.documentElement.lang)?'.':',';
  function tile(kind,title,body,act,go){const g=go?' data-kpvgo="'+go+'"':'';return `<button type="button" class="kpvt kpv-${kind}" data-kpv="${kind}"${g}><span class="kpvi">${IC[kind]}</span><span class="kpvb"><small>${title}</small>${body}</span><span class="kpva">${act}${IC.go}</span></button>`}
  function build(ov,name){const box=ov.querySelector('.lvbox');if(!box||box.querySelector('.kpv'))return;const meta=box.querySelector('.prmeta');if(!meta)return;
   const A=ausd(name),on=kOn(),T=[];
@@ -87,12 +88,12 @@
  function eck(name,A,on){const E=[],dt=a=>a?`<i class="kpvdot ${a}" aria-hidden="true"></i>`:'',ch=(l,v,tr,k,a)=>E.push(k!=null?`<button type="button" data-kpvedit="${k}"><small>${l}</small><b>${dt(a)}${esc(v)}${tr||''}</b></button>`:`<span><small>${l}</small><b>${dt(a)}${esc(v)}${tr||''}</b></span>`),
   miss=(l,k)=>E.push(`<button type="button" class="kpve0" data-kpvedit="${k}"><small>${l}</small><b>+ add</b></button>`);
   const kg=newest(name,'kg',on),cm=newest(name,'cm',on),w=newest(name,'waist',on),hr=newest(name,'rhf',on),bp=newest(name,'bp',on);
-  if(kg)ch('Weight',String(kg.v).replace('.',',')+' kg',trend(kg.v,kg.p,'n'),'kg');else miss('Weight','kg');
-  if(kg&&cm&&cm.v>90){const q=kg.v/((cm.v/100)**2);ch('BMI',q.toFixed(1).replace('.',','),'', 'cm',q<18.5||q>=30?'r':q>=25?'y':'g')}else if(!cm)miss('Height','cm');
-  if(w){const sx=((card(name)||{}).sex)||'',L=sx==='m'?[94,102]:sx==='w'?[80,88]:null;ch('Waist',String(w.v).replace('.',',')+' cm',trend(w.v,w.p,true),'waist',L?(w.v>=L[1]?'r':w.v>=L[0]?'y':'g'):'')}else miss('Waist','waist');
+  if(kg)ch('Weight',String(kg.v).replace('.',KO())+' kg',trend(kg.v,kg.p,'n'),'kg');else miss('Weight','kg');
+  if(kg&&cm&&cm.v>90){const q=kg.v/((cm.v/100)**2);ch('BMI',q.toFixed(1).replace('.',KO()),'', 'cm',q<18.5||q>=30?'r':q>=25?'y':'g')}else if(!cm)miss('Height','cm');
+  if(w){const sx=((card(name)||{}).sex)||'',L=sx==='m'?[94,102]:sx==='w'?[80,88]:null;ch('Waist',String(w.v).replace('.',KO())+' cm',trend(w.v,w.p,true),'waist',L?(w.v>=L[1]?'r':w.v>=L[0]?'y':'g'):'')}else miss('Waist','waist');
   if(hr)ch('Resting heart rate',hr.v+' /min',trend(hr.v,hr.p,true),'rhf');else miss('Resting heart rate','rhf');
   if(bp){const p=String(bp.t||'').split('/').map(num);ch('Blood pressure',bp.t,trend(bp.v,bp.p,true),'bp',(p[0]>=140||p[1]>=90)?'r':(p[0]>=120||p[1]>=70)?'y':'g')}else miss('Blood pressure','bp');
-  let vo=null;try{const v=(A.L||[]).map(m=>({m,v:msVo(m)})).filter(x=>x.v!=null).pop();vo=v&&v.v}catch(e){}if(vo!=null)ch('VO₂max',String(vo).replace('.',',')+' ml/kg/min');
+  let vo=null;try{const v=(A.L||[]).map(m=>({m,v:msVo(m)})).filter(x=>x.v!=null).pop();vo=v&&v.v}catch(e){}if(vo!=null)ch('VO₂max',String(vo).replace('.',KO())+' ml/kg/min');
   const R=on?lsRaw(name):null,all=[...(A.L||[]).map(m=>m.d),...(on?kraft(name).L.map(m=>m.d):[]),...(R?R.map(r=>r.d):[])].filter(Boolean).sort();
   if(all.length)ch('Client since',dch(all[0]));
   return `<div class="kpve">${E.join('')}</div>`}
