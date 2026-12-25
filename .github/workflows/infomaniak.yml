@@ -6,7 +6,7 @@ on:
 permissions: {contents: read}
 concurrency: {group: infomaniak, cancel-in-progress: false}
 env:
-  HOST: m74uzz.ssh.infomaniak.com
+  HOST: m74uzz.ftp.infomaniak.com
   NUTZER: m74uzz_oxivo
   PFAD: sites/test.oxivo.ch
 jobs:
