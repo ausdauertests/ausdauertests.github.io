@@ -9,34 +9,34 @@
    "name": "Variant"
   },
   {
-   "t": 15.56,
+   "t": 15.57,
    "name": "Procedure"
   },
   {
-   "t": 27.52,
+   "t": 28.2,
    "name": "Stopping"
   },
   {
-   "t": 34.0,
+   "t": 34.68,
    "name": "Evaluation"
   },
   {
-   "t": 43.92,
+   "t": 44.43,
    "name": "Question"
   },
   {
-   "t": 65.64,
+   "t": 63.32,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 51.68,
-  "q": "Your question: A man, 25, does 26 push-ups, but the last two only go halfway down. What do you record?",
+  "t": 51.44,
+  "q": "Your question: A man does 26 push-ups. In the last two, his chin no longer reaches the mat. How many count?",
   "a": [
-   "26, good",
-   "24, good",
-   "24, below norm"
+   "24",
+   "25",
+   "26"
   ],
-  "ok": 1
+  "ok": 0
  }
 }

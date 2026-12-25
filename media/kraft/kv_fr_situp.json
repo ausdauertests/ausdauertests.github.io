@@ -21,21 +21,21 @@
    "name": "Remarque"
   },
   {
-   "t": 47.76,
+   "t": 47.91,
    "name": "Question"
   },
   {
-   "t": 67.72,
+   "t": 65.46,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 54.48,
-  "q": "Ta question : une cliente de 40 ans sans batterie de tests veut évaluer ses abdominaux pour la santé. Que lui conseilles-tu ?",
+  "t": 54.23,
+  "q": "Ta question : une cliente veut tester ses abdominaux pour sa santé, pas pour un test d’entrée. Quel test choisis-tu ?",
   "a": [
-   "Redressement complet, 60 s",
-   "Curl-up rythmé",
-   "Norme de la police"
+   "Le redressement complet",
+   "Le curl-up rythmé",
+   "Le test d’entrée de la police"
   ],
   "ok": 1
  }

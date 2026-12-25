@@ -25,20 +25,20 @@
    "name": "Seuil"
   },
   {
-   "t": 63.64,
+   "t": 63.78,
    "name": "Question"
   },
   {
-   "t": 83.48,
+   "t": 82.18,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 69.2,
-  "q": "Ta question : une femme de 74 ans met 13,1 secondes. Comment l’interprètes-tu ?",
+  "t": 68.87,
+  "q": "Ta question : une femme de 74 ans met 13 secondes. Qu’est-ce que cela signifie pour toi ?",
   "a": [
    "Rien d’anormal",
-   "Vérifier le risque de chute",
+   "Examiner le risque de chute",
    "Signe de sarcopénie"
   ],
   "ok": 1

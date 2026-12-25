@@ -17,34 +17,34 @@
    "name": "Procedure"
   },
   {
-   "t": 41.84,
+   "t": 41.85,
    "name": "Mistakes"
   },
   {
-   "t": 50.48,
+   "t": 50.5,
    "name": "Evaluation"
   },
   {
-   "t": 62.08,
+   "t": 62.1,
    "name": "Cut-off"
   },
   {
-   "t": 69.28,
+   "t": 69.27,
    "name": "Question"
   },
   {
-   "t": 90.6,
+   "t": 87.54,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 79.76,
-  "q": "Your question: A 70-year-old man stands up eleven times and is more than halfway up at the stop. Twice he pushed off his knees with his hands. What applies?",
+  "t": 76.55,
+  "q": "Your question: A 70-year-old man stands up eleven times. Twice he pushed off with his hands. What do you record?",
   "a": [
-   "11",
-   "12",
-   "Invalid"
+   "0",
+   "9",
+   "11"
   ],
-  "ok": 2
+  "ok": 0
  }
 }

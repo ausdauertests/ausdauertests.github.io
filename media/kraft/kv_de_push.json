@@ -9,34 +9,34 @@
    "name": "Variante"
   },
   {
-   "t": 15.76,
+   "t": 15.8,
    "name": "Ablauf"
   },
   {
-   "t": 28.88,
+   "t": 30.38,
    "name": "Abbruch"
   },
   {
-   "t": 35.28,
+   "t": 36.78,
    "name": "Auswertung"
   },
   {
-   "t": 45.96,
+   "t": 47.57,
    "name": "Frage"
   },
   {
-   "t": 68.04,
+   "t": 68.46,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 54.96,
-  "q": "Deine Frage: Ein Mann, 25 Jahre, macht 26 Liegestütze, die letzten zwei aber nur noch halb tief. Was trägst du ein?",
+  "t": 55.33,
+  "q": "Deine Frage: Ein Mann macht 26 Liegestütze. Bei den letzten zwei kommt das Kinn nicht mehr bis zur Matte. Wie viele zählen?",
   "a": [
-   "26, gut",
-   "24, gut",
-   "24, unter der Norm"
+   "24",
+   "25",
+   "26"
   ],
-  "ok": 1
+  "ok": 0
  }
 }

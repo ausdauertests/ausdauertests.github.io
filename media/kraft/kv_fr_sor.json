@@ -25,21 +25,21 @@
    "name": "Sécurité"
   },
   {
-   "t": 59.52,
+   "t": 59.71,
    "name": "Question"
   },
   {
-   "t": 77.4,
+   "t": 77.97,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 63.84,
-  "q": "Ta question : une femme tient 160 secondes. Comment l’interprètes-tu ?",
+  "t": 64.77,
+  "q": "Ta question : une femme tient 160 secondes. Qu’est-ce que cela dit de son risque de maux de dos ?",
   "a": [
-   "Risque accru",
-   "Risque faible",
-   "Suivi seulement"
+   "Le risque est accru",
+   "Le risque est faible",
+   "Aucune conclusion possible"
   ],
   "ok": 2
  }

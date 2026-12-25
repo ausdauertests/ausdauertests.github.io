@@ -25,20 +25,20 @@
    "name": "Grenzwert"
   },
   {
-   "t": 67.36,
+   "t": 67.39,
    "name": "Frage"
   },
   {
-   "t": 88.88,
+   "t": 86.93,
    "name": "Merke"
   }
  ],
  "quiz": {
-  "t": 73.76,
-  "q": "Deine Frage: Eine 74-jährige Frau braucht 13,1 Sekunden. Wie ordnest du das ein?",
+  "t": 73.02,
+  "q": "Deine Frage: Eine 74-jährige Frau braucht 13 Sekunden. Was heisst das für dich?",
   "a": [
-   "Unauffällig",
-   "Sturzrisiko prüfen",
+   "Alles unauffällig",
+   "Sturzrisiko genauer anschauen",
    "Hinweis auf Sarkopenie"
   ],
   "ok": 1

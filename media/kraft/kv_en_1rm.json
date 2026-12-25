@@ -25,22 +25,22 @@
    "name": "Evaluation"
   },
   {
-   "t": 68.0,
+   "t": 67.78,
    "name": "Question"
   },
   {
-   "t": 89.64,
+   "t": 87.45,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 77.84,
-  "q": "Your question: A client weighing 80 kilos has a squat 1RM of 120 kilos. You plan at 75 percent. Which values are right?",
+  "t": 76.57,
+  "q": "Your question: A client has a squat 1RM of 120 kilos. He should train at 75 percent. How much weight does he use?",
   "a": [
-   "1.5 × BW · 90 kg",
-   "0.67 × BW · 90 kg",
-   "1.5 × BW · 75 kg"
+   "75 kg",
+   "90 kg",
+   "100 kg"
   ],
-  "ok": 0
+  "ok": 1
  }
 }

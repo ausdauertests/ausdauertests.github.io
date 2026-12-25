@@ -17,30 +17,30 @@
    "name": "Test set"
   },
   {
-   "t": 45.92,
+   "t": 46.0,
    "name": "Calculation"
   },
   {
-   "t": 66.56,
+   "t": 65.88,
    "name": "Limits"
   },
   {
-   "t": 78.0,
+   "t": 77.38,
    "name": "Question"
   },
   {
-   "t": 99.08,
+   "t": 94.53,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 83.52,
-  "q": "Your question: A client manages seven reps with 80 kilos. What does Brzycki give?",
+  "t": 82.43,
+  "q": "Your question: A client manages 14 clean reps in the test set. What do you do?",
   "a": [
-   "≈ 88 kg",
-   "≈ 96 kg",
-   "≈ 107 kg"
+   "Calculate the 1RM anyway",
+   "Repeat with less weight",
+   "Repeat with more weight"
   ],
-  "ok": 1
+  "ok": 2
  }
 }

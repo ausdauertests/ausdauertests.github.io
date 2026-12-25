@@ -29,21 +29,21 @@
    "name": "Limites"
   },
   {
-   "t": 88.2,
+   "t": 88.31,
    "name": "Question"
   },
   {
-   "t": 104.44,
+   "t": 104.65,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 94.4,
-  "q": "À toi : un client dort cinq heures et demie par nuit et note son stress à 8 sur 10. Que propose Oxivo ?",
+  "t": 93.69,
+  "q": "Ta question : chez un client, la tension est rouge et le sommeil est jaune. Qu’est-ce qui vient en premier ?",
   "a": [
-   "Seulement un journal du sommeil",
-   "Journal du sommeil et du stress",
-   "Un journal alimentaire"
+   "Le journal de sommeil",
+   "L’avis médical",
+   "Un test d’endurance"
   ],
   "ok": 1
  }

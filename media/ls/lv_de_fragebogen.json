@@ -29,21 +29,21 @@
    "name": "Grenzen"
   },
   {
-   "t": 84.96,
+   "t": 85.03,
    "name": "Frage"
   },
   {
-   "t": 102.04,
+   "t": 102.0,
    "name": "Zusammenfassung"
   }
  ],
  "quiz": {
-  "t": 97.64,
-  "q": "Deine Frage: Ein Kunde schläft fünfeinhalb Stunden pro Nacht und gibt Stress 8 von 10 an. Was schlägt Oxivo vor?",
+  "t": 90.64,
+  "q": "Deine Frage: Bei einem Kunden ist der Blutdruck rot und der Schlaf gelb. Was kommt zuerst?",
   "a": [
-   "Nur ein Schlafprotokoll",
-   "Schlaf- und Stressprotokoll",
-   "Ein Ernährungsprotokoll"
+   "Das Schlafprotokoll",
+   "Die ärztliche Abklärung",
+   "Ein Ausdauertest"
   ],
   "ok": 1
  }
