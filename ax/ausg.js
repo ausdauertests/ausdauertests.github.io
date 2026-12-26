@@ -76,9 +76,9 @@
   Promise.all([loadU(),loadRev()]).then(()=>draw())}
  function home(o){const g=o.querySelector('.ckgrid');if(!g)return;let t=g.querySelector('.axhk');
   if(!ST.U&&!ST.busy){ST.busy=1;loadU().then(()=>{ST.busy=0})}
-  const sm=[...g.querySelectorAll('.ckk small')].map(s=>s.textContent).find(s=>/CHF\s*[\d.,']+\s*pro Monat/.test(s));if(sm){const v=parseFloat(((sm.match(/CHF\s*([\d.,']+)/)||[])[1]||'').replace(/[',]/g,''));if(v>=0)try{localStorage.setItem('oxivo-axmrr',String(v))}catch(e){}}
+  const sm=[...g.querySelectorAll('.ckk small')].map(s=>s.textContent).find(s=>/CHF\s*[\d.,']+\s*(pro Monat|per month|par mois)/.test(s));if(sm){const v=parseFloat(((sm.match(/CHF\s*([\d.,']+)/)||[])[1]||'').replace(/[',]/g,''));if(v>=0)try{localStorage.setItem('oxivo-axmrr',String(v))}catch(e){}}
   const pm=perMon(),mrr=(()=>{try{return +localStorage.getItem('oxivo-axmrr')||0}catch(e){return 0}})(),cov=pm?Math.round(mrr/pm*100):100,ok=cov>=100,gap=Math.abs(pm-mrr);
-  const h=`<b>${cov} %</b><span>${X('Kostendeckung')}</span><small>${X(ok?'Überschuss N pro Monat':'Es fehlen N pro Monat').replace('N',X(fm0(gap)))}</small><s class="axhb"><s style="width:${Math.min(100,cov)}%"></s></s>`;
+  const h=`<b>${cov} %</b><span>${X(window.oxW?oxW('Kostendeckung','Cost coverage','Couverture des coûts'):'Kostendeckung')}</span><small>${X(window.oxW?(ok?oxW('Überschuss N pro Monat','Surplus N per month','Excédent N par mois'):oxW('Es fehlen N pro Monat','N short per month','Il manque N par mois')):'N').replace('N',X(fm0(gap)))}</small><s class="axhb"><s style="width:${Math.min(100,cov)}%"></s></s>`;
   if(!t){t=document.createElement('button');t.type='button';t.className='ckk ckc axhk';t.dataset.axgo='1';g.appendChild(t)}t.style.setProperty('--c',ok?'#2fb36b':'#e5484d');t.classList.toggle('warn',!ok);if(t.dataset.h!==h){t.dataset.h=h;t.innerHTML=h}}
  function save(f){const v=Object.fromEntries(new FormData(f)),e=f.querySelector('.axferr'),a=parseFloat(String(v.a).replace(',','.'));if(!v.d||!String(v.t||'').trim()||!(a>0)){e.hidden=false;e.textContent='Bitte Datum, Beschreibung und Betrag ausfüllen.';return}
   const j={d:v.d,k:v.k,a:Math.round(a*100)/100,c:v.c==='USD'?'USD':'CHF',t:String(v.t).trim().slice(0,60),r:+v.r||0},key='o:ausg:'+Date.now().toString(36);
