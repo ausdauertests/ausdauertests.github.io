@@ -9,7 +9,7 @@ html.ewlon.oxs0::after,html.ewlon #oxsp{display:none!important}
 #ewl #ewlc{background:#fff;border:1px solid #e4e4e0;border-radius:20px;padding:18px;box-shadow:0 6px 20px rgb(0 0 0/.06)}
 #ewl .ewln{font-size:22px;font-weight:700;margin:0 0 2px}
 #ewl .ewls{font-size:14px;color:#555;margin:0 0 12px;line-height:1.45}
-#ewl .ewlt{font-size:15.5px;line-height:1.5;margin:10px 0}
+#ewl .ewlt{font-size:15px;line-height:1.5;margin:10px 0}
 #ewl .ewld{font-size:14px;line-height:1.5;margin:0 0 14px}#ewl .ewld summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}#ewl .ewld ul{padding-left:18px;margin:6px 0}
 #ewl .ewlpad{position:relative;height:190px;border:1.5px dashed #b9b9b4;border-radius:16px;background:#fcfcfb;touch-action:none}
 #ewl .ewlpad.on{border-style:solid;border-color:#141414}
@@ -31,7 +31,7 @@ html.ewlon.oxs0::after,html.ewlon #oxsp{display:none!important}
 #ewlm .ewlqr{width:180px;margin:4px auto 12px;background:#fff;padding:10px;border-radius:14px}#ewlm .ewlqr svg{display:block;width:100%;height:auto}
 #ewlm .ewlsend{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #ewlm .ewlsb{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;border:1px solid rgb(127 127 127/.3);background:transparent;color:inherit;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
-#ewlm .ewlurl{font-size:12.5px;opacity:.7;word-break:break-all;margin:12px 0 0;text-align:center}
+#ewlm .ewlurl{font-size:12px;opacity:.7;word-break:break-all;margin:12px 0 0;text-align:center}
 #ewlm .ewlerr{color:#b3243f}
 #prof .ewlbtn{min-height:40px}
 /*<EWLC*/

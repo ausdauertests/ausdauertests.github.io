@@ -25,7 +25,7 @@
 #nvpg .nvrk .oxr .lr :is(b,small,.p,.pt){color:#fff!important;text-shadow:0 1px 2px rgb(0 0 0/.4)}
 #nvpg .nvrk .oxr .lr.r8 :is(b,small,.p,.pt),#rkdem .lr.r8 b{color:#2b2109!important;text-shadow:none!important}#nvpg .nvrk .oxr .lr.r8 .n small{color:#6b4d0c!important}
 :is(#nvpg .nvrk .oxr,#rkdem) .lr.r8{border-width:2px;box-shadow:inset 0 1px 0 #fff,0 0 0 3px rgb(243 224 174/.55),0 4px 14px rgb(150 110 30/.28)}:is(#nvpg .nvrk .oxr,#rkdem) .lr.r8::after{background:linear-gradient(100deg,transparent,rgb(255 255 255/.95),transparent)}
-#nvpg .nvrk .oxr .lr .n b{white-space:normal;overflow-wrap:anywhere;line-height:1.22;font-size:15.5px}
+#nvpg .nvrk .oxr .lr .n b{white-space:normal;overflow-wrap:anywhere;line-height:1.22;font-size:15px}
 #nvpg .nvrk .oxr .lr .n small{color:var(--r3)!important;font-weight:700;letter-spacing:.02em}
 #nvpg .nvrk .oxr .lr .bd{width:48px!important;height:48px!important;filter:drop-shadow(0 2px 4px rgb(0 0 0/.4))}
 #nvpg .nvrk .oxr .lr .p{width:30px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:16px}
@@ -38,7 +38,7 @@
 #nvpg .nvrk .rkpod .pl1::after{display:block;animation:rkshn 5s ease-in-out infinite}
 #nvpg .nvrk .rkpod .bd{width:62px!important;height:62px!important}#nvpg .nvrk .rkpod .pl1 .bd{width:82px!important;height:82px!important}
 #nvpg .nvrk .rkpod .p{width:auto!important;flex-direction:row!important;gap:5px!important;font-size:19px!important;font-weight:800}
-#nvpg .nvrk .rkpod .n{flex:1 1 auto;width:100%}#nvpg .nvrk .rkpod .n b{font-size:14px;hyphens:auto}#nvpg .nvrk .rkpod .pl1 .n b{font-size:15.5px}
+#nvpg .nvrk .rkpod .n{flex:1 1 auto;width:100%}#nvpg .nvrk .rkpod .n b{font-size:14px;hyphens:auto}#nvpg .nvrk .rkpod .pl1 .n b{font-size:15px}
 #nvpg .nvrk .oxr .rkcer{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:0 0 6px;border-radius:14px}
 .rkcer svg{width:20px;height:20px}
 #rkcer,#rkdem{position:fixed;inset:0;z-index:9200;font-family:DM Sans,Arial,sans-serif;color:var(--ink)}
