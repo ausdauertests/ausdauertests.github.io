@@ -43,7 +43,9 @@
  function next(n){const now=new Date(),t=new Date(now);t.setMonth(t.getMonth()+13);return gen(t).filter(x=>new Date(x.d+'T12:00:00')>now).sort((a,b)=>a.d<b.d?-1:1).slice(0,n)}
  function fut(){const now=new Date(),t=new Date(now.getFullYear(),now.getMonth()+3,0);return gen(t).filter(x=>new Date(x.d+'T12:00:00')>now)}
  const perMon=()=>Rules().reduce((s,r)=>s+chf(r[2],r[3])/r[4],0);
- const mrrNow=()=>{const b=document.querySelectorAll('#ckbody>.ckgrid4 .ckt b')[1];if(b){const v=parseFloat(b.textContent.replace(/[^\d.]/g,''))||0;try{localStorage.setItem('oxivo-axmrr',String(v))}catch(e){}return v}try{return +localStorage.getItem('oxivo-axmrr')||0}catch(e){return 0}};
+ /* 25.12. Beträge in allen Sprachen lesen: 1'234.50 · 1,234.50 · 1 234,50 */
+ const zahl=s=>{let v=String(s).replace(/[^\d.,]/g,'').replace(/[.,]+$/,'');v=/,\d{1,2}$/.test(v)?v.replace(/\./g,'').replace(',','.'):v.replace(/,/g,'');return parseFloat(v)};
+ const mrrNow=()=>{const b=document.querySelectorAll('#ckbody>.ckgrid4 .ckt b')[1];if(b){const v=zahl(b.textContent)||0;try{localStorage.setItem('oxivo-axmrr',String(v))}catch(e){}return v}try{return +localStorage.getItem('oxivo-axmrr')||0}catch(e){return 0}};
  const payNow=()=>{const b=document.querySelectorAll('#ckbody>.ckgrid4 .ckt b')[0];return b?parseFloat(b.textContent)||0:0};
  const revM=()=>{if(ST.rev&&ST.rev.months)return ST.rev.months;try{const o=JSON.parse(localStorage.getItem('oxivo-axrev')||'null');return o&&o.m||null}catch(e){return null}};
  function ring(KS,byK,tot){let a=-90;const r=52,c=2*Math.PI*r;const seg=KS.map(k=>{const f=byK[k]/tot,len=f*c,s=`<circle r="${r}" cx="70" cy="70" fill="none" stroke="${K[k][1]}" stroke-width="18" stroke-dasharray="${Math.max(0,len-1.5)} ${c}" transform="rotate(${a} 70 70)"/>`;a+=f*360;return s}).join('');
@@ -76,7 +78,7 @@
   Promise.all([loadU(),loadRev()]).then(()=>draw())}
  function home(o){const g=o.querySelector('.ckgrid');if(!g)return;let t=g.querySelector('.axhk');
   if(!ST.U&&!ST.busy){ST.busy=1;loadU().then(()=>{ST.busy=0})}
-  const sm=[...g.querySelectorAll('.ckk small')].map(s=>s.textContent).find(s=>/CHF\s*[\d.,']+\s*(pro Monat|per month|par mois)/.test(s));if(sm){const v=parseFloat(((sm.match(/CHF\s*([\d.,']+)/)||[])[1]||'').replace(/[',]/g,''));if(v>=0)try{localStorage.setItem('oxivo-axmrr',String(v))}catch(e){}}
+  const sm=[...g.querySelectorAll('.ckk:not(.axhk) small')].map(s=>s.textContent).find(s=>/CHF\s*[\d.,'’\s]+\s*(pro Monat|per month|par mois)/.test(s));if(sm){const v=zahl((sm.match(/CHF\s*([\d.,'’\s]+)/)||[])[1]||'');if(v>=0)try{localStorage.setItem('oxivo-axmrr',String(v))}catch(e){}}
   const pm=perMon(),mrr=(()=>{try{return +localStorage.getItem('oxivo-axmrr')||0}catch(e){return 0}})(),cov=pm?Math.round(mrr/pm*100):100,ok=cov>=100,gap=Math.abs(pm-mrr);
   const h=`<b>${cov} %</b><span>${X(window.oxW?oxW('Kostendeckung','Cost coverage','Couverture des coûts'):'Kostendeckung')}</span><small>${X(window.oxW?(ok?oxW('Überschuss N pro Monat','Surplus N per month','Excédent N par mois'):oxW('Es fehlen N pro Monat','N short per month','Il manque N par mois')):'N').replace('N',X(fm0(gap)))}</small><s class="axhb"><s style="width:${Math.min(100,cov)}%"></s></s>`;
   if(!t){t=document.createElement('button');t.type='button';t.className='ckk ckc axhk';t.dataset.axgo='1';g.appendChild(t)}t.style.setProperty('--c',ok?'#2fb36b':'#e5484d');t.classList.toggle('warn',!ok);if(t.dataset.h!==h){t.dataset.h=h;t.innerHTML=h}}
