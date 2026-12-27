@@ -1402,6 +1402,9 @@
 
 
 
+
+
+
 <style data-nlc="nlc0"></style>
 <style>/*D2212CSS>*/html body #st2#st2 .ueband .uetile{width:96px!important;height:96px!important;border-radius:50%!important;animation:none!important;padding:0!important;background:none!important}
 html body #st2#st2 .ue-b .uetile{width:104px!important;height:104px!important}
@@ -1414,7 +1417,7 @@ if(n<2){setTimeout(function(){location.reload()},900+n*1600);return}
 var l=document.documentElement.lang||'de',T=l.indexOf('en')===0?['Connection too weak','The app could not load completely.','Try again']:l.indexOf('fr')===0?['Connexion trop faible','L\u2019app n\u2019a pas pu se charger enti\u00e8rement.','R\u00e9essayer']:['Verbindung zu schwach','Die App konnte nicht ganz geladen werden.','Nochmals versuchen'];
 var d=document.createElement('div');d.id='oxjserr';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:#fff;color:#111;font:16px/1.45 system-ui,sans-serif';
 d.innerHTML='<b style="font-size:20px">'+T[0]+'</b><span>'+T[1]+'</span><button type="button" style="min-height:48px;padding:0 22px;border:0;border-radius:14px;background:#111;color:#fff;font:600 16px system-ui,sans-serif">'+T[2]+'</button>';
-d.querySelector('button').onclick=function(){try{sessionStorage.removeItem('oxivo-jserr')}catch(e){}location.reload()};(document.body||document.documentElement).appendChild(d)}</script><script defer src="kr-ha-de-c077a01a.js" onerror="oxJsErr()"></script><!--spaeter src="kr-nl-de-2cd4231b.js"--><script defer src="kr-de-a5c86f51.js"></script><script defer src="kr-pf-de-f2ef8af4.js"></script></head>
+d.querySelector('button').onclick=function(){try{sessionStorage.removeItem('oxivo-jserr')}catch(e){}location.reload()};(document.body||document.documentElement).appendChild(d)}</script><script defer src="kr-ha-de-7829d5cc.js" onerror="oxJsErr()"></script><!--spaeter src="kr-nl-de-2cd4231b.js"--><script defer src="kr-de-a5c86f51.js"></script><script defer src="kr-pf-de-f2ef8af4.js"></script></head>
 <link rel="stylesheet" href="css/a-934b8fe75e.css" onerror="oxCssErr(this)">
 
 
@@ -1748,7 +1751,7 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
  function h(t){var x=2166136261;for(var i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)>>>0}return x}
  function ok0(c){var n=h(String(c).trim().toUpperCase()),d=new Date().toISOString().slice(0,10);for(var i=0;i<C.length;i++)if(C[i][0]===n&&d<=C[i][2])return C[i];return null}
  var SB='https://yjjuzhejwlxwkmsxrmav.supabase.co/rest/v1/rpc/',SBK='sb_publishable_uE0tUDzmugHzK5p8hp9EvQ_FsPGBkyD',DC='oxivo-dbc';
- window.oxDB=function(fn,body){var ac=new AbortController();var tm=setTimeout(function(){ac.abort()},8000);return fetch(SB+fn,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(body||{}),signal:ac.signal}).then(function(r){clearTimeout(tm);return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){}if(!r.ok){var er=new Error((j&&j.message)||('HTTP '+r.status));er.db=1;throw er}return j})})};
+ window.oxDB=function(fn,body){var ac=new AbortController();var tm=setTimeout(function(){ac.abort()},8000);return fetch(SB+fn,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(body||{}),signal:ac.signal}).then(function(r){clearTimeout(tm);return r.text().then(function(t){var j=null,mu=0;try{j=JSON.parse(t)}catch(e){mu=t.trim()?1:0}if(!r.ok||mu){var er=new Error((j&&j.message)||('HTTP '+r.status));er.db=1;throw er}return j})})};
  function dbc(){try{return JSON.parse(localStorage.getItem(DC)||'{}')}catch(e){return {}}}function dbcSet(c,d){var m=dbc();var k=String(c).trim().toUpperCase();if(d)m[k]=d;else delete m[k];try{localStorage.setItem(DC,JSON.stringify(m))}catch(e){}}
  var BRX=/^B-[A-HJ-NP-Z2-9]{6}$/;function isB(c){c=String(c||'').trim().toUpperCase();return c==='GRATIS'||BRX.test(c)}window.oxIsB=isB;
  function newB(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='B-',r=new Uint32Array(6),i;try{crypto.getRandomValues(r)}catch(e){for(i=0;i<6;i++)r[i]=Math.floor(Math.random()*4294967295)}for(i=0;i<6;i++)s+=a[r[i]%32];return s}window.oxNewB=newB;
