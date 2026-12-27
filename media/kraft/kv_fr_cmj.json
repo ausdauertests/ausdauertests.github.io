@@ -21,20 +21,20 @@
    "name": "Erreurs"
   },
   {
-   "t": 58.19,
+   "t": 58.45,
    "name": "Évaluation"
   },
   {
-   "t": 67.51,
+   "t": 67.77,
    "name": "Question"
   },
   {
-   "t": 82.71,
+   "t": 82.97,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 72.51,
+  "t": 72.77,
   "q": "Ta question : une personne atterrit avec les genoux très fléchis. Qu’arrive-t-il à la hauteur calculée ?",
   "a": [
    "Elle devient trop basse",

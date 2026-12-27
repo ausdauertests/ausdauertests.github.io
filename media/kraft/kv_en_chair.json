@@ -1,44 +1,44 @@
 {
  "chapters": [
   {
-   "t": 0.08,
+   "t": 0.07,
    "name": "Intro"
   },
   {
-   "t": 9.71,
+   "t": 9.81,
    "name": "Equipment"
   },
   {
-   "t": 16.83,
+   "t": 16.93,
    "name": "Position"
   },
   {
-   "t": 22.67,
+   "t": 22.77,
    "name": "Procedure"
   },
   {
-   "t": 41.56,
+   "t": 41.66,
    "name": "Mistakes"
   },
   {
-   "t": 50.1,
+   "t": 50.2,
    "name": "Evaluation"
   },
   {
-   "t": 61.06,
+   "t": 61.16,
    "name": "Cut-off"
   },
   {
-   "t": 68.23,
+   "t": 68.33,
    "name": "Question"
   },
   {
-   "t": 86.5,
+   "t": 86.6,
    "name": "Summary"
   }
  ],
  "quiz": {
-  "t": 75.51,
+  "t": 75.61,
   "q": "Your question: A 70-year-old man stands up eleven times. Twice he pushed off with his hands. What do you record?",
   "a": [
    "0",

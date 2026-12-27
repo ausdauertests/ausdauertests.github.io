@@ -1417,6 +1417,9 @@
 
 
 
+
+
+
 <style data-nlc="nlc0"></style>
 <style>/*D2212CSS>*/html body #st2#st2 .ueband .uetile{width:96px!important;height:96px!important;border-radius:50%!important;animation:none!important;padding:0!important;background:none!important}
 html body #st2#st2 .ue-b .uetile{width:104px!important;height:104px!important}
@@ -1429,7 +1432,7 @@ if(n<2){setTimeout(function(){location.reload()},900+n*1600);return}
 var l=document.documentElement.lang||'de',T=l.indexOf('en')===0?['Connection too weak','The app could not load completely.','Try again']:l.indexOf('fr')===0?['Connexion trop faible','L\u2019app n\u2019a pas pu se charger enti\u00e8rement.','R\u00e9essayer']:['Verbindung zu schwach','Die App konnte nicht ganz geladen werden.','Nochmals versuchen'];
 var d=document.createElement('div');d.id='oxjserr';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:#fff;color:#111;font:16px/1.45 system-ui,sans-serif';
 d.innerHTML='<b style="font-size:20px">'+T[0]+'</b><span>'+T[1]+'</span><button type="button" style="min-height:48px;padding:0 22px;border:0;border-radius:14px;background:#111;color:#fff;font:600 16px system-ui,sans-serif">'+T[2]+'</button>';
-d.querySelector('button').onclick=function(){try{sessionStorage.removeItem('oxivo-jserr')}catch(e){}location.reload()};(document.body||document.documentElement).appendChild(d)}</script><script defer src="kr-ha-en-a758644d.js" onerror="oxJsErr()"></script><!--spaeter src="kr-nl-en-f5600790.js"--><script defer src="kr-en-680c77fd.js"></script><script defer src="kr-pf-en-56c61725.js"></script></head>
+d.querySelector('button').onclick=function(){try{sessionStorage.removeItem('oxivo-jserr')}catch(e){}location.reload()};(document.body||document.documentElement).appendChild(d)}</script><script defer src="kr-ha-en-9fa37118.js" onerror="oxJsErr()"></script><!--spaeter src="kr-nl-en-f5600790.js"--><script defer src="kr-en-374a4725.js"></script><script defer src="kr-pf-en-14b4ae04.js"></script></head>
 <link rel="stylesheet" href="css/a-934b8fe75e.css" onerror="oxCssErr(this)">
 
 
@@ -1623,8 +1626,8 @@ var KRT=[
 {id:'k_weit',s:'Long jump',n:'Standing long jump',g:'Power',m:'Horizontal jumping power',mat:'Tape measure',e:'cm, best of 3 attempts',i:'jump'},
 {id:'k_sor',s:'Sørensen',n:'Biering-Sørensen',g:'Core',m:'Back extensor endurance',mat:'Bench, legs secured',e:'Hold time in s',i:'core'},
 {id:'k_mcg',s:'McGill',n:'McGill core tests',g:'Core',m:'Core endurance in 4 positions',mat:'Mat, wedge, stopwatch',e:'Hold times and ratios',i:'core'},
-{id:'k_push',s:'Push-ups',n:'Push-ups to failure',g:'Strength endurance',m:'Upper-body strength endurance',mat:'Mat',e:'Number of clean repetitions',i:'push'},
-{id:'k_situp',s:'Sit-ups',n:'Sit-ups in 1 minute',g:'Strength endurance',m:'Core strength endurance',mat:'Mat, stopwatch',e:'Number in 60 s',i:'core'}];
+{id:'k_push',s:'Push-ups',n:'Push-ups to failure',g:'Muscular endurance',m:'Upper-body muscular endurance',mat:'Mat',e:'Number of clean repetitions',i:'push'},
+{id:'k_situp',s:'Sit-ups',n:'Sit-ups in 1 minute',g:'Muscular endurance',m:'Core muscular endurance',mat:'Mat, stopwatch',e:'Number in 60 s',i:'core'}];
 var KRV=['kwahl'].concat(KRT.map(function(t){return t.id}));
 var KRSTEP=['Overview and procedure','Risk check','Measurements','Calculate yourself','Read the graph','Rating and training','Flashcards','Run test with a person','Protocol (PDF)'];
 function krIco(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+KRI[k]+'</svg>'}

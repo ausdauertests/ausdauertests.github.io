@@ -17,20 +17,20 @@
    "name": "Évaluation"
   },
   {
-   "t": 36.56,
+   "t": 37.12,
    "name": "Remarque"
   },
   {
-   "t": 47.91,
+   "t": 48.47,
    "name": "Question"
   },
   {
-   "t": 65.46,
+   "t": 66.02,
    "name": "Synthèse"
   }
  ],
  "quiz": {
-  "t": 54.23,
+  "t": 54.78,
   "q": "Ta question : une cliente veut tester ses abdominaux pour sa santé, pas pour un test d’entrée. Quel test choisis-tu ?",
   "a": [
    "Le redressement complet",
