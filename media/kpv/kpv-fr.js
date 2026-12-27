@@ -89,7 +89,7 @@
   miss=(l,k)=>E.push(`<button type="button" class="kpve0" data-kpvedit="${k}"><small>${l}</small><b>+ compléter</b></button>`);
   const kg=newest(name,'kg',on),cm=newest(name,'cm',on),w=newest(name,'waist',on),hr=newest(name,'rhf',on),bp=newest(name,'bp',on);
   if(kg)ch('Poids',String(kg.v).replace('.',KO())+' kg',trend(kg.v,kg.p,'n'),'kg');else miss('Poids','kg');
-  if(kg&&cm&&cm.v>90){const q=kg.v/((cm.v/100)**2);ch('BMI',q.toFixed(1).replace('.',KO()),'', 'cm',q<18.5||q>=30?'r':q>=25?'y':'g')}else if(!cm)miss('Taille','cm');
+  if(kg&&cm&&cm.v>90){const q=kg.v/((cm.v/100)**2);ch('IMC',q.toFixed(1).replace('.',KO()),'', 'cm',q<18.5||q>=30?'r':q>=25?'y':'g')}else if(!cm)miss('Taille','cm');
   if(w){const sx=((card(name)||{}).sex)||'',L=sx==='m'?[94,102]:sx==='w'?[80,88]:null;ch('Tour de taille',String(w.v).replace('.',KO())+' cm',trend(w.v,w.p,true),'waist',L?(w.v>=L[1]?'r':w.v>=L[0]?'y':'g'):'')}else miss('Tour de taille','waist');
   if(hr)ch('Fréquence cardiaque de repos',hr.v+' /min',trend(hr.v,hr.p,true),'rhf');else miss('Fréquence cardiaque de repos','rhf');
   if(bp){const p=String(bp.t||'').split('/').map(num);ch('Tension',bp.t,trend(bp.v,bp.p,true),'bp',(p[0]>=140||p[1]>=90)?'r':(p[0]>=120||p[1]>=70)?'y':'g')}else miss('Tension','bp');
