@@ -96,19 +96,19 @@ const CSS=`#ernov{--ink:var(--t,#2c2e33)}#ernov.emb{position:static;inset:auto;z
 #ernov .ewrap{max-width:860px;margin:0 auto;padding:16px 16px 120px}
 #ernov .ehd{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg,#fff);padding:10px 0;z-index:2;border-bottom:1px solid var(--line,#ddd)}
 #ernov .ehd h2{margin:0;font-size:20px;flex:1}#ernov .ex{min-width:44px;min-height:44px;border:0;background:none;font-size:26px;color:inherit;cursor:pointer}
-#ernov .epill{font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:99px;border:1px solid currentColor;opacity:.7}
-#ernov .etabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}#ernov .etabs button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line,#ccc);background:none;color:inherit;font-weight:600;cursor:pointer}
+#ernov .epill{font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:4px;border:1px solid currentColor;opacity:.7}
+#ernov .etabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}#ernov .etabs button{min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--line,#ccc);background:none;color:inherit;font-weight:600;cursor:pointer}
 #ernov .etabs button[aria-pressed=true]{background:var(--ink,#141414);color:var(--bg,#fff);border-color:var(--ink,#141414)}
-#ernov fieldset{border:1px solid var(--line,#ddd);border-radius:14px;padding:12px 14px;margin:0 0 14px}#ernov legend{font-weight:700;padding:0 6px}
+#ernov fieldset{border:1px solid var(--line,#ddd);border-radius:6px;padding:12px 14px;margin:0 0 14px}#ernov legend{font-weight:700;padding:0 6px}
 #ernov .eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 #ernov label{display:flex;flex-direction:column;gap:4px;font-size:13px}#ernov label.erow{flex-direction:row;align-items:center;gap:8px;font-size:14px}
-#ernov input,#ernov select,#ernov textarea{font:inherit;padding:9px 10px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--bg,#fff);color:inherit;min-height:42px}
-#ernov .eyn{display:flex;gap:6px}#ernov .eyn button{min-width:56px;min-height:38px;border-radius:10px;border:1px solid var(--line,#ccc);background:none;color:inherit;cursor:pointer}
+#ernov input,#ernov select,#ernov textarea{font:inherit;padding:9px 10px;border:1px solid var(--line,#ccc);border-radius:6px;background:var(--bg,#fff);color:inherit;min-height:42px}
+#ernov .eyn{display:flex;gap:6px}#ernov .eyn button{min-width:56px;min-height:38px;border-radius:6px;border:1px solid var(--line,#ccc);background:none;color:inherit;cursor:pointer}
 #ernov .eyn button[aria-pressed=true]{background:var(--ink,#141414);color:var(--bg,#fff)}
 #ernov .eq{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line,#e3e3e3)}#ernov .eq span{flex:1}
-#ernov .ebtn{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--ink,#141414);color:var(--bg,#fff);font-weight:700;cursor:pointer}
+#ernov .ebtn{min-height:46px;padding:0 18px;border-radius:6px;border:0;background:var(--ink,#141414);color:var(--bg,#fff);font-weight:700;cursor:pointer}
 #ernov .ebtn.sec{background:none;color:inherit;border:1px solid var(--line,#ccc)}
-#ernov .ebox{border-radius:14px;padding:12px 14px;margin:0 0 12px;border:1px solid var(--line,#ddd)}
+#ernov .ebox{border-radius:6px;padding:12px 14px;margin:0 0 12px;border:1px solid var(--line,#ddd)}
 #ernov .ebox.r{border-color:#e35d52;background:color-mix(in srgb,#e35d52 8%,transparent)}#ernov .ebox.y{border-color:#e9a943;background:color-mix(in srgb,#e9a943 10%,transparent)}#ernov .ebox.g{border-color:#2f855a;background:color-mix(in srgb,#2f855a 8%,transparent)}
 #ernov .ebig{font-size:26px;font-weight:800;margin:4px 0}#ernov .esub{font-size:12px;opacity:.75}
 #ernov span,#ernov label{overflow-wrap:anywhere}#ernov table{width:100%;border-collapse:collapse;font-size:14px}#ernov td,#ernov th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line,#e5e5e5);vertical-align:top}
