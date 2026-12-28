@@ -1649,8 +1649,9 @@ const lvK=()=>$('.lvh')?.classList.toggle('zt',$('#vw').scrollTop>110);$('#vw').
 if(ST.ei?.mp==null)S.ei.mp=1;if(ST.ei?.mv==null)S.ei.mv=30;/* Minuten ohne Eingabe, Startwert */
 const MID={p:778101,v:778102},MVL=[[0,'Aus'],[20,'20 min'],[30,'30 min'],[45,'45 min'],[60,'1 h'],[90,'1 h 30 min']];let mSt_='',mK_={p:0,v:0},mF_=0;
 const LN_=()=>{try{const C=parent.Capacitor;return C?.isNativePlatform?.()&&C.Plugins?.LocalNotifications||null}catch(e){return null}},letzt=()=>S.W?Math.max(S.W.la||0,S.W.t0):0;
-const naeS=()=>{const L=S.W?.ex||[],of=x=>x&&x.sets.some(q=>!q.ok),n=L.length,l=S.W?.li??0,x0=L[l];let i=-1;if(x0?.ss)for(let k=1;k<=n;k++){const j=(l+k)%n;if(L[j].ss===x0.ss&&of(L[j])){i=j;break}}if(i<0)i=of(x0)?l:L.findIndex(of);if(i<0)return '';
- const x=L[i],s1=i===l?x.sets.findIndex((q,j)=>j>(S.W.ls??-1)&&!q.ok):-1,s=s1>=0?s1:x.sets.findIndex(q=>!q.ok),q=x.sets[s],z=zeit(x.id),w=q.r?(z?ms(q.r):q.r+(q.kg?'':' Wdh.')):'';return `${X[x.id].n}, ${q.t==='w'?'Aufwärmsatz':`Satz ${nrS(x.sets,s)}`}${!z&&q.kg?`: ${n0(+q.kg,2)} kg${w?' × '+w:''}`:w?': '+w:''}`};
+const naeO=()=>{const L=S.W?.ex||[],of=x=>x&&x.sets.some(q=>!q.ok),n=L.length,l=S.W?.li??0,x0=L[l];let i=-1;if(x0?.ss)for(let k=1;k<=n;k++){const j=(l+k)%n;if(L[j].ss===x0.ss&&of(L[j])){i=j;break}}if(i<0)i=of(x0)?l:L.findIndex(of);if(i<0)return null;
+ const x=L[i],s1=i===l?x.sets.findIndex((q,j)=>j>(S.W.ls??-1)&&!q.ok):-1,s=s1>=0?s1:x.sets.findIndex(q=>!q.ok),q=x.sets[s],z=zeit(x.id),w=q.r?(z?ms(q.r):q.r+(q.kg?'':' Wdh.')):'';return {x:X[x.id].n,s:q.t==='w'?'Aufwärmsatz':`Satz ${nrS(x.sets,s)}`,w:`${!z&&q.kg?`${n0(+q.kg,2)} kg${w?' × '+w:''}`:w}`}};
+const naeS=()=>{const o=naeO();return o?`${o.x}, ${o.s}${o.w?': '+o.w:''}`:''};
 A.hak=(alt=>a=>{const [e,i,o='lv']=a.split(',');if(o==='lv'&&S.W){S.W.li=+e;S.W.ls=+i}alt(a);mitL()})(A.hak);
 function mitL(){const L=LN_();if(!L)return;const W_=S.W,soll={p:W_&&S.ei.mp&&S.ti&&S.ti.e>Date.now()+900?S.ti.e:0,v:W_&&S.ei.mv?letzt()+S.ei.mv*6e4:0};if(soll.v&&soll.v<Date.now()+900)soll.v=0;
  const tu=(k,f)=>{try{const r=f();r?.catch?.(()=>{mK_[k]=0})}catch(e){mK_[k]=0}};
@@ -1658,11 +1659,29 @@ function mitL(){const L=LN_();if(!L)return;const W_=S.W,soll={p:W_&&S.ei.mp&&S.t
   if(mSt_!=='granted'){if(mSt_!=='denied'&&!mF_)mitL.frage();continue}
   mK_[k]=key;tu(k,()=>L.schedule({notifications:[{id:MID[k],title:k==='p'?'Pause vorbei':'Training läuft noch',body:k==='p'?t||'Alle Sätze geschafft':`Seit ${MVL.find(m=>m[0]===S.ei.mv)?.[1]||S.ei.mv+' min'} nichts eingetragen. Beende es oder trainiere weiter.`,sound:k==='p'&&!S.lau.p?undefined:'oxivo_pause.caf',silent:true,schedule:{at:new Date(n).toISOString(),allowWhileIdle:true},extra:{xk:1}}]}))}}
 mitL.frage=()=>{const L=LN_();if(!L)return;mF_=1;L.checkPermissions().then(p=>/^prompt/.test(p?.display)?L.requestPermissions():p).then(p=>{mSt_=p?.display||'denied';mF_=0;if(mSt_==='granted')mitL();else if(top_().v==='se_t')mal()}).catch(()=>{mF_=0;mSt_='denied'})};
-leiste=(alt=>()=>{alt();mitL()})(leiste);setInterval(mitL,1e3);
+/* ---- iPhone: Countdown auf dem Sperrbildschirm (ab App 1.0.10), Knöpfe dort und Sätze an der Apple Watch (ab 1.0.12). Merker in parent, weil der Rahmen neu geladen werden kann ---- */
+if(ST.ei?.sb==null)S.ei.sb=1;
+const ON_=()=>{try{const C=parent.Capacitor;return C?.isNativePlatform?.()&&C.Plugins?.OxNative||null}catch(e){return null}},ruf_=f=>{try{const r=f();r?.catch?.(()=>{})}catch(e){}},GE_=()=>parent.__oxTL??={an:0,k:'',u:''};
+function sperL(){const N=ON_();if(!N)return;const g=GE_(),W_=S.W;
+ if(!W_||!S.ei.sb){if(g.an&&N.live){g.an=0;g.k='';ruf_(()=>N.live({op:'end'}))}}
+ else if(N.live){const q=naeO(),p=!!S.ti&&S.ti.e>Date.now(),t1=q?`${q.s}${q.w?', '+q.w:''}`:'',o={title:W_.n||'Training',person:'',stage:p?'Pause':t1||'Alle Sätze geschafft',next:q?(p?`Danach: ${q.x}, ${t1}`:q.x):'',run:true,start:W_.t0,hr:p?0:Math.round((K_.hrNow?.()||0)/3)*3,shown:''};
+  if(p)Object.assign(o,{end:S.ti.e,stageEnd:S.ti.e,rest:true,dur:S.ti.d,after:t1||'Alle Sätze geschafft',afterNext:q?q.x:'',plus:'+15 s',skip:'Weiter',over:'Pause vorbei'});
+  const k=JSON.stringify(o);if(!g.an||k!==g.k){o.op=g.an?'update':'start';g.an=1;g.k=k;ruf_(()=>N.live(o))}}
+ if(N.watchTrain){let d='';if(W_){const l=[];W_.ex.forEach((x,e)=>x.sets.forEach((q,i)=>{if(!q.ok&&l.length<20){const z=zeit(x.id),w=q.r?(z?ms(q.r):q.r+(q.kg?'':' Wdh.')):'';l.push({k:e+','+i,x:X[x.id].n,s:q.t==='w'?'Aufwärmsatz':'Satz '+nrS(x.sets,i),w:!z&&q.kg?`${n0(+q.kg,2)} kg${w?' × '+w:''}`:w,r:+x.rest||0})}}));
+   const li=W_.li??-1,ab=l.findIndex(q=>+q.k.split(',')[0]===li);if(ab>0)l.unshift(...l.splice(ab,l.filter(q=>+q.k.split(',')[0]===li).length));d=JSON.stringify({t0:W_.t0,n:W_.n||'Training',l,e:S.ti&&S.ti.e>Date.now()?Math.round(S.ti.e):0})}
+  if(d!==g.u){g.u=d;ruf_(()=>N.watchTrain({data:d}))}}}
+/* Tipps vom Sperrbildschirm und von der Uhr nachholen, in der richtigen Reihenfolge */
+let hol_=0;async function holL(){const N=ON_();if(!N?.restPending||hol_)return;hol_=1;try{const r=await N.restPending();for(const v of r?.l||[]){const W_=S.W;if(!W_||v.at<W_.t0||v.t0&&Math.abs(v.t0-W_.t0)>1)continue;
+  if(v.op==='plus'){if(v.end>Date.now()&&S.ti){S.ti.d+=15;S.ti.e=v.end}}
+  else if(v.op==='skip'){if(S.ti&&v.at<S.ti.e)S.ti=null}
+  else if(v.op==='done'){const [e,i]=String(v.k).split(',').map(Number),q=W_.ex[e]?.sets[i];if(q&&!q.ok){A.hak(`${e},${i},lv`);if(q.ok&&S.ti){S.ti.e-=Math.max(0,Date.now()-v.at);if(S.ti.e<=Date.now())S.ti=null}}}
+  leiste();if(top_().v==='lv'||top_().v==='lg')mal(0,0)}}catch(e){}hol_=0}
+try{const N=ON_();if(N?.restPending){let h=null;const p=N.addListener?.('rest',holL);p?.then?.(x=>h=x,()=>{});addEventListener('pagehide',()=>{try{h?.remove()}catch(e){}});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')holL()});setTimeout(holL,600)}}catch(e){}
+leiste=(alt=>()=>{alt();mitL();sperL()})(leiste);setInterval(()=>{mitL();sperL()},1e3);
 A.mvw=()=>wahl('Training vergessen',MVL.map(([k,n])=>[k,k?`Nach ${n}`:n]),S.ei.mv,'mvz');A.mvz=k=>{S.ei.mv=+k;zu_();mal();bald()};
 A.vibz=()=>{try{const L=parent.localStorage,aus=L.getItem('oxivo-vib')==='0';L.setItem('oxivo-vib',aus?'1':'0')}catch(e){}mal();K_.hp('m')};
 const vibA=()=>{try{return parent.localStorage.getItem('oxivo-vib')!=='0'}catch(e){return true}};
-V.se_t=(alt=>t=>{const n=LN_(),v=vibA();return alt(t)+`<div class="sec">Mitteilungen</div>${scha([['mp','Pause vorbei','Auch wenn das Handy gesperrt ist oder eine andere App offen ist.']]).replace(/<\/div>$/,'')}${zl('Training vergessen',{a:'mvw',s:'Wenn du eine Weile nichts einträgst.',w:S.ei.mv?'Nach '+(MVL.find(m=>m[0]===S.ei.mv)?.[1]||S.ei.mv+' min'):'Aus'})}</div>${n?mSt_==='denied'?'<p class="g kl p" style="padding-top:10px">Mitteilungen sind für Oxivo ausgeschaltet. Erlaube sie in den iPhone-Einstellungen unter Mitteilungen, Oxivo.</p>':'':'<p class="g kl p" style="padding-top:10px">Mitteilungen bei gesperrtem Handy kommen in der iPhone-App.</p>'}<div class="sec">Gefühl</div><div class="bk"><button class="zl" data-a="vibz" role="switch" aria-checked="${v}"><span><b>Vibration</b><small>Bei jedem Knopf, gilt für ganz Oxivo.</small></span><span class="sw ${v?'an':''}"></span></button></div><div style="height:20px"></div>`})(V.se_t);
+V.se_t=(alt=>t=>{const n=LN_(),v=vibA();return alt(t)+`<div class="sec">Mitteilungen</div>${scha([['mp','Pause vorbei','Auch wenn das Handy gesperrt ist oder eine andere App offen ist.'],['sb','Auf dem Sperrbildschirm','Pause und nächster Satz, in der iPhone-App.']]).replace(/<\/div>$/,'')}${zl('Training vergessen',{a:'mvw',s:'Wenn du eine Weile nichts einträgst.',w:S.ei.mv?'Nach '+(MVL.find(m=>m[0]===S.ei.mv)?.[1]||S.ei.mv+' min'):'Aus'})}</div>${n?mSt_==='denied'?'<p class="g kl p" style="padding-top:10px">Mitteilungen sind für Oxivo ausgeschaltet. Erlaube sie in den iPhone-Einstellungen unter Mitteilungen, Oxivo.</p>':'':'<p class="g kl p" style="padding-top:10px">Mitteilungen bei gesperrtem Handy kommen in der iPhone-App.</p>'}<div class="sec">Gefühl</div><div class="bk"><button class="zl" data-a="vibz" role="switch" aria-checked="${v}"><span><b>Vibration</b><small>Bei jedem Knopf, gilt für ganz Oxivo.</small></span><span class="sw ${v?'an':''}"></span></button></div><div style="height:20px"></div>`})(V.se_t);
 
 /* ---- Training vergessen: beim Zurückkommen fragen. Beenden zählt nur bis zur letzten Eingabe ---- */
 const vergW=()=>{if(!S.W||document.visibilityState!=='visible'||$('#fx').classList.contains('an'))return;const d=Date.now()-letzt();if(d<(S.ei.mv||60)*6e4)return;const h=Math.floor(d/36e5),m=Math.round(d%36e5/6e4),f=S.W.ex.some(e=>e.sets.some(q=>q.ok));zu_();
