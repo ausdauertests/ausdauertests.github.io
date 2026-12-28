@@ -71,8 +71,13 @@
   if(!(v>=d.r[0]&&v<=d.r[1])){note(TT.range+': '+v);flash(String(v),false);say(TT.bad);return false}
   put(el,v);const lb=TT[d.l]+' '+String(v).replace('.',',');note(lb+' '+TT.set);flash(lb);try{if(typeof lvBorgClose==='function')lvBorgClose()}catch(e){}return true}
  function click(s,root){const b=$((root||'#lv')+' '+s);if(b&&!b.disabled&&vis(b)){b.click();return true}return false}
+ /* Verneinung («keine Schmerzen») und reine Frage («Hast du Schmerzen?») stoppen den Test nicht; «nicht ohne Schmerzen» und Frage + Antwort schon */
+ const SY='(?:schwindel|schwindlig|schmerz\\p{L}*|[üu]belkeit|[üu]bel|dizz\\p{L}*|pain|chest pain|sick|nause\\p{L}*|vertiges?|douleurs?|malaise|naus[ée]es?)',
+  NEG=new RegExp('(?<!nicht |not |pas |\\p{L})(?:keine?n?|keinerlei|ohne|no|without|not|aucune?|pas de|sans) '+SY+'(?:(?: und| oder|,| or| and| ou| et)(?: keine?n?| no| pas de)? '+SY+')*(?!\\p{L})','gu'),
+  FRA=new RegExp('^(?:und |and |et )?(?:hast du|haben sie|sp[üu]rst du|ist dir|ist ihnen|do you have|do you feel|are you|any|as[- ]tu|avez[- ]vous)(?: [\\p{L}]+){0,2} '+SY+'(?:(?: oder|,| or| ou) '+SY+')*(?: nein| no| non)?[ ?.!]*$','u');
+ function gefahr(t){if(!RX.danger.test(t))return false;const x=t.replace(/\s+/g,' ').trim();if(FRA.test(x))return false;return RX.danger.test(x.replace(NEG,' '))}
  function cmd(raw){const t=String(raw||'').toLowerCase().trim();if(!t)return;V.heard=raw;paint();if(ctx()==='kr')return cmdKr(t);const L=LVo();if(!L)return;
-  if(RX.danger.test(t)){safety(raw);return}
+  if(gefahr(t)){safety(raw);return}
   const A=V.ask&&Date.now()-V.ask.t<25000?V.ask:null,rh=RX.erh.test(t)||(RX.puls.test(t)&&(RX.m1.test(t)||RX.m3.test(t)));
   /* Korrektur einer früheren Stufe: «Borg bei Minute 1 war 6», «Puls Stufe 2 135» */
   let ref=null;if(!rh&&L.rows&&L.rows.length){const m=t.match(/\b(minute|min|stufe|stage|palier|abschnitt|section|step)\s*(\d+|[a-zäöüéè-]+)/);if(m){const x=/\d/.test(m[2])?parseInt(m[2],10):num(m[2]);if(x>=1&&x<=L.rows.length)ref={i:x-1,t:t.replace(m[0],' ')}}}
@@ -97,7 +102,7 @@
   if(isFinite(n)&&bg&&!bg.hidden&&bt&&bt.isConnected){const cr=bt.id==='lv-cr1'||bt.id==='lv-fa1';if(cr?(n>=0&&n<=10):(n>=6&&n<=20)){put(bt,n);note(TT.borg+' '+n+' '+TT.set);flash(TT.borg+' '+n);try{lvBorgClose()}catch(e){}}else say(TT.bad);return}
   if(t.length>2)note(TT.bad)}
  /* Kraft «Test mit Person»: Start/Stopp, Zählen (Zahl = Anzahl), Last/Wiederholungen/RIR, Handkraft und Sprünge (Zahl = nächstes leeres Feld), RPE, Übernehmen */
- function cmdKr(t){if(RX.danger.test(t)){const g=$('#krov [data-lgo]');if(g&&g.dataset.on)g.click();safeBox();return}const R='#krov',n=num(t),solo=t.replace(/[.,!?]/g,' ').split(/\s+/).filter(Boolean).length<=2,b=s=>$(R+' '+s);
+ function cmdKr(t){if(gefahr(t)){const g=$('#krov [data-lgo]');if(g&&g.dataset.on)g.click();safeBox();return}const R='#krov',n=num(t),solo=t.replace(/[.,!?]/g,' ').split(/\s+/).filter(Boolean).length<=2,b=s=>$(R+' '+s);
   const go=b('[data-lgo]'),cnt=b('[data-lcnt]'),tap=b('[data-ltap]');
   const setIn=(el,v,lb)=>{el.value=String(v).replace('.',',');el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));flash(lb+' '+String(v).replace('.',','));note(lb+' '+v+' '+TT.set)};
   const step=(k,v)=>{const sv=b(`[data-lsv="${k}"]`),up=b(`[data-lst="${k}"]:not([data-d^="-"])`),dn=b(`[data-lst="${k}"][data-d^="-"]`);if(!sv||!up||!dn)return false;
