@@ -1459,6 +1459,9 @@
 
 
 
+
+
+
 <style data-nlc="nlc0"></style>
 <style>/*D2212CSS>*/html body #st2#st2 .ueband .uetile{width:96px!important;height:96px!important;border-radius:50%!important;animation:none!important;padding:0!important;background:none!important}
 html body #st2#st2 .ue-b .uetile{width:104px!important;height:104px!important}
@@ -1471,7 +1474,7 @@ if(n<2){setTimeout(function(){location.reload()},900+n*1600);return}
 var l=document.documentElement.lang||'de',T=l.indexOf('en')===0?['Connection too weak','The app could not load completely.','Try again']:l.indexOf('fr')===0?['Connexion trop faible','L\u2019app n\u2019a pas pu se charger enti\u00e8rement.','R\u00e9essayer']:['Verbindung zu schwach','Die App konnte nicht ganz geladen werden.','Nochmals versuchen'];
 var d=document.createElement('div');d.id='oxjserr';d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:#fff;color:#111;font:16px/1.45 system-ui,sans-serif';
 d.innerHTML='<b style="font-size:20px">'+T[0]+'</b><span>'+T[1]+'</span><button type="button" style="min-height:48px;padding:0 22px;border:0;border-radius:14px;background:#111;color:#fff;font:600 16px system-ui,sans-serif">'+T[2]+'</button>';
-d.querySelector('button').onclick=function(){try{sessionStorage.removeItem('oxivo-jserr')}catch(e){}location.reload()};(document.body||document.documentElement).appendChild(d)}</script><script defer src="kr-ha-fr-6b9166f8.js" onerror="oxJsErr()"></script><!--spaeter src="kr-nl-fr-9348ee45.js"--><script defer src="kr-fr-56de66e8.js"></script><script defer src="kr-pf-fr-45b11765.js"></script></head>
+d.querySelector('button').onclick=function(){try{sessionStorage.removeItem('oxivo-jserr')}catch(e){}location.reload()};(document.body||document.documentElement).appendChild(d)}</script><script defer src="kr-ha-fr-f31ecd92.js" onerror="oxJsErr()"></script><!--spaeter src="kr-nl-fr-98a12e6f.js"--><script defer src="kr-fr-039a0e60.js"></script><script defer src="kr-pf-fr-cc30dd26.js"></script></head>
 <link rel="stylesheet" href="css/a-eb6aa9ebef.css" onerror="oxCssErr(this)">
 
 
@@ -2003,7 +2006,7 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
   coach:{k:'Code pour coachs',t:'Tester, évaluer, planifier.',l:['Réaliser des tests avec la clientèle – avec chronomètre et ceinture cardio','Imprimer le résultat et le plan d’entraînement','Enregistrer la clientèle et comparer l’évolution']},
   free:{k:'Version de base',t:'Tester, évaluer, apprendre.',l:['Les 7 tests d’endurance – aussi en direct avec chronomètre','Résultat et plan d’entraînement en PDF','Enregistrer 1 profil client']},
   all:{k:'Accès test',t:'Tu testes Oxivo en tant que coach.',l:['Tous les tests d’endurance – aussi en direct avec minuteur','Fichier clients, rapport et plan d’entraînement','Signaler erreurs et idées via « Feedback » – merci !']}};
- function wSnd(el){var c=el.querySelector('.gwel'),go=function(){if(c)c.classList.add('gwgo')},to=setTimeout(go,600);try{var au=window.__wAu||new Audio('media/oxivo_intro.mp3');window.__wAu=null;try{au.currentTime=0}catch(x){}au.muted=false;au.volume=.8;au.addEventListener('playing',function(){clearTimeout(to);go()},{once:true});var pr=au.play();if(pr&&pr.catch)pr.catch(function(){clearTimeout(to);go()})}catch(e){clearTimeout(to);go()}}
+ function wSnd(el){var c=el.querySelector('.gwel'),go=function(){if(c)c.classList.add('gwgo')},to=setTimeout(go,600);try{var au=window.__wAu||new Audio('media/oxivo_intro2.mp3');window.__wAu=null;try{au.currentTime=0}catch(x){}au.muted=false;au.volume=.8;au.addEventListener('playing',function(){clearTimeout(to);go()},{once:true});var pr=au.play();if(pr&&pr.catch)pr.catch(function(){clearTimeout(to);go()})}catch(e){clearTimeout(to);go()}}
  var GN={'test-stl':'Stefano','test-eug':'Eugen','coach-maya':'Maya','coach-joelle':'Joelle'};
  function bcodeHTML(){var c='';try{c=JSON.parse(localStorage.getItem(K)||'{}').c||''}catch(e){}if(!BRX.test(String(c)))return '';try{localStorage.removeItem('oxivo-bnew')}catch(e){}return '<div class="gbcode"><small>Ton code de base personnel</small><b>'+c+'</b><span>Il te permet de retrouver tes client·e·s et tes mesures sur cet appareil après la déconnexion. Note-le – tu le trouves aussi sous Paramètres › Accès et code.</span><button type="button" class="gbcl" data-bcloud>Utiliser sur tous les appareils ›</button></div>'}
  function welHTML(r){var fr=r[3]==='free',x=fr?WR.free:(WR[r[4]||'all']||WR.all),d=String(r[2]).split('-').reverse().join('.'),n=GN[r[3]]||(fr&&(window.oxProf().n||'').split(' ')[0]);try{localStorage.setItem('oxivo-wel1','1')}catch(e){}
@@ -2029,7 +2032,7 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
    var wp=EZ((t-1.5)/.8);K.w.style.letterSpacing=(14-15.6*wp)+'px';K.w.style.marginRight=-(14-15.6*wp)+'px';K.w.style.opacity=d.classList.contains('out')?0:wp;
    if(d.isConnected)raf=requestAnimationFrame(frame)}
   function start(){if(st)return;st=true;d.classList.add('on');T0=performance.now();raf=requestAnimationFrame(frame);var t0=Date.now(),MIN=rm?700:3000,MAX=6500,done=false;function ready(){if(done)return;if(H.classList.contains('st2w')&&Date.now()-t0<6000){setTimeout(ready,60);return}done=true;var w=Math.max(0,MIN-(Date.now()-t0));setTimeout(function(){TF=performance.now();setTimeout(fin,260)},w)}var pl=new Promise(function(r){if(document.readyState==='complete')r();else addEventListener('load',function(){r()},{once:true})}),pf=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();Promise.all([pl,pf]).then(function(){setTimeout(ready,500)});setTimeout(ready,MAX)}
-  if(mob&&!rm){try{var au=new Audio('media/oxivo_splash.mp3');au.addEventListener('playing',start,{once:true});var pr=au.play();if(pr&&pr.catch)pr.catch(start)}catch(e){start()}setTimeout(start,400)}else setTimeout(start,30)}
+  if(mob&&!rm){try{var au=new Audio('media/oxivo_splash2.mp3');au.addEventListener('playing',start,{once:true});var pr=au.play();if(pr&&pr.catch)pr.catch(start)}catch(e){start()}setTimeout(start,400)}else setTimeout(start,30)}
  window.oxSplash=oxSplash;
  if(!NEED){oxSplash();return}
  try{var hm=/[#&]oxt=([A-Za-z0-9_-]+)/.exec(location.hash||'');if(hm){history.replaceState(null,'',location.pathname+location.search);if(!localStorage.getItem(K)){var j=JSON.parse(decodeURIComponent(escape(atob(hm[1].replace(/-/g,'+').replace(/_/g,'/')))));if(j&&j.c){if(j.m)dbcSet(j.c,j.m);localStorage.setItem(K,JSON.stringify({c:String(j.c).trim().toUpperCase(),t:Date.now()}));if(j.p&&!localStorage.getItem('oxivo-sprof'))localStorage.setItem('oxivo-sprof',JSON.stringify(j.p));if(j.n&&!localStorage.getItem('oxivo-rkname'))localStorage.setItem('oxivo-rkname',j.n);if(j.l)localStorage.setItem('oxivo-look',j.l);['oxivo-wel1','oxivo-intro','oxivo-intro2','oxivo-xfer'].forEach(function(q){localStorage.setItem(q,'1')});if(j.k)Object.keys(j.k).forEach(function(q){if(/^oxivo-/.test(q)&&localStorage.getItem(q)==null)localStorage.setItem(q,j.k[q])})}}}}catch(e){}
@@ -2124,7 +2127,7 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
  window.oxProf=function(){try{return JSON.parse(localStorage.getItem('oxivo-prof')||'null')||{}}catch(e){return {}}};
  function pe(v){return String(v||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('[data-free]')))return;e.preventDefault();var gg=document.getElementById('oxgate'),bx=gg&&gg.querySelector('.gbox');if(!bx)return;var P={};
-  try{var au=new Audio('media/oxivo_intro.mp3');au.muted=true;au.volume=0;var pp=au.play();if(pp&&pp.then)pp.then(function(){au.pause();au.currentTime=0}).catch(function(){});window.__wAu=au}catch(x){}
+  try{var au=new Audio('media/oxivo_intro2.mp3');au.muted=true;au.volume=0;var pp=au.play();if(pp&&pp.then)pp.then(function(){au.pause();au.currentTime=0}).catch(function(){});window.__wAu=au}catch(x){}
   gg.scrollTop=0;bx.classList.add('gprof');bx.innerHTML='<p class="aboey">Version de base · gratuite</p><h2>Ton profil en bref</h2><p class="gsub">Ton nom ou ton centre figurera alors sur le rapport de test et le plan d’entraînement.</p>'+
    '<label class="gpl">Prénom et nom<input id="gpn" autocomplete="off" value="'+pe(P.n)+'"></label>'+
    '<label class="gpl">Je suis<select id="gpt"><option value="trainer">Coach</option><option value="studio">Centre / propriétaire</option><option value="lern">En formation</option><option value="autres">Autre</option></select></label>'+
@@ -2179,7 +2182,7 @@ addEventListener('load',later);document.addEventListener('click',function(e){var
  function go(){var c=document.getElementById('oxcode').value,er=document.getElementById('oxerr'),gb=document.getElementById('oxgo');
   if(!c.trim()){er.textContent='Merci de saisir le code d’accès.';return}
   if(!document.getElementById('oxnb').checked){er.textContent='Merci d’accepter les conditions d’utilisation.';return}
-  try{var au=new Audio('media/oxivo_intro.mp3');au.muted=true;au.volume=0;var pp=au.play();if(pp&&pp.then)pp.then(function(){au.pause();au.currentTime=0}).catch(function(){});window.__wAu=au}catch(e){}
+  try{var au=new Audio('media/oxivo_intro2.mp3');au.muted=true;au.volume=0;var pp=au.play();if(pp&&pp.then)pp.then(function(){au.pause();au.currentTime=0}).catch(function(){});window.__wAu=au}catch(e){}
   if(/^K-[A-Z0-9]{6}$/i.test(c.trim())&&window.kzLogin){er.textContent='';window.kzLogin(c,er,gb);return}   if(isB(c)){er.textContent='';var cb=c.trim().toUpperCase();if(cb==='GRATIS'){cb=newB();try{localStorage.setItem('oxivo-bnew',cb)}catch(x){}go2(cb,ok(cb));return}
    var hid='c'+h(cb),loc=false;try{loc=localStorage.getItem('oxivo-owner')===hid||Object.keys(localStorage).some(function(k){return k.indexOf('oxivo-vault:'+hid+':')===0})}catch(x){}
    if(loc){go2(cb,ok(cb));return}gb.disabled=true;window.oxDB('basis_has',{p:cb}).then(function(y){gb.disabled=false;if(y===true)bPin(cb);else go2(cb,ok(cb))}).catch(function(){gb.disabled=false;go2(cb,ok(cb))});return}
@@ -2977,11 +2980,12 @@ html.mdon #stkbar,html.nvpgon #stkbar{display:none!important}
 
 
 <style>/*DUNKFEN>*/html[data-theme=dark] #spov#spov .rgtb{background:#3a3c42}html[data-theme=dark] body .stinb.stinb,html[data-theme=dark] body .tmqrb.tmqrb,html[data-theme=dark] #kwdlg#kwdlg .kwbox{background:#1c1d21;color:#f4f4f2;border:1px solid #3a3c42}html[data-theme=dark] body .stinb.stinb :is(p,small),html[data-theme=dark] body .tmqrb.tmqrb :is(p,small),html[data-theme=dark] #kwdlg#kwdlg .kwbox p{color:#b9bbc1}html[data-theme=dark] body .tmqrb.tmqrb>svg{background:#fff;border-radius:6px;padding:10px;box-sizing:border-box}html[data-theme=dark] #kwdlg#kwdlg .kwin{color:#f4f4f2}html[data-theme=dark] #nvpg#nvpg .ab3pill:not([class*=k-]),html[data-theme=dark] #nvpg#nvpg .ab3pill.k-ok{color:#5fd08f}html[data-theme=dark] #nvpg#nvpg .ab3pill.k-trial,html[data-theme=dark] #kcqov#kcqov .kcqpv small,html[data-theme=dark] body .sprn.sprn em{color:#8fb4ff}html[data-theme=dark] #nvpg#nvpg .ab3pill.k-bad{color:#ff8fa3}html[data-theme=dark] #nvpg#nvpg .ab3pill.k-off{color:#e6c15a}html[data-theme=dark] #ckv#ckv .ckwt span.top,html[data-theme=dark] #ckv#ckv .ckwt span.top b{color:#7fe0a8}html[data-theme=dark] #meov#meov .meq.mevkt small{color:#b9bbc1}html[data-theme=dark] body .stind.stind i{background:#5a5d65}html[data-theme=dark] body .stind.stind i.on{background:#f4f4f2}html[data-theme=dark] #kwdlg#kwdlg .kwbtn button{background:#2a2c31;color:#f4f4f2;border-color:#4a4d55}html[data-theme=dark] #kwdlg#kwdlg .kwbtn button:last-child:not(:only-child){background:#f4f4f2;color:#16171a}html[data-theme=dark] #kwdlg#kwdlg .kwls button{background:#2a2c31;color:#f4f4f2;border-color:#4a4d55}html[data-theme=dark] #nvdd#nvdd .nvout{color:#ff8f86}/*<DUNKFEN*/</style>
+
+
+
+
+
 <style data-nlc="nlc8" id="profil3"></style>
-
-
-
-
 
 
 
@@ -2991,7 +2995,6 @@ html body :is(.lkrem,.ckpfsw,.mnsw,.pusw):not(#_a#_b#_c) input[type=checkbox]:ch
 html body :is(.lkrem,.ckpfsw,.mnsw,.pusw):not(#_a#_b#_c) input[type=checkbox]::after,html body input.remtg:not(#_a#_b#_c)::after{transition:transform .2s!important}
 html body :is(.lkrem,.mnsw,.pusw):not(#_a#_b#_c) input[type=checkbox]:checked,html body input.remtg:not(#_a#_b#_c):checked,html body .skwb.on:not(#_a#_b#_c),html body :is(.metg,.tptg,.wbsw,.ck3sw):not(#_a#_b#_c) input:checked+i{background:#2e9d5b!important}
 html body :is(.lkrem,.ckpfsw,.mnsw,.pusw):not(#_a#_b#_c) input[type=checkbox]::after,html body input.remtg:not(#_a#_b#_c)::after,html body .skwb:not(#_a#_b#_c)>i,html body :is(.metg,.tptg,.wbsw,.ck3sw):not(#_a#_b#_c)>i::after{background:#fff!important}/*<SCHALTER*/</style>
-
 <div id="instb" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:560px;margin:0 auto;background:#fff;color:#141414;border:1.5px solid #141414;border-radius:6px;padding:12px 14px;box-shadow:0 8px 24px rgb(0 0 0/.18);font:15px/1.4 DM Sans,Arial,sans-serif;display:none;gap:10px;align-items:center">
 <img src="icon-192-v2.png" alt="" width="40" height="40" style="border-radius:6px;flex:none"><div style="flex:1" id="instt"></div>
 <button id="instgo" style="background:#141414;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:700;min-height:40px" hidden>Installer</button>
