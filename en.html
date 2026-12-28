@@ -1483,6 +1483,9 @@
 
 
 
+
+
+
 <style data-nlc="nlc0"></style>
 <style>/*D2212CSS>*/html body #st2#st2 .ueband .uetile{width:96px!important;height:96px!important;border-radius:50%!important;animation:none!important;padding:0!important;background:none!important}
 html body #st2#st2 .ue-b .uetile{width:104px!important;height:104px!important}
@@ -1537,12 +1540,12 @@ d.querySelector('button').onclick=function(){try{sessionStorage.removeItem('oxiv
 
  if(has('OxBar')){var hx=function(c){c=String(c||'');var q=c.match(/color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?/);if(q)c='rgba('+[q[1],q[2],q[3]].map(function(v){return Math.round(v*255)}).join(',')+','+(q[4]===undefined?1:q[4])+')';var m=c.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/);if(!m||(m[4]!==undefined&&+m[4]<.05))return null;return '#'+[m[1],m[2],m[3]].map(function(v){return ('0'+(+v).toString(16)).slice(-2)}).join('')};
   var base=function(){return hx(getComputedStyle(document.body).backgroundColor)||hx(getComputedStyle(document.documentElement).backgroundColor)||'#000000'};
-  var fading=function(e){while(e&&e!==document.body){if(+getComputedStyle(e).opacity<.95)return true;e=e.parentElement}return false};
+  var oxsO=function(){return document.documentElement.classList.contains('oxs-out')};var fading=function(e){if(oxsO())return false;while(e&&e!==document.body){if(+getComputedStyle(e).opacity<.95)return true;e=e.parentElement}return false};
 
-  var bgAt=function(x,y){var L=document.elementsFromPoint(x,y),e=null;for(var n=0;n<L.length;n++){if(L[n]===document.body||L[n]===document.documentElement)break;if(!fading(L[n])){e=L[n];break}}if(!e)return base();if(e.id==='trhu'&&e.dataset.o)return y<9?e.dataset.o:e.dataset.u;var W=innerWidth*.9,f=null,q=e;while(q&&q!==document.body){var cs=getComputedStyle(q);if((cs.position==='fixed'||cs.position==='sticky')&&q.getBoundingClientRect().width>=W){f=q;break}q=q.parentElement}
+  var bgAt=function(x,y){var L=document.elementsFromPoint(x,y),e=null;for(var n=0;n<L.length;n++){if(oxsO()&&(L[n]===document.documentElement||L[n].closest('#oxsp')))continue;if(L[n]===document.body||L[n]===document.documentElement)break;if(!fading(L[n])){e=L[n];break}}if(!e)return base();if(e.id==='trhu'&&e.dataset.o)return y<9?e.dataset.o:e.dataset.u;var W=innerWidth*.9,f=null,q=e;while(q&&q!==document.body){var cs=getComputedStyle(q);if((cs.position==='fixed'||cs.position==='sticky')&&q.getBoundingClientRect().width>=W){f=q;break}q=q.parentElement}
    if(!f)return base();while(e&&e!==document.body){var c=hx(getComputedStyle(e).backgroundColor);if(c)return c;if(e===f)break;e=e.parentElement}return base()};
   var lum=function(h){var v=parseInt(h.slice(1),16);return (0.299*(v>>16)+0.587*((v>>8)&255)+0.114*(v&255))/255};
-  var last='',cand='',sync=function(now){try{var w=innerWidth,h=innerHeight,t=bgAt(w/2,1),b=bgAt(w/2,h-1);var thp=document.documentElement.dataset.thp||'auto',k=t+b+thp;if(k===last){cand='';return}if(!now&&k!==cand){cand=k;return}cand='';last=k;call('OxBar','set',{top:t,bottom:b,light:lum(t)<.55,theme:thp}).catch(function(){})}catch(e){}};
+  var last='',cand='',sync=function(now){try{var w=innerWidth,h=innerHeight,H0=document.documentElement,sp=H0.classList.contains('oxs')&&!oxsO(),t=sp?(H0.dataset.theme==='light'?'#ffffff':'#000000'):bgAt(w/2,1),b=sp?t:bgAt(w/2,h-1);var thp=H0.dataset.thp||'auto',k=t+b+thp;if(k===last){cand='';return}if(!now&&k!==cand){cand=k;return}cand='';last=k;call('OxBar','set',{top:t,bottom:b,light:lum(t)<.55,theme:thp}).catch(function(){})}catch(e){}};
   var qt=0,kick=function(){clearTimeout(qt);qt=setTimeout(function(){requestAnimationFrame(function(){sync(1)})},40)};
   addEventListener('load',kick);document.addEventListener('visibilitychange',kick);addEventListener('resize',kick);document.addEventListener('transitionend',kick,true);document.addEventListener('animationend',kick,true);document.addEventListener('click',function(){kick();setTimeout(kick,260)},true);
   try{var MO=new MutationObserver(kick);MO.observe(document.body,{childList:true,attributes:true,attributeFilter:['class','style','hidden','open']});MO.observe(document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
