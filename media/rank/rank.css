@@ -162,7 +162,7 @@
 @media(prefers-reduced-motion:reduce){#oxr-stage *,#oxr-stage *::before{animation:none!important;transition:none!important}.r3n i{opacity:1}}html[data-reduce-motion] #oxr-stage *{animation:none!important;transition:none!important}html[data-reduce-motion] .r3n i{opacity:1}
 /* Hintergrund und Rahmen */
 .r3bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;border-radius:inherit}
-html[data-r3b] #st2 .lyband>*:not(.r3bg):not(.uebk){position:relative;z-index:1}html[data-r3b] #st2 .lyband .uebk{z-index:1}html[data-r3b] #st2 .lyband .uebk{opacity:.55}
+html[data-r3b] #st2 .lyband>*:not(.r3bg):not(.uebk){position:relative;z-index:1}html[data-r3b] #st2 .lyband .uebk{z-index:1}html[data-r3b] #st2 .lyband .uebk{opacity:1}html[data-r3b] #st2#st2 .d2ekgs path{stroke:#fff}html[data-r3b] #st2#st2 .d2ekgs .d2bl{stroke-opacity:.78;stroke-width:2.2}html[data-r3b] #st2#st2 .d2ekgs .d2un{display:block;stroke:#0a0c14;stroke-opacity:.5;stroke-width:6}html[data-r3b] #st2#st2 .d2ekgs .d2sh{stroke-opacity:1;stroke-width:3.2}html[data-r3b] #st2#st2 .d2ekgs .d2sw{stroke-opacity:.35;stroke-width:9}
 html[data-r3b] body #st2#st2 .lyband :is(.st2h,.st2d){color:#fff!important;opacity:1;text-shadow:0 1px 3px rgb(0 0 0/.75),0 0 16px rgb(0 0 0/.55)!important}
 html[data-r3b] body #st2#st2 .lyband .st2ks>*{background:rgb(8 10 20/.62)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.34)}html[data-r3b] body #st2#st2 .lyband .st2ks>* :is(b,small,span){color:#fff!important;text-shadow:none!important}
 html[data-r3b] #st2 .saicl{display:none!important}
