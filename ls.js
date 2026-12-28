@@ -762,7 +762,7 @@ const num=v=>{const x=parseFloat(String(v==null?'':v).replace(',','.'));return N
 const ok=x=>Number.isFinite(x);
 const f=(x,d=0)=>ok(x)?(LG()==='en'?x.toFixed(d):x.toFixed(d).replace('.',',')):'–';
 const DS=()=>LG()==='en'?'.':',';
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>new Date(Date.now()-6e4*new Date().getTimezoneOffset()).toISOString().slice(0,10);
 const dch=d=>d?String(d).slice(8,10)+'.'+String(d).slice(5,7)+'.'+String(d).slice(0,4):'';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const load=()=>{try{const o=JSON.parse(localStorage.getItem(K)||'{}');o.c=o.c||{};o.nx=o.nx||100001;return o}catch(e){return {c:{},nx:100001}}};

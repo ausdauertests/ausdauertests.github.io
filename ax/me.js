@@ -8,7 +8,7 @@
  const t=k=>(TT[LG]||TT.de)[k]||TT.de[k];
  const X=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
  const J=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},P=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}try{window.synSoon&&window.synSoon()}catch(e){}};
- const D=d=>d?String(d).slice(0,10).split('-').reverse().join('.'):'–',today=()=>new Date().toISOString().slice(0,10),nk=s=>String(s||'').trim().toLowerCase();
+ const D=d=>d?String(d).slice(0,10).split('-').reverse().join('.'):'–',today=()=>new Date(Date.now()-6e4*new Date().getTimezoneOffset()).toISOString().slice(0,10),nk=s=>String(s||'').trim().toLowerCase();
  const acc=()=>{try{return window.oxAcc&&window.oxAcc()}catch(e){return null}};
  const role=()=>{const a=acc();return a?(a.s==='admin'?'admin':a.r||a.s):''};
  const ok=()=>['coach','doz','admin'].includes(role());

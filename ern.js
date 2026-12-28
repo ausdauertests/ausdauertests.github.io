@@ -10,7 +10,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f=(x,d=0)=>Number.isFinite(x)?x.toFixed(d).replace('.',','):'–';
 const num=v=>{const x=parseFloat(String(v||'').replace(',','.'));return Number.isFinite(x)?x:NaN};
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>new Date(Date.now()-6e4*new Date().getTimezoneOffset()).toISOString().slice(0,10);
 const load=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}};
 const save=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
 
