@@ -27,7 +27,9 @@
   R.forEach(r=>{const a=r.A||{},b=f==='bp'?bpOf(a):null,v=f==='bp'?(b?b[0]:null):num(a[f==='rhf'?'rhr':f]);if(v!=null)S.push({d:r.d||'',v,t:b?b.join('/'):'',o:0})});
   (C.hx||[]).forEach(h=>{const v=f==='bp'?num(h.bps):num(h[f]);if(v!=null)S.push({d:h.d||'',v,t:f==='bp'?num(h.bps)+'/'+num(h.bpd):'',o:1})});
   const cv=f==='bp'?num(C.bps):num(C[f]);if(cv!=null&&(f!=='bp'||num(C.bpd)))S.push({d:((f==='bp'||f==='waist')?C.vu:C.u)||'',v:cv,t:f==='bp'?cv+'/'+num(C.bpd):'',o:2});
+   if(f==='bp'&&C.bp&&C.bpt){const q=String(C.bp).split('/').map(num);if(q[0]&&q[1])S.push({d:tagV(C.bpt),v:q[0],t:q[0]+'/'+q[1],o:3})}
   S.sort((x,y)=>x.d.localeCompare(y.d)||x.o-y.o);return S}
+ const tagV=t=>{const d=new Date(+t);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
  function newest(name,f,on){const S=series(name,f,on);if(!S.length)return null;const z=S[S.length-1],p=S.filter(x=>x.d<z.d).pop();return {v:z.v,t:z.t||String(z.v),p:p?p.v:null,d:z.d}}
  
  function goals(name,on){const C=card(name)||{},R=on?lsRaw(name):null,r=R&&R[0];if(C.z&&(!r||(C.z.u||'')>=(r.d||'')))return C.z;return r?(r.A||{}):{}}
@@ -160,7 +162,7 @@
  function applyPend(name){const P=PEND;if(!P||nk(P.nn)!==nk(name))return;PEND=null;try{const K=kdAll(),c=K.find(x=>nk(x.n)===nk(name));if(!c)return;const t=today(),h={};
   ['kg','cm','rhf'].forEach(k=>{if(P.c[k]&&num(P.v[k])!=null)h[k]=String(num(P.v[k]))});
   if(P.c.waist){if(num(P.v.waist)!=null){c.waist=String(num(P.v.waist));h.waist=c.waist}else delete c.waist}
-  if(P.c.bp){if(num(P.v.bps)&&num(P.v.bpd)){c.bps=String(num(P.v.bps));c.bpd=String(num(P.v.bpd));h.bps=c.bps;h.bpd=c.bpd}else{delete c.bps;delete c.bpd}}
+  if(P.c.bp){if(num(P.v.bps)&&num(P.v.bpd)){c.bps=String(num(P.v.bps));c.bpd=String(num(P.v.bpd));h.bps=c.bps;h.bpd=c.bpd;c.bp=c.bps+'/'+c.bpd;c.bpt=Date.now()}else{delete c.bps;delete c.bpd;delete c.bp;delete c.bpt}}
   if(P.c.waist||P.c.bp||P.c.rhf)c.vu=t;
   if(Object.keys(h).length){const X=(c.hx||[]).filter(x=>x&&x.d);const o=X.find(x=>x.d===t);if(o)Object.assign(o,h);else X.push(Object.assign({d:t},h));c.hx=X.slice(-60)}
   if(P.Z)c.z=Object.assign({},P.Z,{u:t});c.u=t;kdPut(K)}catch(e){}}
