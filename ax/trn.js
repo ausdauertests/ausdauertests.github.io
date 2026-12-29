@@ -523,7 +523,7 @@ async function tbTun(k){if(!TB)return;if(k==='tbb'){TB.h={d:'h',h:'t',t:'d'}[TB.
  var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toa(W('Bild gespeichert.','Image saved.','Image enregistrée.'))}
 /* ================= Öffnen, Schliessen, Einstieg (nur Admin) ================= */
 var haken=function(){X=window.XK;X.bild=function(n){n=String(n).toLowerCase();var o=OWN().filter(function(q){return q.b&&q.n.toLowerCase()===n})[0];return o?o.b:''};X.gif=function(n){n=String(n).toLowerCase();var o=OWN().filter(function(q){return q.ga&&q.b&&q.n.toLowerCase()===n})[0];return o?{i:o.i,b:o.b}:null};X.eig=function(k){var o=OWN().filter(function(q){return 'n:'+q.n.toLowerCase().slice(0,24)===k})[0];return o?{p:oM(o),s:o.s,t:o.t}:null}};
-/* Schluessel fuer die Gym-Suche (Google Places New), in der Google Cloud auf oxivo.app und die Places API beschraenkt */ window.OX_GKEY=window.OX_GKEY||'';
+/* Schluessel fuer die Gym-Suche (Google Places New), in der Google Cloud auf oxivo.app und die Places API beschraenkt */ window.OX_GKEY=window.OX_GKEY||'AIzaSyCWwJSCUR5bmNdCEIUCMVhkLKsTAzTDjEk';
 /* Am Handy: neue Oberfläche im Rahmen (tools/kunde/huelle, gebaut nach /ax/trh.html). Am PC bleibt die breite Ansicht. */
 var HU=0,hSm=function(){return innerWidth<760&&!window.__trAlt},hZu=function(){var f=document.getElementById('trhu');if(f)f.remove();H.classList.remove('trhuon');HU=0};
 /* Kunden-App in der Vorschau: Daten der Person im Speicher, geschrieben wird nirgends */
