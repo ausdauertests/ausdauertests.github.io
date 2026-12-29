@@ -2265,38 +2265,6 @@ if(PA.kz&&PA.co){const C=()=>PA.co.daten(),IK_={coa:'<svg viewBox="0 0 24 24" wi
  A.cis=a=>{const [k,v]=a.split(':');halt();S.ci[k]=+v;mal()};A.cisend=()=>{halt();if(!S.ci.f)return;const d={f:S.ci.f};['s','e'].forEach(k=>{if(S.ci[k])d[k]=S.ci[k]});if((S.ci.n||'').trim())d.n=S.ci.n.trim();PA.co.add('checkin',d);S.ci={};zur();toast('ok','Gesendet','Dein Coach sieht es beim nächsten Öffnen')};
  const st=document.createElement('style');st.textContent='#dk.fuenf.drei.co4{width:min(356px,calc(100% - 20px));grid-template-columns:repeat(4,minmax(0,1fr))}.ocok{display:block;text-align:left;border:1px solid var(--l);background:var(--c);border-radius:16px;padding:15px 16px}.ocok.ocz{display:flex}.op{padding-top:12px!important}.ocz{display:flex;align-items:center;gap:12px;justify-content:space-between}.ocz>span:not(.av){flex:1}.ocz b,.ocz small{display:block}.ocok b{font-weight:600}.ocb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:9px}.ocb .bt{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--c2);font-weight:600;margin-top:12px;color:inherit;text-decoration:none}.ocw{display:grid;gap:5px;margin-top:12px}.ocw i{height:10px;border-radius:4px;background:var(--c2)}.ocw .f{background:var(--bf)}.ocw .j{background:var(--m2)}.ocv{font-size:21px;font-weight:650;display:block;line-height:1.3}.ocv u{text-decoration:none;font-size:14px;font-weight:500;color:var(--s)}.okt{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}.okt.e{grid-template-columns:1fr}.okk{display:block;text-align:left;padding:13px 15px;border:1px solid var(--l);border-radius:16px;background:var(--c);min-width:0}.okk small{display:block}.ocsk{display:grid;gap:5px;align-items:end;margin:8px 0 5px}.ocsk i{height:24px;border-radius:7px;background:var(--c2)}.ocsk .j{height:40px;background:light-dark(#2f9e5b,#4bbd79)}.ocku{width:100%;display:block;margin-top:8px}.ocku path{fill:none;stroke:var(--i);stroke-width:2.400}.ocku circle{fill:var(--c);stroke:var(--i);stroke-width:2}.ocku .z{fill:var(--bf);stroke:var(--bf)}.ocku text{font-size:13px;fill:var(--s);text-anchor:middle}.ocfr{display:block;margin-bottom:16px}.oc5{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px}.oc5 button{height:46px;border-radius:12px;background:var(--c2);font-weight:600;display:grid;place-items:center;padding:0}.oc5 [aria-pressed=true]{background:var(--bf);color:#fff}.ocfr textarea{width:100%;margin-top:8px;border:1px solid var(--l);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;background:var(--c);color:inherit;resize:vertical}';document.head.append(st)}
 
-/* IKBEW (Chat C, 28.12., Andrin 09:51 «Icons anklicken, kurz bewegen wie in der Claude-App»): ein Modul für die ganze App und den Rahmen trh.html.
-   Beim Klick bewegt sich das Icon des Knopfs einmal kurz, passend zum Bild. Nur transform, keine Layoutänderung, aus bei «Bewegung reduzieren». */
-(function(){if(window.__ikb)return;window.__ikb=1;
-var K='button,a,summary,label,[role=button],[role=tab],[role=menuitem]',IQ='svg,i.ic,img,i[class*=ic],.nvti';
-var B={
- pop:[['scale(1)'],['scale(.8)',.25],['scale(1.16)',.6],['scale(1)']],
- dreh:[['rotate(0)'],['rotate(75deg)',.6],['rotate(60deg)']],
- plus:[['rotate(0) scale(1)'],['rotate(100deg) scale(1.1)',.65],['rotate(90deg) scale(1)']],
- glocke:[['rotate(0)'],['rotate(-17deg)',.2],['rotate(14deg)',.42],['rotate(-9deg)',.64],['rotate(5deg)',.82],['rotate(0)']],
- rechts:[['translateX(0)'],['translateX(4px)',.45],['translateX(0)']],
- links:[['translateX(0)'],['translateX(-4px)',.45],['translateX(0)']],
- ab:[['translateY(0)'],['translateY(3px)',.45],['translateY(0)']],
- hoch:[['translateY(0)'],['translateY(-4px)',.45],['translateY(0)']],
- herz:[['scale(1)'],['scale(1.2)',.2],['scale(.96)',.4],['scale(1.14)',.6],['scale(1)']],
- hantel:[['translateY(0) rotate(0)'],['translateY(-4px) rotate(-9deg)',.35],['translateY(1px) rotate(5deg)',.7],['translateY(0) rotate(0)']],
- lupe:[['translate(0,0)'],['translate(-2px,-2px) rotate(-10deg)',.3],['translate(2px,-1px) rotate(8deg)',.65],['translate(0,0)']],
- korb:[['rotate(0)'],['rotate(-10deg)',.25],['rotate(9deg)',.55],['rotate(-4deg)',.8],['rotate(0)']]};
-var R=[[/bell|glock|\bgl\b/,'glocke'],[/gear|zahn|setting|réglage|einst|\bein\b/,'dreh'],[/plus|\bpl\b|neu\b|ajout|^add/,'plus'],[/close|fermer|schlie|\bx\b/,'plus'],[/search|recherch|such|lupe|\bsu\b/,'lupe'],[/trash|korb|l(ö|oe)sch|delete|supprim|\bdel\b/,'korb'],[/heart|herz|puls|ekg|\bher\b/,'herz'],[/dumb|hantel|kraft|training|\bhan\b/,'hantel'],[/share|partag|teil|upload|\btei\b/,'hoch'],[/back|retour|zur(ü|u)|\bl\b/,'links'],[/chev|pfeil|arrow|\br\b/,'rechts'],[/\bab\b|down/,'ab']];
-function art(i,b,ix){var n='';if(ix)n=ix(i)||'';if(!n)n=[i.getAttribute('class')||'',i.getAttribute('src')||''].join(' ').toLowerCase()+' '+(getComputedStyle(i).getPropertyValue('--m')||'').slice(0,120).toLowerCase()+' '+(b.getAttribute('aria-label')||'').toLowerCase();
- for(var k=0;k<R.length;k++)if(R[k][0].test(n))return R[k][1];var t=(b.textContent||'').trim().toLowerCase();if(/^training|^kraft/.test(t))return 'hantel';return 'pop'}
-function icon(b){var L=b.querySelectorAll(IQ),z=null;for(var k=0;k<L.length&&k<8;k++){var i=L[k];if(i.parentNode.closest('svg'))continue;if(i.tagName==='IMG'&&!/\/(ka|kraft|ausdauer|bdg)\//.test(i.src))continue;var r=i.getBoundingClientRect();if(r.width<10||r.height<10||r.width>72||r.height>72)continue;if(!z)z=i;break}return z}
-function spiel(i,a){if(!i.animate)return;(i.getAnimations?i.getAnimations():[]).forEach(function(x){if(x.id==='ikb')x.cancel()});
- var F=B[a].map(function(f){var o={transform:f[0]};if(f[1]!=null)o.offset=f[1];return o}),o={duration:a==='glocke'||a==='korb'||a==='herz'?520:400,easing:'cubic-bezier(.3,.7,.3,1)',composite:'add',id:'ikb'};
- try{i.animate(F,o)}catch(e){delete o.composite;if(getComputedStyle(i).transform==='none')i.animate(F,o)}}
-function sig(b){for(var k=0;k<b.attributes.length;k++){var a=b.attributes[k];if(/^data-|^id$/.test(a.name)&&a.value)return b.tagName+'['+a.name+'="'+(window.CSS&&CSS.escape?CSS.escape(a.value):a.value)+'"]'}return ''}
-var bew=function(b,ix){var i=icon(b);if(!i)return;var a=art(i,b,ix),s=sig(b);
- /* Viele Knöpfe zeichnen sich beim Klick neu: kurz warten, dann das neue Icon bewegen */
- requestAnimationFrame(function(){requestAnimationFrame(function(){if(i.isConnected&&i.getClientRects().length){spiel(i,a);return}var n=null;try{n=s&&document.querySelector(s)}catch(e){}n=n&&icon(n);if(n)spiel(n,a)})})};
-var ruhe=matchMedia('(prefers-reduced-motion:reduce)');
-document.addEventListener('click',function(e){if(ruhe.matches||!e.target.closest)return;var b=e.target.closest(K);if(!b||b.disabled||b.closest('[data-kein-ikb]'))return;try{bew(b,window.oxIkN)}catch(x){}},true)})();
-
-/*GYM>*/
 /* Training wie bei Hevy, Video 19 (Andrin 29.12. 19:06 «google wie bei hevy, mach alles genau so»):
    Menü beim eigenen Training, Training bearbeiten (Titel, Text mit @, Datum und Zeit am Rad, Gym, Sichtbarkeit),
    Gym-Suche über Google Places (New) mit Heim-Gym, Vorschlägen in der Nähe und beliebten Gyms, Hinweis «Gym markieren»,
@@ -2400,6 +2368,36 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #vw header.h h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>`);
 
-/*<GYM*/
+/* IKBEW (Chat C, 28.12., Andrin 09:51 «Icons anklicken, kurz bewegen wie in der Claude-App»): ein Modul für die ganze App und den Rahmen trh.html.
+   Beim Klick bewegt sich das Icon des Knopfs einmal kurz, passend zum Bild. Nur transform, keine Layoutänderung, aus bei «Bewegung reduzieren». */
+(function(){if(window.__ikb)return;window.__ikb=1;
+var K='button,a,summary,label,[role=button],[role=tab],[role=menuitem]',IQ='svg,i.ic,img,i[class*=ic],.nvti';
+var B={
+ pop:[['scale(1)'],['scale(.8)',.25],['scale(1.16)',.6],['scale(1)']],
+ dreh:[['rotate(0)'],['rotate(75deg)',.6],['rotate(60deg)']],
+ plus:[['rotate(0) scale(1)'],['rotate(100deg) scale(1.1)',.65],['rotate(90deg) scale(1)']],
+ glocke:[['rotate(0)'],['rotate(-17deg)',.2],['rotate(14deg)',.42],['rotate(-9deg)',.64],['rotate(5deg)',.82],['rotate(0)']],
+ rechts:[['translateX(0)'],['translateX(4px)',.45],['translateX(0)']],
+ links:[['translateX(0)'],['translateX(-4px)',.45],['translateX(0)']],
+ ab:[['translateY(0)'],['translateY(3px)',.45],['translateY(0)']],
+ hoch:[['translateY(0)'],['translateY(-4px)',.45],['translateY(0)']],
+ herz:[['scale(1)'],['scale(1.2)',.2],['scale(.96)',.4],['scale(1.14)',.6],['scale(1)']],
+ hantel:[['translateY(0) rotate(0)'],['translateY(-4px) rotate(-9deg)',.35],['translateY(1px) rotate(5deg)',.7],['translateY(0) rotate(0)']],
+ lupe:[['translate(0,0)'],['translate(-2px,-2px) rotate(-10deg)',.3],['translate(2px,-1px) rotate(8deg)',.65],['translate(0,0)']],
+ korb:[['rotate(0)'],['rotate(-10deg)',.25],['rotate(9deg)',.55],['rotate(-4deg)',.8],['rotate(0)']]};
+var R=[[/bell|glock|\bgl\b/,'glocke'],[/gear|zahn|setting|réglage|einst|\bein\b/,'dreh'],[/plus|\bpl\b|neu\b|ajout|^add/,'plus'],[/close|fermer|schlie|\bx\b/,'plus'],[/search|recherch|such|lupe|\bsu\b/,'lupe'],[/trash|korb|l(ö|oe)sch|delete|supprim|\bdel\b/,'korb'],[/heart|herz|puls|ekg|\bher\b/,'herz'],[/dumb|hantel|kraft|training|\bhan\b/,'hantel'],[/share|partag|teil|upload|\btei\b/,'hoch'],[/back|retour|zur(ü|u)|\bl\b/,'links'],[/chev|pfeil|arrow|\br\b/,'rechts'],[/\bab\b|down/,'ab']];
+function art(i,b,ix){var n='';if(ix)n=ix(i)||'';if(!n)n=[i.getAttribute('class')||'',i.getAttribute('src')||''].join(' ').toLowerCase()+' '+(getComputedStyle(i).getPropertyValue('--m')||'').slice(0,120).toLowerCase()+' '+(b.getAttribute('aria-label')||'').toLowerCase();
+ for(var k=0;k<R.length;k++)if(R[k][0].test(n))return R[k][1];var t=(b.textContent||'').trim().toLowerCase();if(/^training|^kraft/.test(t))return 'hantel';return 'pop'}
+function icon(b){var L=b.querySelectorAll(IQ),z=null;for(var k=0;k<L.length&&k<8;k++){var i=L[k];if(i.parentNode.closest('svg'))continue;if(i.tagName==='IMG'&&!/\/(ka|kraft|ausdauer|bdg)\//.test(i.src))continue;var r=i.getBoundingClientRect();if(r.width<10||r.height<10||r.width>72||r.height>72)continue;if(!z)z=i;break}return z}
+function spiel(i,a){if(!i.animate)return;(i.getAnimations?i.getAnimations():[]).forEach(function(x){if(x.id==='ikb')x.cancel()});
+ var F=B[a].map(function(f){var o={transform:f[0]};if(f[1]!=null)o.offset=f[1];return o}),o={duration:a==='glocke'||a==='korb'||a==='herz'?520:400,easing:'cubic-bezier(.3,.7,.3,1)',composite:'add',id:'ikb'};
+ try{i.animate(F,o)}catch(e){delete o.composite;if(getComputedStyle(i).transform==='none')i.animate(F,o)}}
+function sig(b){for(var k=0;k<b.attributes.length;k++){var a=b.attributes[k];if(/^data-|^id$/.test(a.name)&&a.value)return b.tagName+'['+a.name+'="'+(window.CSS&&CSS.escape?CSS.escape(a.value):a.value)+'"]'}return ''}
+var bew=function(b,ix){var i=icon(b);if(!i)return;var a=art(i,b,ix),s=sig(b);
+ /* Viele Knöpfe zeichnen sich beim Klick neu: kurz warten, dann das neue Icon bewegen */
+ requestAnimationFrame(function(){requestAnimationFrame(function(){if(i.isConnected&&i.getClientRects().length){spiel(i,a);return}var n=null;try{n=s&&document.querySelector(s)}catch(e){}n=n&&icon(n);if(n)spiel(n,a)})})};
+var ruhe=matchMedia('(prefers-reduced-motion:reduce)');
+document.addEventListener('click',function(e){if(ruhe.matches||!e.target.closest)return;var b=e.target.closest(K);if(!b||b.disabled||b.closest('[data-kein-ikb]'))return;try{bew(b,window.oxIkN)}catch(x){}},true)})();
+
 {let n;window.oxIkN=i=>{if(!n){n={};const d=document.createElement('i');for(const k in I){d.innerHTML=I[k];n[d.firstChild.innerHTML]??=k}}return n[i.innerHTML]||''}}OXF.setze();mal(0,0);PA.da&&PA.da();
 </script></body></html>
