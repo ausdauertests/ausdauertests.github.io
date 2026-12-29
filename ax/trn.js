@@ -599,7 +599,7 @@ function huelle(o){hZu();var m=document.createElement('div');m.style.cssText='po
  var me=X.cust(X.IN)||{},pr=J('oxivo-prof',{})||{},dk=getComputedStyle(H).colorScheme==='dark'||H.dataset.theme==='dark'||(H.dataset.theme!=='light'&&/dark/.test(getComputedStyle(H).colorScheme)&&matchMedia('(prefers-color-scheme:dark)').matches);
  var kz=H.classList.contains('oxkzprev')?kzX():null,Y=kz||X;if(kz)me=kz.cust(X.IN);
  window.OXTRH={kz:!!kz,vor:!!kz,sp:kz?kz.sp:null,aus:kz?function(){hZu();try{kzGo('plan')}catch(e){}}:null,X:Y,anl:function(k){return AM[k]==null?null:AN[AM[k]][0]},own:kz?function(){return kz.own}:OWN,putOwn:kz?function(x){kz.own.push(x);return true}:function(x){return P('oxivo-kxown',OWN().concat([x]))},tpl:kz?function(){return kz.tpl}:TPL,putTpl:kz?function(T){kz.tpl=T;return true}:function(T){return P('oxivo-kptpl',T)},kds:kz?function(){return []}:kds,ini:kz?'':((document.getElementById('uemeh')||{}).textContent||'').trim(),name:kz?kz.nm:[pr.vn||pr.n,pr.vn?pr.nn:''].filter(Boolean).join(' ')||X.meN()||'',sx:X.sexOf(me),trainer:function(){return !kz},start:o.s!=null?o.s:o.v==='kun'?'coach':o.y?'s:'+o.y:'',plus:plus,mehr:function(){hZu();stN();try{window.oxNav2.go('mor')}catch(e){}},kun:function(){hZu();stN();try{window.oxNav2.go('kun')}catch(e){}},tests:function(){hZu();stN();try{window.oxNav2.go('tests')}catch(e){}},dunkel:dk,oben:ob,unten:un,zu:function(){hZu();stN();fdNeu();mark()},kunde:function(n){hZu();try{window.openKunde?window.openKunde(n):0}catch(e){}},da:function(){f.classList.add('da')}};
- var f=document.createElement('iframe');f.id='trhu';f.title=W('Training','Training','Entraînement');f.src='/ax/trh.html?v=c9e1d5c4';f.setAttribute('allow','web-share; clipboard-write; screen-wake-lock; autoplay');H.classList.add('trhuon');document.body.appendChild(f);HU=1;
+ var f=document.createElement('iframe');f.id='trhu';f.title=W('Training','Training','Entraînement');f.src='/ax/trh.html?v=3a1298ea';f.setAttribute('allow','web-share; clipboard-write; screen-wake-lock; autoplay');H.classList.add('trhuon');document.body.appendChild(f);HU=1;
  /* Lädt der Rahmen nicht (kein Netz, Datei fehlt), läge er unsichtbar über der ganzen App: nach 8 s weg damit */
  setTimeout(function(){if(f.isConnected&&!f.classList.contains('da')){hZu();mark();toa(W('Training lädt gerade nicht. Prüf das Netz und versuch es nochmals.','Training cannot load right now. Check your connection and try again.','L’entraînement ne se charge pas. Vérifie la connexion et réessaie.'))}},8000)}
 function auf(o){if(!darf())return;if(hSm()){window.xkLade(function(){haken();huelle(o||{})});return}window.xkLade(function(){haken();o=o||{};S.on=1;S.v=o.v||J('oxivo-trv','')||S.v||'ueb';S.st=[];H.classList.add('trpgon');root().hidden=false;zei(1);mark()})}
@@ -619,4 +619,51 @@ var et=0,ob=new MutationObserver(function(){if(et)return;et=setTimeout(function(
 /* vor dem Zeichnen, damit die Karte beim Neuaufbau vom Start nicht springt */
 var sO=null,sN=function(){var s=document.getElementById('st2');if(s&&s!==sO){sO=s;new MutationObserver(stK).observe(s,{childList:true})}};sN();setInterval(sN,1500);addEventListener('storage',stK);
 window.OXTR={plus:plus,mehr:mehr,mehrAn:function(){var p=document.getElementById('nvpg');return !!(p&&!p.hidden&&p.dataset.k==='set'&&window.oxPr3&&window.oxPr3.mor&&window.oxPr3.mor())},start:stN,serie:serie,malen:function(k){return malen(TB.K[k])},ueb:function(k,n,r){haken();if(window.XK.LIB[k]||k.charAt(0)==='='||n)ueb(k,n,r)},wahlFuer:function(ein,cb){haken();wahl(ein?'1':'c');S.pk.cb=cb},leiste:leiste,auf:auf,zu:zu,S:S,best:function(L){haken();return best(L)},rm1:rm1,tl:tl,AM:AM,AN:AN,darf:darf}})();
+(function(){if(window.OXTS)return;
+var SK='oxivo-trsyn',ME='oxivo-me-kd',TP='oxivo-kptpl',OW='oxivo-kxown',AU='oxivo-trh-au',AP='oxivo-trh-ap',EI='oxivo-trh',H=document.documentElement;
+var J=function(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},cp=function(o){return JSON.parse(JSON.stringify(o))},W=function(a,b,c){return window.oxW?window.oxW(a,b,c):a};
+var hs=function(v){var t=JSON.stringify(v),h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)+t.length.toString(36)};
+var konto=function(){try{var a=window.oxAcc&&window.oxAcc();return a&&a.s==='admin'&&window.oxDB&&!H.classList.contains('oxkz')?a.c:null}catch(e){return null}};
+var offen=function(){return !!document.getElementById('trhu')||H.classList.contains('trpgon')},lk=function(l){return 'tr-l:'+String(l.at||[l.d,l.y,l.m].join('|')).slice(0,70)};
+var arr=function(k){var a=J(k,[]);return Array.isArray(a)?a:[]};
+/* Eigene Übung: zu grosse Bilder bleiben nur auf dem Gerät, die Übung selbst geht hoch */
+var pk=function(x){if(JSON.stringify(x).length<580000)return x;x=cp(x);['ga','i','b'].forEach(function(q){if(typeof x[q]==='string'&&x[q].length>2000&&JSON.stringify(x).length>580000)delete x[q]});return x};
+/* Alles, was zu sichern ist: Kennung → Inhalt */
+function lokal(){var o={},m=J(ME,null);if(m){(m.kpl||[]).forEach(function(l){if(l)o[lk(l)]=l});var r=cp(m);delete r.kpl;delete r.u;if(Object.keys(r).some(function(k){return k!=='id'&&k!=='n'&&k!=='ich'}))o['tr-p']=r}
+ arr(TP).forEach(function(t){if(t&&t.i)o['tr-t:'+t.i]=t});arr(OW).forEach(function(x){if(x&&x.n)o['tr-x:'+String(x.n).slice(0,60)]=pk(x)});arr(AU).forEach(function(u){if(u&&u.i)o['tr-a:'+u.i]=u});
+ var a=J(AP,null),e=J(EI,null);if(a&&Object.keys(a).length)o['tr-ap']=a;if(e)o['tr-s']=e;return o}
+/* Fremde Einträge einspielen. Lokal geändert gewinnt lokal, lokal gelöscht bleibt gelöscht. false = kein Platz, dann bleibt alles wie vorher */
+function ein(rows,S){var L=lokal(),h=Object.assign({},S.h),m=J(ME,null),T=arr(TP),X=arr(OW),A=arr(AU),ap=J(AP,null),ei=J(EI,null),n=0,G={};
+ var in_=function(a,f,id,d){var i=a.findIndex(function(q){return q&&f(q)===id});if(d==null){if(i>=0)a.splice(i,1)}else if(i>=0)a[i]=d;else a.push(d)};
+ rows.forEach(function(r){if(!r||r.k!=='set'||!/^tr-/.test(r.id))return;var id=r.id,loc=L[id],alt=h[id],weg=!!(r.d&&r.d.weg===1);if(r.x||r.d==null){if(loc)delete h[id];return}if(loc&&alt&&hs(loc)!==alt)return;if(!loc&&alt&&!weg)return;if(weg){if(!alt)return}else if(loc&&hs(loc)===hs(r.d)){h[id]=hs(r.d);return}
+  var d=weg?null:r.d,k=id.slice(0,5);
+  if(k==='tr-l:'){m=m||{id:'ich'};m.kpl=m.kpl||[];in_(m.kpl,lk,id,d);if(!weg&&!loc)n++;G.m=1}
+  else if(id==='tr-p'){if(weg){delete h[id];return}/* zwei verschiedene Pläne beim ersten Abgleich: der neuere gilt, der andere wird eine Vorlage */
+   if(!alt&&m&&m.kp&&m.kp.T&&m.kp.T.length&&d.kp&&d.kp.T&&d.kp.T.length&&JSON.stringify(m.kp.T)!==JSON.stringify(d.kp.T)){var neu=String(m.kp.u||'')>String(d.kp.u||''),v=cp(neu?d.kp:m.kp),nm=(v.n||W('Mein Plan','My plan','Mon plan'))+W(' (anderes Gerät)',' (other device)',' (autre appareil)');T.push({i:'g'+Date.now().toString(36),n:nm,f:'',or:1,u:new Date().toISOString(),K:v});G.t=1;if(neu){d=cp(d);d.kp=m.kp}}
+   var kpl=m&&m.kpl;m=cp(d);if(kpl)m.kpl=kpl;G.m=1}
+  else if(k==='tr-t:'){in_(T,function(q){return 'tr-t:'+q.i},id,d);G.t=1}
+  else if(k==='tr-x:'){if(!weg&&loc){var ro=X.filter(function(q){return q&&'tr-x:'+String(q.n).slice(0,60)===id})[0]||loc;d=cp(d);['b','i','ga'].forEach(function(q){if(ro[q]!=null&&d[q]==null)d[q]=ro[q]})}in_(X,function(q){return 'tr-x:'+String(q.n).slice(0,60)},id,d);G.x=1}
+  else if(k==='tr-a:'){in_(A,function(q){return 'tr-a:'+q.i},id,d);G.a=1}
+  else if(id==='tr-ap'){ap=d;G.p=1}else if(id==='tr-s'){if(weg){delete h[id];return}ei=d;G.e=1}else return;
+  if(weg)delete h[id];else h[id]=hs(r.d)});
+ var V={},P=[[ME,m,G.m],[TP,T,G.t],[OW,X,G.x],[AU,A,G.a],[AP,ap,G.p],[EI,ei,G.e]].filter(function(q){return q[2]});
+ if(m&&m.kpl&&G.m)m.kpl=m.kpl.sort(function(a,b){return String(a.at||a.d).localeCompare(String(b.at||b.d))}).slice(-400);
+ try{P.forEach(function(q){V[q[0]]=localStorage.getItem(q[0]);if(q[1]==null)localStorage.removeItem(q[0]);else localStorage.setItem(q[0],JSON.stringify(q[1]))})}
+ catch(e){Object.keys(V).forEach(function(k){try{if(V[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,V[k])}catch(x){}});return false}
+ S.h=h;return {n:n,da:P.length}}
+var RUN=0,SIG='',ZT=0;var sig=function(){return [ME,TP,OW,AU,AP,EI].map(function(k){var v=localStorage.getItem(k)||'';return v.length+':'+v.slice(-40)}).join('|')};
+async function los(){var c=konto();if(!c||RUN||document.hidden)return;RUN=1;try{var S=J(SK,{})||{};S.h=S.h||{};var s0=sig(),L=lokal(),hk=Object.keys(S.h),fehlt=hk.filter(function(k){return !L[k]}).length;
+  /* Daten auf dem Gerät weg, Merker noch da: das ist ein Verlust, kein Löschen. Neu holen */
+  if(hk.length>3&&fehlt>hk.length/2&&!localStorage.getItem(ME))S={h:{}};
+  var erst=!S.t,zu=!offen();if(erst&&!zu)return;
+  if(zu){var r=await window.oxDB('sync_pull',{p:c,since:S.t||null});if(konto()!==c||!r||!r.ok)return;if(offen())return;var e=ein(r.rows||[],S);if(e===false){S.voll=1;localStorage.setItem(SK,JSON.stringify(S));return}delete S.voll;S.t=r.now;if(e.da){try{window.OXTR&&window.OXTR.start&&window.OXTR.start()}catch(x){}}
+   if(erst&&e.n)try{window.oxToast&&oxToast(W(e.n+(e.n===1?' Training':' Trainings')+' aus der Cloud geladen.',e.n+(e.n===1?' workout':' workouts')+' loaded from the cloud.',e.n+(e.n===1?' séance chargée':' séances chargées')+' depuis le cloud.'),'Training')}catch(x){}}
+  s0=sig();L=lokal();var B=[],viel=(((J(ME,null)||{}).kpl)||[]).length>=400;Object.keys(L).forEach(function(k){var h=hs(L[k]);if(S.h[k]===h||!zu&&k.slice(0,5)!=='tr-l:')return;var d=L[k];if(JSON.stringify(d).length>=580000)return;B.push({k:'set',id:k,d:d,_h:h})});
+  Object.keys(S.h).forEach(function(k){if(L[k]||!zu)return;if(k==='tr-p'||k==='tr-s'||viel&&k.slice(0,5)==='tr-l:'){delete S.h[k];return}B.push({k:'set',id:k,d:{weg:1},w:1})});
+  for(var i=0;i<B.length;i+=40){var T=B.slice(i,i+40),q=await window.oxDB('sync_push',{p:c,rows:T.map(function(x){return {k:x.k,id:x.id,d:x.d}})});if(konto()!==c)return;if(!q||!q.ok||typeof q.n==='number'&&q.n<T.length)break;T.forEach(function(x){if(x.w)delete S.h[x.id];else S.h[x.id]=x._h});S.g=Date.now()}
+  if(!B.length)S.g=Date.now();localStorage.setItem(SK,JSON.stringify(S));SIG=s0;ZT=Date.now()}catch(e){}finally{RUN=0}}
+function takt(){if(!konto())return;if(sig()!==SIG||Date.now()-ZT>3e5)los()}
+window.OXTS={los:los,text:function(){var S=J(SK,{})||{};if(S.voll)return W('Der Speicher auf diesem Gerät ist voll. In der Cloud ist alles sicher.','Storage on this device is full. Everything is safe in the cloud.','La mémoire de cet appareil est pleine. Tout est en sécurité dans le cloud.');if(!S.g)return W('Deine Trainings werden in der Cloud gesichert, sobald du Netz hast.','Your workouts are saved in the cloud as soon as you are online.','Tes séances sont sauvegardées dans le cloud dès que tu es en ligne.');var d=new Date(S.g),z=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),h=d.toDateString()===new Date().toDateString();return W('In der Cloud gesichert, zuletzt ','Saved in the cloud, last ','Sauvegardé dans le cloud, dernière fois ')+(h?W('heute ','today ','aujourd’hui '):d.getDate()+'.'+(d.getMonth()+1)+'. ')+z}};
+setTimeout(los,5000);setInterval(takt,15000);document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(function(){ZT=0;takt()},1500)});
+})();
 ;(window.oxHc=window.oxHc||[]).push({"h255e8": ["html", "#t_me"]});
