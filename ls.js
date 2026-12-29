@@ -1383,7 +1383,7 @@ html[data-theme=dark] #lsov fieldset.lfs .lsc button:not([aria-pressed=true]){co
 #lsov .lwheel figcaption{display:block}#lsov .lwheel figcaption .lwl{display:inline-block;margin:0 1px 6px;padding:4px 7px;border-radius:6px;font-size:12px;font-weight:700;color:#fff;background:#5fb85a}#lsov .lwheel figcaption .lwl.y{background:#e9a943}#lsov .lwheel figcaption .lwl.r{background:#e35d52}
 /*LSRAD*/#lsov .amp.g{background:linear-gradient(180deg,#84cf76,#5fb85a)!important}#lsov .amp.y{background:linear-gradient(180deg,#f4c879,#e9a943)!important}#lsov .amp.r{background:linear-gradient(180deg,#ef8478,#e35d52)!important}#lsov .lwheel figcaption .lwl{background:linear-gradient(180deg,#84cf76,#5fb85a)!important;box-shadow:0 1px 2px rgb(16 18 24/.06)}#lsov .lwheel figcaption .lwl.y{background:linear-gradient(180deg,#f4c879,#e9a943)!important;box-shadow:0 1px 2px rgb(16 18 24/.06)}#lsov .lwheel figcaption .lwl.r{background:linear-gradient(180deg,#ef8478,#e35d52)!important;box-shadow:0 1px 2px rgb(16 18 24/.06)}
 #lsov .lwheel figcaption .lwl,.lwheel figcaption .lwl{color:#1d1f22!important;font-size:12px;text-shadow:none}
-body:has(#lsov:not([hidden])) .bdtoast{top:auto!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+body[data-oxh~=h21737]:not(#_) .bdtoast{top:auto!important;bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
 #lsov .lfin{padding:16px 14px 18px!important;border-radius:1.25rem}
 #lsov .lfinh{gap:10px!important;margin:0 0 12px!important}#lsov .lfinh>div{min-width:0;flex:1}
 #lsov .lfok{width:30px!important;height:30px!important;font-size:16px!important;font-weight:800}
@@ -1797,3 +1797,4 @@ window.oxLsProf=prof;
 function lsSum(n){const D=load(),q=String(n||'').trim().toLowerCase();const P=Object.values(D.c).find(c=>String(c.n||'').trim().toLowerCase()===q);if(!P||!P.ls||!P.ls.length)return null;const r=P.ls.slice().sort((a,b)=>b.d.localeCompare(a.d))[0],R=lsEval(r.A);return {d:r.d,dch:dch(r.d),rows:R.map(x=>({l:x.l,a:x.a})),plan:(r.plan||[]).filter(Boolean),rt:r.rt||r.A.rt||'',rtch:dch(r.rt||r.A.rt||''),pid:Object.keys(D.c).find(k=>D.c[k]===P)}}
 window.oxLs={openFor,open,close,lsEval,epEval,spEval,stEval,paperHTML,LS1,PYR,T,lsSum};setTimeout(()=>lssUpd(),0);
 })();
+;(window.oxHc=window.oxHc||[]).push({"h21737": ["body", "#lsov:not([hidden])"]});
