@@ -1635,7 +1635,8 @@ A.uwo=a=>{const [e,s,o]=a.split(','),q=ob(o).ex[e].sets[s];q.gw=q.kg+'|'+q.r;zu_
 const STUMM=/^(hak|rpw|rpo|uwo|uwf|x)$/;let letzT=0;
 document.addEventListener('touchstart',()=>{},{passive:true});
 document.addEventListener('click',e=>{letzT=Date.now();if(S.W)S.W.la=letzT;const b=e.target.closest?.('[data-a],button,select,label');if(!b||b.disabled)return;const a=(b.dataset.a||'').split('|')[0];if(STUMM.test(a)&&a!=='x')return;
- /* Gewicht/Wdh. im Zahlenfeld leicht, Satz abhaken etwas staerker (Andrin 29.12. 15:53) */K_.hp(/^(endej|svok|start|leer|wegj)$/.test(a)?'m':b.closest('#pd')?'l':b.matches('.bt.d,.gr2')?'m':b.matches('.bt')?'r':'l')},true);
+ /* Gewicht/Wdh. im Zahlenfeld leicht, Satz abhaken etwas staerker (Andrin 29.12. 15:53) *//* Wie Hevy (Andrin 29.12. 20:26 «bei hevy vibriert es nicht»): normale Knöpfe, Zeilen, Schalter und Seitenwechsel ohne Vibration, nur Eingabe, Abhaken und Hauptaktionen */
+ const k=/^(endej|svok|start|leer|wegj)$/.test(a)?'m':b.closest('#pd')?'l':b.matches('.bt.d,.gr2')?'m':'';if(k)K_.hp(k)},true);
 A.rpw=(alt=>v=>{const n=S.pad&&S.pad.w!==+v;alt(v);if(n)K_.hp('sel')})(A.rpw);
 toast=(alt=>(i,t,s)=>{alt(i,t,s);if(/fehl/i.test(t))K_.hp('err')})(toast);
 
@@ -2301,18 +2302,22 @@ const gMap=p=>({id:p.id,n:p.displayName?.text||'',a:p.formattedAddress||'',lat:p
 async function gPost(u,b){const r=await fetch('https://places.googleapis.com/v1/places:'+u,{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':gKey(),'X-Goog-FieldMask':'places.id,places.displayName,places.formattedAddress,places.location'},body:JSON.stringify(b)});if(!r.ok)throw new Error('g'+r.status);return ((await r.json()).places||[]).map(gMap).filter(p=>p.id&&p.n)}
 const gKreis=(r)=>({circle:{center:{latitude:GY.pos.lat,longitude:GY.pos.lng},radius:r}});
 const gAn=()=>{try{return ['de','en','fr'].includes(parent.oxLang?.())?parent.oxLang():'de'}catch(e){return 'de'}};
+/* Gleiche Adresse doppelt bei Google (alter und neuer Name, z. B. Balance Fitness → Let's Go Gelterkinden): nur den beliebteren zeigen, wie Hevy */
+const gAd=a=>(a||'').toLowerCase().replace(/[^a-z0-9äöüéèà]/g,'');
+function gEins(L,P){const rk={};(P||[]).forEach((p,i)=>{if(!(p.id in rk))rk[p.id]=i});const r=k=>k.id in rk?rk[k.id]:1e9,best={},ord=[];for(const k of L||[]){const a=gAd(k.a)||k.id;if(!(a in best)){best[a]=k;ord.push(a)}else if(r(k)<r(best[a]))best[a]=k}return ord.map(a=>best[a])}
 function gNah(){if(!gKey()||!GY.pos||GY.nah)return;GY.nah=[];const b=(rp,r)=>({includedTypes:['gym','fitness_center'],maxResultCount:20,rankPreference:rp,locationRestriction:gKreis(r),languageCode:gAn(),regionCode:'CH'});
- Promise.all([gPost('searchNearby',b('DISTANCE',5000)),gPost('searchNearby',b('POPULARITY',15000))]).then(([n,p])=>{GY.nah=n;GY.bel=p;GY.err='';gMal()}).catch(e=>{GY.nah=null;GY.err='Die Gym-Suche antwortet gerade nicht.';gMal()})}
-function gSuch(q){clearTimeout(GY.t);GY.q=q;if(!gKey()||q.trim().length<2){GY.tr=null;return}GY.t=setTimeout(()=>{const b={textQuery:q,maxResultCount:15,languageCode:gAn(),regionCode:'CH'};if(GY.pos)b.locationBias=gKreis(30000);gPost('searchText',b).then(L=>{if(GY.q!==q)return;GY.tr=L;GY.err='';gMal()}).catch(()=>{GY.err='Die Gym-Suche antwortet gerade nicht.';gMal()})},380)}
+ Promise.all([gPost('searchNearby',b('DISTANCE',5000)),gPost('searchNearby',b('POPULARITY',15000))]).then(([n,p])=>{GY.nah=gEins(n,p);GY.bel=gEins(p,p);GY.err='';gMal()}).catch(e=>{GY.nah=null;GY.err='Die Gym-Suche antwortet gerade nicht.';gMal()})}
+function gSuch(q){clearTimeout(GY.t);GY.q=q;if(!gKey()||q.trim().length<2){GY.tr=null;return}GY.t=setTimeout(()=>{const b={textQuery:q,maxResultCount:15,languageCode:gAn(),regionCode:'CH'};if(GY.pos)b.locationBias=gKreis(30000);gPost('searchText',b).then(L=>{if(GY.q!==q)return;GY.tr=gEins(L,GY.bel||L);GY.err='';gMal()}).catch(()=>{GY.err='Die Gym-Suche antwortet gerade nicht.';gMal()})},380)}
 function gOrt(fn){if(GY.pos)return fn&&fn();if(!navigator.geolocation){GY.pf=2;return gMal()}GY.pf=1;navigator.geolocation.getCurrentPosition(p=>{GY.pos={lat:p.coords.latitude,lng:p.coords.longitude};GY.pf=0;try{sessionStorage.setItem('ox-gpos','1')}catch(e){}gNah();gMal();fn&&fn()},()=>{GY.pf=2;gMal()},{enableHighAccuracy:false,timeout:9000,maximumAge:6e5})}
 const gMal=()=>{if(top_()?.v==='ort'){const s=$('#suche'),f=s&&document.activeElement===s,c=s?.selectionStart;mal(0,$('.pg')?.scrollTop||0);if(f){const n=$('#suche');n?.focus();try{n.setSelectionRange(c,c)}catch(e){}}}};
 /* Ort-Seite «Gym» */
 const gZl=(p,an)=>`<button class="zl gyz" data-a="gyz|${E(p.id)}"><span class="av gyi">${I.ort}</span><span><b>${E(p.n)}</b><small>${[gKmT(gKm(GY.pos,p)),E(p.a)].filter(Boolean).join(' – ')}</small></span>${an?`<em style="color:var(--b)">${I.ok}</em>`:''}</button>`;
+const gSkel=()=>'<div class="gysk" aria-label="Suche läuft">'+'<i><b></b><s></s></i>'.repeat(6)+'</div>';
 const gAlle=()=>{const M=new Map();[...(GY.nah||[]),...(GY.bel||[]),...(GY.tr||[]),...(S.og?.id?[S.og]:[])].forEach(p=>M.set(p.id,p));return M};
 V.ort=()=>{const q=S.q.trim(),sel=S.og?.id,heim=S.or===gHeim,ohne=!gKey();
  if(GY.pos&&!GY.nah&&!ohne)gNah();
- let h=kopf('Gym',{re:ico(['fr','info|gym','Erklärung'])})+such('Gyms suchen');
- if(q.length>=2&&!ohne){const L=GY.tr;h+=L==null?'<p class="g p gyw">Suche läuft …</p>':L.length?L.map(p=>gZl(p,p.id===sel)).join(''):`<p class="g p gyw">Kein Gym gefunden.</p><div class="p"><button class="bt" data-a="ort_">«${E(q)}» als Ort übernehmen</button></div>`}
+ let h=kopf('Gym',{re:ico(['fr','info|gym','Erklärung'])})+such('Gyms suchen').replace('</label>',S.q?`<button class="gysx" data-a="gysx" aria-label="Suche löschen">${I.x}</button></label>`:'</label>');
+ if(q.length>=2&&!ohne){const L=GY.tr;h+=L==null?gSkel():L.length?L.map(p=>gZl(p,p.id===sel)).join(''):`<p class="g p gyw">Kein Gym gefunden.</p><div class="p"><button class="bt" data-a="ort_">«${E(q)}» als Ort übernehmen</button></div>`}
  else{h+=`<div class="sec">Vorschläge</div>`+`<button class="zl gyz" data-a="gyh"><span class="av gyi">${I.home}</span><span><b>Heim-Gym</b><small>Privater Ort</small></span>${heim?`<em style="color:var(--b)">${I.ok}</em>`:''}</button>`;
   const N=(GY.nah||[]).slice(0,8),P=(GY.bel||[]).filter(p=>!N.some(n=>n.id===p.id)).slice(0,10);
   if(sel&&!N.some(n=>n.id===sel))h+=gZl(S.og,1);
@@ -2329,6 +2334,7 @@ INFO.gym=['Gym markieren','Markierst du ein Gym bei einem Training für deine Fo
 const gSet=p=>{S.or=p.n;S.og={id:p.id,n:p.n,a:p.a,lat:p.lat,lng:p.lng}};
 Object.assign(A,{
  gyp:()=>gOrt(),
+ gysx:()=>{S.q='';GY.q='';GY.tr=null;mal();$('#suche')?.focus()},
  gyh:()=>{S.or=gHeim;S.og={h:1};zur()},
  gyz:id=>{const p=gAlle().get(id);if(!p)return;gSet(p);let neu=0;try{neu=!localStorage.getItem('ox-gymhint');localStorage.setItem('ox-gymhint','1')}catch(e){}
   if(neu&&(S.si||gSiD())!=='Nur ich')return fenster('Gym markieren','Bei einem Training für deine Follower erscheint es im Feed und in der Rangliste des Gyms. Ausschalten kannst du das in der Sichtbarkeit.',['OK','gyok','d'],['Sichtbarkeit','gysi']);zur()},
@@ -2356,7 +2362,8 @@ A.gradz=()=>{const v=[...document.querySelectorAll('.ra3 .rr')].map(r=>+r.childr
 A.tag=gRad;A.wtag=gRad;
 /* Zeilen Gym und Sichtbarkeit auf «Training sichern» und «Training bearbeiten» */
 const gOrtZl=()=>S.or?`<div class="zl">${S.or===gHeim?I.home:I.ort}<button style="flex:1;min-height:40px;font-weight:600;text-align:left" data-a="ort">${E(S.or)}</button><button class="mm" style="margin:0" data-a="ortx" aria-label="Gym entfernen">${I.x}</button></div>`:zl('Gym',{i:I.ort,a:'ort',w:'Hinzufügen'});
-const gFix=(h,c)=>{const o=ortzl(),n=gOrtZl();if(o&&h.includes(o))h=h.replace(o,()=>n);if(!h.includes('data-a="sicht"')&&h.includes(n))h=h.replace(n,()=>n+zl('Sichtbarkeit',{i:I.aug,a:'sicht',w:c.si||gSiD()}));return h
+const gFlach=h=>h.replace(/<div class="bk">(?=[\s\S]{0,600}?data-a="(?:tag|wtag|nix|ort))/,'<div class="bk gyb">').replace('class="bt r" data-a="weg"','class="gyx" data-a="weg"');
+const gFix=(h,c)=>{h=gFlach(h);const o=ortzl(),n=gOrtZl();if(o&&h.includes(o))h=h.replace(o,()=>n);if(!h.includes('data-a="sicht"')&&h.includes(n))h=h.replace(n,()=>n+zl('Sichtbarkeit',{i:I.aug,a:'sicht',w:c.si||gSiD()}));return h
  .replace(/<button data-a="sicht"[^>]*>[\s\S]*?<\/button>/,()=>zl('Sichtbarkeit',{i:I.aug,a:'sicht',w:c.si||gSiD()}))
  .replace(/(<button data-a="(?:tag|wtag)"[^>]*>[\s\S]*?<em>)[\s\S]*?(<\/em>)/,(m,a,b)=>a+gZeit(c)+b)};
 V.sv=(alt=>t=>{const h=alt(t);return S.W?gFix(h,S):h})(V.sv);
@@ -2389,6 +2396,29 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .gyat button{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;text-align:left}
 .gyat .av{width:32px;height:32px;font-size:12px}
 #vw header.h h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Hevy-Look (Andrin 29.12. 20:26 «alles weicher, genau wie bei hevy», Kacheln, Breite, Platz) */
+.su{border:0;background:var(--c2);height:40px;border-radius:10px}
+.su input:focus,.su input:focus-visible{outline:0}
+.su .gysx{flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:11px;background:var(--s);color:var(--c,#fff);opacity:.55}
+.su .gysx svg{width:12px;height:12px;color:inherit}
+.gyz{min-height:64px;padding-top:10px;padding-bottom:10px;gap:12px}
+.gyz::after{display:none!important}
+.gyz .gyi{width:36px;height:36px;background:none!important;border:0!important;box-shadow:none!important;color:var(--i)}
+.gyz .gyi svg{width:22px;height:22px}
+.gyz b{font-weight:600;font-size:15px}
+.gyz small{font-size:13px;color:var(--s);margin-top:2px}
+.gysk{padding:6px 16px}
+.gysk i{display:grid;grid-template-columns:36px 1fr;grid-template-rows:12px 10px;gap:8px 12px;align-items:center;padding:12px 0}
+.gysk i::before{content:"";grid-row:1/3;width:36px;height:36px;border-radius:18px;background:var(--c2)}
+.gysk b,.gysk s{display:block;height:12px;border-radius:6px;background:var(--c2);width:62%}
+.gysk s{height:10px;width:84%}
+.gysk b,.gysk s,.gysk i::before{animation:gysk 1.2s ease-in-out infinite}
+@keyframes gysk{50%{opacity:.45}}
+#vw .bk.gyb{border:0;box-shadow:none;border-radius:0;margin:8px 0 0;background:none}
+.bk.gyb .zl{min-height:52px}
+.bk.gyb .zl::after{display:none}
+.gyx{display:block;width:100%;padding:14px 16px;text-align:center;font-weight:600;font-size:15px;color:var(--r);background:none;border:0}
+@media (prefers-reduced-motion:reduce){.gysk b,.gysk s,.gysk i::before{animation:none}}
 </style>`);
 
 /* IKBEW (Chat C, 28.12., Andrin 09:51 «Icons anklicken, kurz bewegen wie in der Claude-App»): ein Modul für die ganze App und den Rahmen trh.html.
