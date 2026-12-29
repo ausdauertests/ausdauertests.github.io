@@ -1635,7 +1635,7 @@ A.uwo=a=>{const [e,s,o]=a.split(','),q=ob(o).ex[e].sets[s];q.gw=q.kg+'|'+q.r;zu_
 const STUMM=/^(hak|rpw|rpo|uwo|uwf|x)$/;let letzT=0;
 document.addEventListener('touchstart',()=>{},{passive:true});
 document.addEventListener('click',e=>{letzT=Date.now();if(S.W)S.W.la=letzT;const b=e.target.closest?.('[data-a],button,select,label');if(!b||b.disabled)return;const a=(b.dataset.a||'').split('|')[0];if(STUMM.test(a)&&a!=='x')return;
- K_.hp(/^(endej|svok|start|leer|wegj)$/.test(a)?'m':b.matches('.bt,#pd button')?'r':'l')},true);
+ K_.hp(/^(endej|svok|start|leer|wegj)$/.test(a)?'m':b.closest('#pd')?'l':b.matches('.bt.d,.gr2')?'m':b.matches('.bt')?'r':'l')},true);
 A.rpw=(alt=>v=>{const n=S.pad&&S.pad.w!==+v;alt(v);if(n)K_.hp('sel')})(A.rpw);
 toast=(alt=>(i,t,s)=>{alt(i,t,s);if(/fehl/i.test(t))K_.hp('err')})(toast);
 
