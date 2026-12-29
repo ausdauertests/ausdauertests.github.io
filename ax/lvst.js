@@ -197,7 +197,7 @@
  /* Warm-up/Cool-down: Text mit konkreter Last, Ansage beim Start, Eintrag in «Bemerkungen» wenn fertig */
  function phases(L){V.ph=V.ph||{};for(const i of [0,1]){const box=$('#lvph'+i);if(!box)continue;const p=box.querySelector('.lvpht p'),t=phTxt(i);if(p&&t&&p.dataset.oxt!==t){p.textContent=t;p.dataset.oxt=t}
    const b=box.querySelector('[data-lvph]'),lb=((box.querySelector('.lvpht small')||{}).textContent||'').split('·').pop().trim(),run=box.classList.contains('ltrun')||(b&&b.classList.contains('run')),dn=b&&b.classList.contains('done');
-   if(run&&!V.ph['s'+i]){V.ph['s'+i]=1;if(V.on)say(lb+'. '+(p?p.textContent:''))}
+   if(run&&!V.ph['s'+i]){V.ph['s'+i]=1;if(V.on&&!(i&&(V.endT||V.wasRun)))say(lb+'. '+(p?p.textContent:''))}
    if(dn&&!V.ph['d'+i]){V.ph['d'+i]=1;const len=+box.dataset.len||0;let x=lb+' '+mmss(len)+' '+TT.done;if(i===1){const a=$('#lv-rh1'),c=$('#lv-rh3');const h=[a&&a.value?'HF 1 min '+a.value:'',c&&c.value?'HF 3 min '+c.value:''].filter(Boolean).join(', ');if(h)x+=' ('+h+')'}addNote(x)}}}
  /* Puls über HFmax: einmal pro Test in die Bemerkungen (+ Ansage) */
  function hfmax(L){const B=BTo();if(V.hfx||!B||!B.ch||!B.hr||!L.run)return;const a=parseFloat(L.P&&L.P.age);if(!(a>0))return;const m=Math.round(208-.7*a);if(B.hr>m+3){V.hfx=1;addNote(F(TT.hfx,{h:B.hr,m}));if(V.on)say(TT.hfxS)}}
