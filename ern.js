@@ -115,7 +115,15 @@ const CSS=`#ernov{--ink:var(--t,#2c2e33)}#ernov.emb{position:static;inset:auto;z
 #ernov .ekpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:0 0 12px}
 #ernov ol.erw{padding-left:20px;font-size:13px}#ernov .esrc{font-size:12px;opacity:.75}
 #ernov .ebar{height:10px;border-radius:6px;background:var(--line,#e5e5e5);position:relative;overflow:hidden}#ernov .ebar i{position:absolute;inset:0 auto 0 0;background:var(--ink,#141414)}
-@media(max-width:560px){#ernov .ehd h2{font-size:17px}}`;
+@media(max-width:560px){#ernov .ehd h2{font-size:17px}}
+/* 30.12. (11): Unterseite im Hevy-Stil, nur wo die neue Übersicht davor steht (.hv, Admin) */
+#ernov.emb.hv .ewrap{max-width:640px;margin:0 auto}#ernov.emb.hv .etabs{display:none}#ernov.emb.hv.t-frage .etabs,#ernov.emb.hv.t-erg .etabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 14px;border:0;border-radius:12px;background:rgba(120,128,142,.14)}#ernov.emb.hv .etabs :is([data-go=verl],[data-go=quel]),#ernov.emb.hv .ebody .sec[data-go=verl]{display:none}
+#ernov.emb.hv .etabs button,#ernov.emb.hv .etabs button[aria-pressed=true]{min-height:44px;border:0;border-radius:12px;font-size:15px;font-weight:600;background:none;box-shadow:none}#ernov.emb.hv .etabs button[aria-pressed=true]{background:var(--ktbg,var(--card,var(--bg,#fff)));box-shadow:0 1px 3px rgba(24,28,40,.14)}
+#ernov.emb.hv :is(fieldset,.ebox){border:0;border-radius:16px;padding:16px;margin:0 0 14px;background:var(--ktbg,var(--card,var(--bg,#fff)));box-shadow:var(--ktsh,0 1px 3px rgba(24,28,40,.12))}#ernov.emb.hv fieldset{padding-top:6px}#ernov.emb.hv legend{float:left;width:100%;padding:0;margin:0 0 6px;font-size:17px;font-weight:600}#ernov.emb.hv legend+*{clear:both}#ernov.emb.hv h3{font-size:17px;font-weight:600;margin:20px 0 8px}
+#ernov.emb.hv .eq{border:0;padding:10px 0;font-size:15px;line-height:1.4}#ernov.emb.hv .eq:has(.eyn){flex-wrap:wrap;gap:8px}#ernov.emb.hv .eq:has(.eyn)>span:first-child{flex:1 0 100%}#ernov.emb.hv .eyn{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;flex:1 0 100%}
+#ernov.emb.hv .eyn button,#ernov.emb.hv .eyn button[aria-pressed=true]{min-height:44px;border:1.5px solid transparent;border-radius:12px;background:rgba(120,128,142,.14);color:inherit;font-weight:500}#ernov.emb.hv .eyn button[aria-pressed=true]{border-color:currentColor;font-weight:600}
+#ernov.emb.hv :is(input,select,textarea){width:100%;min-height:48px;border:0!important;border-radius:12px;background:rgba(120,128,142,.14)!important;box-shadow:none!important;font-size:16px}#ernov.emb.hv.t-verl .ebody{display:flex;flex-direction:column}#ernov.emb.hv.t-verl fieldset{order:2;margin-top:14px}#ernov.emb.hv.t-verl .ebody>.esub{order:3}#ernov.emb.hv.t-verl .ebody>*{flex:none}#ernov.emb.hv .eq>input{flex:0 0 84px;text-align:center}#ernov.emb.hv label{font-size:14px;gap:6px}#ernov.emb.hv .eg{gap:12px}#ernov.emb.hv .esub{font-size:13px;opacity:1;color:var(--sub,#575d66)}
+#ernov.emb.hv .ebody>div:last-child{flex-direction:column}#ernov.emb.hv .ebtn{min-height:48px;font-size:16px;font-weight:600}#ernov.emb.hv .ebig{font-size:24px;font-weight:600}#ernov.emb.hv svg{color:#0073e6}#ernov.emb.hv :is(td,th){font-size:14px}#ernov.emb.hv table{display:block;overflow-x:auto}#ernov.emb.hv .ebody>ul{list-style:none;padding:2px 16px;margin:0;border-radius:16px;background:var(--ktbg,var(--card,var(--bg,#fff)));box-shadow:var(--ktsh,0 1px 3px rgba(24,28,40,.12))}#ernov.emb.hv .ebody>ul li{padding:12px 0;line-height:1.45;overflow-wrap:anywhere}#ernov.emb.hv .ebody>ul li+li{border-top:1px solid rgba(120,128,142,.24)}#ernov.emb.hv.t-quel .ebody>h3{display:none}`;
 
 
 /* 15.12.: EN/FR – Übersetzung der Anzeige (DE-Text → [EN, FR]); ganze Texte exakt, längere Sätze auch als Teil */
@@ -175,16 +183,17 @@ function vErg(){const A=ST.A,R=calc(A);
 function chart(C){if(C.length<2)return '';const W=600,H=160,xs=C.map(c=>Date.parse(c.d)),ys=C.map(c=>c.kg),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys)-1,y1=Math.max(...ys)+1;
  const X=x=>30+(x-x0)/((x1-x0)||1)*(W-50),Y=y=>H-24-(y-y0)/((y1-y0)||1)*(H-44);
  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Gewichtsverlauf"><path d="M${C.map(c=>X(Date.parse(c.d))+' '+Y(c.kg)).join(' L')}" fill="none" stroke="currentColor" stroke-width="2.5"/>${C.map(c=>`<circle cx="${X(Date.parse(c.d))}" cy="${Y(c.kg)}" r="4.5" fill="currentColor"/><text x="${X(Date.parse(c.d))}" y="${Y(c.kg)-10}" text-anchor="middle" font-size="12" fill="currentColor">${f(c.kg,1)}</text>`).join('')}<text x="30" y="${H-6}" font-size="11" fill="currentColor" opacity=".7">${E(C[0].d)}</text><text x="${W-20}" y="${H-6}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${E(C.at(-1).d)}</text></svg>`}
+const DM=d=>String(d||'').replace(/^(\d+)-(\d+)-(\d+)$/,'$3.$2.$1');
 function vVerl(){const r=rec();
  if(!r)return `<p>Zuerst den Fragebogen ausfüllen und speichern.</p><button type="button" class="ebtn" data-go="frage">Zum Fragebogen</button>`;
  const C=(r.ci||[]).slice().sort((a,b)=>a.d.localeCompare(b.d)),ev=checkEval(r);
- return `<div class="ebox"><b>${E(r.A.name||r.n||'Person')}</b> · Ziel: ${E(ZIELE[r.A.ziel]||'')} · Ausgangswert ${f(num(r.A.kg),1)} kg am ${E(r.d)}</div>
+ return `<div class="ebox"><b>${E(r.A.name||r.n||'Person')}</b> · Ziel: ${E(ZIELE[r.A.ziel]||'')} · Ausgangswert ${f(num(r.A.kg),1)} kg am ${E(DM(r.d))}</div>
 <fieldset><legend>Check-in (alle 2–4 Wochen)</legend><div class="eg"><label>Datum<input type="date" data-ci="d" value="${today()}"></label><label>Gewicht (kg)<input data-ci="kg" type="number" inputmode="decimal"></label><label>Taille (cm)<input data-ci="waist" type="number" inputmode="decimal"></label><label>Umsetzung (1–10)<input data-ci="ok" type="number" min="1" max="10"></label><label>Befinden (1–10)<input data-ci="bf" type="number" min="1" max="10"></label><label>Fettfreie Masse BIA (kg)<input data-ci="ffm" type="number" inputmode="decimal"></label></div>
 <div class="eq"><span>Neue Warnzeichen (z. B. SCOFF, Periode ausgeblieben, Krankheit)?</span>${yn('ciw','')}</div>
 <button type="button" class="ebtn" data-ciadd style="margin-top:10px">Check-in speichern</button></fieldset>
 ${ev?`<div class="ebox ${r.ciw?'r':''}"><b>Auswertung letzter Check-in</b><p style="margin:4px 0 0">${f(ev.pct,2)} % Gewicht pro Woche über ${f(ev.wk,1)} Wochen. ${E(r.ciw?'Neue Warnzeichen: Defizit stoppen, Hinweis auf Fachperson.':ev.msg)}</p><p class="esub">${r.A.ziel==='ab'?'Praxisregel nach Zielbereich 0,5–1 % pro Woche (Helms et al. 2014), keine Normwerte.':'Praxisregel, keine Normwerte.'}</p></div>`:''}
 ${chart(C)}
-<table><thead><tr><th>Datum</th><th>Gewicht</th><th>Taille</th><th>Umsetzung</th><th>Befinden</th><th>FFM</th><th></th></tr></thead><tbody>${C.map((c,i)=>`<tr><td>${E(c.d)}</td><td>${f(c.kg,1)}</td><td>${f(c.waist,0)}</td><td>${f(c.ok,0)}</td><td>${f(c.bf,0)}</td><td>${f(c.ffm,1)}</td><td><button type="button" class="ebtn sec" style="min-height:34px;padding:0 10px" data-cidel="${E(c.d)}">×</button></td></tr>`).join('')}</tbody></table>
+<table><thead><tr><th>Datum</th><th>Gewicht</th><th>Taille</th><th>Umsetzung</th><th>Befinden</th><th>FFM</th><th></th></tr></thead><tbody>${C.map((c,i)=>`<tr><td>${E(DM(c.d))}</td><td>${f(c.kg,1)}</td><td>${f(c.waist,0)}</td><td>${f(c.ok,0)}</td><td>${f(c.bf,0)}</td><td>${f(c.ffm,1)}</td><td><button type="button" class="ebtn sec" style="min-height:34px;padding:0 10px" data-cidel="${E(c.d)}">×</button></td></tr>`).join('')}</tbody></table>
 <p class="esub">Retest BIA alle 8–12 Wochen, standardisiert (gleiches Gerät, gleiche Tageszeit, nüchtern). Verlauf bei BMI 16–34 und normalem Wasserhaushalt (Kyle et al. 2004).</p>`}
 
 function vQuel(){return `<h3>Grundlagen</h3><ul>
@@ -202,7 +211,7 @@ function vQuel(){return `<h3>Grundlagen</h3><ul>
 
 function render(){const ov=$('#ernov');if(!ov)return;const b=$('.ebody',ov);
  b.innerHTML=ST.tab==='frage'?vFrage():ST.tab==='erg'?vErg():ST.tab==='verl'?vVerl():vQuel();
- $$('.etabs button',ov).forEach(x=>x.setAttribute('aria-pressed',x.dataset.go===ST.tab));ov.scrollTop=0;trWatch(ov)}
+ $$('.etabs button',ov).forEach(x=>x.setAttribute('aria-pressed',x.dataset.go===ST.tab));ov.scrollTop=0;['frage','erg','verl','quel'].forEach(x=>ov.classList.toggle('t-'+x,x===ST.tab));trWatch(ov);if(ov.classList.contains('hv'))trDom(ov),$$('legend,.etabs button',ov).forEach(x=>{const t=x.textContent.replace(/^\d · /,'');if(t!==x.textContent)x.textContent=t})}
 function persist(){const D=load(),id=ST.pid||('frei-'+(ST.A.name||'person').toLowerCase().replace(/\s+/g,'-'));ST.pid=id;const r=D[id]||{ci:[]};r.A=Object.assign({},ST.A);r.n=ST.A.name||r.n;r.d=r.d||today();r.u=today();r.R=calc(ST.A);
  if(!r.ci.length&&Number.isFinite(num(ST.A.kg)))r.ci.push({d:r.d,kg:num(ST.A.kg),waist:num(ST.A.waist),ffm:num(ST.A.ffm)});D[id]=r;save(D);toast('Gespeichert (nur auf diesem Gerät)')}
 function toast(t){try{window.oxToast?window.oxToast(t):alert(t)}catch(e){}}
@@ -226,8 +235,9 @@ function open(){
   document.addEventListener('keydown',e=>{const o=$('#ernov');if(e.key==='Escape'&&o&&!o.hidden&&!o.classList.contains('emb'))close()})}
  ov.hidden=false;document.documentElement.classList.add('ernon');render()}
 /*LSERN 20.12. (A): Ernährung als Reiter im Lebensstil – eingebettet, Person kommt vom Lebensstil*/
-function mount(host,pid,n){if(!host)return;open();const ov=$('#ernov');ov.classList.add('emb');document.documentElement.classList.remove('ernon');if(ov.parentNode!==host)host.appendChild(ov);
+function mount(host,pid,n,sub){if(!host)return;open();const ov=$('#ernov');ov.classList.add('emb');document.documentElement.classList.remove('ernon');if(ov.parentNode!==host)host.appendChild(ov);
  if(pid&&ST.pid!==pid){ST.pid=pid;const D=load();if(D[pid])ST.A=Object.assign({},D[pid].A);else{const p=people().find(x=>x.id===pid||x.n===n);ST.A={name:n||''};if(p){if(p.sex)ST.A.sex=p.sex;if(p.cm)ST.A.cm=p.cm;if(p.kg)ST.A.kg=p.kg;if(p.age)ST.A.age=p.age}}ST.tab='frage'}
+ if(sub){ST.tab=sub;const v=pid&&!load()[pid]&&window.OXERNB&&window.OXERNB.vor(pid);if(v)ST.A=v}ov.classList.toggle('hv',!!sub);
  ov.classList.toggle('epid',!!pid);ov.hidden=false;render()}
 function close(){const ov=$('#ernov');if(ov)ov.hidden=true;document.documentElement.classList.remove('ernon')}
 window.oxErn={open,close,calc,checkEval,mount};
