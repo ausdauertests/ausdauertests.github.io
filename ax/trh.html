@@ -434,10 +434,14 @@ const heller=(h,g,z)=>{let t=0,x=h;while(ko(x,g)<z&&t<.95){t+=.05;x=mi(h,'#fffff
 // Muskeln: Grau bleibt grau, das Rot der Bilder wird genau zur Zielfarbe
 const muskel=ziel=>{const r=[214,72,50],t=rgb(ziel),g=r[0]*.3+r[1]*.6+r[2]*.1,w=[r[1]-r[2],r[2]-r[0],r[0]-r[1]],d=r.map(v=>v-(r[0]+r[1]+r[2])/3),n=d.reduce((a,v)=>a+v*v,0),m3=(r[0]+r[1]+r[2])/3;
   return [0,1,2].map(i=>{const s=(t[i]-m3)/n;return d.map(v=>(1/3+s*v).toFixed(4)).join(' ')+' 0 0'}).join(' ')+' 0 0 0 1 0'};
+// App-Farbe (B, 30.12., Andrin 10:20 «soll sich dann anpassen mit der App-Farbe»): eine Quelle für aktiven Menüknopf und Testbereich der ganzen App. Ohne Wahl gelten die gleichen Werte in hve.css (html:root)
+const appf=(w,D)=>{if(w.b===BLAU)return{'--apk':'#0073e6','--apt':'#ffffff','--apl':D?'#4aa3ff':'#0073e6','--apf':D?'#17314d':'#e6f1fd','--aps':D?'#93c8ff':'#005fbe','--apr':D?'#2f5f8f':'#9fcaf5'};
+  const karte=D?'#1a1c20':'#ffffff',f=mi(w.b,karte,D?.76:.88);let k=w.b,t=ko('#ffffff',k)>=4.5?'#ffffff':'#16181c';if(ko(t,k)<4.5){t='#ffffff';k=dunkler(k,'#ffffff',4.5)}
+  return{'--apk':k,'--apt':t,'--apl':D?heller(w.b,karte,3):dunkler(w.b,'#ffffff',3),'--apf':f,'--aps':D?heller(w.b,f,5):dunkler(w.b,f,5),'--apr':mi(w.b,karte,D?.45:.5)}};
 const farben=(w,D)=>{const karte=D?'#1a1c20':'#ffffff',grund=D?'#0a0b0d':'#f1f2f4',bal=D?heller(w.b,karte,3):dunkler(w.b,'#dfe2e7',1.9);
   let kn=w.n;if(D&&ko(kn,karte)<1.75){const[r,g,b]=rgb(kn);kn=Math.max(r,g,b)-Math.min(r,g,b)<14?'#454b55':heller(kn,karte,1.9)};if(!D&&ko(kn,karte)<1.5)kn=dunkler(kn,karte,1.6);
   let hk=ko(w.n,w.k)<1.6?(lu(w.k)>.35?'#16181c':'#ffffff'):w.n;const kt=auf(w.k),glanz=w.gn&&hk===w.n;
-  return{'--tvl':w.gk?metall(w.k,125):`linear-gradient(180deg,${w.k},${mi(w.k,'#000000',.14)})`,'--tvi':kt,'--tak':glanz?metallK(hk):hk,'--tat':auf(hk),'--tkn':w.gn?metallK(kn):kn,'--tkt':auf(kn),'--tbf':bal,'--tbt':auf(bal),'--tbb':w.l?(D?heller(w.b,karte,4.5):dunkler(w.b,w.b===BLAU?'#ffffff':'#f1f2f4',w.b===BLAU?3.6:4.5)):(D?'#f3f4f6':'#16181c'),'--tme':w.b===BLAU?'none':'var(--tmf)','--tbl':w.l?mi(bal,karte,w.b===BLAU?(D?.78:.91):.84):(D?'#2f3339':'#e6e8ec'),'--tbm':w.l?mi(bal,karte,.5):(D?'#5b626d':'#b9bfc8'),'--tmf':w.m==='orig'?'none':'url(#mf)'}};
+  return{'--tvl':w.gk?metall(w.k,125):`linear-gradient(180deg,${w.k},${mi(w.k,'#000000',.14)})`,'--tvi':kt,'--tak':glanz?metallK(hk):hk,'--tat':auf(hk),'--tkn':w.gn?metallK(kn):kn,'--tkt':auf(kn),'--tbf':bal,'--tbt':auf(bal),'--tbb':w.l?(D?heller(w.b,karte,4.5):dunkler(w.b,w.b===BLAU?'#ffffff':'#f1f2f4',w.b===BLAU?3.6:4.5)):(D?'#f3f4f6':'#16181c'),'--tme':w.b===BLAU?'none':'var(--tmf)','--tbl':w.l?mi(bal,karte,w.b===BLAU?(D?.78:.91):.84):(D?'#2f3339':'#e6e8ec'),'--tbm':w.l?mi(bal,karte,.5):(D?'#5b626d':'#b9bfc8'),'--tmf':w.m==='orig'?'none':'url(#mf)',...appf(w,D)}};
 
 // Blau wie bei Hevy ist seit 29.12.2026 (Andrin 19:29) der Standard. Nur die Muskelfigur wird blau, die Übungsfilme bleiben im Original (--tme)
 const BLAU='#007fff';const LS='oxivo-trfarbe',FE_=['k','n','b','m'],ok=w=>!!w&&['k','n','b'].every(q=>/^#[0-9a-f]{6}$/.test(w[q]))&&(w.m==='orig'||/^#[0-9a-f]{6}$/.test(w.m)),std=()=>aus(P[0][1][0]);
