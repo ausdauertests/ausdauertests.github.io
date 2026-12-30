@@ -181,9 +181,11 @@ let A=[],run=0;const DP=()=>Math.min(O.LITE?1.5:2,devicePixelRatio||1);
 /* Ruhig (Chat 4, 24.12.): Ringe (lz) erst zeichnen, wenn sie zu sehen sind, und in kleinen Portionen – vorher standen beim Öffnen von «Klassen» bis zu 2 s alle Bilder still */
 const IO=window.IntersectionObserver?new IntersectionObserver(L=>{L.forEach(e=>{const o=e.target.__o;if(o)o.se=e.isIntersecting?1:0});kick()},{rootMargin:'250px'}):null;
 function cv(k,W,Hh,f,live,lz){const d=DP(),o={k,W,H:Hh,f,live,d:0,v:1,lz:lz&&IO?1:0};k.width=Math.round(W*d);k.height=Math.round(Hh*d);A=A.filter(q=>q.k!==k);A.push(o);k.__o=o;if(o.lz)IO.observe(k);else mal(o,2.4,0);kick();return o}
+/* Chat D 30.12.: nicht mehr pro Bild die Seite ausmessen, und unter einer offenen Seite steht das Bild auf dem Start still */
+function da(o){const h=document.documentElement.classList;if(o.st==null)o.st=!!o.k.closest('#st2');if(o.st&&(h.contains('nvpgon')||h.contains('mdon')||h.contains('oxwin')))return false;if(IO){if(!o.io){o.io=1;IO.observe(o.k)}if(o.se!=null)return !!o.se}const r=o.k.getBoundingClientRect();return r.width>0&&r.bottom>-10&&r.top<innerHeight+10}
 function mal(o,t,an){const x=o.k.getContext('2d'),d=o.k.width/o.W;x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,o.W,o.H);try{o.f(x,t,an)}catch(e){}o.d=1}
 let last=0;function loop(n){run=0;A=A.filter(o=>o.k.isConnected);if(!A.length)return;const m=move();let more=0;
- if(n-last>=(O.LITE?48:32)&&!document.hidden){last=n;const s=$('oxr-stage');const b0=performance.now();for(const o of A){if(o.lz&&(!o.se||!o.d&&performance.now()-b0>10))continue;if(s&&!s.contains(o.k)&&s.classList.contains('in'))continue;if(o.live&&m){const r=o.k.getBoundingClientRect();if(r.width&&r.bottom>-10&&r.top<innerHeight+10)mal(o,n/1000,1)}else if(!o.d)mal(o,2.4,0)}}
+ if(n-last>=(O.LITE?48:32)&&!document.hidden){last=n;const s=$('oxr-stage');const b0=performance.now();for(const o of A){if(o.lz&&(!o.se||!o.d&&performance.now()-b0>10))continue;if(s&&!s.contains(o.k)&&s.classList.contains('in'))continue;if(o.live&&m){if(da(o))mal(o,n/1000,1)}else if(!o.d)mal(o,2.4,0)}}
  for(const o of A)if((o.live&&m||!o.d)&&!(o.lz&&!o.se))more=1;if(more)kick()}
 function kick(){if(!run){run=1;requestAnimationFrame(loop)}}
 setInterval(()=>{if(A.length&&!document.hidden)kick()},900);
