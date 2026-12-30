@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Training</title><script>try{var lg=parent.OXTRH.lg,v={"en": "2aedf383", "fr": "7e97359b"}[lg];if(v){document.documentElement.lang=lg;document.write('<script src="/ax/trh_'+lg+'.js?v='+v+'"><\/script>')}}catch(e){}</script><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>@font-face{font-family:"DM Sans";src:url(/figtree-ox-latin.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+<html lang="de"><head><meta charset="utf-8"><title>Training</title><script>try{var lg=parent.OXTRH.lg,v={"en": "34dffea3", "fr": "20ed1936"}[lg];if(v){document.documentElement.lang=lg;document.write('<script src="/ax/trh_'+lg+'.js?v='+v+'"><\/script>')}}catch(e){}</script><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>@font-face{font-family:"DM Sans";src:url(/figtree-ox-latin.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 /* Blau, der Standard seit 29.12.2026, berechnet aus farben_tr.js. Gilt nur, bis farben_tr.js läuft, das danach Farben und Muskelton setzt. --tkn/--tkt Knöpfe, --tbf Balken, --tbb Links, --tmf färbt das Rot der Muskelbilder um, --tme das der Übungsfilme */
 :root{--tvl:linear-gradient(180deg,#0073e6,#0063c8);--tvi:#ffffff;--tak:#ffffff;--tat:#16181c;--tkn:#0073e6;--tkt:#ffffff;--tbf:#0073e6;--tbt:#ffffff;--tbb:light-dark(#007fff,#0d85ff);--tme:none;--tbl:light-dark(#e8f3ff,#143251);--tbm:light-dark(#80bfff,#0d4e90);--tmf:none}
 /* Handy-Hülle Training: Masse aus Andrins Aufnahmen 26.12. (402 pt breit): Rand 16, Kopf 52, Karte 16, Knopf 44, Leiste 60 */
@@ -1378,6 +1378,22 @@ A.svok=(alt=>()=>{const w=S.W;if(w&&!w.fuer&&w.rid===S.nx)S.nx=0;alt()})(A.svok)
 Object.assign(window,{progS_:progS,baue,GO_,NE_,BES,minR,MU_,LB,LS2,LSF,linS,besch,blR,blV,bes_,bL_,BEH,ST_}); /* für trh_check */
 /* ---------- Einstiege von aussen ---------- */
 const stt_=PA.start||'';if(!S.W||stt_==='leer'){const [q,i]=[stt_.split(':')[0],stt_.slice(stt_.indexOf(':')+1)];if(q==='k'&&KU.some(k=>k.id===i))setTimeout(()=>A.kst(i),0);else if(q==='cp'&&KU.some(k=>k.id===i))S.st=[{v:'cl'},{v:'cp',id:i}];else if(q==='wd'){const h=H.find(h=>h.at===i);if(h)S.st=[{v:'tr'},{v:'wd',id:h.id}]}else if(q==='pgi')S.st=[{v:'tr'},{v:'pgi'}];else if(q==='pr')S.st=[{v:'pr'}];else if(q==='home')S.st=[{v:'tr'},{v:'home'}];else if(q==='leer'&&!S.W)setTimeout(()=>A.leer(),0)}
+/* ---------- «Ich trainiere» mit eigenem Konto (Chat 8, 30.12.) ---------- */
+if(PA.kt){
+ /* Nur Start, Training und Profil. Kunden und das Menü von Oxivo gehören nicht dazu */
+ V.tr=(alt=>t=>alt(t).replace(/<button class="bt" data-a="(?:kdz|tst)">[\s\S]*?<\/button>/g,''))(V.tr);
+ leiste=(alt=>()=>{alt();const d=$('#dk');if(d.className==='weg')return;const r=S.st[0].v,i=r==='pr'?2:r==='home'?0:1;d.className='fuenf drei';d.innerHTML=[['home','home','Start'],['tr','han','Training'],['pr','per','Profil']].map(([v,c,n],j)=>`<button data-a="tab|${v}" class="${j===i?'an':''}" ${j===i?'aria-current="page"':''}>${I[c]}<span>${n}</span></button>`).join('')})(leiste);
+ /* Antworten aus dem neuen Start: direkt zum Ring, dann das Programm. Zurück führt zu den Fragen, alles bleibt änderbar */
+ if(PA.onb&&!S.W){const p=PA.onb;S.pvs={...p,gl:[...(GO_[p.o]||GO_.g)],i:FR_.length};S.st=[{v:'tr'},{v:'pv'}];setTimeout(()=>A.pvr(),0)}
+ const K=PA.kto,TG=['Mo','Di','Mi','Do','Fr','Sa','So'],zz=n=>String(n).padStart(2,'0'),rt=r=>r?r.d.slice().sort().map(t=>TG[t]).join(', ')+', '+zz(r.st)+':'+zz(r.mi):'Aus';
+ V.se=(alt=>()=>{const r=K.lies().rem,s=K.stand(),v=K.wer()==='VOR';return alt().replace('<div class="sec">Daten</div><div class="bk">',m=>(K.remDa()?`<div class="sec">Erinnerung</div><div class="bk">${zl('An das Training erinnern',{a:'ero',i:I.kal,w:rt(r)})}</div>`:'')+m).replace(/<p class="g kl p" style="padding-top:14px">Sprache/,m=>`<p class="g kl p" style="padding-top:12px">${v?'Vorschau: Diese Trainings bleiben nur auf diesem Gerät.':s.n||!s.g?'Noch nicht alles in deinem Konto gesichert.':'In deinem Konto gesichert.'}</p>`+m)})(V.se);
+ A.ero=()=>{const r=K.lies().rem;S.er=r?{d:[...r.d],z:zz(r.st)+':'+zz(r.mi)}:{d:[],z:'18:00'};geh('se_er')};
+ V.se_er=()=>{const e=S.er||{d:[],z:'18:00'};return kopf('Erinnerung')+`<p class="g p" style="padding-top:6px">An diesen Tagen meldet sich dein iPhone zur gewählten Zeit.</p><div class="p" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding-top:14px">${TG.map((t,i)=>`<button class="ka" style="min-height:48px;padding:0;text-align:center;justify-content:center;font-weight:650;${e.d.includes(i)?'background:var(--i);color:var(--b)':''}" data-a="ert|${i}" aria-pressed="${e.d.includes(i)}">${t}</button>`).join('')}</div><div class="p" style="padding-top:14px"><label class="g" for="erz">Uhrzeit</label><input id="erz" class="fe" type="time" value="${e.z}" style="width:100%;margin-top:6px"></div>`+fuss(`<button class="bt d gr2" data-a="ers" ${e.d.length?'':'disabled'}>Speichern</button>${K.lies().rem?'<button class="bt gr2" data-a="era">Ausschalten</button>':''}`)};LEI.se_er=9;
+ document.addEventListener('input',e=>{if(e.target.id==='erz'&&e.target.value)S.er.z=e.target.value});
+ A.ert=i=>{const d=S.er.d,j=d.indexOf(+i);j<0?d.push(+i):d.splice(j,1);K_.hp('sel');mal()};
+ A.ers=async()=>{const [h,m]=S.er.z.split(':').map(Number),r=await K.rem([...S.er.d],h,m);if(!r.ok)return toast('inf','Mitteilungen','Mitteilungen sind für Oxivo ausgeschaltet. Erlaube sie in den iPhone-Einstellungen unter Mitteilungen, Oxivo.');zur();toast('ok','Erinnerung gespeichert',rt(K.lies().rem))};
+ A.era=async()=>{await K.remAus();zur();toast('ok','Erinnerung ausgeschaltet')};
+}
 }
 
 /* ---- Seite «Was dahinter steckt» (Auftrag Andrin 27.12. 14:20: studienbasiert, Aufbau wie im Video, eigene Texte). Nur im App-Bau, nach huelle_prog.js ----
