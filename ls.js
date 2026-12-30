@@ -1374,6 +1374,20 @@ html[data-theme=dark] #lsov .ls2.g{background:#173a27;color:#9fe0b8}html[data-th
 #lsov fieldset.lfs .lsc button{background:var(--kr,#fff)!important;background:color-mix(in srgb,var(--sc) 11%,var(--kr,#fff))!important;border-color:rgba(127,127,127,.25)!important;border-color:color-mix(in srgb,var(--sc) 35%,transparent)!important;color:var(--sc)!important;font-weight:800}
 #lsov fieldset.lfs .lsc button[aria-pressed=true]{background:var(--sc)!important;border-color:var(--sc)!important;color:#fff!important;box-shadow:0 1px 2px rgb(16 18 24/.06) !important;box-shadow:0 1px 2px rgb(16 18 24/.06) !important;transform:scale(1.04)}
 html[data-theme=dark] #lsov fieldset.lfs .lsc button:not([aria-pressed=true]){color:var(--sc)!important;color:color-mix(in srgb,var(--sc) 55%,#fff)!important}
+#lsov .lbody.lbody fieldset.lfs:nth-of-type(n),#lsov .lnav.lnav button:nth-child(n){--la:light-dark(#2c2e33,#f1f3f5)}
+#lsov .lbody.lbody fieldset.lfs{box-shadow:none}#lsov .lbody.lbody fieldset.lfs .lwhy{font-style:normal}
+#lsov.lw,#lsov .lw{--lf:light-dark(#f2f4f7,#26292e)}
+html body #lsov .lbody fieldset.lfs .lsn.lsn{background:var(--lf)!important;color:var(--ink)!important;box-shadow:none!important;border-radius:8px;font-weight:600}
+html body #lsov .lbody fieldset.lfs legend .lst.lst{color:var(--ink);font-size:17px;font-weight:600}
+html body #lsov .lnav.lnav button em{background:var(--lf)!important;color:var(--sub)!important;font-weight:600}
+html body #lsov .lnav.lnav button.part em{background:var(--lf)!important;color:var(--ink)!important}
+html body #lsov .lnav.lnav button.full em{background:light-dark(#d5d9de,#454b54)!important;color:var(--ink)!important}
+html body #lsov .lnav.lnav button.cur{background:none!important;border-color:transparent!important;color:var(--ink)!important}
+html body #lsov .lnav.lnav button.cur em{background:var(--la)!important;color:light-dark(#fff,#16181c)!important}
+html body #lsov .lbody fieldset.lfs :is(.lyn,.lsc,.lchips) button[aria-pressed=true]{background:var(--la)!important;border-color:var(--la)!important;color:light-dark(#fff,#16181c)!important;box-shadow:none!important;transform:none}
+html body #lsov .lbody fieldset.lfs .lsc button:not([aria-pressed=true]){background:var(--lf)!important;border-color:transparent!important;color:var(--ink)!important;font-weight:600}
+html body #lsov :is(.ltabs button,button[data-lskz])[aria-pressed=true]{background:var(--lf)!important;border-color:transparent!important;color:var(--ink)!important;box-shadow:none!important}
+html body #lsov .lbody fieldset.lfs .lq.done>span:first-child::before{background-color:light-dark(#2c2e33,#7d838c)!important}
 #lsov .lgoal{margin:8px 0 12px;background:var(--kr,#fff);border:1px solid var(--krb,#e6e6e3);border-radius:16px;padding:12px 14px}#lsov .lgoal>label{display:flex}#lsov .lgdr{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;margin-top:8px}#lsov .lgdd{flex:0 0 120px;min-width:0}#lsov .lgdd input{width:100%}#lsov .lgdq{display:flex;gap:5px;flex-wrap:wrap;padding-bottom:4px}#lsov .lgdq .lb{min-height:40px;padding:4px 9px;font-size:12px;white-space:nowrap}
 #lsov .lwz .lb.lgo{animation:lsgo .75s ease}@keyframes lsgo{0%,100%{transform:none}50%{transform:scale(1.06);box-shadow:0 0 0 6px transparent;box-shadow:0 0 0 6px color-mix(in srgb,#5fb85a 30%,transparent)}}
 @media (prefers-reduced-motion:reduce){#lsov .lwz .lb.lgo{animation:none}}
