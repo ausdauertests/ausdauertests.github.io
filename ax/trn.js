@@ -783,11 +783,12 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 window.OXKE={frei:frei,echt:echt,huelle:huelle,los:los,erst:erst,alles:alles,stand:stand};
 setTimeout(los,3000);setInterval(function(){if(frei()&&!document.hidden&&(stand().n||Date.now()-ZT>3e5))los()},15000);document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(los,1500)});
 })();
+/* Trainer und Dozierende: seit der Öffnung (Chat 8, 31.12.2026) bleiben eigene Trainings auf dem Gerät. Puls, Gewicht und Beschwerden sind Gesundheitsdaten, der Datenschutztext verlangt eine Einwilligung. Erst nach einer Frage in der App wieder öffnen. */
 (function(){if(window.OXTS)return;
 var SK='oxivo-trsyn',ME='oxivo-me-kd',TP='oxivo-kptpl',OW='oxivo-kxown',AU='oxivo-trh-au',AP='oxivo-trh-ap',EI='oxivo-trh',H=document.documentElement;
 var J=function(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},cp=function(o){return JSON.parse(JSON.stringify(o))},W=function(a,b,c){return window.oxW?window.oxW(a,b,c):a};
 var hs=function(v){var t=JSON.stringify(v),h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)+t.length.toString(36)};
-var konto=function(){try{var a=window.oxAcc&&window.oxAcc();return a&&(a.s==='admin'||(a.s==='coach'||a.s==='doz')&&(localStorage.getItem('oxivo-trt')==='1'||!!window.oxUpd&&oxUpd()))&&!/^gratis$/i.test(a.c||'')&&window.oxDB&&!H.classList.contains('oxkz')?a.c:null}catch(e){return null}};
+var konto=function(){try{var a=window.oxAcc&&window.oxAcc();return a&&(a.s==='admin'||(a.s==='coach'||a.s==='doz')&&localStorage.getItem('oxivo-trt')==='1')&&!/^gratis$/i.test(a.c||'')&&window.oxDB&&!H.classList.contains('oxkz')?a.c:null}catch(e){return null}};
 var offen=function(){return !!document.getElementById('trhu')||H.classList.contains('trpgon')},lk=function(l){return 'tr-l:'+String(l.at||[l.d,l.y,l.m].join('|')).slice(0,70)};
 var arr=function(k){var a=J(k,[]);return Array.isArray(a)?a:[]};
 /* Eigene Übung: zu grosse Bilder bleiben nur auf dem Gerät, die Übung selbst geht hoch */
