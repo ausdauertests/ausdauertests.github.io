@@ -122,7 +122,9 @@ async function remAus(){var P=LN(),s=lies();if(s.rem&&wer()&&roh(wer())){delete 
 /* Apple Health: liest Geburtsdatum, Geschlecht, Grösse und Gewicht, einmal und nur nach dem Tippen */
 var AH=function(){try{var C=window.Capacitor,P=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.OxHealth;return P&&typeof P.read==='function'?P:null}catch(e){return null}};
 async function health(){var P=AH();if(!P)return null;try{return await P.read({})||{}}catch(e){return null}}
-window.OXTK={wer:wer,lies:lies,los:los,stand:stand,hat:hat,huelle:huelle,merk:merk,auf:auf,ab:ab,weg:weg,wegVor:wegVor,rem:rem,remAus:remAus,remDa:function(){return !!LN()},ahDa:function(){return !!AH()},health:health};
+/* Follower (db/konto_folgen.sql). Nur mit echtem Konto, die Vorschau sendet nichts */
+function fo(fn,b){var c=wer();return c&&c!=='VOR'&&/^(ich|profil|weg|such|liste|tun|prof|vgl|meld|feed|like|komm|komm_weg|neu)$/.test(fn)?KT().rpc('fo_'+fn,b):Promise.resolve({ok:false,err:'sitzung'})}
+window.OXTK={fo:fo,wer:wer,lies:lies,los:los,stand:stand,hat:hat,huelle:huelle,merk:merk,auf:auf,ab:ab,weg:weg,wegVor:wegVor,rem:rem,remAus:remAus,remDa:function(){return !!LN()},ahDa:function(){return !!AH()},health:health};
 setInterval(function(){var c=wer();if(c&&c!=='VOR'&&roh(c)&&!document.hidden&&(stand().n||Date.now()-ZT>3e5))los()},15000);document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(los,1500)});
 })();
 
