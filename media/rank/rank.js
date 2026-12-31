@@ -44,7 +44,7 @@ function up2(from,to,p0,p1){busy=true;MUTE=ton0();pre(to);const M=PRE;PRE=null;c
  if(!still){F.appendChild(v);S.film=1;v.addEventListener('playing',()=>F.classList.add('ok'));v.addEventListener('error',()=>{if(S.ph<1){S.still();S.name()}});S.play()}
  else{S.still();S.name()}
  (function f(){if(S.dead)return;const n=performance.now(),t=v.currentTime||0;if(S.film){if(S.ph<1){if(t>=(S.w?NQ:NH)[to])S.name();else if(!t&&n-t0>9000){v.remove();S.still();S.name()}}}
-  if(S.ph===1){const k=Math.max(0,Math.min(1,(n-S.tn-1300)/1100));S.set(k);if(n-S.tn>3100)S.loot()}window.__r3t=t;requestAnimationFrame(f)})();
+  if(S.ph===1){const k=Math.max(0,Math.min(1,(n-S.tn-400)/900));S.set(k);if(n-S.tn>1500)S.loot()}window.__r3t=t;requestAnimationFrame(f)})();
  const sk=()=>{if(S.dead)return;if(S.ph>1)return end();if(S.film)F.classList.add('st');fade(v,500);S.loot()};S.skip=sk;$('skip').onclick=e=>{e.stopPropagation();sk()};$('go').onclick=e=>{e.stopPropagation();end()};
  let lt=0;o.addEventListener('click',()=>{if(S.zu&&S.ph<2){S.zu=0;v.muted=false}});o.addEventListener('pointerup',e=>{if(e.target.closest('button,a,[role=switch]')||S.ph>1)return;const n=performance.now();if(n-lt<400){lt=0;sk()}else lt=n})}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&busy&&ST){e.stopImmediatePropagation();ST.skip()}},true);
