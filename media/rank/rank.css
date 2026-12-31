@@ -211,7 +211,7 @@ html body .oxr .r3bo summary{font-size:14px;font-weight:700;color:var(--ink);mar
 /* Während des Aufstiegs die App dahinter nicht mitzeichnen (flüssig auf älteren Handys) */
 html.r3on body>*:not(#oxr-stage){visibility:hidden!important}html.r3on body>*:not(#oxr-stage),html.r3on body>*:not(#oxr-stage) *{animation-play-state:paused!important}
 
-html body #rkout .oxr{--ink:#f4f6fb;--sub:#b3bccd;--line:rgb(255 255 255/.14);--card:#11141b}
+html body #rkout:not(.nvrk *) .oxr{--ink:#f4f6fb;--sub:#b3bccd;--line:rgb(255 255 255/.14);--card:#11141b}
 html[data-role]:root body #rkgain#rkgain.r3k.r3pr{display:grid!important}
 #rkgain .r3gr{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:7px;padding-top:7px;border-top:1px solid rgba(128,132,142,.28);font-size:14px;font-weight:700;line-height:1.3}#rkgain.r3mi .rkgt em{color:inherit!important;-webkit-text-fill-color:currentColor}
 /*<RANG3*/
