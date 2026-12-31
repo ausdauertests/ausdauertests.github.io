@@ -144,7 +144,7 @@ function auf(p,zu,fehler,k){var w=wer();if(!w)return fehler&&fehler();remNeu();v
  /* neues Gerät: zuerst holen, höchstens 4 s */
  if(w!=='VOR'&&proStand()&&navigator.onLine!==false)proNeu();if(w==='VOR'||navigator.onLine===false||lies().sp['oxivo-trh-w'])return go();var da=roh(w)&&roh(w).t&&proStand(),c=kcL().D;if(da&&!c){kcHol();return go()}Promise.race([Promise.all([da?0:los(),kcHol(),da?0:proNeu()]),new Promise(function(r){setTimeout(r,da?2000:4000)})]).then(go,go)}
 /* Abmelden: erst sichern, dann die Kopie auf dem Gerät weg. Ohne Netz bleibt sie für dieses Konto liegen und wird beim nächsten Anmelden gesichert */
-async function ab(){var c=wer();if(!c||c==='VOR')return;await Promise.race([los(),new Promise(function(r){setTimeout(r,6000)})]);if(!stand().n)try{localStorage.removeItem(PX+c)}catch(e){}if(!(kcL().q||[]).length)kcS(null);remAus()}
+async function ab(){var c=wer();if(!c||c==='VOR')return;await Promise.race([los(),new Promise(function(r){setTimeout(r,6000)})]);if(!stand().n)try{localStorage.removeItem(PX+c)}catch(e){}try{localStorage.removeItem(PQ)}catch(e){}if(!(kcL().q||[]).length)kcS(null);remAus()}
 function weg(){var c=wer();if(c)try{localStorage.removeItem(PX+c);localStorage.removeItem(PX+'c-'+c)}catch(e){}remAus()}
 /* Konto löschen: danach ist die Nummer weg, darum vorher merken */
 function wegVor(){var c=wer();return function(){if(c)try{localStorage.removeItem(PX+c);localStorage.removeItem(PX+'c-'+c)}catch(e){}remAus()}}
