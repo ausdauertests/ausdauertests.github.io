@@ -214,4 +214,10 @@ html.r3on body>*:not(#oxr-stage){visibility:hidden!important}html.r3on body>*:no
 html body #rkout:not(.nvrk *) .oxr{--ink:#f4f6fb;--sub:#b3bccd;--line:rgb(255 255 255/.14);--card:#11141b}
 html[data-role]:root body #rkgain#rkgain.r3k.r3pr{display:grid!important}
 #rkgain .r3gr{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:7px;padding-top:7px;border-top:1px solid rgba(128,132,142,.28);font-size:14px;font-weight:700;line-height:1.3}#rkgain.r3mi .rkgt em{color:inherit!important;-webkit-text-fill-color:currentColor}
+/* Balken glänzen wie im Training (Andrin 31.12. 20:31): Metall in der Rangfarbe, Lichtkante, ruhiger Reflex */
+html .r3b,#cards .lkrkb{height:12px;border-radius:6px;overflow:hidden;background:#23262d linear-gradient(#15171b,#2b2f37)!important;box-shadow:inset 0 1px 2px rgb(0 0 0/.65)}
+#cards .lkrkb.glow{box-shadow:0 0 0 3px color-mix(in srgb,var(--bc,#f0c23b) 28%,transparent),0 0 18px 3px color-mix(in srgb,var(--bc,#f0c23b) 50%,transparent)}
+html .r3b i,#cards .lkrkb i,#cards .lkrkb.glow i{position:relative;overflow:hidden;border-radius:6px;animation:none;--b:var(--bc,var(--c2,#f0c23b));background:var(--b) linear-gradient(color-mix(in srgb,var(--b) 48%,#fff),color-mix(in srgb,var(--b) 82%,#fff) 34%,var(--b) 52%,color-mix(in srgb,var(--b) 72%,#000))!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.55),inset -7px 0 7px -4px rgb(255 255 255/.6)}
+html .r3b i::after,#cards .lkrkb i::after,.mdrk .rkbar i::after{content:"";position:absolute;inset:0;width:auto;left:0;background:linear-gradient(105deg,transparent 38%,rgb(255 255 255/.75) 50%,transparent 62%) 0 0/60% 100% no-repeat;transform:translateX(-70%);animation:r3gl 4.8s 1.1s cubic-bezier(.4,0,.3,1) infinite}@keyframes r3gl{0%{transform:translateX(-70%)}34%,100%{transform:translateX(110%)}}
+@media(prefers-reduced-motion:reduce){html .r3b i::after,#cards .lkrkb i::after,.mdrk .rkbar i::after{animation:none}}
 /*<RANG3*/
