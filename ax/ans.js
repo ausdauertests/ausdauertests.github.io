@@ -41,7 +41,7 @@ var kbDa=function(){return an()&&cur()==='coach'&&kbAn()&&H.dataset.role==='coac
 function kbAuf(n,f){if(!kbDa())return false;if(n){var k=String(n).trim().toLowerCase();try{if(!kdAll().some(function(c){return c&&String(c.n||'').trim().toLowerCase()===k}))return false}catch(e){return false}}
  try{oxNav2.go('kun')}catch(e){return false}var i=0,t=setInterval(function(){var K=window.OXKB;if(K&&K.S.on){clearInterval(t);if(n)K.auf(n);else if(K.S.fi!==(f||'')){K.S.fi=f||'';K.mal(1)}}else if(++i>60)clearInterval(t)},50);return true}
 var ok0=window.openKunde;if(ok0)window.openKunde=function(n){if(!kbAuf(n))ok0(n)};
-function schalt(j){st('oxivo-ans-tr',null);trZu();kb(j);st('oxivo-ans-neu',j?'1':null);st('oxivo-ans-als',null);st('oxivo-ans',null);st('oxivo-view',j?'coach':null);laden('coach')}
+function schalt(j){st('oxivo-ans-tr',null);trZu();kb(j);st('oxivo-ans-neu',j?'1':'0');st('oxivo-ans-als',null);st('oxivo-ans',null);st('oxivo-view',j?'coach':null);laden('coach')}
 
 var trDa=function(){return !!$('trhu')},trZu=function(){if(trDa())try{OXTR.zu()}catch(e){}},trNeu=function(){return liste().some(function(v){return v!=='training'&&(v===cur()?0:zahl(v))>0})},mFok=null,mOben=0;
 var tr={menu:function(y,f){mOben=y;mFok=f||null;men(0)},neu:trNeu};
