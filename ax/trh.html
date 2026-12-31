@@ -509,6 +509,23 @@ var gut=function(v){v=+v;return v>=25&&v<=250?v:0},letzt=function(L){L=(L||[]).s
 function last(k,t,kg,bw){kg=+kg||0;var f=AN[k]||0,b=gut(bw);if(t===0)return kg;if(t===3)return kg+b*f;if(t===2)return b&&f?b*f+kg:0;if(t===4)return b&&f?Math.max(0,b*f-kg):0;return 0}
 /* heutiges Gewicht einer Person: neuester Wert aus Körpermasse oder letztem Training */
 function akt(c,ms){var a=[];((c||{}).kpl||[]).forEach(function(l){if(l&&gut(l.bw))a.push([String(l.d).slice(0,10),l.bw])});/* am selben Tag gilt der gemessene Wert */(((c||{}).km||{}).g||[]).concat((ms||{}).g||[]).forEach(function(m){a.push([String(m[0]).slice(0,10),m[1]])});return letzt(a)}
+return {an:function(k){return AN[k]||0},art:function(k){return ART[k]||''},last:last,akt:akt,gut:gut,alle:AN}})();/* Körpergewicht bei Eigengewichtsübungen (Chat 2, Andrin 31.12.2026 00:18). Eine Quelle für Handy (trh.html) und PC (trn.js, krpn.js).
+   AN: Anteil des Körpergewichts, den eine Wiederholung bewegt. Nur Übungen mit Quelle, alle anderen zählen wie bisher.
+   M = gemessen mit Kraftmessplatte, B = berechnet aus Körperteilen, G = ganzes Gewicht (Konvention, wie bei Hevy).
+   Liegestütze 0.64, Knie 0.49, Füsse erhöht 0.70/0.74 (30/61 cm, hier 0.72), Hände erhöht 0.55/0.41 (30/61 cm, hier 0.48): Ebben 2011, 23 Personen, doi 10.1519/JSC.0b013e31820c8587
+   Schlingen-Liegestütze 0.70, Rudern unter der Stange und in Schlingen 0.73: Vural 2023, 12 Sportler, doi 10.1371/journal.pone.0291608
+   Kniebeugen und Ausfallschritte 0.88 (ohne beide Unterschenkel und Füsse, 11.4 bis 12.2 %), einbeinig und Aufsteigen 0.94, Wadenheben 0.97/0.99: de Leva 1996, doi 10.1016/0021-9290(95)00178-6
+   Das Gewicht steht im Training selbst (l.bw). Trainings ohne bw bleiben, wie sie waren. */
+window.OXKG=(function(){
+var AN={},Q={G:[1,'pull chin dips n266 n273 n306 n331 n347 n348 n363 n372 n373 n410 n421 n534 n535 pulm dipm n272'],
+ M:[.64,'push n230 n274 n350 n364 n365 n374 n587 n588',.49,'pusk',.72,'n228',.48,'n229 n532',.7,'slpu',.73,'n231 slro'],
+ B:[.88,'sqbw lunb n234 n235 n236 n279 n325 n340 n413 n419 n593 n651',.94,'stpb n233 n590',.97,'n399',.99,'calb']},ART={};
+Object.keys(Q).forEach(function(a){for(var i=0;i<Q[a].length;i+=2)Q[a][i+1].split(' ').forEach(function(k){AN[k]=Q[a][i];ART[k]=a})});
+var gut=function(v){v=+v;return v>=25&&v<=250?v:0},letzt=function(L){L=(L||[]).slice().sort(function(a,b){return String(a[0])<String(b[0])?-1:String(a[0])>String(b[0])?1:0});return L.length?gut(L[L.length-1][1]):0};
+/* bewegte Last einer Wiederholung in kg. t = Übungstyp: 0 kg, 2 nur Körper, 3 mit Zusatz, 4 mit Unterstützung */
+function last(k,t,kg,bw){kg=+kg||0;var f=AN[k]||0,b=gut(bw);if(t===0)return kg;if(t===3)return kg+b*f;if(t===2)return b&&f?b*f+kg:0;if(t===4)return b&&f?Math.max(0,b*f-kg):0;return 0}
+/* heutiges Gewicht einer Person: neuester Wert aus Körpermasse oder letztem Training */
+function akt(c,ms){var a=[];((c||{}).kpl||[]).forEach(function(l){if(l&&gut(l.bw))a.push([String(l.d).slice(0,10),l.bw])});/* am selben Tag gilt der gemessene Wert */(((c||{}).km||{}).g||[]).concat((ms||{}).g||[]).forEach(function(m){a.push([String(m[0]).slice(0,10),m[1]])});return letzt(a)}
 return {an:function(k){return AN[k]||0},art:function(k){return ART[k]||''},last:last,akt:akt,gut:gut,alle:AN}})();
 /* Farbwahl im Training (Andrin 27.12. 03:11: nur seine eigenen vier Farben, für alle): eine Quelle für Startseite, PC (trn.js) und Handy-Rahmen (trh.html). Gespeichert in oxivo-trfarbe, ohne Eintrag gilt die erste (bis das Skript läuft farbe_tr.css) */
 window.OXF=(()=>{
@@ -535,7 +552,9 @@ const farben=(w,D)=>{const karte=D?'#1a1c20':'#ffffff',grund=D?'#0a0b0d':'#f1f2f
 // Blau wie bei Hevy ist seit 29.12.2026 (Andrin 19:29) der Standard. Nur die Muskelfigur wird blau, die Übungsfilme bleiben im Original (--tme)
 const BLAU='#007fff';const LS='oxivo-trfarbe',FE_=['k','n','b','m'],ok=w=>!!w&&['k','n','b'].every(q=>/^#[0-9a-f]{6}$/.test(w[q]))&&(w.m==='orig'||/^#[0-9a-f]{6}$/.test(w.m)),std=()=>aus(P[0][1][0]);
 const lies=()=>{try{const w=JSON.parse(localStorage.getItem(LS)||'null');return ok(w)&&P[0][1].some(q=>gleich(aus(q),w))?w:null}catch(e){return null}},gleich=(a,b)=>['k','n','b','m','l','gk','gn'].every(q=>(a[q]||0)==(b[q]||0));
-const wahl=()=>lies()||std();
+// Training mit einem Kunden (oxkl, trn.js): der Rahmen bleibt klassisch
+const kl=()=>{try{return parent!==window&&parent.document.documentElement.classList.contains('oxkl')}catch(e){return false}};
+const wahl=()=>kl()?aus(P[0][1].find(q=>q[0]==='Klassisch')):lies()||std();
 const setze=(D=document)=>{const w=wahl();let s=D.getElementById('oxfs'),v=D.getElementById('oxfv');
   // light-dark() folgt wie die übrigen Farben der Seite dem Hell-/Dunkelmodus
   const h=farben(w,0),d=farben(w,1),T=Object.keys(h).map(k=>k+':'+(h[k]==='url(#mf)'?'url(#oxmf)':h[k]===d[k]?h[k]:`light-dark(${h[k]},${d[k]})`)).join(';');if(!s){s=D.createElement('style');s.id='oxfs';D.head.append(s)}
