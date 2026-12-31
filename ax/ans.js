@@ -11,7 +11,7 @@ var VL={admin:['coach','training','schule','verw'],coach:['coach','training'],st
 
 var pc=function(){return H.classList.contains('oxtop')};
 var hd=function(){return Math.min(innerWidth,innerHeight)<600&&innerWidth<960};
-var an=function(){if(H.classList.contains('oxkz')||H.classList.contains('oxkzprev'))return false;var a=acc();return !!a&&(a.s==='admin'?gt('oxivo-ans-neu')==='1':gt('oxivo-ans-test')==='1')};
+var an=function(){if(H.classList.contains('oxkz')||H.classList.contains('oxkzprev'))return false;var a=acc();return !!a&&(a.s==='admin'?gt('oxivo-ans-neu')==='1':gt('oxivo-ans-test')==='1'||!!window.oxUpd&&oxUpd())};
 var rolle=function(){if(adm()){var v=gt('oxivo-ans-als');return VL[v]&&v!=='admin'?v:'admin'}var r=H.dataset.role;return VL[r]&&r!=='admin'?r:'coach'};
 var liste=function(){return VL[rolle()].filter(function(v){return v!=='training'||hd()&&!!(window.OXTR&&OXTR.darf&&OXTR.darf())})};
 var cur=function(){var v=gt('oxivo-ans'),L=VL[rolle()];return v!=='training'&&L.indexOf(v)>=0?v:L[0]};
@@ -33,7 +33,7 @@ function geh(v){menZu();if(v==='training'){st('oxivo-ans-tr','1');if(!trDa())try
 function als(r){menZu();trZu();st('oxivo-ans-tr',null);st('oxivo-ans-als',r==='admin'?null:r);var v=VL[r][0];st('oxivo-ans',v);st('oxivo-view',r==='admin'?RO[v]:r);laden(v)}
 
 function kb(j){if(j){if(gt('oxivo-ans-kb'))return;if(gt('oxivo-kb')==='1')st('oxivo-ans-kb','war');else{st('oxivo-kb','1');st('oxivo-ans-kb','neu')}}else{if(gt('oxivo-ans-kb')==='neu')st('oxivo-kb',null);st('oxivo-ans-kb',null)}}
-var kbAn=function(){return adm()&&gt('oxivo-kb')==='1'};
+var kbAn=function(){var a=acc();return !!a&&(a.s==='admin'&&gt('oxivo-kb')==='1'||a.s==='coach'&&!!window.oxUpd&&oxUpd()&&!(window.oxIsB&&oxIsB(a.c)))};
 
 var kbDa=function(){return an()&&cur()==='coach'&&kbAn()&&H.dataset.role==='coach'};
 function kbAuf(n,f){if(!kbDa())return false;if(n){var k=String(n).trim().toLowerCase();try{if(!kdAll().some(function(c){return c&&String(c.n||'').trim().toLowerCase()===k}))return false}catch(e){return false}}
