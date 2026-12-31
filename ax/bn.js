@@ -30,7 +30,7 @@ const wahl=()=>kl()?aus(P[0][1].find(q=>q[0]==='Klassisch')):lies()||std();
 const setze=(D=document)=>{const w=wahl();let s=D.getElementById('oxfs'),v=D.getElementById('oxfv');
   // light-dark() folgt wie die übrigen Farben der Seite dem Hell-/Dunkelmodus
   const h=farben(w,0),d=farben(w,1),T=Object.keys(h).map(k=>k+':'+(h[k]==='url(#mf)'?'url(#oxmf)':h[k]===d[k]?h[k]:`light-dark(${h[k]},${d[k]})`)).join(';');if(!s){s=D.createElement('style');s.id='oxfs';D.head.append(s)}
-  s.textContent=`:root:root:root{${T}}`;rolle(D);if(D===document&&window===window.top)try{const c=JSON.stringify({c:s.textContent+D.getElementById('oxfr').textContent,r:ring()});gleich(w,std())?localStorage.removeItem('oxivo-fcss'):localStorage.getItem('oxivo-fcss')!==c&&localStorage.setItem('oxivo-fcss',c);const v0=D.getElementById('oxf0');v0&&v0.remove()}catch(e){}try{D===document&&window.oxTh.hart()}catch(e){}
+  s.textContent=`:root:root:root{${T}}`;rolle(D);if(D===document&&window===window.top)try{const c=JSON.stringify({c:s.textContent+D.getElementById('oxfrol').textContent,r:ring()});gleich(w,std())?localStorage.removeItem('oxivo-fcss'):localStorage.getItem('oxivo-fcss')!==c&&localStorage.setItem('oxivo-fcss',c);const v0=D.getElementById('oxf0');v0&&v0.remove()}catch(e){}try{D===document&&window.oxTh.hart()}catch(e){}
   if(!v&&D.body){v=D.createElement('div');v.id='oxfv';v.style.cssText='position:absolute;width:0;height:0;overflow:hidden';D.body.append(v)}if(v)v.innerHTML=w.m==='orig'?'':`<svg width="0" height="0" aria-hidden="true"><filter id="oxmf" color-interpolation-filters="sRGB"><feColorMatrix values="${muskel(w.m)}"/></filter></svg>`};
 // Farbe für alle Rollen (A, 31.12., Andrin 00:25 «es starten alle in champagner»): Ring, Kopfkarte, Profilbild, EKG. Lernende mit gewählter Rangfarbe (data-rkon) behalten diese
 const hsl=h=>{const[r,g,b]=rgb(h).map(v=>v/255),x=Math.max(r,g,b),n=Math.min(r,g,b),d=x-n,l=(x+n)/2;return[Math.round((d?(x===r?(g-b)/d+(g<b?6:0):x===g?(b-r)/d+2:(r-g)/d+4)*60:0))%360,d?d/(1-Math.abs(2*l-1))*100:0,l*100]},hx=(h,s,l)=>{s/=100;l/=100;const f=n=>{const k=(n+h/30)%12,a=s*Math.min(l,1-l);return 255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))};return hex([f(0),f(8),f(4)])};
@@ -38,7 +38,7 @@ const hsl=h=>{const[r,g,b]=rgb(h).map(v=>v/255),x=Math.max(r,g,b),n=Math.min(r,g
 const eigen=b=>({t:'Eigene',k:b,n:b,b,m:'#c66253',l:1,gk:1,gn:0,e:1}),stufen=b=>{const[h,s,l]=hsl(b);return[hx(h,Math.min(100,s*1.05),l*.38),b,hx(h,Math.min(100,s*.92),l+(100-l)*.36),hx(h,Math.min(100,s*.9),95)]},ed=(w=wahl())=>w.e?stufen(w.b):ED[w.t]||ED.Champagner;
 const darf=()=>{try{const a=(window.oxAcc||window.parent.oxAcc)();return !a||a.s==='admin'}catch(e){return true}};
 const ring=()=>{const e=ed();return[mi(e[2],e[3],.35),e[1],e[0]]};
-const rolle=(D=document)=>{const e=ed(),r=ring(),d=ko('#ffffff',e[1])>=4.4;let s=D.getElementById('oxfr');if(!s){s=D.createElement('style');s.id='oxfr';D.head.append(s)}
+const rolle=(D=document)=>{const e=ed(),r=ring(),d=ko('#ffffff',e[1])>=4.4;let s=D.getElementById('oxfrol');if(!s){s=D.createElement('style');s.id='oxfrol';D.head.append(s)}
   const t=`html[data-role]:root:root:root:not([data-role=stud][data-rkon]){--mA:${r[0]};--mB:${r[1]};--mC:${r[2]};--mT:${d?'#fff':'#16181c'};--mTi:${d?'#141414':'#fff'};--met:linear-gradient(135deg,${r[2]},${r[1]} 35%,${mi(r[1],r[0],.55)} 50%,${r[1]} 65%,${r[2]})}html:root:root:root{--bnak:light-dark(${dunkler(e[1],'#e4e7ec',3)},${e[2]})}`;if(s.textContent!==t)s.textContent=t;try{D===document&&window.oxLogoSet&&window.oxLogoSet(D.documentElement.dataset.role)}catch(x){}};
 const nimm=w=>{try{if(!w||gleich(w,std()))localStorage.removeItem(LS);else localStorage.setItem(LS,JSON.stringify(w))}catch(e){return false}return true};
 return {ED,ed,eigen,hsl,hx,ring,rolle,P:P.map(([g,L])=>[g,L.map(aus)]),farben,muskel,lies,wahl,gleich,setze,nimm,ok}})();
@@ -135,7 +135,7 @@ document.addEventListener('input',function(e){var t=e.target;if(!t||!t.dataset||
 /* Wahl wandert mit dem Konto auf die anderen Geräte (set:acol, pg.js). Wer als Pro «Rubinrot» gewählt hatte, behält Rubin */
 var KF='oxivo-farbwahl',lg=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
 window.oxFarbMerk=function(){var w=OXF.wahl();try{localStorage.setItem(KF,w.e?w.b:w.t)}catch(e){}try{window.synSoon&&synSoon()}catch(e){}};
-window.oxFarbNimm=function(f){var w=/^#[0-9a-f]{6}$/.test(f)?(adm()?OXF.eigen(f):null):OXF.P[0][1].filter(function(q){return q.t.toLowerCase()===f.toLowerCase()})[0];if(!w||OXF.gleich(w,OXF.wahl()))return;OXF.nimm(w);OXF.setze();neu()};
+window.oxFarbNimm=function(f){if(!f){OXF.nimm(OXF.P[0][1][0]);OXF.setze();neu();return}var w=/^#[0-9a-f]{6}$/.test(f)?(adm()?OXF.eigen(f):null):OXF.P[0][1].filter(function(q){return q.t.toLowerCase()===f.toLowerCase()})[0];if(!w||OXF.gleich(w,OXF.wahl()))return;OXF.nimm(w);OXF.setze();neu()};
 (function(){if(lg('oxivo-procol')==='rubin'&&!lg(KF)&&!lg('oxivo-trfarbe')&&H.classList.contains('oxpro')){OXF.nimm(OXF.P[0][1].filter(function(q){return q.t==='Rubin'})[0]);OXF.setze();oxFarbMerk()}
  else if(lg(KF))oxFarbNimm(lg(KF));else if(lg('oxivo-trfarbe'))oxFarbMerk();
  try{localStorage.removeItem('oxivo-procol')}catch(e){}})();
