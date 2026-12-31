@@ -2722,7 +2722,7 @@ const uS_=(k,x)=>{const s={nurK:1,n:'',nr:H.length,rg:0,pt:0,h:[],v:0,w:0,rk:0,a
  if(k==='jahr'){s.E.jahr=jS_(x,H.filter(h=>h.d.getFullYear()===x));s.ti='Dein '+x;s.un=x===HE.getFullYear()?'Bis heute':'Das ganze Jahr';return s}
  const L=zwi(x,new Date(x.getFullYear(),x.getMonth()+1,1)),m=mS_(x,L);if(m.voll)s.E.voll=m.voll;s.E.monat=m.monat;s.ti='Dein '+MO[x.getMonth()];s.un=+mon_(HE)===+x?'Bis heute':String(x.getFullYear());s.kM=x;return s};
 /* Ältere Prüfskripte sehen mit __endAlt die Seite darunter */
-const ALT_=()=>!!parent.__endAlt;let EL_=null;const lad_=()=>EL_??=new Promise((r,f)=>{const c=document.createElement('script');c.src='/ax/ende.js?v=8db96ae2';c.onload=()=>r(window.OXE);c.onerror=()=>{EL_=null;c.remove();f()};document.head.append(c)}),
+const ALT_=()=>!!parent.__endAlt;let EL_=null;const lad_=()=>EL_??=new Promise((r,f)=>{const c=document.createElement('script');c.src='/ax/ende.js?v=17d4b38c';c.onload=()=>r(window.OXE);c.onerror=()=>{EL_=null;c.remove();f()};document.head.append(c)}),
  opt_=zu=>{return {w:S.sx==='w',hap:k=>K_.hp?.(k==='sel'?'sel':k),zu}},
  auf_=(s,zu,k,foto)=>lad_().then(O=>O.auf(s,{...opt_(zu),k,foto})).catch(()=>{toast('inf','Karten laden gerade nicht','Prüf das Netz und versuch es nochmals.')});
 Object.assign(A,{teilen:(alt=>i=>{const h=H.find(q=>q.id===i);if(ALT_())return alt(i);if(h)auf_(eS_(h))})(A.teilen),eMo:a=>{const [j,m]=a.split(',').map(Number),x=new Date(j,m,1),s=uS_('monat',x);auf_(s,null,s.E.voll?['voll','monat']:['monat'])},eJa:j=>auf_(uS_('jahr',+j),null,['jahr']),eTe:i=>{const L=TS_()[+i],b=L?.at(-1),a=L?.at(-2);if(a)auf_(uS_('test',test_(a,b)),null,['test'])},eWg:k=>{S.ewg=[...new Set([...(S.ewg||[]),k])].slice(-12);mal()},

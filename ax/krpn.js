@@ -275,7 +275,7 @@ function pMit(){var L=NAT('LocalNotifications');if(!L)return;var S=TR&&TR.S,ru=S
  if(mSt==='granted'){los();return}still(function(){return L.checkPermissions().then(function(p){if(p&&/^prompt/.test(p.display)&&!pMit.f){pMit.f=1;return L.requestPermissions()}return p}).then(function(p){mSt=p&&p.display||'';if(mSt==='granted')los()})})}
 function pLive(end){var P=NAT('OxNative');if(!P||!P.live)return;if(end||!TR||TR.S.ed){if(lOn){lOn=0;lK='';still(function(){return P.live({op:'end'})})}return}var S=TR.S,q=naechst(),p=S.ru>Date.now(),h=p?0:Math.round((hrNow()||0)/3)*3,o={title:S.nm||TN(TR.K,Math.max(0,TR.K.T.findIndex(function(t){return t.i===TR.T.i}))),person:'',stage:p?W('Pause','Rest','Pause'):q?q.s+(q.l?' · '+q.l:''):W('Alles geschafft','All done','Tout est fait'),next:q?(p?W('Danach: ','Next: ','Ensuite : ')+q.x+', '+q.s:q.x):'',run:true,start:S.t,hr:h,shown:''};if(p){o.end=S.ru;o.stageEnd=S.ru}var k=JSON.stringify(o);if(lOn&&k===lK)return;lK=k;o.op=lOn?'update':'start';lOn=1;still(function(){return P.live(o)})}
 /* Töne auch bei Stummschalter, Musik läuft weiter */
-var aud=function(on){var P=NAT('OxNative');if(P&&P.audio)still(function(){return P.audio({mode:on&&eg().t!=='au'?'test':'normal'})})};
+var aud=function(on){var P=NAT('OxNative');if(P&&P.audio)on&&eg().t!=='au'&&still(function(){return P.audio({mode:'test'})})};
 function pz(){pMit();pLive()}
 function lock(on){try{if(on&&navigator.wakeLock&&!WL)navigator.wakeLock.request('screen').then(function(l){WL=l;l.addEventListener('release',function(){WL=null})}).catch(function(){});if(!on&&WL){WL.release();WL=null}}catch(e){}}
 function sPut(){if(TR&&TR.S.ed||ED0)return;try{TR?localStorage.setItem(SK,JSON.stringify(TR.S)):localStorage.removeItem(SK)}catch(e){}}
