@@ -15,6 +15,8 @@ var an=function(){if(H.classList.contains('oxkz')||H.classList.contains('oxkzpre
 var rolle=function(){if(adm()){var v=gt('oxivo-ans-als');return VL[v]&&v!=='admin'?v:'admin'}var r=H.dataset.role;return VL[r]&&r!=='admin'?r:'coach'};
 
 var lt=function(){var a=acc();return !!a&&a.s==='stud'&&/~./.test(gt('oxivo-owner')||'')&&!!window.oxKKonb&&!!window.oxKontoAn&&oxKontoAn()},ltAuf=function(){oxKKonb(function(){OXONB.lern()})};
+
+var ltW=function(){var l=JSON.parse(gt('oxivo-ltr')||'null');if(!l||!l.u||l.p!==gt('oxivo-owner')||!gt('oxivo-konto-s'))return null;var d=gt('oxivo-ktt-'+l.u)||'';return d.indexOf('"oxivo-trh-w"')<0?null:(JSON.parse(d).sp||{})['oxivo-trh-w']};
 var liste=function(){return VL[rolle()].filter(function(v){return v!=='training'||hd()&&(!!(window.OXTR&&OXTR.darf&&OXTR.darf())||lt())})};
 var cur=function(){var v=gt('oxivo-ans'),L=VL[rolle()];return v!=='training'&&L.indexOf(v)>=0?v:L[0]};
 var nam=function(v){return {coach:'Coach',training:W('Training','Training','Entraînement'),schule:W('Schule','School','École'),verw:W('Verwaltung','Administration','Administration')}[v]};
@@ -50,7 +52,7 @@ function schalt(j){st('oxivo-ans-tr',null);trZu();kb(j);st('oxivo-ans-neu',j?'1'
 var trDa=function(){return !!$('trhu')},trZu=function(){if(trDa())try{OXTR.zu()}catch(e){}},trNeu=function(){return liste().some(function(v){return v!=='training'&&(v===cur()?0:zahl(v))>0})},mFok=null,mOben=0;
 var tr={menu:function(y,f){mOben=y;mFok=f||null;men(0)},neu:trNeu};
 
-function lauf(){var o=$('ansl'),q=null;if(an()&&!trDa()&&!H.classList.contains('oxkz'))try{q=JSON.parse(gt('oxivo-trh-w')||'null')}catch(e){}if(!q||!(Date.now()-q.t0<216e5)||liste().indexOf('training')<0){if(o){o.remove();H.classList.remove('anslon')}return}
+function lauf(){var o=$('ansl'),q=null;if(an()&&!trDa()&&!H.classList.contains('oxkz'))try{q=JSON.parse((lt()?ltW():gt('oxivo-trh-w'))||'null')}catch(e){}if(!q||!(Date.now()-q.t0<216e5)||liste().indexOf('training')<0){if(o){o.remove();H.classList.remove('anslon')}return}
  if(!o){o=document.createElement('button');o.id='ansl';o.type='button';document.body.appendChild(o);H.classList.add('anslon')}var s=Math.max(0,Math.floor((Date.now()-q.t0)/60000)),k=(q.n||'')+s;if(o.dataset.k!==k){o.dataset.k=k;o.innerHTML='<i></i><span><b></b><small>'+W('Läuft seit '+s+' min',s+' min so far','Depuis '+s+' min')+'</small></span><em>'+W('Zurück','Back','Retour')+'</em>';o.querySelector('b').textContent=q.n||'Training'}}
 
 function pcL(){if(!pc()||adm()||rolle()==='coach')return;var q=function(){return document.querySelector('#oxtop .oxtt')},t=q();if(!t)return;var w=tabs(),s=w?w.join():'-';if(t.dataset.anst===s)return;if(w||t.dataset.anst)try{oxTopBuild()}catch(e){}t=q();if(t)t.dataset.anst=s}
