@@ -27,7 +27,9 @@ var zahl=function(v){if(v===cur())return 0;try{
  if(v==='coach'){var P={},t=0;msAll().forEach(function(m){var k=(m.p||'').trim().toLowerCase();if(k&&(!P[k]||(m.d||'')>(P[k].d||'')))P[k]=m});Object.keys(P).forEach(function(k){var d=retestOf(P[k]);if(d&&st2Days(d)<=0)t++});return t}
  if(v==='schule'&&rolle()==='stud')return ASGS.filter(function(x){return !asgDone(x)}).length}catch(e){}return 0};
 
-var laden=function(v,pg){var dk=H.dataset.theme==='dark',r=RO[v]||'';try{sessionStorage.setItem('oxivo-kwgo',JSON.stringify({r:r==='coach'?'coach':'x',l:nam(v),bg:dk?'#121417':'#ffffff',pg:pg||'',t:Date.now()}))}catch(e){}location.hash='';location.reload()};
+var grund=function(dk){var b=H.classList.contains('bn');return dk?(b?'#0b0c0f':'#000000'):b?'#e4e7ec':'#ffffff'};
+var deck=function(r){try{sessionStorage.setItem('oxivo-kwgo',JSON.stringify({r:r==='coach'?'coach':'x',l:nam(r==='coach'?'coach':r==='all'?'verw':'schule'),bg:grund(H.dataset.theme==='dark'),pg:'',t:Date.now()}))}catch(e){}};
+var laden=function(v,pg){var dk=H.dataset.theme==='dark',r=RO[v]||'';try{sessionStorage.setItem('oxivo-kwgo',JSON.stringify({r:r==='coach'?'coach':'x',l:nam(v),bg:grund(dk),pg:pg||'',t:Date.now()}))}catch(e){}location.hash='';location.reload()};
 var zeig=function(){try{ST2.d={};ST2.t=0;window.st2Load&&st2Load();window.st2Render&&st2Render()}catch(e){}try{oxNav2.dock()}catch(e){}put()};
 function geh(v){menZu();if(v==='training'){st('oxivo-ans-tr','1');if(!trDa())try{OXTR.auf()}catch(e){}return}st('oxivo-ans-tr',null);if(trDa()){trZu();try{oxNav2.go('home')}catch(e){}}if(liste().indexOf(v)<0)return;var alt=cur();st('oxivo-ans',v);
  if(adm()){var n=rolle()==='admin'?RO[v]:rolle();if((gt('oxivo-view')||null)!==n){st('oxivo-view',n);laden(v);return}}
@@ -81,7 +83,7 @@ function men(sub){var b=$('ansb'),imT=trDa(),g=mFok;if(!b&&!imT)return;var war=$
 
 var ZI={'#auftrag':'schule','#kontrolle':'schule','#lernen':'schule','#sci':'schule','#kunden':'coach'};
 function ziel(){if(!an())return;var h=location.hash.split('?')[0],v=ZI[h];if(h==='#kunden'&&cur()==='coach'){try{history.replaceState(null,'',location.pathname+location.search);dispatchEvent(new Event('hashchange'))}catch(e){}setTimeout(function(){try{oxNav2.go('kun')}catch(e){}},60);return}if(!v||v===cur()||liste().indexOf(v)<0)return;
- if(adm()&&rolle()==='admin'){st('oxivo-ans',v);st('oxivo-view',RO[v]);var dk=H.dataset.theme==='dark';try{sessionStorage.setItem('oxivo-kwgo',JSON.stringify({r:'x',l:nam(v),bg:dk?'#121417':'#ffffff',pg:'',t:Date.now()}))}catch(e){}location.reload();return}
+ if(adm()&&rolle()==='admin'){st('oxivo-ans',v);st('oxivo-view',RO[v]);var dk=H.dataset.theme==='dark';try{sessionStorage.setItem('oxivo-kwgo',JSON.stringify({r:'x',l:nam(v),bg:grund(dk),pg:'',t:Date.now()}))}catch(e){}location.reload();return}
  st('oxivo-ans',v);zeig()}
 
 var st2=function(){var r=H.dataset.role;return (r==='stud'||r==='doz')&&an()&&cur()==='coach'?'coach':''};
@@ -97,7 +99,7 @@ document.addEventListener('click',function(e){var T=e.target;if(!T.closest)retur
 document.addEventListener('keydown',function(e){var o=$('ansm');if(!o)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();menZu(1);return}
  if(e.key==='Tab'){menZu();return}if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();var B=[].slice.call(o.querySelectorAll('button')),i=B.indexOf(document.activeElement);B[(i+(e.key==='ArrowDown'?1:B.length-1))%B.length].focus()},true);
 addEventListener('hashchange',function(){menZu();ziel()});var br=innerWidth;addEventListener('resize',function(){if(innerWidth===br)return;br=innerWidth;menZu();setTimeout(put,60);put();try{oxNav2.dock()}catch(e){}});
-window.oxAns={v:4,tr:tr,schalt:schalt,st2:st2,dock:dock,tabs:tabs,lab:lab,cur:cur,an:an,geh:geh,rolle:rolle,liste:liste};
+window.oxAns={v:6,deck:deck,tr:tr,schalt:schalt,st2:st2,dock:dock,tabs:tabs,lab:lab,cur:cur,an:an,geh:geh,rolle:rolle,liste:liste};
 
 if(an()&&adm()){var vw=gt('oxivo-view'),al=gt('oxivo-ans-als');if(vw==='stud'){if(al!=='stud'){st('oxivo-ans-als','stud');st('oxivo-ans','schule')}}else if(al&&al!==vw){st('oxivo-ans-als',null);al=null}
  if(!al&&vw!=='stud'){var so=vw==='coach'?'coach':vw==='doz'?'schule':'verw';if(cur()!==so)st('oxivo-ans',so)}}
