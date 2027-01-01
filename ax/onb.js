@@ -160,7 +160,7 @@ var AH=function(){try{var C=window.Capacitor,P=C&&C.isNativePlatform&&C.isNative
 async function health(){var P=AH();if(!P)return null;try{return await P.read({})||{}}catch(e){return null}}
 /* Follower (db/konto_folgen.sql). Nur mit echtem Konto, die Vorschau sendet nichts */
 /* Level und Rangliste mit eigenem Konto (db/rangliste_folge.sql). Antwort wie bei oxDB: der Inhalt selbst */
-function rl(fn,b){var c=wer();return c&&c!=='VOR'&&/^rl_(set|liste|folge|profil|mehr)$/.test(fn)?KT().rpc(fn,Object.assign({p:null},b||{})).then(function(r){if(!r||!r.ok)throw new Error(r&&r.err||'netz');return r.d}):Promise.reject(new Error('konto'))}
+function rl(fn,b){var c=wer();return c&&c!=='VOR'&&/^rl_(set|liste|folge|profil|mehr)$/.test(fn)?KT().rpc(fn,Object.assign({p:null},b||{})).then(function(r){if(r&&r.ok)return r.d;/* Antwort der Datenbank (Name vergeben, kein Profil) weitergeben, nur Netz, Server und Sitzung sind ein Fehler */if(r&&r.err&&!('st' in r)&&r.err!=='netz'&&r.err!=='sitzung')return r;throw new Error(r&&r.err||'netz')}):Promise.reject(new Error('konto'))}
 function fo(fn,b){var c=wer();return c&&c!=='VOR'&&/^(ich|profil|weg|such|liste|tun|prof|vgl|meld|feed|like|komm|komm_weg|neu)$/.test(fn)?KT().rpc('fo_'+fn,b):Promise.resolve({ok:false,err:'sitzung'})}
 /* Stufe: Training Gratis oder Training Pro. Echte Konten: konto_pro (db/kauf_stufen.sql), Antwort bleibt auf dem Gerät, damit Pro auch ohne Internet gilt: bei einem Abo bis 3 Tage nach dessen Ende, sonst 14 Tage.
    Die Vorschau merkt sich den gespielten Kauf bis zum nächsten Durchlauf der Fragen */
