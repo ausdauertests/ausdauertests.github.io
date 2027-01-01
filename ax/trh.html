@@ -2266,13 +2266,19 @@ function uhrT(v){let d;try{d=JSON.parse(v.data)}catch(e){return}const t0=+d?.t0,
  const da=new Date(t0);da.setHours(0,0,0,0);const h={id:'h'+t0,nr:H.length+1,d:da,n:String(d.n||'Training').slice(0,80),x,min:Math.max(1,Math.round((en-t0)/6e4)),hf:0,uh:new Date(t0).toTimeString().slice(0,5),st:5,at:new Date(en).toISOString(),y:String(d.i||''),si:gSiD?.()};
  const pr=Object.fromEntries(Object.entries(d.pr||{}).filter(([i,q])=>+i>=0&&+i<4320&&q?.[1]>0).map(([i,q])=>[+i,[+q[0],+q[1]]]));{const W0=S.W;S.W={t0:Date.now()-(en-t0),ex:[]};try{zus_(h,{ex:[],pr,ka:{s:+d.ka||0,l:0}})}finally{S.W=W0}}
  kgH(h);H.push(h);H.sort((a,b)=>String(a.at||a.d.toISOString()).localeCompare(String(b.at||b.d.toISOString())));rechne();if(S.nx&&String(S.nx)===h.y)S.nx=0;ahS(h.at,'kraft',t0,en,h.ka);bald();toast('ok','Training von der Uhr gesichert',E(h.n));if(['tr','home','pr'].includes(top_().v))mal(0,0)}
+let wertZ_=0,frag_=0;/* letzter Tipp auf Plus oder Minus */
 function sperL(){const N=ON_();if(!N)return;const g=GE_(),W_=S.W;
  if(!W_||!S.ei.sb){if(g.an&&N.live){g.an=0;g.k='';ruf_(()=>N.live({op:'end'}))}}
  else if(N.live){const q=naeO(),p=!!S.ti&&S.ti.e>Date.now(),t1=q?`${q.s}${q.w?', '+q.w:''}`:'',o={title:W_.n||'Training',person:'',stage:p?'Pause':t1||'Alle Sätze geschafft',next:q?(p?`Danach: ${q.x}, ${t1}`:q.x):'',run:true,start:W_.t0,/* Tippen öffnet das Training (ab 1.0.22) */t0:W_.t0,hr:p?0:Math.round((K_.hrNow?.()||0)/3)*3,shown:''};
   if(p)Object.assign(o,{end:S.ti.e,stageEnd:S.ti.e,rest:true,dur:S.ti.d,after:t1||'Alle Sätze geschafft',afterNext:q?q.x:'',plus:'+15 s',skip:'Weiter',over:'Pause vorbei'});
   /* «Satz fertig» ohne Entsperren (ab 1.0.15): der Sperrbildschirm geht mit dieser Liste selbst weiter */
   if(q){const l=offL();Object.assign(o,{sets:l.slice(0,12).map(v=>({k:v.k,x:v.x,s:v.s+(v.w?', '+v.w:''),r:v.r,/* Plus und Minus auf dem Sperrbildschirm (ab 1.0.22), nicht bei Zeit und Halten */...(v.n!=null&&!v.hd?{p:v.s,n:v.n||+String(v.z||'').split('–')[0]||0,...(v.kg!=null?{g:v.kg,t:v.st}:{})}:{})})),eu:'Wdh.',dz:PA.lg==='en'?'.':',',done:'Satz fertig',pl:'Pause',dn:'Danach',over:'Pause vorbei',plus:'+15 s',skip:'Weiter',fin:l.length>12?'Weiter in Oxivo':'Alle Sätze geschafft',t0:W_.t0,snd:pCaf()||'',mp:!!S.ei.mp})}
-  const k=JSON.stringify(o);if(!g.an||k!==g.k){o.op=g.an?'update':'start';g.an=1;g.k=k;ruf_(()=>N.live(o))}}
+  const k=JSON.stringify(o);if(!g.an||k!==g.k){
+   /* Gesperrt führt der Sperrbildschirm: zuerst seine Tipps holen, und während dort jemand Gewicht oder Wdh. einstellt nichts schicken. Sonst überschreibt ein älterer Stand den nächsten Tipp (Andrin 01.01.2027 21:04) */
+   const spr=g.an&&N.restPending&&document.visibilityState==='hidden';
+   if(spr&&Date.now()-wertZ_<1500);
+   else if(spr&&!frag_){frag_=1;holL().then(()=>{frag_=2;try{sperL()}finally{frag_=0}})}
+   else if(frag_!==1){const st=!g.an;o.op=st?'start':'update';g.an=1;g.k=k;ruf_(async()=>{const r=await N.live(o);if(r?.alt){g.k='';holL()}})}}}
  if(N.watchTrain){let d='';if(W_&&!W_.uo&&S.ei.usy!==false){const L=W_.ex.flatMap(x=>x.sets);d=JSON.stringify({t0:W_.t0,n:W_.n||'Training',l:offL(),e:S.ti&&S.ti.e>Date.now()?Math.round(S.ti.e):0,...(+S.ei.pzp?{z:+S.ei.pzp}:{}),g:L.length,f:L.filter(q=>q.ok).length,...(S.ti&&S.ti.e>Date.now()?{d:+S.ti.d||0}:{}),u:uebU(W_),...(hU=>hU?{h:{k:hU.e+','+hU.s,s:hU.q.hl.t0,e:hU.q.hl.t0+hU.q.hl.d*1e3}}:{})(haI()),vl:+S.ei.vl||0,v:S.ei.uv===false?0:1,rp:S.ei.rpe?1:0})}
   if(d!==g.u){g.u=d;ruf_(()=>N.watchTrain({data:d}))}}}
 /* ---- Live-Abgleich mit der Apple Watch (ab 1.0.15, Hevy-Video 16): verbunden, zuletzt abgeglichen, für dieses Training ausschalten. Ohne Uhr oder mit älterer App unsichtbar ---- */
@@ -2296,7 +2302,7 @@ const UHR_={};let folgU_=()=>{};/* weitere Tipps der Uhr, huelle_uhr.js */let ho
   /* Halten an der Uhr gestartet (ab 1.0.16): Ende in ms und Sekunden */
   else if(v.op==='hold'){const [e,i]=String(v.k).split(',').map(Number),q=W_.ex[e]?.sets[i],n=Math.round(+v.n);if(q&&!q.ok&&n>0&&n<=3600&&+v.end>0){const h=haI();if(h)delete h.q.hl;S.ti=null;q.r=n;q.hl={t0:+v.end-n*1e3,d:n,...(+S.ei.vl?{v:+S.ei.vl}:{})};W_.li=e;W_.ls=i}}
   else if(v.op==='done'){const [e,i]=String(v.k).split(',').map(Number),q=W_.ex[e]?.sets[i];if(q&&!q.ok){if(q.hl){const g=Math.round((v.at-q.hl.t0)/1e3);q.r=g>=1&&g<q.hl.d?g:q.hl.d;q.ei=1;delete q.hl}const fk_=q.kg,fr_=q.r;if(+v.kg>0&&+v.kg<=500){q.kg=+(+v.kg).toFixed(2);if(q.kg!==+fk_)folgU_(W_.ex[e],i,'kg',fk_,q.kg)}if(+v.n>0&&+v.n<=(isoQ(q)||zeit(W_.ex[e].id)?3600:60)){q.r=Math.round(+v.n);if(q.r!==+fr_)folgU_(W_.ex[e],i,'r',fr_,q.r)}A.hak(`${e},${i},lv`);if(q.ok&&S.ti){S.ti.e-=Math.max(0,Date.now()-v.at);if(S.ti.e<=Date.now())S.ti=null}}}
-  else if(UHR_[v.op]){UHR_[v.op](v,W_);if(!S.W)continue}
+  else if(UHR_[v.op]){if(v.op==='wert')wertZ_=Math.min(Date.now(),+v.at||0);UHR_[v.op](v,W_);if(!S.W)continue}
   leiste();if(top_().v==='lv'||top_().v==='lg')mal(0,0)}await uhrL()}catch(e){}hol_=0}
 try{const N=ON_();if(N?.restPending){let h=null;const p=N.addListener?.('rest',holL);p?.then?.(x=>h=x,()=>{});addEventListener('pagehide',()=>{try{h?.remove()}catch(e){}});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')holL()});setTimeout(holL,600)}}catch(e){}
 leiste=(alt=>()=>{alt();mitL();sperL()})(leiste);setInterval(()=>{mitL();sperL()},1e3);
