@@ -4,7 +4,7 @@
    Echt für alle, wenn AUF 1 ist (AUF in apply_onb.py), sonst nur auf einem Gerät mit Schalter oxivo-konto=1. Sonst Vorschau: alles bleibt im Speicher der Seite, nichts wird gesendet oder gesichert. */
 (function(){'use strict';if(window.OXKT)return;
 var AUF=1,U='https://yjjuzhejwlxwkmsxrmav.supabase.co',K='sb_publishable_uE0tUDzmugHzK5p8hp9EvQ_FsPGBkyD',LK='oxivo-konto-s',mem=null,ref=null;
-function echt(){try{var k=localStorage.getItem('oxivo-konto');return k==='1'||AUF===1&&k!=='0'}catch(e){return false}}
+function echt(){if(window.__ktVor)return false;try{var k=localStorage.getItem('oxivo-konto');return k==='1'||AUF===1&&k!=='0'}catch(e){return false}}
 function les(){if(!echt())return mem;try{return JSON.parse(localStorage.getItem(LK))}catch(e){return null}}
 function setz(s){if(!echt()){mem=s;return}try{s?localStorage.setItem(LK,JSON.stringify(s)):localStorage.removeItem(LK)}catch(e){mem=s}}
 var ER={invalid_credentials:'falsch',email_not_confirmed:'offen',user_already_exists:'belegt',email_exists:'belegt',weak_password:'schwach',otp_expired:'code',over_email_send_rate_limit:'warten',over_request_rate_limit:'warten',same_password:'gleich',anderes_konto:'anderes',signup_disabled:'zu',email_provider_disabled:'zu',provider_disabled:'zu',user_banned:'falsch',email_address_invalid:'mail',validation_failed:'mail'};
@@ -438,6 +438,6 @@ function auf(o){if(box)return;echt=!!(o&&o.real);alt=document.activeElement;A={}
  box.addEventListener('input',function(e){var i=e.target;if(!i.dataset.obF)return;A[i.dataset.obF]=i.value;zei(i,1);var m=box.querySelector('.ob_fh');if(m){m.textContent='';m.className='ob_fh'}if(i.dataset.obF==='otp'){var zf=i.value.replace(/\D/g,'').slice(0,6);if(zf!==i.value){i.value=zf;zei(i,1)}A.otp=zf}if(i.dataset.obF==='zc'){var bp=!!box.querySelector('#onb-pin');if(bp!==bas()){var cp=i.selectionStart;mal(0);var ni=box.querySelector('#onb-zc');ni.focus();try{ni.setSelectionRange(cp,cp)}catch(x){}return}}fuss();noch();if(i.dataset.obF==='otp'&&/^k-code/.test(P[P.length-1])&&gut('otp'))box.querySelector('.onf .ob_h').click()});mal(0);if(echt){wach();WT=setInterval(wach,250)}}
 /* Nach dem Kauf im Web direkt ins Training (kst/kauf.js) */
 /* Admin: Ansicht «Trainierende» (Andrin 01.01. 00:12), löst die Vorschau der alten Kunden-App ab. Mit «E-Mail-Konto testen» gilt das angemeldete Konto, ohne Anmeldung oder ohne Antworten kommt zuerst der Start */
-function ansicht(){if(!window.OXTK)return auf();if(KT().echt()&&(!OXTK.wer()||!OXTK.hat()))return auf();OXTK.gratis();binden();OXTK.auf(null,nach,function(){auf()},'home')}
+function ansicht(){if(!window.OXTK)return auf();/* Konto ist für alle offen: die Ansicht spielt trotzdem nur, ausser mit «E-Mail-Konto testen» */var vz=function(){window.__ktVor=0;nach()};try{window.__ktVor=localStorage.getItem('oxivo-konto')!=='1'?1:0}catch(e){}if(KT().echt()&&(!OXTK.wer()||!OXTK.hat()))return auf();OXTK.gratis();binden();OXTK.auf(null,vz,function(){window.__ktVor=0;auf()},'home')}
 window.OXONB={vtr:ansicht,training:function(){binden();if(window.OXTK&&OXTK.wer())OXTK.auf(null,nach,null)},go:auf,zu:zu,S:S,stand:function(){return {p:P.slice(),a:JSON.parse(JSON.stringify(A))}}};
 })();
