@@ -104,5 +104,6 @@ if(an()&&adm()){var vw=gt('oxivo-view'),al=gt('oxivo-ans-als');if(vw==='stud'){i
 if(an()&&adm())kb(1);put();ziel();try{oxNav2.dock()}catch(e){}
 if(an()&&cur()==='coach'&&(H.dataset.role==='stud'||H.dataset.role==='doz'))zeig();
 if(an()&&cur()==='verw'&&!location.hash)(function w(n){if(window.ckOpen&&window.rgArea){try{oxNav2.go('verw')}catch(e){}put()}else if(n<60)setTimeout(function(){w(n+1)},100)})(0);
-if(an()&&gt('oxivo-ans-tr')==='1'&&!location.hash)(function w(n){if(window.OXTR&&OXTR.auf&&window.oxNav2){if(liste().indexOf('training')>=0&&!trDa())try{OXTR.auf()}catch(e){}}else if(n<60)setTimeout(function(){w(n+1)},100)})(0);
+
+if(!(an()&&gt('oxivo-ans-tr')==='1'&&!location.hash))window.oxAnW=0;else(function w(n){if(window.OXTR&&OXTR.auf&&window.oxNav2){if(liste().indexOf('training')>=0&&!trDa())try{OXTR.auf()}catch(e){window.oxAnW=0}else if(!trDa())window.oxAnW=0}else if(n<60)setTimeout(function(){w(n+1)},100)})(0);
 var tm=0;new MutationObserver(function(){if(!tm)tm=setTimeout(function(){tm=0;put()},50)}).observe(document.body,{childList:true});setInterval(put,1500)})();
