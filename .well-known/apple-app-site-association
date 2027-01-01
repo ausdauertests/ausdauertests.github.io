@@ -37,6 +37,47 @@
             "/": "/",
             "#": "folge=*",
             "comment": "Freunde einladen"
+          },
+          {
+            "/": "/index.html",
+            "#": "kz=*"
+          },
+          {
+            "/": "/index.html",
+            "#": "team=*"
+          },
+          {
+            "/": "/en.html",
+            "#": "kz=*"
+          },
+          {
+            "/": "/en.html",
+            "#": "team=*"
+          },
+          {
+            "/": "/fr.html",
+            "#": "kz=*"
+          },
+          {
+            "/": "/fr.html",
+            "#": "team=*"
+          },
+          {
+            "/": "/",
+            "#": "coach=*",
+            "comment": "Einladung des Coachs"
+          },
+          {
+            "/": "/index.html",
+            "#": "coach=*"
+          },
+          {
+            "/": "/en.html",
+            "#": "coach=*"
+          },
+          {
+            "/": "/fr.html",
+            "#": "coach=*"
           }
         ]
       }
