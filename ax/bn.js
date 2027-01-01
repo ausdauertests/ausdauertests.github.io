@@ -22,7 +22,9 @@ const farben=(w,D)=>{const karte=D?'#1a1c20':'#ffffff',grund=D?'#0a0b0d':'#f1f2f
   return{'--tvl':w.gk?metall(w.k,125):`linear-gradient(180deg,${vk},${mi(vk,'#000000',.14)})`,'--tvi':kt,'--tak':glanz?metallK(hk):hk,'--tat':auf(hk),'--tkn':w.gn?metallK(kn):kn,'--tkt':auf(kn),'--tbf':bal,'--tbt':auf(bal),'--tbb':w.l?(D?heller(w.b,karte,4.5):dunkler(w.b,w.b===BLAU?'#ffffff':'#f1f2f4',w.b===BLAU?3.6:4.5)):(D?'#f3f4f6':'#16181c'),'--tme':w.b===BLAU?'none':'var(--tmf)','--tbl':w.l?mi(bal,karte,w.b===BLAU?(D?.78:.91):.84):(D?'#2f3339':'#e6e8ec'),'--tbm':w.l?mi(bal,karte,.5):(D?'#5b626d':'#b9bfc8'),'--tmf':w.m==='orig'?'none':'url(#mf)',...appf(w,D)}};
 
 // Blau wie bei Hevy ist seit 29.12.2026 (Andrin 19:29) der Standard. Nur die Muskelfigur wird blau, die Übungsfilme bleiben im Original (--tme)
-const BLAU='#007fff';const LS='oxivo-trfarbe',FE_=['k','n','b','m'],ok=w=>!!w&&['k','n','b'].every(q=>/^#[0-9a-f]{6}$/.test(w[q]))&&(w.m==='orig'||/^#[0-9a-f]{6}$/.test(w.m)),std=()=>aus(P[0][1][0]);
+const BLAU='#007fff';
+// Ansicht als Trainierende (Admin, 01.01.2027 Andrin 05:32): eigene Wahl, sonst kam die Farbe des Admins mit. Wer nur ein Konto hat, behält die gewohnte Ablage
+const kta=()=>{try{return parent!==window&&!!parent.OXTRH?.kt&&!!parent.oxAcc?.()?.c}catch(e){return false}},LS=kta()?'oxivo-trfarbe-kt':'oxivo-trfarbe',FE_=['k','n','b','m'],ok=w=>!!w&&['k','n','b'].every(q=>/^#[0-9a-f]{6}$/.test(w[q]))&&(w.m==='orig'||/^#[0-9a-f]{6}$/.test(w.m)),std=()=>aus(P[0][1][0]);
 const lies=()=>{try{const w=JSON.parse(localStorage.getItem(LS)||'null');if(ok(w)&&w.e)return darf()?eigen(w.b):null;return ok(w)&&P[0][1].some(q=>gleich(aus(q),w))?w:null}catch(e){return null}},gleich=(a,b)=>['k','n','b','m','l','gk','gn','e'].every(q=>(a[q]||0)==(b[q]||0));
 // Training mit einem Kunden (oxkl, trn.js): der Rahmen bleibt klassisch
 const kl=()=>{try{return parent!==window&&parent.document.documentElement.classList.contains('oxkl')}catch(e){return false}};
