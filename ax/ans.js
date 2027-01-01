@@ -115,6 +115,8 @@ document.addEventListener('click',function(e){var T=e.target;if(!T.closest)retur
 document.addEventListener('keydown',function(e){var o=$('ansm');if(!o)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();menZu(1);return}
  if(e.key==='Tab'){menZu();return}if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();var B=[].slice.call(o.querySelectorAll('button')),i=B.indexOf(document.activeElement);B[(i+(e.key==='ArrowDown'?1:B.length-1))%B.length].focus()},true);
 addEventListener('hashchange',function(){menZu();ziel()});var br=innerWidth;addEventListener('resize',function(){if(innerWidth===br)return;br=innerWidth;menZu();setTimeout(put,60);put();try{oxNav2.dock()}catch(e){}});
+
+window.oxTrLern=function(){if(!lt())return 0;var q=null;try{q=JSON.parse(ltW()||'null')}catch(e){}if(q&&Date.now()-q.t0<216e5)ltAuf();return 1};
 window.oxAns={v:7,ende:ende,vor:vs,deck:deck,tr:tr,schalt:schalt,st2:st2,dock:dock,tabs:tabs,lab:lab,cur:cur,an:an,geh:geh,rolle:rolle,liste:liste};
 
 if(an()&&adm()){var vw=gt('oxivo-view'),al=gt('oxivo-ans-als');if(vw==='stud'){if(al!=='stud'){st('oxivo-ans-als','stud');st('oxivo-ans','schule')}}else if(al&&al!==vw){st('oxivo-ans-als',null);al=null}
