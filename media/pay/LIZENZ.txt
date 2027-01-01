@@ -1,0 +1,1 @@
+Zahlungszeichen aus https://github.com/activemerchant/payment_icons (Shopify, MIT-Lizenz). Die Marken gehoeren ihren Inhabern und stehen hier nur als Hinweis auf die Zahlungsart.
