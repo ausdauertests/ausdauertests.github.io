@@ -11,7 +11,7 @@
 .sain{color:var(--sub);font-size:13px;margin:8px 0}.saie{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:8px;background:color-mix(in srgb,var(--ink) 8%,var(--bg));margin:0 0 8px}
 #saiu canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 10px 30px rgb(20 30 60/.18);margin:6px 0 14px}#saiu .lvbox{max-width:900px}
 .saibt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 0;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.saibt svg{width:19px;height:19px;flex:none}
-.saito{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2500;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;text-align:left;box-shadow:0 14px 40px rgb(20 30 60/.25);cursor:pointer;width:max-content;max-width:calc(100vw - 24px)}.saito img{width:46px;height:46px;object-fit:contain}.saito small{display:block;color:var(--sub)}
+#saito img{width:40px;height:40px;object-fit:contain;flex:none}
 @media(max-width:480px){.saik b{font-size:17px}.sais{grid-template-columns:1fr}.saih h3{font-size:21px}}
 /* Abzeichen Götterherz: Gold statt Stahl, vorher Geheimnis */
 .axb.gott{--bc:#d9ad55!important;background:none!important}.axb.gott.off img{filter:grayscale(1) brightness(.7) blur(2px)}
