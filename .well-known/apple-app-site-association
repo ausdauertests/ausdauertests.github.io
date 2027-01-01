@@ -32,6 +32,11 @@
             "/": "/",
             "#": "team=*",
             "comment": "Team-Einladung"
+          },
+          {
+            "/": "/",
+            "#": "folge=*",
+            "comment": "Freunde einladen"
           }
         ]
       }
