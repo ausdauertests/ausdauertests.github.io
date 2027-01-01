@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Training</title><script>try{var lg=parent.OXTRH.lg,v={"en": "f25e8ac7", "fr": "cc18eb1c"}[lg];if(v){document.documentElement.lang=lg;document.write('<script src="/ax/trh_'+lg+'.js?v='+v+'"><\/script>')}}catch(e){}</script><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>@font-face{font-family:"DM Sans";src:url(/figtree-ox-latin.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+<html lang="de"><head><meta charset="utf-8"><title>Training</title><script>try{var lg=parent.OXTRH.lg,v={"en": "6ddd61a0", "fr": "116e96a4"}[lg];if(v){document.documentElement.lang=lg;document.write('<script src="/ax/trh_'+lg+'.js?v='+v+'"><\/script>')}}catch(e){}</script><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>@font-face{font-family:"DM Sans";src:url(/figtree-ox-latin.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 /* Blau, der Standard seit 29.12.2026, berechnet aus farben_tr.js. Gilt nur, bis farben_tr.js läuft, das danach Farben und Muskelton setzt. --tkn/--tkt Knöpfe, --tbf Balken, --tbb Links, --tmf färbt das Rot der Muskelbilder um, --tme das der Übungsfilme */
 :root{--tvl:linear-gradient(125deg,#7a6c4f,#d2ba88 40%,#e5d7ba 60%,#b09c72 80%,#867757);--tvi:#16181c;--tak:#16181c;--tat:#ffffff;--tkn:#d2ba88;--tkt:#16181c;--tbf:light-dark(#b39e74,#d2ba88);--tbt:#16181c;--tbb:light-dark(#74664b,#d2ba88);--tme:none;--tbl:light-dark(#f3efe9,#373531);--tbm:light-dark(#d9cfba,#766b54);--tmf:none}
 /* Handy-Hülle Training: Masse aus Andrins Aufnahmen 26.12. (402 pt breit): Rand 16, Kopf 52, Karte 16, Knopf 44, Leiste 60 */
@@ -511,6 +511,9 @@ button{transition:transform .12s,filter .12s}button:not(:disabled):active{transf
 #vw:has(.tb.re) .ux .ko button.n{min-height:0;padding:3px 0 1px}#vw:has(.tb.re) .nk .vbz{min-height:0;margin:0}#vw:has(.tb.re) .ux .ko{align-items:center}#vw:has(.tb.re) .ux .ne{padding-top:6px;gap:6px}#vw:has(.tb.re) .ux .ne button{padding:0 9px;border-radius:10px;background:var(--ze);color:var(--i);font-size:14px}.tb.re:not(:has(.bv)):not(.z1):not(.a3):not(.a4)>div{grid-template-columns:44px 1fr 1fr}
 .zl .zwn{color:var(--i)}
 :root{--r:light-dark(#d3261a,#ff8077)}
+/* 320 px breit (Prüfung 01.01.2027): «Vorwoche 0:00» war abgeschnitten */
+@media(max-width:350px){.dr>.ka{padding-left:10px;padding-right:6px}.dr>.ka small{font-size:11.5px;letter-spacing:-.02em;white-space:nowrap}}
+@media(max-width:350px){#vw:has(.tb.lv) .wz~span{display:none!important}.zl em{white-space:normal;text-align:right;max-width:98px}}
 
 /* Strecke und Zeit, Gewicht und Zeit: zwei Felder (Chat 5, 01.01.2027) */
 .tb.lv.z2>div{grid-template-columns:38px minmax(0,1fr) minmax(0,.9fr) minmax(0,1.6fr) 42px 42px}.tb.re.z2>div{grid-template-columns:44px 1fr 1fr!important}.tb.lv.z2 .plz{display:flex;gap:4px;min-width:0}.tb.lv.z2 .plz .fe{min-width:0}.tb.lv.z2 .plz>button:first-child{width:34px}
@@ -1027,7 +1030,7 @@ const pf17=I.r.replace('width="24" height="24"','width="17" height="17"');
 /* kleines Auswahlfenster unter dem Titel */
 function klein(L){$('#pp').innerHTML=L.map(([i,n,a,w])=>`<button data-a="${a}">${I[i]}<b>${n}</b>${w?I.ok:''}</button>`).join('');$('#pp').className='an'}
 document.addEventListener('click',e=>{if(!e.target.closest('#pp')&&!e.target.closest('.dd'))$('#pp').className=''},true);
-const zuA=zu_;zu_=function(){zuA();$('#pp').className=''};
+const zuA=zu_;zu_=function(){zuA();$('#pp').className=''};/* A.x hielt noch die alte Fassung: im kleinen Menü blieb es beim gewählten Punkt offen (Chat 7, 1.1.) */A.x=()=>zu_();
 Object.assign(A,{homem:()=>klein([['home','Alle Trainings','fd|a',(S.fd||'a')==='a'],['per','Nur meine','fd|m',S.fd==='m'],['l','Zurück zu Oxivo','nix']]),fd:k=>{S.fd=k;zu_();mal(0,0)},trm:()=>klein([['han','Mein Training','x',1],['per','Kundin oder Kunde','nix'],['l','Zurück zu Oxivo','nix']])});
 V.home=(alt=>t=>{if(S.fd!=='m')return alt(t);return kopf('Nur meine',{dd:'homem',re:ico(['su','suche_','Suchen'],['gl','glocke','Mitteilungen',!S.gel])})+H.slice(-6).reverse().map(wkarte).join('<div class="tr"></div>')})(V.home);
 
@@ -4310,7 +4313,7 @@ let uaW_=()=>'';
   se_x:['Im Satz','sli',[[,['vw','sw|rpe','sw|rek','sw|uhr','sw|ssw','sw|schei']]]],
   se_ton:['Pause und Töne','uhr',[['Pause',['rs_','sigw','pzw']],['Halten',['vlw']],['Töne',['ton']],['Lautstärke',['lauw|p','lauw|h','lauw|r','lauw|l']],['Vibration',['vibz']]],M=>em_(M,'rs_')],
   se_w:['Aufwärmsätze','flamme',0,()=>S.ei.awr===0||S.ei.awr===false?'Aus':'Ein'],
-  se_f:['Vor dem Training','fr',[[,['ckei','geh|cki']],['Nachfragen',['sw|nf','geh|vl']]],()=>S.ei.ck?'Ein':'Aus'],
+  se_f:['Vor dem Training','fr',[[,['ckei','geh|cki']],['Wann Oxivo fragt',['ckst|1','ckst|2']],['Nachfragen',['sw|nf','geh|vl']]],()=>S.ei.ck?'Ein':'Aus'],
   se_mi:['Mitteilungen','gl',[[,['sw|mp','sw|sb','sw|mbn','mvw']]]],
   se_ps:['Pulssensor','her',0,()=>{const d=document.createElement('template');d.innerHTML=T0({v:'se_t'});return d.content.querySelector('[data-a="geh|se_ps"] em')?.textContent||''}],
   /* Seite in huelle_uset.js */se_aw:['Apple Watch','uhw',0,()=>uaW_(),()=>!!ON_()?.watchInfo],
@@ -4318,7 +4321,7 @@ let uaW_=()=>'';
  HI_={se_g:()=>lcAn()&&lcA()?'Übungen werden nur getauscht, wenn du Schmerz meldest. Das macht der Live-Coach.':'Übungen werden nie ohne dich getauscht.',/* wechselt, wenn Mitteilungen am iPhone ausgeschaltet sind */se_mi:()=>{const d=document.createElement('template');d.innerHTML=T0({v:'se_t'});let q=[...d.content.querySelectorAll('.sec')].find(x=>x.textContent==='Mitteilungen')?.nextElementSibling,o='';while((q=q?.nextElementSibling)&&!q.matches('.sec'))o+=q.outerHTML;return o},se_ton:()=>'Deine Musik läuft weiter.'},
  zlS_=()=>{const M=ZW_();return Object.entries(SG_).filter(([,g])=>g[4]?g[4]():!g[2]||g[2].some(q=>q[1].some(a=>M.has(a)))).map(([k,[n,i,,w]])=>zl(n,{a:'geh|'+k,i:SI_[i],w:w?w(M):''})).join('')+(rest_(M).length?zl('Weitere',{a:'geh|se_wt',i:SI_.sli}):'')},
  rest_=M=>[...M].filter(([a])=>!DR_.has(a)),SI_={ziel:I.ziel,hap:sv('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 16.500s-4.300-2.400-4.300-5.100A2.300 2.300 0 0 1 12 10.200a2.300 2.300 0 0 1 4.300 1.200c0 2.700-4.300 5.100-4.300 5.100z"/>'),han:I.han,sli:I.sli||sv('<path d="M4 7h16M4 12h16M4 17h10"/>'),uhr:I.uhr,uhw:UHI,flamme:sv('<path d="M12 3c.5 3.500 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.500 1 2 1.700 2C10.500 8 11 5 12 3z"/>'),fr:I.fr,gl:I.gl,her:I.her.replace('<svg ','<svg class="hr_" ')/* rot, Andrin 30.12. 16:03 */};
- for(const [k,[n,,G]] of Object.entries(SG_))if(G)V[k]=()=>{const M=ZW_();return kopf(n)+G.map(([t,A_])=>{const Z=A_.filter(a=>M.has(a)).map(a=>M.get(a)).join('');return Z?(t?`<div class="sec">${t}</div>`:'<div style="height:10px"></div>')+(k==='se_g'?`<div class="st lnk">${Z}</div>`:`<div class="bk">${Z}</div>`):''}).join('')+(h=>h?h[0]==='<'?h:`<p class="g kl p" style="padding-top:12px">${h}</p>`:'')(HI_[k]?.()||'')};
+ for(const [k,[n,,G]] of Object.entries(SG_))if(G)V[k]=()=>{const M=ZW_();return kopf(n)+G.map(([t,A_])=>{const Z=A_.filter(a=>M.has(a)).map(a=>M.get(a)).join('');return Z?(t?`<div class="sec">${t}</div>`:'<div style="height:10px"></div>')+(k==='se_g'||A_[0]==='ckst|1'?`<div class="st lnk">${Z}</div>`:`<div class="bk">${Z}</div>`):''}).join('')+(h=>h?h[0]==='<'?h:`<p class="g kl p" style="padding-top:12px">${h}</p>`:'')(HI_[k]?.()||'')};
  const DR_=new Set(['sw|wach','sw|uva','sw|uv',...Object.values(SG_).flatMap(g=>(g[2]||[]).flatMap(q=>q[1]))]);
  V.se_t=()=>kopf('Training')+`<div style="height:10px"></div><div class="bk">${zlS_()}</div>`;V.se_wt=()=>kopf('Weitere')+`<div style="height:10px"></div><div class="bk">${rest_(ZW_()).map(z=>z[1]).join('')}</div>`;
  V.se=(alt=>t=>{const d=document.createElement('div');d.innerHTML=alt(t);const z=a=>d.querySelector(`[data-a="${a}"]`),S_=[...d.querySelectorAll('.sec')],b=S_.find(s=>s.textContent==='Training')?.nextElementSibling;if(!b)return d.innerHTML;

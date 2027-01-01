@@ -375,6 +375,7 @@ FN.battle=R=>{try{if(R&&R.t&&R.t[1]!=null&&+R.t[0]>+R.t[1]&&me4())[2500,9000].fo
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me4()&&Date.now()-BT>36e5)bo(1)});
 /* nächster Aufstieg ist nah: Film leise vorladen */
 {let P=0;FN.head=()=>{try{const c=navigator.connection;if(stud()&&!(c&&c.saveData)&&!P)setTimeout(()=>rkGet().then(R=>{const m=(R||[]).find(x=>x.me);if(!m)return;const p=(+m.pts||0)+rkPend(),i=O.tierOf(p),n=T[i+1];if(n&&n.p-p<=60){P=1;O.pre(i+1)}}).catch(()=>{}),6000)}catch(e){}}}
+(window.oxPgT=window.oxPgT||[]).push(()=>{if(B)bopaint()});
 window.oxR3={apply,stil,boost:()=>bo(1),get B(){return B},set B(v){B=v;bopaint();home()},toast,snd,ring,rings,get cur(){return cur},set cur(v){cur=v;apply()},lauf};
 setTimeout(()=>{try{if($('rkout')&&$('rkout')._L)rkLoad(false)}catch(e){}apply()},50);
 })();
