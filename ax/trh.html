@@ -4239,6 +4239,8 @@ mal=(alt=>(...a)=>{klF();alt(...a);bnK()})(mal);klF();OXF.setze=(alt=>(...a)=>{a
 const bnE=(k,da)=>{try{if(!localStorage.getItem('oxivo-einf-'+k))parent.oxEinf?.(k,da)}catch(e){}};
 mal=(alt=>(...a)=>{alt(...a);if(S.W&&!S.W.fuer&&top_().v==='lv'&&H.length<3)bnE('tr',()=>!!document.querySelector('#vw .ux')&&top_().v==='lv')})(mal);
 A.puv=(alt=>(...a)=>{alt(...a);if(!K_.hrOn?.())bnE('pu',()=>!!$('#sh')?.textContent.trim())})(A.puv);
+/* Level und Rang, Freunde, Live-Coach: beim ersten Öffnen, nie während eines Trainings (Chat 4, 01.01.2027). Live-Coach im Training eingeschaltet: kommt danach auf der Trainingsseite */
+mal=(alt=>(...a)=>{alt(...a);if(S.W)return;const v=top_().v,da=(...L)=>()=>L.includes(top_().v)&&!S.W&&!$('#lvf')&&!$('#fopf');if(PA.lv&&['lvl','lvr','rgl'].includes(v))bnE('lv',da('lvl','lvr','rgl'));else if(['fol','fon'].includes(v)&&FOZ('h'))bnE('fo',da('fol','fon'));else if(v==='tr'&&lcAn())bnE('lc',()=>da('tr')()&&lcAn())})(mal);
 
 /* Körpergewicht bei Eigengewichtsübungen (Chat 2, Andrin 31.12.2026 00:18): einmal eintragen, zählt danach automatisch. Anteile und Quellen in ../koerper.js.
    w.bw = Gewicht im laufenden Training, h.bw = im gesicherten. Alte Trainings behalten ihres, ohne bw zählen sie wie früher */
