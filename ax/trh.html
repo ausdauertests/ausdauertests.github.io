@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Training</title><script>try{var lg=parent.OXTRH.lg,v={"en": "b45a451b", "fr": "5f4b9752"}[lg];if(v){document.documentElement.lang=lg;document.write('<script src="/ax/trh_'+lg+'.js?v='+v+'"><\/script>')}}catch(e){}</script><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>@font-face{font-family:"DM Sans";src:url(/figtree-ox-latin.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+<html lang="de"><head><meta charset="utf-8"><title>Training</title><script>try{var lg=parent.OXTRH.lg,v={"en": "d8463cf1", "fr": "fadb46ef"}[lg];if(v){document.documentElement.lang=lg;document.write('<script src="/ax/trh_'+lg+'.js?v='+v+'"><\/script>')}}catch(e){}</script><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>@font-face{font-family:"DM Sans";src:url(/figtree-ox-latin.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 /* Blau, der Standard seit 29.12.2026, berechnet aus farben_tr.js. Gilt nur, bis farben_tr.js läuft, das danach Farben und Muskelton setzt. --tkn/--tkt Knöpfe, --tbf Balken, --tbb Links, --tmf färbt das Rot der Muskelbilder um, --tme das der Übungsfilme */
 :root{--tvl:linear-gradient(125deg,#7a6c4f,#d2ba88 40%,#e5d7ba 60%,#b09c72 80%,#867757);--tvi:#16181c;--tak:#16181c;--tat:#ffffff;--tkn:#d2ba88;--tkt:#16181c;--tbf:light-dark(#b39e74,#d2ba88);--tbt:#16181c;--tbb:light-dark(#74664b,#d2ba88);--tme:none;--tbl:light-dark(#f3efe9,#373531);--tbm:light-dark(#d9cfba,#766b54);--tmf:none}
 /* Handy-Hülle Training: Masse aus Andrins Aufnahmen 26.12. (402 pt breit): Rand 16, Kopf 52, Karte 16, Knopf 44, Leiste 60 */
@@ -2174,14 +2174,14 @@ A.uao=()=>{if(!S.W)return;if(S.W.uo)delete S.W.uo;else S.W.uo=1;sperL();bald();z
 V.lv=(alt=>t=>{const h=alt(t);return S.W&&UI_?h.replace(/(<button class="bt r" data-a="weg">[^<]*<\/button><\/div>)/,(m)=>`${m}<button class="lk uab" data-a="uab">${kl(UHI,18)}Apple Watch: ${uhS(UI_)}</button>`):h})(V.lv);
 uhI().then(v=>{if(v&&top_().v==='lv')mal(0,0)});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.W)uhI()});
 /* Tipps vom Sperrbildschirm und von der Uhr nachholen, in der richtigen Reihenfolge */
-const UHR_={};/* weitere Tipps der Uhr, huelle_uhr.js */let hol_=0;async function holL(){const N=ON_();if(!N?.restPending||hol_)return;hol_=1;try{const r=await N.restPending();for(const v of r?.l||[]){if(v.op==='train'){uhrT(v);continue}const W_=S.W;if(!W_||v.at<W_.t0||v.t0&&Math.abs(v.t0-W_.t0)>1)continue;
+const UHR_={};let folgU_=()=>{};/* weitere Tipps der Uhr, huelle_uhr.js */let hol_=0;async function holL(){const N=ON_();if(!N?.restPending||hol_)return;hol_=1;try{const r=await N.restPending();for(const v of r?.l||[]){if(v.op==='train'){uhrT(v);continue}const W_=S.W;if(!W_||v.at<W_.t0||v.t0&&Math.abs(v.t0-W_.t0)>1)continue;
   if(v.op==='plus'){if(v.end>Date.now()&&S.ti){S.ti.d=Math.max(5,Math.round(S.ti.d+(v.end-S.ti.e)/1e3));S.ti.e=v.end}}
   else if(v.op==='skip'){if(S.ti&&v.at<S.ti.e)S.ti=null}
   else if(v.op==='rpe'){const [e,i]=String(v.k).split(',').map(Number),q=W_.ex[e]?.sets[i],n=+v.rpe;if(q?.ok&&n>=6&&n<=10){q.rpe=Math.round(n*2)/2;bald()}}
   else if(v.op==='hstop'){const h=haI();if(h&&h.e+','+h.s===String(v.k)){delete h.q.hl;leiste()}}
   /* Halten an der Uhr gestartet (ab 1.0.16): Ende in ms und Sekunden */
   else if(v.op==='hold'){const [e,i]=String(v.k).split(',').map(Number),q=W_.ex[e]?.sets[i],n=Math.round(+v.n);if(q&&!q.ok&&n>0&&n<=3600&&+v.end>0){const h=haI();if(h)delete h.q.hl;S.ti=null;q.r=n;q.hl={t0:+v.end-n*1e3,d:n,...(+S.ei.vl?{v:+S.ei.vl}:{})};W_.li=e;W_.ls=i}}
-  else if(v.op==='done'){const [e,i]=String(v.k).split(',').map(Number),q=W_.ex[e]?.sets[i];if(q&&!q.ok){if(q.hl){const g=Math.round((v.at-q.hl.t0)/1e3);q.r=g>=1&&g<q.hl.d?g:q.hl.d;q.ei=1;delete q.hl}if(+v.kg>0&&+v.kg<=500)q.kg=+(+v.kg).toFixed(2);if(+v.n>0&&+v.n<=(isoQ(q)||zeit(W_.ex[e].id)?3600:60))q.r=Math.round(+v.n);A.hak(`${e},${i},lv`);if(q.ok&&S.ti){S.ti.e-=Math.max(0,Date.now()-v.at);if(S.ti.e<=Date.now())S.ti=null}}}
+  else if(v.op==='done'){const [e,i]=String(v.k).split(',').map(Number),q=W_.ex[e]?.sets[i];if(q&&!q.ok){if(q.hl){const g=Math.round((v.at-q.hl.t0)/1e3);q.r=g>=1&&g<q.hl.d?g:q.hl.d;q.ei=1;delete q.hl}const fk_=q.kg,fr_=q.r;if(+v.kg>0&&+v.kg<=500){q.kg=+(+v.kg).toFixed(2);if(q.kg!==+fk_)folgU_(W_.ex[e],i,'kg',fk_,q.kg)}if(+v.n>0&&+v.n<=(isoQ(q)||zeit(W_.ex[e].id)?3600:60)){q.r=Math.round(+v.n);if(q.r!==+fr_)folgU_(W_.ex[e],i,'r',fr_,q.r)}A.hak(`${e},${i},lv`);if(q.ok&&S.ti){S.ti.e-=Math.max(0,Date.now()-v.at);if(S.ti.e<=Date.now())S.ti=null}}}
   else if(UHR_[v.op]){UHR_[v.op](v,W_);if(!S.W)continue}
   leiste();if(top_().v==='lv'||top_().v==='lg')mal(0,0)}await uhrL()}catch(e){}hol_=0}
 try{const N=ON_();if(N?.restPending){let h=null;const p=N.addListener?.('rest',holL);p?.then?.(x=>h=x,()=>{});addEventListener('pagehide',()=>{try{h?.remove()}catch(e){}});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')holL()});setTimeout(holL,600)}}catch(e){}
@@ -4066,6 +4066,20 @@ if(PA.kt&&PA.app){
  A.emp=async()=>{const u='https://oxivo.app/';if(navigator.share)try{await navigator.share({title:'Oxivo',url:u});return}catch(e){if(e?.name==='AbortError')return}try{await navigator.clipboard.writeText(u);toast('ok','Link kopiert','')}catch(e){}};
  if(PA.kzs==='k_th'&&!S.W)S.st=[{v:'pr'},{v:'se'},{v:'k_th'}];
 }
+
+/* Werte in die Folgesätze übernehmen (Chat 8, Andrin 01.01.2027 08:37 «wenn man gewicht einträgt dies bei den folgesätzen direkt auch genommen wird wdh auch und wdh ranges»).
+   Gilt im Training, beim Nachtragen und in Vorlagen, für Gewicht, Wiederholungen, Bereich und Sekunden. Nie überschrieben: erledigte und laufende Sätze, selbst eingetippte Werte, in der Vorlage geplante andere Werte (60/70/80), Aufwärm- und Dropsätze, Tests, ein geplanter Bereich (8–12).
+   Feld wieder leer: die Folgesätze bekommen ihren alten Wert zurück. */
+const foA_=q=>isoQ(q)?'i':q.t==='w'||q.t==='d'?q.t:'n',foL_=v=>v===''||v==null,
+ foZ_=(x,s,k,alt,o)=>{const q=x.sets[s],a=q&&foA_(q);if(!q||x.tst||a==='w'||a==='d')return [];
+  /* bis zum nächsten selbst eingetippten Satz, ab dort gilt dessen Wert */const R_=x.sets.slice(s+1),h=R_.findIndex(z=>z.hk?.[k]&&!foL_(z[k])&&foA_(z)===a);return (h<0?R_:R_.slice(0,h)).filter(z=>{if(z.ok||z.hl||foA_(z)!==a||k==='r'&&z.zb&&o!=='re')return false;const v=z[k];
+   return foL_(v)||!foL_(alt)&&+v===+alt||o!=='re'&&!(k==='kg'?z.pk:k==='r'&&z.r0!=null)})},
+ foS_=(L,k,v)=>L.forEach(z=>{z[k]=v});
+folgU_=(x,s,k,alt,v)=>{const L=foZ_(x,s,k,alt,'lv');(x.sets[s].hk??={})[k]=1;foS_(L,k,v)};
+{let F=null;
+ A.fe=(alt=>a=>{F=null;const [o,e,s,k]=String(a).split(','),x=ob(o)?.ex[e],q=x?.sets[s];if(q&&/^(kg|r2?)$/.test(k)&&!q.ok){const L=foZ_(x,+s,k,q[k],o);F={q,k,v:q[k],L,A:L.map(z=>z[k])}}alt(a)})(A.fe);
+ mal=(alt=>(...a)=>{const p=S.pad;if(F&&p&&p.k===F.k&&ob(p.o)?.ex[p.e]?.sets[p.s]===F.q&&F.q[F.k]!==F.v){const v=F.v=F.q[F.k];
+  if(foL_(v)){F.L.forEach((z,i)=>{z[F.k]=F.A[i]});delete F.q.hk?.[F.k]}else{(F.q.hk??={})[F.k]=1;foS_(F.L,F.k,typeof v==='string'?parseFloat(v)||0:v)}}alt(...a)})(mal)}
 
 /* IKBEW (Chat C, 28.12., Andrin 09:51 «Icons anklicken, kurz bewegen wie in der Claude-App»): ein Modul für die ganze App und den Rahmen trh.html.
    Beim Klick bewegt sich das Icon des Knopfs einmal kurz, passend zum Bild. Nur transform, keine Layoutänderung, aus bei «Bewegung reduzieren». */
