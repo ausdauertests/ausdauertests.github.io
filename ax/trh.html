@@ -3355,18 +3355,30 @@ A.ckei=()=>{S.ei.ck=S.ei.ck?0:1;sichere();mal();K_.hp('sel')};
 /* Neuer Aufbau, Etappe 3 (Chat 10, 30.12.2026, Andrin 14:42; Plan Projekt claude/oxivo-aufbau-update.md). Nur mit Schalter «Neuer Aufbau» (PA.ans, ans.js), sonst bleibt alles wie bisher.
    Ansicht «Training»: unten Start, Training, Profil. Auf dem Start oben links derselbe Umschalter wie in den anderen Ansichten (das Menü zeichnet ans.js darüber).
    Seite Training: «Programm» und «Frei» als Reiter. «Mit Kunde» fehlt hier, das gehört zu Coach. */
+const UM_=PA.ans||PA.um;
+/* Umschalter «Training | Rolle» (Andrin 02.01.2027 01:20 «ja») auf Start, Training und Profil, gleich wie in den anderen Ansichten (um in ans.js) */
+const anuR_=()=>UM_.rol(),anu_=()=>{const r=anuR_();return r?`<span class="anum" role="tablist" aria-label="Ansicht"><button role="tab" aria-selected="true" data-a="anum|0"><b>Training</b></button><button role="tab" aria-selected="false" data-a="anum|1"><b data-nt>${E(r)}</b>${UM_.neu()?'<em></em>':''}</button></span>`:''};
+A.anum=k=>{if(k!=='1')return;sichere();try{K_.hp('sel')}catch(e){}UM_.geh()};
+if(UM_){const s=document.createElement('style');s.textContent='header.h:has(>.anum){margin-top:8px}header.trk:has(>.anum){margin-top:6px}.anum{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:0 1 212px;min-width:168px;height:44px;box-sizing:border-box;padding:3px;border-radius:12px;margin-right:auto;background:light-dark(#d3d7de,#262a32)}.anum button{position:relative;display:grid;place-items:center;text-align:center;padding:0;height:38px;border-radius:12px;font-size:15.5px;color:light-dark(#4b515b,#b0b6bf)}.anum button::after{content:"";position:absolute;inset:-3px 0}.anum b{font-weight:600;font-size:15.5px;line-height:1.1}.anum [aria-selected=true]{background:light-dark(#16181c,#f4f5f7);color:light-dark(#fff,#15171b)}.anum em{position:absolute;right:9px;top:8px;width:8px;height:8px;border-radius:50%;background:#e02b45}';document.head.append(s)}
+/* Lernende im eigenen Konto (PA.um): gleicher Umschalter «Training | Schule», sonst bleibt ihre Ansicht, wie sie ist */
+if(!PA.ans&&PA.um){const h1_=/<h1 style="margin-right:auto"[^>]*>([\s\S]*?)<\/h1>/;
+V.home=(alt=>t=>alt(t).replace(/(?:<(?:img|svg)[^>]*class="auflo"[\s\S]*?)?<button class="dd" data-a="homem">[\s\S]*?<\/button>/,()=>anu_()))(V.home);
+V.tr=(alt=>t=>{const h=alt(t);return S.st.length>1?h:h.replace(h1_,()=>anu_())})(V.tr);
+V.pr=(alt=>t=>{const h=alt(t);if(S.st.length>1)return h;const n=(h.match(h1_)||[])[1]||'',g=h.replace(h1_,()=>anu_());return g.includes('class="fonm"')?g:g.replace('<div class="wz mez">',()=>`<b class="fonm" data-nt>${n}</b><div class="wz mez">`)})(V.pr)}
 if(PA.ans&&!PA.kz){document.documentElement.classList.add('ansf');
 S.tco=S.ei.tco??(S.plan?1:0);
 A.tcs=k=>{S.tco=S.ei.tco=+k;sichere();mal();$('#vw').scrollTop=0};A.tcf=()=>{A.tcs(0);A.reneu()};
-A.answ=()=>{sichere();const b=$('[data-a="answ"]'),r=b.getBoundingClientRect();b.setAttribute('aria-expanded','true');PA.ans.menu(r.bottom,()=>{const q=$('[data-a="answ"]');if(q){q.setAttribute('aria-expanded','false');q.focus({preventScroll:true})}})};
-V.home=(alt=>t=>alt(t).replace(/<button class="dd" data-a="homem">[\s\S]*?<\/button>/,()=>`<button class="dd" data-a="answ" aria-haspopup="menu" aria-expanded="false" aria-label="Ansicht wechseln"><h1>Training</h1><i>${I.ab}</i>${PA.ans.neu()?'<em class="anspk"></em>':''}</button>`))(V.home);
-V.tr=(alt=>t=>{let h=alt(t).replace(/<button class="tcu"[\s\S]*?<\/button>/,'<h1 style="margin-right:auto">Training</h1>').replace(/<button class="avk"[\s\S]*?<\/button>/,'').replace(/<button class="bt" data-a="kdz">[\s\S]*?<\/button>/,'').replace('class="tro"','class="tro ansq"');
+/* Ein Zahnrad, eine Einstellungsseite: die für die ganze App, «Training» ist dort eine Zeile */
+A.ein=()=>{sichere();PA.ans.ein()};
+V.home=(alt=>t=>alt(t).replace(/<button class="dd" data-a="homem">[\s\S]*?<\/button>/,()=>anu_()||'<h1 style="margin-right:auto">Training</h1>'))(V.home);
+V.pr=(alt=>t=>{let h=alt(t);const u=anu_();if(!u||S.st.length>1)return h;const n=(h.match(/<h1 style="margin-right:auto"[^>]*>([\s\S]*?)<\/h1>/)||[])[1]||'';h=h.replace(/<h1 style="margin-right:auto"[^>]*>[\s\S]*?<\/h1>/,()=>u).replace('data-a="geh|se"','data-a="ein"');return h.includes('class="fonm"')?h:h.replace('<div class="wz mez">',()=>`<b class="fonm" data-nt>${n}</b><div class="wz mez">`)})(V.pr);
+V.tr=(alt=>t=>{let h=alt(t).replace(/<button class="tcu"[\s\S]*?<\/button>/,()=>anu_()||'<h1 style="margin-right:auto">Training</h1>').replace(/<button class="avk"[\s\S]*?<\/button>/,'').replace(/<button class="bt" data-a="kdz">[\s\S]*?<\/button>/,'').replace('class="tro"','class="tro ansq"');
  const j=h.indexOf('</header>')+9;if(!S.tco){const a=h.indexOf(progS_().slice(0,70)),b=h.indexOf('<div class="sec">Meine Vorlagen');if(a>=0&&b>=0)h=a<b?h.slice(0,a)+h.slice(b):h.slice(0,a)}
  return h.slice(0,j)+`<div class="s2 ansr" role="tablist">${[[1,'Programm'],[0,'Frei']].map(([k,n])=>`<button role="tab" data-a="tcs|${k}" class="${S.tco==k?'an':''}" aria-selected="${S.tco==k}">${n}</button>`).join('')}</div>`+h.slice(j)})(V.tr);
 V.se=(alt=>t=>alt(t).replace(/<p[^>]*>Sprache, Aussehen(?:(?!<\/p>)[\s\S])*<\/p>/,'').replace(/<div class="p"[^>]*><button[^>]*data-a="oxz"[\s\S]*?<\/button><\/div>/,'').replace('<div class="sec">Training',()=>`<div class="sec">Konto</div><div class="bk">${zl('Sprache, Hintergrund und Konto',{a:'mehr',i:I.per})}</div><div class="sec">Training`))(V.se);
 leiste=(alt=>()=>{alt();const d=$('#dk');if(d.className==='weg')return;const r=S.st[0].v,i=r==='pr'?2:r==='home'?0:1;d.className='fuenf drei';d.innerHTML=[['home','home','Start'],['tr','han','Training'],['pr','per','Profil']].map(([v,c,n],j)=>`<button data-a="tab|${v}" class="${j===i?'an':''}" ${j===i?'aria-current="page"':''}>${I[c]}<span>${n}</span></button>`).join('')})(leiste);
-if(!S.W&&S.st.length===1&&S.st[0].v==='tr'&&!PA.start)S.st=[{v:'home'}];
-{const s=document.createElement('style');s.textContent='.ansf .dd{position:relative}.anspk{position:absolute;right:-5px;top:5px;width:10px;height:10px;border-radius:50%;background:#c8102e;box-shadow:0 0 0 2px var(--bg)}.s2.ansr{margin-top:4px}.s2.ansr button{min-height:44px}.tro.ansq .bt{grid-column:1/-1}.ansf #vw:has(.cfu){padding-bottom:0!important}.ansf .cfu{padding-bottom:calc(84px + var(--bo))}';document.head.append(s)}}
+if(!S.W&&S.st.length===1&&S.st[0].v==='tr'&&!PA.start)S.st=[{v:'home'}];if(PA.ans.pr())S.st=[{v:'pr'}];
+{const s=document.createElement('style');s.textContent='.s2.ansr{margin-top:4px}.s2.ansr button{min-height:44px}.tro.ansq .bt{grid-column:1/-1}.ansf #vw:has(.cfu){padding-bottom:0!important}.ansf .cfu{padding-bottom:calc(84px + var(--bo))}';document.head.append(s)}}
 
 /* Isometrischer Satz (Andrin 30.12. 07:07 und 07:11): Sekunden eingeben, starten, die Zeit läuft rückwärts, am Ende kommt der Ton und der Satz hakt sich selbst ab.
    Der Stand liegt am Satz selbst (q.hl = {t0, d}): bleibt bei Neustart, gesperrtem Handy und beim Umordnen richtig. Gilt auch für Übungen auf Zeit wie Plank, sobald eine Dauer eingetragen ist */
