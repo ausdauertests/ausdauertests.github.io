@@ -114,7 +114,7 @@
   if(kOn()){h+=`<optgroup label="Kraft">${(window.KRT||[]).map(t=>`<option value="${esc(t.id)}">${esc(t.n)}</option>`).join('')}</optgroup><optgroup label="Lebensstil"><option value="ls">Lebensstil-Check</option></optgroup>`}
   s.innerHTML=h;s.value=cur}
  function lsLoad(cb){if(window.oxLs&&window.oxLs.openFor){cb();return}const sc=document.createElement('script');sc.src='ls.js?v=3';sc.onload=cb;document.head.appendChild(sc)}
- function startK(name,id){try{localStorage.setItem('oxivo-kr-person',name)}catch(e){}try{profClose()}catch(e){}location.hash=id;
+ function startK(name,id){try{localStorage.setItem('oxivo-kr-person',name);oxAkt(name)}catch(e){}try{profClose()}catch(e){}location.hash=id;
   setTimeout(()=>{const i=document.querySelector('#v-'+id+' [data-kp]');if(i&&i.value!==name){i.value=name;i.dispatchEvent(new Event('input',{bubbles:true}))}},500)}
  function startLs(name){let pid=null;try{const D=JSON.parse(localStorage.getItem('oxivo-ls-v1')||'{}'),e0=Object.entries(D.c||{}).find(([k,p])=>p&&nk(p.n)===nk(name));if(e0)pid=e0[0];else{const c=card(name);if(c)pid='k:'+(c.id||nk(c.n))}}catch(e){}
   lsLoad(()=>{try{profClose()}catch(e){}if(pid&&window.oxLs.openFor)window.oxLs.openFor(pid,name);else if(window.oxLs.open)window.oxLs.open()})}
@@ -123,7 +123,7 @@
   const fm=k=>{for(const m of L){const x=Object.keys(m.v||{}).find(y=>y.endsWith('-'+k)&&m.v[y]!=='');if(x)return m.v[x]}return ''};
   let age='';try{age=C.bd?oxAgeAt(C.bd):(C.n&&typeof kdAge==='function'?kdAge(C):'')}catch(e){}
   const P={p:name,sex:C.sex||fm('sex'),age:age||fm('age'),cm:C.cm||fm('cm'),kg:C.kg||fm('kg')};if(C.bd)P.bd=C.bd;if(L[0]&&L[0].tl)P.tl=L[0].tl;Object.keys(P).forEach(k=>{if(P[k]==null||P[k]==='')delete P[k]});
-  try{profClose()}catch(e){}location.hash=id;setTimeout(()=>{const LV=window.oxLV&&window.oxLV();if(!LV||typeof lvOpen!=='function')return;LV.keep=1;LV.P=P;LV.R=C.rhf?{rhf:String(C.rhf)}:null;lvOpen(id)},150)}
+  try{profClose()}catch(e){}try{oxAkt(name)}catch(e){}location.hash=id;setTimeout(()=>{const LV=window.oxLV&&window.oxLV();if(!LV||typeof lvOpen!=='function')return;LV.keep=1;LV.P=P;let R=null;try{R=oxVit(name)}catch(e){}LV.R=R||(C.rhf?{rhf:String(C.rhf)}:null);lvOpen(id)},150)}
  function startSt(name,st){const k=st.slice(0,1),id=st.slice(2);if(k==='l')startLs(name);else if(k==='k')startK(name,id);else if(id)startA(name,id)}
  
  const FOC={kg:'pe-kg',cm:'pe-cm',rhf:'pe-rhf',waist:'kpe-waist',bp:'kpe-bps',z:'kpe-z1'};let FK=null,PEND=null;
