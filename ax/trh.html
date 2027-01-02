@@ -2375,13 +2375,18 @@ setInterval(raS,300);new MutationObserver(raS).observe($('#dim'),{attributes:tru
 const padZ=()=>{if(S.pad){zu_();mal();bald()}};
 $('#vw').addEventListener('click',e=>{if(S.pad&&!e.target.closest('button,input,textarea,a,[data-a]'))padZ()});
 /* Schnell tippen mit zwei Daumen (Andrin 02.01.2027 12:29, Video «nimmt mein tippen nicht an»): Liegen zwei Finger kurz gleichzeitig auf, macht das iPhone aus keinem einen Klick, beide Ziffern gingen verloren. Darum zählt im Zahlenblock jeder Finger für sich, wie bei der Tastatur des iPhones: er gilt beim Loslassen oder sobald der nächste Finger kommt. Dazu der Haken im Satz, wenn der andere Daumen noch auf dem Zahlenblock liegt. Wischen nach unten schliesst wie bisher, auch das pro Finger */
+/* Ziffern, Plus, Minus und Löschen gelten schon beim Berühren (Chat 5, 12:23), siehe huelle_tipp.js. tipA_ gibt zurück, wie es vorher war */
+let halt_=0,tipN_=0;const tipH_=()=>{clearTimeout(halt_);halt_=0},
+tipA_=k=>{tipH_();const p=S.pad,L=p&&ob(p.o)?.ex[p.e]?.sets;if(!L)return null;const u={n:++tipN_,p:{...p},L,v:L.map(q=>({...q}))};K_.hp('l');A.t(k);if(S.W)S.W.la=letzT=Date.now();
+ if(/^[+x-]$/.test(k)){const lauf=n=>{halt_=setTimeout(()=>{if(!S.pad||document.hidden)return tipH_();K_.hp('sel');A.t(k);lauf(n+1)},n?n>12?60:110:420)};lauf(0)}return u},
+tipR_=u=>{tipH_();if(!u||u.n!==tipN_||!S.pad)return;u.L.forEach((q,i)=>{if(!u.v[i])return;for(const k of Object.keys(q))delete q[k];Object.assign(q,u.v[i])});S.pad=u.p;mal();pad()};
 {const F=new Map(),ab=q=>{if(!q.b||q.z)return;q.z=1;const b=q.b.isConnected?q.b:document.querySelector(`${q.p?'#pd':'#vw'} [data-a="${q.b.dataset.a}"]`);if(b&&!b.disabled)b.click()};
 /* am getippten Element selbst hören: wird es beim Tippen neu gezeichnet, kommt das Loslassen nur noch dort an */
-const mv=e=>{for(const t of e.changedTouches){const q=F.get(t.identifier);if(q?.b&&!q.z&&Math.hypot(t.clientX-q.x,t.clientY-q.y)>(q.p?26:10))q.b=null}},weg=e=>{for(const t of e.changedTouches)F.delete(t.identifier)},
-en=e=>{for(const t of e.changedTouches){const q=F.get(t.identifier);if(!q)continue;F.delete(t.identifier);if(q.p&&!q.r&&!q.z&&t.clientY-q.y>60){padZ();continue}if(q.b){if(e.cancelable)e.preventDefault();ab(q)}}};
+const mv=e=>{for(const t of e.changedTouches){const q=F.get(t.identifier);if(q?.b&&!q.z&&Math.hypot(t.clientX-q.x,t.clientY-q.y)>(q.p?26:10))q.b=null;else if(q?.u&&q.z&&q.b&&Math.hypot(t.clientX-q.x,t.clientY-q.y)>26){tipR_(q.u);q.u=q.b=null;q.z=0}}},weg=e=>{tipH_();for(const t of e.changedTouches)F.delete(t.identifier)},
+en=e=>{tipH_();for(const t of e.changedTouches){const q=F.get(t.identifier);if(!q)continue;F.delete(t.identifier);if(q.p&&!q.r&&(!q.z||q.u)&&t.clientY-q.y>60){tipR_(q.u);padZ();continue}if(q.b){if(e.cancelable)e.preventDefault();ab(q)}}};
 document.addEventListener('touchstart',e=>{const da=new Set([...e.touches].map(t=>t.identifier));for(const k of[...F.keys()])if(!da.has(k))F.delete(k);const g=e.target,p=!!g.closest?.('#pd');if(!p&&![...F.values()].some(q=>q.p))return;const r=g.closest('#rsk'),b=r?null:g.closest(p?'button[data-a]':'#vw .ux button[data-a]');
  g.addEventListener('touchmove',mv,{passive:true});g.addEventListener('touchend',en,{passive:false});g.addEventListener('touchcancel',weg);
- for(const q of[...F.values()])ab(q);for(const t of e.changedTouches)F.set(t.identifier,{x:t.clientX,y:t.clientY,b,p,r})},{passive:true})}
+ for(const q of[...F.values()])ab(q);for(const t of e.changedTouches){const q={x:t.clientX,y:t.clientY,b,p,r};F.set(t.identifier,q);/* gilt sofort */if(p&&/^t\|/.test(b?.dataset.a||'')&&!b.disabled){q.z=1;q.u=tipA_(b.dataset.a.slice(2))}}},{passive:true})}
 
 /* ---- Puls im Krafttraining (Andrin 27.12. 23:36, Hevy-Video 14): verbinden, aufzeichnen, Kurve mit Übungen. Verbindung kommt aus krp.js (Pulsgurt, Apple Watch) ----
    Gespeichert je Training: h=[Mittel, Höchster], pu=[Sekunden je Wert, [Werte, 0 = Lücke], [[Übung, von, bis] in Sekunden]] */
@@ -4909,18 +4914,12 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 
 /* Zahlenfeld ohne Verzögerung (Chat 5, Andrin 02.01.2027 12:23 «Eingabe muss fliessender ablaufen, derzeit verzögert, kleine feine Vibration»). In bau.py vor huelle_ord.js.
-   Die Ziffer zählt beim Berühren statt beim Loslassen, gezeichnet wird nur, was sich ändert. Plus, Minus und Löschen laufen beim Halten weiter */
+   Gezeichnet wird nur, was sich ändert. Die Ziffer zählt beim Berühren statt beim Loslassen: aufgerufen wird tipA_ vom Finger-Zähler in huelle_lauf.js (Chat B), nur dort, damit nichts doppelt zählt.
+   Plus, Minus und Löschen laufen beim Halten weiter. Wird aus dem Tippen ein Wischen, macht tipR_ die Ziffer rückgängig */
 {
- let tipp=0,weg=null,halt=0;
+ let tipp=0;
  mal=(alt=>(...a)=>tipp?alt():alt(...a))(mal);
  A.t=(alt=>k=>{tipp++;try{return alt(k)}finally{tipp--}})(A.t);
- const aus=()=>{clearTimeout(halt);halt=0},
-  lauf=(k,n)=>{halt=setTimeout(()=>{if(!S.pad)return aus();K_.hp('sel');A.t(k);lauf(k,n+1)},n?n>12?60:110:420)};
- document.addEventListener('pointerdown',e=>{aus();const b=e.target.closest?.('#pd [data-a^="t|"]');if(!b||e.button||!S.pad)return;const k=b.dataset.a.slice(2);weg={b,t:Date.now()};K_.hp('l');A.t(k);if(/^[+x-]$/.test(k))lauf(k,0)},{passive:true});
- for(const t of['pointerup','pointercancel'])document.addEventListener(t,()=>{aus();if(weg)weg.t=Date.now()},{passive:true});
- document.addEventListener('visibilitychange',aus);
- /* der Klick danach ist schon erledigt */
- addEventListener('click',e=>{const w=weg;weg=null;if(w&&Date.now()-w.t<500&&e.target.closest?.('#pd [data-a^="t|"]')===w.b){e.stopImmediatePropagation();e.preventDefault();if(S.W)S.W.la=letzT=Date.now()}},true);
 }
 
 /* Übungen verschieben (Chat 5, Andrin 02.01.2027 12:20 «lange drauf tippen … mit kleiner Vibration … fliessend und sauber»). In bau.py zuletzt.
