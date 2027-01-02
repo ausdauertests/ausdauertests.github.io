@@ -2306,7 +2306,7 @@ A.uab=async()=>{const v=await uhI();if(!v||!S.W)return;const aus=S.W.uo||S.ei.us
 A.uaj=()=>{GE_().u='';sperL();setTimeout(A.uab,600)};
 A.uao=()=>{if(!S.W)return;if(S.ei.usy===false){S.ei.usy=true;delete S.W.uo}else if(S.W.uo)delete S.W.uo;else S.W.uo=1;sperL();bald();zu_();mal(0,0)};
 V.lv=(alt=>t=>{const h=alt(t);return S.W&&UI_?h.replace(/(<button class="bt r" data-a="weg">[^<]*<\/button><\/div>)/,(m)=>`${m}<button class="lk uab" data-a="uab">${kl(UHI,18)}Apple Watch: ${uhS(UI_)}</button>`):h})(V.lv);
-uhI().then(v=>{if(v&&top_().v==='lv')mal(0,0)});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.W)uhI()});
+uhI().then(v=>{if(v&&top_().v==='lv')mal()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.W)uhI()});
 /* Tipps vom Sperrbildschirm und von der Uhr nachholen, in der richtigen Reihenfolge */
 const UHR_={};let folgU_=()=>{};/* weitere Tipps der Uhr, huelle_uhr.js */let hol_=0;async function holL(){const N=ON_();if(!N?.restPending||hol_)return;hol_=1;try{const r=await N.restPending();for(const v of r?.l||[]){if(v.op==='train'){uhrT(v);continue}const W_=S.W;if(!W_||v.at<W_.t0||v.t0&&Math.abs(v.t0-W_.t0)>1)continue;
   if(v.op==='plus'){if(v.end>Date.now()&&S.ti){S.ti.d=Math.max(5,Math.round(S.ti.d+(v.end-S.ti.e)/1e3));S.ti.e=v.end}}
@@ -2317,7 +2317,7 @@ const UHR_={};let folgU_=()=>{};/* weitere Tipps der Uhr, huelle_uhr.js */let ho
   else if(v.op==='hold'){const [e,i]=String(v.k).split(',').map(Number),q=W_.ex[e]?.sets[i],n=Math.round(+v.n);if(q&&!q.ok&&n>0&&n<=3600&&+v.end>0){const h=haI();if(h)delete h.q.hl;S.ti=null;q.r=n;q.hl={t0:+v.end-n*1e3,d:n,...(+S.ei.vl?{v:+S.ei.vl}:{})};W_.li=e;W_.ls=i}}
   else if(v.op==='done'){const [e,i]=String(v.k).split(',').map(Number),q=W_.ex[e]?.sets[i];if(q&&!q.ok){if(q.hl){const g=Math.round((v.at-q.hl.t0)/1e3);q.r=g>=1&&g<q.hl.d?g:q.hl.d;q.ei=1;delete q.hl}const fk_=q.kg,fr_=q.r;if(+v.kg>0&&+v.kg<=500){q.kg=+(+v.kg).toFixed(2);if(q.kg!==+fk_)folgU_(W_.ex[e],i,'kg',fk_,q.kg)}if(+v.n>0&&+v.n<=(isoQ(q)||zeit(W_.ex[e].id)?3600:60)){q.r=Math.round(+v.n);if(q.r!==+fr_)folgU_(W_.ex[e],i,'r',fr_,q.r)}A.hak(`${e},${i},lv`);if(q.ok&&S.ti){S.ti.e-=Math.max(0,Date.now()-v.at);if(S.ti.e<=Date.now())S.ti=null}}}
   else if(UHR_[v.op]){if(v.op==='wert')wertZ_=Math.min(Date.now(),+v.at||0);UHR_[v.op](v,W_);if(!S.W)continue}
-  leiste();if(top_().v==='lv'||top_().v==='lg')mal(0,0)}await uhrL()}catch(e){}hol_=0}
+  leiste();if(top_().v==='lv'||top_().v==='lg')mal()}await uhrL()}catch(e){}hol_=0}
 try{const N=ON_();if(N?.restPending){let h=null;const p=N.addListener?.('rest',holL);p?.then?.(x=>h=x,()=>{});addEventListener('pagehide',()=>{try{h?.remove()}catch(e){}});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')holL()});setTimeout(holL,600)}}catch(e){}
 leiste=(alt=>()=>{alt();mitL();sperL()})(leiste);setInterval(()=>{mitL();sperL()},1e3);
 A.mvw=()=>wahl('Training vergessen',MVL.map(([k,n])=>[k,k?`Nach ${n}`:n]),S.ei.mv,'mvz');A.mvz=k=>{S.ei.mv=+k;zu_();mal();bald()};
@@ -3438,7 +3438,7 @@ async function uhrL(){const N=ON_();if(!N?.watchLokal||S.C||S.dt||S.ei.usy===fal
  const t0=+d?.t0,jetzt=Date.now(),W_=S.W;if(!(t0>0)||t0>jetzt+6e4||jetzt-t0>432e5||S.ei.uf===t0||S.C)return;if(W_&&(W_.t0!==t0||!W_.uhr||W_.uhr>=+d.at))return;
  S.W=uhrW(d,W_);S.ti=+d.e>jetzt+1e3?{e:+d.e,d:Math.max(5,Math.round(+d.d||90))}:null;if(W_?.ph)S.W.ph=W_.ph;
  GE_().u='';sperL();bald();
- if(W_){leiste();if(['lv','lg'].includes(top_().v)&&!S.pad)mal(0,0);return}
+ if(W_){leiste();if(['lv','lg'].includes(top_().v)&&!S.pad)mal();return}
  if(!S.pad&&['tr','home','pr','lv'].includes(top_().v)){zu_();geh('lv')}else mal(0,0);leiste();toast('ok','Training von der Uhr','Uhr und Handy zeigen jetzt dasselbe.');uaV(0)}
 /* Uhr-App öffnen und Puls verbinden, einmal pro Training. Nicht beim Training mit Kunden: dort wäre es der Puls vom Coach */
 let uaP=0;const uaV=async start=>{const N=ON_(),W_=S.W;if(!N?.watchOpen||!W_||W_.fuer)return;let r;try{r=await N.watchOpen({start:!!start})}catch(e){return}if(!r?.ok||S.W!==W_||K_.hrOn?.()||!K_.hrCon)return;uaP=1;K_.hrCon(true)};
@@ -4798,6 +4798,18 @@ los=(alt=>r=>{if(!S.C||S.W)return alt(r);zu_();losN=()=>alt(r);fenster('Deine Au
 A.zwk=()=>{zu_();losN()};
 if(A.aul){for(const k of['au3','aul'])A[k]=(alt=>i=>{if(S.C||!S.W||zwO_())return alt(i);fenster('Dein Training läuft noch',`«${E(S.W.n)}» ist noch offen.`,['Zum laufenden Training','lvauf2','d'],['Beides laufen lassen','zwa|'+k+','+i,'f'])})(A[k]);
 A.zwa=a=>{const j=a.indexOf(',');zwei_=S.W?.t0||0;zu_();A[a.slice(0,j)](a.slice(j+1))}}
+
+/* Zurück in die App (Andrin 01.01.2027 23:53): direkt zum laufenden Satz. Angefangenes bleibt offen: Fenster, Eingabe, Auswahl, Vorlage bearbeiten, Training sichern */
+let naS_=0;const satzZ_=()=>{const n=S.W&&top_().v==='lv'&&naeO(),w=$('#vw');if(!n)return;const [e,s]=n.k.split(',').map(Number),x=w.querySelectorAll('.ux')[e],z=x?.querySelectorAll('.tb>div:not(.k)')[s];if(!z)return;
+ const o=w.getBoundingClientRect().top+($('#vw .h')?.offsetHeight||0),h=innerHeight-o,a=x.getBoundingClientRect().top-o-8,b=z.getBoundingClientRect().top-o;w.scrollTop+=b-a<h*.5?a:b-h*.35};
+mal=(alt=>(...a)=>{alt(...a);if(Date.now()<naS_)satzZ_()})(mal);
+document.addEventListener('pointerdown',()=>{naS_=0},true);
+const fest_r=()=>!!(S.pad||$('#dim')?.classList.contains('an')||$('#a3')||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||'')||['sv','fin','add','neu','re','aub','aue','we','chk'].includes(top_().v)),
+wied_=da=>{if(!S.W&&!S.C||!da&&fest_r())return;const v=S.W?'lv':'al';naS_=Date.now()+2500;if(top_().v==='lg'&&S.W){const n=naeO();if(n)S.lg.e=+n.k.split(',')[0];return mal()}
+ if(top_().v===v)return satzZ_();if(top_().v==='al')return;const i=S.st.findIndex(t=>t.v===v);if(i>=0){S.st.length=i+1;mal('gz',0)}else geh(v)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wied_()});
+parent.OXTRH.zumT=()=>{if(!S.W&&!S.C||['sv','aue'].includes(top_().v))return;zu_();wied_(1)};
+if(S.W&&top_().v==='lv'){naS_=Date.now()+2500;setTimeout(satzZ_,0);setTimeout(()=>{if(Date.now()<naS_)satzZ_()},700)}
 
 /* Schneller finden (Chat A, 01.01.2027, Andrin 12:51 «finde das Menü nicht mehr für Hevy-Daten, Programme kann man nicht beenden oder löschen, Profilbild geht nicht»).
    Hevy-Import unter den Vorlagen, Programm anpassen und beenden unten beim Programm, Profilbild aus Oxivo auch im Training (PA.bild, nur das eigene Training im eigenen Konto). Steht in bau.py zuletzt */
